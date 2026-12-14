@@ -3,23 +3,56 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/web/web-search-searxng/README.md
 /:
-  en: 93962cea338e6cb1
-  zh: 64c78afc2a5aaf7a
+  en: 63d544ff79564224
+  zh: d09dbe83dd33e38a
 /anotherharness-ah-web-search-searxng:
   en: 47f17e94a8dc6b14
   zh: 23fcb8185ea8b2e4
 /anotherharness-ah-web-search-searxng/summary:
-  en: a6222eb066e625c1
-  zh: 68141b89685e9c2b
-/anotherharness-ah-web-search-searxng/quick-start:
-  en: 44fb80a8ff0f8f6b
-  zh: 76dd4fa469791d62
-/anotherharness-ah-web-search-searxng/configuration:
-  en: ecca85507a906cc5
-  zh: 35272d2d95237b91
-/anotherharness-ah-web-search-searxng/switching-providers:
-  en: a7597a3a180f6485
-  zh: 6ef3cc44c299dc92
-/anotherharness-ah-web-search-searxng/coverage:
-  en: e31749c14ffe8587
-  zh: 4520e63ae0876413
+  en: c23e876eceec309c
+  zh: 2c631cd52c1a92b2
+/anotherharness-ah-web-search-searxng/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/anotherharness-ah-web-search-searxng/use-this-package:
+  en: c0837e1ef1387de6
+  zh: 9504d8cd629263ca
+/anotherharness-ah-web-search-searxng/use-this-package/when-to-choose-it:
+  en: a9af3c85cffcb259
+  zh: ec70dea9c0ef34f1
+/anotherharness-ah-web-search-searxng/use-this-package/minimal-configuration:
+  en: 52cfa38b4936fd56
+  zh: 38bab66c92d4b275
+/anotherharness-ah-web-search-searxng/use-this-package/what-a-search-returns:
+  en: 4e7f5ba921474028
+  zh: 8a2b2f506c5d63a1
+/anotherharness-ah-web-search-searxng/use-this-package/failures-and-recovery:
+  en: 2d4b6b847a4138f6
+  zh: 3573d3ab64dc7728
+/anotherharness-ah-web-search-searxng/understand-the-implementation:
+  en: 9842c69ad3636bb3
+  zh: 3cdc3f816cbdd0cb
+/anotherharness-ah-web-search-searxng/understand-the-implementation/design-philosophy:
+  en: e38c8c1519139d9e
+  zh: e45dd069392bcad6
+/anotherharness-ah-web-search-searxng/understand-the-implementation/source-map:
+  en: 806e1496c6cf5d87
+  zh: aefffdd2fa8dc444
+/anotherharness-ah-web-search-searxng/understand-the-implementation/request-and-mapping-flow:
+  en: 30eb92551dc232f7
+  zh: 06b66cfdc6689f38
+/anotherharness-ah-web-search-searxng/further-exploration:
+  en: e33e89357093f134
+  zh: a5c72fad9a7d35db
+/anotherharness-ah-web-search-searxng/model-experience:
+  en: 6529656ac420d1f7
+  zh: 375a4cf503e33037
+/anotherharness-ah-web-search-searxng/model-experience/kv-cache-effect:
+  en: 40294c1c31b74824
+  zh: d75d48f485447a74
+/anotherharness-ah-web-search-searxng/known-limitations-and-deferred-work:
+  en: 8dcdbb71b1ec29b3
+  zh: 50a02ecfb69abdf9
+/anotherharness-ah-web-search-searxng/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98
