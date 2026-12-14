@@ -327,7 +327,7 @@ type PreStepDecision =
   }
 ```
 
-`agent/request-error` runs after a failed model step closes and before its turn closes. Listeners can repair durable state or await policy work while the failed turn's signal is still live. A handling listener returns `{ kind: 'retry' }` without calling `next()`; the default `undefined` leaves the failure terminal.
+`agent/request-error` runs after a failed model attempt is logged as `assistant/attempt`, while its step and turn are still open. Listeners can repair durable state or await policy work while the turn's signal is still live. A handling listener returns `{ kind: 'retry' }` without calling `next()`, and the loop sends the next attempt in the same step; the default `undefined` leaves the failure terminal.
 
 ```ts type-equiv
 /** Action returned by a listener that owns model-request recovery. */
