@@ -1,5 +1,7 @@
 /** Model catalog and request-local dependencies for DeepSeek Messages. */
-import type { LlmModelInfo, ModelModality, SystemPromptUpdate, ToolUpdate, ResolvedRetryPolicy, ImageAttachmentAccess } from '@anotherharness/ah-llm'
+import type {
+  ImageAttachmentAccess, LlmHealthRequest, LlmModelInfo, ModelModality, ResolvedRetryPolicy, SystemPromptUpdate, ToolUpdate,
+} from '@anotherharness/ah-llm'
 import type { AttachmentStore, ImageAttachmentRef } from '@anotherharness/ah-attachment'
 import type { DeepSeekLlmApiExtensionRequest, PreparedDeepSeekLlmApiExtensions } from '@anotherharness/ah-deepseek-llm-api-extensions'
 import type { DeepSeekFileStore, DeepSeekFilePolicy } from './file-store.ts'
@@ -100,6 +102,12 @@ export interface DeepSeekAdapterOptions<Connection extends DeepSeekConnectionOpt
   providerName?: string
   /** Provider-owned catalog availability; omission exposes no discovery entries. */
   discoverModels?: (provider: string) => Promise<LlmModelInfo[]>
+  /**
+   * Build the provider health check's token-free request from one connection
+   * snapshot; throw `LlmError` `MISSING_CREDENTIAL` when no credential
+   * resolves. Omission leaves the route without a check.
+   */
+  healthRequest?: (connection: Connection) => Promise<LlmHealthRequest>
   /** Current validated connection facts; called once per operation. */
   options: () => Connection
   /** Resolve authentication from this request's connection snapshot; never re-read the endpoint. */

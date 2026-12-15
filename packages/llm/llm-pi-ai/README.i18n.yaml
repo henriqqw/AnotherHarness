@@ -38,6 +38,9 @@
 /anotherharness-ah-llm-pi-ai/use-this-package/discover-models-from-endpoints:
   en: 8af0278be02c7550
   zh: bebe1854811104be
+/anotherharness-ah-llm-pi-ai/use-this-package/health-check-requests:
+  en: 81e84cd76b249915
+  zh: c10750db08fa7bd6
 /anotherharness-ah-llm-pi-ai/use-this-package/failures-and-recovery:
   en: 1de1915243462b0b
   zh: 6415dc16c7333e86
@@ -48,8 +51,8 @@
   en: 8aba1113937b368a
   zh: 804a4ca672a776df
 /anotherharness-ah-llm-pi-ai/understand-the-implementation/source-map:
-  en: ff18c42d9e6740ad
-  zh: 9484f64a67b464be
+  en: 58516f6c14533b14
+  zh: 73c00dfa62ebb201
 /anotherharness-ah-llm-pi-ai/understand-the-implementation/registration-and-directory:
   en: 3e12da237dea76da
   zh: f4d917343e822d2d
@@ -87,8 +90,8 @@
   en: b6bd570c0159ba08
   zh: 7d2d91eea6a8d830
 /anotherharness-ah-llm-pi-ai/known-limitations-and-deferred-work:
-  en: e75adafa2bf0226f
-  zh: af93d48b1424274e
+  en: 86ba7f0c4fc7193e
+  zh: 51223260f879a3df
 /anotherharness-ah-llm-pi-ai/known-limitations-and-deferred-work/dev-note:
   en: 3678dd0f6642c2a5
   zh: 75cbdd064cc64282

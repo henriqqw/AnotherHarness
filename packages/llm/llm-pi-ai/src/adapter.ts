@@ -47,6 +47,7 @@ import {
 import type {
   GenerateOptions,
   ImageAttachmentAccess,
+  LlmHealthRequest,
   LlmModelInfo,
   LlmProviderInfo,
   LlmResolvedModelInfo,
@@ -58,8 +59,10 @@ import type {
 } from '@anotherharness/ah-llm'
 import type { AttachmentStore, ImageAttachmentRef } from '@anotherharness/ah-attachment'
 import { idleWatchdog, timeoutOf } from '@anotherharness/ah-timeout'
+import { catalogProvider } from './catalog.ts'
 import type { ResolvedPiAiProviderProfile } from './config.ts'
 import { toPiContext } from './context.ts'
+import { routeEndpoint, routeHealthRequest } from './health.ts'
 import { conversationUpdates, createModels, getSupportedThinkingLevels } from './models.ts'
 import { toStreamChunks } from './stream.ts'
 import { OBSERVED_FETCH_APIS, observeResponses } from './response-facts.ts'
@@ -334,6 +337,28 @@ export class PiAiAdapter extends LlmAdapter {
       model: this.modelInfo(snapshot, provider, model),
       stream: options => this.streamWithSnapshot(options, snapshot),
     })
+  }
+
+  /**
+   * The route's token-free check, sent with the credential its model requests
+   * use. A catalog route whose profile names no credential authenticates
+   * through pi-ai's own sign-in or ambient environment, which the check does
+   * not resolve, so it has none; a custom route without one is listed
+   * unauthenticated and its key reported as not verified.
+   */
+  override async healthRequest(provider: string, _signal?: AbortSignal): Promise<LlmHealthRequest | undefined> {
+    const snapshot = this.current()
+    const profile = this.profileOf(snapshot, provider)
+    const endpoint = routeEndpoint(profile, snapshot.models.getModels(provider))
+    if (endpoint === undefined) return undefined
+    const apiKey = await this.config.resolveApiKey(provider, profile)
+    if (apiKey === undefined && catalogProvider(provider) !== undefined) return undefined
+    return routeHealthRequest(endpoint, apiKey)
+  }
+
+  override endpointOrigin(provider: string): string | undefined {
+    const snapshot = this.current()
+    return routeEndpoint(this.profileOf(snapshot, provider), snapshot.models.getModels(provider))?.origin
   }
 
   stream(options: GenerateOptions): AsyncIterable<StreamChunk> {
