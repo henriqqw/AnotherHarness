@@ -39,7 +39,7 @@ describe('Config', () => {
 
   it('AC-11 validates the same way after the settings wire round trip the browser form uses', () => {
     // The browser rebuilds the schema from its JSON envelope; transform callbacks arrive as source text.
-    const wire = new z(JSON.parse(JSON.stringify(fallback.Config.toJSON())) as z)
+    const wire: typeof fallback.Config = new z(JSON.parse(JSON.stringify(fallback.Config.toJSON())) as z)
     const chain = [{ provider: 'p', model: 'm' }, { provider: 'f', model: 'm', reasoningEffort: 'high' }]
     expect(() => wire({ chain, codes: ['QUOTA'] })).not.toThrow()
     expect(() => wire({ chain: [...chain, { provider: 'p', model: 'm' }] })).toThrow(/\$\.chain repeats route p\/m/)
