@@ -8,10 +8,13 @@ import {
   type ModelSelection,
   type ModelSelectionRef,
 } from '../src/index.ts'
-import {
+import LlmRuntime, {
   createUserMessage,
+  LlmAdapter,
   ReasoningEffortId,
   type LlmCallConfig,
+  type LlmProviderInfo,
+  type StreamChunk,
   type UserMessage,
 } from '@anotherharness/ah-llm'
 import { Session, SessionId } from '@anotherharness/ah-session'
@@ -139,6 +142,34 @@ describe('installModelSelection()', () => {
     await ctx.systemPrompt.assemble()
     await expect(preStep(ctx, agent)).resolves.toMatchObject({
       messages: [INPUT, expectedNotice('a0', 'a2')],
+    })
+
+    dispose()
+    await ctx.fiber.dispose()
+  })
+
+  it('AC-11 adds no notice while the selection names a route the runtime marks virtual', async () => {
+    class RouteAdapter extends LlmAdapter {
+      override providerInfo(provider: string): LlmProviderInfo {
+        return provider === 'combo' ? { id: provider, name: 'Combos', virtual: true } : { id: provider, name: provider }
+      }
+
+      stream(): AsyncIterable<StreamChunk> {
+        throw new Error('unused')
+      }
+    }
+    const { agent, ctx, dispose, selection } = await switchHarness(
+      { provider: 'combo', model: 'work' },
+      { provider: 'alpha', model: 'a0' },
+    )
+    await ctx.plugin(LlmRuntime)
+    ctx.llm.registerAdapter(['combo', 'alpha'], new RouteAdapter())
+    await expect(preStep(ctx, agent)).resolves.toEqual({ kind: 'enter', messages: [INPUT] })
+
+    selection.current = { provider: 'alpha', model: 'a1' }
+    await ctx.systemPrompt.assemble()
+    await expect(preStep(ctx, agent)).resolves.toMatchObject({
+      messages: [INPUT, expectedNotice('a0', 'a1')],
     })
 
     dispose()

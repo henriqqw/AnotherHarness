@@ -1,26 +1,29 @@
 /**
- * Browser-safe vocabulary of user-configured model fallback: the durable
- * `llm/fallback` event and the `llmFallback` projection view.
+ * Browser-safe vocabulary of user-configured model fallback and named model
+ * combos: the durable `llm/fallback` and `llm/combo` events and the
+ * `llmFallback` projection view.
  *
  * @module @anotherharness/ah-llm-fallback/types
  */
 
 import type { ReasoningEffortId } from '@anotherharness/ah-llm/brand'
 import type { LlmFailure } from '@anotherharness/ah-llm/types'
-import type { FallbackId } from './brand.ts'
+import type { ComboId, FallbackId } from './brand.ts'
 
-export type { FallbackId }
+export type { ComboId, FallbackId }
 
 declare module '@anotherharness/ah-session/types' {
   interface SessionEventMap {
     /** Durable, non-surface record of one route switch, restore, or exhausted chain, appended before the request it explains. */
     'llm/fallback': LlmFallbackEventData
+    /** Durable, non-surface record of one combo routing decision, appended before the request it explains. */
+    'llm/combo': LlmComboEventData
   }
 }
 
 declare module '@anotherharness/ah-session-projection/types' {
   interface SessionProjectionMap {
-    /** Active fallback route, the primary it replaces, and when the primary is tried again. */
+    /** Active fallback route, the primary it replaces, when the primary is tried again, and the serving combo entry. */
     llmFallback: LlmFallbackView
   }
 }
@@ -32,10 +35,10 @@ export interface FallbackRoute {
   reasoningEffort?: ReasoningEffortId
 }
 
-/** Why a chain entry was passed over: still limited, not resolvable, too small for the context, or unable to read images. */
+/** Why a chain or combo entry was passed over: still limited, not resolvable, too small for the context, or unable to read images. */
 export type FallbackSkipReason = 'cooling' | 'unroutable' | 'context-window' | 'image-input'
 
-/** One chain entry passed over by a switch decision. */
+/** One chain or combo entry passed over by a decision. */
 export interface FallbackSkip {
   route: FallbackRoute
   reason: FallbackSkipReason
@@ -64,6 +67,46 @@ export interface LlmFallbackEventData {
   skipped: FallbackSkip[]
 }
 
+/** Phase of one combo decision. */
+export type ComboPhase = 'routed' | 'switched' | 'exhausted'
+
+/**
+ * Durable payload of one combo decision.
+ *
+ * - `routed`: a request goes to `to`, which differs from the previous serving
+ *   entry `from`; `from` is absent on the first routing after a selection,
+ *   and the event carries no failure.
+ * - `switched`: the serving entry `from` failed and the same step retries on
+ *   `to`, with the effort actually requested; `failure` and `cooldownUntil`
+ *   describe `from`.
+ * - `exhausted`: no entry is eligible. After a failure it carries `from`,
+ *   `failure`, and `cooldownUntil`; written while a request is prepared, it
+ *   carries none of them.
+ */
+export interface LlmComboEventData {
+  comboId: ComboId
+  phase: ComboPhase
+  turn: number
+  step: number
+  from?: FallbackRoute
+  to?: FallbackRoute
+  failure?: LlmFailure
+  /** Epoch milliseconds when `from` may be tried again. */
+  cooldownUntil?: number
+  /** Entries passed over before `to`, or every entry for `exhausted`, in entry order. */
+  skipped: FallbackSkip[]
+}
+
+/** Client view of the combo serving one Session. */
+export interface ComboView {
+  /** Combo named by the Session's selection. */
+  id: ComboId
+  /** Entry serving the combo's requests; absent before the first routing. */
+  route?: FallbackRoute
+  /** Epoch milliseconds when the earliest cooling entry passed over by the latest decision may be tried again. */
+  returnAt?: number
+}
+
 /** Client view of the `llmFallback` projection. */
 export interface LlmFallbackView {
   /** Route serving requests in place of the primary. */
@@ -72,4 +115,6 @@ export interface LlmFallbackView {
   primary?: FallbackRoute
   /** Epoch milliseconds when the primary may be tried again. */
   primaryCooldownUntil?: number
+  /** Combo serving the Session, when its selection names one. */
+  combo?: ComboView
 }
