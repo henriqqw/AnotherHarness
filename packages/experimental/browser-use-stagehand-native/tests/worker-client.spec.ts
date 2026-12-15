@@ -5,6 +5,7 @@ import { connect } from 'node:net'
 import type { Worker } from 'node:worker_threads'
 import { afterEach, expect, it, vi } from 'vitest'
 import { openBrowserWorker } from '../src/worker-client.ts'
+import { isolatedWorkerEnvironment } from '../src/worker-environment.ts'
 import type { NativeBrowserConfig, NativeBrowserRuntime } from '../src/native.ts'
 import { nativeModel } from './fixtures/stagehand.ts'
 
@@ -123,6 +124,14 @@ it('preserves the explicit source tsconfig for its Worker', async () => {
   vi.stubEnv('TSX_TSCONFIG_PATH', '/fixture/tsconfig.json')
   const runtime = await open()
   expect(await runtime.execute('tabs', { action: 'list' })).toMatchObject({ env: { TSX_TSCONFIG_PATH: '/fixture/tsconfig.json' } })
+})
+
+it('passes its Worker only the source tsconfig and the set Windows temporary-directory names', async () => {
+  vi.stubEnv('STAGEHAND_FIXTURE_TOKEN', 'ambient-secret')
+  vi.stubEnv('TSX_TSCONFIG_PATH', '/fixture/tsconfig.json')
+  const runtime = await open()
+  const { env } = await runtime.execute('tabs', { action: 'list' }) as { env: Record<string, string> }
+  expect(env).toEqual({ ...isolatedWorkerEnvironment(process.platform, process.env), TSX_TSCONFIG_PATH: '/fixture/tsconfig.json' })
 })
 
 it('waits for the active extension request to drain after cancellation', async () => {
