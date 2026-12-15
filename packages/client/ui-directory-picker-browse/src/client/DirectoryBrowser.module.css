@@ -58,7 +58,7 @@
   height: 28px;
   margin-left: 4px;
   padding: 0 4px 0 8px;
-  border: 1px solid var(--dsw-alias-border-l3);
+  border: 0.5px solid var(--dsw-alias-border-l3);
   border-radius: var(--dsw-radius-sm);
 }
 
@@ -174,7 +174,7 @@
   box-sizing: border-box;
   height: 28px;
   padding: 0 8px;
-  border: 1px solid var(--dsw-alias-border-l3);
+  border: 0.5px solid var(--dsw-alias-border-l3);
   border-radius: var(--dsw-radius-sm);
   cursor: text;
 }
@@ -363,7 +363,7 @@
  * an explorer does, and its first row before anything is selected. */
 .list:focus-visible .rowSelected,
 .list:focus-visible:not(:has(.rowSelected)) .row:first-child {
-  box-shadow: inset 0 0 0 1px var(--dsw-alias-state-business-primary);
+  box-shadow: inset 0 0 0 var(--dsw-focus-ring-width) var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
 }
 
 .rowIcon {
