@@ -649,3 +649,14 @@
   color: var(--dsw-alias-label-primary);
   font-weight: 600;
 }
+
+/* "By date" bucket header (specs/workspace/0003): a bracketed mono label. */
+.dateBucket {
+  padding: 10px 8px 4px;
+  color: var(--dsw-alias-label-tertiary);
+  font-family: var(--ds-font-family-code);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  user-select: none;
+}

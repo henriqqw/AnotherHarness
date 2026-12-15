@@ -1,42 +1,47 @@
-/* User messages align their bubble and action row to the right. */
+/* User messages read as prompt lines (specs/client/0006): left-aligned, a red
+   `›` in the gutter and a hairline rule, no bubble. Actions stay at the end. */
 
 .userRow {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: stretch;
   gap: 6px;
 }
 
 .userStack {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 8px;
   min-width: 0;
-  /* The figma 525px cap held as a share of the width axis (525/748 ≈ 0.702):
-     resolves to the original 525px on the default column and widens with a
-     dragged or adaptive column. The 748px fallback covers mounts outside the
-     conversation column, where the axis variable is absent. */
-  max-width: min(calc(var(--ah-chat-content-width, 748px) * 0.702), 82%);
-}
-.bubble {
-  /* Figma's 525px cap held as a share of the width axis (525/748 ≈ 0.702) so
-     the bubble widens with a user-dragged or adaptive column; percentage
-     keeps narrow windows sane. */
   max-width: 100%;
-  background: var(--dsw-specific-bubble);
-  border-radius: var(--dsw-radius-xl);
-  /* 42px single-line bubble at the default size: 22 line + 10 vertical
-     padding each side; the Settings font-size preference moves size and line
-     height together through the body-published axis. */
-  padding: 10px 16px;
+}
+
+.bubble {
+  position: relative;
+  max-width: 100%;
+  border-left: 0.5px solid var(--dsw-alias-border-hair-strong, var(--dsw-alias-border-l2));
+  /* 22px line + 4px each side; the gutter holds the prompt mark. The Settings
+     font-size preference moves size and line height together. */
+  padding: 4px 0 4px 24px;
   font-size: var(--ah-content-font-size, 14px);
   line-height: calc(22px + var(--ah-content-font-delta, 0px));
   color: var(--dsw-alias-label-primary);
-  /* The projected user text is inline runs; the bubble owns wrapping so a
+  /* The projected user text is inline runs; the line owns wrapping so a
      decorated single-line message stays one line. */
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+.bubble::before {
+  content: '›';
+  position: absolute;
+  top: 4px;
+  left: 9px;
+  color: var(--dsw-alias-brand-marker);
+  font-family: var(--ds-font-family-code);
+  font-weight: 700;
+  user-select: none;
 }
 
 .referenceSummary {

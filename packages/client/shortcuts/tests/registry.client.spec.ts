@@ -55,6 +55,24 @@ it.each(['pass', 'blocked'] as const)('does not execute a menu command whose own
   registry.invoke('test.toggle' as ShortcutCommandId, context)
   expect(resolve).toHaveBeenCalledWith({ ...context, source: 'menu' })
 })
+it('resolves a command by id for the command palette without running it (specs/client/0008 AC-3)', () => {
+  const registry = new ShortcutRegistry('desktop', 'macos')
+  const run = vi.fn()
+  let blocked = false
+  const resolve = vi.fn<ShortcutCommand['resolve']>(() => blocked ? { status: 'blocked', reason: 'no session' } : { status: 'handled', run })
+  registry.register(command({ modals: ['settings'], resolve }))
+  const id = 'test.toggle' as ShortcutCommandId
+  const handled = registry.resolve(id, context)
+  expect(resolve).toHaveBeenLastCalledWith({ ...context, source: 'menu' })
+  expect(run).not.toHaveBeenCalled()
+  if (handled.status === 'handled') handled.run()
+  expect(run).toHaveBeenCalledOnce()
+  blocked = true
+  expect(registry.resolve(id, { ...context, source: 'keyboard' })).toEqual({ status: 'blocked', reason: 'no session' })
+  expect(resolve).toHaveBeenLastCalledWith({ ...context, source: 'keyboard' })
+  expect(registry.resolve(id, { ...context, modal: 'other' })).toEqual({ status: 'pass' })
+  expect(registry.resolve('missing' as ShortcutCommandId, context)).toEqual({ status: 'pass' })
+})
 const gesture: ShortcutGesture = { code: 'KeyB', control: false, alt: false, shift: false, meta: true,
   repeat: false, composing: false, defaultPrevented: false }
 function command(overrides: Partial<ShortcutCommand> = {}): ShortcutCommand {

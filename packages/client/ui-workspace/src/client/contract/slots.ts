@@ -50,10 +50,11 @@ import type { SessionSearchResultItem } from '@anotherharness/ah-api-session-con
 import type { RemoteHostFacts } from '@anotherharness/ah-api-remotes/client'
 import type { SessionActivity, WorkspaceId, WorkspaceView } from '@anotherharness/ah-api-workspace-controller/client'
 import type { SessionId } from '@anotherharness/ah-session/types'
-import type { ShortcutCatalogEntry } from '@anotherharness/ah-client-shortcuts/client'
+import type { ShortcutCatalogEntry, ShortcutResolution } from '@anotherharness/ah-client-shortcuts/client'
 import type { WorkspaceShortcutState } from '../shortcuts.ts'
 import type { StartSessionOptions } from '../navigation.ts'
 import type { createWorkspaceViewStore } from '../stores.ts'
+import type { SessionTabsState } from '../tabs.ts'
 
 /**
  * Owner share of the directory-flow holes: the complete conversation between
@@ -529,4 +530,74 @@ export type WorkspacePickerProps =
   & PropsRenderSlots<'conversation.hero.workspace.directoryFlow'>
   & Omit<WorkspacePickerInjected, 'hooks'>
   & PropsHooks<WorkspacePickerInjected['hooks']>
+  & PropsLocale<'workspace'>
+
+/** Plain callbacks and the tab source for the open Session tabs (specs/client/0004). */
+export interface SessionTabBarInjected {
+  /** Show a tab's Session. */
+  activate: (sessionId: SessionId) => void
+  /** Close one tab. */
+  close: (sessionId: SessionId) => void
+  /** Close the other tabs or the tabs to the right of one tab. */
+  closeMany: (sessionId: SessionId, scope: 'others' | 'right') => void
+  /** Move a tab within its pinned or unpinned group. */
+  move: (sessionId: SessionId, index: number) => void
+  /** Pin or unpin a tab. */
+  setPinned: (sessionId: SessionId, pinned: boolean) => void
+  /** Start a Session in the current Workspace. */
+  startSession: () => void
+  /** Copy a Session id to the clipboard. */
+  copyId: (sessionId: SessionId) => void
+  hooks: {
+    /** Open tabs, pinned first. */
+    tabs: HostObservable<SessionTabsState>
+  }
+}
+
+/** Composed props of the shell.tabs occupant. */
+export type SessionTabBarProps =
+  PropsRuntime<'shell.tabs'>
+  & Omit<SessionTabBarInjected, 'hooks'>
+  & PropsHooks<SessionTabBarInjected['hooks']>
+  & PropsLocale<'workspace'>
+
+/** Open state of the command palette (specs/client/0008). */
+export interface CommandPaletteState {
+  readonly open: boolean
+}
+
+/** File lookup of the current Session's Workspace, present when the Host and right sidebar provide it. */
+export interface CommandPaletteFiles {
+  /** Workspace file paths matching a query. */
+  list: (sessionId: SessionId, query: string, signal: AbortSignal) => Promise<readonly string[]>
+  /** Open one file in the right sidebar's document preview. */
+  open: (sessionId: SessionId, path: string) => void
+}
+
+/** Plain callbacks and sources of the command palette. */
+export interface CommandPaletteInjected {
+  /** Close the palette. */
+  close: () => void
+  /** Open a Session. */
+  openSession: (sessionId: SessionId) => void
+  /** Start a Session in a Workspace. */
+  startSessionIn: (workspaceId: WorkspaceId) => void
+  /**
+   * Resolve a command against the element that had focus before the palette opened.
+   * @returns the owner's resolution; run it only after the palette closed.
+   */
+  resolveCommand: (id: ShortcutCatalogEntry['id'], target: Element | null) => ShortcutResolution
+  hooks: {
+    palette: HostObservable<CommandPaletteState>
+    tabs: HostObservable<SessionTabsState>
+    shortcuts: HostObservable<readonly ShortcutCatalogEntry[]>
+    files: HostObservable<CommandPaletteFiles | null>
+  }
+}
+
+/** Composed props of the command palette overlay. */
+export type CommandPaletteProps =
+  PropsRuntime<'shell.overlay'>
+  & Omit<CommandPaletteInjected, 'hooks'>
+  & PropsHooks<CommandPaletteInjected['hooks']>
   & PropsLocale<'workspace'>

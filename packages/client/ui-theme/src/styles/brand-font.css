@@ -1,48 +1,49 @@
-/* Plus Jakarta Sans (Latin subset); SIL Open Font License in PlusJakartaSans-OFL.txt. */
+/* JetBrains Mono (interface) and Pixelify Sans (brand display), Latin subsets;
+   SIL Open Font License in JetBrainsMono-OFL.txt and PixelifySans-OFL.txt. */
 @font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url(./plus-jakarta-sans-300.woff2) format('woff2');
-}
-
-@font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family: 'JetBrains Mono';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(./plus-jakarta-sans-400.woff2) format('woff2');
+  src: url(./jetbrains-mono-400.woff2) format('woff2');
 }
 
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family: 'JetBrains Mono';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(./plus-jakarta-sans-500.woff2) format('woff2');
+  src: url(./jetbrains-mono-500.woff2) format('woff2');
 }
 
 @font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(./plus-jakarta-sans-600.woff2) format('woff2');
-}
-
-@font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family: 'JetBrains Mono';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url(./plus-jakarta-sans-700.woff2) format('woff2');
+  src: url(./jetbrains-mono-700.woff2) format('woff2');
 }
 
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family: 'Pixelify Sans';
   font-style: normal;
-  font-weight: 800;
+  font-weight: 400;
   font-display: swap;
-  src: url(./plus-jakarta-sans-800.woff2) format('woff2');
+  src: url(./pixelify-sans-400.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Pixelify Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(./pixelify-sans-500.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Pixelify Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(./pixelify-sans-700.woff2) format('woff2');
 }

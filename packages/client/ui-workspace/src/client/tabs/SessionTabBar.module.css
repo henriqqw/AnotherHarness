@@ -1,0 +1,206 @@
+/* Open Session tabs (specs/client/0004): mono, 32px, square, a 2px signal
+   rule on the active tab. Geometry is smooth; nothing glows. */
+.bar {
+  display: flex;
+  align-items: stretch;
+  height: 32px;
+  min-width: 0;
+  padding-inline-start: var(--ah-frame-leading-clearance, 0px);
+  border-bottom: 0.5px solid var(--dsw-alias-border-hair, var(--dsw-alias-border-l1));
+  background: var(--dsw-alias-bg-base);
+  font-family: var(--ds-font-family-code);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.strip {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 1 200px;
+  min-width: 120px;
+  max-width: 240px;
+  border-right: 0.5px solid var(--dsw-alias-border-hair, var(--dsw-alias-border-l1));
+  color: var(--dsw-alias-label-secondary);
+  transition: background-color var(--ah-motion-fast) var(--ah-ease-out), color var(--ah-motion-fast) var(--ah-ease-out);
+}
+
+.tab::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--dsw-alias-brand-marker);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--ah-motion-base) var(--ah-ease-out);
+}
+
+.tab:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-primary);
+}
+
+.active {
+  background: var(--dsw-alias-bg-layer-1, var(--dsw-alias-bg-base));
+  color: var(--dsw-alias-label-primary);
+}
+
+.active::before {
+  transform: scaleX(1);
+}
+
+.pinned {
+  flex: none;
+  min-width: 0;
+}
+
+.pinned .title {
+  display: none;
+}
+
+.dragging {
+  opacity: 0.5;
+}
+
+.select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 4px 0 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.select:focus-visible {
+  outline: 1px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: -3px;
+}
+
+.glyph {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 0.5px solid var(--dsw-alias-border-hair-strong, var(--dsw-alias-border-l2));
+  color: var(--dsw-alias-label-secondary);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.glyph::before {
+  content: attr(data-initial);
+}
+
+.active .glyph {
+  border-color: transparent;
+  background: var(--dsw-alias-brand-marker);
+  color: var(--dsw-alias-label-primary-foreground);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status {
+  flex: none;
+}
+
+.waiting {
+  color: var(--dsw-alias-state-warn-primary);
+  font-weight: 700;
+}
+
+.unread {
+  width: 6px;
+  height: 6px;
+  background: var(--dsw-alias-brand-marker);
+}
+
+.close,
+.add {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  border: 0;
+  background: none;
+  color: var(--dsw-alias-label-tertiary);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.close {
+  height: 20px;
+  margin-inline-end: 4px;
+  opacity: 0;
+}
+
+.tab:hover .close,
+.active .close {
+  opacity: 1;
+}
+
+.close:hover,
+.add:hover {
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.add {
+  width: 32px;
+}
+
+.add:focus-visible {
+  outline: 1px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: -3px;
+}
+
+.menuAnchor {
+  position: fixed;
+  width: 0;
+  height: 0;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Below 768px the strip keeps glyph and title only. */
+@media (max-width: 767px) {
+  .tab {
+    min-width: 96px;
+  }
+}

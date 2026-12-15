@@ -522,7 +522,9 @@ describe('TextPreview — navigation and view', () => {
     expect(h.instance.getSnapshot().byTab[TAB_ID]?.scrollTop).toBe(300)
 
     const block = view.container.querySelector('[data-code-preview] .md-code-block')!
-    act(() => { PendingIntersectionObserver.instances[0]!.intersect(block) })
+    // Ornament (the loading spinner's frame clock) may observe too; drive the code block's observer.
+    const blockObserver = PendingIntersectionObserver.instances.find(observer => observer.observed.has(block))!
+    act(() => { blockObserver.intersect(block) })
     await waitFor(() => { expect(view.container.querySelector('[data-code-preview] pre.shiki')).not.toBeNull() })
     expect(scrollport(view.container)).toBe(codeScrollport)
     view.rerender(<TextPreview {...codeProps(h, { params: { line: 3 }, revision: 2 })} />)

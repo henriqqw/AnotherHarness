@@ -47,13 +47,10 @@
   white-space: nowrap;
 }
 
+/* Pixelify Sans is a display face: headings only (specs/client/0005); copy keeps the mono text stack. */
 .page:lang(en) .copy h1 {
   font-family: var(--dsw-font-family-brand);
-  font-weight: 300;
-}
-
-.page:lang(en) :is(.heroDescription, .subtitle, .cardTitle, .cardDescription) {
-  font-family: var(--dsw-font-family-brand);
+  font-weight: 400;
 }
 
 .heroDescription {

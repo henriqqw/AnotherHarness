@@ -65,9 +65,10 @@ export function createWorkspaceShortcutControls(): WorkspaceShortcutControls {
  */
 export function installWorkspaceShortcuts(
   ctx: Context,
-  navigation: Pick<UiWorkspace, 'startSession' | 'forkSession'>,
+  navigation: Pick<UiWorkspace, 'startSession' | 'forkSession' | 'tabs' | 'closeTab' | 'reopenClosedTab' | 'openSession'>,
   controls: ReturnType<typeof createWorkspaceShortcutControls>,
   archiveSession: (sessionId: SessionId) => void,
+  togglePalette?: () => void,
 ): void {
   const t = ctx.locale.bind('workspace')
   const current = () => Object.values(ctx.sessions.list.getSnapshot().byId)
@@ -76,10 +77,11 @@ export function installWorkspaceShortcuts(
     ? t('shortcut.noPicker')
     : controls.state.getSnapshot().directoryBusy ? t('shortcut.directoryBusy') : null
   const register = (id: string, label: () => string, aliases: string[], code: string,
-    modifiers: ('primary' | 'alt' | 'shift')[], webModifiers: ('primary' | 'alt' | 'shift')[], resolve: ShortcutCommand['resolve']): void => {
+    modifiers: ('primary' | 'alt' | 'shift')[], webModifiers: ('primary' | 'alt' | 'shift')[], resolve: ShortcutCommand['resolve'],
+    linux: { code: string; modifiers: ('primary' | 'alt' | 'shift')[] } = { code, modifiers }): void => {
     ctx.effect(() => ctx.shortcuts.register({
       id: id as ShortcutCommandId, label, aliases, defaults: {
-        'desktop:macos': { code, modifiers }, 'desktop:windows': { code, modifiers }, 'desktop:linux': { code, modifiers },
+        'desktop:macos': { code, modifiers }, 'desktop:windows': { code, modifiers }, 'desktop:linux': linux,
         'web:macos': { code, modifiers: webModifiers }, 'web:windows': { code, modifiers: webModifiers },
       },
       regions: ['page', 'editable'], modals: [], resolve,
@@ -122,4 +124,48 @@ export function installWorkspaceShortcuts(
         archiveSession(target.id)
       } }
   })
+  // Open Session tabs (specs/client/0004). Web takes Alt variants: the browser
+  // owns Ctrl+W, Ctrl+Tab and Ctrl+1..9 for its own tabs.
+  const activeTab = (): SessionId | undefined => {
+    const id = current()?.id
+    return id !== undefined && navigation.tabs.getSnapshot().ids.includes(id) ? id : undefined
+  }
+  const step = (delta: number): ShortcutCommand['resolve'] => () => {
+    const { ids } = navigation.tabs.getSnapshot()
+    const active = activeTab()
+    const index = active === undefined ? 0 : ids.indexOf(active)
+    const target = ids.length < 2 ? undefined : ids[(index + delta + ids.length) % ids.length]
+    return target === undefined
+      ? { status: 'blocked', reason: t('shortcut.noSession') }
+      : { status: 'handled', run: () => { navigation.openSession(target) } }
+  }
+  // Linux desktops reserve Tab chords; they take Ctrl+Shift+] and Ctrl+Shift+[.
+  register('tab.next', () => t('tabs.next'), ['next tab'], 'Tab', ['primary'], ['primary', 'alt'], step(1),
+    { code: 'BracketRight', modifiers: ['primary', 'shift'] })
+  register('tab.previous', () => t('tabs.previous'), ['previous tab'], 'Tab', ['primary', 'shift'], ['primary', 'alt', 'shift'], step(-1),
+    { code: 'BracketLeft', modifiers: ['primary', 'shift'] })
+  // Ctrl+W stays page.close (ui-sidebar-right): it closes the focused pane or the window.
+  register('tab.close', () => t('tabs.close'), ['close tab'], 'KeyW', ['primary', 'shift'], ['primary', 'alt', 'shift'], () => {
+    const target = activeTab()
+    return target === undefined ? { status: 'blocked', reason: t('shortcut.noSession') }
+      : { status: 'handled', run: () => { navigation.closeTab(target) } }
+  })
+  register('tab.reopen', () => t('tabs.reopen'), ['reopen closed tab'], 'KeyT', ['primary', 'shift'], ['primary', 'alt', 'shift'], () => (
+    navigation.tabs.getSnapshot().closed.length === 0
+      ? { status: 'blocked', reason: t('shortcut.noSession') }
+      : { status: 'handled', run: () => { navigation.reopenClosedTab() } }))
+  for (let n = 1; n <= 9; n++) {
+    register(`tab.goto.${String(n)}`, () => t('tabs.goto', { n }), [`tab ${String(n)}`], `Digit${String(n)}`, ['primary'], ['primary', 'alt'], () => {
+      const { ids } = navigation.tabs.getSnapshot()
+      // Tab 9 is the last tab, as in browsers.
+      const target = n === 9 ? ids.at(-1) : ids[n - 1]
+      return target === undefined ? { status: 'blocked', reason: t('shortcut.noSession') }
+        : { status: 'handled', run: () => { navigation.openSession(target) } }
+    })
+  }
+  // Command palette (specs/client/0008): Mod+P stays the Files panel.
+  if (togglePalette !== undefined) {
+    register('palette.open', () => t('palette.title'), ['command palette', 'palette', 'jump'], 'KeyP', ['primary', 'shift'],
+      ['primary', 'alt', 'shift'], () => ({ status: 'handled', run: togglePalette }))
+  }
 }

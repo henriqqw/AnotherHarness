@@ -43,6 +43,8 @@ kind: "package-reference"
 
 选择**添加工作区**并选取目录，即可注册工作区并打开 Session。**视图选项 → 分组方式**默认为**按工作区**，将工作区作为同级分组显示。选择**按工作区树**后，每个 Workspace 会位于最近的已注册祖先之下，之后添加的 Workspace 也会自动归入。每个 Workspace 保留自己的 Session 和行操作，子 Workspace 显示在父级自己的 Session 之前。祖先默认展开，已有的折叠偏好除外。保存的折叠状态也会隐藏当前 Session；如果后代 Workspace 包含当前 Session，祖先文件夹图标仍保持高亮。各层级的高亮和点击区域保持整行同宽，仅内容缩进。拖拽 Workspace 仅重排同级项目；落在后代行上时，由最近的兼容祖先接收，因此无需先折叠父级就能将其他工作区拖到其后。选择搜索结果会展开全部祖先。分组方式和展开状态保存在当前浏览器中；切换模式会保留各 Workspace 的展开偏好，单列表视图保持平铺。
 
+**视图选项 → 分组方式 → 按日期**（[规格 workspace/0003](../../../specs/workspace/0003-workspace-sidebar-refresh.md)）按本地日历日、由新到旧把会话列在带方括号的分组下：已固定、今天、昨天、过去 7 天、更早；该视图中的行不可拖动。每个工作区标题以一个方形字形开头，显示工作区首字母；它是绘制出来的，不会进入行文本。工作区菜单可将工作区固定到列表顶部，并为其字形选择五种调色板颜色之一。固定与颜色是浏览器本地的视图偏好，随工作区一起清理。
+
 层级仅使用已注册的规范路径，不扫描项目，也不解析符号链接别名。嵌套不会改变 Session 的工作目录、日志或 Workspace 归属。删除父 Workspace 后，子 Workspace 仍保持注册，并归入下一个已注册祖先；没有祖先时显示在根层级。
 
 ### 搜索
@@ -72,6 +74,10 @@ Session 行渲染运行时的实时 `pendingInteraction` 分类：审批显示**
 -----
 
 `ctx.uiWorkspace.openSession(target)` 会同步替换其拥有的 `mainView` reference，并让主区域返回 Conversation，而不等待 `reference.ready`，因此历史加载会显示在已经选中的 Session 视图内。目标可以是已知 Session id，也可以是持久的直接父子 subagent 地址；显式地址不要求预先加载 parent catalog。`openWorkspace(id, beforeOpen?)` 仅在请求未被后续导航替代时打开工作区空白 Session；显式新会话操作会创建新的 Session。`forkSession(id)` 创建子会话，不导航，也不替代尚未完成的导航。可选的同步准备回调在目标被 retain 后执行，并且仅对仍有效的 Workspace 请求执行，因此过期请求不会搬移 composer 草稿。后续导航或 owner 释放会阻止晚到的 UI 提交，但不取消底层 Session 创建。启动恢复会 retain 主 reference，不改变已选面板，也不取消后续导航。归档主 Session 会释放其 reference 并清除主选择。选择失败时保留当前全局面板。Session 行读取 `usePanelInfo`，在全局面板活跃时不显示 Session 选中样式；仅把焦点移到搜索框或目录选择器不会离开该面板。
+
+打开的会话标签页（[规格 0004](../../../specs/client/0004-session-tab-bar.md)）占据 root 作用域的 `shell.tabs` 插槽。`ctx.uiWorkspace.tabs` 是持久化列表（`ah.sessions.tabs.v1`：打开、固定和最近关闭的会话 id）。每次替换主视图都会把目标放在当前标签页之后；归档和删除会移除其标签页，导航对账在两份列表都加载后丢弃会话已不存在的标签页。`closeTab` 选中右侧邻居，否则左侧邻居，否则新建会话；`closeTabs`、`reopenClosedTab`、`moveTab` 和 `setTabPinned` 构成其余操作。只有当前标签页保留其会话。标签页状态读取统一的会话状态，因此已完成且未查看的会话即 `completionUnread`。快捷键 `tab.next`、`tab.previous`、`tab.goto.1…9`、`tab.close` 和 `tab.reopen` 在 Web 上加 `Alt`；`tab.close` 为 Mod+Shift+W，因为 Mod+W 仍用于关闭窗格与窗口。
+
+命令面板（[规格 0008](../../../specs/client/0008-command-palette.md)）是由 `palette.open` 打开的 `shell.overlay` 条目（Mod+Shift+P；Web 上加 `Alt`；Mod+P 仍是文件面板）。它用同一个模糊评分器对打开的标签页、会话、工作区和所有已注册的快捷命令排序；`>` 将查询限定为命令，`@` 限定为文件，粘贴的会话 id 排在最前。查询达到两个字符后，文件通过 Host 文件引用查询来自当前会话的工作区，并在右侧边栏中打开；仅当两个服务都存在时才有该分组。命令通过 `ctx.shortcuts.resolve` 针对面板打开前获得焦点的元素解析：被阻止的命令保持面板打开并显示其所有者给出的原因，已处理的命令在面板关闭并归还焦点后执行。
 
 导航和启动恢复通过所选 Session 的 `follow` 获取投影，不会另行刷新该 Session 或其父会话的投影。
 

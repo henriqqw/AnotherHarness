@@ -1,0 +1,194 @@
+/**
+ * Open Session tabs across the top of the centre column (specs/client/0004).
+ * Every tab is a light id rendered from the Session list; only the active one
+ * is retained by the main view. Status comes from the unified Session status:
+ * a braille spinner while running, `!` while it waits for the user, a red dot
+ * when it finished unseen.
+ */
+import { memo, useCallback, useMemo, useRef, useState, type DragEvent, type KeyboardEvent, type MouseEvent } from 'react'
+import clsx from 'clsx'
+import { Menu, StateDot, type MenuEntry } from '@anotherharness/ah-client-ui-primitives'
+import type { SessionId } from '@anotherharness/ah-session/types'
+import type { SessionTabBarProps } from '../contract/slots.ts'
+import { workspaceInitial } from '../tree.ts'
+import css from './SessionTabBar.module.css'
+
+/** Visible status of one tab, most urgent first. */
+export type TabStatus = 'waiting' | 'running' | 'unread' | 'idle'
+
+/** One rendered tab. */
+export interface TabView {
+  readonly id: SessionId
+  readonly title: string
+  readonly initial: string
+  readonly workspaceTitle: string | undefined
+  readonly pinned: boolean
+  readonly active: boolean
+  readonly status: TabStatus
+}
+
+/** The open Session tab strip. */
+export const SessionTabBar = memo(function SessionTabBar({
+  useTabs, useSessions, useSessionStatus, useWorkspaces, usePanelInfo,
+  activate, close, closeMany, move, setPinned, startSession, copyId, t,
+}: SessionTabBarProps) {
+  const tabs = useTabs(state => state)
+  const list = useSessions(state => state)
+  const statuses = useSessionStatus(state => state)
+  const workspaces = useWorkspaces(state => state.items)
+  const panelActive = usePanelInfo(info => info.activePanelId !== null)
+  const activeId = panelActive
+    ? undefined
+    : Object.values(list.byId).find(session => (session.retainedBy.mainView ?? 0) > 0)?.id
+
+  const views = useMemo((): TabView[] => tabs.ids.flatMap((id) => {
+    const summary = list.byId[id]
+    if (summary === undefined) return []
+    const workspace = workspaces.find(item => item.sessionIds.includes(id))
+    const status = statuses.get(id)
+    const running = status?.running ?? summary.running
+    const tabStatus: TabStatus = status?.pendingInteraction !== undefined ? 'waiting'
+      : running ? 'running'
+        : status?.completionUnread === true && id !== activeId ? 'unread' : 'idle'
+    const workspaceTitle = workspace?.title ?? workspace?.path
+    return [{
+      id,
+      title: summary.blank ? t('tabs.new') : summary.displayTitle,
+      initial: workspaceInitial(workspaceTitle),
+      workspaceTitle,
+      pinned: tabs.pinned.includes(id),
+      active: id === activeId,
+      status: tabStatus,
+    }]
+  }), [tabs, list.byId, workspaces, statuses, activeId, t])
+
+  const [menu, setMenu] = useState<{ id: SessionId; x: number; y: number } | null>(null)
+  const [dragging, setDragging] = useState<SessionId | null>(null)
+  const stripRef = useRef<HTMLDivElement>(null)
+
+  const focusTab = (index: number) => {
+    const buttons = stripRef.current?.querySelectorAll<HTMLElement>('[role="tab"]')
+    if (buttons === undefined || buttons.length === 0) return
+    buttons[(index + buttons.length) % buttons.length]?.focus()
+  }
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>, index: number, id: SessionId) => {
+    if (event.key === 'ArrowRight') { event.preventDefault(); focusTab(index + 1) }
+    else if (event.key === 'ArrowLeft') { event.preventDefault(); focusTab(index - 1) }
+    else if (event.key === 'Home') { event.preventDefault(); focusTab(0) }
+    else if (event.key === 'End') { event.preventDefault(); focusTab(views.length - 1) }
+    else if (event.key === 'Delete') { event.preventDefault(); close(id) }
+  }
+  const onAuxClick = (event: MouseEvent, id: SessionId) => {
+    if (event.button !== 1) return
+    event.preventDefault()
+    close(id)
+  }
+  const onContextMenu = (event: MouseEvent, id: SessionId) => {
+    event.preventDefault()
+    setMenu({ id, x: event.clientX, y: event.clientY })
+  }
+  const onDragStart = (event: DragEvent, id: SessionId) => {
+    event.dataTransfer.effectAllowed = 'move'
+    event.dataTransfer.setData('text/plain', id)
+    setDragging(id)
+  }
+  const onDrop = (event: DragEvent, index: number) => {
+    event.preventDefault()
+    if (dragging !== null) move(dragging, index)
+    setDragging(null)
+  }
+
+  const menuView = menu === null ? undefined : views.find(view => view.id === menu.id)
+  const menuItems = useMemo((): MenuEntry[] => menuView === undefined ? [] : [
+    { id: 'close', label: t('tabs.close') },
+    { id: 'closeOthers', label: t('tabs.closeOthers'), disabled: views.length < 2 },
+    { id: 'closeRight', label: t('tabs.closeRight'), disabled: views.at(-1)?.id === menuView.id },
+    { type: 'separator', id: 'sep-1' },
+    { id: 'pin', label: menuView.pinned ? t('tabs.unpin') : t('tabs.pin') },
+    { id: 'copyId', label: t('tabs.copyId') },
+  ], [menuView, views, t])
+  const onMenuSelect = useCallback((action: string) => {
+    if (menuView === undefined) return
+    const id = menuView.id
+    if (action === 'close') close(id)
+    else if (action === 'closeOthers') closeMany(id, 'others')
+    else if (action === 'closeRight') closeMany(id, 'right')
+    else if (action === 'pin') setPinned(id, !menuView.pinned)
+    else if (action === 'copyId') copyId(id)
+    setMenu(null)
+  }, [menuView, close, closeMany, setPinned, copyId])
+
+  if (views.length === 0) return null
+  const statusLabel = (status: TabStatus): string | undefined => status === 'waiting' ? t('tabs.waiting')
+    : status === 'running' ? t('tabs.running') : status === 'unread' ? t('tabs.unread') : undefined
+
+  return (
+    <div className={css.bar} data-session-tabs>
+      <div ref={stripRef} className={css.strip} role="tablist" aria-label={t('tabs.aria')} aria-orientation="horizontal">
+        {views.map((view, index) => {
+          const label = statusLabel(view.status)
+          return (
+            <div
+              key={view.id}
+              className={clsx(css.tab, view.active && css.active, view.pinned && css.pinned, dragging === view.id && css.dragging)}
+              data-tab-id={view.id}
+              data-tab-status={view.status}
+              draggable
+              onDragStart={(event) => { onDragStart(event, view.id) }}
+              onDragOver={(event) => { if (dragging !== null) event.preventDefault() }}
+              onDrop={(event) => { onDrop(event, index) }}
+              onDragEnd={() => { setDragging(null) }}
+              onAuxClick={(event) => { onAuxClick(event, view.id) }}
+              onContextMenu={(event) => { onContextMenu(event, view.id) }}
+            >
+              <button
+                type="button"
+                role="tab"
+                className={css.select}
+                aria-selected={view.active}
+                tabIndex={view.active || (activeId === undefined && index === 0) ? 0 : -1}
+                title={[view.title, view.workspaceTitle, label].filter(Boolean).join(' · ')}
+                onClick={() => { activate(view.id) }}
+                onKeyDown={(event) => { onKeyDown(event, index, view.id) }}
+              >
+                <span className={css.glyph} data-initial={view.initial} aria-hidden="true" />
+                <span className={css.title}>{view.title}</span>
+                <TabStatusGlyph status={view.status} />
+                {label !== undefined && <span className={css.visuallyHidden}>, {label}</span>}
+                {view.pinned && <span className={css.visuallyHidden}>, {t('tabs.pinned')}</span>}
+              </button>
+              {!view.pinned && (
+                <button
+                  type="button"
+                  className={css.close}
+                  aria-label={`${t('tabs.close')}: ${view.title}`}
+                  tabIndex={-1}
+                  onClick={() => { close(view.id) }}
+                >×</button>
+              )}
+            </div>
+          )
+        })}
+      </div>
+      <button type="button" className={css.add} aria-label={t('tabs.new')} title={t('tabs.new')} onClick={startSession}>+</button>
+      <Menu
+        open={menu !== null && menuView !== undefined}
+        anchor={<span className={css.menuAnchor} />}
+        items={menuItems}
+        onSelect={onMenuSelect}
+        onClose={() => { setMenu(null) }}
+        portal
+        dense
+        autoFocus
+        getAnchorRect={() => menu === null ? null : new DOMRect(menu.x, menu.y, 0, 0)}
+      />
+    </div>
+  )
+})
+
+function TabStatusGlyph({ status }: { status: TabStatus }) {
+  if (status === 'running') return <StateDot state="ongoing" size={12} className={css.status} />
+  if (status === 'waiting') return <span className={clsx(css.status, css.waiting)} aria-hidden="true">!</span>
+  if (status === 'unread') return <span className={clsx(css.status, css.unread)} aria-hidden="true" />
+  return null
+}

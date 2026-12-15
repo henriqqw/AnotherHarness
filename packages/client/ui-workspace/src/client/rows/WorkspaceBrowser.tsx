@@ -33,13 +33,13 @@ import type { PropsRenderSlots } from '@anotherharness/ah-client-ui-slots'
 import type { WorkspaceBrowserProps } from '../contract/slots.ts'
 import type { ArchivedFilter, GroupNode, SessionNode, SessionOrderBy, SessionRowState } from '../tree.ts'
 import {
-  deriveFlat, deriveGroups, deriveSearchResults, orderByRecency, owningGroupKey, owningParentFolder,
-  pinCurrentBlank, reconcileManualOrder, sessionMemberIds, UNGROUPED_KEY,
+  bucketByDate, deriveFlat, deriveGroups, deriveSearchResults, orderByRecency, owningGroupKey, owningParentFolder,
+  pinCurrentBlank, pinnedFirst, reconcileManualOrder, sessionMemberIds, UNGROUPED_KEY,
 } from '../tree.ts'
 import { ProjectRowItem, SearchResultItem, SessionNodeItem } from './Rows.tsx'
 import { AnimatedRows } from './AnimatedRows.tsx'
 import { isTypingTarget, nextSelection, SessionSelectionContext, type SessionSelection } from './selection.ts'
-import { FLAT_SESSION_ORDER_KEY, type SessionGroupBy } from '../stores.ts'
+import { FLAT_SESSION_ORDER_KEY, type SessionGroupBy, type WorkspaceColor } from '../stores.ts'
 import { WorkspacePickFlow } from '../WorkspacePicker.tsx'
 import css from './WorkspaceBrowser.module.css'
 
@@ -123,6 +123,7 @@ function ViewOptionsMenu({ groupBy, orderBy, archivedFilter, onGroupPick, onOrde
         { id: 'workspace', label: t('groupBy.workspace'), icon: <IconFolderCloseRegular /> },
         { id: 'workspace-tree', label: t('groupBy.workspaceTree'), icon: <IconWorkspaceTreeOutlineRegular /> },
         { id: 'flat', label: t('groupBy.flat'), icon: <IconFlatListOutlineRegular /> },
+        { id: 'date', label: t('groupBy.date'), icon: <IconClockOutlineRegular /> },
         { type: 'separator' as const, id: 'order-by-separator' },
         { type: 'label' as const, id: 'order-by', text: t('orderBy.label') },
         { id: 'manual', label: t('orderBy.manual'), icon: <IconChevronsUpDownOutlineRegular /> },
@@ -139,7 +140,7 @@ function ViewOptionsMenu({ groupBy, orderBy, archivedFilter, onGroupPick, onOrde
         { default: 'hide-archived', show: 'show-archived', only: 'only-archived' }[archivedFilter],
       ]}
       onSelect={(id) => {
-        if (id === 'workspace' || id === 'workspace-tree' || id === 'flat') onGroupPick(id)
+        if (id === 'workspace' || id === 'workspace-tree' || id === 'flat' || id === 'date') onGroupPick(id)
         else if (id === 'manual' || id === 'updated') onOrderPick(id)
         else if (id === 'hide-archived') onArchivedFilterPick('default')
         else if (id === 'show-archived') onArchivedFilterPick('show')
@@ -256,6 +257,14 @@ type SessionTreeProps = Pick<
   onDeleteRequest: (workspaceId: WorkspaceId, currentTitle: string) => void
   /** Open the rename dialog from a row title double-click. */
   onSessionRenameRequest: (sessionId: SessionNode['id'], currentTitle: string) => void
+  /** Browser-local Workspace glyph accents (specs/workspace/0003). */
+  workspaceColors?: Readonly<Record<string, WorkspaceColor>> | undefined
+  /** Browser-local pinned Workspace ids. */
+  pinnedWorkspaces?: readonly string[] | undefined
+  /** Set or clear a Workspace accent. */
+  setWorkspaceColor?: ((workspaceId: WorkspaceId, color: WorkspaceColor | null) => void) | undefined
+  /** Pin or unpin a Workspace. */
+  setWorkspacePinned?: ((workspaceId: WorkspaceId, pinned: boolean) => void) | undefined
   /** One Session chosen from search that must be exposed and scrolled into view. */
   revealSessionId?: SessionId | undefined
   /** Acknowledge that the chosen Session row has been revealed. */
@@ -280,6 +289,7 @@ function EmptySessions({ rowState, onLeaveArchivedOnly, t }: Pick<SessionTreePro
 
 /** The scrolling session tree; unmounting drops the sessions subscription and local row limits. */
 function SessionTree({
+  workspaceColors, pinnedWorkspaces, setWorkspaceColor, setWorkspacePinned,
   list, useSessionStatus, startSession, open, workspaces, ungroupedSessionIds,
   rowState, onLeaveArchivedOnly,
   workspaceReady, animationResetKey, usePanelInfo,
@@ -513,9 +523,17 @@ function SessionTree({
             }
           }}
           drag={workspaceDragProps}
+          color={group.workspaceId === undefined ? undefined : workspaceColors?.[group.workspaceId]}
+          pinned={group.workspaceId !== undefined && (pinnedWorkspaces?.includes(group.workspaceId) ?? false)}
           actions={group.workspaceId === undefined
             ? undefined
             : {
+              setColor: setWorkspaceColor === undefined
+                ? undefined
+                : (color) => { if (group.workspaceId !== undefined) setWorkspaceColor(group.workspaceId, color) },
+              setPinned: setWorkspacePinned === undefined
+                ? undefined
+                : (pinned) => { if (group.workspaceId !== undefined) setWorkspacePinned(group.workspaceId, pinned) },
               rename: () => {
               /* v8 ignore next -- narrowing guard: the actions object exists only for real-workspace groups. */
                 if (group.workspaceId !== undefined) onRenameRequest(group.workspaceId, group.label)
@@ -626,8 +644,68 @@ function SessionTree({
   )
 }
 
+/**
+ * The "By date" body (specs/workspace/0003): the flat rows split into Pinned,
+ * Today, Yesterday, Previous 7 days and Older, newest first inside each
+ * bucket. Bucket headers are bracketed labels; rows keep every row action
+ * except dragging, which has no meaning across time buckets.
+ */
+function DateList({
+  rows, now, currentId, list, workspaceReady, animationResetKey, rowState, onLeaveArchivedOnly,
+  open, onSessionRenameRequest, renderSlot, revealSessionId, onSessionRevealed, t,
+}: Pick<
+  SessionTreeProps,
+  | 'open' | 'onSessionRenameRequest' | 'renderSlot' | 'workspaceReady' | 'animationResetKey'
+  | 'revealSessionId' | 'onSessionRevealed' | 'rowState' | 'onLeaveArchivedOnly' | 't'
+> & {
+  rows: readonly SessionNode[]
+  now: number
+  currentId: SessionId | undefined
+  list: SessionListState
+}) {
+  const buckets = useMemo(() => bucketByDate(rows, now), [rows, now])
+  const rowKeys = rows.length === 0
+    ? ['empty']
+    : buckets.flatMap(({ bucket, rows: members }) => [`bucket:${bucket}`, ...members.map(row => `session:${row.id}`)])
+  return (
+    <div className={clsx(css.treeBody, css.wide)}>
+      <AnimatedRows
+        className={clsx(css.list, css.flatList)}
+        label={t('section.sessions')}
+        rowKeys={rowKeys}
+        ready={list.phase === 'ready' && workspaceReady}
+        resetKey={animationResetKey}
+      >
+        {rows.length === 0 && (
+          <EmptySessions rowState={rowState} onLeaveArchivedOnly={onLeaveArchivedOnly} t={t} />
+        )}
+        {buckets.flatMap(({ bucket, rows: members }) => [
+          <div key={`bucket:${bucket}`} className={css.dateBucket} data-row-key={`bucket:${bucket}`} role="none">
+            [ {t(`bucket.${bucket}`)} ]
+          </div>,
+          ...members.map(node => (
+            <SessionNodeItem
+              key={node.id}
+              node={node}
+              currentId={currentId}
+              now={now}
+              onOpen={open}
+              onRenameRequest={onSessionRenameRequest}
+              renderSlot={renderSlot}
+              onReveal={node.id === revealSessionId ? () => { onSessionRevealed(node.id) } : undefined}
+              t={t}
+            />
+          )),
+        ])}
+      </AnimatedRows>
+      <span className={css.fade} />
+    </div>
+  )
+}
+
 /** The flat "In one list" body: every session is one draggable top-level row. */
 function FlatList({
+  byDate = false,
   list, sessionIds, rowState, onLeaveArchivedOnly, useSessionStatus, open, onSessionRenameRequest,
   usePanelInfo, setSessionOrder, workspaceReady, animationResetKey,
   revealSessionId, onSessionRevealed, renderSlot, t,
@@ -649,6 +727,8 @@ function FlatList({
 > & {
   list: SessionListState
   sessionIds: readonly SessionId[]
+  /** Split the list into recency buckets with headers; rows are not draggable (specs/workspace/0003). */
+  byDate?: boolean
 }) {
   const panelActive = usePanelInfo(info => info.activePanelId !== null)
   const statuses = useSessionStatus(s => s)
@@ -670,6 +750,26 @@ function FlatList({
     if (nextOrder !== undefined) setSessionOrder(FLAT_SESSION_ORDER_KEY, nextOrder)
   }
   const now = Date.now()
+  if (byDate) {
+    return (
+      <DateList
+        rows={rows}
+        now={now}
+        currentId={currentId}
+        list={list}
+        workspaceReady={workspaceReady}
+        animationResetKey={animationResetKey}
+        rowState={rowState}
+        onLeaveArchivedOnly={onLeaveArchivedOnly}
+        open={open}
+        onSessionRenameRequest={onSessionRenameRequest}
+        renderSlot={renderSlot}
+        revealSessionId={revealSessionId}
+        onSessionRevealed={onSessionRevealed}
+        t={t}
+      />
+    )
+  }
   return (
     <div className={clsx(css.treeBody, css.wide)}>
       <AnimatedRows
@@ -947,6 +1047,8 @@ export function WorkspaceBrowser({
   // without the field; they read as the default hide-archived view.
   const archivedFilter = useStore(s => s.archivedFilter ?? 'default')
   const groupExpansion = useStore(s => s.groupExpansion)
+  const workspaceColors = useStore(s => s.workspaceColors)
+  const pinnedWorkspaces = useStore(s => s.pinnedWorkspaces)
   const sessionOrderByAccount = useStore(s => s.sessionOrderByAccount)
   // Archived sessions are not openable: the row stays visible under the
   // filter but a click explains instead of navigating.
@@ -990,6 +1092,12 @@ export function WorkspaceBrowser({
       ),
     }
   }), [currentBlank, list.byId, orderBy, orderState, sessionOrderByAccount, workspaces])
+  // Pinned Workspaces lead the list in pin order (specs/workspace/0003); drag
+  // anchors are ids, so Host order stays authoritative for the rest.
+  const displayWorkspaces = useMemo(
+    () => pinnedFirst(orderedWorkspaces, pinnedWorkspaces ?? []),
+    [orderedWorkspaces, pinnedWorkspaces],
+  )
   const orderedUngroupedSessionIds = useMemo(() => {
     const baseOrder = orderBy === 'updated'
       ? orderByRecency(ungroupedMemberIds, list.byId)
@@ -1261,7 +1369,7 @@ export function WorkspaceBrowser({
         <div className={css.sectionHeader}>
           {wide && (
             <span className={clsx(css.sectionLabel, css.wide, searchExpanded && css.sectionLabelHidden)}>
-              {groupBy === 'flat' ? t('section.sessions') : t('section.workspaces')}
+              {groupBy === 'flat' || groupBy === 'date' ? t('section.sessions') : t('section.workspaces')}
             </span>
           )}
           {wide && (
@@ -1410,9 +1518,10 @@ export function WorkspaceBrowser({
                 t={t}
               />
             )
-            : groupBy === 'flat'
+            : groupBy === 'flat' || groupBy === 'date'
               ? (
                 <FlatList
+                  byDate={groupBy === 'date'}
                   usePanelInfo={usePanelInfo}
                   list={list}
                   sessionIds={orderedFlatSessionIds}
@@ -1438,7 +1547,11 @@ export function WorkspaceBrowser({
                   useSessionStatus={useSessionStatus}
                   onSessionRenameRequest={requestSessionRename}
                   renderSlot={renderSlot}
-                  workspaces={orderedWorkspaces}
+                  workspaces={displayWorkspaces}
+                  workspaceColors={workspaceColors}
+                  pinnedWorkspaces={pinnedWorkspaces}
+                  setWorkspaceColor={actions.setWorkspaceColor}
+                  setWorkspacePinned={actions.setWorkspacePinned}
                   ungroupedSessionIds={orderedUngroupedSessionIds}
                   workspaceReady={workspaceReady}
                   nestWorkspaces={groupBy === 'workspace-tree'}

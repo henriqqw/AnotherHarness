@@ -27,6 +27,15 @@ function unscaledRadii(css: string): string[] {
     .map(([property, value]) => `${rule.selectors.join(', ')}: ${property}: ${value}`))
 }
 
+describe('retro radius tokens', () => {
+  it('AC-6 keeps every shared radius token at 8px or less', () => {
+    const values = parseRules(base).flatMap(rule => rule.declarations)
+      .filter(([name]) => name.startsWith('--dsw-radius-'))
+    expect(values.length).toBeGreaterThan(0)
+    for (const [name, value] of values) expect(Number.parseFloat(value), name).toBeLessThanOrEqual(8)
+  })
+})
+
 describe('component radius scale', () => {
   it('rejects local radii and misspelled tokens while accepting drawing details and full-round shapes', () => {
     expect(unscaledRadii('.button { border-radius: 14px; }')).toHaveLength(1)

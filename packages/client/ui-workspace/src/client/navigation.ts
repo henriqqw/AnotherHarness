@@ -20,6 +20,10 @@ import type {} from '@anotherharness/ah-client-ui-layout/client'
 import type { DraftInitializationOptions } from '@anotherharness/ah-client-ui-conversation/client'
 import type { RowToast } from './contract/slots.ts'
 import { pinOrderAccounts, pinOrderSource } from './pin-order.ts'
+import {
+  closeTab, closeTabs, EMPTY_TABS, moveTab, openTab, popClosedTab, pruneTabs, restoreTabs, setTabPinned,
+  type SessionTabsState,
+} from './tabs.ts'
 import type { WorkspaceViewStoreActions } from './stores.ts'
 
 interface MainSelection {
@@ -127,6 +131,34 @@ export interface UiWorkspace {
    * @returns created absolute path.
    */
   createDirectory(path: string, name: string): Promise<string>
+  /** Open Session tabs shown above the main panel (specs/client/0004). */
+  readonly tabs: { getSnapshot(): SessionTabsState; subscribe(listener: () => void): () => void }
+  /**
+   * Close a tab. Closing the active tab activates its right neighbor, else its
+   * left one; closing the last tab starts a new Session.
+   * @param sessionId - tab to close.
+   */
+  closeTab(sessionId: SessionId): void
+  /**
+   * Close the other tabs or the tabs to the right of one tab.
+   * @param sessionId - tab that stays open; it becomes active when the active tab closes.
+   * @param scope - which tabs close.
+   */
+  closeTabs(sessionId: SessionId, scope: 'others' | 'right'): void
+  /** Reopen the most recently closed tab that still exists. */
+  reopenClosedTab(): void
+  /**
+   * Move a tab within its pinned or unpinned group.
+   * @param sessionId - tab to move.
+   * @param index - target position.
+   */
+  moveTab(sessionId: SessionId, index: number): void
+  /**
+   * Pin or unpin a tab.
+   * @param sessionId - open tab.
+   * @param pinned - target state.
+   */
+  setTabPinned(sessionId: SessionId, pinned: boolean): void
 }
 
 declare module '@anotherharness/cordis' {
@@ -154,6 +186,8 @@ class UiWorkspaceService extends Service implements UiWorkspace {
     {}, { persist: { name: 'ah.sessions.current' } },
   )
   private mainReference: SessionReference | undefined
+  private readonly tabStore = createSnapshotStore<SessionTabsState>(EMPTY_TABS, { persist: { name: 'ah.sessions.tabs.v1' } })
+  readonly tabs: UiWorkspace['tabs'] = this.tabStore
 
   /**
    * @param ctx - Client root Context.
@@ -172,6 +206,7 @@ class UiWorkspaceService extends Service implements UiWorkspace {
     private readonly notify: (toast: RowToast) => void,
   ) {
     super(ctx, 'uiWorkspace')
+    this.tabStore.set(restoreTabs(this.tabStore.getSnapshot()))
     ctx.effect(() => {
       const stop = this.watchNavigation()
       return () => {
@@ -311,7 +346,7 @@ class UiWorkspaceService extends Service implements UiWorkspace {
 
   async archiveSession(sessionId: SessionId, options: { readonly stopActivity?: boolean } = {}): Promise<void> {
     await this.workspaces.archiveSession(sessionId, options)
-    if (this.mainReference?.sessionId === sessionId) this.clearMain()
+    this.dropTab(sessionId)
   }
 
   async unarchiveSession(sessionId: SessionId): Promise<void> {
@@ -320,7 +355,54 @@ class UiWorkspaceService extends Service implements UiWorkspace {
 
   async deleteSession(sessionId: SessionId): Promise<void> {
     await this.sessions.delete(sessionId)
-    if (this.mainReference?.sessionId === sessionId) this.clearMain()
+    this.dropTab(sessionId)
+  }
+
+  closeTab(sessionId: SessionId): void {
+    const { state, neighbor } = closeTab(this.tabStore.getSnapshot(), sessionId)
+    this.tabStore.set(state)
+    if (this.mainReference?.sessionId !== sessionId) return
+    if (neighbor !== undefined) this.openSession(neighbor)
+    else this.startSession()
+  }
+
+  closeTabs(sessionId: SessionId, scope: 'others' | 'right'): void {
+    const before = this.tabStore.getSnapshot()
+    const state = closeTabs(before, sessionId, scope)
+    this.tabStore.set(state)
+    const active = this.mainReference?.sessionId
+    if (active !== undefined && before.ids.includes(active) && !state.ids.includes(active)) this.openSession(sessionId)
+  }
+
+  reopenClosedTab(): void {
+    const { state, id } = popClosedTab(this.tabStore.getSnapshot(), candidate => this.openable(candidate))
+    this.tabStore.set(state)
+    if (id !== undefined) this.openSession(id)
+  }
+
+  moveTab(sessionId: SessionId, index: number): void {
+    this.tabStore.set(moveTab(this.tabStore.getSnapshot(), sessionId, index))
+  }
+
+  setTabPinned(sessionId: SessionId, pinned: boolean): void {
+    this.tabStore.set(setTabPinned(this.tabStore.getSnapshot(), sessionId, pinned))
+  }
+
+  /** Remove a Session's tab without remembering it, moving off it when it was active. */
+  private dropTab(sessionId: SessionId): void {
+    const active = this.mainReference?.sessionId === sessionId
+    const { state, neighbor } = closeTab(this.tabStore.getSnapshot(), sessionId)
+    this.tabStore.set({ ...state, closed: state.closed.filter(id => id !== sessionId) })
+    if (!active) return
+    if (neighbor !== undefined) this.openSession(neighbor)
+    else this.clearMain()
+  }
+
+  private openable(sessionId: SessionId): boolean {
+    const sessions = this.sessions.list.getSnapshot()
+    const workspaces = this.workspaces.list.getSnapshot()
+    if (sessions.phase !== 'ready' || workspaces.phase !== 'ready') return true
+    return sessions.byId[sessionId] !== undefined && !workspaces.archivedSessionIds.includes(sessionId)
   }
 
   async pinSession(sessionId: SessionId): Promise<void> {
@@ -365,6 +447,7 @@ class UiWorkspaceService extends Service implements UiWorkspace {
     let initial: 'waiting' | 'connecting' | 'done' = 'waiting'
     const reconcile = (): void => {
       if (this.lifetime.signal.aborted) return
+      this.pruneClosedSessions()
       if (this.clearArchivedCurrent()) return
       if (initial !== 'waiting') return
       const workspace = this.workspaces.list.getSnapshot()
@@ -435,12 +518,19 @@ class UiWorkspaceService extends Service implements UiWorkspace {
     }
   }
 
+  /** Drop tabs whose Session was deleted or archived elsewhere, once both lists are loaded. */
+  private pruneClosedSessions(): void {
+    if (this.sessions.list.getSnapshot().phase !== 'ready' || this.workspaces.list.getSnapshot().phase !== 'ready') return
+    const current = this.mainReference?.sessionId
+    this.tabStore.set(pruneTabs(this.tabStore.getSnapshot(), id => id === current || this.openable(id)))
+  }
+
   /** @returns true when an archived current selection was cleared. */
   private clearArchivedCurrent(): boolean {
     const current = this.mainReference?.sessionId
     if (current === undefined
       || !this.workspaces.list.getSnapshot().archivedSessionIds.includes(current)) return false
-    this.clearMain()
+    this.dropTab(current)
     return true
   }
 
@@ -480,6 +570,7 @@ class UiWorkspaceService extends Service implements UiWorkspace {
     }
     const previous = this.mainReference
     this.mainReference = reference
+    this.tabStore.set(openTab(this.tabStore.getSnapshot(), reference.sessionId, previous?.sessionId))
     previous?.release()
     if (panel === 'reveal') this.ctx.layout.selectPanel(null)
   }
