@@ -21,14 +21,16 @@ export { MemoryMediaPool }
  * Case budget for a suite whose cases build and clone real Git repositories, so process creation
  * bounds them rather than their assertions. It matches AH_COVERAGE_TEST_TIMEOUT_MS, which the
  * coverage lanes pass as --testTimeout: a describe value overrides that flag rather than yielding
- * to it, so a smaller one would lower what the lane grants.
+ * to it, so a smaller one would lower what the lane grants. The harness teardown hooks take the
+ * same budget, because disposing the subprocess runtime and deleting the scratch trees pay the same
+ * contention and Vitest's hook default is 10 s.
  */
 export const GIT_SUITE_TIMEOUT_MS = 90_000
 
 /** A fresh real directory removed after the test. */
 export function scratch(prefix: string): string {
   const dir = realpathSync(mkdtempSync(join(tmpdir(), prefix)))
-  onTestFinished(() => { rmSync(dir, { recursive: true, force: true }) })
+  onTestFinished(() => { rmSync(dir, { recursive: true, force: true }) }, GIT_SUITE_TIMEOUT_MS)
   return dir
 }
 
@@ -112,7 +114,7 @@ export async function catalogHarness(options: HarnessOptions = {}): Promise<Cata
     stopped = true
     await ctx.fiber.dispose()
   }
-  onTestFinished(stop)
+  onTestFinished(stop, GIT_SUITE_TIMEOUT_MS)
   await ctx.plugin(Storage)
   const backend = new MemoryStorageBackend(pool)
   ctx.effect(() => ctx.storage.backend.register('fixture', backend))
