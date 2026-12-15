@@ -88,6 +88,10 @@
     - id: llm-retry
       name: '@anotherharness/ah-llm-retry'
 
+    # Fallback across the user's own model routes; the empty default chain keeps it inert.
+    - id: llm-fallback
+      name: '@anotherharness/ah-llm-fallback'
+
     # Text-only models receive descriptions of attached images from this image-capable route.
     - id: llm-vision-bridge
       name: '@anotherharness/ah-llm-vision-bridge'
