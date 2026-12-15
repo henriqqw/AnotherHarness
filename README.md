@@ -2,15 +2,15 @@
 
 English | [中文](README.zh.md)
 
-![AnotherHarness: Modular Intelligence for AI Agents]
+![SquidHarness: Modular Intelligence for AI Agents]
 
-AnotherHarness (`ah`) is an open-source agent harness built on an **everything-is-a-plugin** architecture and powered by [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512).
+SquidHarness (`ah`) is an open-source agent harness built on an **everything-is-a-plugin** architecture and powered by [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512).
 
-AnotherHarness is based on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) by DeepSeek AI, used under the MIT License. It is an independent project and is not affiliated with or endorsed by DeepSeek.
+SquidHarness is based on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) by DeepSeek AI, used under the MIT License. It is an independent project and is not affiliated with or endorsed by DeepSeek.
 
 ## Developer preview
 
-AnotherHarness is in _developer preview_ and iterating rapidly. **THERE WILL BE COMPATIBILITY-BREAKING CHANGES.**
+SquidHarness is in _developer preview_ and iterating rapidly. **THERE WILL BE COMPATIBILITY-BREAKING CHANGES.**
 
 Review the [safety notice](docs/safety.md) before running the project.
 
@@ -18,13 +18,13 @@ Review the [safety notice](docs/safety.md) before running the project.
 
 ### Run from source
 
-AnotherHarness runs from a repository checkout. Linux, macOS, and WSL2 are the recommended environments; on Windows, clone inside the WSL filesystem (for example `~/AnotherHarness`), not under `/mnt/c` or `/mnt/d`.
+SquidHarness runs from a repository checkout. Linux, macOS, and WSL2 are the recommended environments; on Windows, clone inside the WSL filesystem (for example `~/SquidHarness`), not under `/mnt/c` or `/mnt/d`.
 
 Requirements: Node.js `^22.19.0` or `>=24.0.0` and pnpm `11.28.5`.
 
 ```sh
-git clone https://github.com/henriqqw/AnotherHarness.git
-cd AnotherHarness
+git clone https://github.com/henriqqw/SquidHarness.git
+cd SquidHarness
 pnpm install
 pnpm run build
 pnpm ah web
@@ -38,7 +38,7 @@ Set `DEEPSEEK_API_KEY` in the launching environment or in a root `.env` file (gi
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Submit feedback or bug reports through [GitHub Issues](https://github.com/henriqqw/AnotherHarness/issues).
+See [CONTRIBUTING.md](CONTRIBUTING.md). Submit feedback or bug reports through [GitHub Issues](https://github.com/henriqqw/SquidHarness/issues).
 
 ## Development
 
@@ -50,7 +50,7 @@ For agents, follow [AGENTS.md](AGENTS.md).
 
 ## Acknowledgements
 
-AnotherHarness started from the DeepSeek Harness source code. Credit for the original architecture and implementation belongs to DeepSeek AI and the DeepSeek Harness contributors.
+SquidHarness started from the DeepSeek Harness source code. Credit for the original architecture and implementation belongs to DeepSeek AI and the DeepSeek Harness contributors.
 
 ## License
 
