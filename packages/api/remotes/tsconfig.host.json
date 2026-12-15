@@ -45,6 +45,9 @@
       "path": "../../llm/llm-limit-resume"
     },
     {
+      "path": "../../llm/llm-health"
+    },
+    {
       "path": "../../session/session-usage"
     },
     {

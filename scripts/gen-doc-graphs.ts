@@ -255,6 +255,14 @@ const SERVICE_ROLES: ServiceRole[] = [
     note: 'Schedules a resume through the Host schedule at the reset time a rate-limit or quota failure reports, after a click or automatically, and cancels it when the user acts first.',
   },
   {
+    key: 'providerHealth',
+    pkg: 'llm-health',
+    title: 'Provider health check',
+    mode: 'core',
+    consumers: [],
+    note: 'Sends one token-free listing or key request per provider route the user checks, through one shared limiter, and fetches a site icon on request; it keeps no result.',
+  },
+  {
     key: 'deepseekLlmApiExtensions',
     pkg: 'deepseek-llm-api-extensions',
     title: 'Official DeepSeek request extensions',
