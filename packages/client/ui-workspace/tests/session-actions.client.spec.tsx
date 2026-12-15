@@ -422,7 +422,7 @@ describe('SessionDeleteConfirmDialog', () => {
   }
 
   it('asks once for a batch, lists the sessions, and deletes each in order', async () => {
-    const deleteSession = vi.fn(async () => {})
+    const deleteSession = vi.fn<(sessionId: SessionId) => Promise<void>>(async () => {})
     const { settleSessionDelete } = batchDialog(deleteSession, 7)
     const dialog = screen.getByRole('dialog')
     expect(dialog.getAttribute('aria-label')).toBe(zh['delete.batch.title'].replace('{n}', '7'))

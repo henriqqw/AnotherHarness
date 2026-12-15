@@ -174,6 +174,8 @@ flowchart LR
   cfg --> plugin_ah_base_web_search_deepseek
   plugin_ah_base_web_fetch_http["web-fetch-http<br/>@anotherharness/ah-web-fetch-http"]
   cfg --> plugin_ah_base_web_fetch_http
+  plugin_ah_base_web_search_searxng["web-search-searxng<br/>@anotherharness/ah-web-search-searxng"]
+  cfg --> plugin_ah_base_web_search_searxng
   plugin_ah_base_tool_web["tool-web<br/>@anotherharness/ah-tool-web"]
   cfg --> plugin_ah_base_tool_web
   plugin_ah_base_mcp_resources["mcp-resources<br/>@anotherharness/ah-mcp-resources"]
@@ -277,6 +279,7 @@ flowchart LR
 | `web` | `@anotherharness/ah-web` |
 | `web-search-deepseek` | `@anotherharness/ah-web-search-deepseek` |
 | `web-fetch-http` | `@anotherharness/ah-web-fetch-http` |
+| `web-search-searxng` | `@anotherharness/ah-web-search-searxng` |
 | `tool-web` | `@anotherharness/ah-tool-web` |
 | `mcp-resources` | `@anotherharness/ah-mcp-resources` |
 | `tools` | `@anotherharness/ah-tools` |

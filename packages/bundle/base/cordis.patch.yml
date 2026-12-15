@@ -451,8 +451,6 @@
     - id: web-search-searxng
       name: '@anotherharness/ah-web-search-searxng'
       disabled: !!js '!process.env.SEARXNG_BASE_URL && process.env.AH_WEB_SEARCH_PROVIDER !== "searxng"'
-      config:
-        baseURL: !!js 'process.env.SEARXNG_BASE_URL || "http://127.0.0.1:8888"'
 
     - id: tool-web
       name: '@anotherharness/ah-tool-web'

@@ -396,8 +396,11 @@ describe('web-search-searxng plugin', () => {
     await fiber.dispose()
   })
 
-  it('falls back to the built-in defaults without config or environment', async () => {
-    vi.stubEnv('SEARXNG_BASE_URL', undefined)
+  it.each([
+    { label: 'unset', value: undefined },
+    { label: 'empty', value: '' },
+  ])('falls back to the built-in defaults without config, with $SEARXNG_BASE_URL $label', async ({ value }) => {
+    vi.stubEnv('SEARXNG_BASE_URL', value)
     vi.stubEnv('SEARXNG_CATEGORIES', undefined)
     vi.stubEnv('SEARXNG_LANGUAGE', undefined)
     const fetchMock = vi.fn(async () => new Response(JSON.stringify({ results: [] }), {
