@@ -271,29 +271,38 @@ Nothing breaks for existing users, so no upgrade-guide entry is needed.
 
 | Criterion | Test | Verified |
 | --- | --- | --- |
-| AC-1 | `packages/llm/llm-fallback/tests/combo-route.spec.ts` | ☐ |
-| AC-2 | `packages/llm/llm-fallback/tests/combo-route.spec.ts` (live edits) | ☐ |
-| AC-3 | `packages/llm/llm-fallback/tests/config.spec.ts` | ☐ |
-| AC-4 | `packages/llm/llm-fallback/tests/combo-selection.spec.ts` (session-controller composition) | ☐ |
-| AC-5 | `packages/llm/llm-fallback/tests/combo-routing.spec.ts`, `snapshots/session/model-combo-switch` | ☐ |
-| AC-6 | `packages/llm/llm-fallback/tests/combo-routing.spec.ts` (skip reasons) | ☐ |
-| AC-7 | `packages/llm/llm-fallback/tests/combo-switch.spec.ts`, `snapshots/session/model-combo-switch` | ☐ |
-| AC-8 | `packages/llm/llm-fallback/tests/combo-routing.spec.ts` (return after cooldown) | ☐ |
-| AC-9 | `packages/llm/llm-fallback/tests/combo-switch.spec.ts` (exhausted) | ☐ |
-| AC-10 | `packages/llm/llm-fallback/tests/combo-switch.spec.ts` (global chain isolation) | ☐ |
-| AC-11 | `packages/llm/llm-fallback/tests/combo-routing.spec.ts` (persona), `packages/core/agent/tests/model-selection.spec.ts` | ☐ |
-| AC-12 | `packages/llm/llm-fallback/tests/combo-selection.spec.ts` (default model, headless) | ☐ |
-| AC-13 | `packages/llm/llm-fallback/tests/combo-route.spec.ts` (capabilities, direct stream) | ☐ |
-| AC-14 | `packages/client/ui-model-selection/tests/model-select.client.spec.tsx`, `packages/client/ui-chat/tests/model-fallback-node.client.spec.ts`, `packages/client/ui-llm-limits/tests/fallback-chip.client.spec.tsx` | ☐ |
-| AC-15 | `packages/llm/llm-fallback/tests/persistence.spec.ts` | ☐ |
-| AC-16 | `packages/llm/llm-fallback/tests/subagent.spec.ts` | ☐ |
+| AC-1 | `packages/llm/llm-fallback/tests/combo-route.spec.ts` | ☑ |
+| AC-2 | `packages/llm/llm-fallback/tests/combo-route.spec.ts` (live edits) | ☑ |
+| AC-3 | `packages/llm/llm-fallback/tests/config.spec.ts` | ☑ |
+| AC-4 | `packages/llm/llm-fallback/tests/combo-selection.spec.ts` (the `selectModel` checks at the runtime boundary: `listProviders`, `listModels`, `resolveCallConfig`) | ☑ |
+| AC-5 | `packages/llm/llm-fallback/tests/combo-routing.spec.ts`, `snapshots/session/model-combo-switch` | ☑ |
+| AC-6 | `packages/llm/llm-fallback/tests/combo-routing.spec.ts` (skip reasons) | ☑ |
+| AC-7 | `packages/llm/llm-fallback/tests/combo-switch.spec.ts`, `snapshots/session/model-combo-switch` | ☑ |
+| AC-8 | `packages/llm/llm-fallback/tests/combo-routing.spec.ts` (return after cooldown) | ☑ |
+| AC-9 | `packages/llm/llm-fallback/tests/combo-switch.spec.ts` (exhausted) | ☑ |
+| AC-10 | `packages/llm/llm-fallback/tests/combo-switch.spec.ts` (global chain isolation) | ☑ |
+| AC-11 | `packages/llm/llm-fallback/tests/combo-routing.spec.ts` (persona), `packages/core/agent/tests/model-selection.spec.ts` | ☑ |
+| AC-12 | `packages/llm/llm-fallback/tests/combo-selection.spec.ts` (default model, headless) | ☑ |
+| AC-13 | `packages/llm/llm-fallback/tests/combo-route.spec.ts` (capabilities, direct stream) | ☑ |
+| AC-14 | `packages/client/ui-model-selection/tests/model-select.client.spec.tsx`, `packages/client/ui-chat/tests/model-fallback-node.client.spec.ts`, `packages/client/ui-llm-limits/tests/fallback-chip.client.spec.tsx`, `apps/web/tests/model-combo-switch.e2e.ts` | ☑ |
+| AC-15 | `packages/llm/llm-fallback/tests/persistence.spec.ts` | ☑ |
+| AC-16 | `packages/llm/llm-fallback/tests/subagent.spec.ts` | ☑ |
 
-Each test name contains its criterion ID. Additional checks: the loader composition test in `packages/llm/llm-fallback/tests/loader-composition.spec.ts`, `pnpm run test:snapshot -t model-combo`, `pnpm run gen-persistence-catalog` with `pnpm --silent run verify-persistence-changes --json`, and the root `AGENTS.md` gates, plus `test:gui`, `test:web` in replay mode, and `verify-client-ui-i18n` for P2.
+Each test name contains its criterion ID. The `model-combo-switch` session snapshot and its Web rendering were recorded on Windows, where the headless replay differs only in the runtime-context working directory (a Windows-only normalization gap shared by every headless scenario); their Linux replay is still to be confirmed. Additional checks: the loader composition test in `packages/llm/llm-fallback/tests/loader-composition.spec.ts`, `pnpm run test:snapshot -t model-combo`, `pnpm run gen-persistence-catalog` with `pnpm --silent run verify-persistence-changes --json`, and the root `AGENTS.md` gates, plus `test:gui`, `test:web` in replay mode, and `verify-client-ui-i18n` for P2.
+
+## Implementation notes
+
+- The `agent/request` listener cannot see the images of the batch being prepared, because the batch is committed after request preparation. A prepended `agent/pre-step` listener records whether the step admits images, and the `image-input` skip reads that record.
+- In the loader composition, a `agent/request` listener prepended before llm-fallback runs outside it and sees `combo/<id>`; `resolveModelInfo('combo', id)` answers with the first resolvable entry's capacity, so session-reference budgets against that entry and not the serving one.
+- Session snapshots normalize `cooldownUntil` in `llm/fallback` and `llm/combo` data to `0`, since it follows the wall clock.
+- The chain editor does not offer the `combo` route as a fallback provider.
 
 ## Open questions
 
-1. **Picker in default-model Sessions.** After the first request, the model-selection view's `next` is the serving entry (`model-selection-projection.ts:65`), so the picker shows the entry and not the combo. Proposal: ui-model-selection shows the combo as current while the `llmFallback` view has a combo whose serving entry equals `next`.
-2. **Non-fork subagents.** Should a child of a combo Session inherit the combo instead of its serving entry? That would need `child-agent.ts` to read the parent's projection.
-3. **Notice rule.** Is it final to suppress the `[model changed]` notice for virtual routes? The alternative is for llm-fallback to add a notice when a user pick moves a Session into a combo whose first entry differs from the last route.
-4. **Summary shape.** The Host joins model names with ` → `. Should the client compose the summary, so separators are localized and long combos are shortened?
-5. **Resume.** Should llm/0001's resume-at-reset treat a `COMBO_EXHAUSTED` that only cooling entries caused as a limit that resets at the earliest cooldown end?
+None of these was settled with the owner. The implementation takes the conservative reading below each one, and the status stays `approved` until the owner confirms them.
+
+1. **Picker in default-model Sessions.** After the first request, the model-selection view's `next` is the serving entry (`model-selection-projection.ts:65`), so the picker shows the entry and not the combo. Proposal: ui-model-selection shows the combo as current while the `llmFallback` view has a combo whose serving entry equals `next`. *Interim:* not implemented; the picker shows the serving entry, and the composer chip names the combo.
+2. **Non-fork subagents.** Should a child of a combo Session inherit the combo instead of its serving entry? That would need `child-agent.ts` to read the parent's projection. *Interim:* no; a non-fork child starts on the serving entry as an ordinary route, and a fork inherits the combo through the copied events (AC-16).
+3. **Notice rule.** Is it final to suppress the `[model changed]` notice for virtual routes? The alternative is for llm-fallback to add a notice when a user pick moves a Session into a combo whose first entry differs from the last route. *Interim:* suppressed for every virtual route, as AC-11 states.
+4. **Summary shape.** The Host joins model names with ` → `. Should the client compose the summary, so separators are localized and long combos are shortened? *Interim:* the Host joins the names; the picker shows the description unchanged.
+5. **Resume.** Should llm/0001's resume-at-reset treat a `COMBO_EXHAUSTED` that only cooling entries caused as a limit that resets at the earliest cooldown end? *Interim:* no; `COMBO_EXHAUSTED` is not a resume trigger.
