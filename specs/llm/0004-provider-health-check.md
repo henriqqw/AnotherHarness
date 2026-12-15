@@ -248,21 +248,21 @@ The feature has no flag. It does nothing until the user clicks, and no upgrade-g
 
 | Criterion | Test | Verified |
 | --- | --- | --- |
-| AC-1 | `packages/llm/llm-health/tests/check.spec.ts` | ☐ |
-| AC-2 | `packages/llm/llm-pi-ai/tests/health-request.spec.ts` | ☐ |
-| AC-3 | `packages/llm/llm-health/tests/classify.spec.ts` | ☐ |
-| AC-4 | `packages/llm/llm-health/tests/check.spec.ts` (DNS failure, timeout) | ☐ |
-| AC-5 | `packages/llm/llm-health/tests/check.spec.ts`, `packages/llm/llm-pi-ai/tests/health-request.spec.ts` (missing and keyless credentials) | ☐ |
-| AC-6 | `packages/llm/llm-pi-ai/tests/health-request.spec.ts`, `packages/llm/llm-deepseek-account/tests/health-request.spec.ts` | ☐ |
-| AC-7 | `packages/llm/llm-deepseek-api-key/tests/health-request.spec.ts` | ☐ |
-| AC-8 | `packages/llm/llm-pi-ai/tests/health-request.spec.ts` (OpenRouter), `packages/llm/llm-health/tests/classify.spec.ts` | ☐ |
-| AC-9 | `packages/llm/llm-health/tests/no-token-spend.spec.ts` | ☐ |
-| AC-10 | `packages/llm/llm-health/tests/limiter.spec.ts` | ☐ |
-| AC-11 | `packages/llm/llm-health/tests/explicit-only.spec.ts` | ☐ |
-| AC-12 | `packages/llm/llm-health/tests/check.spec.ts` (unknown route, abort) | ☐ |
-| AC-13 | `packages/llm/llm-health/tests/config.spec.ts` | ☐ |
+| AC-1 | `packages/llm/llm-health/tests/check.spec.ts` | ☑ |
+| AC-2 | `packages/llm/llm-pi-ai/tests/health-request.spec.ts` | ☑ |
+| AC-3 | `packages/llm/llm-health/tests/classify.spec.ts` | ☑ |
+| AC-4 | `packages/llm/llm-health/tests/check.spec.ts` (DNS failure, timeout) | ☑ |
+| AC-5 | `packages/llm/llm-health/tests/check.spec.ts`, `packages/llm/llm-pi-ai/tests/health-request.spec.ts` (missing and keyless credentials) | ☑ |
+| AC-6 | `packages/llm/llm-pi-ai/tests/health-request.spec.ts`, `packages/llm/llm-deepseek-account/tests/health-request.spec.ts` | ☑ |
+| AC-7 | `packages/llm/llm-deepseek-api-key/tests/health-request.spec.ts` | ☑ |
+| AC-8 | `packages/llm/llm-pi-ai/tests/health-request.spec.ts` (OpenRouter), `packages/llm/llm-health/tests/classify.spec.ts` | ☑ |
+| AC-9 | `packages/llm/llm-health/tests/no-token-spend.spec.ts` | ☑ |
+| AC-10 | `packages/llm/llm-health/tests/limiter.spec.ts` | ☑ |
+| AC-11 | `packages/llm/llm-health/tests/explicit-only.spec.ts` | ☑ |
+| AC-12 | `packages/llm/llm-health/tests/check.spec.ts` (unknown route, abort) | ☑ |
+| AC-13 | `packages/llm/llm-health/tests/config.spec.ts` | ☑ |
 | AC-14 | `packages/client/ui-settings-models/tests/provider-health.client.spec.tsx` | ☐ |
-| AC-15 | `packages/llm/llm-health/tests/check.spec.ts` (serialized results), `packages/llm/llm/tests/health-request.spec.ts` | ☐ |
+| AC-15 | `packages/llm/llm-health/tests/check.spec.ts` (serialized results), `packages/llm/llm/tests/health-request.spec.ts` | ☑ |
 
 Each test name contains its criterion ID. The tests stub `fetch` and send nothing off the machine. Additional checks:
 - the root `AGENTS.md` gates, with `gen-cordis-catalog` and `gen-config-catalog`;
