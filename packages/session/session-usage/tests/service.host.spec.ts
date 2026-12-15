@@ -5,7 +5,7 @@
  * concurrency and push, deletion, and request validation.
  */
 
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi, type Mock } from 'vitest'
 import { Context } from '@anotherharness/cordis'
 import type { AssistantStreamRecord, TokenUsage } from '@anotherharness/ah-llm'
 import SessionStore, { SESSION_FORMAT_VERSION, SessionId, SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
@@ -48,11 +48,13 @@ interface Harness {
   records: SessionRecord[]
   stored: Map<string, Stored>
   cached: Map<string, UsageLedgerState>
-  observe: ReturnType<typeof vi.fn>
+  observe: Mock<ObserveSession>
   coldSnapshot: ReturnType<typeof vi.fn>
   listSessions: ReturnType<typeof vi.fn>
   warn: ReturnType<typeof vi.spyOn>
 }
+
+type ObserveSession = (id: SessionId, options: { signal?: AbortSignal }) => Promise<Partial<SessionObservation>>
 
 const contexts: Context[] = []
 
@@ -74,7 +76,7 @@ async function harness(config: { backfillConcurrency?: number; heatmapDays?: num
     signal?.throwIfAborted()
     return Promise.resolve(records.map(record => structuredClone(record)))
   })
-  const observe = vi.fn((id: SessionId, options: { signal?: AbortSignal }) => {
+  const observe = vi.fn<ObserveSession>((id, options) => {
     const entry = stored.get(id)
     if (entry === undefined) return Promise.reject(new Error(`no stored log for ${id}`))
     expect(options).toMatchObject({ projectionMode: 'none' })
@@ -144,13 +146,14 @@ describe('UsageService indexing', () => {
     let inFlight = 0
     let peak = 0
     const release: (() => void)[] = []
-    const observe = h.observe.getMockImplementation() as (...args: unknown[]) => Promise<unknown>
-    h.observe.mockImplementation(async (...args: unknown[]) => {
+    const observe = h.observe.getMockImplementation()
+    if (observe === undefined) throw new Error('harness observe has no implementation')
+    h.observe.mockImplementation(async (id, options) => {
       inFlight += 1
       peak = Math.max(peak, inFlight)
       await new Promise<void>(resolve => release.push(resolve))
       inFlight -= 1
-      return observe(...args)
+      return await observe(id, options)
     })
 
     const first = await h.usage.summary(REQUEST, signal())
@@ -163,7 +166,7 @@ describe('UsageService indexing', () => {
 
     const indexed = nextUpdates(h.ctx, 3)
     while (h.updates() < 3) {
-      await vi.waitFor(() => expect(release.length).toBeGreaterThan(0))
+      await vi.waitFor(() => { expect(release.length).toBeGreaterThan(0) })
       release.shift()?.()
       await new Promise(resolve => setTimeout(resolve, 0))
     }
@@ -196,7 +199,7 @@ describe('UsageService indexing', () => {
     const h = await harness()
     store(h, { header: headerOf('slow'), events: [] })
     let reject: ((error: Error) => void) | undefined
-    h.observe.mockImplementation(async () => await new Promise((_, fail) => { reject = fail }))
+    h.observe.mockImplementation(async () => await new Promise<Partial<SessionObservation>>((_, fail) => { reject = fail }))
     await h.usage.summary(REQUEST, signal())
     await vi.waitFor(() => { expect(reject).toBeDefined() })
     await h.ctx.fiber.dispose()

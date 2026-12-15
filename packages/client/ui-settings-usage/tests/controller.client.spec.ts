@@ -3,7 +3,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
 import { RemoteError } from '@anotherharness/ah-client-test-runtime'
-import type { UsageSummary } from '@anotherharness/ah-session-usage/client'
+import type { UsageSummary, UsageSummaryRequest } from '@anotherharness/ah-session-usage/client'
 import { UsageController, usageEfficiency, type UsageSource } from '../src/client/usage-controller.ts'
 import { summary, totals } from './summary-fixture.client.ts'
 
@@ -15,25 +15,26 @@ interface Pending {
 
 function bench() {
   const pending: Pending[] = []
+  const fetchSummary = vi.fn(async (request: UsageSummaryRequest) => await new Promise<RemoteResult<UsageSummary>>((settle, fail) => {
+    pending.push({ request, settle, fail })
+  }))
   const source: UsageSource = {
-    summary: vi.fn(async request => await new Promise<RemoteResult<UsageSummary>>((settle, fail) => {
-      pending.push({ request, settle, fail })
-    })),
+    summary: fetchSummary,
     timeZone: () => 'Asia/Kolkata',
     now: () => 1_774_000_000_000,
   }
   const controller = new UsageController(source)
   const face = controller.inject()
-  return { controller, face, source, pending, state: () => face.hooks.usageSection.getSnapshot() }
+  return { controller, face, fetchSummary, pending, state: () => face.hooks.usageSection.getSnapshot() }
 }
 
 const ok = (value: UsageSummary): RemoteResult<UsageSummary> => ({ ok: true, value })
 
 describe('UsageController', () => {
   it('asks for nothing until the section loads, then sends the browser zone and instant', async () => {
-    const { controller, face, source, pending, state } = bench()
+    const { controller, face, fetchSummary, pending, state } = bench()
     controller.invalidate()
-    expect(source.summary).not.toHaveBeenCalled()
+    expect(fetchSummary).not.toHaveBeenCalled()
     expect(state()).toEqual({ summary: null, failed: false })
 
     face.load()
@@ -45,20 +46,20 @@ describe('UsageController', () => {
   })
 
   it('AC-9: keeps one request in flight and folds invalidations into one queued refetch', async () => {
-    const { controller, face, source, pending, state } = bench()
+    const { controller, face, fetchSummary, pending, state } = bench()
     face.load()
     controller.invalidate()
     controller.invalidate()
-    expect(source.summary).toHaveBeenCalledTimes(1)
+    expect(fetchSummary).toHaveBeenCalledTimes(1)
 
     pending[0]!.settle(ok(summary()))
-    await vi.waitFor(() => { expect(source.summary).toHaveBeenCalledTimes(2) })
+    await vi.waitFor(() => { expect(fetchSummary).toHaveBeenCalledTimes(2) })
     const latest = summary({ index: { sessions: 3, pending: 0, failed: 0 } })
     pending[1]!.settle(ok(latest))
     await vi.waitFor(() => { expect(state().summary).toBe(latest) })
 
     controller.invalidate()
-    expect(source.summary).toHaveBeenCalledTimes(3)
+    expect(fetchSummary).toHaveBeenCalledTimes(3)
   })
 
   it('keeps the last summary and marks the failure on an error result or a rejection', async () => {
@@ -78,7 +79,7 @@ describe('UsageController', () => {
   })
 
   it('drops a fetch that lands after disposal and starts no other', async () => {
-    const { controller, face, source, pending, state } = bench()
+    const { controller, face, fetchSummary, pending, state } = bench()
     face.load()
     controller.invalidate()
     controller.dispose()
@@ -86,7 +87,7 @@ describe('UsageController', () => {
     await new Promise(resolve => setTimeout(resolve, 0))
     expect(state().summary).toBeNull()
     face.load()
-    expect(source.summary).toHaveBeenCalledTimes(1)
+    expect(fetchSummary).toHaveBeenCalledTimes(1)
   })
 })
 

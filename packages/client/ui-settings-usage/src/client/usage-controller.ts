@@ -119,8 +119,13 @@ export class UsageController {
       this.store.set(result?.ok === true
         ? { summary: result.value, failed: false }
         : { summary: previous, failed: true })
-    } while (this.queued)
+    } while (this.refetchQueued())
     this.running = false
+  }
+
+  /** Read through a method: the fetch awaited above may have queued a refetch. */
+  private refetchQueued(): boolean {
+    return this.queued
   }
 
   private async fetch(): Promise<RemoteResult<UsageSummary> | undefined> {

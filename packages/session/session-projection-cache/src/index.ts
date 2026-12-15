@@ -185,6 +185,8 @@ export class SessionProjectionCache extends Service {
   ): SessionProjectionStateMap[K] | undefined {
     const record = this.requireTable().get(meta.id)
     if (record === undefined || !currentLifecycleMatches(record.identity, lifecycleIdentityOf(meta))) return undefined
+    // The generic indexed state type resolves as void-like to the type-aware linter; it is a state or undefined.
+    // oxlint-disable-next-line typescript/no-confusing-void-expression
     return this.ctx.sessionProjections.stateOfCheckpoint(record.rows, key)
   }
 

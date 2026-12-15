@@ -9,6 +9,7 @@ import { TestRemote } from '@anotherharness/ah-client-test-runtime'
 import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
 import { apply, inject, NS, type UsageSectionFace } from '../src/client/index.ts'
 import { apply as hostApply } from '../src/index.ts'
+import type { UsageSummaryRequest } from '@anotherharness/ah-session-usage/client'
 import { summary } from './summary-fixture.client.ts'
 
 /** @param served - whether the Host serves the `usage` namespace. */
@@ -18,7 +19,7 @@ async function bench(served: boolean) {
   const locale = new LocaleRuntime(ctx)
   locale.setLocale('zh')
   ctx.provide('locale', locale)
-  const usage = { summary: vi.fn(() => Promise.resolve({ ok: true, value: summary() })) }
+  const usage = { summary: vi.fn((_request: UsageSummaryRequest) => Promise.resolve({ ok: true, value: summary() })) }
   const remote = new TestRemote(ctx, served ? { usage } : {})
   const slots = ctx.get('slots') as SlotRegistry
   slots.register({ name: 'root', children: { 'settings.section': { kind: 'list', scope: 'root' } } } as never, () => null)
@@ -65,7 +66,9 @@ describe('ui-settings-usage apply', () => {
 
     face.load()
     expect(usage.summary).toHaveBeenCalledTimes(1)
-    expect(usage.summary.mock.calls[0]).toEqual([{ timeZone: expect.any(String), asOf: expect.any(Number) }])
+    const request = usage.summary.mock.calls[0]?.[0]
+    expect(typeof request?.timeZone).toBe('string')
+    expect(typeof request?.asOf).toBe('number')
     await vi.waitFor(() => { expect(face.hooks.usageSection.getSnapshot().summary).not.toBeNull() })
 
     remote.emit('usage/updated', [])
