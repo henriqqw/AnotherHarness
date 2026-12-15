@@ -1,8 +1,10 @@
 /**
- * Browser companion of `@anotherharness/ah-llm-limit-resume`: the resume mode
- * on the Models page and the resume action on a failed turn. Both register
- * only while the Host serves the plugin's configuration namespace, which is
- * the sign that the Host plugin and its Remote are mounted.
+ * Browser companion of `@anotherharness/ah-llm-limit-resume` and
+ * `@anotherharness/ah-llm-fallback`: the resume mode on the Models page and
+ * the resume action on a failed turn, then the fallback chain editor and the
+ * composer chip naming an active fallback. Each group registers only while
+ * the Host serves its plugin's configuration namespace, which is the sign
+ * that the Host plugin is mounted.
  */
 import type { Context } from '@anotherharness/cordis'
 import type { SessionIdOf } from '@anotherharness/ah-client-ui-slots'
@@ -22,6 +24,15 @@ import type {} from '@anotherharness/ah-client-ui-settings/client'
 import type {} from '@anotherharness/ah-client-ui-settings-models/client'
 // Type-only: the `llmLimitResume` projection key merge.
 import type {} from '@anotherharness/ah-llm-limit-resume/client'
+// Type-only: the `llmFallback` projection key merge.
+import type {} from '@anotherharness/ah-llm-fallback/types'
+// Type-only: pulls the composer dock slot.
+import type {} from '@anotherharness/ah-client-ui-conversation/client'
+import type { ModelCatalog } from '@anotherharness/ah-api-session-controller/types'
+import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { ChainEditor, type ChainEditorInjected } from './ChainEditor.tsx'
+import { ChainPreference, type FallbackConfig } from './fallback-chain.ts'
+import { FallbackChip } from './FallbackChip.tsx'
 import { ModeCard, type ModeCardInjected } from './ModeCard.tsx'
 import { ModePreference, type LimitResumeConfig } from './mode-preference.ts'
 import { ResumeAction, type ResumeActionInjected } from './ResumeAction.tsx'
@@ -35,6 +46,9 @@ declare module '@anotherharness/ah-client-ui-slots' {
 }
 
 export { AUTO_GRACE_MS } from './ResumeAction.tsx'
+export type { ChainEditorInjected } from './ChainEditor.tsx'
+export type { ChainEntryIssue, FallbackConfig } from './fallback-chain.ts'
+export type { FieldMutation } from './field-preference.ts'
 export type { ModeCardInjected } from './ModeCard.tsx'
 export type { LimitResumeConfig, ModeMutation } from './mode-preference.ts'
 export type { ResumeActionInjected } from './ResumeAction.tsx'
@@ -42,8 +56,11 @@ export type { ResumeActionInjected } from './ResumeAction.tsx'
 /** Host configuration namespace of `@anotherharness/ah-llm-limit-resume`. */
 export const LIMIT_RESUME_NAMESPACE = 'llm-limit-resume'
 
+/** Host configuration namespace of `@anotherharness/ah-llm-fallback`. */
+export const FALLBACK_NAMESPACE = 'llm-fallback'
+
 /** Services used by the browser companion. */
-export const inject = ['slots', 'locale', 'configForms', 'remote', 'remote.llmLimitResume']
+export const inject = ['slots', 'locale', 'configForms', 'remote', 'remote.llmLimitResume', 'remote.session']
 
 /**
  * Register the mode card and the failure-row action while the Host serves the namespace.
@@ -75,4 +92,32 @@ export function apply(ctx: Context): void {
       disposeCard()
     }
   }), 'ui-llm-limits: entries')
+
+  const fallbackForm = ctx.configForms.get<FallbackConfig>(FALLBACK_NAMESPACE)
+  const chain = new ChainPreference(fallbackForm)
+  const catalog = createSnapshotStore<ModelCatalog | null>(null)
+  const loadCatalog = (): void => {
+    ctx.remote.session.modelCatalog().then((response) => {
+      if (response.ok) catalog.set(response.value)
+    }, () => { /* the editor still edits the chain; entries are only left unchecked */ })
+  }
+  const editor = (): ChainEditorInjected => {
+    loadCatalog()
+    return {
+      hooks: { fallback: fallbackForm, catalog, mutation: chain.state },
+      setChain: next => chain.setChain(next),
+    }
+  }
+  ctx.effect(() => ctx.configForms.whileServed([FALLBACK_NAMESPACE], () => {
+    const disposeEditor = ctx.slots.inject('settings.models.footer', () => ctx.slots.register({
+      name: 'settings.models.footer', id: FALLBACK_NAMESPACE, order: 20, locale, inject: editor,
+    }, ChainEditor))
+    const disposeChip = ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({
+      name: 'conversation.composer.dock', id: FALLBACK_NAMESPACE, order: 2, locale,
+    }, FallbackChip))
+    return () => {
+      disposeChip()
+      disposeEditor()
+    }
+  }), 'ui-llm-limits: fallback entries')
 }

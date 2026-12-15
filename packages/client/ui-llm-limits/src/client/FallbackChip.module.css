@@ -1,0 +1,17 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  padding: 1px 8px;
+  color: var(--dsw-alias-label-tertiary);
+  font-size: calc(var(--ah-content-font-size-secondary, 13px) - 1px);
+  line-height: calc(20px + var(--ah-content-font-delta-secondary, 0px));
+}
+
+.label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

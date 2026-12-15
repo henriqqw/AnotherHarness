@@ -216,7 +216,7 @@ The feature ships off: the base row has an empty chain. **P4** (Host) adds the p
 | Criterion | Test | Verified |
 | --- | --- | --- |
 | AC-1 | `packages/llm/llm-fallback/tests/switch.spec.ts`, `snapshots/session/model-fallback-switch` | ☑ unit; snapshot deferred |
-| AC-2 | `packages/client/ui-chat/tests/model-fallback-node.client.spec.ts`, `packages/client/ui-llm-limits/tests/fallback-chip.client.spec.tsx`, `snapshots/web/model-fallback` | ◐ row; chip pending |
+| AC-2 | `packages/client/ui-chat/tests/model-fallback-node.client.spec.ts`, `packages/client/ui-llm-limits/tests/fallback-chip.client.spec.tsx`, `snapshots/web/model-fallback` | ☑ row and chip; web snapshot deferred |
 | AC-3 | `packages/llm/llm-fallback/tests/switch.spec.ts` (skip reasons, exhausted chain) | ☑ |
 | AC-4 | `packages/llm/llm-fallback/tests/restore.spec.ts`, `snapshots/session/model-fallback-restore` | ☑ unit; snapshot deferred |
 | AC-5 | `packages/llm/llm-fallback/tests/restore.spec.ts` (cooling primary, after `exhausted`, `returnToPrimary: false`) | ☑ |
@@ -225,10 +225,10 @@ The feature ships off: the base row has an empty chain. **P4** (Host) adds the p
 | AC-8 | `packages/llm/llm-fallback/tests/policy.spec.ts`, `packages/llm/llm-fallback/tests/retry-composition.spec.ts` | ☑ |
 | AC-9 | `packages/llm/llm-fallback/tests/config.spec.ts` | ☑ |
 | AC-10 | `packages/llm/llm-fallback/tests/subagent.spec.ts` | ☑ |
-| AC-11 | `packages/client/ui-llm-limits/tests/chain-editor.client.spec.tsx` | ☐ pending |
+| AC-11 | `packages/client/ui-llm-limits/tests/chain-editor.client.spec.tsx` | ☑ |
 | AC-12 | `packages/llm/llm-fallback/tests/persistence.spec.ts` | ☑ |
 | AC-13 | `packages/llm/llm-fallback/tests/switch.spec.ts` (effort handling) | ☑ |
 
-The P4 change and the ui-chat row land first. The composer chip and the chain editor live in `packages/client/ui-llm-limits`, which the resume-at-reset change creates, so they follow once that package is on `main`. The session snapshots `model-fallback-switch` and `model-fallback-restore` and the `snapshots/web/model-fallback` rendering follow with them, because recording them needs a Linux or macOS run.
+The P4 change and the ui-chat row landed first; the composer chip and the chain editor followed in `packages/client/ui-llm-limits` once the resume-at-reset change created it. The session snapshots `model-fallback-switch` and `model-fallback-restore` and the `snapshots/web/model-fallback` rendering are deferred, because recording them needs a Linux or macOS run.
 
 Each test name contains its criterion ID. Additional checks: the listener order test in `packages/llm/llm-fallback/tests/loader-composition.spec.ts` (model-selection and session-reference in the shipped web-app profile), the inert base row in `packages/bundle/base/tests/base.spec.ts`, `pnpm run test:snapshot -t model-fallback`, `pnpm run gen-persistence-catalog` with `pnpm --silent run verify-persistence-changes --json`, both SDK expected outputs, and the root `AGENTS.md` gates: `typecheck`, `lint`, `duplication`, `test:coverage`, `doc-sync`, `build`, `hygiene`, `gen-cordis-catalog`, `gen-config-catalog`, and for P5 `test:gui`, `test:web` in replay mode, `verify-client-ui-i18n`, and `gen-client-catalog`.
