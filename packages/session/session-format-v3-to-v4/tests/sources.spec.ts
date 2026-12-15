@@ -62,6 +62,13 @@ describe('rewritePluginSource', () => {
     expect(rewritePluginSource({ kind: 'plugin', plugin: 'external', extra: true }, 1, 'user')).toEqual({ kind: 'plugin:external', extra: true })
   })
 
+  it('maps plugin identities released V3 logs recorded before the producers were renamed', () => {
+    expect(rewritePluginSource({ kind: 'plugin', plugin: '@deepseek-ai/dsh-system-prompt' }, 1, 'system')).toEqual({ kind: 'system-prompt' })
+    expect(rewritePluginSource({ kind: 'plugin', plugin: '@deepseek-ai/dsh-system-prompt' }, 1, 'user')).toEqual({ kind: 'runtime-context' })
+    expect(rewritePluginSource({ kind: 'plugin', plugin: 'dsh-compaction-basic' }, 1, 'user')).toEqual({ kind: 'compact-basic' })
+    expect(rewritePluginSource({ kind: 'plugin', plugin: 'dsh-session-title-llm' }, 1, 'user')).toEqual({ kind: 'dsh-session-title-llm' })
+  })
+
   it('refuses a plugin field that is not a string', () => {
     const plugins: readonly SessionFormatJsonValue[] = [null, 7]
     for (const plugin of plugins) {

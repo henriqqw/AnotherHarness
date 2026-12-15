@@ -123,13 +123,13 @@ V3 未知内容标签变为 `plugin:<original-type>`，其他字段原样保留�
 |---|---|
 | `compact` | `compact-checkpoint` |
 | `tools-code-mode`、`tools-ptc` | `ptc-mode` |
-| `ah-compaction-basic` | `compact-basic` |
-| system 角色消息中的 `@anotherharness/ah-system-prompt` | `system-prompt` |
-| 其他角色中的 `@anotherharness/ah-system-prompt` | `runtime-context` |
+| `ah-compaction-basic`、`dsh-compaction-basic` | `compact-basic` |
+| system 角色消息中的 `@anotherharness/ah-system-prompt` 或 `@deepseek-ai/dsh-system-prompt` | `system-prompt` |
+| 其他角色中的 `@anotherharness/ah-system-prompt` 或 `@deepseek-ai/dsh-system-prompt` | `runtime-context` |
 | 下文列出的同名第一方生产者 | 精确的 plugin 字符串 |
 | 其他任何插件名 | `plugin:` 后接完整的原始名称 |
 
-同名生产者为 `agent-instructions`、`session-reference`、`team-message`、`goal`、`skill-invocation`、`skill-catalog`、`coordinator`、`subagent-report`、`subagent-settled`、`webhook`、`agent-message`、`model-selection`、`plan-mode`、`time-context`、`tmux-context`、`user-approval`、`repeat-tool-reminder`、`tool-cordis`、`cordis-host-runner`、`tool-goal`、`tool-jobs`、`hooks-codex`、`hooks-claude-code`、`schedule` 和 `ah-session-title-llm`。
+同名生产者为 `agent-instructions`、`session-reference`、`team-message`、`goal`、`skill-invocation`、`skill-catalog`、`coordinator`、`subagent-report`、`subagent-settled`、`webhook`、`agent-message`、`model-selection`、`plan-mode`、`time-context`、`tmux-context`、`user-approval`、`repeat-tool-reminder`、`tool-cordis`、`cordis-host-runner`、`tool-goal`、`tool-jobs`、`hooks-codex`、`hooks-claude-code`、`schedule`、`ah-session-title-llm` 和 `dsh-session-title-llm`。已发布的 V3 日志带有这些生产者改名前记录的 `dsh-` 与 `@deepseek-ai/dsh-` 名称；V2 到 V3 的合成写入当前名称。
 
 完整的插件字符串保留在 `plugin:` 之后：名为 `acme` 的插件变为 `plugin:acme`。直接来源保留原 kind 和每个自有 JSON 字段，包括未知或已有前缀的 kind。
 

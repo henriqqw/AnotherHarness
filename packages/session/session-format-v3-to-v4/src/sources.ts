@@ -35,13 +35,21 @@ export function mapEventMessages(
   return mapped.every((message, index) => message === messages[index]) ? event : { ...event, data: { ...data, [key]: mapped } }
 }
 
+/**
+ * System-prompt plugin identities: the one V2-to-V3 synthesis writes, and the one released V3 logs
+ * recorded before the producer was renamed.
+ */
+const SYSTEM_PROMPT_PLUGINS: ReadonlySet<string> = new Set(['@anotherharness/ah-system-prompt', '@deepseek-ai/dsh-system-prompt'])
+
 /** Released V3 plugin names whose current producer kind is not the plugin string. */
 const RENAMED_PRODUCERS: Readonly<Record<string, string>> = Object.freeze({
   'compact': 'compact-checkpoint',
   'tools-code-mode': 'ptc-mode',
   'tools-ptc': 'ptc-mode',
   'ah-compaction-basic': 'compact-basic',
+  'dsh-compaction-basic': 'compact-basic',
   '@anotherharness/ah-system-prompt': 'runtime-context',
+  '@deepseek-ai/dsh-system-prompt': 'runtime-context',
 })
 
 /** First-party V3 plugin identities that intentionally keep their current kind. */
@@ -52,12 +60,12 @@ const RELEASED_SAME_NAME_PRODUCERS: ReadonlySet<string> = new Set([
   'plan-mode', 'time-context', 'tmux-context', 'user-approval',
   'repeat-tool-reminder', 'tool-cordis', 'cordis-host-runner', 'tool-goal',
   'tool-jobs', 'hooks-codex', 'hooks-claude-code', 'schedule',
-  'ah-session-title-llm',
+  'ah-session-title-llm', 'dsh-session-title-llm',
 ])
 
 /** Resolve the current producer kind for one released V3 plugin string. */
 function producerKind(plugin: string, role: SessionFormatJsonValue | undefined): string {
-  if (plugin === '@anotherharness/ah-system-prompt' && role === 'system') return 'system-prompt'
+  if (SYSTEM_PROMPT_PLUGINS.has(plugin) && role === 'system') return 'system-prompt'
   const renamed = Object.hasOwn(RENAMED_PRODUCERS, plugin) ? RENAMED_PRODUCERS[plugin] : undefined
   if (renamed !== undefined) return renamed
   if (RELEASED_SAME_NAME_PRODUCERS.has(plugin)) return plugin
