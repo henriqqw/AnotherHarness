@@ -5,6 +5,8 @@ import { releasedV0Record } from './validation-helpers.ts'
 import { RELEASED_V0_EVENT_DISPOSITIONS } from './dispositions.ts'
 
 const SURFACE_TYPES = new Set(['user/message', 'assistant/message', 'tool/result'])
+/** Title-model plugin identities: the current name and the one released V0 logs recorded before the rename. */
+const TITLE_REQUEST_PLUGINS: ReadonlySet<SessionFormatJsonValue | undefined> = new Set(['ah-session-title-llm', 'dsh-session-title-llm'])
 
 interface CompactionState {
   readonly id: string
@@ -454,7 +456,7 @@ function assertTitleSources(
     const content = message?.['content'] as readonly Record<string, SessionFormatJsonValue>[] | undefined
     const source = message === undefined ? undefined : releasedV0Record(message['source'], 'session/title-llm-request message source')
     if (messages.length !== 1 || message?.['role'] !== 'user' || content?.length !== 1
-      || source?.['kind'] !== 'plugin' || source['plugin'] !== 'ah-session-title-llm') {
+      || source?.['kind'] !== 'plugin' || !TITLE_REQUEST_PLUGINS.has(source['plugin'])) {
       throw new SessionFormatError('session/title-llm-request messages do not represent messageSeqs')
     }
     const framed = content[0]

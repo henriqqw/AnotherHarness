@@ -57,3 +57,26 @@ describe('native system-message fields', () => {
     }
   })
 })
+
+describe('released V3 logs recorded before producer renames', () => {
+  it('migrates the pre-rename system-prompt and title-model plugins and reopens the result', () => {
+    const plugin = (name: string) => ({ kind: 'plugin', plugin: name })
+    const v3 = [
+      { type: 'turn/start', data: { turn: 1 } },
+      { type: 'step/start', data: { turn: 1, step: 1 } },
+      { type: 'system/message', surfaceOp: 'append', data: { turn: 1, step: 1, message: { id: 'system', role: 'system', source: plugin('@deepseek-ai/dsh-system-prompt'), content: [] } } },
+      { type: 'user/message', surfaceOp: 'append', data: { id: 'human', role: 'user', source: { kind: 'user' }, content: [{ type: 'text', text: 'hi' }] } },
+      { type: 'step/end', data: { turn: 1, step: 1 } },
+      { type: 'turn/end', data: { turn: 1, reason: { kind: 'completed' } } },
+      { type: 'session/title-llm-request', data: { messageSeqs: [3], messages: [{ id: 'frame', role: 'user', source: plugin('dsh-session-title-llm'), content: [{ type: 'text', text: 'frame' }] }] } },
+    ].map((event, seq) => ({ ...event, seq, time: seq + 1 }))
+    const read = createSessionFormatCatalogWithChildren([]).createRestore({ ...header, version: 3 }, { recovery: 'strict', validation: 'current' })
+    for (const event of v3) read.decodeRow(event)
+    const artifact = read.finish()
+    expect(artifact.events[2]?.data).toMatchObject({ message: { source: { kind: 'system-prompt' } } })
+    expect(artifact.events[6]?.data).toMatchObject({ messages: [{ source: { kind: 'dsh-session-title-llm' } }] })
+    const native = sessionFormatCatalog.createRestore(header, { recovery: 'strict', validation: 'current' })
+    for (const event of artifact.events) native.decodeRow(JSON.parse(JSON.stringify(sessionFormatCatalog.encodeCurrentEvent(event))))
+    expect(native.finish().events).toEqual(artifact.events)
+  })
+})

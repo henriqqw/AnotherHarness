@@ -15,8 +15,8 @@
   en: 710ffc8965fe98f8
   zh: c998f7f4f1e4d543
 /agent-note-bounded-recovery-for-transient-llm-request-failures/decision/put-retry-policy-on-the-existing-failed-step-extension-point:
-  en: bef06a0b5e831c53
-  zh: 3d520d06b5c13e44
+  en: 8e31c1f1cab7f8a1
+  zh: eca999670d216606
 /agent-note-bounded-recovery-for-transient-llm-request-failures/decision/make-one-layer-own-visible-attempts:
   en: 57dbdd385f48bb3e
   zh: 5e15463fae4be582
@@ -33,8 +33,8 @@
   en: 84cb1f564a8ab80a
   zh: 2ffe90f8c9853470
 /agent-note-bounded-recovery-for-transient-llm-request-failures/verification:
-  en: 2a59b80c067a2217
-  zh: 2c4789e87ba2b96c
+  en: af12c638df31ea74
+  zh: 500651d169de48aa
 /agent-note-bounded-recovery-for-transient-llm-request-failures/consequences:
   en: 08659e8606455ada
   zh: 862080f8df5f28ec

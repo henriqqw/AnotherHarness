@@ -183,6 +183,12 @@ describe('mandatory V4 dependent event restoration', () => {
       expect(() => reopen(rows)).toThrow()
     }
   })
+
+  it('accepts a title request sourced from the kind V4 logs recorded before the title producer was renamed', () => {
+    const historical = row('session/title-llm-request', { messageSeqs: [0], messages: [{ ...user('dsh-session-title-llm'), content: [{ type: 'text', text: 'historical frame' }] }] })
+    const { artifact } = reopen([input(), historical])
+    expect(artifact.events[1]?.data).toEqual(historical.data)
+  })
 })
 
 
