@@ -1,39 +1,30 @@
 /**
- * Wire types for the SearXNG JSON search API (`GET /search?format=json`).
+ * Wire types for the SearXNG JSON search API (`GET /search?format=json`),
+ * limited to the fields the provider validates and reads. Types only: the
+ * provider checks every body against them before mapping it.
  * SearXNG docs: https://searxng.github.io/searxng/dev/search_api.html
  * @module @anotherharness/ah-web-search-searxng/types
  */
 
-/** One result entry from SearXNG's `results[]`. */
+/**
+ * One entry of SearXNG's `results[]`. Each field is a string, `null`, or
+ * absent; an entry without a non-blank `url` and `content` produces no source.
+ */
 export interface SearXNGResult {
   /** Canonical URL of the result. */
-  readonly url: string
+  readonly url?: string | null | undefined
   /** Page title. */
-  readonly title?: string
+  readonly title?: string | null | undefined
   /** Snippet / summary text extracted by the engine. */
-  readonly content?: string
-  /** ISO-8601 publication date, when available. */
-  readonly publishedDate?: string
-  /** Thumbnail URL, when available. */
-  readonly thumbnail?: string
-  /** Engine(s) that returned this result. */
-  readonly engine?: string
-  /** Relevance score (higher = more relevant). */
-  readonly score?: number
+  readonly content?: string | null | undefined
+  /** ISO-8601 publication date, when the engine supplies one. */
+  readonly publishedDate?: string | null | undefined
 }
 
 /** Top-level SearXNG JSON response envelope. */
 export interface SearXNGResponse {
-  /** Original query. */
-  readonly query?: string
-  /** Number of results found (may be an estimate). */
-  readonly number_of_results?: number
-  /** Search results. */
-  readonly results?: readonly SearXNGResult[]
-  /** Suggested alternative queries. */
-  readonly suggestions?: readonly string[]
-  /** Direct answers (e.g. from Wolfram Alpha engines). */
-  readonly answers?: readonly string[]
-  /** Infobox entries (Wikipedia-style summaries). */
-  readonly infoboxes?: readonly unknown[]
+  /** Search results; SearXNG always sends the array, possibly empty. */
+  readonly results: readonly SearXNGResult[]
+  /** Direct answers; only non-blank string entries are read. */
+  readonly answers?: readonly unknown[] | undefined
 }

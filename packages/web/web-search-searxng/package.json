@@ -32,10 +32,12 @@
     "@anotherharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@anotherharness/schemastery": "workspace:~",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@anotherharness/ah-launch-environment": "workspace:*",
+    "@anotherharness/ah-timeout": "workspace:*",
     "@anotherharness/ah-web": "workspace:*",
     "@anotherharness/cordis": "workspace:~"
   }

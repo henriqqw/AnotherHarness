@@ -17,5 +17,6 @@ export function formatBalance(amount: string, symbol: '¥' | '$'): string {
 
 function addCommas(value: string): string {
   const [integer, fraction] = value.split('.')
-  return `${Number(integer).toLocaleString()}.${fraction}`
+  // Platform Web groups with commas; the host locale must not change the separator.
+  return `${Number(integer).toLocaleString('en-US')}.${fraction}`
 }
