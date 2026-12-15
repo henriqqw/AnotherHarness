@@ -94,6 +94,7 @@
     "@anotherharness/ah-office-to-pdf": "workspace:*",
     "@anotherharness/ah-api-account-controller": "workspace:*",
     "@anotherharness/ah-deepseek-account": "workspace:*",
-    "@anotherharness/ah-client-product-analytics": "workspace:*"
+    "@anotherharness/ah-client-product-analytics": "workspace:*",
+    "@anotherharness/ah-llm-limit-resume": "workspace:*"
   }
 }

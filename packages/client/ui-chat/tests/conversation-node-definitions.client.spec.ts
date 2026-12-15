@@ -2800,3 +2800,32 @@ it('retains a sign-out cancellation notice when reopening a partial turn', () =>
     code: 'ACCOUNT_SIGNED_OUT', message: 'Stopped because you signed out of DeepSeek.',
   })
 })
+
+describe('provider limit reset time', () => {
+  const failed = (error: Record<string, unknown>) => node(snapshot(assembler([
+    at(1, 'turn/start', { turn: 1 }),
+    at(2, 'turn/end', { turn: 1, reason: { kind: 'error', error } }),
+  ])), 'turn-error')?.data
+
+  it.each(['RATE_LIMIT', 'QUOTA', 'ACCOUNT_QUOTA'])(
+    'AC-1: projects the %s reset time as the turn/end time plus the provider delay',
+    (code) => {
+      expect(failed({ code, message: 'limited', providerRetryAfterMs: 90_000 })).toMatchObject({
+        code, resetAt: 1_700_000_000_002 + 90_000,
+      })
+    },
+  )
+
+  it('AC-1: projects no reset time without a positive finite delay or for another code', () => {
+    for (const code of ['RATE_LIMIT', 'QUOTA', 'ACCOUNT_QUOTA']) {
+      // The log is read as untyped JSON, so each value is checked before use.
+      for (const providerRetryAfterMs of [undefined, 0, -5, Number.NaN, Number.POSITIVE_INFINITY, '90000']) {
+        const data = failed({ code, message: 'limited', ...providerRetryAfterMs === undefined ? {} : { providerRetryAfterMs } })
+        expect(data).toMatchObject({ code })
+        expect(data).not.toHaveProperty('resetAt')
+      }
+    }
+    expect(failed({ code: 'SERVER', message: 'down', providerRetryAfterMs: 90_000 })).not.toHaveProperty('resetAt')
+    expect(failed({ message: 'no code', providerRetryAfterMs: 90_000 })).not.toHaveProperty('resetAt')
+  })
+})

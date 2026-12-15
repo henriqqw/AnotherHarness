@@ -139,6 +139,12 @@ export interface TurnErrorNode {
   message: string
   /** Stable provider failure code, when recorded. */
   code?: string
+  /**
+   * Unix epoch ms when the provider limit resets: the turn/end time plus the
+   * provider-requested delay, on the Host clock. Present only for `RATE_LIMIT`,
+   * `QUOTA`, and `ACCOUNT_QUOTA` failures whose delay is a positive finite number.
+   */
+  resetAt?: number
 }
 
 /** Durable notice for a turn ended by the per-request output-token cap. */

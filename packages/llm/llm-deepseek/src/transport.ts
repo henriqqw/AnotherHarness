@@ -1,6 +1,6 @@
 /** Normalize HTTP and in-band Messages errors into provider-neutral failures. */
 
-import { isContextWindowExceededError, isQuotaExceededError, LlmError, ProviderRequestId } from '@anotherharness/ah-llm'
+import { isContextWindowExceededError, isQuotaExceededError, LlmError, parseProviderHeaders } from '@anotherharness/ah-llm'
 
 /** Read only provider error fields used by bounded Files recovery.
  * @param raw - decoded HTTP error response.
@@ -33,12 +33,10 @@ export function providerError(raw: unknown, status: number | undefined, headers?
   else if (status === 400 || status === 413 || type === 'invalid_request_error') code = 'INVALID_REQUEST'
   else if ((status !== undefined && status >= 500) || ['api_error', 'overloaded_error'].includes(type)) code = 'SERVER'
   else code = status === undefined ? 'SERVER' : `HTTP_${status}`
-  const retry = headers?.get('retry-after')
-  const delay = retry == null ? NaN : /^\d+(?:\.\d+)?$/u.test(retry) ? Number(retry) * 1000 : Date.parse(retry) - Date.now()
-  const id = headers?.get('request-id') ?? headers?.get('x-request-id') ?? headers?.get('x-deepseek-request-id')
   return new LlmError(message, code, {
     ...status === undefined ? {} : { status },
-    ...id ? { requestId: ProviderRequestId(id) } : {},
-    ...Number.isFinite(delay) && delay > 0 ? { providerRetryAfterMs: delay } : {},
+    ...headers === undefined
+      ? {}
+      : parseProviderHeaders(headers, { now: Date.now(), requestIdHeaders: ['x-deepseek-request-id'] }),
   })
 }

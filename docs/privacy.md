@@ -8,7 +8,7 @@ This reference states what AnotherHarness sends off your machine. The shipped co
 
 Only the traffic you cause:
 
-- **Model requests** to the providers you configure on the [Models page](user/guide/providers.md). Each request carries the conversation the model needs, the provider credential, an optional per-conversation Session id that providers can use for prompt caching, and a `user-agent` naming the application.
+- **Model requests** to the providers you configure on the [Models page](user/guide/providers.md). Each request carries the conversation the model needs, the provider credential, an optional per-conversation Session id that providers can use for prompt caching, and a `user-agent` naming the application. A resume after a provider limit sends one such request at the reset time, possibly while you are away, only after you click **Resume at** on the failed turn or choose **Automatic** under **Settings → Models**; it goes to the provider the conversation already uses, with no new destination, header, or identifier.
 - **Web tools** the agent runs: search queries go to the configured search provider, and fetched pages see the generic `user-agent` `Mozilla/5.0 (compatible)`.
 - **Provider account sign-in** that you start, such as DeepSeek Account, which contacts that provider's platform.
 - **Opt-in capabilities** you enable yourself, such as [browser use and desktop use](user/guide/browser-and-desktop.md) or MCP servers.

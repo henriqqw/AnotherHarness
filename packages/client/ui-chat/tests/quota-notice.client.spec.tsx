@@ -4,7 +4,7 @@
  */
 // @vitest-environment jsdom
 import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, screen } from '@testing-library/react'
 import { SlotTestRuntime, stubConfigForm, usePinnedBrowserLanguages } from '@anotherharness/ah-client-test-runtime'
 import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
@@ -29,6 +29,8 @@ afterEach(async () => {
   // alive for the whole case. Release is idempotent, so a case may release too.
   for (const reference of references.splice(0)) reference.release()
   for (const dispose of disposers.splice(0).reverse()) await dispose()
+  vi.restoreAllMocks()
+  document.documentElement.lang = ''
 })
 
 /** One live `turn/end` failure entry for a session event window. */
@@ -36,6 +38,16 @@ const quotaEntry = (seq: number, code: string): SessionLiveEventEntry => ({
   type: 'event', event: {
     type: 'turn/end', seq: seq as SessionSeq, time: seq,
     data: { turn: 0, reason: { kind: 'error', error: { code, message: 'balance' } } },
+  },
+})
+
+/** One live `turn/end` provider limit failure, with the provider-reported delay when given. */
+const limitEntry = (seq: number, code: string, time: number, providerRetryAfterMs?: number): SessionLiveEventEntry => ({
+  type: 'event', event: {
+    type: 'turn/end', seq: seq as SessionSeq, time,
+    data: { turn: 0, reason: { kind: 'error', error: {
+      code, message: 'slow down', ...providerRetryAfterMs === undefined ? {} : { providerRetryAfterMs },
+    } } },
   },
 })
 
@@ -218,6 +230,39 @@ describe('frame-wide quota notices', () => {
     await b.runtime.sessions.appendEvent(SID, quotaEntry(3, 'QUOTA'))
     expect(face.hooks.notice.getSnapshot()).toMatchObject({ code: 'QUOTA' })
     expect(face.hooks.notice.getSnapshot()?.seq).toBeGreaterThan(current!.seq)
+  })
+
+  it('AC-2: shows the rate-limit copy and reset time for a live RATE_LIMIT failure', async () => {
+    // Local wall-clock instants keep the expectation independent of the runner's time zone.
+    vi.spyOn(Date, 'now').mockReturnValue(new Date(2026, 11, 14, 9, 30).getTime())
+    const failedAt = new Date(2026, 11, 14, 14, 0).getTime()
+    // The locale plugin keeps <html lang> on the active locale; this bench
+    // installs the bare runtime, so the case sets it the same way.
+    document.documentElement.lang = 'en'
+    const b = await bench()
+    await attach(b.runtime, b.sourceDescriptor)
+    const face = noticeFace(b.runtime)
+    b.runtime.renderSlot('shell.overlay', {})
+    await b.runtime.sessions.appendEvent(SID, limitEntry(0, 'RATE_LIMIT', failedAt, 300_000))
+    expect(face.hooks.notice.getSnapshot()).toMatchObject({ code: 'RATE_LIMIT', resetAt: failedAt + 300_000 })
+    // ICU may separate the day period with a narrow no-break space, which \s matches.
+    expect((await screen.findByRole('alert')).textContent)
+      .toMatch(/^Provider rate limit reached\. Resets at 2:05\sPM\.$/u)
+    act(() => { face.dismissNotice() })
+    // Without a provider delay the notice keeps the copy and names no time.
+    await b.runtime.sessions.appendEvent(SID, limitEntry(1, 'RATE_LIMIT', failedAt))
+    expect(face.hooks.notice.getSnapshot()).not.toHaveProperty('resetAt')
+    expect((await screen.findByRole('alert')).textContent).toBe('Provider rate limit reached.')
+  })
+
+  it('AC-2: raises no RATE_LIMIT notice for history replacement or paging', async () => {
+    const b = await bench()
+    await attach(b.runtime, b.sourceDescriptor)
+    const notice = noticeFace(b.runtime).hooks.notice
+    await b.runtime.sessions.replaceEvents(SID, [limitEntry(0, 'RATE_LIMIT', 1_000, 300_000)])
+    expect(notice.getSnapshot()).toBeNull()
+    await b.runtime.sessions.prependEvents(SID, [limitEntry(1, 'RATE_LIMIT', 2_000, 300_000)])
+    expect(notice.getSnapshot()).toBeNull()
   })
 
   it('detaches its subscription when the plugin unloads with a retained binding', async () => {

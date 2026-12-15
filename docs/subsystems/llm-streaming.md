@@ -227,7 +227,7 @@ Process-local `agent/assistant-stream` frames carry live presentation. Durable r
 
 ## `LlmFailure`
 
-Every thrown or in-band final-adapter failure normalizes to one serializable provider-neutral payload. `providerRetryAfterMs` is a validated positive delay requested by the provider, not a retry decision; `ProviderRequestId` is an opaque branded string for diagnostics.
+Every thrown or in-band final-adapter failure normalizes to one serializable provider-neutral payload. `providerRetryAfterMs` is a validated positive delay requested by the provider, not a retry decision; `ProviderRequestId` is an opaque branded string for diagnostics. HTTP adapters read both from response headers with the shared `parseProviderHeaders()`: the DeepSeek transport for every request, and the pi-ai adapter for the APIs that accept its observing fetch ([pi-ai failures](../../packages/llm/llm-pi-ai/README.md#use-this-package)).
 
 ```ts type-equiv
 /** Serializable provider or transport failure facts; policy decides whether they are retryable. */
@@ -1104,6 +1104,36 @@ stream(options: GenerateOptions): AsyncIterable<StreamChunk>
 Types: [FileAttachmentRef](attachment.md)
 
 Source: [`packages/llm/llm/src/index.ts`](../../packages/llm/llm/src/index.ts)
+
+<a id="ctxllmlimitresume--llmlimitresumeservice"></a>
+
+### `ctx.llmLimitResume` — `LlmLimitResumeService`
+
+Host service scheduling resumes and backing the `llmLimitResume` Remote.
+
+```ts cordis-catalog
+/**
+ * Schedule a resume for the Session's latest failed turn, as a click on its
+ * failure row does. Logs `trigger: 'ask'`.
+ * @param request - Session and failed turn.
+ * @returns the new resume, or the one already pending for the turn.
+ * @throws RemoteError `session/not-found` for an unknown Session, or
+ *   `limit-resume/not-eligible` when the turn cannot receive a resume.
+ */
+@Remote('schedule') async schedule(request: LimitResumeScheduleRequest): Promise<LimitResumeScheduleResult>
+
+/**
+ * Cancel a pending resume, as its Cancel button does: delete the task and
+ * log `user-cancel`.
+ * @param request - Session and resume.
+ * @returns whether a pending resume was cancelled; false when it had
+ *   delivered, was cancelled before, or lost its task.
+ * @throws RemoteError `session/not-found` for an unknown Session.
+ */
+@Remote('cancel') async cancel(request: LimitResumeCancelRequest): Promise<LimitResumeCancelResult>
+```
+
+Source: [`packages/llm/llm-limit-resume/src/index.ts`](../../packages/llm/llm-limit-resume/src/index.ts)
 
 <a id="ctxvisionbridge--visionbridge"></a>
 

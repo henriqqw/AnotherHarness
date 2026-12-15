@@ -56,7 +56,8 @@
     "@anotherharness/ah-timeout": "workspace:*",
     "@anotherharness/ah-http-proxy": "workspace:*",
     "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-settings": "workspace:*"
+    "@anotherharness/ah-settings": "workspace:*",
+    "@anotherharness/ah-llm-mock-server": "workspace:*"
   },
   "peerDependenciesMeta": {
     "@anotherharness/cordis-plugin-loader": {

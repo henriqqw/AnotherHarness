@@ -9,6 +9,9 @@ export type ClockTranslate = Translate<'clock.md' | 'clock.ymd'>
 export type RunDurationTranslate =
   Translate<'duration.secondUnit' | 'duration.minuteUnit' | 'duration.hourUnit'>
 
+/** The reset-time share of the conversation dictionary. */
+export type ResetTranslate = Translate<'message.failure.resetsAt'>
+
 /** Refresh interval for whole-second live run clocks. */
 export const LIVE_RUN_CLOCK_INTERVAL_MS = 1000
 
@@ -97,4 +100,43 @@ export function formatMessageClock(time: number, t: ClockTranslate, now: number 
   const params = { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() }
   const md = d.getFullYear() === n.getFullYear() ? t('clock.md', params) : t('clock.ymd', params)
   return `${md} ${clock}`
+}
+
+/**
+ * Provider limit reset time in the active locale, to the minute. A reset on
+ * another local calendar day than `now` also shows the date, and one in
+ * another year the year.
+ * @param resetAt - Unix epoch ms of the reset, on the Host clock.
+ * @param locale - BCP 47 tag of the active locale (`<html lang>`); empty uses the runtime default.
+ * @param now - Reference instant for the day and year cut.
+ * @returns The localized reset time.
+ */
+export function formatResetTime(resetAt: number, locale: string, now: number): string {
+  const at = new Date(resetAt)
+  const reference = new Date(now)
+  const sameYear = at.getFullYear() === reference.getFullYear()
+  const sameDay = sameYear && at.getMonth() === reference.getMonth() && at.getDate() === reference.getDate()
+  return new Intl.DateTimeFormat(locale === '' ? undefined : locale, {
+    ...sameYear ? {} : { year: 'numeric' },
+    ...sameDay ? {} : { month: 'short', day: 'numeric' },
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(at)
+}
+
+/**
+ * Failure copy followed by the provider limit's reset time, when known.
+ * @param copy - Localized failure copy.
+ * @param resetAt - Unix epoch ms of the reset, or undefined when the provider reported no delay.
+ * @param t - Translate seat supplying the `message.failure.resetsAt` template.
+ * @param locale - BCP 47 tag of the active locale.
+ * @param now - Reference instant for the day and year cut.
+ * @returns `copy` alone without a reset time, otherwise the localized sentence naming it.
+ */
+export function withResetTime(
+  copy: string, resetAt: number | undefined, t: ResetTranslate, locale: string, now: number,
+): string {
+  return resetAt === undefined
+    ? copy
+    : t('message.failure.resetsAt', { message: copy, time: formatResetTime(resetAt, locale, now) })
 }

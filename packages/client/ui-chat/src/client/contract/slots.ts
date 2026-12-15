@@ -7,7 +7,7 @@ import type { InboxState } from '@anotherharness/ah-agent/types'
 import type {
   CommandNode, CompactionSummaryNode, ConversationLocationDataStore, ConversationTurnDataMap,
   ConversationGroupData, GroupSnapshot,
-  MessageImageLoader, MessageImagesOwnerProps, RenderEntry, RenderMessageImages, TurnLocation,
+  MessageImageLoader, MessageImagesOwnerProps, RenderEntry, RenderMessageImages, TurnErrorNode, TurnLocation,
 } from '@anotherharness/ah-client-ui-conversation/client'
 import type {
   HostObservable, InjectFace, KeyedSnapshotSelectorHook, PropsLocale, PropsRenderSlots, PropsRuntime,
@@ -61,8 +61,23 @@ export interface AssistantActionOwnerProps {
   messageId: MessageId
 }
 
-/** Stable quota failure codes retained in the Session log; both raise the frame-wide notice. */
-export type QuotaNoticeCode = 'QUOTA' | 'ACCOUNT_QUOTA'
+/** Owner currency of one terminal turn failure offered to its action entries. */
+export interface TurnErrorActionOwnerProps {
+  /** The failure row's node, including the provider limit's `resetAt` when known. */
+  readonly node: TurnErrorNode
+  /** Whether the node's turn is the Session's latest turn. */
+  readonly latest: boolean
+  /**
+   * Format an instant as the row formats its reset time: to the minute in the
+   * `<html lang>` locale, with the date when it falls on another local day.
+   * @param at - Unix epoch ms on the Host clock.
+   * @returns the localized time.
+   */
+  readonly formatTime: (at: number) => string
+}
+
+/** Stable provider limit codes retained in the Session log; each raises the frame-wide notice. */
+export type QuotaNoticeCode = 'QUOTA' | 'ACCOUNT_QUOTA' | 'RATE_LIMIT'
 
 /** The notice on display; `seq` keys remounts so an unretained later notice restarts its transient display. */
 export interface QuotaNoticeState {
@@ -70,6 +85,8 @@ export interface QuotaNoticeState {
   code: QuotaNoticeCode
   /** Per-publication sequence; the host keys its surface by it. */
   seq: number
+  /** Unix epoch ms when the provider limit resets, on the Host clock, when the provider reported a delay. */
+  resetAt?: number
 }
 
 /** Original model-provided reasoning offered to the expanded Body Slot. */
@@ -90,8 +107,10 @@ export interface ReasoningContentInput extends ReasoningBodyOwnerProps {
 export interface QuotaNoticeOwnerProps {
   /** Stable failure code retained in the Session log. */
   code: QuotaNoticeCode
-  /** Provider-neutral notice copy in the active locale. */
+  /** Provider-neutral notice copy in the active locale, followed by the reset time when known. */
   message: string
+  /** Unix epoch ms when the provider limit resets, on the Host clock, when the provider reported a delay. */
+  resetAt?: number
   /** Take the notice down. */
   dismiss: () => void
   /**
@@ -422,6 +441,13 @@ declare module '@anotherharness/ah-client-ui-slots' {
      * that entry. With no entries, the standard action row remains unchanged.
      */
     'conversation.chat.assistant-actions': { kind: 'list'; scope: 'session'; owner: AssistantActionOwnerProps }
+    /**
+     * Ordered actions for one terminal turn failure. Each entry receives the
+     * failure node, whether its turn is the Session's latest, and the row's
+     * reset-time formatter; a fresh `id` adds an action and reusing one
+     * replaces that entry. With no entries, the failure row is unchanged.
+     */
+    'conversation.chat.turn-error-actions': { kind: 'list'; scope: 'session'; owner: TurnErrorActionOwnerProps }
     /**
      * Frame-wide quota notice chain. The Chat-owned host in `shell.overlay`
      * offers the one live notice; the first entry whose selector claims its

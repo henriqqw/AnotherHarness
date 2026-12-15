@@ -1416,7 +1416,7 @@ describe('DeepSeekAdapter against a mock server', () => {
     })
   })
 
-  it('retains status, Retry-After seconds, and provider request id as structured facts', async () => {
+  it('AC-4: retains status, Retry-After seconds, and provider request id as structured facts', async () => {
     const server = await mockServer([{
       kind: 'http-error',
       status: 429,
@@ -1437,7 +1437,7 @@ describe('DeepSeekAdapter against a mock server', () => {
     })
   })
 
-  it('parses a future Retry-After HTTP date and the DeepSeek request-id fallback', async () => {
+  it('AC-4: parses a future Retry-After HTTP date and the DeepSeek request-id fallback', async () => {
     const now = 1_800_000_000_000
     const dateNow = vi.spyOn(Date, 'now').mockReturnValue(now)
     try {
@@ -1467,7 +1467,7 @@ describe('DeepSeekAdapter against a mock server', () => {
     }
   })
 
-  it('omits zero, non-finite, invalid, and past Retry-After values', async () => {
+  it('AC-4: omits zero, non-finite, invalid, and past Retry-After values', async () => {
     const values = [
       '0',
       '9'.repeat(400),
