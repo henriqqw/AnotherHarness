@@ -91,8 +91,9 @@ export const Config: z<Config> = z.object({
 export function apply(ctx: Context, config: Config): void {
   const env = launchEnvironmentOf(ctx)
   ctx.web.registerSearchProvider(new SearXNGSearchProvider({
+    // An empty $SEARXNG_BASE_URL counts as unset, as the base bundle's mount gate treats it.
     baseURL: config.baseURL
-      ?? env.get('SEARXNG_BASE_URL')?.value
+      ?? (env.get('SEARXNG_BASE_URL')?.value || undefined)
       ?? SEARXNG_DEFAULT_BASE_URL,
     categories: config.categories
       ?? env.get('SEARXNG_CATEGORIES')?.value

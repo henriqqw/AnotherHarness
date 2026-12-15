@@ -18,6 +18,7 @@ export interface TerminalLaunch {
   readonly shellPath?: string
 }
 
+/** The terminal controller's remote API as the client reaches it. */
 export type TerminalRemote = ClientRemote['terminal']
 
 /** Product error identifiers translated by the terminal UI. */

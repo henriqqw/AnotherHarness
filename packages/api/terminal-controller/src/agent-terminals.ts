@@ -68,6 +68,7 @@ export class AgentTerminals {
    * @param id - the PTY session.
    * @param signal - stream cancellation; never stops the session.
    * @yields the snapshot, output, and state frames.
+   * @returns the frame stream, which ends when the session ends or `signal` aborts.
    */
   async *follow(terminals: TerminalSessionService, agent: Agent, id: string, signal: AbortSignal): AsyncIterable<TerminalFrame> {
     signal.throwIfAborted()
