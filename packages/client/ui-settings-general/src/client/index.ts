@@ -11,12 +11,13 @@ import type { Context as ClientContext } from '@anotherharness/cordis'
 // Type-only: pulls the ctx.remote merge and its fixed Host facts.
 import type {} from '@anotherharness/ah-api-remotes/client'
 import type { ConnectionHandle } from '@anotherharness/ah-client-connection/client'
-import { resolveSlotLabel } from '@anotherharness/ah-client-ui-slots'
+import { resolveSlotLabel, slotOptionsOf } from '@anotherharness/ah-client-ui-slots'
+import type { HostObservable } from '@anotherharness/ah-client-ui-slots'
 import { closeTopModal } from '@anotherharness/ah-client-ui-primitives'
 // Type-only: the settings slot declarations plus the ctx.configForms Context
 // merge. Cross-plugin collaboration goes through the service, never a value
 // import (client bundle purity gate).
-import type {} from '@anotherharness/ah-client-ui-settings/client'
+import type { SettingsNavGroup, SettingsNavigation } from '@anotherharness/ah-client-ui-settings/client'
 // Type-only: pulls ctx.locale into this program.
 import type {} from '@anotherharness/ah-client-locale/client'
 import type {} from '@anotherharness/ah-client-ui-renderer/client'
@@ -31,19 +32,20 @@ import { DesktopUpdateBadge } from './DesktopUpdateIndicator.tsx'
 import type { DesktopUpdateBridge } from '../types.ts'
 import { DesktopUpdateSource } from './desktop-update-source.ts'
 import { CloseLabel, HeaderContent, TriggerContent } from './chrome.tsx'
-import { GeneralSection } from './GeneralSection.tsx'
+import { GeneralSection, type GeneralSectionInjected } from './GeneralSection.tsx'
 import { CurrentVersionRow } from './CurrentVersionRow.tsx'
 import { DeveloperToolsRow, type DeveloperToolsRowInjected } from './DeveloperToolsRow.tsx'
 import { SettingsDocumentAction } from './SettingsDocumentAction.tsx'
 import type { SettingsDocumentActionInjected } from './SettingsDocumentAction.tsx'
 import { SettingsDocumentStore } from './settings-document-store.ts'
 import { en, zh, type SettingsKey } from './locales.ts'
+import { resolveSearchRows, type SettingsSearchEntry } from './search.ts'
 
 export type {
   CloseLabelProps, HeaderContentProps, TriggerContentProps,
 } from './chrome.tsx'
 export type {
-  GeneralSectionComponentProps,
+  GeneralSectionComponentProps, GeneralSectionInjected,
 } from './GeneralSection.tsx'
 export type { SettingsDocumentActionInjected, SettingsDocumentActionProps } from './SettingsDocumentAction.tsx'
 export type { SettingsDocumentState } from './settings-document-store.ts'
@@ -60,6 +62,19 @@ declare module '@anotherharness/ah-client-ui-slots' {
 /** Dictionary namespace owned by this plugin (shell chrome + General copy). */
 const NS = 'settings'
 
+/** Nav groups a registration may name; anything else is listed under Extensions. */
+const NAV_GROUPS: ReadonlySet<string> = new Set<SettingsNavGroup>(['general', 'ai', 'extensions', 'data'])
+
+/**
+ * Read a registration's nav group. Typed registrants always name one; a
+ * dynamic package's untyped registration may not, and its page is an extension.
+ * @param group - the registered group option.
+ * @returns the group the page is listed under.
+ */
+function navGroupOf(group: unknown): SettingsNavGroup {
+  return typeof group === 'string' && NAV_GROUPS.has(group) ? group as SettingsNavGroup : 'extensions'
+}
+
 /**
  * Required services (cordis fiber inject). The target slots are declared by
  * ui-settings' apply, whose activation order relative to this one is NOT
@@ -73,8 +88,13 @@ export const inject = ['slots', 'locale', 'connection', 'remote', 'remote.settin
  * @param ctx - client root context.
  */
 export function apply(ctx: ClientContext): void {
+  // Copy freshness is framework-owned: components read the standard `t`
+  // seat, and the nav label and search rows are thunks the owner resolves per
+  // read — no locale/change re-registration wiring.
+  const t = ctx.locale.bind(NS)
   ctx.slots.inject('settings.general.item', () => ctx.slots.register({
     name: 'settings.general.item', id: 'developer-tools', order: 15, locale: NS,
+    search: () => [{ anchor: 'developer-tools', label: t('developerTools.title') }],
     inject: (): DeveloperToolsRowInjected => ({
       hooks: { developerTools: ctx.configForms.developerTools.enabled },
       setEnabled: enabled => ctx.configForms.developerTools.setEnabled(enabled),
@@ -83,6 +103,7 @@ export function apply(ctx: ClientContext): void {
   // Version information follows the core preferences.
   ctx.slots.inject('settings.general.item', () => ctx.slots.register({
     name: 'settings.general.item', id: 'current-version', order: 100, locale: NS,
+    search: () => [{ anchor: 'current-version', label: t('general.versionSearch') }],
   }, CurrentVersionRow))
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'ui-settings-general: dictionaries')
   const connection = ctx.get('connection') as ConnectionHandle
@@ -94,10 +115,6 @@ export function apply(ctx: ClientContext): void {
     inject: () => ({ hooks: { desktopUpdate: desktopUpdate.store, connectionState: connection.state } }),
   }, DesktopUpdateBadge))
 
-  // Copy freshness is framework-owned: components read the standard `t`
-  // seat, and the nav label is a thunk the owner resolves per render — no
-  // locale/change re-registration wiring.
-  const t = ctx.locale.bind(NS)
   // The shared ConfigForm mirror updates after document commits and reconnects.
   const documentController = ctx.remote.$host.isLoopback
     ? new SettingsDocumentStore(ctx, ctx.configForms.describe())
@@ -119,10 +136,72 @@ export function apply(ctx: ClientContext): void {
   let rows: readonly SettingsSectionRow[] = []
   let onboardingVersion = -1
   let onboardingSteps: readonly SettingsOnboardingStep[] = []
+  // Attention: the union of the pages' live sources. The snapshot keeps its
+  // reference until the set of flagged ids changes; subscribers follow the
+  // sources of whichever pages are registered now.
+  const attentionSources = (): [string, HostObservable<boolean>][] => ctx.slots.entries('settings.section')
+    .flatMap((entry) => {
+      const source = slotOptionsOf('settings.section', entry).attention
+      /* v8 ignore next -- list-slot registration requires id (SlotCore rejects an entry without one) */
+      return source === undefined ? [] : [[entry.options.id ?? '', source] as [string, HostObservable<boolean>]]
+    })
+  let attentionKey = ''
+  let attentionIds: ReadonlySet<string> = new Set()
+  const attention: HostObservable<ReadonlySet<string>> = {
+    getSnapshot: () => {
+      const ids = attentionSources().filter(([, source]) => source.getSnapshot()).map(([id]) => id)
+      const key = ids.join('\n')
+      if (key !== attentionKey) {
+        attentionKey = key
+        attentionIds = new Set(ids)
+      }
+      return attentionIds
+    },
+    subscribe: (listener) => {
+      let offSources: (() => void)[] = []
+      const bind = (): void => {
+        for (const off of offSources) off()
+        offSources = attentionSources().map(([, source]) => source.subscribe(listener))
+      }
+      bind()
+      const offLedger = ctx.slots.subscribe('settings.section', () => {
+        bind()
+        listener()
+      })
+      return () => {
+        offLedger()
+        for (const off of offSources) off()
+      }
+    },
+  }
+  // The search index, rebuilt per query from both ledgers in the active locale.
+  const searchIndex = (): readonly SettingsSearchEntry[] => {
+    const entries: SettingsSearchEntry[] = []
+    const sections = [...ctx.slots.entries('settings.section')].sort((a, b) => (a.options.order ?? 0) - (b.options.order ?? 0))
+    let generalPage = ''
+    for (const entry of sections) {
+      /* v8 ignore next -- list-slot registration requires id */
+      const section = entry.options.id ?? ''
+      const page = resolveSlotLabel(entry.options.label) ?? section
+      if (section === 'general') generalPage = page
+      entries.push({ section, page, label: page, keywords: [] })
+      for (const row of resolveSearchRows(slotOptionsOf('settings.section', entry).search)) {
+        entries.push({ section, page, anchor: row.anchor, label: row.label, keywords: row.keywords ?? [] })
+      }
+    }
+    for (const entry of ctx.slots.entries('settings.general.item')) {
+      for (const row of resolveSearchRows(slotOptionsOf('settings.general.item', entry).search)) {
+        entries.push({ section: 'general', page: generalPage, anchor: row.anchor, label: row.label, keywords: row.keywords ?? [] })
+      }
+    }
+    return entries
+  }
   const shellInjected = (): SettingsRootInjected => ({
     openDesktopUpdate: () => { desktopUpdate.open() },
     reconnect: () => { connection.reconnect() },
+    searchIndex,
     hooks: {
+      attention,
       shortcuts: ctx.shortcuts.catalog,
       desktopUpdate: desktopUpdate.store,
       connectionState: connection.state,
@@ -139,6 +218,7 @@ export function apply(ctx: ClientContext): void {
                 id: e.options.id ?? '',
                 order: e.options.order ?? 0,
                 label: resolveSlotLabel(e.options.label) ?? '',
+                group: navGroupOf(slotOptionsOf('settings.section', e).group),
               }))
               .sort((a, b) => a.order - b.order)
           }
@@ -172,9 +252,17 @@ export function apply(ctx: ClientContext): void {
       },
     },
   })
+  // Deep links: open Settings on a page, at a row. They wait for the shell
+  // occupant; with no shell mounted there is no Settings to open.
+  let shellActions: ReturnType<ReturnType<typeof createSettingsShellStore>['create']>['actions'] | undefined
+  const navigation: SettingsNavigation = {
+    open: (target) => { shellActions?.navigate({ section: target.section, anchor: target.anchor }) },
+  }
+  ctx.provide('settingsNavigation', navigation)
   ctx.slots.inject('sidebar.settings', () => {
     const shellHandle = createSettingsShellStore()
     const shellInstance = shellHandle.create()
+    shellActions = shellInstance.actions
     const shellStore: typeof shellHandle = { ...shellHandle, create: () => shellInstance }
     const disposeCommand = ctx.shortcuts.register({
       id: 'settings.open' as ShortcutCommandId, label: () => t('shortcut.open'), aliases: ['settings', 'preferences'],
@@ -182,8 +270,10 @@ export function apply(ctx: ClientContext): void {
         'desktop:macos': { code: 'Comma', modifiers: ['primary'] },
         'desktop:windows': { code: 'Comma', modifiers: ['primary'] },
         'desktop:linux': { code: 'Comma', modifiers: ['primary'] },
+        // macOS browsers keep Command+Comma for their own settings.
         'web:macos': { code: 'Comma', modifiers: ['primary', 'alt'] },
-        'web:windows': { code: 'Comma', modifiers: ['primary', 'alt'] },
+        'web:windows': { code: 'Comma', modifiers: ['primary'] },
+        'web:linux': { code: 'Comma', modifiers: ['primary'] },
       },
       regions: ['page', 'editable', 'terminal'], modals: ['settings'],
       resolve: ({ modal }) => {
@@ -210,7 +300,11 @@ export function apply(ctx: ClientContext): void {
       },
       inject: shellInjected,
     }, SettingsRoot)
-    return () => { disposeCommand(); disposeSlot() }
+    return () => {
+      shellActions = undefined
+      disposeCommand()
+      disposeSlot()
+    }
   })
 
   ctx.slots.inject('settings.trigger', () =>
@@ -228,12 +322,29 @@ export function apply(ctx: ClientContext): void {
   }
   ctx.slots.inject('settings.close', () =>
     ctx.slots.register({ name: 'settings.close', locale: NS }, CloseLabel))
+  // General row ids in ledger order, the anchors the General page renders.
+  let itemsVersion = -1
+  let itemIds: readonly string[] = []
+  const generalItems: HostObservable<readonly string[]> = {
+    getSnapshot: () => {
+      const version = ctx.slots.getVersion('settings.general.item')
+      if (version !== itemsVersion) {
+        itemsVersion = version
+        /* v8 ignore next -- list-slot registration requires id */
+        itemIds = ctx.slots.entries('settings.general.item').map(entry => entry.options.id ?? '')
+      }
+      return itemIds
+    },
+    subscribe: listener => ctx.slots.subscribe('settings.general.item', listener),
+  }
   ctx.slots.inject('settings.section', () => ctx.slots.register({
     name: 'settings.section',
     id: 'general',
     order: 0,
+    group: 'general',
     label: () => t('general.nav'),
     locale: NS,
     children: { 'settings.general.item': { kind: 'list', scope: 'root' } },
+    inject: (): GeneralSectionInjected => ({ hooks: { items: generalItems } }),
   }, GeneralSection))
 }

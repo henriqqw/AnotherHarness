@@ -41,6 +41,16 @@ A page that edits a namespace another plugin owns registers through `ctx.configF
 
 A settings surface registers into the slot types this package declares. The shell (`sidebar.settings` occupant, navigation, chrome) lives in ui-settings-general; feature pages register `settings.section` contributions; the Plugins section hosts `settings.plugins.tab` pages; onboarding steps register `settings.onboarding`. Cross-namespace surfaces (schema introspection, the served-namespace directory, `hasDocument`) read the same mirror through `ctx.configForms.describe()`.
 
+### Registering a page
+
+A `settings.section` registration names its nav `group` (`general`, `ai`, `extensions`, or `data`); an unknown group lists under Extensions. Two optional members feed the shell. `attention` is an observable boolean that puts a labeled dot on the nav item while it is true; it is read live, so the page never re-registers to raise or clear it. `search` lists the page's rows as `{ anchor, label, keywords? }`, or as a thunk so labels follow the locale; the shell's search field matches labels and keywords without regard to case or accents. A row marks its element with `data-settings-row="<anchor>"` so a search result or deep link can scroll to it. `settings.general.item` takes the same `search` member for the General page.
+
+The page component receives `close`, plus two optional save-model callbacks. `saved()` shows the Saved toast after an instant write lands. `setUnsaved(true)` tells the shell a multi-field or credential form has unsaved edits: the nav item shows the dot and leaving the page asks first. The UnsavedChangesFooter primitive in ui-primitives reports this for the page.
+
+### Opening Settings from elsewhere
+
+`ctx.settingsNavigation.open({ section, anchor? })` opens Settings on a page and, with an anchor, scrolls to that row and highlights it. The shell waits up to five seconds for the page to render the row. If the current page has unsaved changes, the user confirms before the shell leaves it. With no shell mounted the call does nothing.
+
 ### Observable success and failures
 
 A committed write folds its answer into the shared mirror. Refused writes refresh the latest Host values. Browser validation uses the serialized Config schema; the Host validates complete configuration, including checks that cannot be serialized.

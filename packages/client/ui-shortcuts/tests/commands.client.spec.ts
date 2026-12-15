@@ -35,7 +35,8 @@ describe('assembled shortcut command owners', () => {
     const ownerIds = ['settings.open', 'shortcuts.open', 'sidebar.left.toggle']
     const ownedRows = () => shortcuts.catalog.getSnapshot().filter(row => ownerIds.includes(row.id))
     expect(ownedRows().map(row => row.id).sort()).toEqual(ownerIds)
-    expect(ownedRows().filter(row => row.keys.length > 0).map(row => row.id)).toEqual(['shortcuts.open'])
+    // Settings binds Mod+Comma in Web too (spec client/0004 AC-6); the sidebar toggle stays desktop-only.
+    expect(ownedRows().filter(row => row.keys.length > 0).map(row => row.id).sort()).toEqual(['settings.open', 'shortcuts.open'])
     const conversationIds = ['fixed.send', 'fixed.newline', 'fixed.complementary', 'fixed.slash', 'fixed.mention', 'response.stop']
     const fixedIds = () => shortcuts.fixedCatalog.getSnapshot().map(row => row.id)
     expect(fixedIds()).toEqual(expect.arrayContaining(conversationIds))

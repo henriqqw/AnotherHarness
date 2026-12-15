@@ -75,20 +75,19 @@
   backdrop-filter: var(--dsw-mask-blur);
 }
 
-/* Settings uses a shared 800×800 panel; longer sections scroll
-   inside the options column; the navigation scrolls independently. One height for
-   every section, taken from the viewport rather than the content, because a
-   content-sized panel would resize under the pointer on every nav click.
-   The viewport height leaves 24px of air above and below, widened to the
-   frame's published overlay inset on both sides, so the panel sits centered
-   and clear of the strip. */
+/* Settings uses one panel up to 1100px wide and 85vh tall (spec client/0004);
+   longer sections scroll inside the options column, the single scroll area of
+   a page, and the navigation scrolls independently. One height for every
+   section, taken from the viewport rather than the content, because a
+   content-sized panel would resize under the pointer on every nav click. The
+   height also leaves 24px of air above and below, widened to the frame's
+   published overlay inset, so the panel stays clear of the strip. */
 .panel {
   position: relative;
   z-index: 1;
   display: flex;
-  width: 800px;
-  height: min(800px, calc(100vh - 2 * max(24px, var(--ah-frame-overlay-top, 24px))));
-  max-width: calc(100vw - 48px);
+  width: min(1100px, calc(100vw - 48px));
+  height: min(85vh, calc(100vh - 2 * max(24px, var(--ah-frame-overlay-top, 24px))));
   border-radius: var(--dsw-radius-panel);
   overflow: hidden;
   background: var(--dsw-alias-bg-layer-2);
@@ -128,12 +127,59 @@
   color: var(--dsw-alias-label-primary);
 }
 
-/* Cell stack (figma 501:29961): gap 4. */
+/* The search field above the groups. */
+.search {
+  width: 100%;
+}
+
+/* Cell stack (figma 501:29961): groups of cells, gap 4 inside a group. */
 .navList {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 14px;
+  min-height: 0;
   overflow-y: auto;
+  padding-bottom: 12px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.groupLabel {
+  padding: 0 12px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--dsw-alias-settings-label-secondary);
+}
+
+/* A search result: the row label over the page it lives on. */
+.result {
+  height: auto;
+  min-height: 40px;
+}
+
+.resultText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.resultPage {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-settings-label-secondary);
+}
+
+.noResults {
+  padding: 8px 12px;
+  font-size: var(--dsw-settings-description-size);
+  line-height: 20px;
+  color: var(--dsw-alias-settings-label-secondary);
 }
 
 /* Nav cell (figma .Setting-nav-cell 501:29962): 164x40, r12, pad
@@ -161,19 +207,22 @@
   background: var(--dsw-specific-sidebar-nav-item-hover);
 }
 
-/* Active section: raised ink and the square brand marker at the trailing edge. */
+/* Active section: raised ink on the active-navigation fill. No trailing
+   marker: the dot means attention only, so one shape never means two things. */
 .navCell.active {
   background: var(--dsw-alias-interactive-bg-hover);
   color: var(--dsw-alias-label-primary);
   font-weight: 600;
 }
 
-.navCell.active::after {
-  content: '';
+/* Attention: unsaved changes or a problem the page reports. */
+.dot {
   flex: none;
   width: 6px;
   height: 6px;
-  background: var(--dsw-alias-brand-marker);
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--dsw-alias-state-warn-primary);
 }
 
 .navIcon {
@@ -242,6 +291,72 @@
   min-height: 0;
   padding: 0 24px 24px;
   overflow-y: auto;
+}
+
+/* A row reached through search or a deep link: a brief outline that fades;
+   under reduced motion it stays static until the highlight ends. */
+.options :global([data-settings-highlight]) {
+  border-radius: var(--dsw-radius-md);
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+  outline-offset: 2px;
+  animation: ah-settings-highlight 1600ms ease-out forwards;
+}
+
+@keyframes ah-settings-highlight {
+  from {
+    outline-color: var(--dsw-alias-state-business-primary);
+  }
+
+  to {
+    outline-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .options :global([data-settings-highlight]) {
+    animation: none;
+  }
+}
+
+/* Below 900px the panel fills the viewport and the nav collapses into one
+   scrolling row above the content. */
+@media (max-width: 899px) {
+  .overlay {
+    align-items: stretch;
+  }
+
+  .panel {
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+  }
+
+  .nav {
+    width: auto;
+    gap: 10px;
+    padding: 14px 12px 0;
+  }
+
+  .navList {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+  }
+
+  .group {
+    flex-direction: row;
+    flex: none;
+  }
+
+  .groupLabel {
+    display: none;
+  }
+
+  .content {
+    min-height: 0;
+  }
 }
 
 /* Visually-hidden text seat (close button accessible name from slot content). */

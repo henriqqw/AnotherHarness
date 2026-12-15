@@ -106,6 +106,7 @@ export function isWebBindingAllowed(binding: NormalizedBinding, platform: Shortc
   }
   return [
     { code: 'Slash', modifiers: ['primary'] as const },
+    { code: 'Comma', modifiers: ['primary'] as const },
     { code: 'Comma', modifiers: ['primary', 'shift'] as const },
     { code: 'Period', modifiers: ['primary', 'shift'] as const },
   ].some(candidate => bindingKey(binding) === bindingKey(normalizeBinding(candidate, platform)))

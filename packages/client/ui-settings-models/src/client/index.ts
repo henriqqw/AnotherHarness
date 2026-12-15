@@ -137,6 +137,7 @@ export function apply(ctx: ClientContext): void {
 
   ctx.slots.inject('settings.section', () => ctx.slots.register({
     name: 'settings.section',
+    group: 'ai',
     id: 'models',
     order: 10,
     label: () => t('nav'),

@@ -82,6 +82,8 @@ describe('preference document validation and conflict resolution', () => {
     for (const code of ['KeyN', 'KeyP', 'KeyW', 'KeyR', 'KeyO', 'KeyJ']) expect(check(code, ['primary'], 'web')).toBe('unsupported-browser')
     for (const code of ['Comma', 'Period']) expect(check(code, ['primary', 'shift'], 'web')).toBeNull()
     expect(check('Slash', ['primary'], 'web')).toBeNull()
+    // AC-6 of spec client/0004: Settings opens with Ctrl+, in Linux browsers.
+    expect(check('Comma', ['primary'], 'web')).toBeNull()
     expect(check('F4', ['alt'], 'desktop')).toBe('reserved')
     expect(check('KeyL', ['meta', 'control'], 'desktop')).toBe('reserved')
   })

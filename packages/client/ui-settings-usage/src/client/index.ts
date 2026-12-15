@@ -59,6 +59,7 @@ export function apply(ctx: ClientContext): void {
   }, 'ui-settings-usage: pushed invalidations')
   ctx.slots.inject('settings.section', () => ctx.slots.register({
     name: 'settings.section',
+    group: 'data',
     id: 'usage',
     order: 30,
     label: () => t('nav'),

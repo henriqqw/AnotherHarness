@@ -1,172 +1,18 @@
 // @vitest-environment jsdom
 import type { ShortcutCatalogEntry, ShortcutCommandId } from '@anotherharness/ah-client-shortcuts/client'
-import type { GlobalStandardProps } from '@anotherharness/ah-client-ui-slots'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { useEffect, useState } from 'react'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { createSettingsShellStore } from '../src/client/shell-store.ts'
-import { bindSnapshotSelector, makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import type { SessionListState } from '@anotherharness/ah-api-session-controller/client'
-import { SessionId } from '@anotherharness/ah-session/types'
 import type { SettingsRootComponentProps } from '../src/client/shell-contract.ts'
-import { SettingsRoot } from '../src/client/SettingsRoot.tsx'
 import { en, zh } from '../src/client/locales.ts'
-import type { DesktopUpdateView } from '../src/types.ts'
 import { Modal } from '@anotherharness/ah-client-ui-primitives'
-
-// Every fixture carries the resource hook the resources plugin merges into GlobalStandardProps.
-const useResource = (() => ({ status: 'none' as const, value: undefined, failure: undefined, reload: () => {} })) as GlobalStandardProps['useResource']
-const usePanelInfo: GlobalStandardProps['usePanelInfo'] = selector => selector({ activePanelId: null })
+import { mount, openPanel } from './settings-root-fixture.tsx'
 
 afterEach(() => {
   cleanup()
   vi.useRealTimers()
 })
-
-type Row = { id: string; order: number; label: string }
-type Step = { id: string; order: number }
-
-/** Slot-content stand-ins: the shell renders whatever the seats contribute. */
-const SEAT_CONTENT: Record<string, string> = {
-  'settings.trigger': 'Settings',
-  'settings.header': 'Settings Title',
-  'settings.action': 'Open configuration file',
-  'settings.close': 'Close',
-}
-
-type AttentionSnapshot = Parameters<Parameters<SettingsRootComponentProps['useSessionStatus']>[0]>[0]
-type ConnectionSnapshot = Parameters<Parameters<SettingsRootComponentProps['useConnectionState']>[0]>[0]
-const noAttention: AttentionSnapshot = new Map()
-const useSessionStatus: SettingsRootComponentProps['useSessionStatus'] = selector => selector(noAttention)
-
-function mount({
-  shortcuts = [],
-  wide = true,
-  dictionary = en,
-  connectionState = 'connected',
-  desktopUpdate = { failed: false, opening: false },
-  onboardingActive = true,
-  mainView = true,
-  rows = [
-    { id: 'general', order: 0, label: 'General' },
-    { id: 'models', order: 10, label: 'Models' },
-    { id: 'agent-presets', order: 20, label: 'Agent presets' },
-  ],
-  steps = [
-    { id: 'welcome', order: -100 },
-    { id: 'credential', order: 0 },
-  ],
-}: {
-  shortcuts?: readonly ShortcutCatalogEntry[]
-  wide?: boolean
-  dictionary?: typeof en | typeof zh
-  connectionState?: ConnectionSnapshot
-  desktopUpdate?: DesktopUpdateView
-  onboardingActive?: boolean
-  mainView?: boolean
-  rows?: Row[]
-  steps?: Step[]
-} = {}) {
-  // Mutable row source standing in for the bound useSections hook; bump()
-  // plays a ledger change through the same observable contract.
-  let current = rows
-  let currentConnectionState = connectionState
-  const listeners = new Set<() => void>()
-  const connectionListeners = new Set<() => void>()
-  const reconnect = vi.fn()
-  const renderSlot = vi.fn(
-    ((key: string, _owner: unknown, opts?: { only?: string; fallback?: import('react').ReactNode }) => {
-      if (key === 'settings.section') return <div data-testid={`section-${opts?.only ?? 'all'}`} />
-      return SEAT_CONTENT[key] ?? opts?.fallback
-    }) as SettingsRootComponentProps['renderSlot'],
-  )
-  const activeId = SessionId('active-session')
-  const sessions: SessionListState = {
-    ids: [activeId],
-    byId: {
-      [activeId]: {
-        id: activeId,
-        displayTitle: 'Active',
-        blank: onboardingActive,
-        running: false,
-        retainedBy: mainView ? { mainView: 1 } : {},
-        updatedAt: 0,
-      },
-    },
-    phase: 'ready', projectionsBySession: {},
-  }
-  const unusedHook = (() => { throw new Error('unused by SettingsRoot') }) as never
-  const shell = createSettingsShellStore().create()
-  const props: SettingsRootComponentProps = {
-    useStore: bindSnapshotSelector(shell), actions: shell.actions,
-    useShortcuts: select => select(shortcuts),
-    useSessions: select => select(sessions),
-    useSessionStatus,
-    usePanelInfo, useSessionRetainInfo: () => undefined, useResource,
-    useWorkspaces: unusedHook,
-    wide,
-    reconnect,
-    openDesktopUpdate: () => {},
-    useDesktopUpdate: select => select(desktopUpdate),
-    t: makeTranslate(dictionary),
-    useConnectionState: (select) => {
-      const [, force] = useState(0)
-      useEffect(() => {
-        const listener = () => { force(n => n + 1) }
-        connectionListeners.add(listener)
-        return () => { connectionListeners.delete(listener) }
-      }, [])
-      return select(currentConnectionState)
-    },
-    useOnboardingSteps: select => select(steps),
-    useSections: (select) => {
-      const [, force] = useState(0)
-      useEffect(() => {
-        const listener = () => { force(n => n + 1) }
-        listeners.add(listener)
-        return () => { listeners.delete(listener) }
-      }, [])
-      return select(current)
-    },
-    renderSlot,
-  }
-  const view = render(<SettingsRoot {...props} />)
-  const bump = (next: Row[]) => {
-    act(() => {
-      current = next
-      for (const fn of [...listeners]) fn()
-    })
-  }
-  const setConnectionState = (next: typeof currentConnectionState) => {
-    act(() => {
-      currentConnectionState = next
-      for (const fn of [...connectionListeners]) fn()
-    })
-  }
-  const setDesktopUpdate = (next: DesktopUpdateView) => {
-    desktopUpdate = next
-    view.rerender(<SettingsRoot {...props} />)
-  }
-  const setShortcuts = (next: readonly ShortcutCatalogEntry[]) => {
-    shortcuts = next
-    view.rerender(<SettingsRoot {...props} />)
-  }
-  /** Turn the mounted Session blank, which is what makes an onboarding step appear. */
-  const setOnboardingActive = (next: boolean) => {
-    const session = sessions.byId[activeId]
-    if (session === undefined) throw new Error('expected the mounted Session')
-    act(() => { sessions.byId[activeId] = { ...session, blank: next } })
-    view.rerender(<SettingsRoot {...props} />)
-  }
-  return { view, renderSlot, bump, listeners, reconnect, setConnectionState, setDesktopUpdate, setShortcuts, setOnboardingActive }
-}
-
-function openPanel() {
-  const trigger = screen.getByRole('button', { name: 'Settings' })
-  trigger.focus()
-  fireEvent.click(trigger)
-  return trigger
-}
 
 describe('SettingsRoot trigger', () => {
   it('shows installation instead of expected backend reconnection and restores connection feedback after failure', () => {
@@ -527,4 +373,206 @@ it('passes current Settings key labels to the launcher and removes them when unb
 
   setShortcuts([{ ...row, keys: [], aria: undefined, binding: null, modified: true }])
   expect(launcher()).not.toHaveProperty('settingsShortcut')
+})
+
+/** A section stand-in that drives the shell's save model through its owner share. */
+function savingSection(owner: Parameters<SettingsRootComponentProps['renderSlot']>[1], only: string | undefined) {
+  const share = owner as { saved?: () => void; setUnsaved?: (unsaved: boolean) => void; close: () => void }
+  return (
+    <div data-testid={`section-${only ?? 'all'}`}>
+      <button type="button" onClick={() => { share.saved?.() }}>write</button>
+      <button type="button" onClick={() => { share.setUnsaved?.(true) }}>edit</button>
+      <button type="button" onClick={() => { share.setUnsaved?.(false) }}>revert</button>
+      <div data-settings-row={`${only ?? 'all'}-row`}><span>row</span></div>
+    </div>
+  )
+}
+
+const shellCss = readFileSync(resolve('packages/client/ui-settings-general/src/client/SettingsRoot.module.css'), 'utf8')
+
+describe('Settings redesign shell (spec client/0004)', () => {
+  it('AC-1 sizes the dialog at most 1100px by 85vh and fills the viewport below 900px', () => {
+    const panel = /\n\.panel \{([^}]*)\}/.exec(shellCss)![1]!
+    expect(panel).toContain('width: min(1100px, calc(100vw - 48px))')
+    expect(panel).toContain('height: min(85vh,')
+    const narrow = shellCss.slice(shellCss.indexOf('@media (max-width: 899px)'))
+    expect(narrow).toMatch(/\.panel \{[^}]*flex-direction: column;[^}]*width: 100vw;[^}]*height: 100vh;/)
+    expect(narrow).toMatch(/\.navList \{[^}]*flex-direction: row;/)
+  })
+
+  it('AC-2 groups the nav as General, AI, Extensions, and Data with Account first, each item with its icon', () => {
+    mount({
+      rows: [
+        { id: 'account', order: -10, label: 'Account' },
+        { id: 'general', order: 0, label: 'General' },
+        { id: 'models', order: 10, label: 'Models' },
+        { id: 'plugins', order: 15, label: 'Built-in plugins' },
+        { id: 'agent-presets', order: 20, label: 'Agent presets' },
+        { id: 'skills', order: 25, label: 'Skills' },
+        { id: 'usage', order: 30, label: 'Usage' },
+      ],
+    })
+    openPanel()
+    const groups = screen.getAllByRole('group').map(group => [
+      group.getAttribute('aria-labelledby') === null ? '' : document.getElementById(group.getAttribute('aria-labelledby')!)!.textContent,
+      [...group.querySelectorAll('button')].map(button => button.textContent),
+    ])
+    expect(groups).toEqual([
+      ['General', ['Account', 'General']],
+      ['AI', ['Models', 'Agent presets', 'Skills']],
+      ['Extensions', ['Built-in plugins']],
+      ['Data', ['Usage']],
+    ])
+    for (const button of screen.getAllByRole('group').flatMap(group => [...group.querySelectorAll('button')])) {
+      expect(button.querySelector('svg')).not.toBeNull()
+    }
+    const active = screen.getByRole('button', { name: 'Account' })
+    expect(active.getAttribute('aria-current')).toBe('true')
+    expect(active.querySelector('[data-settings-attention]')).toBeNull()
+    expect(shellCss).not.toContain('.navCell.active::after')
+  })
+
+  it('AC-3 shows an attention dot with an accessible label only where a page reports a problem', () => {
+    const f = mount()
+    openPanel()
+    expect(document.querySelectorAll('[data-settings-attention]')).toHaveLength(0)
+    f.setAttention(new Set(['models']))
+    const dot = screen.getByRole('button', { name: /Models/ }).querySelector('[data-settings-attention]')
+    expect(dot?.getAttribute('aria-label')).toBe('Needs attention')
+    expect(document.querySelectorAll('[data-settings-attention]')).toHaveLength(1)
+    f.setAttention(new Set())
+    expect(document.querySelectorAll('[data-settings-attention]')).toHaveLength(0)
+  })
+
+  it('AC-3 AC-9 marks a page with unsaved changes and asks before leaving it', () => {
+    mount({ section: savingSection })
+    openPanel()
+    fireEvent.click(screen.getByRole('button', { name: 'edit' }))
+    expect(screen.getByRole('button', { name: /^General/ }).querySelector('[data-settings-attention]')).not.toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /^Models/ }))
+    expect(screen.getByRole('dialog', { name: 'Discard unsaved changes?' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Keep editing' }))
+    expect(screen.getByTestId('section-general')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Keep editing' }))
+    expect(screen.getByRole('dialog', { name: 'Settings Title' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /^Models/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Discard changes' }))
+    expect(screen.getByTestId('section-models')).toBeTruthy()
+    expect(document.querySelectorAll('[data-settings-attention]')).toHaveLength(0)
+  })
+
+  it('AC-9 ignores a late revert from a page already left', () => {
+    let general: ((unsaved: boolean) => void) | undefined
+    mount({
+      section: (owner, only) => {
+        if (only === 'general') general = (owner as { setUnsaved?: (unsaved: boolean) => void }).setUnsaved
+        return savingSection(owner, only)
+      },
+    })
+    openPanel()
+    fireEvent.click(screen.getByRole('button', { name: /^Models/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'edit' }))
+    act(() => { general?.(false) })
+    expect(screen.getByRole('button', { name: /^Models/ }).querySelector('[data-settings-attention]')).not.toBeNull()
+  })
+
+  it('AC-9 keeps the page when the leave dialog is dismissed', () => {
+    mount({ section: savingSection })
+    openPanel()
+    fireEvent.click(screen.getByRole('button', { name: 'edit' }))
+    fireEvent.click(screen.getByRole('button', { name: /^Models/ }))
+    const leave = screen.getByRole('dialog', { name: 'Discard unsaved changes?' })
+    fireEvent.click(leave.querySelector('button[aria-label="Close"]')!)
+    expect(screen.queryByRole('dialog', { name: 'Discard unsaved changes?' })).toBeNull()
+    expect(screen.getByTestId('section-general')).toBeTruthy()
+  })
+
+  it('AC-9 leaves freely once the page reverts its changes, and closing asks while they stand', () => {
+    mount({ section: savingSection })
+    openPanel()
+    fireEvent.click(screen.getByRole('button', { name: 'edit' }))
+    fireEvent.click(screen.getByRole('button', { name: 'revert' }))
+    fireEvent.click(screen.getByRole('button', { name: /^Models/ }))
+    expect(screen.queryByRole('dialog', { name: 'Discard unsaved changes?' })).toBeNull()
+    expect(screen.getByTestId('section-models')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'edit' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Discard changes' }))
+    expect(screen.queryByRole('dialog', { name: 'Settings Title' })).toBeNull()
+  })
+
+  it('AC-8 shows the Saved toast when a page confirms an instant write', () => {
+    vi.useFakeTimers()
+    mount({ section: savingSection })
+    openPanel()
+    fireEvent.click(screen.getByRole('button', { name: 'write' }))
+    expect(screen.getByRole('alert').textContent).toContain('Saved')
+    fireEvent.click(screen.getByRole('button', { name: 'write' }))
+    expect(screen.getAllByRole('alert')).toHaveLength(1)
+    act(() => { vi.advanceTimersByTime(4_000) })
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
+
+  it('keeps a click on the active item from re-running navigation', () => {
+    mount({ section: savingSection })
+    openPanel()
+    fireEvent.click(screen.getByRole('button', { name: 'edit' }))
+    fireEvent.click(screen.getByRole('button', { name: /^General/ }))
+    expect(screen.queryByRole('dialog', { name: 'Discard unsaved changes?' })).toBeNull()
+  })
+
+  it('lists a row registered without a known group under Extensions', () => {
+    mount({ rows: [{ id: 'general', order: 0, label: 'General' }, { id: 'contributed', order: 50, label: 'Contributed' }] })
+    openPanel()
+    expect(screen.getAllByRole('group').map(group => group.textContent)).toEqual(['GeneralGeneral', 'ExtensionsContributed'])
+  })
+})
+
+describe('Settings deep links (spec client/0004)', () => {
+  it('AC-5 opens the requested page and scrolls its anchored card into view, waiting for the page to render it', async () => {
+    const scrolled: Element[] = []
+    Element.prototype.scrollIntoView = function scrollIntoView(this: Element) { scrolled.push(this) }
+    const f = mount()
+    act(() => { f.shell.actions.navigate({ section: 'models', anchor: 'provider:openai' }) })
+    const page = screen.getByTestId('section-models')
+    expect(scrolled).toHaveLength(0)
+    await act(async () => {
+      page.append(document.createElement('span'))
+      await Promise.resolve()
+    })
+    expect(scrolled).toHaveLength(0)
+    // A box-less anchor with nothing inside scrolls itself.
+    const card = document.createElement('div')
+    card.style.display = 'contents'
+    card.setAttribute('data-settings-row', 'provider:openai')
+    await act(async () => {
+      page.append(card)
+      await Promise.resolve()
+    })
+    expect(scrolled).toEqual([card])
+    expect(card.hasAttribute('data-settings-highlight')).toBe(true)
+    expect(f.shell.getSnapshot().anchor).toBeUndefined()
+  })
+
+  it('AC-5 stops waiting for a row the page never renders', () => {
+    vi.useFakeTimers()
+    const f = mount()
+    act(() => { f.shell.actions.navigate({ section: 'models', anchor: 'provider:missing' }) })
+    expect(f.shell.getSnapshot().anchor).toBe('provider:missing')
+    act(() => { vi.advanceTimersByTime(5_000) })
+    expect(f.shell.getSnapshot().anchor).toBeUndefined()
+  })
+
+  it('AC-5 AC-9 asks before a deep link leaves a page with unsaved changes', () => {
+    const f = mount({ section: savingSection })
+    openPanel()
+    fireEvent.click(screen.getByRole('button', { name: 'edit' }))
+    act(() => { f.shell.actions.navigate({ section: 'general', anchor: 'general-row' }) })
+    expect(screen.queryByRole('dialog', { name: 'Discard unsaved changes?' })).toBeNull()
+    act(() => { f.shell.actions.navigate({ section: 'models' }) })
+    expect(screen.getByRole('dialog', { name: 'Discard unsaved changes?' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Discard changes' }))
+    expect(screen.getByTestId('section-models')).toBeTruthy()
+  })
 })

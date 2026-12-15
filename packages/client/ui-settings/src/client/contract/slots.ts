@@ -10,6 +10,7 @@
  */
 
 import type {} from '@anotherharness/ah-client-ui-slots'
+import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
 
 declare module '@anotherharness/ah-client-ui-slots' {
   interface SlotMap {
@@ -45,16 +46,16 @@ declare module '@anotherharness/ah-client-ui-slots' {
     'settings.close': { kind: 'single'; scope: 'root'; owner: SettingsHeaderOwnerProps }
     /**
      * One settings page per list entry. Registrant options carry the nav
-     * identity: `id` (section key, drives `only` filtering), `order` (nav
-     * position), `label` (registrant-localized display text — the registrant
-     * re-registers with fresh text on locale change, so the shell never
-     * subscribes locale state; the ledger bump doubles as the shell's
-     * re-render trigger). Sections render inside the panel content column.
-     * (`settings.general.item`, declared by ui-settings-general's General
-     * entry, is typed in the locale package — the common dependency of every
-     * item registrant; the shell neither declares nor renders it.)
+     * identity: `id` (section key, drives `only` filtering), `order` (position
+     * inside its nav group), `label` (registrant-localized display text; a
+     * thunk is re-read on every projection, so it follows the active locale
+     * without re-registering), and the {@link SettingsSectionOptions}: the nav
+     * `group`, an optional `attention` source, and the `search` rows the
+     * Settings search finds on the page. Sections render inside the panel
+     * content column; the page's General rows register into
+     * `settings.general.item`, which the General entry declares.
      */
-    'settings.section': { kind: 'list'; scope: 'root'; owner: SettingsSectionOwnerProps }
+    'settings.section': { kind: 'list'; scope: 'root'; owner: SettingsSectionOwnerProps; options: SettingsSectionOptions }
     /**
      * One page inside the Plugins settings section. The section owner renders
      * localized entry labels as tabs and mounts each contribution inside its
@@ -80,22 +81,76 @@ declare module '@anotherharness/ah-client-ui-slots' {
      * single setting that needs no page of its own (a whole page is
      * `settings.section`), contributed by the feature plugin that owns the
      * preference (locale → Language, ui-theme → Appearance, ui-conversation →
-     * Composer Enter). Options: `id` (row key), `order` (row position). The
-     * section column only stacks rows, so a row draws its own internals,
-     * including its label: nothing projects a `label` here and the owner passes
-     * no props at all — copy, current value, and the write path are all yours,
-     * through your own inject face and `host.call`. Declared at runtime by
-     * ui-settings-general's General entry; the type lives here with every other
-     * settings slot type, because this package is the settings domain's base
-     * layer and every registrant already depends on it for `ctx.configForms`.
+     * Composer Enter). Options: `id` (row key and the row's search anchor),
+     * `order` (row position), and the {@link SettingsGeneralItemOptions}
+     * `search` rows. The section column only stacks rows, so a row draws its
+     * own internals, including its label: nothing projects a `label` here.
+     * The owner passes only the shell's `saved` callback; copy, current value,
+     * and the write path are all yours, through your own inject face and
+     * `host.call`. Declared at runtime by ui-settings-general's General entry;
+     * the type lives here with every other settings slot type, because this
+     * package is the settings domain's base layer and every registrant already
+     * depends on it for `ctx.configForms`.
      */
-    'settings.general.item': { kind: 'list'; scope: 'root'; owner: SettingsGeneralItemOwnerProps }
+    'settings.general.item': {
+      kind: 'list'
+      scope: 'root'
+      owner: SettingsGeneralItemOwnerProps
+      options: SettingsGeneralItemOptions
+    }
   }
 }
-/** Owner share of a General preference row (the section supplies nothing). */
+/** Nav group a settings page is listed under, in display order. */
+export type SettingsNavGroup = 'general' | 'ai' | 'extensions' | 'data'
+
+/**
+ * One row the Settings search finds. The registrant localizes it; the page
+ * renders `data-settings-row="<anchor>"` on the row's element so a chosen
+ * result can scroll to it.
+ */
+export interface SettingsSearchRow {
+  /** Row anchor, unique within its page (provider cards use `provider:<route>`, combos `combo:<id>`). */
+  anchor: string
+  /** Localized row label, as the page shows it. */
+  label: string
+  /** Localized extra terms that also find the row. */
+  keywords?: readonly string[]
+}
+
+/**
+ * Search rows, or a thunk the shell re-reads each time it builds the index,
+ * so localized rows follow the active locale without re-registering.
+ */
+export type SettingsSearchRows = readonly SettingsSearchRow[] | (() => readonly SettingsSearchRow[])
+
+/** Slot-specific registration options of a `settings.section` page. */
+export interface SettingsSectionOptions {
+  /** Nav group the page is listed under. */
+  group: SettingsNavGroup
+  /**
+   * Whether the page reports a problem, such as a provider whose last check
+   * failed authentication. While it reads true the page's nav item shows the
+   * attention dot. A live source rather than a flag, so a change never
+   * re-registers, and so never remounts, the open page.
+   */
+  attention?: ObservableSnapshot<boolean>
+  /** Rows on this page the Settings search finds, beside the page's own label. */
+  search?: SettingsSearchRows
+}
+
+/** Slot-specific registration options of a General preference row. */
+export interface SettingsGeneralItemOptions {
+  /** Rows the Settings search finds; their anchors name the row's `id`, which the General page renders as the row's anchor. */
+  search?: SettingsSearchRows
+}
+
+/** Owner share of a General preference row. */
 export interface SettingsGeneralItemOwnerProps {
-  /** Marker field: item owner props are intentionally empty. */
-  children?: never
+  /**
+   * Show the shell's "Saved" confirmation after an instant-apply write
+   * succeeded. Absent where the row renders outside Settings.
+   */
+  saved?: () => void
 }
 
 /** Owner share of a Plugins tab (the section supplies nothing). */
@@ -119,13 +174,26 @@ export interface SettingsHeaderOwnerProps {
 /**
  * Owner share of a settings section entry. The shell owns modal visibility
  * and navigation; a section's data arrives through its own inject faces and
- * stores. `close` is the one shell affordance a section receives, for flows
- * that leave settings altogether (starting a session from a section) — the
- * onboarding coordinator's `openSection`/`complete` precedent, inverted.
+ * stores. `close` serves flows that leave settings altogether (starting a
+ * session from a section) — the onboarding coordinator's
+ * `openSection`/`complete` precedent, inverted. `saved` and `setUnsaved` are
+ * the shared save model: instant-apply controls confirm a write with the
+ * shell's "Saved" toast, and a form with a sticky Discard/Save footer reports
+ * its unsaved state so the shell can mark the page and ask before leaving it.
+ * Both are absent where a page renders outside Settings.
  */
 export interface SettingsSectionOwnerProps {
   /** Close the settings panel (the shell owns the open state). */
   close: () => void
+  /** Show the shell's "Saved" confirmation after an instant-apply write succeeded. */
+  saved?: () => void
+  /**
+   * Report whether the page holds unsaved changes. While true the page's nav
+   * item shows the attention dot, and leaving the page, closing Settings, or
+   * following a search result or deep link first asks whether to discard them.
+   * @param unsaved - whether the page's form differs from the stored values.
+   */
+  setUnsaved?: (unsaved: boolean) => void
 }
 
 /** Owner share of the currently active settings-backed onboarding step. */

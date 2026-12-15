@@ -1,25 +1,36 @@
 /**
  * Settings shell root: the sidebar-foot trigger row plus the centered modal
- * panel (figma 2552:26025, 760x500) with the section nav rail. The shell is
- * a pure composition face — slot-owned text (trigger label, panel title,
- * close label, sections) arrives from registrants through slots; accessible
- * names resolve from localized content (trigger: shell locale; dialog:
- * aria-labelledby the title node; close: visually-hidden slot text). Modal
- * open state and the active section id belong to the declared owner store;
- * the onboarding coordinator mounts exactly one ordered registrant while the
- * sessions-derived empty-Hero fact is active. Visible dialog chrome belongs
- * to the step, so a mounted-but-deciding step paints nothing here.
+ * panel with the grouped section nav, its search field, and the page column.
+ * The shell is a pure composition face — slot-owned text (trigger label,
+ * panel title, close label, sections) arrives from registrants through slots;
+ * accessible names resolve from localized content (trigger: shell locale;
+ * dialog: aria-labelledby the title node; close: visually-hidden slot text).
+ * Modal open state, the active section id, and pending deep links belong to
+ * the declared owner store; the onboarding coordinator mounts exactly one
+ * ordered registrant while the sessions-derived empty-Hero fact is active.
+ * Visible dialog chrome belongs to the step, so a mounted-but-deciding step
+ * paints nothing here.
+ *
+ * The shell also owns the shared save model: the "Saved" toast an
+ * instant-apply control asks for, and the unsaved-changes guard a form with a
+ * Discard/Save footer reports into, which marks the page and asks before any
+ * navigation leaves it.
  */
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import clsx from 'clsx'
 import {
-  ConnectionIndicator, Tooltip, useModalLayer,
+  Button, ConnectionIndicator, EmptyState, Input, Modal, Toast, Tooltip, useModalLayer,
   IconAgentPresetOutlineMedium, IconArchiveOutlineMedium, IconCloseOutlineRegular, IconDataOutlineMedium,
-  IconPersonalizationOutlineMedium, IconSettingsOutlineMedium, IconUserOutlineMedium,
+  IconGaugeOutlineMedium, IconPersonalizationOutlineMedium, IconSearchOutlineRegular, IconSettingsOutlineMedium,
+  IconSkillOutlineMedium, IconUserOutlineMedium,
 } from '@anotherharness/ah-client-ui-primitives'
 import type { ConnectionIndicatorState } from '@anotherharness/ah-client-ui-primitives'
+import type { SettingsNavGroup } from '@anotherharness/ah-client-ui-settings/client'
 import type { SettingsRootComponentProps, SettingsSectionRow } from './shell-contract.ts'
+import { searchSettings, type SettingsSearchEntry } from './search.ts'
+import type { SettingsShellRequest } from './shell-store.ts'
 import css from './SettingsRoot.module.css'
 import { DesktopUpdateIndicator } from './DesktopUpdateIndicator.tsx'
 
@@ -28,37 +39,155 @@ const RECOVERY_CONFIRMATION_MS = 2_000
 /** Minimum visible time for the connecting pill; shorter attempts read as flicker. */
 const CONNECTING_MIN_VISIBLE_MS = 800
 
+/** How long a row reached through search or a deep link stays highlighted. */
+const HIGHLIGHT_MS = 1_600
+
+/** How long a deep link waits for its page to render the anchored row. */
+const ANCHOR_WAIT_MS = 5_000
+
+/** Nav groups in display order. */
+const NAV_GROUPS: readonly SettingsNavGroup[] = ['general', 'ai', 'extensions', 'data']
+
 /** Nav glyph by section id; unknown ids fall back to the settings gear. */
 function navIcon(id: string) {
   if (id === 'account') return <IconUserOutlineMedium className={css.navIcon} size={16} />
   if (id === 'models') return <IconDataOutlineMedium className={css.navIcon} size={16} />
   if (id === 'agent-presets') return <IconAgentPresetOutlineMedium className={css.navIcon} size={16} />
+  if (id === 'skills') return <IconSkillOutlineMedium className={css.navIcon} size={16} />
   if (id === 'plugins') return <IconPersonalizationOutlineMedium className={css.navIcon} size={16} />
+  if (id === 'usage') return <IconGaugeOutlineMedium className={css.navIcon} size={16} />
   if (id === 'archived-sessions') return <IconArchiveOutlineMedium className={css.navIcon} size={16} />
   return <IconSettingsOutlineMedium className={css.navIcon} size={16} />
 }
 
+/**
+ * Find a page's anchored row and the element to scroll: a row whose anchor
+ * sits on a box-less wrapper (`display: contents`) scrolls its first child.
+ */
+function anchoredRow(root: HTMLElement, anchor: string): Element | undefined {
+  const row = [...root.querySelectorAll('[data-settings-row]')].find(node => node.getAttribute('data-settings-row') === anchor)
+  if (row === undefined) return undefined
+  return getComputedStyle(row).display === 'contents' ? row.firstElementChild ?? row : row
+}
+
 type PanelProps = {
   rows: readonly SettingsSectionRow[]
+  attention: ReadonlySet<string>
+  searchIndex: () => readonly SettingsSearchEntry[]
   renderSlot: SettingsRootComponentProps['renderSlot']
+  t: SettingsRootComponentProps['t']
   activeId: string | undefined
-  onSelect: (id: string) => void
+  anchor: string | undefined
+  request: SettingsShellRequest | undefined
+  actions: SettingsRootComponentProps['actions']
   onClose: () => void
 }
 
 /**
  * Body-portaled modal layer: full-viewport mask + centered panel. Close paths: the
  * header button, a mask click, and document-level Escape (mounted only while
- * open, so the listener lifetime is the panel's).
+ * open, so the listener lifetime is the panel's). Every path that leaves the
+ * active page asks first while that page reports unsaved changes.
  */
-function SettingsPanel({ rows, renderSlot, activeId, onSelect, onClose }: PanelProps) {
+function SettingsPanel({ rows, attention, searchIndex, renderSlot, t, activeId, anchor, request, actions, onClose }: PanelProps) {
   // Entries can unmount underneath the requested id, so the render-time
   // projection falls back to the first row when the id is gone.
   const active = rows.find(r => r.id === activeId)?.id ?? rows[0]?.id
   const titleId = useId()
+  const groupId = useId()
+  const [query, setQuery] = useState('')
+  const [unsavedId, setUnsavedId] = useState<string | undefined>()
+  const [leaving, setLeaving] = useState<(() => void) | undefined>()
+  const [savedShow, setSavedShow] = useState(0)
+  const options = useRef<HTMLDivElement>(null)
+  const highlightTimers = useRef(new Set<number>())
+
+  /** Run a navigation now, or after the user agrees to discard unsaved changes. */
+  const guard = (go: () => void): void => {
+    if (unsavedId === undefined) go()
+    else setLeaving(() => go)
+  }
+  const guardRef = useRef(guard)
+  guardRef.current = guard
+  const requestClose = (): void => { guard(onClose) }
 
   const panel = useRef<HTMLDivElement>(null)
-  useModalLayer(panel, true, onClose)
+  useModalLayer(panel, true, requestClose)
+
+  // Deep links arrive through the store; a link to another page asks first
+  // while the open page holds unsaved changes.
+  useEffect(() => {
+    if (request === undefined) return
+    actions.consumeRequest()
+    if (request.section === active) actions.show(request)
+    else guardRef.current(() => { actions.show(request) })
+  }, [request, active, actions])
+
+  // Scroll the anchored row into view and highlight it, waiting for a page
+  // that renders its rows after mount.
+  useEffect(() => {
+    const root = options.current
+    if (anchor === undefined || root === null) return
+    const reveal = (): boolean => {
+      const row = anchoredRow(root, anchor)
+      if (row === undefined) return false
+      row.scrollIntoView({ block: 'center' })
+      row.setAttribute('data-settings-highlight', '')
+      const timer = window.setTimeout(() => {
+        row.removeAttribute('data-settings-highlight')
+        highlightTimers.current.delete(timer)
+      }, HIGHLIGHT_MS)
+      highlightTimers.current.add(timer)
+      actions.clearAnchor()
+      return true
+    }
+    if (reveal()) return
+    const observer = new MutationObserver(() => { if (reveal()) observer.disconnect() })
+    observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-settings-row'] })
+    const giveUp = window.setTimeout(() => { actions.clearAnchor() }, ANCHOR_WAIT_MS)
+    return () => {
+      observer.disconnect()
+      window.clearTimeout(giveUp)
+    }
+  }, [anchor, active, actions])
+  useEffect(() => {
+    const timers = highlightTimers.current
+    return () => { for (const timer of timers) window.clearTimeout(timer) }
+  }, [])
+
+  const setUnsaved = useCallback((unsaved: boolean) => {
+    setUnsavedId(current => unsaved ? active : current === active ? undefined : current)
+  }, [active])
+  const saved = useCallback(() => { setSavedShow(count => count + 1) }, [])
+  const results = useMemo(() => searchSettings(searchIndex(), query), [searchIndex, query])
+  const searching = query.trim() !== ''
+
+  const select = (id: string): void => {
+    if (id !== active) guard(() => { actions.select(id) })
+  }
+  const choose = (entry: SettingsSearchEntry): void => {
+    guard(() => {
+      actions.show({ section: entry.section, anchor: entry.anchor })
+      setQuery('')
+    })
+  }
+
+  const cell = (row: SettingsSectionRow): ReactNode => (
+    <button
+      key={row.id}
+      type="button"
+      className={clsx(css.navCell, row.id === active && css.active)}
+      aria-current={row.id === active ? 'true' : undefined}
+      data-modal-autofocus={row.id === active ? '' : undefined}
+      onClick={() => { select(row.id) }}
+    >
+      {navIcon(row.id)}
+      <span className={css.navLabel}>{row.label}</span>
+      {(attention.has(row.id) || unsavedId === row.id) && (
+        <span className={css.dot} role="img" aria-label={t('nav.attention')} data-settings-attention="" />
+      )}
+    </button>
+  )
 
   // Portalled beside #root like the Modal primitive: a covering surface mounted
   // inside the root would precede the columns' chrome in document order, so a
@@ -66,40 +195,91 @@ function SettingsPanel({ rows, renderSlot, activeId, onSelect, onClose }: PanelP
   // Beside the root, base.css's `body > :not(#root)` rule subtracts it instead.
   return createPortal((
     <div className={css.overlay} role="presentation">
-      <div className={css.mask} aria-hidden="true" onClick={onClose} />
+      <div className={css.mask} aria-hidden="true" onClick={requestClose} />
       <div ref={panel} tabIndex={-1} data-shortcut-modal="settings" className={css.panel} role="dialog" aria-modal="true" aria-labelledby={titleId}>
         <nav className={css.nav}>
           <div className={css.navTitle} id={titleId} tabIndex={-1}
             data-modal-autofocus={active === undefined ? '' : undefined}>{renderSlot('settings.header', {})}</div>
+          <Input
+            className={css.search}
+            type="search"
+            icon={<IconSearchOutlineRegular size={16} />}
+            aria-label={t('search.label')}
+            placeholder={t('search.placeholder')}
+            value={query}
+            onChange={(event) => { setQuery(event.target.value) }}
+          />
           <div className={css.navList}>
-            {rows.map(row => (
-              <button
-                key={row.id}
-                type="button"
-                className={clsx(css.navCell, row.id === active && css.active)}
-                aria-current={row.id === active ? 'true' : undefined}
-                data-modal-autofocus={row.id === active ? '' : undefined}
-                onClick={() => { onSelect(row.id) }}
-              >
-                {navIcon(row.id)}
-                <span className={css.navLabel}>{row.label}</span>
-              </button>
-            ))}
+            {searching
+              ? results.length === 0
+                ? <EmptyState title={t('search.empty')} />
+                : (
+                  <div className={css.group} role="group" aria-label={t('search.label')}>
+                    {results.map(entry => (
+                      <button
+                        key={`${entry.section}|${entry.anchor ?? ''}|${entry.label}`}
+                        type="button"
+                        className={clsx(css.navCell, css.result)}
+                        onClick={() => { choose(entry) }}
+                      >
+                        {navIcon(entry.section)}
+                        <span className={css.resultText}>
+                          <span className={css.navLabel}>{entry.label}</span>
+                          {entry.anchor !== undefined && <span className={css.resultPage}>{entry.page}</span>}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )
+              : NAV_GROUPS.map((group) => {
+                const members = rows.filter(row => row.group === group)
+                if (members.length === 0) return null
+                return (
+                  <div key={group} className={css.group} role="group" aria-labelledby={`${groupId}-${group}`}>
+                    <div id={`${groupId}-${group}`} className={css.groupLabel}>{t(`nav.group.${group}`)}</div>
+                    {members.map(cell)}
+                  </div>
+                )
+              })}
           </div>
         </nav>
         <div className={css.content}>
           <div className={css.header}>
             <div className={css.actions}>{renderSlot('settings.action', {})}</div>
-            <button type="button" className={css.close} onClick={onClose}>
+            <button type="button" className={css.close} onClick={requestClose}>
               <IconCloseOutlineRegular size={14} />
               <span className={css.hiddenLabel}>{renderSlot('settings.close', {})}</span>
             </button>
           </div>
-          <div className={css.options}>
-            {active !== undefined && renderSlot('settings.section', { close: onClose }, { only: active })}
+          <div className={css.options} ref={options}>
+            {active !== undefined && renderSlot('settings.section', { close: requestClose, saved, setUnsaved }, { only: active })}
           </div>
         </div>
       </div>
+      {savedShow > 0 && <Toast key={savedShow} text={t('saved')} tone="success" onDone={() => { setSavedShow(0) }} />}
+      <Modal
+        open={leaving !== undefined}
+        title={t('leave.title')}
+        description={t('leave.description')}
+        closeLabel={t('close')}
+        onClose={() => { setLeaving(undefined) }}
+        footer={(
+          <>
+            <Button variant="outline" data-modal-autofocus="" onClick={() => { setLeaving(undefined) }}>{t('leave.keep')}</Button>
+            <Button
+              variant="primary"
+              onClick={() => {
+                const go = leaving
+                setLeaving(undefined)
+                setUnsavedId(undefined)
+                go?.()
+              }}
+            >
+              {t('leave.discard')}
+            </Button>
+          </>
+        )}
+      />
     </div>
   ), document.body)
 }
@@ -111,10 +291,10 @@ function SettingsPanel({ rows, renderSlot, activeId, onSelect, onClose }: PanelP
  */
 export function SettingsRoot(props: SettingsRootComponentProps) {
   const {
-    wide, reconnect, useConnectionState, useSections, useOnboardingSteps, useSessions, renderSlot, t,
-    useDesktopUpdate, openDesktopUpdate, useStore, actions, useShortcuts,
+    wide, reconnect, useConnectionState, useSections, useAttention, useOnboardingSteps, useSessions, renderSlot, t,
+    useDesktopUpdate, openDesktopUpdate, useStore, actions, useShortcuts, searchIndex,
   } = props
-  const { open, activeId } = useStore(state => state)
+  const { open, activeId, anchor, request } = useStore(state => state)
   const shortcut = useShortcuts(rows => rows.find(row => row.id === 'settings.open'))
   const { close, openSection } = actions
   const [requestedOnboarding, setRequestedOnboarding] = useState<string | undefined>()
@@ -127,6 +307,7 @@ export function SettingsRoot(props: SettingsRootComponentProps) {
   // freshly localized text on locale change, and the trigger/header/close
   // seats re-render through their own outlets' subscriptions.
   const rows = useSections(s => s)
+  const attention = useAttention(s => s)
   const desktopUpdate = useDesktopUpdate(state => state)
   const connectionState = useConnectionState(state => state)
   const previousConnectionState = useRef(connectionState)
@@ -246,9 +427,14 @@ export function SettingsRoot(props: SettingsRootComponentProps) {
       {open && (
         <SettingsPanel
           rows={rows}
+          attention={attention}
+          searchIndex={searchIndex}
           renderSlot={renderSlot}
+          t={t}
           activeId={activeId}
-          onSelect={actions.select}
+          anchor={anchor}
+          request={request}
+          actions={actions}
           onClose={close}
         />
       )}

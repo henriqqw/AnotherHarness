@@ -14,17 +14,20 @@ import type {
 // into every program that sees this contract.
 import type {} from '@anotherharness/ah-client-ui-sidebar/client'
 // Type-only: pulls the settings slot declarations the shell renders into.
-import type {} from '@anotherharness/ah-client-ui-settings/client'
+import type { SettingsNavGroup } from '@anotherharness/ah-client-ui-settings/client'
 import type { PropsStore } from '@anotherharness/ah-client-store'
 import type { createSettingsShellStore } from './shell-store.ts'
 import type { ShortcutCatalogEntry } from '@anotherharness/ah-client-shortcuts/client'
 import type { DesktopUpdateView } from '../types.ts'
+import type { SettingsSearchEntry } from './search.ts'
 
 /** One nav row projected from a settings.section registration's options. */
 export interface SettingsSectionRow {
   id: string
   order: number
   label: string
+  /** Nav group; a registration without a known group is listed under Extensions. */
+  group: SettingsNavGroup
 }
 
 /** One ordered onboarding step projected from a slot registration. */
@@ -43,6 +46,8 @@ export type SettingsRootInjected = {
   openDesktopUpdate: () => void
   /** Request a fresh logical generation and physical WebSocket immediately. */
   reconnect: () => void
+  /** Build the search index from the section and General-row ledgers, in the active locale. */
+  searchIndex: () => readonly SettingsSearchEntry[]
   hooks: {
     /** Effective command presentation, shared with the reference. */
     shortcuts: HostObservable<readonly ShortcutCatalogEntry[]>
@@ -52,6 +57,8 @@ export type SettingsRootInjected = {
     connectionState: HostObservable<ConnectionState | undefined>
     /** settings.section ledger projected into ordered nav rows. */
     sections: HostObservable<readonly SettingsSectionRow[]>
+    /** Ids of the pages whose attention source reads true. */
+    attention: HostObservable<ReadonlySet<string>>
     /** settings.onboarding ledger projected into coordinator order. */
     onboardingSteps: HostObservable<readonly SettingsOnboardingStep[]>
   }

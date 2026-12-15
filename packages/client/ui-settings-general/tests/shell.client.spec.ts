@@ -95,8 +95,8 @@ describe('ui-settings-general shell', () => {
     // No order and no label: both projection defaults apply, and order 0 sorts among the product rows.
     c.ctx.slots.register({ name: 'settings.section', id: 'a' } as never, () => null)
     const rows = sections.getSnapshot()
-    expect(rows.at(-1)).toEqual({ id: 'z', order: 1_000, label: 'Z' })
-    expect(rows.find(row => row.id === 'a')).toEqual({ id: 'a', order: 0, label: '' })
+    expect(rows.at(-1)).toEqual({ id: 'z', order: 1_000, label: 'Z', group: 'extensions' })
+    expect(rows.find(row => row.id === 'a')).toEqual({ id: 'a', order: 0, label: '', group: 'extensions' })
     expect(rows.map(row => row.order)).toEqual([...rows.map(row => row.order)].sort((x, y) => x - y))
     // Snapshot identity is stable until the ledger moves (uSES contract).
     expect(sections.getSnapshot()).toBe(rows)

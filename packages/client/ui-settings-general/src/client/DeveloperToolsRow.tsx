@@ -12,11 +12,12 @@ export interface DeveloperToolsRowInjected {
 }
 
 /**
- * Render the developer-tool toggle.
+ * Render the developer-tool toggle. A change writes at once and confirms
+ * with the shell's Saved toast; there is no footer.
  * @param props - accepted preference, writer and localized copy.
  * @returns the General Settings row.
  */
-export function DeveloperToolsRow({ useDeveloperTools, setEnabled, t }:
+export function DeveloperToolsRow({ useDeveloperTools, setEnabled, saved, t }:
   PropsRuntime<'settings.general.item'> & PropsLocale<'settings'> & InjectFace<DeveloperToolsRowInjected>) {
   const enabled = useDeveloperTools(value => value)
   const [busy, setBusy] = useState(false)
@@ -31,7 +32,8 @@ export function DeveloperToolsRow({ useDeveloperTools, setEnabled, t }:
       onChange={(next) => {
         setFailed(false)
         setBusy(true)
-        void setEnabled(next).catch(() => { setFailed(true) }).finally(() => { setBusy(false) })
+        // Instant apply: one write, then the shell's Saved confirmation.
+        void setEnabled(next).then(() => { saved?.() }, () => { setFailed(true) }).finally(() => { setBusy(false) })
       }} />
   </div>
 }
