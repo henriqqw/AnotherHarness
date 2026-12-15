@@ -75,26 +75,14 @@ export interface Config {
 /** Plain values a profile may give each Config field. */
 export type ConfigInput = { [K in keyof Config]?: Config[K] extends Volatile<infer T> ? T : never }
 
-function uniqueRoutes(chain: readonly FallbackChainEntry[]): FallbackChainEntry[] {
-  const seen = new Set<string>()
-  for (const entry of chain) {
-    const key = routeKey(entry)
-    if (seen.has(key)) {
-      throw new z.ValidationError(`repeats route ${entry.provider}/${entry.model}`, { path: ['chain'] })
-    }
-    seen.add(key)
-  }
-  return [...chain]
-}
-
-function uniqueCodes(codes: string[]): string[] {
-  if (new Set(codes).size !== codes.length) throw new z.ValidationError('must not repeat a code', { path: ['codes'] })
-  return codes
-}
-
 const durationSchema = z.number().step(1).min(1).max(Number.MAX_SAFE_INTEGER)
 
-/** Runtime schema for {@link Config}; single-field rules refuse a live edit before persistence. */
+/**
+ * Runtime schema for {@link Config}; single-field rules refuse a live edit before persistence.
+ * The settings describe sends each transform callback to the browser as source text, and the
+ * browser's configuration form runs it outside this module, so a callback uses only built-ins
+ * and spells the {@link routeKey} format inline.
+ */
 export const Config: z<ConfigInput, Config> = z.object({
   chain: z.transform(
     z.array(z.object({
@@ -103,11 +91,22 @@ export const Config: z<ConfigInput, Config> = z.object({
       reasoningEffort: z.string().min(1),
     })),
     // `required()` refuses null provider and model values before this callback runs.
-    chain => uniqueRoutes(chain as FallbackChainEntry[]),
+    (chain) => {
+      const routes = chain as FallbackChainEntry[]
+      const seen = new Set<string>()
+      for (const entry of routes) {
+        const key = JSON.stringify([entry.provider, entry.model])
+        if (seen.has(key)) throw new TypeError(`$.chain repeats route ${entry.provider}/${entry.model}`)
+        seen.add(key)
+      }
+      return [...routes]
+    },
     true,
   ).default([]).volatile(),
-  codes: z.transform(z.array(z.string().min(1)).min(1), uniqueCodes, true)
-    .default([...DEFAULT_FALLBACK_CODES]).volatile(),
+  codes: z.transform(z.array(z.string().min(1)).min(1), (codes) => {
+    if (new Set(codes).size !== codes.length) throw new TypeError('$.codes must not repeat a code')
+    return codes
+  }, true).default([...DEFAULT_FALLBACK_CODES]).volatile(),
   defaultCooldownMs: durationSchema.default(DEFAULT_COOLDOWN_MS).volatile(),
   maxCooldownMs: durationSchema.default(DEFAULT_MAX_COOLDOWN_MS).volatile(),
   returnToPrimary: z.boolean().default(true).volatile(),
