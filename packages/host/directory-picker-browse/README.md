@@ -25,11 +25,19 @@ Users who cannot reach an OS chooser still pick a workspace directory through `a
 <a id="use-this-package"></a>
 ## Use this package
 
-Compose this backend when a workspace directory must be chosen without an OS chooser — remote browsers, SSH-forwarded sessions, or unattended hosts. The workspace flow drives `directoryPicker/list` and `directoryPicker/createDirectory`; both primitives answer from the host filesystem.
+Compose this backend when a workspace directory must be chosen without an OS chooser — remote browsers, SSH-forwarded sessions, or unattended hosts. The workspace flow drives `directoryPicker/list`, `directoryPicker/places`, and `directoryPicker/createDirectory`; all three answer from the host filesystem.
 
 ### Listing a directory
 
 `list(path?)` returns one directory level: name-sorted child directories with their absolute paths, a `hidden` flag (dot-prefixed on POSIX), a `home` anchor, and `crumbs` — the root-to-target ancestor chain where every crumb is a jump target and the root is labeled by its full path. An absent path lists the host account's home directory. One call returns at most `maxEntries` rows (config, default 1,000 — the bound GitHub's web UI applies to directory listings), and a cut level reports `truncated: true` so the client can say the level is incomplete. Symlinks to directories are followed; broken and cyclic links are skipped.
+
+`list` first translates the typed forms the host can reach: on Windows, `/mnt/<letter>/…` becomes the drive path and any other POSIX path opens in the default WSL distribution as `\\wsl.localhost\<distro>\…`; inside WSL, `C:\…` becomes its automount path and `\\wsl.localhost\<this distro>\…` becomes `/…`. A form the host cannot reach (another distribution from inside WSL, a Windows path on macOS or Linux, a POSIX path on a Windows host without WSL) fails as `directory-unreachable` with a `reason`. A level that does not answer within `listTimeoutMs` fails the same way with reason `timeout`.
+
+### Discovering places
+
+`places()` lists the roots the dialog's sidebar offers, with the host kind (`windows`, `wsl`, `macos`, `linux`). Windows: home, Desktop, Documents, and Downloads (Win32 known folders), every drive letter (`GetLogicalDrives`/`GetDriveTypeW`), and each WSL distribution from `wsl.exe -l`, the default first, a stopped one marked `stopped`, Docker Desktop's utility distributions left out. WSL: home and its XDG folders, the Windows drives from `/proc/mounts`, and the current distribution's root. macOS: home, `/`, and `/Volumes/*`. Linux: home, `/`, and the mounts under `/media/<user>`, `/run/media/<user>`, and `/mnt`.
+
+Discovery stays local and never starts anything: local drives get a `stat` probe under `probeTimeoutMs` (a dead one is `unavailable`), while network drives, mounted volumes, and distribution file systems are listed `unchecked` without being touched. Each step degrades to fewer places on failure or timeout. `discoverPlaces: false` answers the home directory only and runs no command or probe.
 
 ### Creating a directory
 
@@ -37,13 +45,16 @@ Compose this backend when a workspace directory must be chosen without an OS cho
 
 ### Observable failures
 
-Both primitives refuse a path that is not fully qualified — relative forms, and on Windows the rooted drive-less forms (`\foo`, `/foo`) and incomplete UNC prefixes that `isAbsolute` accepts — with `directory-unreadable` or `directory-create-failed`, instead of resolving it under the host process working directory. Creation of an existing child answers `directory-exists`. A caller's `AbortSignal` stops an in-flight scan, so a disconnect or timeout does not leave the scan outliving the caller.
+Both primitives refuse a path that is not fully qualified — relative forms, and on Windows the rooted drive-less forms (`\foo`, `/foo`) and incomplete UNC prefixes that `isAbsolute` accepts — with `directory-unreadable` or `directory-create-failed`, instead of resolving it under the host process working directory. Creation of an existing child answers `directory-exists`. A path the host cannot reach, or a listing past `listTimeoutMs`, answers `directory-unreachable` with its `reason`. A caller's `AbortSignal` stops an in-flight scan, so a disconnect or timeout does not leave the scan outliving the caller.
 
 ### Configuration
 
 | Field | Default | Meaning |
 |---|---|---|
 | `maxEntries` | `1,000` | Complete-result bound of one listing level; hidden rows count toward it |
+| `discoverPlaces` | `true` | Whether `places` discovers drives, volumes, and distributions; `false` answers home only |
+| `probeTimeoutMs` | `3,000` | Bound on each discovery step (a `wsl.exe` command, a drive probe); at least 100 |
+| `listTimeoutMs` | `15,000` | Bound on one listing before it fails as unreachable; at least 1,000 |
 
 The generated [configuration catalog](../../../docs/config-catalog.md#anotherharnessah-host-directory-picker-browse) is the exhaustive source for every accepted field and its JSDoc.
 
@@ -71,7 +82,12 @@ Every filesystem await races the caller's signal (`raceAbort`), so a stalled net
 
 | File | Role |
 |---|---|
-| [`src/index.ts`](src/index.ts) | `BrowseDirectoryPicker` service: listing, creation, bounded window, error mapping |
+| [`src/index.ts`](src/index.ts) | `BrowseDirectoryPicker` service: listing, creation, bounded window, error mapping, listing timeout |
+| [`src/host-path.ts`](src/host-path.ts) | Pure translation of typed path forms per host kind |
+| [`src/places.ts`](src/places.ts) | Host classification and bounded per-host root discovery over injected operations |
+| [`src/wsl.ts`](src/wsl.ts) | Parsers for `wsl.exe` lists, `/proc/mounts` drvfs entries, and the `/etc/wsl.conf` automount root |
+| [`src/win32-places.ts`](src/win32-places.ts) | Lazily loaded koffi reads of drive types and known folders |
+| [`src/discovery-deps.ts`](src/discovery-deps.ts) | The real filesystem, command, and Win32 operations discovery runs |
 
 </details>
 
@@ -107,7 +123,8 @@ None; this package neither assembles nor sends a provider request.
 These limits define where the browse interaction is incomplete or intentionally unscoped. They are current package constraints, not a task backlog.
 
 - **Windows hidden attribute is not read** — Node dirents do not expose `FILE_ATTRIBUTE_HIDDEN`, so `hidden` means dot-prefixed on every platform until a native probe is worth its cost.
-- **No drive-root enumeration** — on Windows the ancestry stops at the drive root; crossing drives waits for the browser UI's path-entry affordance rather than an enumeration primitive here.
+- **One distribution from inside WSL** — a WSL host reaches only its own distribution and the Windows drives; other distributions need the Windows host.
+- **Removable media are probed** — a removable or optical drive gets the same bounded `stat` as a fixed one, so an empty card reader shows `unavailable`.
 - **Whole-filesystem scope** — there is no per-deployment browse-root restriction; `workspace.create` accepts arbitrary paths, so a root here would be UX scoping rather than a security boundary.
 
 <a id="dev-note"></a>

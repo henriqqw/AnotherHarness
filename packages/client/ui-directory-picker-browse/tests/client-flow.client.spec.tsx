@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 import { Context } from '@anotherharness/cordis'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import type { DirectoryListing } from '@anotherharness/ah-api-remotes/client'
+import type { DirectoryListing, DirectoryPlaces, WorkspaceView } from '@anotherharness/ah-api-remotes/client'
 import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
 import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
 import { usePinnedBrowserLanguages } from '@anotherharness/ah-client-test-runtime'
 import type { DirectoryFlowOwnerProps } from '@anotherharness/ah-client-ui-workspace/client'
 import { apply, inject } from '../src/client/index.ts'
-import { BrowseDirectoryFlow } from '../src/client/flow.ts'
+import { BrowseDirectoryFlow, recentWorkspaces } from '../src/client/flow.ts'
 import { apply as nodeApply } from '../src/index.ts'
 
 // The service reads its initial locale from the browser; these specs assert
@@ -16,6 +16,8 @@ import { apply as nodeApply } from '../src/index.ts'
 usePinnedBrowserLanguages('zh-CN')
 
 afterEach(cleanup)
+// jsdom has no scrollIntoView; the list calls it on the selected row.
+beforeEach(() => { Element.prototype.scrollIntoView = vi.fn() })
 
 const HOLES = ['conversation.hero.workspace.directoryFlow', 'sidebar.workspaces.directoryFlow'] as const
 
@@ -28,19 +30,31 @@ const homeListing: DirectoryListing = {
   truncated: false,
 }
 
+const PLACES: DirectoryPlaces = { host: 'linux', places: [{ kind: 'home', name: '', path: HOME, status: 'ready' }] }
+
+function workspace(path: string, title: string, updatedAt: string): WorkspaceView {
+  return { workspaceId: path as never, path, title, sessionIds: [], createdAt: updatedAt, updatedAt }
+}
+
+/** The global selector hook over a fixed workspace list. */
+function workspacesHook(items: readonly WorkspaceView[]) {
+  return <S,>(selector: (state: { items: readonly WorkspaceView[] }) => S): S => selector({ items })
+}
+
 async function bench() {
   const ctx = new Context()
   await ctx.plugin(SlotRegistry).await()
   ctx.provide('locale', new LocaleRuntime(ctx))
   const listDirectory = vi.fn(async (): Promise<DirectoryListing> => homeListing)
   const createDirectory = vi.fn(async (path: string, name: string) => `${path}/${name}`)
-  ctx.provide('uiWorkspace', { listDirectory, createDirectory } as never)
+  const listPlaces = vi.fn(async (): Promise<DirectoryPlaces> => PLACES)
+  ctx.provide('uiWorkspace', { listDirectory, createDirectory, listPlaces } as never)
   const slots = ctx.get('slots') as SlotRegistry
   const declare = () => slots.register({
     name: 'root',
     children: Object.fromEntries(HOLES.map(name => [name, { kind: 'single', scope: 'root' }])),
   } as never, () => null)
-  return { ctx, slots, listDirectory, createDirectory, declare }
+  return { ctx, slots, listDirectory, createDirectory, listPlaces, declare }
 }
 
 function owner(overrides: Partial<DirectoryFlowOwnerProps> = {}): DirectoryFlowOwnerProps {
@@ -171,6 +185,7 @@ describe('directory-picker-browse client half', () => {
     expect(injected.t('browser.title')).toBe('选择工作区目录')
     expect(injected.t('browser.newFolder')).toBe('新建文件夹')
     expect(injected.t('browser.showHidden')).toBe('显示隐藏文件')
+    expect(injected.t('browser.group.recent')).toBe('最近的工作区')
   })
 
   it('drives the injected browse calls through the hole entry', async () => {
@@ -180,12 +195,18 @@ describe('directory-picker-browse client half', () => {
     const entry = b.slots.entries(HOLES[1])[0]!
     const injected = (entry.inject as () => {
       listDirectory: (path?: string) => Promise<DirectoryListing>
+      listPlaces: () => Promise<DirectoryPlaces>
       createDirectory: (path: string, name: string) => Promise<string>
+      memory: { last: string | undefined }
     })()
     await expect(injected.listDirectory()).resolves.toBe(homeListing)
+    await expect(injected.listPlaces()).resolves.toBe(PLACES)
     await expect(injected.createDirectory(HOME, 'fresh')).resolves.toBe(`${HOME}/fresh`)
     expect(b.listDirectory).toHaveBeenCalledOnce()
     expect(b.createDirectory).toHaveBeenCalledWith(HOME, 'fresh')
+    // Both holes share one page-lifetime location.
+    const other = (b.slots.entries(HOLES[0])[0]!.inject as () => { memory: object })()
+    expect(other.memory).toBe(injected.memory)
   })
 
   it('adapts the owner conversation onto the dialog: confirm picks, dismissal cancels', async () => {
@@ -196,7 +217,10 @@ describe('directory-picker-browse client half', () => {
       <BrowseDirectoryFlow
         {...props}
         listDirectory={listDirectory}
+        listPlaces={vi.fn(async () => PLACES)}
         createDirectory={vi.fn(async () => '')}
+        memory={{ last: undefined }}
+        useWorkspaces={workspacesHook([])}
         t={t}
       />,
     )
@@ -215,11 +239,40 @@ describe('directory-picker-browse client half', () => {
       <BrowseDirectoryFlow
         {...owner({ open: false })}
         listDirectory={vi.fn(async () => homeListing)}
+        listPlaces={vi.fn(async () => PLACES)}
         createDirectory={vi.fn(async () => '')}
+        memory={{ last: undefined }}
+        useWorkspaces={workspacesHook([])}
         t={key => key}
       />,
     )
     expect(view.container.innerHTML).toBe('')
+  })
+})
+
+describe('recent workspaces', () => {
+  it('AC-9: orders workspaces newest first and feeds the sidebar the five newest', async () => {
+    const items = [
+      workspace('/w/a', 'Alpha', '2026-01-01T00:00:00Z'),
+      workspace('/w/c', 'Gamma', '2026-03-01T00:00:00Z'),
+      workspace('/w/b', 'Beta', '2026-02-01T00:00:00Z'),
+    ]
+    expect(recentWorkspaces(items).map(entry => entry.title)).toEqual(['Gamma', 'Beta', 'Alpha'])
+    const many = Array.from({ length: 7 }, (_, index) => workspace(`/w/${index}`, `W${index}`, `2026-01-0${index + 1}T00:00:00Z`))
+    render(
+      <BrowseDirectoryFlow
+        {...owner()}
+        listDirectory={vi.fn(async () => homeListing)}
+        listPlaces={vi.fn(async () => PLACES)}
+        createDirectory={vi.fn(async () => '')}
+        memory={{ last: undefined }}
+        useWorkspaces={workspacesHook(many)}
+        t={key => key}
+      />,
+    )
+    await waitFor(() => { expect(screen.getByRole('button', { name: 'W6' })).toBeTruthy() })
+    expect(screen.queryByRole('button', { name: 'W1' })).toBeNull()
+    expect(screen.getAllByRole('button', { name: /^W\d$/u })).toHaveLength(5)
   })
 })
 

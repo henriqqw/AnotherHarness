@@ -28,6 +28,15 @@ const BROWSE_STUB: DirectoryPickerCapability = {
     if (path === '/denied') {
       throw new DirectoryPickerError('directory-unreadable', '/denied', 'cannot list /denied')
     }
+    if (path === '/slow') {
+      throw new DirectoryPickerError('directory-unreachable', '/slow', 'no answer', 'timeout')
+    }
+    if (path === 'C:\\x') {
+      throw new DirectoryPickerError('directory-unreachable', 'C:\\x', 'cannot reach', 'windows-path')
+    }
+    if (path === '/bare') {
+      throw new DirectoryPickerError('directory-unreachable', '/bare', 'no reason given')
+    }
     const target = path ?? '/home/user'
     return {
       path: target,
@@ -45,6 +54,7 @@ const BROWSE_STUB: DirectoryPickerCapability = {
     if (name === 'gone') throw 'the volume vanished'
     return `${path}/${name}`
   },
+  places: async () => ({ host: 'linux', places: [{ kind: 'home', name: '', path: '/home/user', status: 'ready' }] }),
 }
 
 async function harness(capability: DirectoryPickerCapability = NATIVE_STUB) {
@@ -129,6 +139,7 @@ describe('directoryPicker browse Remotes', () => {
     const picker = await harness({
       kind: 'browse',
       list: (path, signal) => BROWSE_STUB.list(path, signal),
+      places: async () => ({ host: 'linux', places: [] }),
       createDirectory,
     })
 
@@ -149,6 +160,9 @@ describe('directoryPicker browse Remotes', () => {
       list: (_path, signal) => new Promise((_resolve, reject) => {
         signal?.addEventListener('abort', () => { reject(new Error('scan aborted')) }, { once: true })
       }),
+      places: signal => new Promise((_resolve, reject) => {
+        signal?.addEventListener('abort', () => { reject(new Error('discovery aborted')) }, { once: true })
+      }),
       createDirectory: async () => '/never',
     })
     const abort = new AbortController()
@@ -157,11 +171,41 @@ describe('directoryPicker browse Remotes', () => {
     expect((await pending).code).toBe('gateway/cancelled')
   })
 
+  it('AC-8: serves discovered places and reports an aborted discovery as cancelled', async () => {
+    const picker = await harness(BROWSE_STUB)
+    expect(await picker.places(new AbortController().signal)).toEqual({
+      host: 'linux', places: [{ kind: 'home', name: '', path: '/home/user', status: 'ready' }],
+    })
+    const stalled = await harness({
+      ...BROWSE_STUB,
+      places: signal => new Promise((_resolve, reject) => {
+        signal?.addEventListener('abort', () => { reject(new Error('discovery aborted')) }, { once: true })
+      }),
+    })
+    const abort = new AbortController()
+    const pending = refused(stalled.places(abort.signal))
+    abort.abort()
+    expect((await pending).code).toBe('gateway/cancelled')
+  })
+
+  it('AC-7: maps an unreachable listing to directory-picker/unreachable with its reason', async () => {
+    const picker = await harness(BROWSE_STUB)
+    const signal = new AbortController().signal
+    expect(await refused(picker.list('/slow', signal)))
+      .toMatchObject({ code: 'directory-picker/unreachable', details: { path: '/slow', reason: 'timeout' } })
+    expect(await refused(picker.list('C:\\x', signal)))
+      .toMatchObject({ code: 'directory-picker/unreachable', details: { path: 'C:\\x', reason: 'windows-path' } })
+    expect(await refused(picker.list('/bare', signal)))
+      .toMatchObject({ code: 'directory-picker/unreachable', details: { path: '/bare', reason: 'timeout' } })
+  })
+
   it('refuses the browse verbs under a native composition', async () => {
     const picker = await harness()
     expect(await refused(picker.list(undefined, new AbortController().signal)))
       .toMatchObject({ code: 'directory-picker/unavailable', details: { capability: 'native' } })
     expect(await refused(picker.createDirectory('/x', 'y')))
+      .toMatchObject({ code: 'directory-picker/unavailable', details: { capability: 'native' } })
+    expect(await refused(picker.places(new AbortController().signal)))
       .toMatchObject({ code: 'directory-picker/unavailable', details: { capability: 'native' } })
   })
 })

@@ -15,20 +15,23 @@
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /anotherharness-ah-host-directory-picker-browse/use-this-package:
-  en: 943e692ce514daf6
-  zh: 917f508c4c612eae
+  en: d9800017de7706c6
+  zh: 136512143b33a7e4
 /anotherharness-ah-host-directory-picker-browse/use-this-package/listing-a-directory:
-  en: fc4fc8e16e37df02
-  zh: d609eeb57557e5cb
+  en: 5d26b760904f0c55
+  zh: eedbc72bc6cc9909
+/anotherharness-ah-host-directory-picker-browse/use-this-package/discovering-places:
+  en: 61b50ca5e8046a5d
+  zh: a2123d5c02b016bd
 /anotherharness-ah-host-directory-picker-browse/use-this-package/creating-a-directory:
   en: 71acb6e2f9b6176d
   zh: 64e0bd932507dfe9
 /anotherharness-ah-host-directory-picker-browse/use-this-package/observable-failures:
-  en: 3f136f768deaab29
-  zh: 39eef7ad16271cdb
+  en: 62d80f564c314c2a
+  zh: 3c88dd72e9466199
 /anotherharness-ah-host-directory-picker-browse/use-this-package/configuration:
-  en: 8d8622cd2b8490bd
-  zh: bcc42ea187e3f283
+  en: 403ac59beae8ab85
+  zh: 25a4d35e1ea059e8
 /anotherharness-ah-host-directory-picker-browse/understand-the-implementation:
   en: 42b15ac6321706aa
   zh: 4ed0861911abaf5d
@@ -42,8 +45,8 @@
   en: adffb1740e726f22
   zh: edfe4a1f3141a1b5
 /anotherharness-ah-host-directory-picker-browse/understand-the-implementation/source-map:
-  en: 014babc8e5a26317
-  zh: b1a1039dd3dd48a9
+  en: 36bc541ffcbe6748
+  zh: 5ec3cecf40dd47c1
 /anotherharness-ah-host-directory-picker-browse/further-exploration:
   en: 223202284d072821
   zh: 6567707e9cfc048a
@@ -54,8 +57,8 @@
   en: ca75c51c89c2c9b0
   zh: de54f3467ef3b9be
 /anotherharness-ah-host-directory-picker-browse/known-limitations-and-deferred-work:
-  en: 45c0c8ff249e6119
-  zh: d7e4ff77f5978fba
+  en: 0949899546981054
+  zh: af573ddc1eae193f
 /anotherharness-ah-host-directory-picker-browse/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

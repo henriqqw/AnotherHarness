@@ -37,3 +37,51 @@ export interface DirectoryListing {
    */
   truncated: boolean
 }
+
+/**
+ * What one sidebar place is: it selects the place's group, icon, and, for
+ * `home`, `desktop`, `documents`, `downloads`, and `root`, its localized label.
+ */
+export type DirectoryPlaceKind =
+  | 'home' | 'desktop' | 'documents' | 'downloads'
+  | 'root' | 'drive' | 'network-drive' | 'volume'
+  | 'wsl-distribution'
+
+/**
+ * Reachability known when the place was discovered: `ready` was checked or is
+ * local by construction, `unchecked` was deliberately not probed (network
+ * drives, mounted volumes), `unavailable` failed or timed out its probe, and
+ * `stopped` is a WSL distribution that opening will start.
+ */
+export type DirectoryPlaceStatus = 'ready' | 'unchecked' | 'unavailable' | 'stopped'
+
+/** One root the browse dialog's sidebar offers. */
+export interface DirectoryPlace {
+  /** Group, icon, and label selector. */
+  kind: DirectoryPlaceKind
+  /** Host label for kinds the client cannot localize (`C:`, a distribution, a volume); empty otherwise. */
+  name: string
+  /** Absolute host path that `list` accepts. */
+  path: string
+  /** Reachability at discovery time. */
+  status: DirectoryPlaceStatus
+}
+
+/** The environment the browse backend runs in, as root discovery classified it. */
+export type DirectoryHostKind = 'windows' | 'wsl' | 'macos' | 'linux'
+
+/** Every root the host can reach, in sidebar order within each kind. */
+export interface DirectoryPlaces {
+  /** Host environment; `wsl` means other distributions are unreachable from this host. */
+  host: DirectoryHostKind
+  /** Discovered places. */
+  places: DirectoryPlace[]
+}
+
+/**
+ * Why a path is unreachable from this host: the listing did not answer in
+ * time, it names another WSL distribution from inside WSL, it is a Windows
+ * path on a host that cannot open one, or it is a POSIX path on a Windows
+ * host without a WSL distribution.
+ */
+export type DirectoryUnreachableReason = 'timeout' | 'other-distribution' | 'windows-path' | 'posix-path'

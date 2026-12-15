@@ -1033,6 +1033,12 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         returns: 'the level\'s listing with its ancestry.',
       },
       {
+        signature: '@Remote(\'places\') async places(signal: AbortSignal): Promise<DirectoryPlaces>',
+        description: 'Discover the roots a Remote caller\'s in-app browser offers in its sidebar.',
+        parameters: [{ name: 'signal', description: 'caller lifetime; abort stops discovery.' }],
+        returns: 'the host kind and its places.',
+      },
+      {
         signature: '@Remote(\'createDirectory\') async createDirectory(path: string, name: string): Promise<string>',
         description: 'Create one child directory for a Remote caller\'s in-app browser.',
         parameters: [{ name: 'path', description: 'absolute existing parent directory.' }, { name: 'name', description: 'single non-blank path segment.' }],
@@ -5400,12 +5406,16 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface DirectoryEntry {\n    name: string;\n    path: string;\n    hidden: boolean;\n}',
   },
   {
+    name: 'DirectoryHostKind',
+    declaration: 'export type DirectoryHostKind = \'windows\' | \'wsl\' | \'macos\' | \'linux\';',
+  },
+  {
     name: 'DirectoryListing',
     declaration: 'export interface DirectoryListing {\n    path: string;\n    home: string;\n    crumbs: DirectoryEntry[];\n    entries: DirectoryEntry[];\n    truncated: boolean;\n}',
   },
   {
     name: 'DirectoryPickerBrowseCapability',
-    declaration: 'export interface DirectoryPickerBrowseCapability {\n    kind: \'browse\';\n    list(path?: string, signal?: AbortSignal): Promise<DirectoryListing>;\n    createDirectory(path: string, name: string): Promise<string>;\n}',
+    declaration: 'export interface DirectoryPickerBrowseCapability {\n    kind: \'browse\';\n    list(path?: string, signal?: AbortSignal): Promise<DirectoryListing>;\n    places(signal?: AbortSignal): Promise<DirectoryPlaces>;\n    createDirectory(path: string, name: string): Promise<string>;\n}',
   },
   {
     name: 'DirectoryPickerCapabilities',
@@ -5418,6 +5428,22 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'DirectoryPickerNativeCapability',
     declaration: 'export interface DirectoryPickerNativeCapability {\n    kind: \'native\';\n    pick(signal: AbortSignal): Promise<string | null>;\n}',
+  },
+  {
+    name: 'DirectoryPlace',
+    declaration: 'export interface DirectoryPlace {\n    kind: DirectoryPlaceKind;\n    name: string;\n    path: string;\n    status: DirectoryPlaceStatus;\n}',
+  },
+  {
+    name: 'DirectoryPlaceKind',
+    declaration: 'export type DirectoryPlaceKind = \'home\' | \'desktop\' | \'documents\' | \'downloads\' | \'root\' | \'drive\' | \'network-drive\' | \'volume\' | \'wsl-distribution\';',
+  },
+  {
+    name: 'DirectoryPlaces',
+    declaration: 'export interface DirectoryPlaces {\n    host: DirectoryHostKind;\n    places: DirectoryPlace[];\n}',
+  },
+  {
+    name: 'DirectoryPlaceStatus',
+    declaration: 'export type DirectoryPlaceStatus = \'ready\' | \'unchecked\' | \'unavailable\' | \'stopped\';',
   },
   {
     name: 'DirectoryRegistrationHandle',

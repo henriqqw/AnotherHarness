@@ -1552,13 +1552,19 @@ export interface Config {
 
 ## `@anotherharness/ah-host-directory-picker-browse`
 
-- `source`: [`packages/host/directory-picker-browse/src/index.ts:181`](../packages/host/directory-picker-browse/src/index.ts)
+- `source`: [`packages/host/directory-picker-browse/src/index.ts:246`](../packages/host/directory-picker-browse/src/index.ts)
 
 ```ts config-catalog
 /** Validated plugin configuration. */
 export interface Config {
   /** Complete-result bound of one listing level; see {@link BrowseDirectoryPicker.Config}. */
   maxEntries: number
+  /** Whether the sidebar discovers drives, volumes, and distributions; see {@link BrowseDirectoryPicker.Config}. */
+  discoverPlaces: boolean
+  /** Bound on each discovery command and probe; see {@link BrowseDirectoryPicker.Config}. */
+  probeTimeoutMs: number
+  /** Bound on one listing; see {@link BrowseDirectoryPicker.Config}. */
+  listTimeoutMs: number
 }
 ```
 <!-- END GENERATED config-catalog:@anotherharness/ah-host-directory-picker-browse -->

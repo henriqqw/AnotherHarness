@@ -12,7 +12,12 @@ export type { WorkspaceId } from '@anotherharness/ah-workspace/types'
 export type {
   SessionActivity, SessionActivityItem, SessionActivityKind, SessionActivityKindMap,
 } from '@anotherharness/ah-workspace/types'
-export type { DirectoryEntry, DirectoryListing } from '@anotherharness/ah-host-directory-picker/types'
+import type { DirectoryUnreachableReason } from '@anotherharness/ah-host-directory-picker/types'
+
+export type {
+  DirectoryEntry, DirectoryHostKind, DirectoryListing, DirectoryPlace, DirectoryPlaceKind, DirectoryPlaces,
+  DirectoryPlaceStatus, DirectoryUnreachableReason,
+} from '@anotherharness/ah-host-directory-picker/types'
 
 /** One durable Workspace projected for browser consumers. */
 export interface WorkspaceView {
@@ -54,6 +59,8 @@ declare module '@anotherharness/ah-typert-protocol' {
     'directory-picker/unavailable': { readonly capability: string }
     /** The target is not fully qualified, or the backend cannot list it. */
     'directory-picker/unreadable': { readonly path: string }
+    /** The path cannot reach this host, or its listing did not answer in time. */
+    'directory-picker/unreachable': { readonly path: string; readonly reason: DirectoryUnreachableReason }
     /** A child of that name is already there. */
     'directory-picker/exists': { readonly path: string }
     /** The parent is not fully qualified, the name is not one segment, or creation failed. */

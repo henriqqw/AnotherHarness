@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { Context } from '@anotherharness/cordis'
 import { DirectoryPickerError } from '@anotherharness/ah-host-directory-picker'
 import type { DirectoryPickerBrowseCapability } from '@anotherharness/ah-host-directory-picker'
-import BrowseDirectoryPicker, { boundedInsert, fullyQualified, raceAbort } from '../src/index.ts'
+import BrowseDirectoryPicker, { boundedInsert, fullyQualified, hostTranslationFacts, listWithin, raceAbort } from '../src/index.ts'
 import type { ListingCandidate } from '../src/index.ts'
 
 let root: string
@@ -44,6 +44,9 @@ afterAll(async () => {
   await rm(root, { recursive: true, force: true })
 })
 
+/** The schema defaults, spelled out for the typed plugin config. */
+const DEFAULTS = { maxEntries: 1000, discoverPlaces: true, probeTimeoutMs: 3000, listTimeoutMs: 15000 }
+
 describe('BrowseDirectoryPicker', () => {
   it('lists directories only, flags hidden rows, follows symlinks, skips broken links, sorts by name', async () => {
     const listing = await capability.list(root)
@@ -59,7 +62,7 @@ describe('BrowseDirectoryPicker', () => {
 
   it('cuts a level at maxEntries keeping the name-sorted head, and flags the cut', async () => {
     const ctx = new Context()
-    const fiber = ctx.plugin(BrowseDirectoryPicker, { maxEntries: 1 })
+    const fiber = ctx.plugin(BrowseDirectoryPicker, { ...DEFAULTS, maxEntries: 1 })
     await fiber.await()
     const bounded = ctx.get('directoryPicker')!.capability()
     if (bounded.kind !== 'browse') throw new Error('browse backend must advertise the browse capability')
@@ -227,5 +230,67 @@ describe('BrowseDirectoryPicker', () => {
     // Missing parent is a real failure, not a level to invent.
     const missingParent = await capability.createDirectory(join(root, 'no-such-dir'), 'child').catch((error: unknown) => error)
     expect((missingParent as DirectoryPickerError).code).toBe('directory-create-failed')
+  })
+})
+
+describe('BrowseDirectoryPicker places and reach (spec workspace/0002)', () => {
+  it('AC-6: refuses a form this host cannot reach with directory-unreachable', async () => {
+    const typed = process.platform === 'win32' ? '\\\\wsl.localhost\\x' : 'C:\\Windows'
+    if (process.platform === 'win32') {
+      // A Windows host lists drive forms typed with forward slashes.
+      const listing = await capability.list(root.replaceAll('\\', '/'))
+      expect(listing.path).toBe(root)
+      return
+    }
+    const failure = await capability.list(typed).catch((error: unknown) => error)
+    expect(failure).toBeInstanceOf(DirectoryPickerError)
+    expect(failure).toMatchObject({ code: 'directory-unreachable', reason: 'windows-path', path: typed })
+  })
+
+  it('AC-7: a listing past the bound fails as unreachable with reason timeout; the caller abort keeps its reason', async () => {
+    const stalled = (signal: AbortSignal) => new Promise<never>((_resolve, reject) => {
+      signal.addEventListener('abort', () => { reject(signal.reason as Error) })
+    })
+    const failure = await listWithin('/slow', 20, undefined, stalled).catch((error: unknown) => error)
+    expect(failure).toMatchObject({ code: 'directory-unreachable', reason: 'timeout', path: '/slow' })
+    const caller = new AbortController()
+    const pending = listWithin('/slow', 10_000, caller.signal, stalled)
+    caller.abort(new Error('departed'))
+    await expect(pending).rejects.toThrow('departed')
+    await expect(listWithin('/x', 1000, undefined, () => Promise.reject(new Error('plain')))).rejects.toThrow('plain')
+    expect(await listWithin('/x', 1000, caller.signal.aborted ? undefined : caller.signal, async () => 5)).toBe(5)
+  })
+
+  it('AC-5: answers home only with discovery off, and real places with it on', async () => {
+    const ctx = new Context()
+    const fiber = ctx.plugin(BrowseDirectoryPicker, { ...DEFAULTS, discoverPlaces: false })
+    await fiber.await()
+    const off = ctx.get('directoryPicker')!.capability()
+    if (off.kind !== 'browse') throw new Error('browse backend must advertise the browse capability')
+    try {
+      const places = await off.places()
+      expect(places.places).toEqual([{ kind: 'home', name: '', path: homedir(), status: 'ready' }])
+    } finally {
+      await fiber.dispose()
+    }
+    const discovered = await capability.places()
+    expect(discovered.places[0]).toEqual({ kind: 'home', name: '', path: homedir(), status: 'ready' })
+  }, 20_000)
+
+  it('builds translation facts for this host, resolving the Windows default distribution lazily', async () => {
+    const deps = {
+      platform: 'win32' as const, env: {}, home: 'C:\\Users\\u',
+      readText: async () => null, readDir: async () => [], isDirectory: async () => true,
+      run: async (_command: string, args: readonly string[]) => (args.join(' ') === '-l -q' ? 'Debian\n' : ''),
+      windowsDrives: async () => [], windowsKnownFolder: async () => null,
+    }
+    const windows = await hostTranslationFacts(deps, 100)
+    expect(windows.host).toBe('windows')
+    expect(await windows.defaultDistribution()).toBe('Debian')
+    const wsl = await hostTranslationFacts({
+      ...deps, platform: 'linux', env: { WSL_DISTRO_NAME: 'Ubuntu' },
+      readText: async (path: string) => (path === '/proc/mounts' ? 'D: /mnt/d drvfs rw 0 0' : null),
+    }, 100)
+    expect(wsl).toMatchObject({ host: 'wsl', distribution: 'Ubuntu', automountRoot: '/mnt/', drives: [{ letter: 'D', mountPoint: '/mnt/d' }] })
   })
 })
