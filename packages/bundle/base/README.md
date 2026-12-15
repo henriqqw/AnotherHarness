@@ -70,7 +70,7 @@ On macOS and Linux you get the bash shell tools; on Windows you get the PowerShe
 <a id="web-search-provider"></a>
 ### Web search provider
 
-Web search uses DeepSeek unless `AH_WEB_SEARCH_PROVIDER` names another provider id when the profile loads; an empty value counts as unset. `AH_WEB_SEARCH_PROVIDER=searxng` switches to the [SearXNG provider](../../web/web-search-searxng/README.md), which queries `$SEARXNG_BASE_URL`, or `http://127.0.0.1:8888` when that variable is unset. An id that the profile does not mount fails each search with `WEB_PROVIDER_CONFIGURED_MISSING`. A profile patch that configures the `web` row takes precedence over the variable; to pin SearXNG there, also enable its row:
+Web search uses DeepSeek unless `AH_WEB_SEARCH_PROVIDER` names another provider id when the profile loads; an empty value counts as unset. `AH_WEB_SEARCH_PROVIDER=searxng` switches to the [SearXNG provider](../../web/web-search-searxng/README.md), which queries `$SEARXNG_BASE_URL`, or `http://127.0.0.1:8888` when that variable is unset or empty. An id that the profile does not mount fails each search with `WEB_PROVIDER_CONFIGURED_MISSING`. A profile patch that configures the `web` row takes precedence over the variable; to pin SearXNG there, also enable its row:
 
 ```yaml
 - id: web

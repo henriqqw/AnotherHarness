@@ -45,13 +45,16 @@ function shippedSearchRows(): EntryOptions[] {
  * Mount the shipped search rows through the Loader and run one search.
  * @param env - variables to set for this launch.
  * @param patches - profile patch rows applied over the shipped rows.
- * @returns the id of the provider that served the search, or the `WebError` code it failed with.
+ * @returns the id of the provider that served the search (for SearXNG followed by the base URL it
+ * queries), or the `WebError` code it failed with.
  */
 async function servingProvider(env: Env, patches: PatchOptions[]): Promise<string> {
   for (const name of ENV_NAMES) vi.stubEnv(name, env[name])
   // Selection is under test: each provider answers with its own id instead of reaching the network.
   vi.spyOn(DeepSeekSearchProvider.prototype, 'search').mockResolvedValue({ content: 'deepseek-official', sources: [], truncated: false })
-  vi.spyOn(SearXNGSearchProvider.prototype, 'search').mockResolvedValue({ content: 'searxng', sources: [], truncated: false })
+  vi.spyOn(SearXNGSearchProvider.prototype, 'search').mockImplementation(function (this: SearXNGSearchProvider) {
+    return Promise.resolve({ content: `searxng ${this['options'].baseURL}`, sources: [], truncated: false })
+  })
   const rows = applyEntryPatches(shippedSearchRows(), patches, (message) => { throw new Error(message) })
   const ctx = new Context()
   onTestFinished(() => ctx.fiber.dispose())
@@ -69,22 +72,30 @@ async function servingProvider(env: Env, patches: PatchOptions[]): Promise<strin
 }
 
 const SEARXNG_URL = 'http://127.0.0.1:18888'
+const SEARXNG_DEFAULT_URL = 'http://127.0.0.1:8888'
 const PIN_SEARXNG: PatchOptions = { id: 'web', config: { searchProvider: 'searxng', fetchProvider: 'http' } }
 const ENABLE_SEARXNG: PatchOptions = { id: 'web-search-searxng', disabled: false }
 
 it.each<{ ac: string; label: string; env: Env; patches: PatchOptions[]; serves: string }>([
   { ac: 'AC-1', label: 'nothing set', env: {}, patches: [], serves: 'deepseek-official' },
   { ac: 'AC-1', label: 'only SEARXNG_BASE_URL', env: { SEARXNG_BASE_URL: SEARXNG_URL }, patches: [], serves: 'deepseek-official' },
-  { ac: 'AC-2', label: 'AH_WEB_SEARCH_PROVIDER=searxng', env: { AH_WEB_SEARCH_PROVIDER: 'searxng' }, patches: [], serves: 'searxng' },
+  {
+    ac: 'AC-2', label: 'AH_WEB_SEARCH_PROVIDER=searxng',
+    env: { AH_WEB_SEARCH_PROVIDER: 'searxng' }, patches: [], serves: `searxng ${SEARXNG_DEFAULT_URL}`,
+  },
   {
     ac: 'AC-2', label: 'AH_WEB_SEARCH_PROVIDER=searxng and SEARXNG_BASE_URL',
-    env: { AH_WEB_SEARCH_PROVIDER: 'searxng', SEARXNG_BASE_URL: SEARXNG_URL }, patches: [], serves: 'searxng',
+    env: { AH_WEB_SEARCH_PROVIDER: 'searxng', SEARXNG_BASE_URL: SEARXNG_URL }, patches: [], serves: `searxng ${SEARXNG_URL}`,
   },
   { ac: 'AC-3', label: 'an unmounted provider id', env: { AH_WEB_SEARCH_PROVIDER: 'exa' }, patches: [], serves: 'WEB_PROVIDER_CONFIGURED_MISSING' },
   { ac: 'AC-4', label: 'an empty AH_WEB_SEARCH_PROVIDER', env: { AH_WEB_SEARCH_PROVIDER: '' }, patches: [], serves: 'deepseek-official' },
   {
     ac: 'AC-5', label: 'a patch pinning searxng over AH_WEB_SEARCH_PROVIDER=deepseek-official',
-    env: { AH_WEB_SEARCH_PROVIDER: 'deepseek-official' }, patches: [PIN_SEARXNG, ENABLE_SEARXNG], serves: 'searxng',
+    env: { AH_WEB_SEARCH_PROVIDER: 'deepseek-official' }, patches: [PIN_SEARXNG, ENABLE_SEARXNG], serves: `searxng ${SEARXNG_DEFAULT_URL}`,
+  },
+  {
+    ac: 'AC-6', label: 'AH_WEB_SEARCH_PROVIDER=searxng and an empty SEARXNG_BASE_URL',
+    env: { AH_WEB_SEARCH_PROVIDER: 'searxng', SEARXNG_BASE_URL: '' }, patches: [], serves: `searxng ${SEARXNG_DEFAULT_URL}`,
   },
 ])('$ac: base bundle web search with $label resolves to $serves', async ({ env, patches, serves }) => {
   expect(await servingProvider(env, patches)).toBe(serves)

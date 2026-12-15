@@ -70,7 +70,7 @@ kind: "package-bundle"
 <a id="web-search-provider"></a>
 ### Web 搜索提供方
 
-profile 加载时，若 `AH_WEB_SEARCH_PROVIDER` 指定了其他提供方 id，web 搜索就改用该提供方，否则使用 DeepSeek；空值视为未设置。`AH_WEB_SEARCH_PROVIDER=searxng` 切换到 [SearXNG 提供方](../../web/web-search-searxng/README.zh.md)，它查询 `$SEARXNG_BASE_URL`，该变量未设置时查询 `http://127.0.0.1:8888`。profile 未挂载的 id 会让每次搜索都以 `WEB_PROVIDER_CONFIGURED_MISSING` 失败。配置 `web` 行的 profile patch 优先于该变量；要在 patch 中固定使用 SearXNG，还需启用它的行：
+profile 加载时，若 `AH_WEB_SEARCH_PROVIDER` 指定了其他提供方 id，web 搜索就改用该提供方，否则使用 DeepSeek；空值视为未设置。`AH_WEB_SEARCH_PROVIDER=searxng` 切换到 [SearXNG 提供方](../../web/web-search-searxng/README.zh.md)，它查询 `$SEARXNG_BASE_URL`，该变量未设置或为空时查询 `http://127.0.0.1:8888`。profile 未挂载的 id 会让每次搜索都以 `WEB_PROVIDER_CONFIGURED_MISSING` 失败。配置 `web` 行的 profile patch 优先于该变量；要在 patch 中固定使用 SearXNG，还需启用它的行：
 
 ```yaml
 - id: web

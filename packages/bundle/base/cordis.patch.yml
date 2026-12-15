@@ -445,14 +445,14 @@
     # Self-hosted SearXNG search needs no API key; docker/searxng.yml runs an
     # instance at the default address. AH_WEB_SEARCH_PROVIDER=searxng mounts
     # this row and selects it on the 'web' row above. A set $SEARXNG_BASE_URL
-    # names another instance and mounts the row without selecting it. A profile
-    # patch that pins searchProvider: searxng on 'web' also sets
-    # `disabled: false` here.
+    # names another instance and mounts the row without selecting it; an empty
+    # one counts as unset. A profile patch that pins searchProvider: searxng on
+    # 'web' also sets `disabled: false` here.
     - id: web-search-searxng
       name: '@anotherharness/ah-web-search-searxng'
       disabled: !!js '!process.env.SEARXNG_BASE_URL && process.env.AH_WEB_SEARCH_PROVIDER !== "searxng"'
       config:
-        baseURL: !!js 'process.env.SEARXNG_BASE_URL ?? "http://127.0.0.1:8888"'
+        baseURL: !!js 'process.env.SEARXNG_BASE_URL || "http://127.0.0.1:8888"'
 
     - id: tool-web
       name: '@anotherharness/ah-tool-web'
