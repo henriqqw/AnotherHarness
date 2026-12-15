@@ -1,6 +1,6 @@
 {
   "name": "@anotherharness/ah-client-ui-llm-limits",
-  "description": "Model-limit controls of the ah web client: the resume-at-reset mode on the Models page and the resume action on a failed turn",
+  "description": "Model-limit controls of the ah web client: the resume-at-reset mode and the fallback model chain on the Models page, the resume action on a failed turn, and the fallback chip below the composer",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"

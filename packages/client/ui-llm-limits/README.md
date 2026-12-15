@@ -1,5 +1,5 @@
 ---
-description: "Choose whether a conversation resumes after a provider limit, and schedule or cancel the resume from the failed turn."
+description: "Choose whether a conversation resumes after a provider limit and schedule or cancel the resume from the failed turn; edit the fallback model chain and see which fallback model a Session uses."
 kind: "package-reference"
 ---
 
@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Choose in **Settings → Models** whether a conversation resumes when a provider's rate limit or quota resets: **Off**, **Ask**, or **Automatic**. With **Ask**, the latest failed turn whose provider reported a reset time offers **Resume at {time}**, and one click schedules a resume message for that time. With **Automatic**, the Host schedules it without a click. A scheduled resume shows its time and **Cancel** on the failed turn in every mode. Both controls appear only while the Host serves the `llm-limit-resume` configuration.
+Choose in **Settings → Models** whether a conversation resumes when a provider's rate limit or quota resets: **Off**, **Ask**, or **Automatic**. With **Ask**, the latest failed turn whose provider reported a reset time offers **Resume at {time}**; with **Automatic**, the Host schedules the resume without a click. Every mode shows a scheduled resume's time and **Cancel** on the turn. The page also edits the **Fallback models** chain the Host tries when a provider fails, and a composer chip names the fallback model in use. Each control appears only while the Host serves its configuration: `llm-limit-resume` or `llm-fallback`.
 
 ## Table of Contents
 
@@ -68,7 +68,7 @@ While a fallback serves a Session, a chip below the composer names the active mo
 
 ### Design concept
 
-Both entries register inside `configForms.whileServed(['llm-limit-resume'])`. The served namespace is the sign that the Host plugin, its Remote, and its projection are mounted, so a Host without the plugin shows neither control. The mode card is a `settings.models.footer` entry; `ModePreference` serializes writes and publishes no optimistic value. The action is a session-scope `conversation.chat.turn-error-actions` entry whose `inject` binds the Session id into the two Remote calls. The component reads the view with `useProjection('llmLimitResume')`, formats times with the `formatTime` owner prop, and imports the rule from the browser-safe `@anotherharness/ah-llm-limit-resume/client` channel, which the client bundle inlines.
+The resume entries register inside `configForms.whileServed(['llm-limit-resume'])` and the fallback entries inside `configForms.whileServed(['llm-fallback'])`. A served namespace is the sign that its Host plugin, Remote, and projection are mounted, so a Host without the plugin shows none of its controls. The mode card is a `settings.models.footer` entry; `ModePreference` serializes writes and publishes no optimistic value. The action is a session-scope `conversation.chat.turn-error-actions` entry whose `inject` binds the Session id into the two Remote calls. The component reads the view with `useProjection('llmLimitResume')`, formats times with the `formatTime` owner prop, and imports the rule from the browser-safe `@anotherharness/ah-llm-limit-resume/client` channel, which the client bundle inlines. The fallback card is a second `settings.models.footer` entry: it checks each chain entry against the Session Remote's model catalog and writes the whole `chain` through `FieldPreference`. The chip is a `conversation.composer.dock` entry that reads `useProjection('llmFallback')`.
 
 ### Source map
 
@@ -78,6 +78,10 @@ Both entries register inside `configForms.whileServed(['llm-limit-resume'])`. Th
 | [`src/client/ModeCard.tsx`](src/client/ModeCard.tsx) | Mode control and its hint. |
 | [`src/client/mode-preference.ts`](src/client/mode-preference.ts) | Ordered `mode` writes and their failure state. |
 | [`src/client/ResumeAction.tsx`](src/client/ResumeAction.tsx) | Failure-row button, grace period, pending resume, and Cancel. |
+| [`src/client/ChainEditor.tsx`](src/client/ChainEditor.tsx) | Fallback chain card: order, effort, the add row, and catalog flags. |
+| [`src/client/fallback-chain.ts`](src/client/fallback-chain.ts) | Catalog checks for chain entries and ordered `chain` writes. |
+| [`src/client/field-preference.ts`](src/client/field-preference.ts) | Ordered writes of one Host field and their failure state. |
+| [`src/client/FallbackChip.tsx`](src/client/FallbackChip.tsx) | Composer chip naming the active fallback model. |
 | [`src/client/locales.ts`](src/client/locales.ts) | English and Chinese copy. |
 
 </details>
