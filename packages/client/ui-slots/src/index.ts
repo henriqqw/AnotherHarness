@@ -135,7 +135,18 @@ export interface SlotEntryDef {
    * face; child registrants do not own or replace this common capability.
    */
   inject?: object
+  /**
+   * Optional slot-specific registration options. Each member joins the
+   * register call's options beside the kind fields and reaches the owner on
+   * the stored entry ({@link slotOptionsOf}); the render machinery never reads
+   * them. The slot owner documents and interprets every member.
+   */
+  options?: object
 }
+
+/** Slot-specific registration options of one slot key; `unknown` adds nothing when the slot declares none. */
+export type SlotOptionsOf<K extends keyof SlotMap & string> =
+  SlotMap[K] extends { options: infer O extends object } ? O : unknown
 
 /** One caller-selected Component position inside a reusable Factory. */
 export interface FactoryLocalSlotDef {
@@ -831,7 +842,7 @@ type BaseOptions<
   locale?: N
   /** Registrant identity label for diagnostics (the runtime Service wrapper stamps the caller's fiber name). */
   registrant?: string
-} & KindOptions<K, EntryKey, M>
+} & KindOptions<K, EntryKey, M> & SlotOptionsOf<K>
 
 /**
  * One stored registration, as recorded by the core and read by the render
@@ -841,6 +852,8 @@ type BaseOptions<
 export interface StoredEntry {
   component: unknown
   options: { key?: string; id?: string; order?: number; label?: SlotLabel; priority?: number }
+  /** Slot-specific registration options ({@link SlotEntryDef.options}); absent when the call passed none. */
+  slotOptions?: Readonly<Record<string, unknown>> | undefined
   /** Chain routing selector (type-erased like `inject`; present exactly on chain-slot entries). */
   select?: ((owner: never) => unknown) | undefined
   /** Registrant business face; positional params derive from the declaration (sessionId?, actions?). */
@@ -864,6 +877,33 @@ export interface StoredEntry {
  */
 export function resolveSlotLabel(label: SlotLabel | undefined): string | undefined {
   return typeof label === 'function' ? label() : label
+}
+
+/**
+ * Read one stored entry's slot-specific registration options at the type its
+ * slot declares. Owners projecting ledger rows call this instead of reading
+ * {@link StoredEntry.slotOptions} raw.
+ * @param _key - the slot the entry was registered into; it selects the option type.
+ * @param entry - one entry of that slot's ledger.
+ * @returns the options the registration passed; omitted members stay absent.
+ */
+export function slotOptionsOf<K extends keyof SlotMap & string>(_key: K, entry: StoredEntry): Partial<SlotOptionsOf<K>> {
+  return (entry.slotOptions ?? {}) as Partial<SlotOptionsOf<K>>
+}
+
+/** Register-option names the core interprets; every other member is a slot-specific option. */
+const CORE_OPTION_NAMES: ReadonlySet<string> = new Set([
+  'name', 'key', 'id', 'order', 'label', 'select', 'priority', 'children', 'store', 'locale', 'inject', 'registrant',
+])
+
+/**
+ * Split the slot-specific members out of one register call's options.
+ * @param options - the call's options object.
+ * @returns a frozen copy of the slot-specific members, or undefined when there are none.
+ */
+function slotSpecificOptions(options: object): Readonly<Record<string, unknown>> | undefined {
+  const members = Object.entries(options).filter(([name]) => !CORE_OPTION_NAMES.has(name))
+  return members.length === 0 ? undefined : Object.freeze(Object.fromEntries(members))
 }
 
 /**
@@ -1258,6 +1298,7 @@ export class SlotCore {
       else this.handleScopes.set(options.store, { scope: spec.scope, count: 1 })
     }
 
+    const slotOptions = slotSpecificOptions(options)
     const entry: StoredEntry = {
       component,
       options: {
@@ -1267,6 +1308,7 @@ export class SlotCore {
         ...(options.label !== undefined ? { label: options.label } : {}),
         ...(options.priority !== undefined ? { priority: options.priority } : {}),
       },
+      ...(slotOptions !== undefined ? { slotOptions } : {}),
       ...(options.select !== undefined ? { select: options.select } : {}),
       ...(options.inject !== undefined ? { inject: options.inject } : {}),
       ...(options.children !== undefined ? { children: options.children } : {}),

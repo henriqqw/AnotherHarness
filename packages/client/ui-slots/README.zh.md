@@ -41,6 +41,10 @@ Factory `children` 仍是普通全局 Slots 且必须与 `SlotMap` 匹配，而�
 
 register 调用可以用 `store: defineStore(...)` 声明 store 席位：`init` 推断状态 schema，`actions` 是完整的 draft-transform 写入集合。组件经 selector 钩子读取、经烘焙回调写入；`defineStore` 的引擎实现位于运行时包，并满足这里导出的 `DefineStore` 约定。
 
+### Slot 专属选项
+
+`SlotMap` 条目可以声明 `options: { ... }`，即只有该 slot 接受的注册成员，例如设置页的导航分组。它们只在该 slot 的 `register` 上有类型。框架把它们与自身的选项名分开保存，slot 的所有者用 `slotOptionsOf(key, entry)` 读回。客户端目录把它们列在该 slot 的注册选项下。
+
 ### 声明纪律
 
 声明即认领：注册条目成为唯一被允许渲染该键的条目；注册未声明 slot、声明已声明过的子项、在两个 scope 下挂载同一个共享句柄、或注册缺少 `select` 的 chain，都会在加载时抛出。条目的 disposer 会递归移除其声明的子 slot——账本行、贡献与 store 挂载都随同一生命周期结束而移除。
