@@ -183,7 +183,7 @@ function Models({ t, rows }: { t: T; rows: readonly UsageModelRow[] }) {
                 <tr key={rowKey(row)}>
                   <th scope="row" className={css.modelName}>
                     {modelName(t, row)}
-                    {row.kind === 'compaction' ? <span className={css.kindTag}>{t('compaction')}</span> : null}
+                    {row.kind === 'compaction' ? <>{' '}<span className={css.kindTag}>{t('compaction')}</span></> : null}
                   </th>
                   <td>{exactTokens(t, row.requests)}</td>
                   <td><TokenValue t={t} value={row.inputTokens} /></td>

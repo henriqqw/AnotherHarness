@@ -57,7 +57,8 @@ describe('ui-settings-usage apply', () => {
     const { ctx, slots, usage, remote } = await bench(true)
     const fiber = ctx.plugin({ inject: [...inject], apply })
     await fiber.await()
-    const face = (slots.entries('settings.section')[0]!.inject as () => UsageSectionFace)()
+    const raw = slots.entries('settings.section')[0]!.inject?.()
+    const face = { hooks: raw?.hooks as UsageSectionFace['hooks'], load: raw?.load as UsageSectionFace['load'] }
 
     remote.emit('usage/updated', [])
     expect(usage.summary).not.toHaveBeenCalled()

@@ -1,0 +1,181 @@
+- heading "Usage" [level=2]
+- paragraph: Tokens used by every conversation on this machine, counted from local logs. Days follow this browser's time zone; weeks start on Monday.
+- term: Today
+- definition: "615"
+- definition: 4 requests
+- term: This week
+- definition: "692"
+- definition: 5 requests
+- heading "Daily tokens, last 84 days" [level=3]
+- list "Daily tokens, last 84 days":
+  - listitem:
+    - list:
+      - 'listitem "2025-10-24: no usage"'
+      - 'listitem "2025-10-25: no usage"'
+      - 'listitem "2025-10-26: no usage"'
+      - 'listitem "2025-10-27: no usage"'
+      - 'listitem "2025-10-28: no usage"'
+      - 'listitem "2025-10-29: no usage"'
+      - 'listitem "2025-10-30: no usage"'
+  - listitem:
+    - list:
+      - 'listitem "2025-10-31: no usage"'
+      - 'listitem "2025-11-01: no usage"'
+      - 'listitem "2025-11-02: no usage"'
+      - 'listitem "2025-11-03: no usage"'
+      - 'listitem "2025-11-04: no usage"'
+      - 'listitem "2025-11-05: no usage"'
+      - 'listitem "2025-11-06: no usage"'
+  - listitem:
+    - list:
+      - 'listitem "2025-11-07: no usage"'
+      - 'listitem "2025-11-08: no usage"'
+      - 'listitem "2025-11-09: no usage"'
+      - 'listitem "2025-11-10: no usage"'
+      - 'listitem "2025-11-11: no usage"'
+      - 'listitem "2025-11-12: no usage"'
+      - 'listitem "2025-11-13: no usage"'
+  - listitem:
+    - list:
+      - 'listitem "2025-11-14: no usage"'
+      - 'listitem "2025-11-15: no usage"'
+      - 'listitem "2025-11-16: no usage"'
+      - 'listitem "2025-11-17: no usage"'
+      - 'listitem "2025-11-18: no usage"'
+      - 'listitem "2025-11-19: no usage"'
+      - 'listitem "2025-11-20: no usage"'
+  - listitem:
+    - list:
+      - 'listitem "2025-11-21: no usage"'
+      - 'listitem "2025-11-22: no usage"'
+      - 'listitem "2025-11-23: no usage"'
+      - 'listitem "2025-11-24: no usage"'
+      - 'listitem "2025-11-25: no usage"'
+      - 'listitem "2025-11-26: no usage"'
+      - 'listitem "2025-11-27: no usage"'
+  - listitem:
+    - list:
+      - 'listitem "2025-11-28: no usage"'
+      - 'listitem "2025-11-29: no usage"'
+      - 'listitem "2025-11-30: no usage"'
+      - 'listitem "2025-12-01: no usage"'
+      - 'listitem "2025-12-02: no usage"'
+      - 'listitem "2025-12-03: no usage"'
+      - 'listitem "2025-12-04: no usage"'
+  - listitem:
+    - list:
+      - 'listitem "2025-12-05: no usage"'
+      - 'listitem "2025-12-06: no usage"'
+      - 'listitem "2025-12-07: no usage"'
+      - 'listitem "2025-12-08: no usage"'
+      - 'listitem "2025-12-09: no usage"'
+      - 'listitem "2025-12-10: no usage"'
+      - 'listitem "2025-12-11: no usage"'
+  - listitem:
+    - list:
+      - 'listitem "2025-12-12: no usage"'
+      - 'listitem "2025-12-13: no usage"'
+      - 'listitem "2025-12-14: no usage"'
+      - 'listitem "2025-12-15: no usage"'
+      - 'listitem "2025-12-16: no usage"'
+      - 'listitem "2025-12-17: no usage"'
+      - 'listitem "2025-12-18: no usage"'
+  - listitem:
+    - list:
+      - 'listitem "2025-12-19: no usage"'
+      - 'listitem "2025-12-20: no usage"'
+      - 'listitem "2025-12-21: no usage"'
+      - 'listitem "2025-12-22: no usage"'
+      - 'listitem "2025-12-23: no usage"'
+      - 'listitem "2025-12-24: no usage"'
+      - 'listitem "2025-12-25: no usage"'
+  - listitem:
+    - list:
+      - 'listitem "2025-12-26: no usage"'
+      - 'listitem "2025-12-27: no usage"'
+      - 'listitem "2025-12-28: no usage"'
+      - 'listitem "2025-12-29: no usage"'
+      - 'listitem "2025-12-30: no usage"'
+      - 'listitem "2025-12-31: no usage"'
+      - 'listitem "2026-01-01: no usage"'
+  - listitem:
+    - list:
+      - 'listitem "2026-01-02: no usage"'
+      - 'listitem "2026-01-03: no usage"'
+      - 'listitem "2026-01-04: no usage"'
+      - 'listitem "2026-01-05: no usage"'
+      - 'listitem "2026-01-06: no usage"'
+      - 'listitem "2026-01-07: no usage"'
+      - 'listitem "2026-01-08: no usage"'
+  - listitem:
+    - list:
+      - 'listitem "2026-01-09: no usage"'
+      - 'listitem "2026-01-10: no usage"'
+      - 'listitem "2026-01-11: no usage"'
+      - 'listitem "2026-01-12: no usage"'
+      - 'listitem "2026-01-13: no usage"'
+      - 'listitem "2026-01-14: 77 tokens"'
+      - 'listitem "2026-01-15: 615 tokens"'
+- term: Current streak
+- definition: 2 days
+- term: Best streak
+- definition: 2 days
+- heading "Efficiency" [level=3]
+- term: Cache hit
+- definition: 10%
+- term: Output speed
+- definition: —
+- term: Time to first token
+- definition: —
+- heading "Models" [level=3]
+- table:
+  - rowgroup:
+    - row "Model Requests Input Output Reasoning Cache read Cache write Total Cache hit Output speed Time to first token":
+      - columnheader "Model"
+      - columnheader "Requests"
+      - columnheader "Input"
+      - columnheader "Output"
+      - columnheader "Reasoning"
+      - columnheader "Cache read"
+      - columnheader "Cache write"
+      - columnheader "Total"
+      - columnheader "Cache hit"
+      - columnheader "Output speed"
+      - columnheader "Time to first token"
+  - rowgroup:
+    - row "snapshot / usage-summarizer Compaction 1 300 30 — 0 0 330 0% — —":
+      - rowheader "snapshot / usage-summarizer Compaction"
+      - cell "1"
+      - cell "300"
+      - cell "30"
+      - cell "—"
+      - cell "0"
+      - cell "0"
+      - cell "330"
+      - cell "0%"
+      - cell "—"
+      - cell "—"
+    - row "snapshot / usage-large 3 190 25 — 60 10 285 24% — —":
+      - rowheader "snapshot / usage-large"
+      - cell "3"
+      - cell "190"
+      - cell "25"
+      - cell "—"
+      - cell "60"
+      - cell "10"
+      - cell "285"
+      - cell "24%"
+      - cell "—"
+      - cell "—"
+    - row "other / usage-small 1 70 7 — 0 0 77 0% — —":
+      - rowheader "other / usage-small"
+      - cell "1"
+      - cell "70"
+      - cell "7"
+      - cell "—"
+      - cell "0"
+      - cell "0"
+      - cell "77"
+      - cell "0%"
+      - cell "—"
+      - cell "—"

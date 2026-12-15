@@ -2209,6 +2209,12 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         returns: 'the viewed block, or `undefined` when no usable row exists for this lifecycle at the current Session format.',
       },
       {
+        signature: 'cachedState<K extends keyof SessionProjectionStateMap>( meta: SessionHeader, key: K, ): SessionProjectionStateMap[K] | undefined',
+        description: 'The zero-I/O read of one unit\'s stored state, host-only units included: the lifecycle-identity check of cachedSnapshot, then the registry\'s schema-validated read of the version-matching row. The state is as stale as the last durable checkpoint but never from an unrelated log or another Session format.',
+        parameters: [{ name: 'meta', description: 'the stored session\'s header (identity witness; no log read).' }, { name: 'key', description: 'the registered unit key.' }],
+        returns: 'the stored state, or `undefined` when no usable row exists for this lifecycle.',
+      },
+      {
         signature: 'cachedPredecessorTitle(meta: SessionHeader): ProjectionSnapshot | undefined',
         description: 'Read only a predecessor checkpoint\'s title as a zero-I/O listing hint.\n\nThe authoritative Session header supplies the lifecycle identity. A cache checkpoint can lag that log but cannot lead it because writes flush the log first, so a matching predecessor title is a genuine (possibly stale) fact from this Session. The registry still requires the current title projection\'s row version and schema. No other predecessor projection is exposed: format normalization can change their current meaning, and the cachedSnapshot / hydration paths continue to reject them.',
         parameters: [{ name: 'meta', description: 'authoritative listed Session header.' }],
@@ -2298,6 +2304,12 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         description: 'View a checkpoint\'s rows without any log read: for every registered client-visible unit whose row\'s `ver` matches, serve the schema-validated `view` of the schema-validated stored state; mismatched, malformed, or absent rows leave their key absent (a cold or listing consumer treats it as not-yet-available and a fuller read path refolds it). The zero-I/O rung of the read ladder — values are as stale as their rows, never wrong.',
         parameters: [{ name: 'checkpoint', description: 'persisted rows for one session (possibly stale or empty).' }, { name: 'keys', description: 'optional wire keys to view.' }],
         returns: 'whole values per key with a usable row; empty when none.',
+      },
+      {
+        signature: 'stateOfCheckpoint<K extends keyof SessionProjectionStateMap>( checkpoint: ProjectionCheckpoint, key: K, ): SessionProjectionStateMap[K] | undefined',
+        description: 'Read one unit\'s stored state from a checkpoint without any log read. It complements viewCheckpoint, which serves only client-visible units, so a host-only unit can be read from persisted rows too. The value is as stale as its row.',
+        parameters: [{ name: 'checkpoint', description: 'persisted rows for one session (possibly stale or empty).' }, { name: 'key', description: 'the registered unit key, client-visible or host-only.' }],
+        returns: 'the schema-validated state, or `undefined` when the key is not registered or its row is absent, version-mismatched, or malformed.',
       },
       {
         signature: 'restore( checkpoint: ProjectionCheckpoint, events: readonly SessionEvent[], baseSeq: SessionLogOffset, header: SessionHeader, inheritedEventCount: SessionLogOffset, ): { snapshot: ProjectionSnapshot; checkpoint: ProjectionCheckpoint }',
@@ -4182,6 +4194,14 @@ export const EVENT_API: readonly EventApiEntry[] = [
     parameters: [{ name: 'summary', description: 'current list row for the Session.' }],
   },
   {
+    name: 'api-session/deleted',
+    mode: 'emit',
+    signature: '\'api-session/deleted\'(sessionId: SessionId): void',
+    summary: 'A Session was permanently deleted: every store forgot it.',
+    description: 'A Session was permanently deleted: every store forgot it. Host-only; Host aggregates over stored Sessions drop it.',
+    parameters: [{ name: 'sessionId', description: 'deleted Session identity.' }],
+  },
+  {
     name: 'api-session/error',
     mode: 'emit',
     signature: '\'api-session/error\'(sessionId: SessionId, message: string): void',
@@ -4620,6 +4640,14 @@ export const EVENT_API: readonly EventApiEntry[] = [
     summary: 'Observe the frozen, lossless-JSON final outcome.',
     description: 'Observe the frozen, lossless-JSON final outcome. Listener failures are contained. Scope-filtered dispatch (`@anotherharness/ah-scope`): keyed by `exec.agent`.',
     parameters: [{ name: 'exec', description: 'the execution object that traversed the pipeline.' }, { name: 'result', description: 'a deep-frozen snapshot of the final returned result.' }],
+  },
+  {
+    name: 'usage/updated',
+    mode: 'emit',
+    signature: '\'usage/updated\'(): void',
+    summary: 'Usage that a summary aggregates changed; clients refetch the summary.',
+    description: 'Usage that a summary aggregates changed; clients refetch the summary.',
+    parameters: [],
   },
   {
     name: 'user-questions/request',

@@ -8,7 +8,7 @@ import { createSnapshotStore } from '@anotherharness/ah-client-store'
 import { UsageSection, type UsageSectionProps } from '../src/client/UsageSection.tsx'
 import type { UsageSectionState } from '../src/client/usage-controller.ts'
 import { en, zh, type UsageSettingsLocaleKey } from '../src/client/locales.ts'
-import { heatmap, modelRow, summary, totals } from './summary-fixture.client.ts'
+import { heatmap, modelRow, summary, totals, unroutedRow } from './summary-fixture.client.ts'
 
 /** Reports a fixed bubble size at once, so a Tooltip places and shows its bubble. */
 class SizedResizeObserver implements ResizeObserver {
@@ -45,7 +45,7 @@ function translator(dictionary: Dictionary) {
 function renderSection(state: UsageSectionState, dictionary: Dictionary = en) {
   const store = createSnapshotStore<UsageSectionState>(state)
   const load = vi.fn()
-  const props = { t: translator(dictionary), load, useUsageSection: bindSnapshotSelector(store) } as unknown as UsageSectionProps
+  const props = { t: translator(dictionary), load, useUsageSection: bindSnapshotSelector(store) } as UsageSectionProps
   render(<UsageSection {...props} />)
   return { load, store }
 }
@@ -65,7 +65,7 @@ const busy = summary({
       decodeTokens: 80, decodeMs: 4_000, ttftMs: 420, ttftSteps: 1,
     }),
     modelRow({ kind: 'compaction', totalTokens: 900, requests: 1, reasoningRequests: 1, reasoningTokens: 40 }),
-    modelRow({ provider: undefined, model: undefined, requests: 2 }),
+    unroutedRow({ requests: 2 }),
   ],
 })
 
@@ -126,7 +126,7 @@ describe('UsageSection', () => {
       Array.from(row.querySelectorAll('th, td'), cell => cell.textContent))
     expect(rows).toEqual([
       ['acme / fast-1', '1,234', '300', '0', '—', '100', '0', '12.3K', '25%', '20 tok/s', '420 ms'],
-      ['acme / fast-1Compaction', '1', '0', '0', '40', '0', '0', '900', '—', '—', '—'],
+      ['acme / fast-1 Compaction', '1', '0', '0', '40', '0', '0', '900', '—', '—', '—'],
       ['Unknown model', '2', '0', '0', '—', '0', '0', '0', '—', '—', '—'],
     ])
   })

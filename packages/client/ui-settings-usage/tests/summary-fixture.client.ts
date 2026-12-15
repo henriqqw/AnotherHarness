@@ -25,6 +25,15 @@ export function modelRow(overrides: Partial<UsageModelRow> = {}): UsageModelRow 
 }
 
 /**
+ * A row without a route, shown as an unknown model.
+ * @param overrides - counters to set.
+ * @returns a chat row with no provider or model.
+ */
+export function unroutedRow(overrides: Partial<UsageTotals> = {}): UsageModelRow {
+  return { kind: 'chat', ...totals(), ...overrides }
+}
+
+/**
  * Eighty-four days ending 2026-03-29 (a Sunday), idle unless listed.
  * @param active - level and total by date.
  * @returns the heatmap in date order.
