@@ -3,5 +3,12 @@ scenario: model-combo-switch
 profile: headless
 composition: default
 recording: authored
+# The combo switch re-sends the request header for the next entry (flash ->
+# pro), so this scenario pins its own two-header class. The default tool set
+# with one unchanged change set is compaction-recovery's sidecar.
 header:
-  class: default
+  class: model-combo-switch
+  pin: true
+  changes: 1
+  systemPromptSource: text-turn
+  toolSchemasSource: compaction-recovery
