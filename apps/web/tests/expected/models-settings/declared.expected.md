@@ -22,3 +22,10 @@
       - button "编辑 Acme Gateway (acme-gateway)": 编辑
       - button "删除 Acme Gateway (acme-gateway)": 删除
   - button "添加模型提供商"
+  - region "提供方限额后继续":
+    - text: 提供方限额后继续 当提供方报告速率限制或配额的重置时间时，在该时间继续对话。
+    - tablist "继续方式":
+      - tab "关闭"
+      - tab "询问" [selected]
+      - tab "自动"
+    - tabpanel "询问": 在失败的轮次上提供继续按钮。

@@ -62,7 +62,7 @@ function styleInjectionModule(
  * Everything else under @anotherharness/* is either a module-table entry
  * (external) or a leak the purity gate rejects.
  */
-export const INLINE_SAFE = /^(?:@anotherharness\/ah-(?:file-reference|session|llm|tools|brand|deque|output-retention|typert-protocol|util-crypto|util-values|util-workspace-path)(?:\/|$)|@anotherharness\/ah-token-meter\/client$|@anotherharness\/ah-native-command\/types$|@anotherharness\/ah-host-open-in-app\/shared$|@anotherharness\/ah-plugin-manager\/registry$|@anotherharness\/ah-agent-preset-registry\/display$|@anotherharness\/ah-api-workspace-controller\/default-workspace$|@anotherharness\/ah-spill-policy\/notice$)/
+export const INLINE_SAFE = /^(?:@anotherharness\/ah-(?:file-reference|session|llm|tools|brand|deque|output-retention|typert-protocol|util-crypto|util-values|util-workspace-path)(?:\/|$)|@anotherharness\/ah-token-meter\/client$|@anotherharness\/ah-llm-limit-resume\/client$|@anotherharness\/ah-native-command\/types$|@anotherharness\/ah-host-open-in-app\/shared$|@anotherharness\/ah-plugin-manager\/registry$|@anotherharness\/ah-agent-preset-registry\/display$|@anotherharness\/ah-api-workspace-controller\/default-workspace$|@anotherharness\/ah-spill-policy\/notice$)/
 
 /**
  * Vendored framework libraries: rescoped into @anotherharness, so the gate below

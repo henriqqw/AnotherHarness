@@ -66,3 +66,10 @@
     - group: 自定义设置
     - button "取消"
     - button "保存"
+  - region "提供方限额后继续":
+    - text: 提供方限额后继续 当提供方报告速率限制或配额的重置时间时，在该时间继续对话。
+    - tablist "继续方式":
+      - tab "关闭"
+      - tab "询问" [selected]
+      - tab "自动"
+    - tabpanel "询问": 在失败的轮次上提供继续按钮。

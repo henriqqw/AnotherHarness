@@ -46,6 +46,9 @@
       "path": "../../skill/skill-catalog"
     },
     {
+      "path": "../../llm/llm-limit-resume"
+    },
+    {
       "path": "../../session/session-usage"
     },
     {

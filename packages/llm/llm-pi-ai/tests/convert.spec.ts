@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { AttachmentId, ImageVariantId } from '@anotherharness/ah-attachment'
 import type { AttachmentStore, ImageAttachmentRef, ImageRequestTarget, RequestImageAttachment } from '@anotherharness/ah-attachment'
-import { createToolResultMessage, createUserMessage, ToolCallId, CONTEXT_WINDOW_EXCEEDED_CODE, EMPTY_RESPONSE_CODE, createMessage } from '@anotherharness/ah-llm'
+import { createToolResultMessage, createUserMessage, ToolCallId, CONTEXT_WINDOW_EXCEEDED_CODE, EMPTY_RESPONSE_CODE, createMessage, ProviderRequestId } from '@anotherharness/ah-llm'
 import type { ContentBlock, StreamChunk } from '@anotherharness/ah-llm'
 import type { AssistantMessage, AssistantMessageEvent, Usage } from '@earendil-works/pi-ai'
 import { transformMessages } from '@earendil-works/pi-ai/api/transform-messages'
@@ -895,6 +895,36 @@ describe('mapStopReason / mapUsage', () => {
   it('defaults the error message when pi-ai omits it', () => {
     expect(mapStopReason(assistant({ stopReason: 'error' })))
       .toEqual({ kind: 'error', failure: { message: 'pi-ai stream error', code: 'PI_AI_ERROR' } })
+  })
+
+  it('AC-4: selects the code from an observed status in the DeepSeek order and merges the observed facts', () => {
+    const failed = (status: number, errorMessage = 'provider said no') => mapStopReason(
+      assistant({ stopReason: 'error', errorMessage }),
+      undefined,
+      { status, providerRetryAfterMs: 2_000, requestId: ProviderRequestId('req-1') },
+    )
+    expect(failed(429)).toEqual({
+      kind: 'error',
+      failure: { message: 'provider said no', code: 'RATE_LIMIT', status: 429, providerRetryAfterMs: 2_000, requestId: 'req-1' },
+    })
+    expect(failed(401)).toMatchObject({ failure: { code: 'AUTH', status: 401 } })
+    expect(failed(403)).toMatchObject({ failure: { code: 'AUTH' } })
+    expect(failed(402)).toMatchObject({ failure: { code: 'QUOTA' } })
+    expect(failed(429, '429 {"error":{"code":"insufficient_quota"}}')).toMatchObject({ failure: { code: 'QUOTA' } })
+    expect(failed(400)).toMatchObject({ failure: { code: 'INVALID_REQUEST' } })
+    expect(failed(413)).toMatchObject({ failure: { code: 'INVALID_REQUEST' } })
+    expect(failed(503)).toMatchObject({ failure: { code: 'SERVER' } })
+    // A status outside the order leaves the code to the error text.
+    expect(failed(404, 'request timed out')).toMatchObject({ failure: { code: 'TIMEOUT', status: 404 } })
+    // The unchanged overflow check still wins over a recorded status.
+    expect(failed(400, 'HTTP 400: request too large for model context'))
+      .toEqual({ kind: 'error', failure: { message: 'HTTP 400: request too large for model context', code: CONTEXT_WINDOW_EXCEEDED_CODE } })
+  })
+
+  it('AC-4: keeps text classification and adds a request id when no failed status was observed', () => {
+    expect(mapStopReason(assistant({ stopReason: 'error', errorMessage: 'socket hang up: terminated' }), undefined, {
+      requestId: ProviderRequestId('req-2'),
+    })).toEqual({ kind: 'error', failure: { message: 'socket hang up: terminated', code: 'TRANSPORT', requestId: 'req-2' } })
   })
 
   it('maps routable HTTP-ish error messages to stable codes', () => {

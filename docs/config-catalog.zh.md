@@ -1808,6 +1808,37 @@ export interface FallbackChainEntry {
 ```
 <!-- END GENERATED config-catalog:@anotherharness/ah-llm-fallback -->
 
+<!-- BEGIN GENERATED config-catalog:@anotherharness/ah-llm-limit-resume -->
+<a id="anotherharnessah-llm-limit-resume"></a>
+
+## `@anotherharness/ah-llm-limit-resume`
+
+- `inject`: `sessions` · `sessionProjections` · `schedule` · `sessionController`
+- `refs`: `Volatile` (`@anotherharness/cordis`)
+- `source`: [`packages/llm/llm-limit-resume/src/index.ts:77`](../packages/llm/llm-limit-resume/src/index.ts)
+
+```ts config-catalog
+/** Live resume configuration; every field takes effect without a remount. */
+export interface Config {
+  /** `ask` (default) offers a button on the failure row, `auto` schedules without a click, `off` never schedules. */
+  mode: Volatile<LimitResumeMode>
+  /** Failure codes that may receive a resume; non-empty, unique, non-empty items. */
+  codes: Volatile<string[]>
+  /** Message the schedule delivers at the reset time; non-empty after trimming and safe to repeat. */
+  resumePrompt: Volatile<string>
+  /** Task name on the Automation tasks page; non-empty after trimming, at most 120 characters. */
+  resumeTitle: Volatile<string>
+  /** Uncancelled resumes since the latest user message after which `auto` stops (default 3). */
+  maxConsecutiveResumes: Volatile<number>
+  /** Longest provider delay, in milliseconds, that may receive a resume (default 24 hours). */
+  maxDelayMs: Volatile<number>
+}
+
+/** When the plugin resumes: never, after a click on the failure row, or without a click. */
+export type LimitResumeMode = 'off' | 'ask' | 'auto'
+```
+<!-- END GENERATED config-catalog:@anotherharness/ah-llm-limit-resume -->
+
 <!-- BEGIN GENERATED config-catalog:@anotherharness/ah-llm-pi-ai -->
 <a id="anotherharnessah-llm-pi-ai"></a>
 
@@ -4758,6 +4789,7 @@ export interface Config {
 | `@anotherharness/ah-client-ui-input-trigger` | — | [`packages/client/ui-input-trigger/src/index.ts`](../packages/client/ui-input-trigger/src/index.ts) |
 | `@anotherharness/ah-client-ui-jobs` | — | [`packages/client/ui-jobs/src/index.ts`](../packages/client/ui-jobs/src/index.ts) |
 | `@anotherharness/ah-client-ui-layout` | — | [`packages/client/ui-layout/src/index.ts`](../packages/client/ui-layout/src/index.ts) |
+| `@anotherharness/ah-client-ui-llm-limits` | — | [`packages/client/ui-llm-limits/src/index.ts`](../packages/client/ui-llm-limits/src/index.ts) |
 | `@anotherharness/ah-client-ui-message-feedback` | — | [`packages/client/ui-message-feedback/src/index.ts`](../packages/client/ui-message-feedback/src/index.ts) |
 | `@anotherharness/ah-client-ui-model-selection` | — | [`packages/client/ui-model-selection/src/index.ts`](../packages/client/ui-model-selection/src/index.ts) |
 | `@anotherharness/ah-client-ui-open-in-app` | — | [`packages/client/ui-open-in-app/src/index.ts`](../packages/client/ui-open-in-app/src/index.ts) |

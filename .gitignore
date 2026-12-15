@@ -58,3 +58,7 @@ worktrees/
 .agents/worktrees/
 .typert-*/
 native/system/test/bin/
+
+# On Windows, a test that spawns tsx without TEMP set makes tsx create
+# undefined/temp/tsx-<user>/ in the repo root. Keep that cache out of commits.
+/undefined/

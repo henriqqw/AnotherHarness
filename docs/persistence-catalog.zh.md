@@ -47,6 +47,8 @@
 | `event:hook/result` | event | `e75916628f3f10c2d50658bd143052a46285fbf1a9a700ba54947614603d26b4` | [`{ type: "hook/result" }`](#persistence-type-sha256-e75916628f3f10c2d50658bd143052a46285fbf1a9a700ba54947614603d26b4) |
 | `event:image/offload` | event | `b222069eea2d768065161c1147b1f2c78c1b54328c84b3586ae5c8f91b8ed35e` | [`{ type: "image/offload" }`](#persistence-type-sha256-b222069eea2d768065161c1147b1f2c78c1b54328c84b3586ae5c8f91b8ed35e) |
 | `event:llm/fallback` | event | `9cf983964c776379e8d448b6c8882929a1ee196a4f4842bb25718846ae184e37` | [`{ type: "llm/fallback" }`](#persistence-type-sha256-9cf983964c776379e8d448b6c8882929a1ee196a4f4842bb25718846ae184e37) |
+| `event:llm/limit-resume-cancelled` | event | `bc804fe56fa9537b02d9d423e02cb3c68bdcfd95be02e0d8cb882fcacd0ab018` | [`{ type: "llm/limit-resume-cancelled" }`](#persistence-type-sha256-bc804fe56fa9537b02d9d423e02cb3c68bdcfd95be02e0d8cb882fcacd0ab018) |
+| `event:llm/limit-resume-scheduled` | event | `12330dcf70d9a0e1672f28475a8fe52037df75dc29eeab087b136524e4eab93a` | [`{ type: "llm/limit-resume-scheduled" }`](#persistence-type-sha256-12330dcf70d9a0e1672f28475a8fe52037df75dc29eeab087b136524e4eab93a) |
 | `event:llm/retry` | event | `525254db03b1d1e6b74cf55aced52817568331ac1f96c0818728910b6692e336` | [`{ type: "llm/retry" }`](#persistence-type-sha256-525254db03b1d1e6b74cf55aced52817568331ac1f96c0818728910b6692e336) |
 | `event:llm/retry-started` | event | `48e5c9861f16ac07e78cb7b5ae9dabdf7bb85c58baed5a51b4ad275050ea58e3` | [`{ type: "llm/retry-started" }`](#persistence-type-sha256-48e5c9861f16ac07e78cb7b5ae9dabdf7bb85c58baed5a51b4ad275050ea58e3) |
 | `event:model/selection` | event | `35203ba7ad5ef6f97d556b85df20ae98f04f09c65748cecdf8eefdb8b6405ffc` | [`{ type: "model/selection" }`](#persistence-type-sha256-35203ba7ad5ef6f97d556b85df20ae98f04f09c65748cecdf8eefdb8b6405ffc) |
@@ -642,6 +644,28 @@ export type SessionEvent<T extends SessionEventType = SessionEventType> = {
 ```
 
 来源：[`packages/llm/llm-fallback/src/types.ts:17`](../packages/llm/llm-fallback/src/types.ts)
+
+<a id="llmlimit-resume-cancelled--log-only"></a>
+
+#### `llm/limit-resume-cancelled` — log-only
+
+```ts persistence-catalog
+/** Durable, non-surface record that one scheduled resume no longer delivers. */
+'llm/limit-resume-cancelled': LimitResumeCancelledEventData
+```
+
+来源：[`packages/llm/llm-limit-resume/src/types.ts:19`](../packages/llm/llm-limit-resume/src/types.ts)
+
+<a id="llmlimit-resume-scheduled--log-only"></a>
+
+#### `llm/limit-resume-scheduled` — log-only
+
+```ts persistence-catalog
+/** Durable, non-surface record of one resume scheduled for a provider-reported reset time. */
+'llm/limit-resume-scheduled': LimitResumeScheduledEventData
+```
+
+来源：[`packages/llm/llm-limit-resume/src/types.ts:17`](../packages/llm/llm-limit-resume/src/types.ts)
 
 <a id="llmretry--log-only"></a>
 
@@ -1438,6 +1462,14 @@ SHA-256: `36d6a9a871d949ea4f3edd919d81d66aa69218bebef38899d2a1282c39420a1f`
 
 `"approval/policy"`
 
+<a id="persistence-type-sha256-9df52d66d9d40bbb8ae623a8a212bbaccd582e4df78d1938564ff40452c68667"></a>
+
+### `"archived"`
+
+SHA-256: `9df52d66d9d40bbb8ae623a8a212bbaccd582e4df78d1938564ff40452c68667`
+
+`"archived"`
+
 <a id="persistence-type-sha256-9e07693fd7cd9babe0688c22c986e4d519ae1c0e40eeea13b2dc583bed2abc86"></a>
 
 ### `"ask"`
@@ -1477,6 +1509,14 @@ SHA-256: `6ab45ac76839722df912f3ba50f1c6b41f2d614bde11f1aabfae04117ccdc80d`
 SHA-256: `17aae616ef020b8b9f011ec398ec935450fb06d3e2a0722c456f63aeaf5ff728`
 
 `"at"`
+
+<a id="persistence-type-sha256-62458c1f6c5e65dcf46c1d1b45997b87a2ee8dc73ae8423314baed38f21ec166"></a>
+
+### `"auto"`
+
+SHA-256: `62458c1f6c5e65dcf46c1d1b45997b87a2ee8dc73ae8423314baed38f21ec166`
+
+`"auto"`
 
 <a id="persistence-type-sha256-1e346446e183ee76f48d7994c97ecb302bddc682abb60b8a10ea0bb26223a69c"></a>
 
@@ -2060,6 +2100,22 @@ SHA-256: `d8f1711d3fe4a5b7912bd9fbccc679427b852e6244f0338e8cd7c07df28ecb9b`
 
 `"llm/fallback"`
 
+<a id="persistence-type-sha256-ea0999b9d1f21b24eeda3d3806ab145c2c6ebbe73ce2b102ca59c72ddf000131"></a>
+
+### `"llm/limit-resume-cancelled"`
+
+SHA-256: `ea0999b9d1f21b24eeda3d3806ab145c2c6ebbe73ce2b102ca59c72ddf000131`
+
+`"llm/limit-resume-cancelled"`
+
+<a id="persistence-type-sha256-2be4277422eb6c2ed3ce2a9667a68282d3097ffb9547a79f3fb35fd2e2605fc9"></a>
+
+### `"llm/limit-resume-scheduled"`
+
+SHA-256: `2be4277422eb6c2ed3ce2a9667a68282d3097ffb9547a79f3fb35fd2e2605fc9`
+
+`"llm/limit-resume-scheduled"`
+
 <a id="persistence-type-sha256-611cae9a3539733aa0c42f66035a7d90f19dcbbdfb5d9e3b628b13705253942d"></a>
 
 ### `"llm/retry"`
@@ -2628,6 +2684,14 @@ SHA-256: `1c5a58f4599bd4a9711712551ffe2442a5e5fcd0758bafe630cc4ead850bdaa7`
 
 `"system/message"`
 
+<a id="persistence-type-sha256-bcdbe3ce1fa44dbca9bad43dd41c2eeef27f67dd7dbd61660b15c26011275939"></a>
+
+### `"task-missing"`
+
+SHA-256: `bcdbe3ce1fa44dbca9bad43dd41c2eeef27f67dd7dbd61660b15c26011275939`
+
+`"task-missing"`
+
 <a id="persistence-type-sha256-f05fb85e715af4ab4de0b6ba111166dd0435bd8bb74a0fa0f32b9d174113fc7c"></a>
 
 ### `"task-result"`
@@ -2931,6 +2995,22 @@ SHA-256: `68f44f59e91c41395076cb77265981a601680ec8a381bbbeb6ab754ffdc94573`
 SHA-256: `f68c335306535a001127dae6685ece493a0ee7f4e2a851197b6054d8a9ff7394`
 
 `"user-approval"`
+
+<a id="persistence-type-sha256-eb8f1a55cc831f7b806c139f16f6fc5adf865dcb8bd8138c18a98011937259d8"></a>
+
+### `"user-cancel"`
+
+SHA-256: `eb8f1a55cc831f7b806c139f16f6fc5adf865dcb8bd8138c18a98011937259d8`
+
+`"user-cancel"`
+
+<a id="persistence-type-sha256-e604a48c0a468bc572e9f086c3a99c15dc9a2625d23884208c75df63a89e4eaa"></a>
+
+### `"user-message"`
+
+SHA-256: `e604a48c0a468bc572e9f086c3a99c15dc9a2625d23884208c75df63a89e4eaa`
+
+`"user-message"`
 
 <a id="persistence-type-sha256-9645cf93769a6dfb227bd400bd6cb9fa7bab9140f4a851e4ae92514ade6e3114"></a>
 
@@ -3944,6 +4024,80 @@ SHA-256: `4b1e632e05776982a2d21c25a50c7c04c199d311c5675218fa73ff9fe30d22cd`
 | `after` | 未声明 | `afterSeconds`: `number`; `id`: `string`; `prompt`: `string`; `scheduledAt`: `string` | [`LegacyAfterScheduleRecord`](#persistence-type-sha256-3fdf9582c3b5597df104d32d97dab6c6ee3a93794f3034ec6ada6272404ea27f) |
 | `at` | 未声明 | `id`: `string`; `prompt`: `string`; `scheduledAt`: `string` | [`LegacyAtScheduleRecord`](#persistence-type-sha256-b63b089a00b3b9357675b3e0c3d3e9aa4fdbda1fba9c91a6b0c59ffdbb89f505) |
 | `every` | 未声明 | `everySeconds`: `number`; `id`: `string`; `prompt`: `string`; `scheduledAt`: `string` | [`LegacyEveryScheduleRecord`](#persistence-type-sha256-a926dc71814edd01a4f041eb5fc766d153db3407ef4704e98f4c1b6527309ebb) |
+
+<a id="persistence-type-sha256-fce37db5ba4bc2a4717232e9f0eba28548f9567fff6e8a85d42a8cb489bef46c"></a>
+
+<a id="persistence-type-limitresumecancelreason"></a>
+
+<a id="persistence-type-packagesllmllm-limit-resumesrctypestslimitresumecancelreason"></a>
+
+### `LimitResumeCancelReason`
+
+SHA-256: `fce37db5ba4bc2a4717232e9f0eba28548f9567fff6e8a85d42a8cb489bef46c`
+
+来源：[`packages/llm/llm-limit-resume/src/types.ts:49`](../packages/llm/llm-limit-resume/src/types.ts)
+
+以下类型之一：
+
+- `"archived"`
+- `"task-missing"`
+- `"user-cancel"`
+- `"user-message"`
+
+<a id="persistence-type-sha256-1e703241c90480fd1a91c428ee1e7970bb6a1d53494da545986bd26ab3597342"></a>
+
+<a id="persistence-type-limitresumecancelledeventdata"></a>
+
+<a id="persistence-type-packagesllmllm-limit-resumesrctypestslimitresumecancelledeventdata"></a>
+
+### `LimitResumeCancelledEventData`
+
+SHA-256: `1e703241c90480fd1a91c428ee1e7970bb6a1d53494da545986bd26ab3597342`
+
+来源：[`packages/llm/llm-limit-resume/src/types.ts:71`](../packages/llm/llm-limit-resume/src/types.ts)
+
+| 属性 | 存在性 | 类型 |
+|---|---|---|
+| `reason` | 必需 | [`LimitResumeCancelReason`](#persistence-type-sha256-fce37db5ba4bc2a4717232e9f0eba28548f9567fff6e8a85d42a8cb489bef46c) |
+| `resumeId` | 必需 | `string` |
+
+<a id="persistence-type-sha256-88060a51f18d512e28dab5920c6c38de9195de2f17202f0a114af23f0c3a7ebf"></a>
+
+<a id="persistence-type-limitresumescheduledeventdata"></a>
+
+<a id="persistence-type-packagesllmllm-limit-resumesrctypestslimitresumescheduledeventdata"></a>
+
+### `LimitResumeScheduledEventData`
+
+SHA-256: `88060a51f18d512e28dab5920c6c38de9195de2f17202f0a114af23f0c3a7ebf`
+
+来源：[`packages/llm/llm-limit-resume/src/types.ts:55`](../packages/llm/llm-limit-resume/src/types.ts)
+
+| 属性 | 存在性 | 类型 |
+|---|---|---|
+| `at` | 必需 | `number` |
+| `failure` | 必需 | [`LlmFailure`](#persistence-type-sha256-5f2117d1856a5ab43c28371faa978ebfaa48f8c7d734ea3fc94842210df83dca) |
+| `resumeId` | 必需 | `string` |
+| `scheduleId` | 必需 | `string` |
+| `trigger` | 必需 | [`LimitResumeTrigger`](#persistence-type-sha256-8fe6a55f2c45af378f89014fa75ff638c5a3649dd159d50f5c9f614daae3a547) |
+| `turn` | 必需 | `number` |
+
+<a id="persistence-type-sha256-8fe6a55f2c45af378f89014fa75ff638c5a3649dd159d50f5c9f614daae3a547"></a>
+
+<a id="persistence-type-limitresumetrigger"></a>
+
+<a id="persistence-type-packagesllmllm-limit-resumesrctypestslimitresumetrigger"></a>
+
+### `LimitResumeTrigger`
+
+SHA-256: `8fe6a55f2c45af378f89014fa75ff638c5a3649dd159d50f5c9f614daae3a547`
+
+来源：[`packages/llm/llm-limit-resume/src/types.ts:46`](../packages/llm/llm-limit-resume/src/types.ts)
+
+以下类型之一：
+
+- `"ask"`
+- `"auto"`
 
 <a id="persistence-type-sha256-67d5f73ceae82f5265258142ad6cf172de2c1fef93ba551b7f0454e0a93bffe0"></a>
 
@@ -5469,6 +5623,8 @@ SHA-256: `5d03ba38734809bcbd2a55221bd938b3b3fc34b49bb686c6113e9e4931e3aa78`
 
 <a id="persistence-type-goalid"></a>
 
+<a id="persistence-type-limitresumeid"></a>
+
 <a id="persistence-type-messagefeedbackversion"></a>
 
 <a id="persistence-type-messageid"></a>
@@ -5502,6 +5658,8 @@ SHA-256: `5d03ba38734809bcbd2a55221bd938b3b3fc34b49bb686c6113e9e4931e3aa78`
 <a id="persistence-type-packagesinteractionuser-approvalsrctypestsapprovalrequestid"></a>
 
 <a id="persistence-type-packagesllmllm-fallbacksrcbrandtsfallbackid"></a>
+
+<a id="persistence-type-packagesllmllm-limit-resumesrcbrandtslimitresumeid"></a>
 
 <a id="persistence-type-packagesllmllm-retrysrcbrandtsretryid"></a>
 
@@ -5555,7 +5713,7 @@ SHA-256: `5d03ba38734809bcbd2a55221bd938b3b3fc34b49bb686c6113e9e4931e3aa78`
 
 SHA-256: `4cd48f3e5108bd6ebedf7301c3638839b8b2b9db8dbd493974177fbdeb91a01b`
 
-来源：[`packages/api/session-controller/src/types.ts:414`](../packages/api/session-controller/src/types.ts) · [`packages/attachment/attachment/src/brand.ts:6`](../packages/attachment/attachment/src/brand.ts) · [`packages/compaction/compaction/src/brand.ts:4`](../packages/compaction/compaction/src/brand.ts) · [`packages/core/session/src/types.ts:20`](../packages/core/session/src/types.ts) · [`packages/experimental/agent-team/src/types.ts:21`](../packages/experimental/agent-team/src/types.ts) · [`packages/experimental/agent-team/src/types.ts:33`](../packages/experimental/agent-team/src/types.ts) · [`packages/experimental/agent-team/src/types.ts:9`](../packages/experimental/agent-team/src/types.ts) · [`packages/experimental/webhook/src/brand.ts:12`](../packages/experimental/webhook/src/brand.ts) · [`packages/experimental/webhook/src/brand.ts:6`](../packages/experimental/webhook/src/brand.ts) · [`packages/experimental/webhook/src/brand.ts:9`](../packages/experimental/webhook/src/brand.ts) · [`packages/feedback/message-feedback/src/types.ts:14`](../packages/feedback/message-feedback/src/types.ts) · [`packages/goal/goal/src/types.ts:17`](../packages/goal/goal/src/types.ts) · [`packages/interaction/commands/src/brand.ts:31`](../packages/interaction/commands/src/brand.ts) · [`packages/interaction/user-approval/src/types.ts:17`](../packages/interaction/user-approval/src/types.ts) · [`packages/llm/llm-fallback/src/brand.ts:4`](../packages/llm/llm-fallback/src/brand.ts) · [`packages/llm/llm-retry/src/brand.ts:4`](../packages/llm/llm-retry/src/brand.ts) · [`packages/llm/llm/src/brand.ts:16`](../packages/llm/llm/src/brand.ts) · [`packages/llm/llm/src/brand.ts:31`](../packages/llm/llm/src/brand.ts) · [`packages/llm/llm/src/brand.ts:43`](../packages/llm/llm/src/brand.ts) · [`packages/llm/llm/src/brand.ts:67`](../packages/llm/llm/src/brand.ts) · [`packages/schedule/schedule/src/types.ts:14`](../packages/schedule/schedule/src/types.ts) · [`packages/session/session-title/src/index.ts:42`](../packages/session/session-title/src/index.ts) · [`packages/session/session-title/src/types.ts:17`](../packages/session/session-title/src/types.ts) · [`packages/workflow/workflow/src/types.ts:13`](../packages/workflow/workflow/src/types.ts)
+来源：[`packages/api/session-controller/src/types.ts:414`](../packages/api/session-controller/src/types.ts) · [`packages/attachment/attachment/src/brand.ts:6`](../packages/attachment/attachment/src/brand.ts) · [`packages/compaction/compaction/src/brand.ts:4`](../packages/compaction/compaction/src/brand.ts) · [`packages/core/session/src/types.ts:20`](../packages/core/session/src/types.ts) · [`packages/experimental/agent-team/src/types.ts:21`](../packages/experimental/agent-team/src/types.ts) · [`packages/experimental/agent-team/src/types.ts:33`](../packages/experimental/agent-team/src/types.ts) · [`packages/experimental/agent-team/src/types.ts:9`](../packages/experimental/agent-team/src/types.ts) · [`packages/experimental/webhook/src/brand.ts:12`](../packages/experimental/webhook/src/brand.ts) · [`packages/experimental/webhook/src/brand.ts:6`](../packages/experimental/webhook/src/brand.ts) · [`packages/experimental/webhook/src/brand.ts:9`](../packages/experimental/webhook/src/brand.ts) · [`packages/feedback/message-feedback/src/types.ts:14`](../packages/feedback/message-feedback/src/types.ts) · [`packages/goal/goal/src/types.ts:17`](../packages/goal/goal/src/types.ts) · [`packages/interaction/commands/src/brand.ts:31`](../packages/interaction/commands/src/brand.ts) · [`packages/interaction/user-approval/src/types.ts:17`](../packages/interaction/user-approval/src/types.ts) · [`packages/llm/llm-fallback/src/brand.ts:4`](../packages/llm/llm-fallback/src/brand.ts) · [`packages/llm/llm-limit-resume/src/brand.ts:4`](../packages/llm/llm-limit-resume/src/brand.ts) · [`packages/llm/llm-retry/src/brand.ts:4`](../packages/llm/llm-retry/src/brand.ts) · [`packages/llm/llm/src/brand.ts:16`](../packages/llm/llm/src/brand.ts) · [`packages/llm/llm/src/brand.ts:31`](../packages/llm/llm/src/brand.ts) · [`packages/llm/llm/src/brand.ts:43`](../packages/llm/llm/src/brand.ts) · [`packages/llm/llm/src/brand.ts:67`](../packages/llm/llm/src/brand.ts) · [`packages/schedule/schedule/src/types.ts:14`](../packages/schedule/schedule/src/types.ts) · [`packages/session/session-title/src/index.ts:42`](../packages/session/session-title/src/index.ts) · [`packages/session/session-title/src/types.ts:17`](../packages/session/session-title/src/types.ts) · [`packages/workflow/workflow/src/types.ts:13`](../packages/workflow/workflow/src/types.ts)
 
 `string`
 
@@ -8311,6 +8469,38 @@ SHA-256: `9cf983964c776379e8d448b6c8882929a1ee196a4f4842bb25718846ae184e37`
 | `seq` | 必需 | `number` |
 | `time` | 必需 | `number` |
 | `type` | 必需 | `"llm/fallback"` |
+
+<a id="persistence-type-sha256-bc804fe56fa9537b02d9d423e02cb3c68bdcfd95be02e0d8cb882fcacd0ab018"></a>
+
+<a id="persistence-type-eventllmlimit-resume-cancelled"></a>
+
+### `{ type: "llm/limit-resume-cancelled" }`
+
+SHA-256: `bc804fe56fa9537b02d9d423e02cb3c68bdcfd95be02e0d8cb882fcacd0ab018`
+
+| 属性 | 存在性 | 类型 |
+|---|---|---|
+| `data` | 必需 | [`LimitResumeCancelledEventData`](#persistence-type-sha256-1e703241c90480fd1a91c428ee1e7970bb6a1d53494da545986bd26ab3597342) |
+| `ignorable` | 可选 | `true` |
+| `seq` | 必需 | `number` |
+| `time` | 必需 | `number` |
+| `type` | 必需 | `"llm/limit-resume-cancelled"` |
+
+<a id="persistence-type-sha256-12330dcf70d9a0e1672f28475a8fe52037df75dc29eeab087b136524e4eab93a"></a>
+
+<a id="persistence-type-eventllmlimit-resume-scheduled"></a>
+
+### `{ type: "llm/limit-resume-scheduled" }`
+
+SHA-256: `12330dcf70d9a0e1672f28475a8fe52037df75dc29eeab087b136524e4eab93a`
+
+| 属性 | 存在性 | 类型 |
+|---|---|---|
+| `data` | 必需 | [`LimitResumeScheduledEventData`](#persistence-type-sha256-88060a51f18d512e28dab5920c6c38de9195de2f17202f0a114af23f0c3a7ebf) |
+| `ignorable` | 可选 | `true` |
+| `seq` | 必需 | `number` |
+| `time` | 必需 | `number` |
+| `type` | 必需 | `"llm/limit-resume-scheduled"` |
 
 <a id="persistence-type-sha256-525254db03b1d1e6b74cf55aced52817568331ac1f96c0818728910b6692e336"></a>
 

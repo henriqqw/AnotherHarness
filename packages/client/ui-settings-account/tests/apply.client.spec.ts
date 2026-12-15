@@ -79,7 +79,7 @@ it('keeps account UI and account RPC inactive in a plain browser, including afte
   }
 }, 60_000)
 
-it('claims account balance notices from the frame-wide quota chain and declines generic quota', async ({ start }) => {
+it('AC-3: claims account balance notices from the frame-wide quota chain and declines generic quota and rate limits', async ({ start }) => {
   vi.stubGlobal('ahDesktop', {})
   const c = await start()
   const entry = quotaNoticeEntry(c)
@@ -89,7 +89,11 @@ it('claims account balance notices from the frame-wide quota chain and declines 
     code: 'ACCOUNT_QUOTA', message: 'Request quota exhausted.', dismiss: vi.fn(), keepOpen: vi.fn(() => () => {}),
   }
   expect(select(notice)).toBe(notice)
+  const timed: QuotaNoticeOwnerProps = { ...notice, resetAt: 1_700_000_300_000 }
+  expect(select(timed)).toBe(timed)
+  // A declined notice falls through the chain to the Chat host's generic Toast.
   expect(select({ ...notice, code: 'QUOTA' })).toBeNull()
+  expect(select({ ...notice, code: 'RATE_LIMIT', message: 'Provider rate limit reached.' })).toBeNull()
 }, 60_000)
 
 it('shares account actions across seats, publishes dialog ownership, and opens contextual support', async ({ start }) => {

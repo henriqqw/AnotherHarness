@@ -247,6 +247,14 @@ const SERVICE_ROLES: ServiceRole[] = [
     note: 'Describes stored images with a configured image-capable route; prompt admission records each description beside the offloaded image.',
   },
   {
+    key: 'llmLimitResume',
+    pkg: 'llm-limit-resume',
+    title: 'Resume at a provider limit reset',
+    mode: 'core',
+    consumers: ['ui-llm-limits'],
+    note: 'Schedules a resume through the Host schedule at the reset time a rate-limit or quota failure reports, after a click or automatically, and cancels it when the user acts first.',
+  },
+  {
     key: 'deepseekLlmApiExtensions',
     pkg: 'deepseek-llm-api-extensions',
     title: 'Official DeepSeek request extensions',

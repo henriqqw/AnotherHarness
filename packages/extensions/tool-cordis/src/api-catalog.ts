@@ -1530,6 +1530,27 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
     ],
   },
   {
+    key: 'llmLimitResume',
+    summary: 'Host service scheduling resumes and backing the `llmLimitResume` Remote.',
+    description: 'Host service scheduling resumes and backing the `llmLimitResume` Remote.',
+    methods: [
+      {
+        signature: '@Remote(\'schedule\') async schedule(request: LimitResumeScheduleRequest): Promise<LimitResumeScheduleResult>',
+        description: 'Schedule a resume for the Session\'s latest failed turn, as a click on its failure row does. Logs `trigger: \'ask\'`.',
+        parameters: [{ name: 'request', description: 'Session and failed turn.' }],
+        returns: 'the new resume, or the one already pending for the turn.',
+        throws: ['RemoteError `session/not-found` for an unknown Session, or `limit-resume/not-eligible` when the turn cannot receive a resume.'],
+      },
+      {
+        signature: '@Remote(\'cancel\') async cancel(request: LimitResumeCancelRequest): Promise<LimitResumeCancelResult>',
+        description: 'Cancel a pending resume, as its Cancel button does: delete the task and log `user-cancel`.',
+        parameters: [{ name: 'request', description: 'Session and resume.' }],
+        returns: 'whether a pending resume was cancelled; false when it had delivered, was cancelled before, or lost its task.',
+        throws: ['RemoteError `session/not-found` for an unknown Session.'],
+      },
+    ],
+  },
+  {
     key: 'lsp',
     summary: 'The LSP capability seam (`ctx.lsp`).',
     description: 'The LSP capability seam (`ctx.lsp`). Owns provider registration/selection and normalized query execution; exposes exactly the four operations and no protocol escape hatch.',
@@ -6097,6 +6118,26 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'KvUnitDescriptor',
     declaration: 'export interface KvUnitDescriptor {\n    readonly name: string;\n    readonly version: number;\n    readonly tables: readonly string[];\n    readonly hasGlobal: boolean;\n    readonly layout?: \'single\' | \'per-record\';\n    readonly compatibleVersions?: readonly number[];\n}',
+  },
+  {
+    name: 'LimitResumeCancelRequest',
+    declaration: 'export interface LimitResumeCancelRequest {\n    readonly sessionId: SessionId;\n    readonly resumeId: LimitResumeId;\n}',
+  },
+  {
+    name: 'LimitResumeCancelResult',
+    declaration: 'export interface LimitResumeCancelResult {\n    readonly cancelled: boolean;\n}',
+  },
+  {
+    name: 'LimitResumeId',
+    declaration: 'export type LimitResumeId = Branded<\'LimitResumeId\'>;',
+  },
+  {
+    name: 'LimitResumeScheduleRequest',
+    declaration: 'export interface LimitResumeScheduleRequest {\n    readonly sessionId: SessionId;\n    readonly turn: number;\n}',
+  },
+  {
+    name: 'LimitResumeScheduleResult',
+    declaration: 'export interface LimitResumeScheduleResult {\n    readonly resumeId: LimitResumeId;\n    readonly at: number;\n}',
   },
   {
     name: 'LlmAdapter',

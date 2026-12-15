@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Resume at limit reset",
+    "description": "Resumes a conversation at the time a provider says its rate limit or quota resets, after a click or automatically."
+  }
+}

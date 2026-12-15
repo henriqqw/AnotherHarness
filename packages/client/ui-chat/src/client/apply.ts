@@ -33,6 +33,7 @@ import { ChatFlow } from './chat/ChatFlow.tsx'
 import { registerChatNodeRenderers } from './chat/register-node-renderers.ts'
 import { ActivityPill, UsagePill } from './chat/StatsPills.tsx'
 import { registerConversationNodes } from './conversation-nodes/register.ts'
+import { limitResetAt } from './conversation-nodes/event-projection.ts'
 import { QuotaNoticeHost } from './chat/QuotaNoticeHost.tsx'
 import { en, NS, zh } from './locale.ts'
 import { TranscriptViewRow, type TranscriptViewRowInjected } from './settings/TranscriptViewRow.tsx'
@@ -106,8 +107,9 @@ export function apply(ctx: Context): void {
           for (const { event } of change.entries) {
             if (event.type !== 'turn/end' || event.data.reason.kind !== 'error') continue
             const { code } = event.data.reason.error
-            if (quotaNoticeHolds.size > 0 || (code !== 'QUOTA' && code !== 'ACCOUNT_QUOTA')) continue
-            quotaNotice.set({ code, seq: ++quotaNoticeSeq })
+            if (quotaNoticeHolds.size > 0 || (code !== 'QUOTA' && code !== 'ACCOUNT_QUOTA' && code !== 'RATE_LIMIT')) continue
+            const resetAt = limitResetAt(event.time, event.data.reason.error)
+            quotaNotice.set({ code, seq: ++quotaNoticeSeq, ...resetAt === undefined ? {} : { resetAt } })
           }
         })
         return () => {

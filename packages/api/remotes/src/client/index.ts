@@ -13,6 +13,7 @@ import goalsRemote from '@anotherharness/ah-goal/remote'
 import scheduleRemote from '@anotherharness/ah-schedule/remote'
 import skillCatalogRemote from '@anotherharness/ah-skill-catalog/remote'
 import usageRemote from '@anotherharness/ah-session-usage/remote'
+import llmLimitResumeRemote from '@anotherharness/ah-llm-limit-resume/remote'
 import llmRemote from '@anotherharness/ah-llm/remote'
 import dynamicRemote from '@anotherharness/ah-cordis-host-runner/remote'
 import pluginManagerRemote from '@anotherharness/ah-plugin-manager/remote'
@@ -51,6 +52,7 @@ export type {} from '@anotherharness/ah-schedule/remote'
 export type {} from '@anotherharness/ah-skill-catalog/remote'
 export type * from '@anotherharness/ah-skill-catalog/client'
 export type {} from '@anotherharness/ah-session-usage/remote'
+export type {} from '@anotherharness/ah-llm-limit-resume/remote'
 export type {} from '@anotherharness/ah-office-to-pdf/remote'
 export type {} from '@anotherharness/ah-llm/remote'
 export type {} from '@anotherharness/ah-host-plugin-inventory/remote'
@@ -186,7 +188,7 @@ export async function apply(ctx: Context): Promise<() => Promise<void>> {
   try {
     for (const contribution of [
       productAnalyticsRemote, agentPresetsRemote, commandsRemote, settingsControllerRemote, accountRemote,
-      goalsRemote, llmRemote, dynamicRemote, scheduleRemote, skillCatalogRemote, usageRemote,
+      goalsRemote, llmRemote, dynamicRemote, scheduleRemote, skillCatalogRemote, llmLimitResumeRemote, usageRemote,
       pluginInventoryRemote, pluginManagerRemote, pluginRegistryProbeRemote, messageFeedbackRemote, sessionFeedbackRemote,
       fileUploadsRemote, sessionReferencesRemote,
       permissionPresetsRemote, subagentsRemote, sessionRemote, jobRemote, workspaceRemote, workspaceFilesRemote, terminalRemote,

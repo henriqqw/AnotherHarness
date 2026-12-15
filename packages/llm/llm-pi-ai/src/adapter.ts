@@ -62,6 +62,7 @@ import type { ResolvedPiAiProviderProfile } from './config.ts'
 import { toPiContext } from './context.ts'
 import { conversationUpdates, createModels, getSupportedThinkingLevels } from './models.ts'
 import { toStreamChunks } from './stream.ts'
+import { OBSERVED_FETCH_APIS, observeResponses } from './response-facts.ts'
 
 /**
  * Initially active declaration added to an Anthropic request whose projected
@@ -399,8 +400,12 @@ export class PiAiAdapter extends LlmAdapter {
             maxBytes: profile.requestImageMaxBytes,
           },
         }, onReplayDegrade)
+      // Only an API that hands `fetch` to its HTTP client gets the observer;
+      // the others keep their own transport unchanged.
+      const observer = OBSERVED_FETCH_APIS.has(model.api) ? observeResponses() : undefined
       const events = snapshot.models.streamSimple(model, context, {
         ...profileOptions(profile, reasoning, apiKey),
+        ...observer === undefined ? {} : { fetch: observer.fetch },
         ...options.temperature === undefined ? {} : { temperature: options.temperature },
         ...options.maxTokens === undefined ? {} : { maxTokens: options.maxTokens },
         ...options.sessionId === undefined ? {} : { sessionId: String(options.sessionId) },
@@ -409,7 +414,7 @@ export class PiAiAdapter extends LlmAdapter {
         // Harness-owned and therefore win collisions.
         headers: requestHeaders(profile.headers),
       })
-      const iterator = toStreamChunks(events, model.contextWindow, options.signal, model.id)[Symbol.asyncIterator]()
+      const iterator = toStreamChunks(events, model.contextWindow, options.signal, model.id, observer?.facts)[Symbol.asyncIterator]()
       let exhausted = false
       try {
         while (true) {
