@@ -99,6 +99,11 @@
     - id: session-usage
       name: '@anotherharness/ah-session-usage'
 
+    # providerHealth Remote namespace behind Settings → Models Test and Check
+    # all. It sends a request only when the user asks, and keeps no result.
+    - id: llm-health
+      name: '@anotherharness/ah-llm-health'
+
     # Resolve bind host, SSH launch, and display once at boot, then mount the
     # matching dual-face directory picker. Mount -native or -browse directly in
     # an overlay to pin the interaction.
