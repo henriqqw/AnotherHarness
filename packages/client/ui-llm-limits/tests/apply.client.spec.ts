@@ -45,16 +45,20 @@ it('registers both entries only while the namespace is served, wires the Remote,
     expect(slots.entries('settings.models.footer')[0]!.options).toMatchObject({ id: LIMIT_RESUME_NAMESPACE, order: 10 })
     expect(slots.entries('conversation.chat.turn-error-actions')).toHaveLength(1)
 
-    const card = slots.entries('settings.models.footer')[0]!.inject!() as unknown as ModeCardInjected
+    const card = slots.entries('settings.models.footer')[0]!.inject!()
+    const setMode = card.setMode as ModeCardInjected['setMode']
+    const cardHooks = card.hooks as ModeCardInjected['hooks']
     const set = vi.spyOn(ctx.configForms.get(LIMIT_RESUME_NAMESPACE), 'set').mockResolvedValue(true)
-    await card.setMode('auto')
+    await setMode('auto')
     expect(set).toHaveBeenCalledExactlyOnceWith('mode', 'auto')
-    expect(card.hooks.mutation.getSnapshot()).toEqual({ busy: false, failed: false })
+    expect(cardHooks.mutation.getSnapshot()).toEqual({ busy: false, failed: false })
 
-    const action = slots.entries('conversation.chat.turn-error-actions')[0]!.inject!('main' as never) as unknown as ResumeActionInjected
-    await action.schedule(4)
+    const action = slots.entries('conversation.chat.turn-error-actions')[0]!.inject!('main' as never)
+    const scheduleResume = action.schedule as ResumeActionInjected['schedule']
+    const cancelResume = action.cancel as ResumeActionInjected['cancel']
+    await scheduleResume(4)
     expect(schedule).toHaveBeenCalledExactlyOnceWith({ sessionId: 'main', turn: 4 })
-    await action.cancel(LimitResumeId('resume-1'))
+    await cancelResume(LimitResumeId('resume-1'))
     expect(cancel).toHaveBeenCalledExactlyOnceWith({ sessionId: 'main', resumeId: 'resume-1' })
 
     describe.mockResolvedValue({ ok: true, value: { writable: true, hasDocument: true, namespaces: [] } })

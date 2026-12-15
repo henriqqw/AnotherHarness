@@ -8,7 +8,7 @@ import { NOW, RATE_LIMIT } from './harness.ts'
 
 /** A committed event as the fold reads it: type, data, and Host time. */
 function event(type: string, data: unknown, time = NOW): SessionEvent {
-  return { type, data, time } as unknown as SessionEvent
+  return { type, data, time } as SessionEvent
 }
 
 /** Fold events from a top-level Session's initial state. */

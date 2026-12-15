@@ -6,6 +6,7 @@ import { createUserMessage, LlmAdapter } from '@anotherharness/ah-llm'
 import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@anotherharness/ah-llm'
 import { SessionId } from '@anotherharness/ah-session'
 import LlmLimitResumeService, { DEFAULT_RESUME_PROMPT, LimitResumeId } from '../src/index.ts'
+import type { LimitResumeScheduledEventData } from '../src/index.ts'
 import { mountSchedule, NOW, RATE_LIMIT, resumeEvents } from './harness.ts'
 
 /** The first request hits the provider limit; every later request answers. */
@@ -75,7 +76,7 @@ it('AC-9: delivers the resume prompt as a schedule-sourced message at the reset 
   // Every queued resume operation has finished once this no-op cancel returns.
   await test.llmLimitResume.cancel({ sessionId: agent.session.id, resumeId: LimitResumeId('settle') })
   expect(resumeEvents(agent.session)).toEqual([expect.objectContaining({
-    type: 'llm/limit-resume-scheduled', data: expect.objectContaining({ turn: 1, at: NOW + 90_000, trigger: 'auto' }) as unknown,
+    type: 'llm/limit-resume-scheduled', data: expect.objectContaining({ turn: 1, at: NOW + 90_000, trigger: 'auto' }) as LimitResumeScheduledEventData,
   })])
 
   await vi.advanceTimersByTimeAsync(89_000)

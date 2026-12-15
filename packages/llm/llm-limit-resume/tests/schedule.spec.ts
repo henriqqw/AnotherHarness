@@ -157,7 +157,7 @@ describe('automatic resume', () => {
     expect(resumeEvents(main)).toEqual([])
 
     const result = await test.service.schedule({ sessionId: main.id, turn: 1 })
-    expect(result).toEqual({ resumeId: expect.stringMatching(/^limit-resume-/u) as unknown, at: NOW + 90_000 })
+    expect(result).toEqual({ resumeId: expect.stringMatching(/^limit-resume-/u) as string, at: NOW + 90_000 })
     const tasks = await test.ctx.schedule.catalog()
     expect(tasks).toEqual([expect.objectContaining({ status: 'active', scheduledAt: new Date(NOW + 90_000).toISOString() })])
     expect(resumeEvents(main)).toEqual([expect.objectContaining({

@@ -3,7 +3,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import type { ComponentProps } from 'react'
-import { bindSnapshotSelector } from '@anotherharness/ah-client-test-runtime'
+import { bindSnapshotSelector, makeTranslate } from '@anotherharness/ah-client-test-runtime'
 import { createSnapshotStore } from '@anotherharness/ah-client-store'
 import type { ConfigFormSnapshot } from '@anotherharness/ah-client-ui-settings/client'
 import { LimitResumeId } from '@anotherharness/ah-llm-limit-resume/client'
@@ -29,12 +29,14 @@ function failedView(change: Partial<LlmLimitResumeView> = {}): LlmLimitResumeVie
 }
 
 /** The English copy with its placeholders filled. */
-function translate(key: keyof typeof en, params?: Record<string, unknown>): string {
-  return en[key].replace(/\{(\w+)\}/gu, (_match, name: string) => String(params?.[name]))
-}
+const translate = makeTranslate(en)
 
 /** A stable stand-in for the row's formatter, so assertions name the instant. */
 const formatTime = (at: number): string => `@${new Date(at).toISOString()}`
+
+/** The props the row reads; the Session and global seats it never touches stay out of the fixture. */
+type ReadProps = Pick<ComponentProps<typeof ResumeAction>,
+  'node' | 'latest' | 'formatTime' | 'useProjection' | 'useLimits' | 'schedule' | 'cancel' | 't'>
 
 /** `view: null` stands for a projection that has not arrived; a default parameter would replace `undefined`. */
 function fixture(mode: LimitResumeMode, view: LlmLimitResumeView | null = failedView(), options: {
@@ -48,7 +50,7 @@ function fixture(mode: LimitResumeMode, view: LlmLimitResumeView | null = failed
   })
   const schedule = vi.fn(async (_turn: number): Promise<unknown> => ({ resumeId: LimitResumeId('resume-1'), at: RESET }))
   const cancel = vi.fn(async (_resumeId: string): Promise<unknown> => ({ cancelled: true }))
-  const props = {
+  const read: ReadProps = {
     node: { kind: 'turn-error', seq: 9, time: NOW, turn: 3, step: 0, message: '', code: 'RATE_LIMIT', resetAt: RESET },
     latest: options.latest ?? true,
     formatTime,
@@ -57,8 +59,8 @@ function fixture(mode: LimitResumeMode, view: LlmLimitResumeView | null = failed
     schedule,
     cancel,
     t: translate,
-  } as unknown as ComponentProps<typeof ResumeAction>
-  return { props, schedule, cancel }
+  }
+  return { props: read as ComponentProps<typeof ResumeAction>, schedule, cancel }
 }
 
 const resumeButton = () => screen.queryByRole('button', { name: `Resume at ${formatTime(RESET)}` })
