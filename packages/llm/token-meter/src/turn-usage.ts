@@ -26,13 +26,20 @@ export interface TurnTokenUsage {
   readonly routes?: readonly TurnTokenUsageRoute[]
 }
 
-interface NormalizedAttempt {
+/** One provider-reported attempt sample after validation; absent buckets were not reported. */
+export interface AttemptUsage {
+  /** Uncached prompt input. */
   readonly inputTokens: number
   readonly outputTokens: number
+  /** Exact prompt plus output total. */
   readonly totalTokens: number
   readonly cacheReadTokens?: number
   readonly cacheWriteTokens?: number
+  /** Output subset. */
   readonly reasoningTokens?: number
+}
+
+interface NormalizedAttempt extends AttemptUsage {
   readonly route?: TurnTokenUsageRoute
 }
 
@@ -78,7 +85,14 @@ function streamUsage(stream: SessionEvent<'assistant/message'>['data']['stream']
   return lastAssistantStreamChunk(stream, 'usage')?.usage
 }
 
-function normalizeUsage(usage: TokenUsage, route?: TurnTokenUsageRoute): NormalizedAttempt | undefined {
+/**
+ * Validate one attempt's provider-reported usage sample: every count is a safe
+ * non-negative integer, reasoning stays within output, and the exact total is
+ * either reported consistently or derivable from both cache buckets.
+ * @param usage - the attempt's last usage sample.
+ * @returns the validated counts, or `undefined` when the sample cannot be trusted.
+ */
+export function normalizeAttemptUsage(usage: TokenUsage): AttemptUsage | undefined {
   const {
     inputTokens, outputTokens, cacheReadTokens, cacheWriteTokens, reasoningTokens, totalTokens,
   } = usage
@@ -119,8 +133,13 @@ function normalizeUsage(usage: TokenUsage, route?: TurnTokenUsageRoute): Normali
     ...cacheReadTokens === undefined ? {} : { cacheReadTokens },
     ...cacheWriteTokens === undefined ? {} : { cacheWriteTokens },
     ...reasoningTokens === undefined ? {} : { reasoningTokens },
-    ...route === undefined ? {} : { route },
   }
+}
+
+function normalizeUsage(usage: TokenUsage, route?: TurnTokenUsageRoute): NormalizedAttempt | undefined {
+  const attempt = normalizeAttemptUsage(usage)
+  if (attempt === undefined) return undefined
+  return route === undefined ? attempt : { ...attempt, route }
 }
 
 function aggregateAttempts(attempts: readonly NormalizedAttempt[]): TurnTokenUsage | undefined {

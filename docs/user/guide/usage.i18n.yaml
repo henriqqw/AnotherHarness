@@ -1,0 +1,25 @@
+# Bilingual-pair consistency record for usage.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/user/guide/usage.md
+/usage-dashboard:
+  en: 859759c8908befa4
+  zh: 2a5b9ddad55e0ada
+/usage-dashboard/open-the-section:
+  en: d322ca8c333b153e
+  zh: a860c53d607a9bd5
+/usage-dashboard/what-it-shows:
+  en: 5d76c623a266a6c4
+  zh: c6599270bfba5d1d
+/usage-dashboard/how-tokens-are-counted:
+  en: 4c67e1e8c45fb9cc
+  zh: b8e0933a198ecbc7
+/usage-dashboard/indexing:
+  en: 78cc4e1d1cfae30c
+  zh: 6bad4cc0d4a24844
+/usage-dashboard/deleting-and-archiving:
+  en: be629485f1393132
+  zh: 22da3ba88388e9c5
+/usage-dashboard/configuration:
+  en: fe13b6562a8d721e
+  zh: 47497f405e1892e6

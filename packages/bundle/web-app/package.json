@@ -147,6 +147,7 @@
     "@anotherharness/ah-session-log-export": "workspace:*",
     "@anotherharness/ah-session-reference": "workspace:*",
     "@anotherharness/ah-session-stats": "workspace:*",
+    "@anotherharness/ah-session-usage": "workspace:*",
     "@anotherharness/ah-session-turn-outline": "workspace:*",
     "@anotherharness/ah-skill-filesystem": "workspace:*",
     "@anotherharness/ah-subprocess": "workspace:*",

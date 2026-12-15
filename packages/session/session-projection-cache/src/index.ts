@@ -30,6 +30,7 @@ import type {
   ProjectionCheckpoint,
   ProjectionSnapshot,
   SessionProjectionMap,
+  SessionProjectionStateMap,
 } from '@anotherharness/ah-session-projection'
 import type { KvTable } from '@anotherharness/ah-storage-domain'
 import { projectionCacheDomainSpec } from './spec.ts'
@@ -166,6 +167,25 @@ export class SessionProjectionCache extends Service {
     const record = this.requireTable().get(meta.id)
     if (record === undefined || !currentLifecycleMatches(record.identity, expected)) return undefined
     return this.viewRecord(record, keys)
+  }
+
+  /**
+   * The zero-I/O read of one unit's stored state, host-only units included:
+   * the lifecycle-identity check of {@link cachedSnapshot}, then the
+   * registry's schema-validated read of the version-matching row. The state
+   * is as stale as the last durable checkpoint but never from an unrelated
+   * log or another Session format.
+   * @param meta - the stored session's header (identity witness; no log read).
+   * @param key - the registered unit key.
+   * @returns the stored state, or `undefined` when no usable row exists for this lifecycle.
+   */
+  cachedState<K extends keyof SessionProjectionStateMap>(
+    meta: SessionHeader,
+    key: K,
+  ): SessionProjectionStateMap[K] | undefined {
+    const record = this.requireTable().get(meta.id)
+    if (record === undefined || !currentLifecycleMatches(record.identity, lifecycleIdentityOf(meta))) return undefined
+    return this.ctx.sessionProjections.stateOfCheckpoint(record.rows, key)
   }
 
   /**
