@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-With `ah-web-search-searxng`, the harness searches the web through a SearXNG metasearch instance, typically one you host, without an API key or vendor account. Choose it when a deployment can reach an instance that serves JSON output and wants that instance's settings to choose the upstream engines. Results carry the snippets, titles, and publication dates the instance returns; a result without a snippet is dropped. The provider does not check that the instance is running, so an unreachable instance fails each search. The model-facing `web_search` tool lives in `ah-tool-web`.
+With `ah-web-search-searxng`, the harness searches the web through a SearXNG metasearch instance, typically one you host, without an API key or vendor account. Choose it when a deployment can reach an instance that serves JSON output and wants that instance's settings to choose the upstream engines. Results carry the snippets, titles, and publication dates the instance returns; a result without a URL or a snippet is dropped. The provider does not check that the instance is running, so an unreachable instance fails each search. The model-facing `web_search` tool lives in `ah-tool-web`.
 
 ## Table of Contents
 
@@ -48,16 +48,17 @@ Load the web service and the provider; `baseURL`, `categories`, and `language` f
 | `categories` | `$SEARXNG_CATEGORIES`, then `general` | Comma-separated SearXNG categories sent with every search, such as `general,it,science` |
 | `language` | `$SEARXNG_LANGUAGE`, then `all` | SearXNG language sent with every search, such as `en`, or `all` for any language |
 | `numResults` | (unset) | Default result count when a request carries no `maxResults`; must be a positive integer |
+| `userAgent` | `Mozilla/5.0 (compatible)` | `user-agent` header sent with every search; set it when a proxy or rate limiter in front of the instance filters on it. A value that is not a valid HTTP header value fails plugin load |
 
 [`src/index.ts`](src/index.ts) declares every accepted field and its JSDoc.
 
 ### What a search returns
 
-Each SearXNG result maps to a `WebSearchSource`: `url`, the trimmed `title`, the trimmed `content` as `snippet`, and the trimmed `publishedDate` as `publishedAt`. A result with blank or absent `content` is dropped, blank titles and dates are omitted, and sources keep the instance's order without deduplication. The first non-blank string in SearXNG's `answers[]` becomes the result `content` unchanged. A request's `maxResults` wins over the configured `numResults` default; because the SearXNG request carries no result count, the provider truncates the mapped sources to that bound itself and sets `truncated` when the bound removes any.
+Each SearXNG result maps to a `WebSearchSource`: the trimmed `url`, the trimmed `title`, the trimmed `content` as `snippet`, and the trimmed `publishedDate` as `publishedAt`. A result with a blank or absent `url` or `content` is dropped, blank titles and dates are omitted, and sources keep the instance's order without deduplication. The first non-blank string in SearXNG's `answers[]` becomes the result `content` unchanged. A request's `maxResults` wins over the configured `numResults` default; because the SearXNG request carries no result count, the provider truncates the mapped sources to that bound itself and sets `truncated` when the bound removes any.
 
 ### Failures and recovery
 
-Provider failures surface as `WebError` `WEB_PROVIDER_ERROR`: an unreachable instance, a non-2xx response, and a body that does not parse as JSON or that the result mapping cannot read. An aborted request surfaces as `WEB_ABORTED`. Messages for network and HTTP failures name the base URL to check. The request carries no credential and follows HTTP redirects. Callers route on the code; the model-facing `web_search` tool surfaces failures to the model under its own error wrapper.
+Provider failures surface as `WebError` `WEB_PROVIDER_ERROR`: an unreachable instance, a non-2xx response, and a body that does not follow SearXNG's JSON format. Such a body does not parse as JSON, lacks the `results` array, or holds a `results[]` entry that is not an object or whose `url`, `title`, `content`, or `publishedDate` is neither a string nor `null`; for a body that parses, the message names the first invalid JSON path, such as `results.1.content`. A cancellation, meaning the caller's signal aborts while the request or the body read is in progress, surfaces as `WEB_ABORTED` whatever reason the signal carries, and that reason, such as an `ah-timeout` `TimeoutReason`, becomes the error's `cause`. Messages for network and HTTP failures name the base URL to check. The request carries no credential and follows HTTP redirects. Callers route on the code; the model-facing `web_search` tool surfaces failures to the model under its own error wrapper.
 
 -----
 
@@ -71,23 +72,24 @@ This section explains the design decisions behind the provider; the observable b
 
 ### Design philosophy
 
-The provider is a thin adapter over SearXNG's JSON search API with three rules:
+The provider is a thin adapter over SearXNG's JSON search API with four rules:
 
 - **Selection without network access.** `available()` only checks that `baseURL` parses, so provider selection never contacts the instance; the first search shows whether it is reachable.
-- **Snippet-bearing sources only.** A source gets its `snippet` only from the engine's `content`; a result without one is dropped, so every source the model receives carries text.
+- **Validation at the wire boundary.** Before mapping, the body is checked against the fields the mapping reads, so a body in another format fails the search instead of reading as no results, and fields the mapping does not read can change freely.
+- **Linked, snippet-bearing sources only.** A source needs a URL and gets its `snippet` only from the engine's `content`; a result without either is dropped, so every source the model receives carries a link and text.
 - **Client-side result bound.** The request carries no result count, so the provider cuts the mapped sources to `maxResults` and reports `truncated` itself.
 
 ### Source map
 
 | File | Role |
 |---|---|
-| [`src/index.ts`](src/index.ts) | Plugin entry: config schema, launch-environment fallback, provider registration |
-| [`src/provider.ts`](src/provider.ts) | The `SearXNGSearchProvider`: request dispatch, failure classification, result mapping |
-| [`src/types.ts`](src/types.ts) | SearXNG wire types: `SearXNGResponse`, `SearXNGResult` |
+| [`src/index.ts`](src/index.ts) | Plugin entry: config schema, launch-environment fallback, `userAgent` header check, provider registration |
+| [`src/provider.ts`](src/provider.ts) | The `SearXNGSearchProvider`: request dispatch, JSON validation, failure classification, result mapping |
+| [`src/types.ts`](src/types.ts) | SearXNG wire types for the validated fields: `SearXNGResponse`, `SearXNGResult` |
 
 ### Request and mapping flow
 
-`search()` sends `GET {baseURL}/search` with the query as `q`, `format=json`, and the configured `categories` and `language`, plus an `accept: application/json` header and a fixed AnotherHarness `user-agent`; it follows redirects. A non-2xx status fails before the body is read. The parsed `results[]` are mapped one by one, snippet-less entries dropped, and the list is cut to the request's `maxResults`, else `numResults`; the first non-blank string answer becomes `content`. An abort — a `DOMException` named `AbortError` — becomes `WEB_ABORTED`; anything else becomes `WEB_PROVIDER_ERROR`.
+`search()` sends `GET {baseURL}/search` with the query as `q`, `format=json`, and the configured `categories` and `language`, plus an `accept: application/json` header and the configured `user-agent`, by default the generic `Mozilla/5.0 (compatible)`; it follows redirects. A non-2xx status fails before the body is read. The parsed body is validated with a zod schema limited to the fields the mapping reads, so other fields never fail a search and `answers[]` entries stay unchecked. The `results[]` are mapped one by one, entries without a URL or snippet dropped, and the list is cut to the request's `maxResults`, else `numResults`; the first non-blank string answer becomes `content`. A rejection of the request or the body read while the caller's signal is aborted becomes `WEB_ABORTED` with the signal's reason as `cause`, because `fetch` rejects with that reason rather than an `AbortError` when the signal carries one; anything else becomes `WEB_PROVIDER_ERROR`.
 
 </details>
 
@@ -123,11 +125,10 @@ No direct invalidation; the named consumer owns any request-prefix changes.
 These limits define when the provider is a poor fit. They are current package constraints.
 
 - **Selection never checks the instance** — `available()` only parses `baseURL`, and the default always parses, so a mounted provider stays selectable while no instance answers; each search then fails as `WEB_PROVIDER_ERROR`, and mounting it beside another usable search provider without `searchProvider` fails selection as `WEB_PROVIDER_AMBIGUOUS`.
-- **A result with blank or absent `content` is dropped entirely** — there is no snippet to map, and the request carries no result count, so a search can return fewer sources than `maxResults`.
+- **A result without a URL or snippet is dropped entirely** — a blank or absent `url` or `content` leaves no link or snippet to map, and the request carries no result count, so a search can return fewer sources than `maxResults`.
 - **Categories and language are deployment-wide** — every search sends the configured `categories` and `language`, and a request cannot change them; other SearXNG search parameters, such as `engines`, `time_range`, `safesearch`, and `pageno`, are never sent.
 - **Only string answers reach `content`** — the first non-blank string in `answers[]` becomes `content` without a source URL; non-string answers, `infoboxes`, and `suggestions` are discarded.
-- **The JSON body is cast, not validated** — a body without `results[]` yields an empty result instead of an error, a result without `url` still becomes a source, and only fields the mapping reads can fail the search as `WEB_PROVIDER_ERROR`.
-- **Abort classification is error-shape-based** — only a `DOMException` named `AbortError` maps to `WEB_ABORTED`; an abort carrying a custom reason (such as `ah-timeout`'s `TimeoutReason`) surfaces as `WEB_PROVIDER_ERROR` with the `is SearXNG running` message.
+- **A type change in a read field fails every search** — the body is validated with `url`, `title`, `content`, and `publishedDate` as strings or `null`, so a SearXNG release or plugin that changes one of those types fails each search as `WEB_PROVIDER_ERROR` until the provider is updated; the message names the field's JSON path.
 
 <a id="dev-note"></a>
 ### Dev Note

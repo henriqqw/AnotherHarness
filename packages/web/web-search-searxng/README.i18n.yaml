@@ -9,8 +9,8 @@
   en: 47f17e94a8dc6b14
   zh: 23fcb8185ea8b2e4
 /anotherharness-ah-web-search-searxng/summary:
-  en: c23e876eceec309c
-  zh: 2c631cd52c1a92b2
+  en: ca02502b265abe0a
+  zh: fe0134360168469c
 /anotherharness-ah-web-search-searxng/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -21,26 +21,26 @@
   en: a9af3c85cffcb259
   zh: ec70dea9c0ef34f1
 /anotherharness-ah-web-search-searxng/use-this-package/minimal-configuration:
-  en: 52cfa38b4936fd56
-  zh: 38bab66c92d4b275
+  en: d87f8007902154f1
+  zh: 18e2c655e84a0313
 /anotherharness-ah-web-search-searxng/use-this-package/what-a-search-returns:
-  en: 4e7f5ba921474028
-  zh: 8a2b2f506c5d63a1
+  en: ff2c96cd6e3fc921
+  zh: 45975680b58dad92
 /anotherharness-ah-web-search-searxng/use-this-package/failures-and-recovery:
-  en: 2d4b6b847a4138f6
-  zh: 3573d3ab64dc7728
+  en: 6aabfa356a82bfe5
+  zh: 40951a78f51c9add
 /anotherharness-ah-web-search-searxng/understand-the-implementation:
   en: 9842c69ad3636bb3
   zh: 3cdc3f816cbdd0cb
 /anotherharness-ah-web-search-searxng/understand-the-implementation/design-philosophy:
-  en: e38c8c1519139d9e
-  zh: e45dd069392bcad6
+  en: 50f1d09cb2b59c2c
+  zh: f91f0dd21c2e8d54
 /anotherharness-ah-web-search-searxng/understand-the-implementation/source-map:
-  en: 806e1496c6cf5d87
-  zh: aefffdd2fa8dc444
+  en: c97685bf52ac0f17
+  zh: 2d5ea9ce572cca7a
 /anotherharness-ah-web-search-searxng/understand-the-implementation/request-and-mapping-flow:
-  en: 30eb92551dc232f7
-  zh: 06b66cfdc6689f38
+  en: dbf288dab8fd7aec
+  zh: db948a2a9f0b96af
 /anotherharness-ah-web-search-searxng/further-exploration:
   en: e33e89357093f134
   zh: a5c72fad9a7d35db
@@ -51,8 +51,8 @@
   en: 40294c1c31b74824
   zh: d75d48f485447a74
 /anotherharness-ah-web-search-searxng/known-limitations-and-deferred-work:
-  en: 8dcdbb71b1ec29b3
-  zh: 50a02ecfb69abdf9
+  en: bdd2da63f2ab906b
+  zh: b040b3c440c63238
 /anotherharness-ah-web-search-searxng/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

@@ -27,12 +27,14 @@ import {
   SEARXNG_DEFAULT_BASE_URL,
   SEARXNG_DEFAULT_CATEGORIES,
   SEARXNG_DEFAULT_LANGUAGE,
+  SEARXNG_DEFAULT_USER_AGENT,
 } from './provider.ts'
 
 export {
   SEARXNG_DEFAULT_BASE_URL,
   SEARXNG_DEFAULT_CATEGORIES,
   SEARXNG_DEFAULT_LANGUAGE,
+  SEARXNG_DEFAULT_USER_AGENT,
   SEARXNG_PROVIDER_ID,
   SearXNGSearchProvider,
 } from './provider.ts'
@@ -67,6 +69,14 @@ export interface Config {
    * Omitted = no default (SearXNG returns however many engines produce).
    */
   numResults?: number
+  /**
+   * `user-agent` header sent on every search. Defaults to the generic
+   * `Mozilla/5.0 (compatible)`, which names neither the product nor its
+   * version; set it when a proxy or SearXNG limiter in front of the instance
+   * filters on the header. A value that is not a valid HTTP header value
+   * fails plugin load.
+   */
+  userAgent?: string
 }
 
 export const Config: z<Config> = z.object({
@@ -74,6 +84,7 @@ export const Config: z<Config> = z.object({
   categories: z.string(),
   language: z.string(),
   numResults: z.number().step(1).min(1),
+  userAgent: z.string(),
 })
 
 /** Register the SearXNG search provider with `ctx.web`. */
@@ -90,5 +101,20 @@ export function apply(ctx: Context, config: Config): void {
       ?? env.get('SEARXNG_LANGUAGE')?.value
       ?? SEARXNG_DEFAULT_LANGUAGE,
     ...config.numResults !== undefined ? { numResults: config.numResults } : {},
+    userAgent: validUserAgent(config.userAgent ?? SEARXNG_DEFAULT_USER_AGENT),
   }))
+}
+
+/**
+ * Fail plugin load for a `userAgent` that `fetch` would reject on every search.
+ * @param value - the configured or default `user-agent` value.
+ * @returns `value` unchanged.
+ */
+function validUserAgent(value: string): string {
+  try {
+    new Headers().set('user-agent', value)
+  } catch (error: unknown) {
+    throw new Error('web-search-searxng: userAgent is not a valid HTTP header value', { cause: error })
+  }
+  return value
 }
