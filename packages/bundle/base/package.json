@@ -64,6 +64,7 @@
     "@anotherharness/ah-llm-deepseek-account": "workspace:*",
     "@anotherharness/ah-llm-deepseek-api-key": "workspace:*",
     "@anotherharness/ah-llm-pi-ai": "workspace:*",
+    "@anotherharness/ah-llm-fallback": "workspace:*",
     "@anotherharness/ah-llm-retry": "workspace:*",
     "@anotherharness/ah-llm-vision-bridge": "workspace:*",
     "@anotherharness/ah-mcp-resources": "workspace:*",

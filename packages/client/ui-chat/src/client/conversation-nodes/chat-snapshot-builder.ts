@@ -905,6 +905,7 @@ function legacyContribution(raw: ChatConversationViewNode): LegacyContribution {
       }
     case 'turn-tail':
     case 'system-prompt':
+    case 'model-fallback':
       // These known Chat rows intentionally make no legacy timeline contribution.
       return EMPTY_CONTRIBUTION
     default:
