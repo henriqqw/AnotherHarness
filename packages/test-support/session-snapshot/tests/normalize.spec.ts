@@ -541,6 +541,17 @@ describe('normalizeSessionLog', () => {
     expect(out).toContain('"childCreatedAt":0')
   })
 
+  it('normalizes fallback and combo cooldown ends and keeps events without one', () => {
+    const combo = JSON.stringify({ type: 'llm/combo', seq: 2, time: 5, data: { phase: 'switched', cooldownUntil: 123 } })
+    const fallback = JSON.stringify({ type: 'llm/fallback', seq: 3, time: 6, data: { phase: 'exhausted', cooldownUntil: 124 } })
+    const routed = JSON.stringify({ type: 'llm/combo', seq: 4, time: 7, data: { phase: 'routed' } })
+    const nullData = JSON.stringify({ type: 'llm/combo', seq: 5, time: 8, data: null })
+    const out = normalizeSessionLog(`${header({})}\n${combo}\n${fallback}\n${routed}\n${nullData}\n`, ctx)
+    expect(out).toContain('"phase":"switched","cooldownUntil":0')
+    expect(out).toContain('"phase":"exhausted","cooldownUntil":0')
+    expect(out).toContain('"phase":"routed"}')
+  })
+
   it('handles complete envelopes when optional normalized fields are absent', () => {
     const bareHeader = JSON.stringify({ type: 'session', id: 's' })
     const bareHook = JSON.stringify({ type: 'hook/result', seq: 2, time: 5, data: { decision: 'allow' } })
