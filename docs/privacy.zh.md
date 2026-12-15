@@ -12,6 +12,7 @@
 - agent 运行的 **Web 工具**：搜索查询发往所配置的搜索提供方，被抓取的页面看到的是通用 `user-agent` `Mozilla/5.0 (compatible)`。
 - 由你发起的**提供方账号登录**，例如 DeepSeek Account，它会联系该提供方的平台。
 - 你自行开启的**可选能力**，例如[浏览器操作与桌面操作](user/guide/browser-and-desktop.zh.md)或 MCP 服务器。
+- 你刷新的**技能来源**：在[技能](user/guide/skills.zh.md)中对 Git 来源点击刷新时，会用你的 Git 访问该来源 URL 中的主机，对方收到的是你的 Git 配置所发送的内容。添加来源、审阅、安装以及文件夹来源都不会发送任何内容。
 
 ## 永远不会离开机器的内容
 

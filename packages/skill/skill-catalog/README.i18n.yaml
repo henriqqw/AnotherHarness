@@ -1,0 +1,64 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/skill/skill-catalog/README.md
+/:
+  en: 3ff1c83f8742b842
+  zh: 68afe385363fabe8
+/anotherharness-ah-skill-catalog:
+  en: 70652d41eb00ea37
+  zh: 2d43f512165232df
+/anotherharness-ah-skill-catalog/summary:
+  en: a316362a0e22ec22
+  zh: 147dfdd5eeaa8087
+/anotherharness-ah-skill-catalog/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/anotherharness-ah-skill-catalog/use-this-package:
+  en: a98764a0f1664fc0
+  zh: 8e9466e39d42ca2b
+/anotherharness-ah-skill-catalog/use-this-package/when-to-choose-it:
+  en: 0724921e28f3d6f4
+  zh: 6eff177d8f515748
+/anotherharness-ah-skill-catalog/use-this-package/minimal-configuration:
+  en: 6e511f3ba990eac8
+  zh: b61b1862d09b4bfe
+/anotherharness-ah-skill-catalog/use-this-package/sources:
+  en: 5a99042ef8590296
+  zh: acf96635483365ec
+/anotherharness-ah-skill-catalog/use-this-package/refresh-and-discovery:
+  en: d5b0dd0836cbef8f
+  zh: 5682f518a208f205
+/anotherharness-ah-skill-catalog/use-this-package/review-and-install:
+  en: bab7312b3546b788
+  zh: 3e4375cd2251f730
+/anotherharness-ah-skill-catalog/use-this-package/installed-skills:
+  en: 1ddac24ba5b3cdff
+  zh: 7186b63bcbb391f6
+/anotherharness-ah-skill-catalog/use-this-package/remote-surface:
+  en: bc6b75b7bc4d11b6
+  zh: b8654f261fa58787
+/anotherharness-ah-skill-catalog/use-this-package/ledger-and-managed-root:
+  en: 1d771460860dc96e
+  zh: 1b0b21857dc39b3f
+/anotherharness-ah-skill-catalog/use-this-package/git-and-network:
+  en: 283437d7e4e68f14
+  zh: 1b64495eb2df9367
+/anotherharness-ah-skill-catalog/understand-the-implementation:
+  en: 4d6151106968a958
+  zh: f0016e141de5bdc4
+/anotherharness-ah-skill-catalog/further-exploration:
+  en: ef5b838b515b91de
+  zh: d3d22034e6606c44
+/anotherharness-ah-skill-catalog/model-experience:
+  en: 9bb34bf58e8a4df7
+  zh: 0b4d01548b58782a
+/anotherharness-ah-skill-catalog/model-experience/kv-cache-effect:
+  en: eb036f52ad530447
+  zh: 428d9e1554ba6548
+/anotherharness-ah-skill-catalog/known-limitations-and-deferred-work:
+  en: 714c0ffd7528cd55
+  zh: 01e2539c3529b6b8
+/anotherharness-ah-skill-catalog/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

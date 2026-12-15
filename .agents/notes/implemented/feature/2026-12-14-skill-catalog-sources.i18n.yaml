@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-12-14-skill-catalog-sources.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-12-14-skill-catalog-sources.md
+/agent-note-skill-catalog-from-user-added-sources:
+  en: c352be2e5d57b28b
+  zh: 3e0b714fa9a572ff
+/agent-note-skill-catalog-from-user-added-sources/problem:
+  en: c049b166c34dc214
+  zh: f04dc909c162c858
+/agent-note-skill-catalog-from-user-added-sources/decision:
+  en: 0bc3385bda8f5598
+  zh: ff63c83f1ed2fd27
+/agent-note-skill-catalog-from-user-added-sources/alternatives-considered:
+  en: e9453229efb958a5
+  zh: c1328daa95fe3a63
+/agent-note-skill-catalog-from-user-added-sources/consequences:
+  en: 38945067fef95228
+  zh: 0762ac5de8012b25
+/agent-note-skill-catalog-from-user-added-sources/testing:
+  en: 12cc61969d2e788c
+  zh: bde2b72852066f5e
