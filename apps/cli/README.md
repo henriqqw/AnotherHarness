@@ -51,7 +51,7 @@ The [CLI behavior reference](reference/README.md) owns exact layer precedence, f
 
 ## Optional overlays
 
-`config/examples/` ships opt-in overlays for GitHub review webhooks, memory MCP servers, and runtime Cordis tools. They are never part of a default profile; the [user guides](../../docs/user/guide/index.md) and [developer practice guides](../../docs/user/develop/practice/index.md) own setup and safety instructions.
+`config/examples/` ships opt-in overlays for [memory MCP servers](../../docs/user/guide/mcp-memory.md) and [browser and desktop use](../../docs/user/guide/browser-and-desktop.md). They are never part of a default profile; those guides own setup and safety instructions. Memory overlays name only packages the `ah` installation declares. Browser and desktop overlays name experimental packages that [default-product isolation](../../.agents/notes/implemented/process/2026-09-12-default-product-experimental-isolation.md) keeps out of the installation, so they run from a source checkout through `pnpm ah`; `verify-cordis-config` checks each overlay against the packages its launch resolves.
 
 ## Development
 
