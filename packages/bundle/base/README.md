@@ -67,6 +67,20 @@ The bundle mounts [MCP resources](../../mcp/mcp-resources/README.md) once. Confi
 
 On macOS and Linux you get the bash shell tools; on Windows you get the PowerShell twins instead, so exactly one shell stack is available per machine. The safety behavior is identical on every platform. A Windows host that prefers the unconfined PowerShell executor can switch the shell rows in its profile patch — the switch must disable both PowerShell rows and re-enable both bash rows, otherwise the profile fails to load.
 
+<a id="web-search-provider"></a>
+### Web search provider
+
+Web search uses DeepSeek unless `AH_WEB_SEARCH_PROVIDER` names another provider id when the profile loads; an empty value counts as unset. `AH_WEB_SEARCH_PROVIDER=searxng` switches to the [SearXNG provider](../../web/web-search-searxng/README.md), which queries `$SEARXNG_BASE_URL`, or `http://127.0.0.1:8888` when that variable is unset or empty. An id that the profile does not mount fails each search with `WEB_PROVIDER_CONFIGURED_MISSING`. A profile patch that configures the `web` row takes precedence over the variable; to pin SearXNG there, also enable its row:
+
+```yaml
+- id: web
+  config:
+    searchProvider: searxng
+    fetchProvider: http
+- id: web-search-searxng
+  disabled: false
+```
+
 ### Changing the defaults
 
 To change what a profile built on this core provides — a different default model, a stricter permission mode, extra or fewer tools — edit your profile's `cordis.patch.yml` or add a later bundle. Each patch entry replaces the target's whole configuration, so restate every setting you want to keep. Keep the sandboxed filesystem provider as the single file-write path: adding the plain filesystem provider on top of it makes the profile fail to load.
@@ -96,6 +110,7 @@ The patch gates the two shell stacks by platform on its own rows: `bash-sandbox`
 | [`cordis.patch.yml`](cordis.patch.yml) | The bundle substance: the base plugin rows, with per-row rationale as inline comments |
 | [`src/index.ts`](src/index.ts) | Package entry; carries no runtime API |
 | [`tests/base.spec.ts`](tests/base.spec.ts) | Manifest declaration and platform-gating checks |
+| [`tests/web-search-provider.spec.ts`](tests/web-search-provider.spec.ts) | Web search provider selection through the Loader for each environment and profile patch |
 
 </details>
 

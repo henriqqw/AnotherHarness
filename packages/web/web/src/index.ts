@@ -73,9 +73,9 @@ export interface WebRuntimeConfig {
  */
 export class WebRuntime extends Service {
   /**
-   * Provider selection config. Operational env overrides feed the SAME fields:
-   * `$AH_WEB_SEARCH_PROVIDER` / `$AH_WEB_FETCH_PROVIDER` are equivalent to
-   * `searchProvider` / `fetchProvider` and are NOT a hidden priority chain.
+   * Provider selection config. `$AH_WEB_SEARCH_PROVIDER` / `$AH_WEB_FETCH_PROVIDER`
+   * supply `searchProvider` / `fetchProvider` only while that field is unset; a
+   * configured value wins.
    */
   static Config: z<WebRuntimeConfig> = z.object({
     searchProvider: z.string(),

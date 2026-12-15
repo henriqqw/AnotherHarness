@@ -51,7 +51,7 @@ profile 目录包含一个 `package.json`，其中记录树外插件依赖，以
 
 ## 可选覆盖层
 
-`config/examples/` 交付 GitHub 评审 webhook、记忆 MCP 服务器与运行时 Cordis 工具的可选覆盖层。它们绝不属于默认 profile；设置与安全说明由[用户指南](../../docs/user/guide/index.zh.md)和[开发实战指南](../../docs/user/develop/practice/index.zh.md)负责。
+`config/examples/` 交付[记忆 MCP 服务器](../../docs/user/guide/mcp-memory.zh.md)与[浏览器和桌面操作](../../docs/user/guide/browser-and-desktop.zh.md)的可选覆盖层。它们绝不属于默认 profile；设置与安全说明由这些指南负责。记忆覆盖层只引用 `ah` 安装声明的包。浏览器与桌面覆盖层引用实验性包，[默认产品隔离](../../.agents/notes/implemented/process/2026-09-12-default-product-experimental-isolation.zh.md)使这些包不进入安装，因此它们在源码检出中通过 `pnpm ah` 运行；`verify-cordis-config` 按每个覆盖层的启动方式所能解析的包检查它。
 
 ## 开发
 
