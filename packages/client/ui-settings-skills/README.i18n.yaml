@@ -1,0 +1,49 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-settings-skills/README.md
+/:
+  en: a1fec79377057d54
+  zh: 18bc02982f697e76
+/anotherharness-ah-client-ui-settings-skills:
+  en: b40683846f3bfb2a
+  zh: 7d95f220bd132ce2
+/anotherharness-ah-client-ui-settings-skills/summary:
+  en: 89401ac1621e0427
+  zh: f134ed26eb321095
+/anotherharness-ah-client-ui-settings-skills/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/anotherharness-ah-client-ui-settings-skills/use-this-package:
+  en: c26801102147dda6
+  zh: 120f14d9497e1772
+/anotherharness-ah-client-ui-settings-skills/use-this-package/installed-tab:
+  en: c7ad342ad551f75d
+  zh: da20eefb6812ca6f
+/anotherharness-ah-client-ui-settings-skills/use-this-package/catalog-tab:
+  en: b60dc32d002e8437
+  zh: c6ba0dc0b17b546d
+/anotherharness-ah-client-ui-settings-skills/use-this-package/review-and-file-view:
+  en: cbff8252e7bcb67a
+  zh: 40c3878bf7fea756
+/anotherharness-ah-client-ui-settings-skills/use-this-package/search:
+  en: 60b2253737127675
+  zh: b640e9f1ac41a09f
+/anotherharness-ah-client-ui-settings-skills/understand-the-implementation:
+  en: 929de44e10113236
+  zh: 5aee1f37c6dd4d1e
+/anotherharness-ah-client-ui-settings-skills/further-exploration:
+  en: 666eb3078b35ad50
+  zh: f6e8256340ab8669
+/anotherharness-ah-client-ui-settings-skills/model-experience:
+  en: 75cf7aba84c8f88a
+  zh: 4ff24cacd6cfa532
+/anotherharness-ah-client-ui-settings-skills/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: 6e1c9a8fdde89577
+/anotherharness-ah-client-ui-settings-skills/known-limitations-and-deferred-work:
+  en: 6ed67f2147f8b619
+  zh: 81fd24210a8518b3
+/anotherharness-ah-client-ui-settings-skills/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

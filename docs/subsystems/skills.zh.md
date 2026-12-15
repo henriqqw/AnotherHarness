@@ -2,7 +2,7 @@
 
 [English](skills.md) | 中文
 
-[skill（技能）能力族](../../packages/skill) 包含 Service Definition（[ah-skill](../../packages/skill/skill)，`ctx.skills`）、本地 Service Provider（[ah-skill-filesystem](../../packages/skill/skill-filesystem)）、可选的随包提供方（[ah-skill-badge](../../packages/experimental/skill-badge)、[ah-skill-office](../../packages/skill/skill-office) 及 [ah-sandbox-windows-acl](../../packages/sandbox/sandbox-windows-acl) 中的 Windows ACL 诊断提供方）和 Consumer（[ah-tool-skill](../../packages/skill/tool-skill)）。注册表在其宿主层与各 scope 层之间合并各提供方的目录；提供方贡献本地或随包 skill；Consumer 拥有初始目录和替换目录，以及面向模型的 `skill` 工具。skill 是可选的指令而非会话事件，因此其词汇定义在此处而非 [core.md](core.zh.md)。
+[skill（技能）能力族](../../packages/skill) 包含 Service Definition（[ah-skill](../../packages/skill/skill)，`ctx.skills`）、本地 Service Provider（[ah-skill-filesystem](../../packages/skill/skill-filesystem)）、用于审阅后安装的目录 Service Provider（[ah-skill-catalog](../../packages/skill/skill-catalog)，`ctx.skillCatalog`）、可选的随包提供方（[ah-skill-badge](../../packages/experimental/skill-badge)、[ah-skill-office](../../packages/skill/skill-office) 及 [ah-sandbox-windows-acl](../../packages/sandbox/sandbox-windows-acl) 中的 Windows ACL 诊断提供方）和 Consumer（[ah-tool-skill](../../packages/skill/tool-skill)）。注册表在其宿主层与各 scope 层之间合并各提供方的目录；提供方贡献本地或随包 skill；Consumer 拥有初始目录和替换目录，以及面向模型的 `skill` 工具。skill 是可选的指令而非会话事件，因此其词汇定义在此处而非 [core.md](core.zh.md)。
 
 源码：[`packages/skill/skill/src/index.ts`](../../packages/skill/skill/src/index.ts)、[`packages/skill/skill-filesystem/src/index.ts`](../../packages/skill/skill-filesystem/src/index.ts)、[`packages/experimental/skill-badge/src/index.ts`](../../packages/experimental/skill-badge/src/index.ts)、[`packages/skill/skill-office/src/index.ts`](../../packages/skill/skill-office/src/index.ts)、[`packages/sandbox/sandbox-windows-acl/src/acl-skill.ts`](../../packages/sandbox/sandbox-windows-acl/src/acl-skill.ts) 与 [`packages/skill/tool-skill/src/index.ts`](../../packages/skill/tool-skill/src/index.ts)。
 
@@ -79,6 +79,10 @@ interface SkillProviderControl {
 `ah-skill-badge` 在 `BUNDLED_SKILL_RANK` 注册一个不可变的 `bundled` 候选项，并通过 `resourceBase` 公开其随包资产目录。交付的 CLI（命令行界面）将该插件声明为禁用，因此启用其组合配置行即为显式选择加入。
 
 Chokidar 会监视现有根目录中直属 bundle 和平铺条目的添加与移除，以及直属 skill 条目的变更。缺失的根目录会从最近的现有祖先开始，逐个跟踪缺失路径段，直至 Chokidar 可以附加。bundle 下的资源文件变更不属于目录变更。面向模型的 `write` 和 `edit` 观测会在目标路径与目录相关时同步使提供方目录失效，而宿主 watcher 覆盖 IDE、Git、shell 和外部进程产生的变更。watcher 失败会使当前观测不完整，但不会在直接加载时隐藏可读候选项；项目作用域 watcher 使用按配置设限的 LRU。
+
+## 目录安装的 skill
+
+[ah-skill-catalog](../../packages/skill/skill-catalog/README.zh.md) 从其宿主配置行注册一个提供方 `catalog`，因此其 skill 以 Config `rank` 450 位于全局层：排在 `<ahHome>/skills`（400）之后、`<agentsHome>/skills`（500）与随包根目录（600）之前，而任一预设层中的同名 skill 直接胜出。其 `list()` 返回已启用且托管副本与审阅时文件哈希一致的账本条目，带有 `source: 'catalog'` 以及安装时记录的描述、使用提示与调用标记；`get()` 会重新计算副本中每个文件的哈希，对已修改的 skill 返回 `undefined`。每次账本变更或新的已修改标记都会调用控制对象的 `invalidate()`，因此目录 Consumer 与 `/` 列表无需重启即可跟随安装、禁用与移除。
 
 ## skill 身份
 
@@ -263,6 +267,94 @@ Host service backing `ctx.remote.skills` without activating a cold Agent.
 
 Source: [`packages/api/session-controller/src/skill-catalog.ts`](../../packages/api/session-controller/src/skill-catalog.ts)
 
+<a id="ctxskillcatalog--skillcatalogservice"></a>
+
+### `ctx.skillCatalog` — `SkillCatalogService`
+
+Host service serving the `skillCatalog` Remote. Only `refresh` of a Git source runs Git; every other operation reads and writes files under `root` and the ledger.
+
+```ts cordis-catalog
+/**
+ * List every source with its refresh record and the listing of its last scan. After a
+ * Host start the first call scans existing clones and refreshed local folders without Git.
+ * @returns one view per configured source, in Config order.
+ */
+@Remote('sources') async sources(): Promise<SkillSourceView[]>
+
+/**
+ * Validate a source, assign its id, and save it in the profile patch. Never contacts the network.
+ * @param request - Git URL with optional ref, or an absolute local folder.
+ * @returns the new source, not yet refreshed.
+ * @throws RemoteError `skill-catalog/invalid-source` with the reason; nothing is saved.
+ */
+@Remote('addSource') async addSource(request: SkillSourceRequest): Promise<SkillSourceView>
+
+/**
+ * Remove a source from the profile patch with its clone and refresh record; skills
+ * installed from it stay installed.
+ * @param request - source to remove.
+ * @returns the removal.
+ */
+@Remote('removeSource') async removeSource(request: SkillSourceTarget): Promise<SkillRemoval>
+
+/**
+ * Refresh one source: clone a Git source into staging and replace its clone, or rescan
+ * a local folder. The only operation that runs Git. A failure keeps the previous clone,
+ * commit, and listing and is stored on the refresh record.
+ * @param request - source to refresh.
+ * @returns the refreshed source.
+ */
+@Remote('refresh') async refresh(request: SkillSourceTarget): Promise<SkillSourceView>
+
+/**
+ * Read a bundle for review: every file with its size, SHA-256, executable bit, and
+ * script and binary flags, plus the tree hash `installSkill` requires.
+ * @param request - source and bundle name.
+ * @returns the review.
+ */
+@Remote('preview') async preview(request: SkillBundleTarget): Promise<SkillReview>
+
+/**
+ * Install the reviewed bytes of a bundle, or update a skill installed from the same
+ * source, keeping its enabled state.
+ * @param request - source, bundle name, and the tree hash the review showed.
+ * @returns the installed skill.
+ * @throws RemoteError `skill-catalog/changed-since-review` when any file changed; nothing is written.
+ */
+@Remote('installSkill') async installSkill(request: SkillInstallRequest): Promise<InstalledSkillView>
+
+/**
+ * List installed skills with their integrity status and the views where another
+ * skill with the same name wins.
+ * @returns the ledger entries in name order.
+ */
+@Remote('installed') async installed(): Promise<InstalledSkillView[]>
+
+/**
+ * Show one file as source text: a file of an installed skill's managed copy, or of a
+ * bundle in a source.
+ * @param request - target and bundle-relative path; the path defaults to `SKILL.md`.
+ * @returns the file's size, hash, and text unless it is binary.
+ */
+@Remote('view') async view(request: SkillFileRequest): Promise<SkillFileView>
+
+/**
+ * Enable or disable an installed skill; files stay.
+ * @param request - skill name and the new state.
+ * @returns the installed skill.
+ */
+@Remote('setEnabled') async setEnabled(request: SkillEnableRequest): Promise<InstalledSkillView>
+
+/**
+ * Delete an installed skill's managed copy and ledger entry; no other path changes.
+ * @param request - skill name.
+ * @returns the removal.
+ */
+@Remote('removeSkill') async removeSkill(request: InstalledSkillTarget): Promise<SkillRemoval>
+```
+
+Source: [`packages/skill/skill-catalog/src/index.ts`](../../packages/skill/skill-catalog/src/index.ts)
+
 <a id="ctxskills--skillregistry"></a>
 
 ### `ctx.skills` — `SkillRegistry`
@@ -326,6 +418,28 @@ async get(name: string, options: SkillViewOptions = {}): Promise<SkillDefinition
 ```
 
 Source: [`packages/skill/skill/src/index.ts`](../../packages/skill/skill/src/index.ts)
+
+<a id="skill-catalog-events"></a>
+
+### `skill-catalog/*` events
+
+<a id="skill-catalogchanged--emit"></a>
+
+#### `skill-catalog/changed` — emit
+
+Sources, refresh records, or the installed-skill ledger changed, or an installed skill was newly found modified. Emitted after the change is committed; clients refetch. Listener failures are contained.
+
+```ts cordis-catalog
+/**
+ * Sources, refresh records, or the installed-skill ledger changed, or an
+ * installed skill was newly found modified. Emitted after the change is
+ * committed; clients refetch. Listener failures are contained.
+ * @mode emit
+ */
+'skill-catalog/changed'(): void
+```
+
+Source: [`packages/skill/skill-catalog/src/types.ts`](../../packages/skill/skill-catalog/src/types.ts)
 
 <a id="skills-events"></a>
 

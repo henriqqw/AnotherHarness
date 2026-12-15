@@ -12,6 +12,7 @@ Only the traffic you cause:
 - **Web tools** the agent runs: search queries go to the configured search provider, and fetched pages see the generic `user-agent` `Mozilla/5.0 (compatible)`.
 - **Provider account sign-in** that you start, such as DeepSeek Account, which contacts that provider's platform.
 - **Opt-in capabilities** you enable yourself, such as [browser use and desktop use](user/guide/browser-and-desktop.md) or MCP servers.
+- **Skill sources you refresh**: Refresh on a Git source in [Skills](user/guide/skills.md) runs your Git against the host in that source's URL, which receives what your Git configuration sends. Adding a source, reviewing, installing, and folder sources send nothing.
 
 ## What never leaves the machine
 

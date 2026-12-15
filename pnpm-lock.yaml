@@ -70,6 +70,9 @@ importers:
       '@anotherharness/ah-mcp-client':
         specifier: workspace:*
         version: link:packages/mcp/mcp-client
+      '@anotherharness/ah-skill-catalog':
+        specifier: workspace:*
+        version: link:packages/skill/skill-catalog
       '@anotherharness/ah-skill-office':
         specifier: workspace:*
         version: link:packages/skill/skill-office
@@ -1394,6 +1397,9 @@ importers:
       '@anotherharness/ah-settings':
         specifier: workspace:*
         version: link:../../settings/settings
+      '@anotherharness/ah-skill-catalog':
+        specifier: workspace:*
+        version: link:../../skill/skill-catalog
       '@anotherharness/ah-subagent':
         specifier: workspace:*
         version: link:../../subagent/subagent
@@ -2690,6 +2696,9 @@ importers:
       '@anotherharness/ah-client-ui-settings-shell':
         specifier: workspace:*
         version: link:../../client/ui-settings-shell
+      '@anotherharness/ah-client-ui-settings-skills':
+        specifier: workspace:*
+        version: link:../../client/ui-settings-skills
       '@anotherharness/ah-client-ui-settings-subagent':
         specifier: workspace:*
         version: link:../../client/ui-settings-subagent
@@ -2834,6 +2843,9 @@ importers:
       '@anotherharness/ah-session-usage':
         specifier: workspace:*
         version: link:../../session/session-usage
+      '@anotherharness/ah-skill-catalog':
+        specifier: workspace:*
+        version: link:../../skill/skill-catalog
       '@anotherharness/ah-skill-filesystem':
         specifier: workspace:*
         version: link:../../skill/skill-filesystem
@@ -5504,6 +5516,48 @@ importers:
       react:
         specifier: ^18.2.0
         version: 18.3.1
+
+  packages/client/ui-settings-skills:
+    devDependencies:
+      '@anotherharness/ah-api-remotes':
+        specifier: workspace:*
+        version: link:../../api/remotes
+      '@anotherharness/ah-client-locale':
+        specifier: workspace:*
+        version: link:../locale
+      '@anotherharness/ah-client-store':
+        specifier: workspace:*
+        version: link:../store
+      '@anotherharness/ah-client-test-runtime':
+        specifier: workspace:*
+        version: link:../../test-support/client-runtime
+      '@anotherharness/ah-client-ui-primitives':
+        specifier: workspace:*
+        version: link:../ui-primitives
+      '@anotherharness/ah-client-ui-renderer':
+        specifier: workspace:*
+        version: link:../ui-renderer
+      '@anotherharness/ah-client-ui-settings':
+        specifier: workspace:*
+        version: link:../ui-settings
+      '@anotherharness/ah-client-ui-slots':
+        specifier: workspace:*
+        version: link:../ui-slots
+      '@anotherharness/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@testing-library/react':
+        specifier: ^16.3.3
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@types/react':
+        specifier: ~18.3.1
+        version: 18.3.31
+      react:
+        specifier: ^18.2.0
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.2.0
+        version: 18.3.1(react@18.3.1)
 
   packages/client/ui-settings-subagent:
     devDependencies:
@@ -13391,6 +13445,9 @@ importers:
       '@anotherharness/schemastery':
         specifier: link:../../../vendor/schemastery
         version: link:../../../vendor/schemastery
+      yaml:
+        specifier: ^2.4.2
+        version: 2.9.0
     devDependencies:
       '@anotherharness/ah-llm':
         specifier: workspace:*
@@ -13402,6 +13459,61 @@ importers:
         specifier: workspace:~
         version: link:../../../vendor/cordis
 
+  packages/skill/skill-catalog:
+    dependencies:
+      '@anotherharness/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+      zod:
+        specifier: ^4.4.3
+        version: 4.4.3
+    devDependencies:
+      '@anotherharness/ah-agent-preset-registry':
+        specifier: workspace:*
+        version: link:../../preset/agent-preset-registry
+      '@anotherharness/ah-app-boot':
+        specifier: workspace:*
+        version: link:../../boot/app-boot
+      '@anotherharness/ah-brand':
+        specifier: workspace:*
+        version: link:../../util/brand
+      '@anotherharness/ah-config-editor':
+        specifier: workspace:*
+        version: link:../../boot/config-editor
+      '@anotherharness/ah-scope':
+        specifier: workspace:*
+        version: link:../../core/scope
+      '@anotherharness/ah-settings':
+        specifier: workspace:*
+        version: link:../../settings/settings
+      '@anotherharness/ah-skill':
+        specifier: workspace:*
+        version: link:../skill
+      '@anotherharness/ah-storage':
+        specifier: workspace:*
+        version: link:../../storage/storage
+      '@anotherharness/ah-storage-domain':
+        specifier: workspace:*
+        version: link:../../storage/storage-domain
+      '@anotherharness/ah-storage-json':
+        specifier: workspace:*
+        version: link:../../storage/storage-json
+      '@anotherharness/ah-subprocess':
+        specifier: workspace:*
+        version: link:../../subprocess/subprocess
+      '@anotherharness/ah-subprocess-local':
+        specifier: workspace:*
+        version: link:../../subprocess/subprocess-local
+      '@anotherharness/ah-typert-protocol':
+        specifier: workspace:*
+        version: link:../../typert/protocol
+      '@anotherharness/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@anotherharness/cordis-plugin-loader':
+        specifier: workspace:~
+        version: link:../../../vendor/loader
+
   packages/skill/skill-filesystem:
     dependencies:
       '@anotherharness/schemastery':
@@ -13410,9 +13522,6 @@ importers:
       chokidar:
         specifier: ^5.0.0
         version: 5.0.0
-      yaml:
-        specifier: ^2.4.2
-        version: 2.9.0
     devDependencies:
       '@anotherharness/ah-fs':
         specifier: workspace:*

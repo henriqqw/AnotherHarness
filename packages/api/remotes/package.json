@@ -82,6 +82,7 @@
     "@anotherharness/ah-session-reference": "workspace:*",
     "@anotherharness/ah-session-usage": "workspace:*",
     "@anotherharness/ah-settings": "workspace:*",
+    "@anotherharness/ah-skill-catalog": "workspace:*",
     "@anotherharness/ah-subagent": "workspace:*",
     "@anotherharness/ah-typert-protocol": "workspace:*",
     "@anotherharness/ah-user-approval": "workspace:*",

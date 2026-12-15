@@ -6,7 +6,7 @@ Settings → **Usage** adds up the tokens of every conversation on this machine.
 
 ## Open the section
 
-Open **Settings** and choose **Usage**, after Agent presets. The section appears only when the running composition includes the usage service; the shipped Web app does.
+Open **Settings** and choose **Usage**, after Skills. The section appears only when the running composition includes the usage service; the shipped Web app does.
 
 Days are local days in your browser's time zone, and a week starts on Monday.
 
