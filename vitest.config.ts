@@ -88,6 +88,9 @@ const windowsOnlyCoverageExclusions = process.platform !== 'win32'
       // executes only on win32; its decision logic is unit-pinned on every
       // host through the injected-internals suites.
       'packages/subprocess/subprocess-local/src/windows-inspector.ts',
+      // koffi-backed drive and known-folder reads for the browse dialog's
+      // sidebar; discovery logic is unit-pinned through injected deps.
+      'packages/host/directory-picker-browse/src/win32-places.ts',
     ]
   : []
 

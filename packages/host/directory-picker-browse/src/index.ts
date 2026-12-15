@@ -20,6 +20,22 @@ import {
 import type {
   DirectoryEntry, DirectoryListing, DirectoryPickerCapability,
 } from '@anotherharness/ah-host-directory-picker'
+import { hostDiscoveryDeps } from './discovery-deps.ts'
+import { translateHostPath } from './host-path.ts'
+import type { TranslationFacts } from './host-path.ts'
+import type { DiscoveryDeps } from './places.ts'
+import { detectHostEnvironment, discoverPlaces, windowsDistributions, wslDriveFacts } from './places.ts'
+
+export { translateHostPath } from './host-path.ts'
+export type { Translation, TranslationFacts } from './host-path.ts'
+export { bounded, detectHostEnvironment, discoverPlaces, windowsDistributions, wslDriveFacts, xdgFolders } from './places.ts'
+export type {
+  DiscoveryDeps, DiscoveryEntry, DiscoveryOptions, HostEnvironment, KnownFolderKind, WindowsDrive, WslDistributions,
+} from './places.ts'
+export {
+  DEFAULT_AUTOMOUNT_ROOT, isDockerUtilityDistribution, parseAutomountRoot, parseDrvfsMounts, parseWslDefault, parseWslNames, wslText,
+} from './wsl.ts'
+export type { WslDriveMount } from './wsl.ts'
 
 /**
  * Ancestor chain from the filesystem root to `target` inclusive — the
@@ -177,10 +193,65 @@ async function directoryRow(
   return { name, path, hidden: name.startsWith('.') }
 }
 
+/**
+ * Build the facts path translation reads, from the host classification and
+ * (on WSL) the mount table; the Windows default distribution is resolved only
+ * when a bare POSIX path asks for it.
+ * @param deps - host operations.
+ * @param probeTimeoutMs - bound on each `wsl.exe` command.
+ * @param signal - caller lifetime.
+ * @returns the translation facts.
+ */
+export async function hostTranslationFacts(deps: DiscoveryDeps, probeTimeoutMs: number, signal?: AbortSignal): Promise<TranslationFacts> {
+  const environment = await detectHostEnvironment(deps)
+  const drives = environment.kind === 'wsl' ? await wslDriveFacts(deps) : { drives: [], automountRoot: '/mnt/' }
+  return {
+    host: environment.kind,
+    distribution: environment.distribution,
+    ...drives,
+    defaultDistribution: async () => (await windowsDistributions(deps, probeTimeoutMs, signal)).names[0],
+  }
+}
+
+/**
+ * Await `scan` under the caller's signal and a listing bound. The bound's
+ * expiry becomes `directory-unreachable` with reason `timeout`; the caller's
+ * own abort keeps its reason.
+ * @param path - the path being listed, for the failure.
+ * @param timeoutMs - the listing bound.
+ * @param signal - caller lifetime.
+ * @param scan - the listing, given the combined signal.
+ * @returns the listing.
+ */
+export async function listWithin<T>(
+  path: string, timeoutMs: number, signal: AbortSignal | undefined, scan: (signal: AbortSignal) => Promise<T>,
+): Promise<T> {
+  const timeout = new AbortController()
+  const timer = setTimeout(() => { timeout.abort(new Error('listing timed out')) }, timeoutMs)
+  const combined = signal === undefined ? timeout.signal : AbortSignal.any([signal, timeout.signal])
+  try {
+    return await raceAbort(scan(combined), combined)
+  } catch (error: unknown) {
+    signal?.throwIfAborted()
+    if (timeout.signal.aborted) {
+      throw new DirectoryPickerError('directory-unreachable', path, `${path} did not respond within ${timeoutMs} ms`, 'timeout')
+    }
+    throw error
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
 /** Validated plugin configuration. */
 export interface Config {
   /** Complete-result bound of one listing level; see {@link BrowseDirectoryPicker.Config}. */
   maxEntries: number
+  /** Whether the sidebar discovers drives, volumes, and distributions; see {@link BrowseDirectoryPicker.Config}. */
+  discoverPlaces: boolean
+  /** Bound on each discovery command and probe; see {@link BrowseDirectoryPicker.Config}. */
+  probeTimeoutMs: number
+  /** Bound on one listing; see {@link BrowseDirectoryPicker.Config}. */
+  listTimeoutMs: number
 }
 
 /** The `ctx.directoryPicker` browse implementation (stable capability object per service life). */
@@ -191,14 +262,30 @@ export default class BrowseDirectoryPicker extends DirectoryPicker {
    * (hidden rows included), with `truncated` flagging a cut level. The
    * default follows GitHub's web UI, which truncates directory listings at
    * 1,000 entries.
+   *
+   * `discoverPlaces` lets the dialog's sidebar list drives, mounted volumes,
+   * WSL distributions, and home's common folders; `false` offers only the
+   * home directory and runs no command or probe. `probeTimeoutMs` bounds
+   * each discovery step (a `wsl.exe` command, a drive probe); a step past it
+   * degrades to a smaller sidebar. `listTimeoutMs` bounds one listing; past
+   * it the listing fails as unreachable instead of waiting on a dead drive or
+   * a distribution that never starts.
    */
   static Config: z<Config> = z.object({
     maxEntries: z.natural().min(1).default(1000),
+    discoverPlaces: z.boolean().default(true),
+    probeTimeoutMs: z.natural().min(100).default(3000),
+    listTimeoutMs: z.natural().min(1000).default(15000),
   })
 
   private readonly browseCapability: DirectoryPickerCapability = {
     kind: 'browse',
     list: (path, signal) => this.list(path, signal),
+    places: signal => discoverPlaces(
+      hostDiscoveryDeps(),
+      { discover: this.config.discoverPlaces, probeTimeoutMs: this.config.probeTimeoutMs },
+      signal,
+    ),
     createDirectory: (path, name) => this.createDirectory(path, name),
   }
 
@@ -214,15 +301,29 @@ export default class BrowseDirectoryPicker extends DirectoryPicker {
     return this.browseCapability
   }
 
-  private async list(path?: string, signal?: AbortSignal): Promise<DirectoryListing> {
-    const home = homedir()
+  private async list(typed?: string, signal?: AbortSignal): Promise<DirectoryListing> {
+    let path = typed
+    if (typed !== undefined) {
+      const translation = await translateHostPath(
+        typed, await hostTranslationFacts(hostDiscoveryDeps(), this.config.probeTimeoutMs, signal),
+      )
+      if ('reason' in translation) {
+        throw new DirectoryPickerError('directory-unreachable', typed, `cannot reach "${typed}" from this host`, translation.reason)
+      }
+      path = translation.path
+    }
     // The seam contract takes fully qualified paths only; resolve() would
     // silently rebase a relative or empty wire value under the host process
     // cwd (or, for rooted drive-less Windows forms, its current drive).
     if (path !== undefined && !fullyQualified(path)) {
       throw new DirectoryPickerError('directory-unreadable', path, `cannot list "${path}": not a fully qualified path`)
     }
-    const target = resolve(path ?? home)
+    const target = resolve(path ?? homedir())
+    return await listWithin(target, this.config.listTimeoutMs, signal, scanSignal => this.scan(target, scanSignal))
+  }
+
+  private async scan(target: string, signal: AbortSignal): Promise<DirectoryListing> {
+    const home = homedir()
     // Stream the level (opendir, one dirent at a time) into a name-sorted
     // window of maxEntries + 1 candidates: memory stays bounded no matter how
     // many children the directory holds, the window keeps the name-sorted
@@ -268,7 +369,7 @@ export default class BrowseDirectoryPicker extends DirectoryPicker {
         // already swallowed by raceAbort).
         const closing = level.close()
         /* v8 ignore next 3 -- an abort between open and close needs a stalled read; the abandoned-close arm has no observable outcome. */
-        if (signal?.aborted) {
+        if (signal.aborted) {
           closing.catch(swallowCloseFailure)
         } else {
           await closing
@@ -276,7 +377,7 @@ export default class BrowseDirectoryPicker extends DirectoryPicker {
       }
     } catch (error: unknown) {
       // An abort is the caller's own reason, not an unreadable directory.
-      signal?.throwIfAborted()
+      signal.throwIfAborted()
       throw new DirectoryPickerError('directory-unreadable', target, `cannot list ${target}: ${messageOf(error)}`)
     }
     const entries: DirectoryEntry[] = []
@@ -284,7 +385,7 @@ export default class BrowseDirectoryPicker extends DirectoryPicker {
     for (const candidate of window) {
       // A caller that departed between reads and probes stops before the
       // next probe (each probe's own await is raced inside directoryRow).
-      signal?.throwIfAborted()
+      signal.throwIfAborted()
       const row = await directoryRow(target, candidate.name, candidate.isDirectory, candidate.isSymbolicLink, signal)
       if (row === null) continue
       if (entries.length === this.config.maxEntries) {

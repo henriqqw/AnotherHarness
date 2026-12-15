@@ -651,7 +651,9 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
     // disable+insert pair.
     { id: 'directory-picker', disabled: true },
     { insert: [
-      { id: 'directory-picker-browse', name: '@anotherharness/ah-host-directory-picker-browse' },
+      // Sidebar discovery reads this machine's drives and WSL distributions;
+      // the scenarios run against the home row only, so goldens stay machine-free.
+      { id: 'directory-picker-browse', name: '@anotherharness/ah-host-directory-picker-browse', config: { discoverPlaces: false } },
       { id: 'ui-directory-picker-browse', name: '@anotherharness/ah-client-ui-directory-picker-browse' },
     ] },
     // Ordinary scenarios exclude host-dependent application discovery. The

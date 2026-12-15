@@ -12,9 +12,12 @@
  */
 
 import { Context, Service } from '@anotherharness/cordis'
-import type { DirectoryListing } from './types.ts'
+import type { DirectoryListing, DirectoryPlaces, DirectoryUnreachableReason } from './types.ts'
 
-export type { DirectoryEntry, DirectoryListing } from './types.ts'
+export type {
+  DirectoryEntry, DirectoryHostKind, DirectoryListing, DirectoryPlace, DirectoryPlaceKind, DirectoryPlaces,
+  DirectoryPlaceStatus, DirectoryUnreachableReason,
+} from './types.ts'
 
 /** The native interaction: one OS directory chooser on the host display. */
 export interface DirectoryPickerNativeCapability {
@@ -36,7 +39,9 @@ export interface DirectoryPickerBrowseCapability {
   kind: 'browse'
   /**
    * List one directory level.
-   * @param path - absolute directory to list; absent lists the home directory.
+   * @param path - directory to list: a fully qualified host path, or a
+   * Windows, POSIX, `\\wsl.localhost\…`, `\\wsl$\…`, or `/mnt/<letter>/…`
+   * form the backend translates for its host; absent lists the home directory.
    * @param signal - caller lifetime; abort stops the scan (a stalled network
    * directory must not outlive a disconnected caller) and rejects with the
    * abort reason.
@@ -44,9 +49,18 @@ export interface DirectoryPickerBrowseCapability {
    * result, and a cut level reports `truncated`.
    * @throws {DirectoryPickerError} `directory-unreadable` when the target is not fully
    * qualified (a wire value must never resolve against the host cwd or, on
-   * Windows, its current drive) or cannot be listed.
+   * Windows, its current drive) or cannot be listed; `directory-unreachable`
+   * when the form cannot reach this host or the listing does not answer in time.
    */
   list(path?: string, signal?: AbortSignal): Promise<DirectoryListing>
+  /**
+   * Discover the roots the host can reach: home and its common folders,
+   * drives, volumes, and WSL distributions. Discovery stays on the machine,
+   * bounds each step, and never starts a stopped distribution.
+   * @param signal - caller lifetime; abort stops discovery and rejects with its reason.
+   * @returns the host kind and its places.
+   */
+  places(signal?: AbortSignal): Promise<DirectoryPlaces>
   /**
    * Create one child directory under an existing parent.
    * @param path - absolute existing parent directory.
@@ -72,7 +86,8 @@ export interface DirectoryPickerCapabilities {
 export type DirectoryPickerCapability = DirectoryPickerCapabilities[keyof DirectoryPickerCapabilities]
 
 /** Closed failure vocabulary of the browse primitives (mirrored onto the wire by consumers). */
-export type DirectoryPickerErrorCode = 'directory-unreadable' | 'directory-exists' | 'directory-create-failed'
+export type DirectoryPickerErrorCode =
+  | 'directory-unreadable' | 'directory-unreachable' | 'directory-exists' | 'directory-create-failed'
 
 /** Typed failure thrown by browse primitives so consumers can map business codes without string matching. */
 export class DirectoryPickerError extends Error {
@@ -80,8 +95,14 @@ export class DirectoryPickerError extends Error {
    * @param code - closed business code of the failure.
    * @param path - the absolute path the failure is about.
    * @param message - operator-facing description.
+   * @param reason - why the path is unreachable; set exactly for `directory-unreachable`.
    */
-  constructor(readonly code: DirectoryPickerErrorCode, readonly path: string, message: string) {
+  constructor(
+    readonly code: DirectoryPickerErrorCode,
+    readonly path: string,
+    message: string,
+    readonly reason?: DirectoryUnreachableReason,
+  ) {
     super(message)
     this.name = 'DirectoryPickerError'
   }

@@ -25,11 +25,19 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用本包
 
-在远程浏览器、SSH 转发会话或无人值守宿主等无法使用 OS 选择器的场景中，如果必须选择工作区目录，请组合此后端。工作区流程驱动 `directoryPicker/list` 与 `directoryPicker/createDirectory`；两个原语都基于宿主文件系统返回结果。
+在远程浏览器、SSH 转发会话或无人值守宿主等无法使用 OS 选择器的场景中，如果必须选择工作区目录，请组合此后端。工作区流程驱动 `directoryPicker/list`、`directoryPicker/places` 与 `directoryPicker/createDirectory`；三者都基于宿主文件系统返回结果。
 
 ### 列举目录
 
 `list(path?)` 返回一个目录层级：按名称排序的子目录及其绝对路径、`hidden` 标志（POSIX 上为点前缀）、`home` 锚点，以及 `crumbs`——从根到目标的祖先链，其中每个 crumb 都是跳转目标，根以完整路径标注。不带路径时列举宿主账户的家目录。单次调用至多返回 `maxEntries` 行（配置项，默认 1,000——GitHub 网页端对目录列举采用的同一上限），被截断的层级会报告 `truncated: true`，供客户端提示层级不完整。指向目录的符号链接会被跟随；断链与循环链接被跳过。
+
+`list` 会先翻译宿主可达的输入形态：Windows 上，`/mnt/<盘符>/…` 变为盘符路径，其他 POSIX 路径在默认 WSL 发行版中以 `\\wsl.localhost\<发行版>\…` 打开；WSL 内，`C:\…` 变为其自动挂载路径，`\\wsl.localhost\<当前发行版>\…` 变为 `/…`。宿主无法到达的形态（WSL 内的其他发行版、macOS 或 Linux 上的 Windows 路径、未安装 WSL 的 Windows 宿主上的 POSIX 路径）以带 `reason` 的 `directory-unreachable` 失败。在 `listTimeoutMs` 内没有响应的层级以同样方式失败，原因为 `timeout`。
+
+### 发现位置
+
+`places()` 列出对话框侧栏提供的根位置，并附带宿主类型（`windows`、`wsl`、`macos`、`linux`）。Windows：主目录、桌面、文档和下载（Win32 已知文件夹）、每个盘符（`GetLogicalDrives`/`GetDriveTypeW`），以及 `wsl.exe -l` 列出的每个 WSL 发行版，默认发行版在前，已停止的标为 `stopped`，Docker Desktop 的工具发行版不列出。WSL：主目录及其 XDG 文件夹、`/proc/mounts` 中的 Windows 盘符，以及当前发行版的根。macOS：主目录、`/` 和 `/Volumes/*`。Linux：主目录、`/`，以及 `/media/<用户>`、`/run/media/<用户>` 和 `/mnt` 下的挂载。
+
+发现过程只在本地进行，也不会启动任何东西：本地盘符在 `probeTimeoutMs` 内做一次 `stat` 探测（失效的标为 `unavailable`），网络驱动器、挂载卷和发行版文件系统以 `unchecked` 列出而不触碰。每一步失败或超时都会降级为更少的位置。`discoverPlaces: false` 只返回主目录，不运行任何命令或探测。
 
 ### 创建目录
 
@@ -37,13 +45,16 @@ kind: "package-reference"
 
 ### 可观察的失败
 
-两个原语都拒绝非完全限定的路径——相对形态，以及 Windows 上 `isAbsolute` 会放行的无盘符有根形态（`\foo`、`/foo`）与不完整的 UNC 前缀——报 `directory-unreadable` 或 `directory-create-failed`，而不是把它解析到宿主进程工作目录之下。创建已存在的子目录时返回 `directory-exists`。调用方的 `AbortSignal` 会停止进行中的扫描，因此断连或超时不会让扫描比调用方活得更久。
+两个原语都拒绝非完全限定的路径——相对形态，以及 Windows 上 `isAbsolute` 会放行的无盘符有根形态（`\foo`、`/foo`）与不完整的 UNC 前缀——报 `directory-unreadable` 或 `directory-create-failed`，而不是把它解析到宿主进程工作目录之下。创建已存在的子目录时返回 `directory-exists`。宿主无法到达的路径，或超过 `listTimeoutMs` 的列举，返回带 `reason` 的 `directory-unreachable`。调用方的 `AbortSignal` 会停止进行中的扫描，因此断连或超时不会让扫描比调用方活得更久。
 
 ### 配置
 
 | 字段 | 默认值 | 含义 |
 |---|---|---|
 | `maxEntries` | `1,000` | 单个列举层级的完整结果上限；隐藏行计入该上限 |
+| `discoverPlaces` | `true` | `places` 是否发现盘符、卷和发行版；`false` 只返回主目录 |
+| `probeTimeoutMs` | `3,000` | 每个发现步骤（一次 `wsl.exe` 命令、一次盘符探测）的上限；至少 100 |
+| `listTimeoutMs` | `15,000` | 单次列举在判定为不可达前的上限；至少 1,000 |
 
 生成的[配置目录](../../../docs/config-catalog.zh.md#anotherharnessah-host-directory-picker-browse)是每个受支持字段及其 JSDoc 的穷尽式真源。
 
@@ -71,7 +82,12 @@ kind: "package-reference"
 
 | 文件 | 职责 |
 |---|---|
-| [`src/index.ts`](src/index.ts) | `BrowseDirectoryPicker` 服务：列举、创建、有界窗口、错误映射 |
+| [`src/index.ts`](src/index.ts) | `BrowseDirectoryPicker` 服务：列举、创建、有界窗口、错误映射、列举超时 |
+| [`src/host-path.ts`](src/host-path.ts) | 按宿主类型对输入路径形态做纯翻译 |
+| [`src/places.ts`](src/places.ts) | 基于注入操作的宿主分类与有界的逐宿主根位置发现 |
+| [`src/wsl.ts`](src/wsl.ts) | `wsl.exe` 列表、`/proc/mounts` drvfs 条目和 `/etc/wsl.conf` 自动挂载根的解析器 |
+| [`src/win32-places.ts`](src/win32-places.ts) | 延迟加载的 koffi 盘符类型与已知文件夹读取 |
+| [`src/discovery-deps.ts`](src/discovery-deps.ts) | 发现过程使用的真实文件系统、命令和 Win32 操作 |
 
 </details>
 
@@ -107,7 +123,8 @@ kind: "package-reference"
 这些限制说明浏览交互在何处不完整或有意不限定范围。它们是当前包约束，不是任务积压。
 
 - **不读取 Windows 隐藏属性**——Node 的 dirent 不暴露 `FILE_ATTRIBUTE_HIDDEN`，因此在所有平台上 `hidden` 都意味着点前缀，直到原生探测值得付出相应成本为止。
-- **不枚举盘符根**——Windows 上祖先链止于盘符根；跨盘依赖浏览器 UI 的路径输入入口，而不是这里的枚举原语。
+- **WSL 内只有一个发行版**——WSL 宿主只能到达自己的发行版和 Windows 盘符；其他发行版需要通过 Windows 宿主访问。
+- **可移动介质也会探测**——可移动盘或光驱与固定盘一样做有界的 `stat`，因此空读卡器显示为 `unavailable`。
 - **全盘可浏览**——没有按部署限定的浏览根；`workspace.create` 接受任意路径，因此这里的根会限定 UX 范围，而不是安全边界。
 
 <a id="dev-note"></a>

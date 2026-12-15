@@ -10,7 +10,7 @@ import type { SubagentAddress } from '@anotherharness/ah-subagent/client'
 import type {
   IWorkspaces, WorkspaceId, WorkspaceSnapshot, WorkspaceView,
 } from '@anotherharness/ah-api-workspace-controller/client'
-import type { ClientRemote, DirectoryListing } from '@anotherharness/ah-api-remotes/client'
+import type { ClientRemote, DirectoryListing, DirectoryPlaces } from '@anotherharness/ah-api-remotes/client'
 import { RemoteError } from '@anotherharness/ah-client-test-runtime'
 import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
 import { SessionId } from '@anotherharness/ah-session/types'
@@ -254,8 +254,13 @@ class FakeDirectoryPicker {
   onCreateDirectory: () => Promise<RemoteResult<string>> =
     () => Promise.resolve({ ok: true, value: '/home/u/new' })
 
+  onPlaces: () => Promise<RemoteResult<DirectoryPlaces>> = () => Promise.resolve({
+    ok: true, value: { host: 'linux', places: [{ kind: 'home', name: '', path: '/home/u', status: 'ready' }] },
+  })
+
   readonly remote: ClientRemote['directoryPicker'] = {
     pick: () => this.record('pick', {}, this.onPick()),
+    places: () => this.record('places', {}, this.onPlaces()),
     list: (path?: string) => this.record('list', { path }, this.onList()),
     createDirectory: (path: string, name: string) =>
       this.record('createDirectory', { path, name }, this.onCreateDirectory()),
@@ -1367,5 +1372,17 @@ describe('UiWorkspaceService', () => {
     await expect(b.uiWorkspace.createDirectory('/home/u', 'new')).rejects.toMatchObject({
       rpcError: { code: 'directory-picker/exists' },
     })
+  })
+
+  it('AC-8: passes place discovery to the Host and preserves its structured failure', async () => {
+    const b = bench()
+    await expect(b.uiWorkspace.listPlaces()).resolves.toEqual({
+      host: 'linux', places: [{ kind: 'home', name: '', path: '/home/u', status: 'ready' }],
+    })
+    expect(b.directoryPicker.callsOf('places')).toEqual([{}])
+    b.directoryPicker.onPlaces = () => Promise.resolve({
+      ok: false, error: new RemoteError('directory-picker/unavailable', 'native', { capability: 'native' }),
+    })
+    await expect(b.uiWorkspace.listPlaces()).rejects.toMatchObject({ rpcError: { code: 'directory-picker/unavailable' } })
   })
 })

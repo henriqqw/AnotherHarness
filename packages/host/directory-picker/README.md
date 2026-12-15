@@ -33,7 +33,7 @@ The [native backend](../directory-picker-native/README.md) is the right choice w
 
 ### The capability contract
 
-`capability()` returns a discriminated union describing how an operator selects a directory: `{ kind: 'native', pick(signal) }` for the OS chooser, or `{ kind: 'browse', list(path?), createDirectory(path, name) }` for the in-app browser. Consumers switch on `kind`; a capability kind no composition implements means the UI hides the picking affordance rather than failing. Browse failures throw the typed `DirectoryPickerError` with a closed code set — `directory-unreadable`, `directory-exists`, or `directory-create-failed` — each carrying the subject path, which the picking Remote controller maps 1:1 onto wire failure codes.
+`capability()` returns a discriminated union describing how an operator selects a directory: `{ kind: 'native', pick(signal) }` for the OS chooser, or `{ kind: 'browse', list(path?), places(signal?), createDirectory(path, name) }` for the in-app browser, where `places` lists the roots the dialog's sidebar offers (`DirectoryPlaces`: host kind plus each place's kind, name, path, and status). Consumers switch on `kind`; a capability kind no composition implements means the UI hides the picking affordance rather than failing. Browse failures throw the typed `DirectoryPickerError` with a closed code set — `directory-unreadable`, `directory-unreachable` (with a `reason`: `timeout`, `other-distribution`, `windows-path`, or `posix-path`), `directory-exists`, or `directory-create-failed` — each carrying the subject path, which the picking Remote controller maps 1:1 onto wire failure codes.
 
 ### What rows carry
 
@@ -98,7 +98,7 @@ None; this package neither assembles nor sends a provider request.
 
 These limits define when the seam contract leaves a decision to a future consumer. They are current package constraints, not a task backlog.
 
-- **No multi-root support** — the browse contract exposes one ancestry chain per listing; per-deployment root scoping (and Windows drive-root enumeration above a drive) waits for a consumer that needs it, per the DirectoryPicker Agent Note.
+- **No multi-root support** — the browse contract exposes one ancestry chain per listing; drives, volumes, and distributions arrive as `places`, but per-deployment root scoping waits for a consumer that needs it, per the DirectoryPicker Agent Note.
 
 <a id="dev-note"></a>
 ### Dev Note

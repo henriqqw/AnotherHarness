@@ -11,7 +11,7 @@ import type {
 } from '@anotherharness/ah-host-directory-picker'
 // The seam owns the listing declaration; the generator requires the reference
 // site to name that package rather than this package's re-export of it.
-import type { DirectoryListing } from '@anotherharness/ah-host-directory-picker/types'
+import type { DirectoryListing, DirectoryPlaces } from '@anotherharness/ah-host-directory-picker/types'
 import { Remote, RemoteError, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
 import type { RemoteErrorCode } from '@anotherharness/ah-typert-protocol'
 
@@ -79,6 +79,21 @@ export class DirectoryPickerController extends TypertRemoteService {
   }
 
   /**
+   * Discover the roots a Remote caller's in-app browser offers in its sidebar.
+   * @param signal - caller lifetime; abort stops discovery.
+   * @returns the host kind and its places.
+   */
+  @Remote('places')
+  async places(signal: AbortSignal): Promise<DirectoryPlaces> {
+    const capability = this.requireCapability('browse', 'places')
+    try {
+      return await capability.places(signal)
+    } catch (error: unknown) {
+      throw cancellableFailure(error, signal, 'directory discovery was aborted')
+    }
+  }
+
+  /**
    * Create one child directory for a Remote caller's in-app browser.
    * @param path - absolute existing parent directory.
    * @param name - single non-blank path segment.
@@ -126,6 +141,7 @@ export class DirectoryPickerController extends TypertRemoteService {
  */
 const BROWSE_FAILURE_CODES = {
   'directory-unreadable': 'directory-picker/unreadable',
+  'directory-unreachable': 'directory-picker/unreachable',
   'directory-exists': 'directory-picker/exists',
   'directory-create-failed': 'directory-picker/create-failed',
 } as const satisfies Record<DirectoryPickerErrorCode, RemoteErrorCode>
@@ -138,6 +154,15 @@ const BROWSE_FAILURE_CODES = {
  */
 function browseFailure(error: unknown): RemoteError {
   if (error instanceof DirectoryPickerError) {
+    if (error.code === 'directory-unreachable') {
+      return new RemoteError(
+        'directory-picker/unreachable',
+        error.message,
+        // The seam sets a reason on every unreachable failure; timeout is the honest default otherwise.
+        { path: error.path, reason: error.reason ?? 'timeout' },
+        { cause: error },
+      )
+    }
     return new RemoteError(
       BROWSE_FAILURE_CODES[error.code],
       error.message,

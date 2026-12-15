@@ -1,27 +1,23 @@
 - dialog "Select Workspace Directory":
   - heading "Select Workspace Directory" [level=2]
-  - navigation:
+  - button "Back"
+  - button "Forward" [disabled]
+  - button "Up"
+  - navigation "Path":
     - button "Home"
     - button "browse-golden"
   - button "Edit path"
-  - list:
-    - listitem:
-      - button "adopted"
-    - listitem:
-      - button "alpha-ws"
-    - listitem:
-      - button "beta-ws"
-    - listitem:
-      - button "browse-golden"
-    - listitem:
-      - button "same-name"
-    - listitem:
-      - button "workspace"
-  - list:
-    - listitem:
-      - button "alpha"
-    - listitem:
-      - button "beta"
+  - textbox "Filter folders"
+  - navigation "Places":
+    - heading "Places" [level=3]
+    - button "Home"
+    - heading "Recent" [level=3]
+    - button "same-name"
+    - button "gamma-ws"
+    - button "beta-ws"
+  - listbox "Folders":
+    - option "alpha"
+    - option "beta"
   - button "New folder"
   - button "Show hidden files"
   - button "Cancel"

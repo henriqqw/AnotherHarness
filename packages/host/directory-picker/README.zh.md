@@ -33,7 +33,7 @@ web GUI 让操作者通过 OS 选择器或应用内浏览器选择工作区目�
 
 ### 能力约定
 
-`capability()` 返回一个可辨识联合类型，说明操作者如何选择目录：OS 选择器为 `{ kind: 'native', pick(signal) }`，应用内浏览器为 `{ kind: 'browse', list(path?), createDirectory(path, name) }`。消费方按 `kind` 分支；遇到未知能力类型时，界面会隐藏选择入口，而不是失败。浏览失败抛出带类型的 `DirectoryPickerError`，其错误码集合是封闭的——`directory-unreadable`、`directory-exists` 或 `directory-create-failed`——每个都携带出错对象的路径，目录选择 Remote 控制器将其 1:1 映射为协议错误码。
+`capability()` 返回一个可辨识联合类型，说明操作者如何选择目录：OS 选择器为 `{ kind: 'native', pick(signal) }`，应用内浏览器为 `{ kind: 'browse', list(path?), places(signal?), createDirectory(path, name) }`，其中 `places` 列出对话框侧栏提供的根位置（`DirectoryPlaces`：宿主类型，以及每个位置的类型、名称、路径和状态）。消费方按 `kind` 分支；遇到未知能力类型时，界面会隐藏选择入口，而不是失败。浏览失败抛出带类型的 `DirectoryPickerError`，其错误码集合是封闭的——`directory-unreadable`、`directory-unreachable`（附带 `reason`：`timeout`、`other-distribution`、`windows-path` 或 `posix-path`）、`directory-exists` 或 `directory-create-failed`——每个都携带出错对象的路径，目录选择 Remote 控制器将其 1:1 映射为协议错误码。
 
 ### 行携带什么
 
@@ -98,7 +98,7 @@ web GUI 让操作者通过 OS 选择器或应用内浏览器选择工作区目�
 
 这些限制说明 seam 约定何时把决定留给未来的消费方。它们是当前包约束，不是任务积压。
 
-- **不支持多根目录**——浏览约定每次列举只公开一条祖先链；按部署限定浏览根（以及在盘符根的上一级枚举 Windows 各盘符根目录）等到出现需要它的消费方再做，见 DirectoryPicker Agent Note。
+- **不支持多根目录**——浏览约定每次列举只公开一条祖先链；盘符、卷和发行版以 `places` 形式提供，但按部署限定浏览根要等到出现需要它的消费方再做，见 DirectoryPicker Agent Note。
 
 <a id="dev-note"></a>
 ### 开发备注

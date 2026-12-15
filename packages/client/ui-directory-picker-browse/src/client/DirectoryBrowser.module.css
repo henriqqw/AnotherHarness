@@ -1,34 +1,30 @@
-/* Doubled class beats Modal's own .dialog regardless of stylesheet order. */
-/* Short viewports clamp the card: header/footer are flex-none and the
- * columns scroll, so shrinking the height keeps Open/Cancel reachable
- * instead of clipping them below a fixed overlay. */
+/* Doubled class beats Modal's own .dialog regardless of stylesheet order.
+ * Short viewports clamp the card: header and footer are flex-none and the
+ * panes scroll, so Open and Cancel stay reachable. */
 .dialog.dialog {
-  width: min(680px, 100%);
-  height: min(500px, calc(100dvh - 32px));
+  width: min(820px, 100%);
+  height: min(540px, calc(100dvh - 32px));
   padding: 0;
   gap: 0;
-  /* The Modal card is an l2 surface and the columns below scroll on it:
-   * rebind the scrollbar indirection to the elevation pair here, on the
-   * surface, so it inherits down to whichever descendant scrolls (the
-   * rebinding contract in ui-theme styles/scrollbar.css). */
+  container-type: inline-size;
+  /* The card is an l2 surface and its panes scroll on it: rebind the
+   * scrollbar indirection to the elevation pair here (ui-theme scrollbar.css). */
   --ah-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
   --ah-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
 }
 
-/* Card-scope wrapper hosting the path editor's Escape and focus-leave
- * observers; display:contents keeps header/content/footer as direct flex
- * children of the Modal card. */
-.editorScope {
+/* Card-scope wrapper hosting the dialog-wide key bindings; display:contents
+ * keeps header, body, and footer as direct flex children of the card. */
+.scope {
   display: contents;
 }
 
-/* Header block: pl24 pr14 pt16 pb8, 8px between title row and crumb row. */
 .header {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   flex: none;
-  padding: 16px 14px 8px 24px;
+  padding: 16px 16px 10px 24px;
   border-bottom: 0.5px solid var(--dsw-alias-border-l3);
 }
 
@@ -43,49 +39,33 @@
   color: var(--dsw-alias-label-primary);
 }
 
-/* The bar IS the editor's box in both modes: it carries the rounded outline
- * and the inner padding, the crumbs and the input sit inside it, and hovering
- * the edit zone lights the whole row rather than the remainder right of the
- * crumbs. The negative left margin pays back the border and padding, so the
- * crumb (and input) text keeps the column the title sits in. */
-.crumbBar {
+/* Back, Forward, Up, the path bar, and the filter share one 28px row. */
+.toolbar {
   display: flex;
   align-items: center;
   gap: 4px;
+  min-width: 0;
+}
+
+/* The bar is the editor's box in both modes. */
+.pathBar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 0;
+  min-width: 0;
   box-sizing: border-box;
-  min-height: 24px;
-  margin-left: -9px;
-  padding: 0 8px;
-  border: 1px solid transparent;
+  height: 28px;
+  margin-left: 4px;
+  padding: 0 4px 0 8px;
+  border: 0.5px solid var(--dsw-alias-border-l3);
   border-radius: var(--dsw-radius-sm);
 }
 
-/* Lit by the affordance the row belongs to, never by a crumb: a crumb's hover
- * offers navigation, not path entry. Editing keeps the outline standing. */
-.crumbBar:has(.crumbEditZone:enabled:hover),
-.crumbBar:has(.crumbEditZone:focus-visible),
-.crumbBar:has(.pathInput) {
+.pathBar:has(.crumbEditZone:enabled:hover),
+.pathBar:has(.crumbEditZone:focus-visible),
+.pathBarEditing {
   border-color: var(--dsw-alias-border-l2);
-}
-
-/* Deep chains scroll inside the trail (the effect pins the tail into view)
- * so the edit zone to the right never leaves the bar. */
-/* The Miller columns keep their own row so a status/error line below never
- * competes with the fixed column widths for horizontal space. */
-/* A narrow viewport shrinks the dialog below two fixed panes; the row
- * scrolls horizontally (the effect pins the child pane into view) so
- * descent never hides behind the Modal's clipping. */
-.millerRow {
-  display: flex;
-  align-items: stretch;
-  flex: 1 1 0;
-  min-height: 0;
-  /* 12px of row gap on each side of the divider; the left side reads wider
-   * by the column's trailing 8px scrollbar clearance, which is deliberate —
-   * the thumb needs that room, the right pane's rows do not. */
-  gap: 12px;
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 
 .crumbTrail {
@@ -109,7 +89,8 @@
 .crumb {
   border: none;
   background: transparent;
-  padding: 0;
+  padding: 0 2px;
+  border-radius: var(--dsw-radius-xs);
   max-width: 160px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -121,14 +102,19 @@
   cursor: pointer;
 }
 
+.crumb[aria-current='location'] {
+  color: var(--dsw-alias-label-primary);
+}
+
 .crumb:focus-visible {
   /* The trail scrolls, so an outer ring would be clipped; keep it inside. */
   outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
   outline-offset: -2px;
 }
 
-.crumb:hover {
+.crumb:enabled:hover {
   color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-interactive-bg-hover);
 }
 
 .crumbChevron {
@@ -136,18 +122,15 @@
   color: var(--dsw-alias-label-tertiary);
 }
 
-/* The empty remainder of the bar: a real click target that flips the bar into
- * path-edit mode. The pencil glyph seated at its right edge is the standing
- * affordance; the outline the gesture lights belongs to the bar, so the whole
- * row reads as the box the input will occupy. */
+/* The empty remainder of the bar opens the editor; the pencil says so. */
 .crumbEditZone {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  flex: 1 0 34px;
-  min-width: 34px;
+  flex: 1 0 28px;
+  min-width: 28px;
   height: 22px;
-  padding: 0;
+  padding: 0 4px;
   border: none;
   background: transparent;
   cursor: text;
@@ -168,11 +151,6 @@
   cursor: default;
 }
 
-.crumbEditZone:disabled .crumbEditGlyph {
-  color: var(--dsw-alias-label-caption);
-}
-
-/* Chrome-free: the bar around it draws the box (border, radius, padding). */
 .pathInput {
   box-sizing: border-box;
   flex: 1 1 0;
@@ -187,57 +165,105 @@
   color: var(--dsw-alias-label-primary);
 }
 
-/* Miller content: symmetric 16px vertical padding so the divider clears the
- * header and footer rules evenly; each column scrolls alone (column widths
- * live at .column). */
-.content {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 0;
-  min-height: 0;
-  /* Anchors the floating loading pill (.loadingFloat). */
-  position: relative;
-  /* Right inset is slimmer than the left: the trailing column's own 8px
-   * scrollbar clearance makes up the optical difference. */
-  padding: 16px 16px 16px 24px;
-}
-
-/* Columns split the row evenly around the divider (a solo column takes the
- * whole row); 256px is the floor below which the row scrolls (scrollbar
- * hidden, the effect pins the child pane into view) instead of squeezing
- * the panes. */
-.column {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  flex: 1 1 0;
-  min-width: 256px;
-  overflow-y: auto;
-  /* The themed scrollbar occupies the column's edge (styled scrollbars are
-   * classic, gutter-taking ones); the extra clearance keeps the row pills
-   * clear of the thumb. */
-  padding-right: 8px;
-}
-
-.divider {
-  flex: none;
-  width: 0.5px;
-  background: var(--dsw-alias-border-l3);
-}
-
-.rowSeat {
-  display: flex;
-  flex: none;
-}
-
-.row {
-  width: 100%;
+.filter {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
+  flex: 0 1 200px;
+  min-width: 120px;
+  box-sizing: border-box;
+  height: 28px;
+  padding: 0 8px;
+  border: 0.5px solid var(--dsw-alias-border-l3);
+  border-radius: var(--dsw-radius-sm);
+  cursor: text;
+}
+
+.filter:focus-within {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.filterGlyph {
+  flex: none;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.filterInput {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.filterInput::placeholder {
+  color: var(--dsw-alias-label-caption);
+}
+
+/* Sidebar | folder list. */
+.body {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: none;
+  width: 228px;
+  box-sizing: border-box;
+  padding: 12px 8px 12px 16px;
+  overflow-y: auto;
+  border-right: 0.5px solid var(--dsw-alias-border-l3);
+}
+
+/* Narrow cards drop the sidebar; the path bar still reaches every root. */
+@container (max-width: 559px) {
+  .sidebar {
+    display: none;
+  }
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+}
+
+.groupTitle {
+  margin: 0;
+  padding: 0 8px 4px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 590;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.groupNote {
+  margin: 4px 0 0;
+  padding: 0 8px;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.placeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
   height: 28px;
   flex: none;
-  padding: 4px;
+  padding: 0 8px;
   border: none;
   border-radius: var(--dsw-radius-sm);
   background: transparent;
@@ -245,30 +271,103 @@
   cursor: pointer;
 }
 
-.row:focus-visible {
-  /* The column scrolls and its left edge carries no padding; keep the ring inside. */
+.placeRow:enabled:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.placeRow:focus-visible {
   outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
   outline-offset: -2px;
+}
+
+.placeRowCurrent,
+.placeRowCurrent:enabled:hover {
+  background: var(--dsw-alias-interactive-bg-active, var(--dsw-alias-interactive-bg-hover));
+}
+
+.placeRowDimmed .placeIcon,
+.placeRowDimmed .placeLabel {
+  opacity: 0.5;
+}
+
+.placeIcon {
+  display: inline-flex;
+  flex: none;
+}
+
+.placeLabel {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-primary);
+}
+
+.placeCaption {
+  flex: none;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  /* Anchors the floating loading pill. */
+  position: relative;
+  padding: 8px 16px 8px 12px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 8px 4px 4px;
+  border-radius: var(--dsw-radius-sm);
+  outline: none;
+}
+
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  flex: none;
+  padding: 0 8px;
+  border-radius: var(--dsw-radius-sm);
+  cursor: default;
+  user-select: none;
 }
 
 .row:hover {
   background: var(--dsw-alias-interactive-bg-hover);
 }
 
-/* Selection: pill fill + the open-folder glyph in the info accent. */
 .rowSelected,
 .rowSelected:hover {
   background: var(--dsw-alias-interactive-bg-active, var(--dsw-alias-interactive-bg-hover));
 }
 
-.rowIcon {
-  flex: none;
-  color: var(--dsw-alias-label-secondary);
+/* The list itself draws no ring: a focused list rings its selection the way
+ * an explorer does, and its first row before anything is selected. */
+.list:focus-visible .rowSelected,
+.list:focus-visible:not(:has(.rowSelected)) .row:first-child {
+  box-shadow: inset 0 0 0 var(--dsw-focus-ring-width) var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
 }
 
-.rowIconSelected {
+.rowIcon {
   flex: none;
-  color: var(--dsw-alias-button-info-fill);
 }
 
 .rowName {
@@ -283,17 +382,22 @@
   color: var(--dsw-alias-label-primary);
 }
 
-.rowChevron {
-  flex: none;
+.rowHidden .rowName {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.listMessage {
+  padding: 24px 8px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 20px;
   color: var(--dsw-alias-label-tertiary);
 }
 
 .status,
 .error {
   padding: 4px;
-  /* The loading pill occupies the opposite corner while a stale status stays
-   * visible. Reserve its widest localized footprint so wrapped text cannot
-   * run underneath it on a narrow card. */
+  /* Reserve the loading pill's widest localized footprint. */
   padding-right: 120px;
   font-size: 12px;
   line-height: 18px;
@@ -307,15 +411,8 @@
   color: var(--dsw-alias-state-error-primary);
 }
 
-/* The slow-scan indicator floats over the content's bottom-RIGHT corner on
- * the card background instead of occupying a row: a scan must never shift
- * the columns' height, and the stale view keeps rendering beneath it (it
- * only appears at all once a scan outlives SLOW_SCAN_DELAY_MS). Right,
- * not left: the truncated/error status rows flow at the bottom LEFT and
- * stay on screen through a scan, with their reserved right padding keeping
- * both legible even on a narrow card. After .status in the cascade — the
- * element carries both classes and this padding must win the
- * same-specificity race. */
+/* The slow-scan indicator floats over the bottom-right corner so a scan never
+ * shifts the list. After .status: the element carries both classes. */
 .loadingFloat {
   position: absolute;
   right: 16px;
@@ -324,24 +421,16 @@
   background: var(--dsw-alias-bg-layer-2);
 }
 
-/* Footer: l3 separator on top, symmetric padding so the row sits vertically
- * centered in the bar; New-folder and the show-hidden toggle pin left. */
 .footerBar {
   display: flex;
   align-items: center;
-  /* Narrow viewports wrap the confirm/cancel pair onto their own row
-   * instead of clipping Open past the card's hidden overflow. */
   flex-wrap: wrap;
   gap: 8px;
   flex: none;
-  padding: 16px 24px;
+  padding: 14px 24px;
   border-top: 0.5px solid var(--dsw-alias-border-l3);
 }
 
-/* Show-hidden toggle: a subtle fixed-label text button left of the gap;
- * the pressed state seats a check glyph after the label (Menu's selected
- * vocabulary; trailing so the label never shifts) instead of flipping the
- * wording. */
 .showHiddenToggle {
   display: inline-flex;
   align-items: center;
