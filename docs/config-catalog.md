@@ -4456,7 +4456,7 @@ export interface Config {
 ## `@anotherharness/ah-web-search-searxng`
 
 - `inject`: `web`
-- `source`: [`packages/web/web-search-searxng/src/index.ts:48`](../packages/web/web-search-searxng/src/index.ts)
+- `source`: [`packages/web/web-search-searxng/src/index.ts:50`](../packages/web/web-search-searxng/src/index.ts)
 
 ```ts config-catalog
 /** Plugin config (all optional — defaults work with the bundled docker-compose). */
@@ -4482,6 +4482,14 @@ export interface Config {
    * Omitted = no default (SearXNG returns however many engines produce).
    */
   numResults?: number
+  /**
+   * `user-agent` header sent on every search. Defaults to the generic
+   * `Mozilla/5.0 (compatible)`, which names neither the product nor its
+   * version; set it when a proxy or SearXNG limiter in front of the instance
+   * filters on the header. A value that is not a valid HTTP header value
+   * fails plugin load.
+   */
+  userAgent?: string
 }
 ```
 <!-- END GENERATED config-catalog:@anotherharness/ah-web-search-searxng -->
