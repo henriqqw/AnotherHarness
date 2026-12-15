@@ -282,7 +282,7 @@ No setting is removed or renamed, so no upgrade-guide entry is needed.
 | AC-20 | `packages/client/ui-agent-preset/tests/section.client.spec.tsx` | ☐ |
 | AC-21 | `packages/session/session-usage/tests/period.spec.ts`, `packages/client/ui-settings-usage/tests/card.client.spec.tsx`, `apps/web/tests/usage-dashboard.e2e.ts` | ☐ |
 | AC-22 | the F4 Skills page component test | ☐ |
-| AC-23 | `pnpm run verify-client-ui-i18n` and each package's locale test | ☐ |
+| AC-23 | `pnpm run verify-client-ui-i18n` and each package's locale test (`packages/client/ui-settings-general/tests/locales.client.spec.ts` for the shell) | ☑ shell; page dictionaries with each page |
 | AC-24 | `apps/web/tests/settings-chrome.e2e.ts` (network log), `packages/llm/llm-health/tests/explicit-only.spec.ts` | ☑ shell web check; health with Models |
 
 Each test name contains its criterion ID. Additional checks: `test:gui`, `AH_SNAPSHOT=replay pnpm run test:web`, `gen-client-catalog`, `gen-config-catalog`, and the root `AGENTS.md` gates.
