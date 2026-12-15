@@ -93,6 +93,12 @@
     - id: session-turn-outline
       name: '@anotherharness/ah-session-turn-outline'
 
+    # Local usage dashboard: the host-only usageLedger projection key and the
+    # usage Remote namespace that Settings → Usage reads. It reads only local
+    # Session logs and the projection cache.
+    - id: session-usage
+      name: '@anotherharness/ah-session-usage'
+
     # Resolve bind host, SSH launch, and display once at boot, then mount the
     # matching dual-face directory picker. Mount -native or -browse directly in
     # an overlay to pin the interaction.
@@ -420,6 +426,10 @@
 
     - id: ui-settings-web-search
       name: '@anotherharness/ah-client-ui-settings-web-search'
+
+    # Settings → Usage: local token totals over the Host usage Remote.
+    - id: ui-settings-usage
+      name: '@anotherharness/ah-client-ui-settings-usage'
 
     # Plan control: the composer plan seat over the plan projection + /plan channel.
     - id: ui-plan

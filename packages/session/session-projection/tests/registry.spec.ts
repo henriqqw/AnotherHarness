@@ -711,6 +711,24 @@ describe('SessionProjectionRegistry drive', () => {
     expect(restored.checkpoint['test/count']).toEqual(rows['test/count'])
   })
 
+  it('stateOfCheckpoint serves one host-only or wire unit state and reads absent rows as undefined', async () => {
+    const { ctx } = await harness()
+    ctx.sessionProjections.register(marksUnit())
+    ctx.sessionProjections.register(countUnit())
+    const rows = {
+      'test/marks': { ver: 1, seq: SessionSeq(4), val: { marks: 'not-an-array' } },
+      'test/count': { ver: 1, seq: SessionSeq(4), val: 5 },
+    }
+    expect(ctx.sessionProjections.stateOfCheckpoint(rows, 'test/count')).toBe(5)
+    expect(ctx.sessionProjections.stateOfCheckpoint(rows, 'test/marks')).toBeUndefined()
+    expect(ctx.sessionProjections.stateOfCheckpoint({}, 'test/count')).toBeUndefined()
+    expect(ctx.sessionProjections.stateOfCheckpoint(
+      { 'test/count': { ver: 99, seq: SessionSeq(4), val: 5 } },
+      'test/count',
+    )).toBeUndefined()
+    expect(ctx.sessionProjections.stateOfCheckpoint(rows, 'test/cut')).toBeUndefined()
+  })
+
   it('rejects version-matching rows whose state no longer matches the registered schema', async () => {
     const { ctx } = await harness()
     ctx.sessionProjections.register(marksUnit())

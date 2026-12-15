@@ -142,6 +142,18 @@ The persisted projection cache service. Opens the `session_projcache` domain at 
 cachedSnapshot( meta: SessionHeader, keys?: readonly Extract<keyof SessionProjectionMap, string>[], ): ProjectionSnapshot | undefined
 
 /**
+ * The zero-I/O read of one unit's stored state, host-only units included:
+ * the lifecycle-identity check of {@link cachedSnapshot}, then the
+ * registry's schema-validated read of the version-matching row. The state
+ * is as stale as the last durable checkpoint but never from an unrelated
+ * log or another Session format.
+ * @param meta - the stored session's header (identity witness; no log read).
+ * @param key - the registered unit key.
+ * @returns the stored state, or `undefined` when no usable row exists for this lifecycle.
+ */
+cachedState<K extends keyof SessionProjectionStateMap>( meta: SessionHeader, key: K, ): SessionProjectionStateMap[K] | undefined
+
+/**
  * Read only a predecessor checkpoint's title as a zero-I/O listing hint.
  *
  * The authoritative Session header supplies the lifecycle identity. A cache
@@ -317,6 +329,18 @@ restoreFloor(checkpoint: ProjectionCheckpoint): SessionLogOffset | undefined
  * @returns whole values per key with a usable row; empty when none.
  */
 viewCheckpoint( checkpoint: ProjectionCheckpoint, keys?: readonly Extract<keyof SessionProjectionMap, string>[], ): Partial<SessionProjectionMap>
+
+/**
+ * Read one unit's stored state from a checkpoint without any log read. It
+ * complements {@link viewCheckpoint}, which serves only client-visible
+ * units, so a host-only unit can be read from persisted rows too. The
+ * value is as stale as its row.
+ * @param checkpoint - persisted rows for one session (possibly stale or empty).
+ * @param key - the registered unit key, client-visible or host-only.
+ * @returns the schema-validated state, or `undefined` when the key is not
+ *   registered or its row is absent, version-mismatched, or malformed.
+ */
+stateOfCheckpoint<K extends keyof SessionProjectionStateMap>( checkpoint: ProjectionCheckpoint, key: K, ): SessionProjectionStateMap[K] | undefined
 
 /**
  * Cold read: fold every persisted unit over a stored log suffix, seeding

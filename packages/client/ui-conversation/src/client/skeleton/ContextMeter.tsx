@@ -9,7 +9,7 @@ import { createPortal } from 'react-dom'
 import type { UseProjection } from '@anotherharness/ah-api-session-controller/client'
 // Type-only: the `contextPressure` / `contextBreakdown` projection key merges.
 import type {} from '@anotherharness/ah-token-meter/client'
-import { Tooltip, useAnchoredPosition, useDismissOnOutsidePointer } from '@anotherharness/ah-client-ui-primitives'
+import { compactTokenCount, Tooltip, useAnchoredPosition, useDismissOnOutsidePointer } from '@anotherharness/ah-client-ui-primitives'
 import type { ComposerBarProps } from '../contract/slots.ts'
 import { contextOccupancy } from '../context-occupancy.ts'
 import css from './ContextMeter.module.css'
@@ -39,12 +39,9 @@ const ROWS = [
  * @returns Compact localized count using K or M when needed.
  */
 function formatTokens(value: number, t: ComposerBarProps['t']): string {
-  const scaled = (candidate: number): string => candidate >= 100
-    ? String(Math.round(candidate))
-    : String(Math.round(candidate * 10) / 10)
-  if (value < 1_000) return String(value)
-  if (value < 1_000_000) return t('number.thousand', { value: scaled(value / 1_000) })
-  return t('number.million', { value: scaled(value / 1_000_000) })
+  const count = compactTokenCount(value)
+  if (count.unit === 'units') return count.value
+  return t(count.unit === 'thousands' ? 'number.thousand' : 'number.million', { value: count.value })
 }
 
 export interface ContextMeterProps {

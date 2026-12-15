@@ -11,6 +11,7 @@ import settingsControllerRemote from '@anotherharness/ah-api-settings-controller
 import officeToPdfRemote from '@anotherharness/ah-office-to-pdf/remote'
 import goalsRemote from '@anotherharness/ah-goal/remote'
 import scheduleRemote from '@anotherharness/ah-schedule/remote'
+import usageRemote from '@anotherharness/ah-session-usage/remote'
 import llmRemote from '@anotherharness/ah-llm/remote'
 import dynamicRemote from '@anotherharness/ah-cordis-host-runner/remote'
 import pluginManagerRemote from '@anotherharness/ah-plugin-manager/remote'
@@ -46,6 +47,7 @@ export type {} from '@anotherharness/ah-api-settings-controller/remote'
 export type {} from '@anotherharness/ah-api-account-controller/remote'
 export type {} from '@anotherharness/ah-goal/remote'
 export type {} from '@anotherharness/ah-schedule/remote'
+export type {} from '@anotherharness/ah-session-usage/remote'
 export type {} from '@anotherharness/ah-office-to-pdf/remote'
 export type {} from '@anotherharness/ah-llm/remote'
 export type {} from '@anotherharness/ah-host-plugin-inventory/remote'
@@ -82,6 +84,7 @@ export type {} from '@anotherharness/ah-settings/types'
 export type {} from '@anotherharness/ah-user-approval/types'
 export type {} from '@anotherharness/ah-user-questions/types'
 export type {} from '@anotherharness/ah-api-session-controller/types'
+export type {} from '@anotherharness/ah-session-usage/client'
 
 /**
  * The carrier's Client-facing types, re-exported so a business package names one
@@ -180,7 +183,7 @@ export async function apply(ctx: Context): Promise<() => Promise<void>> {
   try {
     for (const contribution of [
       productAnalyticsRemote, agentPresetsRemote, commandsRemote, settingsControllerRemote, accountRemote,
-      goalsRemote, llmRemote, dynamicRemote, scheduleRemote,
+      goalsRemote, llmRemote, dynamicRemote, scheduleRemote, usageRemote,
       pluginInventoryRemote, pluginManagerRemote, pluginRegistryProbeRemote, messageFeedbackRemote, sessionFeedbackRemote,
       fileUploadsRemote, sessionReferencesRemote,
       permissionPresetsRemote, subagentsRemote, sessionRemote, jobRemote, workspaceRemote, workspaceFilesRemote, terminalRemote,

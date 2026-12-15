@@ -39,6 +39,9 @@
       "path": "../../schedule/schedule"
     },
     {
+      "path": "../../session/session-usage"
+    },
+    {
       "path": "../../preset/agent-preset-registry"
     },
     {
