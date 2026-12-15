@@ -530,6 +530,7 @@
       "@anotherharness/ah-web-search-deepseek": ["./packages/web/web-search-deepseek/src"],
       "@anotherharness/ah-web-search-exa": ["./packages/web/web-search-exa/src"],
       "@anotherharness/ah-web-search-perplexity": ["./packages/web/web-search-perplexity/src"],
+      "@anotherharness/ah-web-search-searxng": ["./packages/web/web-search-searxng/src"],
       "@anotherharness/ah-webhook": ["./packages/experimental/webhook/src"],
       "@anotherharness/ah-webhook-github": ["./packages/experimental/webhook-github/src"],
       "@anotherharness/ah-win32-process": ["./packages/subprocess/win32-process/src"],

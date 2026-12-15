@@ -67,6 +67,20 @@ kind: "package-bundle"
 
 在 macOS 与 Linux 上你获得 bash shell 工具；在 Windows 上则获得对应的 PowerShell 孪生工具，因此每台机器恰好有一套 shell 栈。各平台的安全行为完全一致。偏好不受沙盒约束的 PowerShell 执行器的 Windows 主机可以在其 profile patch 中切换 shell 行——切换必须同时禁用两个 PowerShell 行并重新启用两个 bash 行，否则 profile 无法加载。
 
+<a id="web-search-provider"></a>
+### Web 搜索提供方
+
+profile 加载时，若 `AH_WEB_SEARCH_PROVIDER` 指定了其他提供方 id，web 搜索就改用该提供方，否则使用 DeepSeek；空值视为未设置。`AH_WEB_SEARCH_PROVIDER=searxng` 切换到 [SearXNG 提供方](../../web/web-search-searxng/README.zh.md)，它查询 `$SEARXNG_BASE_URL`，该变量未设置时查询 `http://127.0.0.1:8888`。profile 未挂载的 id 会让每次搜索都以 `WEB_PROVIDER_CONFIGURED_MISSING` 失败。配置 `web` 行的 profile patch 优先于该变量；要在 patch 中固定使用 SearXNG，还需启用它的行：
+
+```yaml
+- id: web
+  config:
+    searchProvider: searxng
+    fetchProvider: http
+- id: web-search-searxng
+  disabled: false
+```
+
 ### 更改默认值
 
 要改变基于本核心构建的 profile 提供的内容——不同的默认模型、更严格的权限模式、更多或更少的工具——请编辑 profile 的 `cordis.patch.yml` 或添加后面的组合包。每个 patch 条目会替换目标的整个配置，因此请重述每个想保留的设置。保持沙箱化文件系统提供方作为唯一的文件写入路径：在其之上再添加普通文件系统提供方会导致 profile 加载失败。
@@ -96,6 +110,7 @@ patch 在自身上按平台门控两个 shell 栈：`bash-sandbox` 与 `tool-bas
 | [`cordis.patch.yml`](cordis.patch.yml) | 组合包的实体：基础插件行，附以行内注释说明各行依据 |
 | [`src/index.ts`](src/index.ts) | 包入口；不携带任何运行时 API |
 | [`tests/base.spec.ts`](tests/base.spec.ts) | manifest（元数据清单）声明与平台门控检查 |
+| [`tests/web-search-provider.spec.ts`](tests/web-search-provider.spec.ts) | 按每种环境变量设置与 profile patch，经由 loader 检查 web 搜索提供方的选择 |
 
 </details>
 

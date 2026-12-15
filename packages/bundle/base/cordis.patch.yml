@@ -429,7 +429,9 @@
     - id: web
       name: '@anotherharness/ah-web'
       config:
-        searchProvider: deepseek-official
+        # $AH_WEB_SEARCH_PROVIDER names the search provider id; unset or empty
+        # keeps DeepSeek search (specs/web/0001).
+        searchProvider: !!js "process.env.AH_WEB_SEARCH_PROVIDER || 'deepseek-official'"
         fetchProvider: http
 
     - id: web-search-deepseek
@@ -440,10 +442,12 @@
     - id: web-fetch-http
       name: '@anotherharness/ah-web-fetch-http'
 
-    # SearXNG: self-hosted meta search engine — no API key, free.
-    # Start with: docker compose -f docker/searxng.yml up -d
-    # To use SearXNG instead of DeepSeek: set searchProvider to searxng on the
-    # 'web' row above, or set env var AH_WEB_SEARCH_PROVIDER=searxng.
+    # Self-hosted SearXNG search needs no API key; docker/searxng.yml runs an
+    # instance at the default address. AH_WEB_SEARCH_PROVIDER=searxng mounts
+    # this row and selects it on the 'web' row above. A set $SEARXNG_BASE_URL
+    # names another instance and mounts the row without selecting it. A profile
+    # patch that pins searchProvider: searxng on 'web' also sets
+    # `disabled: false` here.
     - id: web-search-searxng
       name: '@anotherharness/ah-web-search-searxng'
       disabled: !!js '!process.env.SEARXNG_BASE_URL && process.env.AH_WEB_SEARCH_PROVIDER !== "searxng"'

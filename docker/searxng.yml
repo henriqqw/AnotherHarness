@@ -4,8 +4,10 @@
 # Stop:   docker compose -f docker/searxng.yml down
 # Logs:   docker compose -f docker/searxng.yml logs -f
 #
-# After starting, AnotherHarness's web_search tool calls http://127.0.0.1:8888
-# automatically (no env var needed — that's the default).
+# To route web_search here, launch ah with AH_WEB_SEARCH_PROVIDER=searxng,
+# exported or set in a .env file. The provider queries http://127.0.0.1:8888
+# unless SEARXNG_BASE_URL names another instance. Without the variable,
+# web_search keeps using DeepSeek.
 
 services:
   searxng:
