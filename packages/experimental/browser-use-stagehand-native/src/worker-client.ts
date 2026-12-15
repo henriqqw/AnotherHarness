@@ -3,10 +3,12 @@
 import { Worker } from 'node:worker_threads'
 import { StagehandDrainError } from './native.ts'
 import type { NativeBrowserConfig, NativeBrowserRuntime } from './native.ts'
+import { isolatedWorkerEnvironment } from './worker-environment.ts'
 import { request } from './worker-rpc.ts'
 
 /**
- * Connect Stagehand through an isolated Worker that receives no ambient environment.
+ * Connect Stagehand through an isolated Worker that receives no ambient environment except the
+ * Windows temporary-directory names and the source tsconfig path.
  * @param config - resolved CDP connection and operation options.
  * @param signal - cancellation of lazy browser acquisition.
  * @param warn - report SDK cleanup failures after connection termination.
@@ -18,7 +20,7 @@ export async function openBrowserWorker(
   signal.throwIfAborted()
   const entry = new URL('./worker.js', import.meta.url)
   // Only explicit model credentials cross in workerData; ambient credentials and proxy settings stay outside.
-  const env: NodeJS.ProcessEnv = {}
+  const env = isolatedWorkerEnvironment(process.platform, process.env)
   if (process.env.TSX_TSCONFIG_PATH !== undefined) env.TSX_TSCONFIG_PATH = process.env.TSX_TSCONFIG_PATH
   let worker: Worker
   /* v8 ignore next 3 -- native.e2e.ts starts the bundled Worker through a plain-Node provider fixture. */
