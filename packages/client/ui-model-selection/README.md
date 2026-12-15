@@ -27,7 +27,7 @@ The Web GUI lets users switch the model and reasoning effort for an existing ses
 <a id="use-this-package"></a>
 ## Use this package
 
-DeepSeek account and API-key routes appear as separate provider groups, each exposing the same configured model catalog.
+DeepSeek account and API-key routes appear as separate provider groups, each exposing the same configured model catalog. The model combos `llm-fallback` serves come first, in a localized **Combos** group, each row showing the combo name above its entries in order.
 
 When no model is selected or the saved selection is absent from the catalog, the composer shows “Select model” in regular weight and hides the reasoning effort caption. Clicking it opens the model list directly; Escape and Shift+Tab close it. An empty catalog displays “No models available.”
 

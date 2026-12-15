@@ -77,6 +77,15 @@ describe('fallback chain editor', () => {
     expect(screen.getByRole('button', { name: en['fallback.add'] }).hasAttribute('disabled')).toBe(true)
   })
 
+  it('AC-3 never offers the virtual combo route as a chain provider', () => {
+    const { props } = fixture({
+      catalog: { ...CATALOG, groups: [{ id: 'combo', name: 'Combos', models: [{ id: 'work', name: 'Work' }] }, ...CATALOG.groups] },
+    })
+    render(<ChainEditor {...props} />)
+    const providers = screen.getByLabelText(en['fallback.provider'])
+    expect([...providers.querySelectorAll('option')].map(option => option.getAttribute('value'))).toEqual(['p', 'f'])
+  })
+
   it('AC-11 removes, reorders, and edits entries as whole-chain writes', async () => {
     const { props, set } = fixture({ chain: [F, P] })
     render(<ChainEditor {...props} />)

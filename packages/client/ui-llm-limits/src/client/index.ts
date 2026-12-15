@@ -32,7 +32,7 @@ import type { ModelCatalog } from '@anotherharness/ah-api-session-controller/typ
 import { createSnapshotStore } from '@anotherharness/ah-client-store'
 import { ChainEditor, type ChainEditorInjected } from './ChainEditor.tsx'
 import { ChainPreference, type FallbackConfig } from './fallback-chain.ts'
-import { FallbackChip } from './FallbackChip.tsx'
+import { FallbackChip, type FallbackChipInjected } from './FallbackChip.tsx'
 import { ModeCard, type ModeCardInjected } from './ModeCard.tsx'
 import { ModePreference, type LimitResumeConfig } from './mode-preference.ts'
 import { ResumeAction, type ResumeActionInjected } from './ResumeAction.tsx'
@@ -108,12 +108,16 @@ export function apply(ctx: Context): void {
       setChain: next => chain.setChain(next),
     }
   }
+  const chipHooks = (): FallbackChipInjected => {
+    loadCatalog()
+    return { hooks: { catalog } }
+  }
   ctx.effect(() => ctx.configForms.whileServed([FALLBACK_NAMESPACE], () => {
     const disposeEditor = ctx.slots.inject('settings.models.footer', () => ctx.slots.register({
       name: 'settings.models.footer', id: FALLBACK_NAMESPACE, order: 20, locale, inject: editor,
     }, ChainEditor))
     const disposeChip = ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({
-      name: 'conversation.composer.dock', id: FALLBACK_NAMESPACE, order: 2, locale,
+      name: 'conversation.composer.dock', id: FALLBACK_NAMESPACE, order: 2, locale, inject: chipHooks,
     }, FallbackChip))
     return () => {
       disposeChip()

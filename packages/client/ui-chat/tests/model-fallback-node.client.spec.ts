@@ -201,4 +201,49 @@ describe('model-fallback conversation node', () => {
     expect(() => modelFallbackDefinition.start(context, foreign, undefined as never)).toThrow('model-fallback start requires')
     expect(modelFallbackDefinition.buildViewNode?.({ ...context, state: undefined })).toBeNull()
   })
+
+  function combo(seq: number, data: Record<string, unknown>): SessionEventLikeEntry {
+    return at(seq, 'llm/combo', { comboId: 'work', phase: 'routed', turn: 1, step: 1, to: P, skipped: [], ...data })
+  }
+
+  it('AC-14 shows combo switches and returns, live and after a history rebuild, and hides a first routing', () => {
+    const entries = [
+      at(1, 'turn/start', { turn: 1 }),
+      combo(2, {}),
+      combo(3, {
+        phase: 'switched', from: P, to: F, failure: { code: 'RATE_LIMIT', message: 'slow down' },
+        cooldownUntil: COOLDOWN_UNTIL, skipped: [{ route: P, reason: 'cooling' }],
+      }),
+      combo(4, { turn: 2, from: F, to: P }),
+      combo(5, { turn: 3 }),
+    ]
+    const live = rows(entries, true)
+    expect(rows(entries)).toEqual(live)
+    expect(live.map(row => row.events.map(event => event.seq))).toEqual([[3], [4]])
+
+    const switched = renderRow(live[0] as ModelFallbackChatData)
+    expect(switched.getByRole('status').textContent).toBe(
+      `Switched from p/pm to f/fm in combo work: p/pm hit its rate limit and will be tried again after ${clock(COOLDOWN_UNTIL, 'en-US')}`,
+    )
+    expect(switched.getByText('p/pm failed:').parentElement?.textContent).toBe('p/pm failed: RATE_LIMIT · slow down')
+    cleanup()
+    expect(renderRow(live[1] as ModelFallbackChatData, zh).getByRole('status').textContent).toBe('组合 work 已从 f/fm 改用 p/pm')
+  })
+
+  it('AC-14 words combo exhaustion with and without a failure, and a switch missing its source', () => {
+    const cases: [Record<string, unknown>, string][] = [
+      [{ phase: 'exhausted', to: undefined, skipped: [{ route: P, reason: 'unroutable' }] }, 'No model in combo work is available'],
+      [{ phase: 'exhausted', to: undefined, from: P, failure: { code: 'QUOTA', message: 'q' } },
+        'No model in combo work is available: p/pm ran out of quota'],
+      [{ phase: 'switched', to: F, failure: { code: 'QUOTA', message: 'q' } },
+        'Switched from f/fm to f/fm in combo work: f/fm ran out of quota'],
+    ]
+    for (const [data, text] of cases) {
+      const row = rows([combo(1, data)])[0]
+      if (row === undefined) throw new Error('row missing')
+      expect(renderRow(row).getByRole('status').textContent).toBe(text)
+      cleanup()
+    }
+    expect(rows([combo(1, { comboId: '' }), combo(2, { turn: undefined })])).toEqual([])
+  })
 })

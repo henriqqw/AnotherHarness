@@ -7,6 +7,7 @@ import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
 import { apply as settingsApply, inject as settingsInject } from '@anotherharness/ah-client-ui-settings/client'
 import { LimitResumeId } from '@anotherharness/ah-llm-limit-resume/client'
 import { apply, FALLBACK_NAMESPACE, inject, LIMIT_RESUME_NAMESPACE } from '../src/client/index.ts'
+import type { FallbackChipInjected } from '../src/client/FallbackChip.tsx'
 import type { ChainEditorInjected, ModeCardInjected, ResumeActionInjected } from '../src/client/index.ts'
 import { apply as hostApply } from '../src/index.ts'
 
@@ -100,6 +101,11 @@ it('AC-11 registers each entry only while its namespace is served, wires the Rem
     slots.entries('settings.models.footer')[0]!.inject!()
     await vi.waitFor(() => { expect(modelCatalog).toHaveBeenCalledTimes(3) })
     expect(editorHooks.catalog.getSnapshot()).toEqual(CATALOG)
+
+    // AC-14: the chip reads combo names from the same catalog, loaded when it mounts.
+    const chip = slots.entries('conversation.composer.dock')[0]!.inject!('main' as never)
+    expect((chip.hooks as FallbackChipInjected['hooks']).catalog).toBe(editorHooks.catalog)
+    await vi.waitFor(() => { expect(modelCatalog).toHaveBeenCalledTimes(4) })
 
     describe.mockResolvedValue({ ok: true, value: { writable: true, hasDocument: true, namespaces: [] } })
     remote.emit('settings/document-updated', [FALLBACK_NAMESPACE, 4])

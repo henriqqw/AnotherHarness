@@ -918,3 +918,19 @@ it('restores the account model name after login without changing the saved route
   expect(screen.getByRole('button', { name: /选择模型，当前/ }).textContent).toBe('DeepSeek FlashHigh')
   expect(directory.getSnapshot().current).toEqual(selected)
 })
+
+it.each([en, zh])('AC-14 lists the localized Combos group first with each combo entries summary', (copy) => {
+  const groups = [
+    { id: 'deepseek-official', name: 'DeepSeek', models: [{ id: 'flash', name: 'Flash', description: 'Fast' }] },
+    { id: 'combo', name: 'Combos', models: [{ id: 'work', name: 'Work', description: 'Pro → Flash' }] },
+  ]
+  render(<ModelSelect locked={false} available
+    directory={createSnapshotStore(state({ current: null, groups }))}
+    load={vi.fn()} select={vi.fn()} t={key => key in copy ? copy[key as keyof typeof copy] : key} />)
+  fireEvent.click(screen.getByRole('button', { name: copy['trigger.selectAria'] }))
+
+  const combos = screen.getByRole('group', { name: copy['provider.combo'] })
+  const official = screen.getByRole('group', { name: 'DeepSeek' })
+  expect(combos.compareDocumentPosition(official) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  expect(screen.getAllByRole('menuitemradio').map(row => row.textContent)).toEqual(['WorkPro → Flash', 'Flash'])
+})

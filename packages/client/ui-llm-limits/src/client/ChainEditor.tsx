@@ -98,7 +98,8 @@ function AddRow({ chain, catalog, disabled, write, t }: {
   t: Translate
 }) {
   const id = useId()
-  const groups = catalog?.groups ?? []
+  // A chain entry never names a combo, so the virtual route is not offered.
+  const groups = (catalog?.groups ?? []).filter(group => group.id !== 'combo')
   const [picked, setPicked] = useState<{ provider: string; model: string } | undefined>(undefined)
   const provider = picked?.provider ?? groups[0]?.id ?? ''
   const models = groups.find(group => group.id === provider)?.models ?? []

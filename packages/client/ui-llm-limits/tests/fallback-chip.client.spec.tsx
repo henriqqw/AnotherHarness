@@ -3,7 +3,8 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
 import type { ComponentProps } from 'react'
-import type { LlmFallbackView } from '@anotherharness/ah-llm-fallback/types'
+import type { ModelCatalog } from '@anotherharness/ah-api-session-controller/types'
+import type { ComboId, LlmFallbackView } from '@anotherharness/ah-llm-fallback/types'
 import { FallbackChip } from '../src/client/FallbackChip.tsx'
 import { en, zh } from '../src/client/locales.ts'
 
@@ -21,9 +22,10 @@ function clock(locale: string): string {
   return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(UNTIL)
 }
 
-function chip(view: LlmFallbackView | undefined, dictionary: Record<string, string> = en) {
+function chip(view: LlmFallbackView | undefined, dictionary: Record<string, string> = en, catalog: ModelCatalog | null = null) {
   const props = {
     useProjection: (key: string) => (key === 'llmFallback' ? view : undefined),
+    useCatalog: (select: (value: ModelCatalog | null) => unknown) => select(catalog),
     t: (key: string, params?: Record<string, unknown>) => fill(dictionary[key] ?? key, params),
   } as ComponentProps<typeof FallbackChip>
   return render(<FallbackChip {...props} />)
@@ -52,4 +54,33 @@ describe('fallback composer chip', () => {
       expect(container.textContent).toBe('')
     },
   )
+
+  const WORK = 'work' as ComboId
+  const CATALOG: ModelCatalog = {
+    default: P,
+    routableProviders: ['combo'],
+    groups: [{ id: 'combo', name: 'Combos', models: [{ id: 'work', name: 'Work', description: 'pm → fm' }] }],
+    failures: [],
+  }
+  const LATER = Date.now() + 3_600_000
+
+  it('AC-14 names the combo, its serving entry, and a future return time', () => {
+    chip({ combo: { id: WORK, route: F, returnAt: LATER } }, en, CATALOG)
+    expect(screen.getByRole('status').textContent).toBe(
+      `Work · using f/fm · an earlier model is tried again after ${new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(LATER)}`,
+    )
+  })
+
+  it('AC-14 drops a past return time and falls back to the combo id outside the catalog', () => {
+    chip({ combo: { id: WORK, route: F, returnAt: 1 } }, zh)
+    expect(screen.getByRole('status').textContent).toBe('work · 正在使用 f/fm')
+    cleanup()
+    chip({ combo: { id: WORK, route: P } }, en, CATALOG)
+    expect(screen.getByRole('status').textContent).toBe('Work · using p/pm')
+  })
+
+  it('AC-14 renders nothing for a combo before its first routing', () => {
+    const { container } = chip({ combo: { id: WORK } }, en, CATALOG)
+    expect(container.textContent).toBe('')
+  })
 })

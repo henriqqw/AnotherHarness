@@ -270,6 +270,15 @@
   white-space: nowrap;
 }
 
+.modelSummary {
+  overflow: hidden;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .check {
   display: grid;
   place-items: center;
