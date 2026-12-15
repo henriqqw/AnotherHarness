@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/user/guide/browser-and-desktop.md
 /images-browser-use-and-desktop-use:
-  en: 4cb507a0979e45a2
-  zh: 831c404a03a65e65
+  en: dd46797407ac42bd
+  zh: b0ca7c8c19057f77
 /images-browser-use-and-desktop-use/images:
   en: 7d36e540803da415
   zh: 90ed04b6cf491ac6
 /images-browser-use-and-desktop-use/browser-use:
-  en: 263393464efe8a4e
-  zh: 2aca7d3b5034fba5
+  en: eff427612d90dc36
+  zh: 441e513b56707f1d
 /images-browser-use-and-desktop-use/desktop-use:
   en: 486ba1070a5e5e01
   zh: 540fa450448dacd5
 /images-browser-use-and-desktop-use/keep-a-choice-across-runs:
-  en: 3e8e4b8c06133892
-  zh: e46321a393d734f5
+  en: 77f35fcc00c3cca4
+  zh: 41ed1aa4f6d37ffc
 /images-browser-use-and-desktop-use/safety:
   en: 060565bed698c857
   zh: a2dd73a143378a9e

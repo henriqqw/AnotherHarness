@@ -10,6 +10,7 @@ import { credentialRef } from '@anotherharness/ah-credentials'
 import LocalCredentialProvider from '@anotherharness/ah-credentials-local'
 import type { DeepSeekAccount } from '@anotherharness/ah-deepseek-account'
 import SessionStore, { SessionId } from '@anotherharness/ah-session'
+import { userAgent } from '@anotherharness/ah-llm'
 import WebRuntime, { WebError } from '@anotherharness/ah-web'
 import {
   DeepSeekSearchProvider,
@@ -221,6 +222,14 @@ describe('DeepSeekSearchProvider request mapping', () => {
     await searchProvider(options).search({ query: 'q' }, controller.signal)
     const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit]
     expect(init.signal).toBe(controller.signal)
+  })
+
+  it('AC-5: sends the shared ah-llm attribution user-agent', async () => {
+    const fetchMock = vi.fn(async () => jsonResponse(searchResponse()))
+    vi.stubGlobal('fetch', fetchMock)
+    await searchProvider(options).search({ query: 'q' })
+    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit]
+    expect((init.headers as Record<string, string>)['user-agent']).toBe(userAgent())
   })
 })
 

@@ -6,6 +6,7 @@
  * @module @anotherharness/ah-web-search-perplexity/provider
  */
 
+import { attributionHeaders } from '@anotherharness/ah-llm'
 import { WebError } from '@anotherharness/ah-web'
 import type {
   WebSearchProvider,
@@ -29,9 +30,6 @@ export const PERPLEXITY_DEFAULT_MAX_TOKENS = 1024
 
 /** Recency filter values Perplexity accepts for `search_recency_filter`. */
 export type PerplexityRecency = 'day' | 'week' | 'month' | 'year'
-
-/** Attribution header sent on every request. Bump with the package version. */
-const USER_AGENT = 'another-harness/0.0.1'
 
 /** Resolved provider options (the plugin's `apply` supplies env-var and constant defaults). */
 export interface PerplexitySearchProviderOptions {
@@ -108,7 +106,8 @@ export class PerplexitySearchProvider implements WebSearchProvider {
           'authorization': `Bearer ${this.options.apiKey}`,
           'content-type': 'application/json',
           'accept': 'application/json',
-          'user-agent': USER_AGENT,
+          // The harness attribution the LLM adapters send; ah-llm sources its version.
+          ...attributionHeaders(),
         },
         body: JSON.stringify({
           model: this.options.model,
@@ -119,7 +118,7 @@ export class PerplexitySearchProvider implements WebSearchProvider {
         ...signal !== undefined ? { signal } : {},
       })
     } catch (error: unknown) {
-      if (isAbortError(error)) throw new WebError('Perplexity search aborted', 'WEB_ABORTED', { cause: error })
+      if (signal?.aborted === true) throw searchAborted(signal)
       throw new WebError(`Perplexity search request failed: ${String(error)}`, 'WEB_PROVIDER_ERROR', { cause: error })
     }
 
@@ -130,11 +129,11 @@ export class PerplexitySearchProvider implements WebSearchProvider {
         const parsed = await response.json() as PerplexityError
         const detail = typeof parsed.error === 'string' ? parsed.error : parsed.error?.message ?? parsed.message
         if (detail !== undefined && detail.length > 0) message = detail
-      } catch (error: unknown) {
+      } catch {
         // An abort fired mid-body must surface as WEB_ABORTED, not be swallowed
         // into a generic HTTP-error message — cancellation is not a provider
         // error (the seam's cancellation contract).
-        if (isAbortError(error)) throw new WebError('Perplexity search aborted', 'WEB_ABORTED', { cause: error })
+        if (signal?.aborted === true) throw searchAborted(signal)
         // Otherwise: the HTTP status is already captured in `message` above; a
         // malformed/non-JSON error body (normal for gateway 5xx/429s) can only
         // cost a richer provider message, never the real error.
@@ -146,20 +145,28 @@ export class PerplexitySearchProvider implements WebSearchProvider {
       const payload = await response.json() as PerplexityResponse
       return mapPerplexityResponse(payload)
     } catch (error: unknown) {
-      if (isAbortError(error)) throw new WebError('Perplexity search aborted', 'WEB_ABORTED', { cause: error })
+      if (signal?.aborted === true) throw searchAborted(signal)
       throw new WebError(`Perplexity returned an unprocessable response body: ${String(error)}`, 'WEB_PROVIDER_ERROR', { cause: error })
     }
   }
 }
 
-// These two predicates are intentionally local: exporting generic internals
-// from the public web seam would add more API than these pure checks.
-/* jscpd:ignore-start */
-/** True for a fetch/`AbortSignal` abort, surfaced as `WEB_ABORTED`. */
-function isAbortError(error: unknown): boolean {
-  return error instanceof DOMException && error.name === 'AbortError'
+/**
+ * The cancellation error for a rejection that arrives while the caller's signal
+ * is aborted. `fetch` and the body read reject with the signal's own reason, such
+ * as an `ah-timeout` `TimeoutReason`, so the signal's state decides, not the
+ * rejection's type, and the reason stays recoverable as `cause`.
+ *
+ * @param signal - the caller's aborted signal.
+ * @returns the provider's `WEB_ABORTED` error.
+ */
+function searchAborted(signal: AbortSignal): WebError {
+  return new WebError('Perplexity search aborted', 'WEB_ABORTED', { cause: signal.reason })
 }
 
+// This predicate is intentionally local: exporting generic internals from the
+// public web seam would add more API than this pure check.
+/* jscpd:ignore-start */
 /** True for a request limit that can be sent to Perplexity (a positive whole number). */
 function isPositiveInteger(value: number): boolean {
   return Number.isInteger(value) && value > 0

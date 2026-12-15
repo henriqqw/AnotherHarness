@@ -9,6 +9,7 @@
  * @module @anotherharness/ah-web-search-searxng/provider
  */
 
+import { z } from 'zod'
 import { WebError } from '@anotherharness/ah-web'
 import type {
   WebSearchProvider,
@@ -25,13 +26,17 @@ export const SEARXNG_PROVIDER_ID = 'searxng'
 export const SEARXNG_DEFAULT_BASE_URL = 'http://127.0.0.1:8888'
 
 /**
- * SearXNG categories to request. `general` covers most engines.
- * Override per request via `searchCategories`.
+ * SearXNG categories requested when neither the `categories` config field nor
+ * `$SEARXNG_CATEGORIES` sets them; every search sends the deployment's
+ * categories. `general` covers most engines.
  */
 export const SEARXNG_DEFAULT_CATEGORIES = 'general'
 
 /** SearXNG language setting — `all` returns results in any language. */
 export const SEARXNG_DEFAULT_LANGUAGE = 'all'
+
+/** Default `user-agent`: a generic agent that names neither the product nor its version. */
+export const SEARXNG_DEFAULT_USER_AGENT = 'Mozilla/5.0 (compatible)'
 
 /** Resolved provider options (the plugin's `apply` supplies defaults). */
 export interface SearXNGSearchProviderOptions {
@@ -43,39 +48,70 @@ export interface SearXNGSearchProviderOptions {
   language: string
   /** Default result count when a request carries no `maxResults`. */
   numResults?: number
+  /** `user-agent` header sent on every request. */
+  userAgent: string
 }
 
+/** One read field of a result: a string, `null`, or absent. */
+const optionalText = z.string().nullish()
+
 /**
- * Map one SearXNG result to a normalized source, or `undefined` when it
- * carries no snippet (content). Results without a snippet are dropped to keep
- * model context clean.
+ * JSON validation for a SearXNG search body, limited to the fields the mapping
+ * reads; other fields are discarded. `answers` entries stay unchecked because
+ * only the non-blank strings among them are read.
+ */
+const searxngResponse: z.ZodType<SearXNGResponse> = z.object({
+  results: z.array(z.object({
+    url: optionalText,
+    title: optionalText,
+    content: optionalText,
+    publishedDate: optionalText,
+  })),
+  answers: z.array(z.unknown()).optional(),
+})
+
+/**
+ * Map one SearXNG result to a normalized source, or `undefined` when it carries
+ * no non-blank URL or snippet (`content`). Such results are dropped: a source
+ * needs a URL, and a snippet-less one adds no text to the model context.
+ *
+ * @param result - one validated entry of SearXNG's `results[]`.
+ * @returns the source with trimmed fields, or `undefined` for a dropped result.
  */
 export function mapSearXNGResult(result: SearXNGResult): WebSearchSource | undefined {
+  const url = result.url?.trim()
   const snippet = result.content?.trim()
-  if (!snippet) return undefined
+  if (!url || !snippet) return undefined
+  const title = result.title?.trim()
+  const publishedAt = result.publishedDate?.trim()
   return {
-    url: result.url,
-    ...result.title?.trim() ? { title: result.title.trim() } : {},
+    url,
+    ...title ? { title } : {},
     snippet,
-    ...result.publishedDate?.trim() ? { publishedAt: result.publishedDate.trim() } : {},
+    ...publishedAt ? { publishedAt } : {},
   }
 }
 
 /**
- * Map a SearXNG response to a normalized `WebSearchResult`.
- * Drops snippet-less results and respects the requested `maxResults` bound.
+ * Map a validated SearXNG body to a normalized `WebSearchResult`. Drops results
+ * without a URL or snippet, respects the requested `maxResults` bound, and
+ * surfaces the first non-blank string answer as `content`.
+ *
+ * @param response - the validated SearXNG body.
+ * @param maxResults - upper bound on returned sources; omitted keeps them all.
+ * @returns the normalized result; `truncated` reports whether the bound cut sources.
  */
 export function mapSearXNGResponse(response: SearXNGResponse, maxResults?: number): WebSearchResult {
-  const sources = (response.results ?? [])
+  const sources = response.results
     .map(mapSearXNGResult)
     .filter((s): s is WebSearchSource => s !== undefined)
   const capped = maxResults !== undefined && sources.length > maxResults
     ? sources.slice(0, maxResults)
     : sources
   // A direct answer (e.g. from an infobox engine) surfaces as the result content.
-  const firstAnswer = response.answers?.find(a => typeof a === 'string' && a.trim().length > 0)
+  const firstAnswer = response.answers?.find((a): a is string => typeof a === 'string' && a.trim().length > 0)
   return {
-    ...firstAnswer !== undefined ? { content: firstAnswer as string } : {},
+    ...firstAnswer !== undefined ? { content: firstAnswer } : {},
     sources: capped,
     truncated: maxResults !== undefined && sources.length > maxResults,
   }
@@ -109,12 +145,13 @@ export class SearXNGSearchProvider implements WebSearchProvider {
         redirect: 'follow',
         headers: {
           'accept': 'application/json',
-          'user-agent': 'AnotherHarness/0.2.1',
+          'user-agent': this.options.userAgent,
         },
         ...signal !== undefined ? { signal } : {},
       })
     } catch (error: unknown) {
-      if (isAbortError(error)) throw new WebError('SearXNG search aborted', 'WEB_ABORTED', { cause: error })
+      const cancelled = cancellationOf(signal)
+      if (cancelled !== undefined) throw cancelled
       throw new WebError(
         `SearXNG request failed — is SearXNG running at ${base}? Error: ${String(error)}`,
         'WEB_PROVIDER_ERROR',
@@ -129,21 +166,57 @@ export class SearXNGSearchProvider implements WebSearchProvider {
       )
     }
 
+    let body: unknown
     try {
-      const payload = await response.json() as SearXNGResponse
-      const maxResults = request.maxResults ?? this.options.numResults
-      return mapSearXNGResponse(payload, maxResults)
+      body = await response.json()
     } catch (error: unknown) {
-      if (isAbortError(error)) throw new WebError('SearXNG search aborted', 'WEB_ABORTED', { cause: error })
+      const cancelled = cancellationOf(signal)
+      if (cancelled !== undefined) throw cancelled
       throw new WebError(
         `SearXNG returned an unprocessable response: ${String(error)}`,
         'WEB_PROVIDER_ERROR',
         { cause: error },
       )
     }
+
+    const parsed = searxngResponse.safeParse(body)
+    if (!parsed.success) {
+      throw new WebError(
+        `SearXNG returned an unprocessable response: ${firstIssue(parsed.error)}`,
+        'WEB_PROVIDER_ERROR',
+        { cause: parsed.error },
+      )
+    }
+    return mapSearXNGResponse(parsed.data, request.maxResults ?? this.options.numResults)
   }
 }
 
-function isAbortError(error: unknown): boolean {
-  return error instanceof DOMException && error.name === 'AbortError'
+/**
+ * Describe the first JSON validation issue as `<path>: <message>`, where `body`
+ * names the top level. One issue keeps the message short when many entries fail.
+ */
+function firstIssue(error: z.ZodError): string {
+  return error.issues
+    .slice(0, 1)
+    .map(issue => `${issue.path.length > 0 ? issue.path.join('.') : 'body'}: ${issue.message}`)
+    .join('')
+}
+
+/**
+ * Classify a rejection from the request or its body read as a cancellation.
+ * `fetch` and the body read reject with the signal's own reason, which is a
+ * `DOMException` named `AbortError` only when the signal was aborted without a
+ * reason: `Agent.cancel()` passes an `AgentCancelCause`, and the tool-call
+ * timeout policy passes an `ah-timeout` `TimeoutReason`. The signal's state
+ * therefore decides, not the rejection's type: any rejection while the signal is
+ * aborted is a cancellation, and any other stays a provider failure.
+ *
+ * @param signal - the caller's cancellation signal, when one was passed.
+ * @returns the provider's `WEB_ABORTED` error, `SearXNG search aborted`, whose
+ *   `cause` is the signal's reason; `undefined` when no signal was passed or it
+ *   is not aborted.
+ */
+function cancellationOf(signal: AbortSignal | undefined): WebError | undefined {
+  if (signal?.aborted !== true) return undefined
+  return new WebError('SearXNG search aborted', 'WEB_ABORTED', { cause: signal.reason })
 }

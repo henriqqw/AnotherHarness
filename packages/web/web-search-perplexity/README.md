@@ -58,7 +58,7 @@ The generated [configuration catalog](../../../docs/config-catalog.md#anotherhar
 
 ### Failures and recovery
 
-Provider failures — HTTP errors, network failures, unparseable or wrong-shape bodies — surface as `WebError` `WEB_PROVIDER_ERROR`; an aborted request surfaces as `WEB_ABORTED`. HTTP redirects are rejected before the `Location` target is contacted and surface as `WEB_PROVIDER_ERROR`. Callers route on the code; the model-facing `web_search` tool surfaces failures to the model under its own error wrapper.
+Provider failures — HTTP errors, network failures, unparseable or wrong-shape bodies — surface as `WebError` `WEB_PROVIDER_ERROR`. A cancellation, meaning the caller's signal aborts while the request or a body read is in progress, surfaces as `WEB_ABORTED` whatever reason the signal carries, and that reason, such as an `ah-timeout` `TimeoutReason`, becomes the error's `cause`. HTTP redirects are rejected before the `Location` target is contacted and surface as `WEB_PROVIDER_ERROR`. Callers route on the code; the model-facing `web_search` tool surfaces failures to the model under its own error wrapper.
 
 -----
 
@@ -87,7 +87,7 @@ The provider is a thin adapter over Perplexity's chat-completions endpoint with 
 
 ### Request and mapping flow
 
-`search()` posts the query with the model, token cap, and optional recency filter to `{baseURL}/chat/completions` with `redirect: 'error'`. The response's `content` becomes `content`; `search_results[]` becomes `sources[]` when present, otherwise each `citations[]` entry becomes a URL-only source; and the service applies the final `maxResults` bound on the way back. An abort — a `DOMException` named `AbortError` — becomes `WEB_ABORTED`; anything else becomes `WEB_PROVIDER_ERROR`.
+`search()` posts the query with the model, token cap, and optional recency filter to `{baseURL}/chat/completions` with `redirect: 'error'` and the harness attribution `user-agent` from `ah-llm`'s `attributionHeaders()`, the value the LLM adapters send. The response's `content` becomes `content`; `search_results[]` becomes `sources[]` when present, otherwise each `citations[]` entry becomes a URL-only source; and the service applies the final `maxResults` bound on the way back. A rejection of the request or a body read while the caller's signal is aborted becomes `WEB_ABORTED` with the signal's reason as `cause`, because `fetch` rejects with that reason rather than an `AbortError` when the signal carries one; anything else becomes `WEB_PROVIDER_ERROR`.
 
 </details>
 
@@ -148,7 +148,6 @@ These limits define when the provider is a poor fit. They are current package co
 - **Citation-fallback sources are URL-only** — when Perplexity omits structured `search_results[]`, sources carry no `title`/`snippet`/`publishedAt`, so the tool renders bare hostname labels.
 - **Over-returned sources still cost tokens and latency** — with no result-count control on the wire, `maxResults` is enforced only post-hoc by service truncation.
 - **Only `model`/`maxTokens`/`searchRecency` are exposed** — Perplexity's other search controls (domain filters, `web_search_options` context size, images) wait on provider-neutral service fields ([seam Agent Note](../../../.agents/notes/implemented/architecture/2026-06-24-web-capability-seam.md)).
-- **Abort classification is error-shape-based** — only a `DOMException` named `AbortError` maps to `WEB_ABORTED`; an abort carrying a custom reason (such as `ah-timeout`'s `TimeoutReason`) surfaces as `WEB_PROVIDER_ERROR`.
 
 <a id="dev-note"></a>
 ### Dev Note

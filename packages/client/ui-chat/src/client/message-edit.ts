@@ -76,9 +76,9 @@ export async function continueFromEdit(
   try {
     if (model !== undefined) {
       const selected = await ctx.remote.session.selectModel({ sessionId: childId, ...model })
-      // TODO(human): in message-edit.ts, replace this line with 2–5 lines
-      // that handle selected.ok === false (stop + throw, or carry on silently).
-      void selected
+      // Sending on the fork's older model would silently undo the user's choice,
+      // so a refused selection stops the edit and leaves the source in place.
+      if (!selected.ok) throw new Error(`edited message model was not selected: ${selected.error.code}`)
     }
     ctx.uiWorkspace.openSession(childId)
     const result = await reference.binding.session.prompt([{ type: 'text', text }], 'queue')
