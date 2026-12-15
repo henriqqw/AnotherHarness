@@ -615,6 +615,13 @@ declare module '@anotherharness/cordis' {
      */
     'api-session/removed'(sessionId: SessionId): void
     /**
+     * A Session was permanently deleted: every store forgot it. Host-only;
+     * Host aggregates over stored Sessions drop it.
+     * @mode emit
+     * @param sessionId - deleted Session identity.
+     */
+    'api-session/deleted'(sessionId: SessionId): void
+    /**
      * One Agent changed running state.
      * @mode emit
      * @param sessionId - Agent and Session identity.

@@ -7,7 +7,8 @@ import {
 import type { SubagentAddress } from '@anotherharness/ah-subagent/client'
 import type { SessionId } from '@anotherharness/ah-session/types'
 import {
-  IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconRefreshOutlineRegular, StateDot, Tooltip,
+  compactTokenCount, IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconRefreshOutlineRegular, StateDot,
+  Tooltip,
 } from '@anotherharness/ah-client-ui-primitives'
 import type { PropsLocale, PropsRuntime, TranslateNS } from '@anotherharness/ah-client-ui-slots'
 import { NS } from './locales.ts'
@@ -55,12 +56,9 @@ function treeItems(root: HTMLDivElement | null): HTMLElement[] {
 
 /** Compact token count shared in shape with the conversation stats strip. */
 function formatTokens(value: number, t: TranslateNS<typeof NS>): string {
-  const scaled = (next: number): string => next >= 100
-    ? String(Math.round(next))
-    : String(Math.round(next * 10) / 10)
-  if (value < 1_000) return String(value)
-  if (value < 1_000_000) return t('tokens.thousand', { value: scaled(value / 1_000) })
-  return t('tokens.million', { value: scaled(value / 1_000_000) })
+  const count = compactTokenCount(value)
+  if (count.unit === 'units') return count.value
+  return t(count.unit === 'thousands' ? 'tokens.thousand' : 'tokens.million', { value: count.value })
 }
 
 /** Sum the four disjoint durable provider-usage buckets. */

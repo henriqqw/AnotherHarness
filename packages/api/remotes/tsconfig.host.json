@@ -42,6 +42,9 @@
       "path": "../../skill/skill-catalog"
     },
     {
+      "path": "../../session/session-usage"
+    },
+    {
       "path": "../../preset/agent-preset-registry"
     },
     {

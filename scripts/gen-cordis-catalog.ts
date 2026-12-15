@@ -249,6 +249,7 @@ export const EVENT_SCOPE_PAGE: Record<string, string> = {
   'feedback': 'feedback.md',
   'tools': 'tools.md',
   'user-questions': 'user-questions.md',
+  'usage': 'session.md',
   'webserver': 'web-server.md',
   'workflow': 'workflow.md',
   'workspace': 'workspace.md',

@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-12-14-user-configured-model-fallback.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-12-14-user-configured-model-fallback.md
+/agent-note-user-configured-model-fallback:
+  en: 1f0d90d087f4770f
+  zh: 05d664064c1cccdd
+/agent-note-user-configured-model-fallback/problem:
+  en: 74b5d8a88c5dd7fe
+  zh: 5221f90805e90f21
+/agent-note-user-configured-model-fallback/decision:
+  en: 5854ae06f0c45c26
+  zh: cfbb85d762ae4710
+/agent-note-user-configured-model-fallback/alternatives-considered:
+  en: da2c846c75fd7790
+  zh: 7ca92c0a75260b02
+/agent-note-user-configured-model-fallback/consequences:
+  en: 9f657d29e675ab86
+  zh: 939c101e0b564c90
+/agent-note-user-configured-model-fallback/testing:
+  en: d17b705c1e893bd8
+  zh: 53220801a515998f

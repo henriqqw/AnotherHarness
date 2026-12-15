@@ -46,6 +46,9 @@
       "path": "../../skill/skill-catalog"
     },
     {
+      "path": "../../session/session-usage"
+    },
+    {
       "path": "../../feedback/message-feedback"
     },
     {

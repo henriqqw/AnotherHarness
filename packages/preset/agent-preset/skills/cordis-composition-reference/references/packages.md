@@ -101,6 +101,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@anotherharness/ah-client-ui-settings-shell` | no | Settings page of the shell executor on the ah web client's Plugins page: the command timeout and the per-stream output cap of the shell namespace |
 | `@anotherharness/ah-client-ui-settings-skills` | no | Skills settings section: installed skills, sources the user adds, and the review before each install |
 | `@anotherharness/ah-client-ui-settings-subagent` | no | Settings page of Subagent delegation on the ah web client's Plugins page: recursion depth, parallel capacity, and the models agents may choose for subagents |
+| `@anotherharness/ah-client-ui-settings-usage` | no | Usage section of the ah web client's Settings: local token totals, heatmap, streaks, and per-model efficiency from the Host usage Remote |
 | `@anotherharness/ah-client-ui-settings-web-search` | no | Settings page of the DeepSeek web-search provider on the ah web client's Plugins page: its API key, endpoint, and per-request search budget |
 | `@anotherharness/ah-client-ui-shortcuts` | no | Keyboard shortcut reference, recording, and local preference editing |
 | `@anotherharness/ah-client-ui-sidebar` | no | Sidebar plugin: session multi-level tree, search, grouping, state dots |
@@ -293,6 +294,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@anotherharness/ah-llm` | no | Provider-neutral LLM service interface for the AnotherHarness |
 | `@anotherharness/ah-llm-deepseek-account` | yes | DeepSeek account provider authentication and discovery |
 | `@anotherharness/ah-llm-deepseek-api-key` | yes | DeepSeek api-key provider authentication and discovery |
+| `@anotherharness/ah-llm-fallback` | yes | User-configured model fallback across exact provider/model routes for the AnotherHarness |
 | `@anotherharness/ah-llm-pi-ai` | yes | pi-ai-backed DeepSeek adapter for the AnotherHarness LLM seam (design-verification twin of ah-llm-deepseek) |
 | `@anotherharness/ah-llm-retry` | yes | Provider-routed LLM request retry policy for the AnotherHarness |
 | `@anotherharness/ah-llm-vision-bridge` | yes | Image descriptions from an image-capable model route for text-only models |
@@ -368,6 +370,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@anotherharness/ah-session-title` | yes | Log-backed session title service and provider registry for the AnotherHarness |
 | `@anotherharness/ah-session-title-first-prompt-llm` | yes | First-message LLM provider plugin for AnotherHarness session titles |
 | `@anotherharness/ah-session-turn-outline` | no | Whole-log turn outline projection (turnOutline) for the AnotherHarness |
+| `@anotherharness/ah-session-usage` | yes | Local usage dashboard service: host-only usageLedger projection and the usage Remote namespace for the AnotherHarness |
 | `@anotherharness/ah-tool-working-directory` | no | Read and change the active Session working directory |
 | `@anotherharness/ah-working-directory` | yes | Session working directories with durable changes and model context |
 

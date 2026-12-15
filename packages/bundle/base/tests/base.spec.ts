@@ -49,6 +49,9 @@ describe('ah-base bundle', () => {
     expect(manifest.dependencies).not.toHaveProperty('@anotherharness/ah-subagent-codex')
     expect(manifest.dependencies).not.toHaveProperty('@anotherharness/ah-subagent-claude-code')
     expect(manifest.dependencies).toHaveProperty('@anotherharness/ah-web-fetch-http')
+    // Spec llm/0002: fallback ships inert; the chain is empty unless the user lists routes.
+    expect(rows.find(row => row.id === 'llm-fallback')).toEqual({ id: 'llm-fallback', name: '@anotherharness/ah-llm-fallback' })
+    expect(manifest.dependencies).toHaveProperty('@anotherharness/ah-llm-fallback')
   })
 
   it('gates each shell stack by platform with a symmetric disabled expression', () => {

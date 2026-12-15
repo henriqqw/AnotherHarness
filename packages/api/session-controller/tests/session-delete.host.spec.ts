@@ -81,6 +81,25 @@ describe('session.delete', () => {
     }
   })
 
+  it('session/0002 AC-9: emits api-session/deleted only after every store forgot the Session', async () => {
+    const { ctx, deleteStored, forgetCache } = await composed()
+    try {
+      const deleted: string[] = []
+      ctx.on('api-session/deleted', (sessionId) => {
+        expect(deleteStored).toHaveBeenCalledWith(sessionId)
+        expect(forgetCache).toHaveBeenCalledWith(sessionId)
+        deleted.push(sessionId)
+      })
+      expect(await remote(ctx).delete({ sessionId: sid('session-gone') })).toMatchObject({ ok: true })
+      expect(deleted).toEqual(['session-gone'])
+      deleteStored.mockResolvedValueOnce(false)
+      expect(await remote(ctx).delete({ sessionId: sid('session-missing') })).toMatchObject({ ok: false })
+      expect(deleted).toEqual(['session-gone'])
+    } finally {
+      await ctx.fiber.dispose()
+    }
+  })
+
   it('deletes a cold Session that no Agent holds', async () => {
     const { ctx, deleteStored, disposed } = await composed()
     try {

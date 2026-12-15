@@ -1192,6 +1192,26 @@ A Session became visible or its Agent was created or disposed. Consumers upsert 
 
 Source: [`packages/api/session-controller/src/types.ts`](../../packages/api/session-controller/src/types.ts)
 
+<a id="api-sessiondeleted--emit"></a>
+
+#### `api-session/deleted` — emit
+
+A Session was permanently deleted: every store forgot it. Host-only; Host aggregates over stored Sessions drop it.
+
+```ts cordis-catalog
+/**
+ * A Session was permanently deleted: every store forgot it. Host-only;
+ * Host aggregates over stored Sessions drop it.
+ * @mode emit
+ * @param sessionId - deleted Session identity.
+ */
+'api-session/deleted'(sessionId: SessionId): void
+```
+
+Types: [SessionId](core.zh.md)
+
+Source: [`packages/api/session-controller/src/types.ts`](../../packages/api/session-controller/src/types.ts)
+
 <a id="api-sessionerror--emit"></a>
 
 #### `api-session/error` — emit
@@ -1345,4 +1365,24 @@ Awaited parallel durability checkpoint: every listener runs and the caller await
 Types: [Scoped](scope.zh.md)
 
 Source: [`packages/core/session/src/index.ts`](../../packages/core/session/src/index.ts)
+
+<a id="usage-events"></a>
+
+### `usage/*` events
+
+<a id="usageupdated--emit"></a>
+
+#### `usage/updated` — emit
+
+Usage that a summary aggregates changed; clients refetch the summary.
+
+```ts cordis-catalog
+/**
+ * Usage that a summary aggregates changed; clients refetch the summary.
+ * @mode emit
+ */
+'usage/updated'(): void
+```
+
+Source: [`packages/session/session-usage/src/types.ts`](../../packages/session/session-usage/src/types.ts)
 <!-- END GENERATED cordis-surface -->

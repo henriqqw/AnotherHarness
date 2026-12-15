@@ -43,6 +43,8 @@ export type * from './types.ts'
 // in aggregate programs that only import the package root.
 export type * from './usage-projection.ts'
 export type * from './breakdown-projection.ts'
+export { normalizeAttemptUsage } from './turn-usage.ts'
+export type { AttemptUsage } from './turn-usage.ts'
 
 /**
  * Raw anchor facts captured at the latest successful call; the baseline is

@@ -470,6 +470,32 @@ export class SessionProjectionRegistry extends Service {
   }
 
   /**
+   * Read one unit's stored state from a checkpoint without any log read. It
+   * complements {@link viewCheckpoint}, which serves only client-visible
+   * units, so a host-only unit can be read from persisted rows too. The
+   * value is as stale as its row.
+   * @param checkpoint - persisted rows for one session (possibly stale or empty).
+   * @param key - the registered unit key, client-visible or host-only.
+   * @returns the schema-validated state, or `undefined` when the key is not
+   *   registered or its row is absent, version-mismatched, or malformed.
+   */
+  stateOfCheckpoint<K extends keyof SessionProjectionStateMap>(
+    checkpoint: ProjectionCheckpoint,
+    key: K,
+  ): SessionProjectionStateMap[K] | undefined {
+    const def = this.registrations.get(key)?.def
+    if (def === undefined) return undefined
+    const row = checkpoint[key]
+    if (row === undefined || row.ver !== def.stateVersion) return undefined
+    try {
+      return def.stateSchema.parse(row.val) as SessionProjectionStateMap[K]
+    } catch {
+      // A malformed row reads as absent, as in viewCheckpoint; a fuller read path refolds it.
+      return undefined
+    }
+  }
+
+  /**
    * Cold read: fold every persisted unit over a stored log suffix, seeding
    * each from its checkpoint row when usable — the one read recipe (cached
    * state + forward tail replay + `view`) applied without a live `Session`.

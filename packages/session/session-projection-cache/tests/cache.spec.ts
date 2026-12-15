@@ -685,6 +685,43 @@ describe('SessionProjectionCache listing read', () => {
   })
 })
 
+describe('SessionProjectionCache cached state read', () => {
+  it('serves a host-only unit state from a lifecycle-matching record without a log read', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'ah-projcache-'))
+    roots.push(root)
+    await seedRecord(root, 'host-only', {
+      'cache-test/marks': { ver: 1, seq: SessionSeq(3), val: { marks: ['wire'] } },
+      'cache-test/secret': { ver: 1, seq: SessionSeq(3), val: 'hidden' },
+    })
+    const { ctx, cache } = await harness({ root })
+    ctx.sessionProjections.register(secretUnit)
+    const id = SessionId('host-only')
+
+    expect(cache.cachedState(headerOf(id), 'cache-test/secret')).toBe('hidden')
+    expect(cache.cachedState(headerOf(id), 'cache-test/marks')).toEqual({ marks: ['wire'] })
+    // The listing face still never serves the host-only unit.
+    expect(cache.cachedSnapshot(headerOf(id))?.values).toEqual({ 'cache-test/marks': { marks: ['wire'] } })
+  })
+
+  it('reads absent for another lifecycle, a missing record, a stale version, or a malformed row', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'ah-projcache-'))
+    roots.push(root)
+    await seedRecord(root, 'rows', {
+      'cache-test/marks': { ver: 99, seq: SessionSeq(3), val: { marks: ['old'] } },
+      'cache-test/secret': { ver: 1, seq: SessionSeq(3), val: 42 },
+    })
+    const { ctx, cache } = await harness({ root })
+    ctx.sessionProjections.register(secretUnit)
+    const id = SessionId('rows')
+
+    expect(cache.cachedState(headerOf(id, 777), 'cache-test/secret')).toBeUndefined()
+    expect(cache.cachedState(headerOf(SessionId('never-cached')), 'cache-test/secret')).toBeUndefined()
+    expect(cache.cachedState(headerOf(id), 'cache-test/marks')).toBeUndefined()
+    expect(cache.cachedState(headerOf(id), 'cache-test/secret')).toBeUndefined()
+    expect(cache.cachedState(headerOf(id), 'cache-test/count')).toBeUndefined()
+  })
+})
+
 describe('SessionProjectionCache cold-read seeding', () => {
   /** One session's event log: turn/start, one mark per group, turn/end. */
   const storedLog = (marks: string[][]): SessionEvent[] => {
