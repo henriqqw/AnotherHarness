@@ -31,6 +31,7 @@
     "@anotherharness/ah-credentials": "workspace:*",
     "@anotherharness/ah-deepseek-account": "workspace:*",
     "@anotherharness/ah-launch-environment": "workspace:*",
+    "@anotherharness/ah-llm": "workspace:*",
     "@anotherharness/ah-session": "workspace:*",
     "@anotherharness/ah-web": "workspace:*",
     "@anotherharness/cordis": "workspace:~"
@@ -44,6 +45,7 @@
     "@anotherharness/ah-credentials-local": "workspace:*",
     "@anotherharness/ah-deepseek-account": "workspace:*",
     "@anotherharness/ah-launch-environment": "workspace:*",
+    "@anotherharness/ah-llm": "workspace:*",
     "@anotherharness/ah-session": "workspace:*",
     "@anotherharness/ah-web": "workspace:*",
     "@anotherharness/cordis": "workspace:~",

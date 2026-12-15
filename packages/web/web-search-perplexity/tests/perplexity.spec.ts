@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { createRequire } from 'node:module'
 import { Context } from '@anotherharness/cordis'
-import WebRuntime from '@anotherharness/ah-web'
+import { userAgent } from '@anotherharness/ah-llm'
+import { TimeoutReason } from '@anotherharness/ah-timeout'
+import WebRuntime, { WebError } from '@anotherharness/ah-web'
 import {
   PerplexitySearchProvider,
   PERPLEXITY_PROVIDER_ID,
@@ -17,6 +20,41 @@ function jsonResponse(body: unknown, init: ResponseInit = {}): Response {
 afterEach(() => {
   vi.unstubAllGlobals()
 })
+
+const { version: llmVersion } = createRequire(import.meta.url)('@anotherharness/ah-llm/package.json') as { version: string }
+
+/** Settle a search that must fail and return its WebError. */
+async function webErrorOf(search: Promise<unknown>): Promise<WebError> {
+  const error = await search.then(() => undefined, (rejection: unknown) => rejection)
+  if (!(error instanceof WebError)) throw new Error(`expected a WebError, got ${String(error)}`)
+  return error
+}
+
+/** A fetch that never answers and, like undici, rejects with the signal's own reason once it aborts. */
+function pendingFetch() {
+  return vi.fn((_input: string, init?: RequestInit) => new Promise<Response>((_resolve, reject) => {
+    const signal = init?.signal
+    if (signal == null) return
+    const rejectWithReason = (): void => {
+      // oxlint-disable-next-line typescript/prefer-promise-reject-errors -- undici rejects with the signal's own reason.
+      reject(signal.reason)
+    }
+    if (signal.aborted) rejectWithReason()
+    else signal.addEventListener('abort', rejectWithReason, { once: true })
+  }))
+}
+
+/** A response whose body read aborts the caller's signal and rejects with its reason, as a cancelled body stream does. */
+function abortingBody(controller: AbortController, reason: unknown, init: { ok: boolean; status: number }): Response {
+  return {
+    ...init,
+    json: () => {
+      controller.abort(reason)
+      // oxlint-disable-next-line typescript/prefer-promise-reject-errors -- a cancelled body read rejects with the signal's own reason.
+      return Promise.reject(reason)
+    },
+  } as unknown as Response
+}
 
 describe('Perplexity response mapping', () => {
   it('maps the answer and prefers structured search_results', () => {
@@ -113,6 +151,15 @@ describe('PerplexitySearchProvider request mapping', () => {
     const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit]
     expect(init.signal).toBe(controller.signal)
   })
+
+  it('AC-5: sends the shared ah-llm attribution user-agent', async () => {
+    const fetchMock = vi.fn(async () => jsonResponse({ citations: [] }))
+    vi.stubGlobal('fetch', fetchMock)
+    await new PerplexitySearchProvider(options).search({ query: 'q' })
+    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit]
+    expect((init.headers as Record<string, string>)['user-agent']).toBe(userAgent())
+    expect(userAgent()).toContain(`/${llmVersion} `)
+  })
 })
 
 describe('PerplexitySearchProvider error handling', () => {
@@ -146,30 +193,66 @@ describe('PerplexitySearchProvider error handling', () => {
       .rejects.toThrow(expect.objectContaining({ message: 'Perplexity API error (HTTP 500)' }))
   })
 
-  it('maps an abort to WEB_ABORTED', async () => {
-    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new DOMException('aborted', 'AbortError'))))
-    await expect(new PerplexitySearchProvider(options).search({ query: 'q' }))
-      .rejects.toThrow(expect.objectContaining({ code: 'WEB_ABORTED' }))
-  })
-
   it('maps an unparseable success body to WEB_PROVIDER_ERROR', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('not json', { status: 200 })))
     await expect(new PerplexitySearchProvider(options).search({ query: 'q' }))
       .rejects.toThrow(expect.objectContaining({ code: 'WEB_PROVIDER_ERROR' }))
   })
 
-  it('surfaces an abort during success-body parse as WEB_ABORTED, not provider error', async () => {
-    const body = { json: () => Promise.reject(new DOMException('aborted', 'AbortError')), ok: true, status: 200 }
-    vi.stubGlobal('fetch', vi.fn(async () => body as unknown as Response))
-    await expect(new PerplexitySearchProvider(options).search({ query: 'q' }))
-      .rejects.toThrow(expect.objectContaining({ code: 'WEB_ABORTED' }))
+  it('AC-3: maps an AgentCancelCause abort before dispatch to WEB_ABORTED with that cause', async () => {
+    vi.stubGlobal('fetch', pendingFetch())
+    // The plain object Agent.cancel() aborts with when the user stops a turn.
+    const reason = { kind: 'user' } as const
+    const controller = new AbortController()
+    controller.abort(reason)
+    const error = await webErrorOf(new PerplexitySearchProvider(options).search({ query: 'q' }, controller.signal))
+    expect(error).toMatchObject({ code: 'WEB_ABORTED', message: 'Perplexity search aborted' })
+    expect(error.cause).toBe(reason)
   })
 
-  it('surfaces an abort during error-body parse as WEB_ABORTED', async () => {
+  it('AC-3: maps a TimeoutReason abort while the request is in flight to WEB_ABORTED with that cause', async () => {
+    const fetchMock = pendingFetch()
+    vi.stubGlobal('fetch', fetchMock)
+    const controller = new AbortController()
+    const search = new PerplexitySearchProvider(options).search({ query: 'q' }, controller.signal)
+    expect(fetchMock).toHaveBeenCalledOnce()
+    const reason = new TimeoutReason('TOOL_TIMEOUT', 5)
+    controller.abort(reason)
+    const error = await webErrorOf(search)
+    expect(error).toMatchObject({ code: 'WEB_ABORTED', message: 'Perplexity search aborted' })
+    expect(error.cause).toBe(reason)
+  })
+
+  it.each([
+    ['success', { ok: true, status: 200 }],
+    ['error', { ok: false, status: 500 }],
+  ])('AC-3: maps a TimeoutReason abort during the %s-body read to WEB_ABORTED with that cause', async (_body, init) => {
+    const controller = new AbortController()
+    const reason = new TimeoutReason('TOOL_TIMEOUT', 5)
+    vi.stubGlobal('fetch', vi.fn(async () => abortingBody(controller, reason, init)))
+    const error = await webErrorOf(new PerplexitySearchProvider(options).search({ query: 'q' }, controller.signal))
+    expect(error).toMatchObject({ code: 'WEB_ABORTED', message: 'Perplexity search aborted' })
+    expect(error.cause).toBe(reason)
+  })
+
+  it('AC-4: keeps a bare AbortError from the request as WEB_PROVIDER_ERROR while the signal is live', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new DOMException('aborted', 'AbortError'))))
+    const error = await webErrorOf(new PerplexitySearchProvider(options).search({ query: 'q' }, new AbortController().signal))
+    expect(error).toMatchObject({ code: 'WEB_PROVIDER_ERROR', message: 'Perplexity search request failed: AbortError: aborted' })
+  })
+
+  it('AC-4: keeps a bare AbortError from the success-body read as WEB_PROVIDER_ERROR while the signal is live', async () => {
+    const body = { json: () => Promise.reject(new DOMException('aborted', 'AbortError')), ok: true, status: 200 }
+    vi.stubGlobal('fetch', vi.fn(async () => body as unknown as Response))
+    const error = await webErrorOf(new PerplexitySearchProvider(options).search({ query: 'q' }, new AbortController().signal))
+    expect(error).toMatchObject({ code: 'WEB_PROVIDER_ERROR', message: 'Perplexity returned an unprocessable response body: AbortError: aborted' })
+  })
+
+  it('AC-4: keeps the HTTP error message when the error-body read rejects while the signal is live', async () => {
     const body = { json: () => Promise.reject(new DOMException('aborted', 'AbortError')), ok: false, status: 500 }
     vi.stubGlobal('fetch', vi.fn(async () => body as unknown as Response))
-    await expect(new PerplexitySearchProvider(options).search({ query: 'q' }))
-      .rejects.toThrow(expect.objectContaining({ code: 'WEB_ABORTED' }))
+    const error = await webErrorOf(new PerplexitySearchProvider(options).search({ query: 'q' }, new AbortController().signal))
+    expect(error).toMatchObject({ code: 'WEB_PROVIDER_ERROR', message: 'Perplexity API error (HTTP 500)' })
   })
 
   it('maps a network failure to WEB_PROVIDER_ERROR', async () => {

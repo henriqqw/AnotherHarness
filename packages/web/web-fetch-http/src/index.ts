@@ -19,7 +19,7 @@ export {
 } from './provider.ts'
 export type { HttpFetchLimits, HttpFetchResolver } from './provider.ts'
 
-/** Default `User-Agent`: an explicit product agent, never a browser disguise. */
+/** Default `User-Agent`: a generic agent that names neither the product nor its version (privacy spec 0002). */
 export const DEFAULT_USER_AGENT = 'Mozilla/5.0 (compatible)'
 
 /** Cordis plugin name used by loader diagnostics. */
