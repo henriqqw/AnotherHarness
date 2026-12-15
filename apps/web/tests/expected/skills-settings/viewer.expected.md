@@ -1,0 +1,17 @@
+- dialog "pdf-tools":
+  - heading "pdf-tools" [level=2]
+  - button "Close"
+  - paragraph: {{cwd}}/team-skills
+  - heading "Files" [level=3]
+  - list:
+    - listitem:
+      - button "SKILL.md 161B" [pressed]:
+        - code: SKILL.md
+        - text: 161B
+      - code: f6077f09591425e7b69f96cee4d1c45b94ab400892c12703f0bb0120f5076a31
+    - listitem:
+      - button "scripts/fill.py 37B":
+        - code: scripts/fill.py
+        - text: 37B
+      - code: e677887346e8b5a8e6689847c10f7fd56d2d4096ae426938bcb3df3d79e90de0
+  - text: "--- name: pdf-tools description: Fill PDF forms from structured data. --- # PDF tools Run `scripts/fill.py` with the form path and a JSON file of field values."

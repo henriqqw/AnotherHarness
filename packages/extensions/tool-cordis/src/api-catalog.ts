@@ -2708,6 +2708,75 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
     ],
   },
   {
+    key: 'skillCatalog',
+    summary: 'Host service serving the `skillCatalog` Remote.',
+    description: 'Host service serving the `skillCatalog` Remote. Only `refresh` of a Git source runs Git; every other operation reads and writes files under `root` and the ledger.',
+    methods: [
+      {
+        signature: '@Remote(\'sources\') async sources(): Promise<SkillSourceView[]>',
+        description: 'List every source with its refresh record and the listing of its last scan. After a Host start the first call scans existing clones and refreshed local folders without Git.',
+        parameters: [],
+        returns: 'one view per configured source, in Config order.',
+      },
+      {
+        signature: '@Remote(\'addSource\') async addSource(request: SkillSourceRequest): Promise<SkillSourceView>',
+        description: 'Validate a source, assign its id, and save it in the profile patch. Never contacts the network.',
+        parameters: [{ name: 'request', description: 'Git URL with optional ref, or an absolute local folder.' }],
+        returns: 'the new source, not yet refreshed.',
+        throws: ['RemoteError `skill-catalog/invalid-source` with the reason; nothing is saved.'],
+      },
+      {
+        signature: '@Remote(\'removeSource\') async removeSource(request: SkillSourceTarget): Promise<SkillRemoval>',
+        description: 'Remove a source from the profile patch with its clone and refresh record; skills installed from it stay installed.',
+        parameters: [{ name: 'request', description: 'source to remove.' }],
+        returns: 'the removal.',
+      },
+      {
+        signature: '@Remote(\'refresh\') async refresh(request: SkillSourceTarget): Promise<SkillSourceView>',
+        description: 'Refresh one source: clone a Git source into staging and replace its clone, or rescan a local folder. The only operation that runs Git. A failure keeps the previous clone, commit, and listing and is stored on the refresh record.',
+        parameters: [{ name: 'request', description: 'source to refresh.' }],
+        returns: 'the refreshed source.',
+      },
+      {
+        signature: '@Remote(\'preview\') async preview(request: SkillBundleTarget): Promise<SkillReview>',
+        description: 'Read a bundle for review: every file with its size, SHA-256, executable bit, and script and binary flags, plus the tree hash `installSkill` requires.',
+        parameters: [{ name: 'request', description: 'source and bundle name.' }],
+        returns: 'the review.',
+      },
+      {
+        signature: '@Remote(\'installSkill\') async installSkill(request: SkillInstallRequest): Promise<InstalledSkillView>',
+        description: 'Install the reviewed bytes of a bundle, or update a skill installed from the same source, keeping its enabled state.',
+        parameters: [{ name: 'request', description: 'source, bundle name, and the tree hash the review showed.' }],
+        returns: 'the installed skill.',
+        throws: ['RemoteError `skill-catalog/changed-since-review` when any file changed; nothing is written.'],
+      },
+      {
+        signature: '@Remote(\'installed\') async installed(): Promise<InstalledSkillView[]>',
+        description: 'List installed skills with their integrity status and the views where another skill with the same name wins.',
+        parameters: [],
+        returns: 'the ledger entries in name order.',
+      },
+      {
+        signature: '@Remote(\'view\') async view(request: SkillFileRequest): Promise<SkillFileView>',
+        description: 'Show one file as source text: a file of an installed skill\'s managed copy, or of a bundle in a source.',
+        parameters: [{ name: 'request', description: 'target and bundle-relative path; the path defaults to `SKILL.md`.' }],
+        returns: 'the file\'s size, hash, and text unless it is binary.',
+      },
+      {
+        signature: '@Remote(\'setEnabled\') async setEnabled(request: SkillEnableRequest): Promise<InstalledSkillView>',
+        description: 'Enable or disable an installed skill; files stay.',
+        parameters: [{ name: 'request', description: 'skill name and the new state.' }],
+        returns: 'the installed skill.',
+      },
+      {
+        signature: '@Remote(\'removeSkill\') async removeSkill(request: InstalledSkillTarget): Promise<SkillRemoval>',
+        description: 'Delete an installed skill\'s managed copy and ledger entry; no other path changes.',
+        parameters: [{ name: 'request', description: 'skill name.' }],
+        returns: 'the removal.',
+      },
+    ],
+  },
+  {
     key: 'skills',
     summary: 'Layered registry of skill providers, the host+per-scope shape the tools registry established.',
     description: 'Layered registry of skill providers, the host+per-scope shape the tools registry established. A registration files into the layer of its calling context\'s scope (scopeOf): host rows and repository plugins land in the global layer, while a plugin mounted by an agent preset\'s standing composition lands in that preset\'s layer. A read merges the global layer with the viewing scope\'s chain — the nearest layer\'s entry wins a duplicate name outright, and the rank order decides duplicates only within one layer. It exposes sorted invocation-neutral summaries and loads full skill bodies on demand.',
@@ -4518,6 +4587,14 @@ export const EVENT_API: readonly EventApiEntry[] = [
     parameters: [{ name: 'ns', description: 'Profile entry id.' }, { name: 'revision', description: 'The entry\'s new revision.' }],
   },
   {
+    name: 'skill-catalog/changed',
+    mode: 'emit',
+    signature: '\'skill-catalog/changed\'(): void',
+    summary: 'Sources, refresh records, or the installed-skill ledger changed, or an installed skill was newly found modified.',
+    description: 'Sources, refresh records, or the installed-skill ledger changed, or an installed skill was newly found modified. Emitted after the change is committed; clients refetch. Listener failures are contained.',
+    parameters: [],
+  },
+  {
     name: 'skills/change',
     mode: 'emit',
     signature: '\'skills/change\'(): void',
@@ -5650,6 +5727,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export type GitFileState = \'modified\' | \'added\' | \'deleted\' | \'untracked\' | \'conflicted\';',
   },
   {
+    name: 'GitSkillSource',
+    declaration: 'export interface GitSkillSource {\n    readonly id: SkillSourceId;\n    readonly kind: \'git\';\n    readonly url: string;\n    readonly ref?: string;\n}',
+  },
+  {
     name: 'GitStatus',
     declaration: 'export interface GitStatus {\n    repository: boolean;\n    entries: GitStatusEntry[];\n    truncated: boolean;\n}',
   },
@@ -5792,6 +5873,22 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'InstallBundleOptions',
     declaration: 'export interface InstallBundleOptions {\n    enabled?: boolean;\n    saveExact?: boolean;\n    requestId?: PluginInstallRequestId;\n    approvedBuilds?: string[];\n    registry?: Registry;\n}',
+  },
+  {
+    name: 'InstalledSkillFile',
+    declaration: 'export interface InstalledSkillFile {\n    readonly path: string;\n    readonly bytes: number;\n    readonly sha256: string;\n    readonly executable: boolean;\n}',
+  },
+  {
+    name: 'InstalledSkillOrigin',
+    declaration: 'export type InstalledSkillOrigin = {\n    readonly kind: \'git\';\n    readonly url: string;\n    readonly ref?: string;\n    readonly commit: string;\n} | {\n    readonly kind: \'local\';\n    readonly path: string;\n};',
+  },
+  {
+    name: 'InstalledSkillTarget',
+    declaration: 'export interface InstalledSkillTarget {\n    readonly name: string;\n}',
+  },
+  {
+    name: 'InstalledSkillView',
+    declaration: 'export interface InstalledSkillView {\n    readonly name: string;\n    readonly sourceId: SkillSourceId;\n    readonly sourceRemoved: boolean;\n    readonly origin: InstalledSkillOrigin;\n    readonly treeHash: string;\n    readonly files: readonly InstalledSkillFile[];\n    readonly description: string;\n    readonly whenToUse?: string;\n    readonly invocation: {\n        readonly modelInvocable: boolean;\n        readonly userInvocable: boolean;\n    };\n    readonly installedAt: string;\n    readonly enabled: boolean;\n    readonly status: \'ok\' | \'modified\';\n    readonly modifiedPaths?: readonly string[];\n    readonly shadowedBy?: readonly SkillShadow[];\n}',
   },
   {
     name: 'InstallSpecKind',
@@ -6052,6 +6149,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'LocalizedText',
     declaration: 'export type LocalizedText = string | {\n    readonly en: string;\n    readonly [locale: string]: string;\n};',
+  },
+  {
+    name: 'LocalSkillSource',
+    declaration: 'export interface LocalSkillSource {\n    readonly id: SkillSourceId;\n    readonly kind: \'local\';\n    readonly path: string;\n}',
   },
   {
     name: 'LogExporterOptions',
@@ -7562,6 +7663,22 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export type SignInErrorCode = \'no-response\' | \'network\' | \'protocol\' | \'expired\' | \'storage\';',
   },
   {
+    name: 'SkillBundleReason',
+    declaration: 'export type SkillBundleReason = \'frontmatter-missing\' | \'frontmatter-invalid\' | \'name-invalid\' | \'name-duplicate\' | \'symbolic-link\' | \'submodule\' | \'special-file\' | \'too-many-files\' | \'too-large\';',
+  },
+  {
+    name: 'SkillBundleState',
+    declaration: 'export type SkillBundleState = \'absent\' | \'installed\' | \'update\' | \'name-taken\';',
+  },
+  {
+    name: 'SkillBundleTarget',
+    declaration: 'export interface SkillBundleTarget {\n    readonly sourceId: SkillSourceId;\n    readonly name: string;\n}',
+  },
+  {
+    name: 'SkillBundleView',
+    declaration: 'export interface SkillBundleView {\n    readonly name: string;\n    readonly description: string;\n    readonly path: string;\n    readonly files: number;\n    readonly bytes: number;\n    readonly treeHash: string;\n    readonly state: SkillBundleState;\n}',
+  },
+  {
     name: 'SkillCandidate',
     declaration: 'export interface SkillCandidate extends SkillSummary {\n    readonly rank: number;\n    readonly locator: unknown;\n    readonly metadata?: Readonly<Record<string, unknown>>;\n}',
   },
@@ -7574,8 +7691,28 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface SkillDefinition extends SkillSummary {\n    readonly content: string;\n    readonly metadata?: Readonly<Record<string, unknown>>;\n}',
   },
   {
+    name: 'SkillEnableRequest',
+    declaration: 'export interface SkillEnableRequest {\n    readonly name: string;\n    readonly enabled: boolean;\n}',
+  },
+  {
     name: 'SkillEntry',
     declaration: 'export interface SkillEntry {\n    readonly path?: string;\n    readonly name: string;\n    readonly description: string;\n    readonly whenToUse?: string;\n    readonly modelInvocable: boolean;\n}',
+  },
+  {
+    name: 'SkillFileRequest',
+    declaration: 'export interface SkillFileRequest {\n    readonly target: {\n        readonly kind: \'installed\';\n        readonly name: string;\n    } | {\n        readonly kind: \'source\';\n        readonly sourceId: SkillSourceId;\n        readonly name: string;\n    };\n    readonly path?: string;\n}',
+  },
+  {
+    name: 'SkillFileView',
+    declaration: 'export interface SkillFileView {\n    readonly path: string;\n    readonly bytes: number;\n    readonly sha256: string;\n    readonly binary: boolean;\n    readonly text?: string;\n}',
+  },
+  {
+    name: 'SkillInstallRequest',
+    declaration: 'export interface SkillInstallRequest {\n    readonly sourceId: SkillSourceId;\n    readonly name: string;\n    readonly treeHash: string;\n}',
+  },
+  {
+    name: 'SkillInvalidBundleView',
+    declaration: 'export interface SkillInvalidBundleView {\n    readonly path: string;\n    readonly name?: string;\n    readonly reason: SkillBundleReason;\n}',
   },
   {
     name: 'SkillInvocationPolicy',
@@ -7606,16 +7743,64 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface SkillProviderObservation {\n    readonly candidates: readonly SkillCandidate[];\n    readonly complete: boolean;\n}',
   },
   {
+    name: 'SkillRefreshError',
+    declaration: 'export interface SkillRefreshError {\n    readonly code: string;\n    readonly message: string;\n    readonly failedAt: string;\n}',
+  },
+  {
     name: 'SkillRegistration',
     declaration: 'export type SkillRegistration = Omit<SkillDefinition, \'invocation\' | \'provider\'> & {\n    readonly invocation?: SkillInvocationPolicy;\n    readonly provider?: string;\n};',
+  },
+  {
+    name: 'SkillRemoval',
+    declaration: 'export interface SkillRemoval {\n    readonly removed: true;\n}',
   },
   {
     name: 'SkillResourceBase',
     declaration: 'export type SkillResourceBase = {\n    readonly kind: \'directory\';\n    readonly path: string;\n} | {\n    readonly kind: \'url\';\n    readonly url: string;\n} | {\n    readonly kind: \'opaque\';\n    readonly description: string;\n};',
   },
   {
+    name: 'SkillReview',
+    declaration: 'export interface SkillReview {\n    readonly sourceId: SkillSourceId;\n    readonly name: string;\n    readonly commit?: string;\n    readonly treeHash: string;\n    readonly files: readonly SkillReviewFile[];\n}',
+  },
+  {
+    name: 'SkillReviewFile',
+    declaration: 'export interface SkillReviewFile {\n    readonly path: string;\n    readonly bytes: number;\n    readonly sha256: string;\n    readonly executable: boolean;\n    readonly script: boolean;\n    readonly binary: boolean;\n}',
+  },
+  {
+    name: 'SkillShadow',
+    declaration: 'export interface SkillShadow {\n    readonly view: string;\n    readonly source: string;\n    readonly provider: string;\n}',
+  },
+  {
     name: 'SkillSource',
     declaration: 'export type SkillSource = \'project-ah\' | \'project-agents\' | \'runtime\' | \'user-ah\' | \'user-agents\' | \'custom\' | \'bundled\' | (string & {});',
+  },
+  {
+    name: 'SkillSourceConfig',
+    declaration: 'export type SkillSourceConfig = GitSkillSource | LocalSkillSource;',
+  },
+  {
+    name: 'SkillSourceId',
+    declaration: 'export type SkillSourceId = Branded<\'SkillSourceId\'>;',
+  },
+  {
+    name: 'SkillSourceRefresh',
+    declaration: 'export interface SkillSourceRefresh {\n    readonly refreshedAt?: string;\n    readonly commit?: string;\n    readonly error?: SkillRefreshError;\n}',
+  },
+  {
+    name: 'SkillSourceRequest',
+    declaration: 'export type SkillSourceRequest = {\n    readonly kind: \'git\';\n    readonly url: string;\n    readonly ref?: string;\n} | {\n    readonly kind: \'local\';\n    readonly path: string;\n};',
+  },
+  {
+    name: 'SkillSourceTarget',
+    declaration: 'export interface SkillSourceTarget {\n    readonly sourceId: SkillSourceId;\n}',
+  },
+  {
+    name: 'SkillSourceUnavailable',
+    declaration: 'export interface SkillSourceUnavailable {\n    readonly code: \'skill-catalog/invalid-source\' | \'skill-catalog/refresh-required\';\n    readonly message: string;\n}',
+  },
+  {
+    name: 'SkillSourceView',
+    declaration: 'export interface SkillSourceView {\n    readonly source: SkillSourceConfig;\n    readonly refresh: SkillSourceRefresh;\n    readonly bundles: readonly SkillBundleView[];\n    readonly invalid: readonly SkillInvalidBundleView[];\n    readonly unavailable?: SkillSourceUnavailable;\n}',
   },
   {
     name: 'SkillSummary',

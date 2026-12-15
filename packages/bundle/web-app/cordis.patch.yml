@@ -125,6 +125,14 @@
     - id: schedule
       name: '@anotherharness/ah-schedule'
 
+    # Skill sources the user adds, reviewed installs into this managed root, and
+    # the `catalog` provider in the skill registry's global layer. Git runs only
+    # when the user refreshes a Git source; nothing else contacts the network.
+    - id: skill-catalog
+      name: '@anotherharness/ah-skill-catalog'
+      config:
+        root: !!js ahHomePath('skill-catalog')
+
     # Configuration-surface reads and writes over Typert Remote. Each method
     # reports an actionable error when its settings-domain provider is absent.
     - id: ui-settings-account
@@ -292,6 +300,11 @@
 
     - id: ui-settings-models
       name: '@anotherharness/ah-client-ui-settings-models'
+
+    # The Skills settings section: installed skills, the sources the user adds,
+    # and the review before each install, over the skill-catalog Remote.
+    - id: ui-settings-skills
+      name: '@anotherharness/ah-client-ui-settings-skills'
 
     # Plugin management: the sidebar Plugins page installs, enables, disables,
     # and removes the profile's bundles through the `pluginManager` Remote.

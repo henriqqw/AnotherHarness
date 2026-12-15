@@ -43,6 +43,9 @@
       "path": "../../schedule/schedule"
     },
     {
+      "path": "../../skill/skill-catalog"
+    },
+    {
       "path": "../../feedback/message-feedback"
     },
     {
