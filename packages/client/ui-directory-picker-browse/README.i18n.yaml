@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-directory-picker-browse/README.md
 /:
-  en: 5f823b578f5be33d
-  zh: 5e12bb5290b0286b
+  en: 79be2b7361d4b190
+  zh: f96c9c4a9de66bdc
 /anotherharness-ah-client-ui-directory-picker-browse:
   en: 936febd091925f51
   zh: 927f9f58407e8245
@@ -15,14 +15,14 @@
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /anotherharness-ah-client-ui-directory-picker-browse/use-this-package:
-  en: f8055592eb9613e6
-  zh: c6f742387f34ae2c
+  en: 57f5e909fe8c37f1
+  zh: 07560411d5ca386d
 /anotherharness-ah-client-ui-directory-picker-browse/use-this-package/navigating-and-creating:
-  en: 18e10884b02f288f
-  zh: 06debd0a4a88bdac
+  en: 8687b682080c3020
+  zh: ae2ffd0256073632
 /anotherharness-ah-client-ui-directory-picker-browse/understand-the-implementation:
-  en: fb217b7d152731db
-  zh: 9ee3c0a9f15a5a29
+  en: 360cc0e9e5783a48
+  zh: 679bcd233eb84e6d
 /anotherharness-ah-client-ui-directory-picker-browse/further-exploration:
   en: 46b6e6f5548d4f0b
   zh: a8d7177ebe7c25df
@@ -33,8 +33,8 @@
   en: ca75c51c89c2c9b0
   zh: f57cc48a1b5cbfa9
 /anotherharness-ah-client-ui-directory-picker-browse/known-limitations-and-deferred-work:
-  en: 20e381071e1644e2
-  zh: 9260bcb09a52dd8c
+  en: 865c72d29fcf8bd3
+  zh: 96902abaab96baf9
 /anotherharness-ah-client-ui-directory-picker-browse/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

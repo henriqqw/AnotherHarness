@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | approved |
+| Status | implemented |
 | Area | workspace (host directory-picker, directory-picker-browse; api workspace-controller; client ui-directory-picker-browse, ui-workspace) |
 | Owner | henriqqw |
 | Created | 2026-12-15 |
@@ -127,12 +127,12 @@ No flag; config fields have defaults. The seam is pre-stable and every consumer 
 
 | Criterion | Test | Verified |
 | --- | --- | --- |
-| AC-1 | `packages/host/directory-picker-browse/tests/places.spec.ts` | ☐ |
-| AC-2 | `places.spec.ts`, `wsl.spec.ts` | ☐ |
-| AC-3 | `places.spec.ts` | ☐ |
-| AC-4 | `places.spec.ts` | ☐ |
-| AC-5 | `places.spec.ts` | ☐ |
-| AC-6 | `host-path.spec.ts`, `service.spec.ts` | ☐ |
-| AC-7 | `service.spec.ts`, `packages/api/workspace-controller/tests/directory-picker.host.spec.ts` | ☐ |
-| AC-8 | `directory-picker.host.spec.ts` | ☐ |
-| AC-9 – AC-17 | `packages/client/ui-directory-picker-browse/tests/directory-browser.client.spec.tsx`, `client-flow.client.spec.tsx` | ☐ |
+| AC-1 | `packages/host/directory-picker-browse/tests/places.spec.ts` | ☑ |
+| AC-2 | `places.spec.ts`, `wsl.spec.ts` | ☑ |
+| AC-3 | `places.spec.ts` | ☑ |
+| AC-4 | `places.spec.ts` | ☑ |
+| AC-5 | `places.spec.ts` | ☑ |
+| AC-6 | `host-path.spec.ts`, `service.spec.ts` | ☑ |
+| AC-7 | `service.spec.ts`, `packages/api/workspace-controller/tests/directory-picker.host.spec.ts` | ☑ |
+| AC-8 | `directory-picker.host.spec.ts` | ☑ |
+| AC-9 – AC-17 | `packages/client/ui-directory-picker-browse/tests/directory-browser.client.spec.tsx`, `client-flow.client.spec.tsx`, `apps/web/tests/workspace-management.e2e.ts` | ☑ |

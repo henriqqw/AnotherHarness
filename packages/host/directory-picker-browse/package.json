@@ -28,7 +28,9 @@
   "license": "MIT",
   "dependencies": {
     "@anotherharness/ah-host-directory-picker": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~"
+    "@anotherharness/ah-native-command": "workspace:*",
+    "@anotherharness/schemastery": "workspace:~",
+    "koffi": "3.1.1"
   },
   "peerDependencies": {
     "@anotherharness/cordis": "workspace:~"

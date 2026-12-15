@@ -214,6 +214,13 @@ Host service backing the generated `ctx.remote.directoryPicker` namespace. The s
 @Remote('list') async list(path: string | undefined, signal: AbortSignal): Promise<DirectoryListing>
 
 /**
+ * Discover the roots a Remote caller's in-app browser offers in its sidebar.
+ * @param signal - caller lifetime; abort stops discovery.
+ * @returns the host kind and its places.
+ */
+@Remote('places') async places(signal: AbortSignal): Promise<DirectoryPlaces>
+
+/**
  * Create one child directory for a Remote caller's in-app browser.
  * @param path - absolute existing parent directory.
  * @param name - single non-blank path segment.

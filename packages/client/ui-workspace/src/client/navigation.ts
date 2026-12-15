@@ -1,7 +1,7 @@
 /** Workspace archive and directory UI capability. */
 
 import { Service, type Context } from '@anotherharness/cordis'
-import type { ClientRemote, DirectoryListing, RemoteFailure } from '@anotherharness/ah-api-remotes/client'
+import type { ClientRemote, DirectoryListing, DirectoryPlaces, RemoteFailure } from '@anotherharness/ah-api-remotes/client'
 import type {
   ISessions,
   SessionCreateError,
@@ -114,6 +114,12 @@ export interface UiWorkspace {
    * @returns directory entries and breadcrumb ancestry.
    */
   listDirectory(path?: string, signal?: AbortSignal): Promise<DirectoryListing>
+  /**
+   * Discover the Host's roots for the browse dialog's sidebar.
+   * @param signal - cancellation when the dialog closes.
+   * @returns the Host kind and its places.
+   */
+  listPlaces(signal?: AbortSignal): Promise<DirectoryPlaces>
   /**
    * Create a child directory.
    * @param path - existing parent directory.
@@ -339,6 +345,12 @@ class UiWorkspaceService extends Service implements UiWorkspace {
 
   async listDirectory(path?: string, signal?: AbortSignal): Promise<DirectoryListing> {
     const result = await this.directoryPicker.list(path, signal)
+    if (!result.ok) throw new DirectoryBrowseError(result.error)
+    return result.value
+  }
+
+  async listPlaces(signal?: AbortSignal): Promise<DirectoryPlaces> {
+    const result = await this.directoryPicker.places(signal)
     if (!result.ok) throw new DirectoryBrowseError(result.error)
     return result.value
   }
