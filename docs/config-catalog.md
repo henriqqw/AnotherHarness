@@ -1768,6 +1768,44 @@ export interface Config extends ProtocolConfig {
 ```
 <!-- END GENERATED config-catalog:@anotherharness/ah-llm-deepseek-api-key -->
 
+<!-- BEGIN GENERATED config-catalog:@anotherharness/ah-llm-fallback -->
+<a id="anotherharnessah-llm-fallback"></a>
+
+## `@anotherharness/ah-llm-fallback`
+
+- `inject`: `agents` · `sessionProjections` · `llm`
+- `refs`: `Volatile` (`@anotherharness/cordis`)
+- `source`: [`packages/llm/llm-fallback/src/index.ts:60`](../packages/llm/llm-fallback/src/index.ts)
+
+```ts config-catalog
+/** Live fallback configuration; every field takes effect at the next decision without a remount. */
+export interface Config {
+  /** Ordered routes tried after the current one fails; empty disables fallback. */
+  chain: Volatile<FallbackChainEntry[]>
+  /** Failure codes that start a fallback; non-empty, unique, non-empty items. */
+  codes: Volatile<string[]>
+  /** Cooldown in milliseconds when the provider names no delay; at most `maxCooldownMs`. */
+  defaultCooldownMs: Volatile<number>
+  /** Upper bound in milliseconds for any cooldown. */
+  maxCooldownMs: Volatile<number>
+  /** Whether a later turn returns to the primary once its cooldown ends. */
+  returnToPrimary: Volatile<boolean>
+  /** Whether a text-only route may continue a request that carries images. */
+  allowTextOnlyWithImages: Volatile<boolean>
+}
+
+/** One route of the user's fallback chain. */
+export interface FallbackChainEntry {
+  /** Registered provider route. */
+  provider: string
+  /** Provider-owned model id. */
+  model: string
+  /** Effort to request when the model offers it; otherwise the model's default applies. */
+  reasoningEffort?: string
+}
+```
+<!-- END GENERATED config-catalog:@anotherharness/ah-llm-fallback -->
+
 <!-- BEGIN GENERATED config-catalog:@anotherharness/ah-llm-pi-ai -->
 <a id="anotherharnessah-llm-pi-ai"></a>
 

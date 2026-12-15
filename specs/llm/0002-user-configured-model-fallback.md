@@ -51,7 +51,7 @@ The bounded recovery note leaves automatic provider or model failover out of sco
 - **AC-6** — Given an active fallback, when the user selects a model explicitly (`model/selection`), then the projection clears the active fallback and its stored primary and keeps every cooldown, the selected model serves the next step even while it is cooling, and llm-fallback has written neither `model/selection` nor the default model setting at any point.
 - **AC-7** — Given a route whose `retryPolicy.mode` is `always`, when its request fails with an eligible code, then llm-fallback returns the downstream result without acting, llm-retry keeps retrying the same route, and no `llm/fallback` event is written.
 - **AC-8** — Given a failure whose code is not in `codes` (for example `AUTH` or `CONTEXT_WINDOW_EXCEEDED` under the defaults), when it reaches llm-fallback, then the downstream result is returned unchanged and no event is written.
-- **AC-9** — Given an invalid Config (duplicate route, empty provider or model, empty `codes`, a non-positive duration, or `defaultCooldownMs` above `maxCooldownMs`), when the plugin loads, then loading fails with a message naming the field; given a valid live edit, then the next decision uses it without remounting the plugin, and an invalid live edit is refused before persistence.
+- **AC-9** — Given an invalid Config (duplicate route, empty provider or model, empty `codes`, a non-positive duration, or `defaultCooldownMs` above `maxCooldownMs`), when the plugin loads, then loading fails with a message naming the field; given a valid live edit, then the next decision uses it without remounting the plugin; an invalid single-field live edit is refused before persistence, and a live `defaultCooldownMs` above `maxCooldownMs` is clamped to `maxCooldownMs`.
 - **AC-10** — Given a parent Session and an in-process subagent Session that both use P, when the subagent's request to P fails with an eligible code, then the subagent switches with its own `llm/fallback` events and cooldowns, and the parent's next request still goes to P.
 - **AC-11** — Given llm-fallback is served, when the user adds, removes, reorders, or edits chain entries on the Models page, then the change persists through the `llm-fallback` config form, and entries with an unregistered provider, a model the provider does not list, or an effort the model does not offer are flagged; given it is not served, the chain editor is absent.
 - **AC-12** — Given a log containing `llm/fallback` events, when it is reopened with llm-fallback unmounted, then it loads, the events survive a JSONL round trip unchanged, message derivation ignores them, and the next request uses the last logged route.
@@ -65,7 +65,7 @@ The bounded recovery note leaves automatic provider or model failover out of sco
 
 ### Configuration
 
-Every field is `.volatile()`. Cross-field rules use `.check()`, which runs at load and before every settings write (`docs/cookbook/adding-a-settings-card.md:30`, `docs/subsystems/settings.md:13`). Each decision captures one snapshot.
+Every field is `.volatile()`. The vendored Schemastery has no `.check()` and refuses a volatile field inside a `transform`, so single-field rules (duplicate routes, repeated codes) run as a `transform` inside each volatile field, which the Host applies at load and before every settings write (`docs/subsystems/settings.md:13`). The one cross-field rule, `defaultCooldownMs` at most `maxCooldownMs`, fails loading; a live edit that breaks it cannot be refused and is clamped by `fallbackCooldownUntil`. Each decision captures one snapshot.
 
 | Field | Type | Default | Validation |
 | --- | --- | --- | --- |
@@ -117,7 +117,7 @@ Versioned state `{ primary?: FallbackRoute; active?: { route: FallbackRoute; fal
 ### Listener obligations
 
 - **`agent/request-error`** (Host level): awaits `next()` first and returns a downstream `retry` unchanged. It returns the downstream result without acting when `retryPolicy?.mode === 'always'`, when the chain is empty, or when `fallbackCooldownUntil` returns `undefined`. Otherwise it reads the failed route from `agent.session.requestHeader()`, because the payload carries `provider` but no model (`packages/core/agent/src/runtime-types.ts:338-353`), decides as described under Design, appends `llm/fallback`, and returns `{ kind: 'retry' }` after `switched` or the downstream result after `exhausted`.
-- **`agent/request`** (Host level, `prepend: true`): awaits `next()`. When the projection has an active fallback and the proposed route equals the stored primary or the active route, it returns the active route, or, on a restoring step, the primary with its recorded effort after appending `restored`; on the active route the entry's offered effort replaces any inherited effort. Any other proposal passes through, so a route chosen by another plugin is never rewritten.
+- **`agent/request`** (Host level, `prepend: true`): awaits `next()`. When the projection has an active fallback and the proposed route equals the stored primary, the active route, or a route that already failed in the current step (the loop proposes the last logged header, which after a second switch in one step names the previous fallback), it returns the active route, or, on a restoring step, the primary with its recorded effort after appending `restored`; on the active route the entry's offered effort replaces any inherited effort. Any other proposal passes through, so a route chosen by another plugin is never rewritten.
 - **`system-prompt/assemble`** (Host level, `prepend: true`): for a turn assembly of an agent with an active fallback, it rewrites the `provider` and `model` variables to the route that will serve the step: the primary on a restoring step, the active route otherwise.
 - **Disposal:** unregisters the listeners, then aborts and awaits in-flight decisions; a callback captured before disposal cannot return `retry`, the obligation llm-retry already meets (`packages/llm/llm-retry/src/index.ts:243-258`).
 
@@ -179,7 +179,7 @@ A switch sends the conversation to a route the user listed, with that provider's
 
 ### Supersession and Agent Notes
 
-This spec supersedes only the bounded recovery note's exclusion of automatic provider or model failover: its Problem statement (line 21), Out of scope item (line 91), and rejected alternative (line 101). Its exclusion of circuit breakers, shared provider health, and cross-agent retry budgets (line 94) stays in force. P4 adds `.agents/notes/implemented/architecture/2026-12-14-user-configured-model-fallback.md` with its `.zh.md` and `.i18n.yaml` siblings, links it from the old note's opening paragraph, and annotates the three superseded statements in place, as that note already does for the per-provider policy (its line 103); partial supersession keeps both notes cross-linked ([Agent Note rules](../../.agents/notes/README.md#when-to-write-one)). This spec changes neither note.
+This spec supersedes only the bounded recovery note's exclusion of automatic provider or model failover: its Problem statement (line 21), Out of scope item (line 91), and rejected alternative (line 101). Its exclusion of circuit breakers, shared provider health, and cross-agent retry budgets (line 94) stays in force. P4 adds `.agents/notes/implemented/feature/2026-12-14-user-configured-model-fallback.md` (a new user-facing capability, so the `feature` class) with its `.zh.md` and `.i18n.yaml` siblings, links it from the old note's opening paragraph, and annotates the three superseded statements in place, as that note already does for the per-provider policy (its line 103); partial supersession keeps both notes cross-linked ([Agent Note rules](../../.agents/notes/README.md#when-to-write-one)). This spec changes neither note.
 
 ### Alternatives considered
 
@@ -215,18 +215,20 @@ The feature ships off: the base row has an empty chain. **P4** (Host) adds the p
 
 | Criterion | Test | Verified |
 | --- | --- | --- |
-| AC-1 | `packages/llm/llm-fallback/tests/switch.spec.ts`, `snapshots/session/model-fallback-switch` | ☐ |
-| AC-2 | `packages/client/ui-chat/tests/model-fallback-node.client.spec.ts`, `packages/client/ui-llm-limits/tests/fallback-chip.client.spec.tsx`, `snapshots/web/model-fallback` | ☐ |
-| AC-3 | `packages/llm/llm-fallback/tests/switch.spec.ts` (skip reasons, exhausted chain) | ☐ |
-| AC-4 | `packages/llm/llm-fallback/tests/restore.spec.ts`, `snapshots/session/model-fallback-restore` | ☐ |
-| AC-5 | `packages/llm/llm-fallback/tests/restore.spec.ts` (cooling primary, after `exhausted`, `returnToPrimary: false`) | ☐ |
-| AC-6 | `packages/llm/llm-fallback/tests/model-selection.spec.ts` (session-controller composition, kept cooldowns, default-model spy) | ☐ |
-| AC-7 | `packages/llm/llm-fallback/tests/retry-composition.spec.ts` (`always` mode) | ☐ |
-| AC-8 | `packages/llm/llm-fallback/tests/policy.spec.ts`, `packages/llm/llm-fallback/tests/retry-composition.spec.ts` | ☐ |
-| AC-9 | `packages/llm/llm-fallback/tests/config.spec.ts` | ☐ |
-| AC-10 | `packages/llm/llm-fallback/tests/subagent.spec.ts` | ☐ |
-| AC-11 | `packages/client/ui-llm-limits/tests/chain-editor.client.spec.tsx` | ☐ |
-| AC-12 | `packages/llm/llm-fallback/tests/persistence.spec.ts` | ☐ |
-| AC-13 | `packages/llm/llm-fallback/tests/switch.spec.ts` (effort handling) | ☐ |
+| AC-1 | `packages/llm/llm-fallback/tests/switch.spec.ts`, `snapshots/session/model-fallback-switch` | ☑ unit; snapshot deferred |
+| AC-2 | `packages/client/ui-chat/tests/model-fallback-node.client.spec.ts`, `packages/client/ui-llm-limits/tests/fallback-chip.client.spec.tsx`, `snapshots/web/model-fallback` | ◐ row; chip pending |
+| AC-3 | `packages/llm/llm-fallback/tests/switch.spec.ts` (skip reasons, exhausted chain) | ☑ |
+| AC-4 | `packages/llm/llm-fallback/tests/restore.spec.ts`, `snapshots/session/model-fallback-restore` | ☑ unit; snapshot deferred |
+| AC-5 | `packages/llm/llm-fallback/tests/restore.spec.ts` (cooling primary, after `exhausted`, `returnToPrimary: false`) | ☑ |
+| AC-6 | `packages/llm/llm-fallback/tests/model-selection.spec.ts` (session-controller composition, kept cooldowns, default-model spy) | ☑ |
+| AC-7 | `packages/llm/llm-fallback/tests/retry-composition.spec.ts` (`always` mode) | ☑ |
+| AC-8 | `packages/llm/llm-fallback/tests/policy.spec.ts`, `packages/llm/llm-fallback/tests/retry-composition.spec.ts` | ☑ |
+| AC-9 | `packages/llm/llm-fallback/tests/config.spec.ts` | ☑ |
+| AC-10 | `packages/llm/llm-fallback/tests/subagent.spec.ts` | ☑ |
+| AC-11 | `packages/client/ui-llm-limits/tests/chain-editor.client.spec.tsx` | ☐ pending |
+| AC-12 | `packages/llm/llm-fallback/tests/persistence.spec.ts` | ☑ |
+| AC-13 | `packages/llm/llm-fallback/tests/switch.spec.ts` (effort handling) | ☑ |
+
+The P4 change and the ui-chat row land first. The composer chip and the chain editor live in `packages/client/ui-llm-limits`, which the resume-at-reset change creates, so they follow once that package is on `main`. The session snapshots `model-fallback-switch` and `model-fallback-restore` and the `snapshots/web/model-fallback` rendering follow with them, because recording them needs a Linux or macOS run.
 
 Each test name contains its criterion ID. Additional checks: the listener order test in `packages/llm/llm-fallback/tests/loader-composition.spec.ts` (model-selection and session-reference in the shipped web-app profile), the inert base row in `packages/bundle/base/tests/base.spec.ts`, `pnpm run test:snapshot -t model-fallback`, `pnpm run gen-persistence-catalog` with `pnpm --silent run verify-persistence-changes --json`, both SDK expected outputs, and the root `AGENTS.md` gates: `typecheck`, `lint`, `duplication`, `test:coverage`, `doc-sync`, `build`, `hygiene`, `gen-cordis-catalog`, `gen-config-catalog`, and for P5 `test:gui`, `test:web` in replay mode, `verify-client-ui-i18n`, and `gen-client-catalog`.

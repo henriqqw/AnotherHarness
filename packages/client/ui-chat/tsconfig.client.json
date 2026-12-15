@@ -52,6 +52,9 @@
       "path": "../../llm/llm"
     },
     {
+      "path": "../../llm/llm-fallback"
+    },
+    {
       "path": "../../llm/llm-retry"
     },
     {
