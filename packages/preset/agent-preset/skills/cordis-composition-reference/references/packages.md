@@ -493,6 +493,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@anotherharness/ah-web-search-deepseek` | yes | DeepSeek-backed search provider (native web_search via the Anthropic-compatible API) for the AnotherHarness web capability seam (ctx.web) |
 | `@anotherharness/ah-web-search-exa` | yes | Exa-backed search provider for the AnotherHarness web capability seam (ctx.web) |
 | `@anotherharness/ah-web-search-perplexity` | yes | Perplexity-backed search provider for the AnotherHarness web capability seam (ctx.web) |
+| `@anotherharness/ah-web-search-searxng` | yes | SearXNG-backed search provider for the AnotherHarness web capability seam (ctx.web) — self-hosted, no API key required |
 
 ## workflow
 
