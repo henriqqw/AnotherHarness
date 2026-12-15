@@ -1,5 +1,5 @@
 ---
-description: "选择对话在提供方限额后是否继续，并在失败的轮次上安排或取消继续。"
+description: "选择对话在提供方限额后是否继续，并在失败的轮次上安排或取消继续；编辑备用模型链，并查看会话正在使用的备用模型。"
 kind: "package-reference"
 ---
 
@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 概述
 
-在**设置 → 模型**中选择当提供方的速率限制或配额重置时对话是否继续：**关闭**、**询问**或**自动**。选择**询问**时，提供方报告了重置时间的最新失败轮次会提供**在 {time} 继续**，点击一次即为该时间安排一条继续消息。选择**自动**时，宿主无需点击即安排继续。已安排的继续在任何模式下都会在失败的轮次上显示其时间和**取消**。两个控件仅在宿主提供 `llm-limit-resume` 配置时出现。
+在**设置 → 模型**中选择当提供方的速率限制或配额重置时对话是否继续：**关闭**、**询问**或**自动**。选择**询问**时，提供方报告了重置时间的最新失败轮次会提供**在 {time} 继续**；选择**自动**时，宿主无需点击即安排继续。在任何模式下，已安排的继续都会在该轮次上显示其时间和**取消**。该页面还可编辑**备用模型**链，即提供方失败时宿主尝试的模型；输入框下方的标签会显示正在使用的备用模型。每个控件仅在宿主提供其配置（`llm-limit-resume` 或 `llm-fallback`）时出现。
 
 ## 目录
 
@@ -52,6 +52,12 @@ Web bundle 将本配套插件与宿主 [`llm-limit-resume`](../../llm/llm-limit-
 
 两个时间都来自失败行自身的格式化函数，因此操作与失败行的重置时间显示一致。
 
+### 备用模型
+
+当宿主提供 [`llm-fallback`](../../llm/llm-fallback/README.zh.md) 配置时，**设置 → 模型** 还会显示**备用模型**卡片。它按顺序列出回退链，每个条目带有**上移**、**下移**和**移除**，提供推理强度的模型还可选择强度，并有一个提供方与模型选择器用于添加条目。每次修改都通过共享配置表单写入整个 `chain` 字段；保存被拒绝或失败时保留已接受的回退链并显示错误。模型目录无法服务的条目会被标记：未配置的提供方、提供方未列出的模型，或模型不提供的推理强度。自身模型列表加载失败的提供方不会被标记。
+
+当备用模型正在为某个会话服务时，输入框下方的标签会根据会话的 `llmFallback` 投影视图，显示当前使用的模型以及原模型何时重试。
+
 -----
 
 <a id="understand-the-implementation"></a>
@@ -62,7 +68,7 @@ Web bundle 将本配套插件与宿主 [`llm-limit-resume`](../../llm/llm-limit-
 
 ### 设计理念
 
-两个条目都在 `configForms.whileServed(['llm-limit-resume'])` 内注册。命名空间被提供，说明宿主插件、其 Remote 和投影都已挂载，因此没有该插件的宿主两个控件都不显示。模式卡片是一个 `settings.models.footer` 条目；`ModePreference` 串行化写入，不发布乐观值。操作是一个会话作用域的 `conversation.chat.turn-error-actions` 条目，其 `inject` 把会话 id 绑定到两个 Remote 调用中。组件通过 `useProjection('llmLimitResume')` 读取视图，用 `formatTime` 所有者属性格式化时间，并从浏览器安全的 `@anotherharness/ah-llm-limit-resume/client` 通道导入规则，客户端 bundle 会内联该通道。
+继续相关的条目在 `configForms.whileServed(['llm-limit-resume'])` 内注册，备用模型相关的条目在 `configForms.whileServed(['llm-fallback'])` 内注册。命名空间被提供，说明对应的宿主插件、其 Remote 和投影都已挂载，因此没有该插件的宿主不会显示它的任何控件。模式卡片是一个 `settings.models.footer` 条目；`ModePreference` 串行化写入，不发布乐观值。操作是一个会话作用域的 `conversation.chat.turn-error-actions` 条目，其 `inject` 把会话 id 绑定到两个 Remote 调用中。组件通过 `useProjection('llmLimitResume')` 读取视图，用 `formatTime` 所有者属性格式化时间，并从浏览器安全的 `@anotherharness/ah-llm-limit-resume/client` 通道导入规则，客户端 bundle 会内联该通道。备用模型卡片是第二个 `settings.models.footer` 条目：它用会话 Remote 的模型目录检查回退链的每个条目，并通过 `FieldPreference` 写入整个 `chain`。标签是一个 `conversation.composer.dock` 条目，读取 `useProjection('llmFallback')`。
 
 ### 源码地图
 
@@ -72,6 +78,10 @@ Web bundle 将本配套插件与宿主 [`llm-limit-resume`](../../llm/llm-limit-
 | [`src/client/ModeCard.tsx`](src/client/ModeCard.tsx) | 模式控件及其提示。 |
 | [`src/client/mode-preference.ts`](src/client/mode-preference.ts) | 有序的 `mode` 写入及其失败状态。 |
 | [`src/client/ResumeAction.tsx`](src/client/ResumeAction.tsx) | 失败行按钮、等待期、待执行的继续和取消。 |
+| [`src/client/ChainEditor.tsx`](src/client/ChainEditor.tsx) | 回退链卡片：排序、推理强度、添加行和目录标记。 |
+| [`src/client/fallback-chain.ts`](src/client/fallback-chain.ts) | 回退链条目的目录检查和有序的 `chain` 写入。 |
+| [`src/client/field-preference.ts`](src/client/field-preference.ts) | 单个宿主字段的有序写入及其失败状态。 |
+| [`src/client/FallbackChip.tsx`](src/client/FallbackChip.tsx) | 显示当前备用模型的输入框标签。 |
 | [`src/client/locales.ts`](src/client/locales.ts) | 英文和中文文案。 |
 
 </details>

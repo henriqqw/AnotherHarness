@@ -403,8 +403,10 @@
     - id: ui-schedule
       name: '@anotherharness/ah-client-ui-schedule'
 
-    # Resume-at-reset mode on the Models page and the resume action on a
-    # failed turn, over the Host `llm-limit-resume` service mounted above.
+    # Resume-at-reset mode and the fallback chain editor on the Models page,
+    # the resume action on a failed turn, and the composer fallback chip, over
+    # the Host `llm-limit-resume` service mounted above and the base bundle's
+    # `llm-fallback`. Each control appears only while its namespace is served.
     - id: ui-llm-limits
       name: '@anotherharness/ah-client-ui-llm-limits'
 

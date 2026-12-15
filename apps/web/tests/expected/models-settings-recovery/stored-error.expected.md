@@ -34,3 +34,18 @@
       - tab "询问" [selected]
       - tab "自动"
     - tabpanel "询问": 在失败的轮次上提供继续按钮。
+  - region "备用模型":
+    - text: 备用模型 当前模型触发速率或配额限制时，对话会在此列表中第一个可用的模型上继续，并在原模型限制重置后切回。 没有备用模型。受限的请求会像以前一样失败。 提供方
+    - combobox "提供方":
+      - option "zai" [selected]
+      - option "DeepSeek"
+    - text: 模型
+    - combobox "模型":
+      - option "GLM-4.7" [selected]
+      - option "GLM-5-Turbo"
+      - option "GLM-5.2"
+      - option "GLM-5.2 Highspeed"
+      - option "GLM-5.3"
+      - option "GLM-5.3-Flash"
+      - option "GLM-5.3 Highspeed"
+    - button "添加"
