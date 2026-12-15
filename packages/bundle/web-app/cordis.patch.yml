@@ -131,6 +131,14 @@
     - id: schedule
       name: '@anotherharness/ah-schedule'
 
+    # Skill sources the user adds, reviewed installs into this managed root, and
+    # the `catalog` provider in the skill registry's global layer. Git runs only
+    # when the user refreshes a Git source; nothing else contacts the network.
+    - id: skill-catalog
+      name: '@anotherharness/ah-skill-catalog'
+      config:
+        root: !!js ahHomePath('skill-catalog')
+
     # Resumes a conversation at a provider's reported rate-limit or quota reset
     # through a schedule task; the Client package `ui-llm-limits` renders its
     # mode control and the failure-row buttons.
@@ -304,6 +312,11 @@
 
     - id: ui-settings-models
       name: '@anotherharness/ah-client-ui-settings-models'
+
+    # The Skills settings section: installed skills, the sources the user adds,
+    # and the review before each install, over the skill-catalog Remote.
+    - id: ui-settings-skills
+      name: '@anotherharness/ah-client-ui-settings-skills'
 
     # Plugin management: the sidebar Plugins page installs, enables, disables,
     # and removes the profile's bundles through the `pluginManager` Remote.

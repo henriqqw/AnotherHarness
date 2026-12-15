@@ -43,6 +43,9 @@
       "path": "../../schedule/schedule"
     },
     {
+      "path": "../../skill/skill-catalog"
+    },
+    {
       "path": "../../llm/llm-limit-resume"
     },
     {

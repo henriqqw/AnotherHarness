@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Open **Settings → Usage**, after Agent presets, to see the tokens every conversation on this machine used: today and this week, an 84-day heatmap, the current and best streaks of active days, cache hit, output speed, and time to first token, and one row per provider and model. The Host computes everything from local Session logs; this package only renders it. The section exists while the Host serves the `usage` Remote namespace.
+Open **Settings → Usage**, after Skills, to see the tokens every conversation on this machine used: today and this week, an 84-day heatmap, the current and best streaks of active days, cache hit, output speed, and time to first token, and one row per provider and model. The Host computes everything from local Session logs; this package only renders it. The section exists while the Host serves the `usage` Remote namespace.
 
 ## Table of Contents
 

@@ -1,0 +1,93 @@
+{
+  "unit": {
+    "name": "skill_catalog",
+    "version": 1
+  },
+  "global": null,
+  "tables": {
+    "installed": {
+      "catalog-review": {
+        "name": "catalog-review",
+        "sourceId": "team",
+        "origin": {
+          "kind": "git",
+          "url": "https://example.com/team/skills.git",
+          "commit": "0f3c2a9d8e7b6a5f4e3d2c1b0a9f8e7d6c5b4a39"
+        },
+        "treeHash": "17b52dc2a77aa5717c54e82996baa079a03d265b11f3f3019a84ae4c0fe7e63d",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "bytes": 193,
+            "sha256": "0a7481d387a0b2d7fcb338cdf706b8048e3d245b60ddf245a40e7078a87f8a2b",
+            "executable": false
+          },
+          {
+            "path": "checklist.md",
+            "bytes": 53,
+            "sha256": "1e4897dae6f05d6e4ee078032b4fc3ccbb4fa0cba18ae0187a0e5e4b619d173f",
+            "executable": false
+          }
+        ],
+        "description": "Review a change against the team checklist.",
+        "invocation": {
+          "modelInvocable": true,
+          "userInvocable": true
+        },
+        "installedAt": "2026-12-01T09:00:00.000Z",
+        "enabled": true
+      },
+      "catalog-disabled": {
+        "name": "catalog-disabled",
+        "sourceId": "team",
+        "origin": {
+          "kind": "git",
+          "url": "https://example.com/team/skills.git",
+          "commit": "0f3c2a9d8e7b6a5f4e3d2c1b0a9f8e7d6c5b4a39"
+        },
+        "treeHash": "125766d66eb704e0bacdd741861f50da6a3d96c57583fbf1d3af68db5457fa51",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "bytes": 122,
+            "sha256": "466c3b8f4017aa9e75ebe24483a572d5b8fb3177905abe23e558701e401e7e51",
+            "executable": false
+          }
+        ],
+        "description": "Disabled catalog skill that must not reach the model.",
+        "invocation": {
+          "modelInvocable": true,
+          "userInvocable": true
+        },
+        "installedAt": "2026-12-01T09:01:00.000Z",
+        "enabled": false
+      },
+      "catalog-modified": {
+        "name": "catalog-modified",
+        "sourceId": "team",
+        "origin": {
+          "kind": "git",
+          "url": "https://example.com/team/skills.git",
+          "commit": "0f3c2a9d8e7b6a5f4e3d2c1b0a9f8e7d6c5b4a39"
+        },
+        "treeHash": "5dfc06daa7642bc8c247720b7c4c74254211780f1f8984123ebe785745bad4b8",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "bytes": 141,
+            "sha256": "18078e0e70e3075822bb84d5f054fa230a907b934e6a72d42fd312fc47ac1f64",
+            "executable": false
+          }
+        ],
+        "description": "Catalog skill withheld because its files changed after install.",
+        "invocation": {
+          "modelInvocable": true,
+          "userInvocable": true
+        },
+        "installedAt": "2026-12-01T09:02:00.000Z",
+        "enabled": true
+      }
+    },
+    "refreshes": {}
+  }
+}

@@ -3146,7 +3146,7 @@ export interface Config {
 
 ## `@anotherharness/ah-skill`
 
-- `source`: [`packages/skill/skill/src/index.ts:278`](../packages/skill/skill/src/index.ts)
+- `source`: [`packages/skill/skill/src/index.ts:273`](../packages/skill/skill/src/index.ts)
 
 ```ts config-catalog
 /** Skill registry configuration. */
@@ -3157,13 +3157,86 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@anotherharness/ah-skill -->
 
+<!-- BEGIN GENERATED config-catalog:@anotherharness/ah-skill-catalog -->
+<a id="anotherharnessah-skill-catalog"></a>
+
+## `@anotherharness/ah-skill-catalog`
+
+- `inject`: `storageDomain` · `subprocess` · `skills`
+- `refs`: [`Branded`](../packages/util/brand/src/index.ts) · `Volatile` (`@anotherharness/cordis`)
+- `source`: [`packages/skill/skill-catalog/src/index.ts:51`](../packages/skill/skill-catalog/src/index.ts)
+
+```ts config-catalog
+/** Configuration of the `skill-catalog` row. */
+export interface Config {
+  /** Absolute managed root holding clones, installed copies, staging, and the empty hooks directory. */
+  root: string
+  /** Sources the user added; written by `addSource` and `removeSource`. */
+  sources: Volatile<SkillSourceEntry[]>
+  /** Git transports a source URL may use. */
+  allowedGitProtocols: GitProtocol[]
+  /** Deadline of one Git command, in milliseconds. */
+  gitTimeoutMs: number
+  /** Bytes of Git output kept for a failure message. */
+  gitOutputMaxBytes: number
+  /** Total file bytes one bundle may hold. */
+  maxSkillBytes: number
+  /** Files one bundle may hold. */
+  maxFilesPerSkill: number
+  /** Directory levels below a source root that discovery visits. */
+  scanMaxDepth: number
+  /** Registry rank of installed skills; lower ranks win duplicates within the global layer. */
+  rank: number
+}
+
+/** A `sources` entry as the Config field holds it; its id is checked text, not yet branded. */
+export type SkillSourceEntry =
+  | (Omit<GitSkillSource, 'id'> & {
+    /** Host-assigned id, derived from the last segment of the URL. */
+    readonly id: string
+  })
+  | (Omit<LocalSkillSource, 'id'> & {
+    /** Host-assigned id, derived from the last segment of the path. */
+    readonly id: string
+  })
+
+/** Transport a Git source URL may use; `ssh` covers the scp form and `file` a bare path. */
+export type GitProtocol = 'https' | 'ssh' | 'http' | 'git' | 'file'
+
+/** A Git repository followed at a branch, a tag, or the default branch. */
+export interface GitSkillSource {
+  /** Host-assigned id, derived from the last segment of the URL. */
+  readonly id: SkillSourceId
+  /** Marks a Git repository source. */
+  readonly kind: 'git'
+  /** Clone address; credentials belong to the user's Git credential helper, never to this field. */
+  readonly url: string
+  /** Branch or tag name; omission follows the remote's default branch. */
+  readonly ref?: string
+}
+
+/** A folder on this machine, scanned in place. */
+export interface LocalSkillSource {
+  /** Host-assigned id, derived from the last segment of the path. */
+  readonly id: SkillSourceId
+  /** Marks a folder source. */
+  readonly kind: 'local'
+  /** Absolute folder path. */
+  readonly path: string
+}
+
+/** Host-assigned identity of one skill source, matching `^[a-z0-9][a-z0-9-]{0,63}$`. */
+export type SkillSourceId = Branded<'SkillSourceId'>
+```
+<!-- END GENERATED config-catalog:@anotherharness/ah-skill-catalog -->
+
 <!-- BEGIN GENERATED config-catalog:@anotherharness/ah-skill-filesystem -->
 <a id="anotherharnessah-skill-filesystem"></a>
 
 ## `@anotherharness/ah-skill-filesystem`
 
 - `inject`: `skills`
-- `source`: [`packages/skill/skill-filesystem/src/index.ts:48`](../packages/skill/skill-filesystem/src/index.ts)
+- `source`: [`packages/skill/skill-filesystem/src/index.ts:47`](../packages/skill/skill-filesystem/src/index.ts)
 
 ```ts config-catalog
 /** Local filesystem skill provider configuration. */
@@ -4731,6 +4804,7 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@anotherharness/ah-client-ui-settings-plugins` | — | [`packages/client/ui-settings-plugins/src/index.ts`](../packages/client/ui-settings-plugins/src/index.ts) |
 | `@anotherharness/ah-client-ui-settings-session-log` | — | [`packages/client/ui-settings-session-log/src/index.ts`](../packages/client/ui-settings-session-log/src/index.ts) |
 | `@anotherharness/ah-client-ui-settings-shell` | — | [`packages/client/ui-settings-shell/src/index.ts`](../packages/client/ui-settings-shell/src/index.ts) |
+| `@anotherharness/ah-client-ui-settings-skills` | — | [`packages/client/ui-settings-skills/src/index.ts`](../packages/client/ui-settings-skills/src/index.ts) |
 | `@anotherharness/ah-client-ui-settings-subagent` | — | [`packages/client/ui-settings-subagent/src/index.ts`](../packages/client/ui-settings-subagent/src/index.ts) |
 | `@anotherharness/ah-client-ui-settings-usage` | — | [`packages/client/ui-settings-usage/src/index.ts`](../packages/client/ui-settings-usage/src/index.ts) |
 | `@anotherharness/ah-client-ui-settings-web-search` | — | [`packages/client/ui-settings-web-search/src/index.ts`](../packages/client/ui-settings-web-search/src/index.ts) |

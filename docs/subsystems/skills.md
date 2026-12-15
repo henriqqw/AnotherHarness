@@ -2,7 +2,7 @@
 
 English | [中文](skills.zh.md)
 
-The [skill capability family](../../packages/skill) includes the Service Definition ([ah-skill](../../packages/skill/skill), `ctx.skills`), the local Service Provider ([ah-skill-filesystem](../../packages/skill/skill-filesystem)), optional packaged providers ([ah-skill-badge](../../packages/experimental/skill-badge), [ah-skill-office](../../packages/skill/skill-office), and the Windows ACL diagnosis provider in [ah-sandbox-windows-acl](../../packages/sandbox/sandbox-windows-acl)), and the Consumer ([ah-tool-skill](../../packages/skill/tool-skill)). The registry merges provider catalogs across its host and per-scope layers; providers contribute local or packaged skills; the Consumer owns the initial and replacement catalogs plus the model-facing `skill` tool. Skills are optional instructions, not session events, so their vocabulary lives here rather than in [core.md](core.md).
+The [skill capability family](../../packages/skill) includes the Service Definition ([ah-skill](../../packages/skill/skill), `ctx.skills`), the local Service Provider ([ah-skill-filesystem](../../packages/skill/skill-filesystem)), the catalog Service Provider for reviewed installs ([ah-skill-catalog](../../packages/skill/skill-catalog), `ctx.skillCatalog`), optional packaged providers ([ah-skill-badge](../../packages/experimental/skill-badge), [ah-skill-office](../../packages/skill/skill-office), and the Windows ACL diagnosis provider in [ah-sandbox-windows-acl](../../packages/sandbox/sandbox-windows-acl)), and the Consumer ([ah-tool-skill](../../packages/skill/tool-skill)). The registry merges provider catalogs across its host and per-scope layers; providers contribute local or packaged skills; the Consumer owns the initial and replacement catalogs plus the model-facing `skill` tool. Skills are optional instructions, not session events, so their vocabulary lives here rather than in [core.md](core.md).
 
 Source: [`packages/skill/skill/src/index.ts`](../../packages/skill/skill/src/index.ts), [`packages/skill/skill-filesystem/src/index.ts`](../../packages/skill/skill-filesystem/src/index.ts), [`packages/experimental/skill-badge/src/index.ts`](../../packages/experimental/skill-badge/src/index.ts), [`packages/skill/skill-office/src/index.ts`](../../packages/skill/skill-office/src/index.ts), [`packages/sandbox/sandbox-windows-acl/src/acl-skill.ts`](../../packages/sandbox/sandbox-windows-acl/src/acl-skill.ts), and [`packages/skill/tool-skill/src/index.ts`](../../packages/skill/tool-skill/src/index.ts).
 
@@ -79,6 +79,10 @@ The project root is the nearest ancestor containing `.git`; without one, the cur
 `ah-skill-badge` registers one immutable `bundled` candidate at `BUNDLED_SKILL_RANK` and exposes its packaged asset directory through `resourceBase`. The shipped CLI declares the plugin disabled, so enabling its composition row is an explicit opt-in.
 
 Chokidar watches existing roots for direct bundle/flat-entry additions and removals plus direct skill-entry changes. A missing root is followed one absent path segment at a time from its nearest existing ancestor until Chokidar can attach. Resource files below a bundle are not catalog changes. Model-facing `write` and `edit` observations synchronously invalidate the provider when their target is catalog-relevant, while the host watcher covers IDE, Git, shell, and external-process mutations. Watcher failures make the current observation incomplete without hiding readable candidates from direct loads; project-scoped watchers use a configured bounded LRU.
+
+## Catalog-installed skills
+
+[ah-skill-catalog](../../packages/skill/skill-catalog/README.md) registers one provider, `catalog`, from its host row, so its skills land in the global layer at Config `rank` 450: after `<ahHome>/skills` (400) and before `<agentsHome>/skills` (500) and bundled roots (600), while any preset layer's same-name skill wins outright. Its `list()` returns the enabled ledger entries whose managed copy matches the reviewed file hashes, with `source: 'catalog'` and the description, usage hint, and invocation flags recorded at install; `get()` rehashes every file of the copy and returns `undefined` for a modified skill. Each ledger change or new modified flag calls the control's `invalidate()`, so the catalog consumer and the `/` list follow installs, disables, and removals without a restart.
 
 ## Skill identity
 
@@ -263,6 +267,94 @@ Host service backing `ctx.remote.skills` without activating a cold Agent.
 
 Source: [`packages/api/session-controller/src/skill-catalog.ts`](../../packages/api/session-controller/src/skill-catalog.ts)
 
+<a id="ctxskillcatalog--skillcatalogservice"></a>
+
+### `ctx.skillCatalog` — `SkillCatalogService`
+
+Host service serving the `skillCatalog` Remote. Only `refresh` of a Git source runs Git; every other operation reads and writes files under `root` and the ledger.
+
+```ts cordis-catalog
+/**
+ * List every source with its refresh record and the listing of its last scan. After a
+ * Host start the first call scans existing clones and refreshed local folders without Git.
+ * @returns one view per configured source, in Config order.
+ */
+@Remote('sources') async sources(): Promise<SkillSourceView[]>
+
+/**
+ * Validate a source, assign its id, and save it in the profile patch. Never contacts the network.
+ * @param request - Git URL with optional ref, or an absolute local folder.
+ * @returns the new source, not yet refreshed.
+ * @throws RemoteError `skill-catalog/invalid-source` with the reason; nothing is saved.
+ */
+@Remote('addSource') async addSource(request: SkillSourceRequest): Promise<SkillSourceView>
+
+/**
+ * Remove a source from the profile patch with its clone and refresh record; skills
+ * installed from it stay installed.
+ * @param request - source to remove.
+ * @returns the removal.
+ */
+@Remote('removeSource') async removeSource(request: SkillSourceTarget): Promise<SkillRemoval>
+
+/**
+ * Refresh one source: clone a Git source into staging and replace its clone, or rescan
+ * a local folder. The only operation that runs Git. A failure keeps the previous clone,
+ * commit, and listing and is stored on the refresh record.
+ * @param request - source to refresh.
+ * @returns the refreshed source.
+ */
+@Remote('refresh') async refresh(request: SkillSourceTarget): Promise<SkillSourceView>
+
+/**
+ * Read a bundle for review: every file with its size, SHA-256, executable bit, and
+ * script and binary flags, plus the tree hash `installSkill` requires.
+ * @param request - source and bundle name.
+ * @returns the review.
+ */
+@Remote('preview') async preview(request: SkillBundleTarget): Promise<SkillReview>
+
+/**
+ * Install the reviewed bytes of a bundle, or update a skill installed from the same
+ * source, keeping its enabled state.
+ * @param request - source, bundle name, and the tree hash the review showed.
+ * @returns the installed skill.
+ * @throws RemoteError `skill-catalog/changed-since-review` when any file changed; nothing is written.
+ */
+@Remote('installSkill') async installSkill(request: SkillInstallRequest): Promise<InstalledSkillView>
+
+/**
+ * List installed skills with their integrity status and the views where another
+ * skill with the same name wins.
+ * @returns the ledger entries in name order.
+ */
+@Remote('installed') async installed(): Promise<InstalledSkillView[]>
+
+/**
+ * Show one file as source text: a file of an installed skill's managed copy, or of a
+ * bundle in a source.
+ * @param request - target and bundle-relative path; the path defaults to `SKILL.md`.
+ * @returns the file's size, hash, and text unless it is binary.
+ */
+@Remote('view') async view(request: SkillFileRequest): Promise<SkillFileView>
+
+/**
+ * Enable or disable an installed skill; files stay.
+ * @param request - skill name and the new state.
+ * @returns the installed skill.
+ */
+@Remote('setEnabled') async setEnabled(request: SkillEnableRequest): Promise<InstalledSkillView>
+
+/**
+ * Delete an installed skill's managed copy and ledger entry; no other path changes.
+ * @param request - skill name.
+ * @returns the removal.
+ */
+@Remote('removeSkill') async removeSkill(request: InstalledSkillTarget): Promise<SkillRemoval>
+```
+
+Source: [`packages/skill/skill-catalog/src/index.ts`](../../packages/skill/skill-catalog/src/index.ts)
+
 <a id="ctxskills--skillregistry"></a>
 
 ### `ctx.skills` — `SkillRegistry`
@@ -326,6 +418,28 @@ async get(name: string, options: SkillViewOptions = {}): Promise<SkillDefinition
 ```
 
 Source: [`packages/skill/skill/src/index.ts`](../../packages/skill/skill/src/index.ts)
+
+<a id="skill-catalog-events"></a>
+
+### `skill-catalog/*` events
+
+<a id="skill-catalogchanged--emit"></a>
+
+#### `skill-catalog/changed` — emit
+
+Sources, refresh records, or the installed-skill ledger changed, or an installed skill was newly found modified. Emitted after the change is committed; clients refetch. Listener failures are contained.
+
+```ts cordis-catalog
+/**
+ * Sources, refresh records, or the installed-skill ledger changed, or an
+ * installed skill was newly found modified. Emitted after the change is
+ * committed; clients refetch. Listener failures are contained.
+ * @mode emit
+ */
+'skill-catalog/changed'(): void
+```
+
+Source: [`packages/skill/skill-catalog/src/types.ts`](../../packages/skill/skill-catalog/src/types.ts)
 
 <a id="skills-events"></a>
 
