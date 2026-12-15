@@ -1818,6 +1818,26 @@ export interface ModelCombo {
 ```
 <!-- END GENERATED config-catalog:@anotherharness/ah-llm-fallback -->
 
+<!-- BEGIN GENERATED config-catalog:@anotherharness/ah-llm-health -->
+<a id="anotherharnessah-llm-health"></a>
+
+## `@anotherharness/ah-llm-health`
+
+- `inject`: `llm`
+- `refs`: `Volatile` (`@anotherharness/cordis`)
+- `source`: [`packages/llm/llm-health/src/index.ts:39`](../packages/llm/llm-health/src/index.ts)
+
+```ts config-catalog
+/** Live check configuration; both fields apply to the next check without a remount. */
+export interface Config {
+  /** Checks in flight at once across every call, 1–16. */
+  concurrency: Volatile<number>
+  /** Milliseconds from send until the body is read, 1000–60000. */
+  timeoutMs: Volatile<number>
+}
+```
+<!-- END GENERATED config-catalog:@anotherharness/ah-llm-health -->
+
 <!-- BEGIN GENERATED config-catalog:@anotherharness/ah-llm-limit-resume -->
 <a id="anotherharnessah-llm-limit-resume"></a>
 

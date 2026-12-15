@@ -12,11 +12,11 @@ import type { DeepSeekAdapterOptions, DeepSeekConnectionOptions } from './types.
  * Register one provider with request-local transport services and live retry policy.
  * @param ctx - provider plugin lifetime with the LLM registry injected.
  * @param provider - exact route owned by this plugin.
- * @param dependencies - provider-owned discovery, credential, and configuration callbacks.
+ * @param dependencies - provider-owned discovery, health-check, credential, and configuration callbacks.
  */
 export function registerDeepSeekProvider<C extends DeepSeekConnectionOptions>(
   ctx: Context, provider: string, dependencies: Pick<DeepSeekAdapterOptions<C>,
-  'options' | 'resolveAuth' | 'providerName' | 'discoverModels'>): void {
+  'options' | 'resolveAuth' | 'providerName' | 'discoverModels' | 'healthRequest'>): void {
   ctx.inject(['settings'], (child) => { child.effect(() => child.settings.configure({ auto: false }, ctx.fiber)) })
   // These conditions repeat on every request of a route; log each first occurrence only.
   const degradedReplays = new Set<string>()

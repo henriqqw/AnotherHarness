@@ -146,6 +146,7 @@
     "@anotherharness/ah-persona": "workspace:*",
     "@anotherharness/ah-plan-mode": "workspace:*",
     "@anotherharness/ah-plugin-manager": "workspace:*",
+    "@anotherharness/ah-llm-health": "workspace:*",
     "@anotherharness/ah-llm-limit-resume": "workspace:*",
     "@anotherharness/ah-schedule": "workspace:*",
     "@anotherharness/ah-session-log-export": "workspace:*",

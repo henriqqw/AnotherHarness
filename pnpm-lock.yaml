@@ -1367,6 +1367,9 @@ importers:
       '@anotherharness/ah-llm':
         specifier: workspace:*
         version: link:../../llm/llm
+      '@anotherharness/ah-llm-health':
+        specifier: workspace:*
+        version: link:../../llm/llm-health
       '@anotherharness/ah-llm-limit-resume':
         specifier: workspace:*
         version: link:../../llm/llm-limit-resume
@@ -2804,6 +2807,9 @@ importers:
       '@anotherharness/ah-launch-environment':
         specifier: workspace:*
         version: link:../../util/launch-environment
+      '@anotherharness/ah-llm-health':
+        specifier: workspace:*
+        version: link:../../llm/llm-health
       '@anotherharness/ah-llm-limit-resume':
         specifier: workspace:*
         version: link:../../llm/llm-limit-resume
@@ -11179,6 +11185,28 @@ importers:
       js-yaml:
         specifier: ^4.3.2
         version: 4.3.2
+
+  packages/llm/llm-health:
+    dependencies:
+      '@anotherharness/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+      zod:
+        specifier: ^4.4.3
+        version: 4.4.3
+    devDependencies:
+      '@anotherharness/ah-llm':
+        specifier: workspace:*
+        version: link:../llm
+      '@anotherharness/ah-typert-protocol':
+        specifier: workspace:*
+        version: link:../../typert/protocol
+      '@anotherharness/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@anotherharness/cosmokit':
+        specifier: link:../../../vendor/cosmokit
+        version: link:../../../vendor/cosmokit
 
   packages/llm/llm-limit-resume:
     dependencies:

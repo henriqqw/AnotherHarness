@@ -368,6 +368,7 @@
     { "path": "./packages/schedule/schedule" },
     { "path": "./packages/schedule/tool-schedule" },
     { "path": "./packages/llm/llm-limit-resume" },
+    { "path": "./packages/llm/llm-health" },
     { "path": "./packages/context/time-context" },
     { "path": "./packages/context/file-reference" },
     { "path": "./packages/context/file-reference-local" },
