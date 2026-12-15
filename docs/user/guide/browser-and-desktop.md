@@ -2,7 +2,7 @@
 
 English | [中文](browser-and-desktop.zh.md)
 
-This guide covers how agents read your images, operate a web browser, and observe and operate desktop windows. Images work with no setup; browser use and desktop use are **default-off** and you turn each one on with an overlay.
+This guide covers how agents read your images, operate a web browser, and observe and operate desktop windows. Images work with no setup; browser use and desktop use are **default-off** and you turn each one on with an overlay. Their providers are experimental packages that the `ah` installation does not include, so start these overlays from the root of a source checkout with `pnpm ah`, which loads the providers from the checkout's packages.
 
 ## Images
 
@@ -43,7 +43,7 @@ The agent drives Chromium through [Playwright MCP](../../../packages/experimenta
 2. Start AH with the overlay:
 
    ```sh
-   ah web --patch "$PWD/apps/cli/config/examples/browser-use/playwright.cordis.yml"
+   pnpm ah web --patch "$PWD/apps/cli/config/examples/browser-use/playwright.cordis.yml"
    ```
 
 To operate a Chrome you already use, with its tabs and sign-ins, start Chrome with `--remote-debugging-port=9222` and use `playwright-attach.cordis.yml` instead. AH reuses that browser and never closes it.
@@ -53,7 +53,7 @@ To operate a Chrome you already use, with its tabs and sign-ins, start Chrome wi
 The agent observes and operates windows through the native [Cua Driver](../../../packages/experimental/computer-use-cua-driver-native/README.md) runtime, which ships binaries for macOS, Linux, and Windows.
 
 ```sh
-ah web --patch "$PWD/apps/cli/config/examples/desktop-use/cua-driver-native.cordis.yml"
+pnpm ah web --patch "$PWD/apps/cli/config/examples/desktop-use/cua-driver-native.cordis.yml"
 ```
 
 AH controls the desktop of the machine and login session it runs in:
@@ -66,7 +66,7 @@ Screenshots reach the model when the selected model accepts images; with a text-
 
 ## Keep a choice across runs
 
-`--patch` applies for one run. To keep an overlay, merge its `insert` patch into `$AH_HOME/profiles/<name>/cordis.patch.yml` for one profile, or `$AH_HOME/cordis.patch.yml` for every profile on the machine.
+`--patch` applies for one run. To keep an overlay, merge its `insert` patch into `$AH_HOME/profiles/<name>/cordis.patch.yml` of a profile you start with `pnpm ah`. The home-level `$AH_HOME/cordis.patch.yml` also applies to launches from an installation, such as Desktop, which cannot load these packages.
 
 ## Safety
 

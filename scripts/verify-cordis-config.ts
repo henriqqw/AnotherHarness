@@ -6,8 +6,10 @@
  * every mount decision, against the loader context). Every other entry
  * metadata field stays static, so an expression there remains truthy data and
  * silently changes composition. Shipped and test-only ah overlays resolve
- * named plugins from the CLI application's owning manifest; package-owned
- * Loader fixtures resolve from their package manifest.
+ * named plugins from the CLI application's owning manifest, except example
+ * overlays that name an experimental package, which run from a source
+ * checkout and resolve from workspace source; package-owned Loader fixtures
+ * resolve from their package manifest.
  */
 
 import { globSync, readFileSync } from 'node:fs'
@@ -18,6 +20,7 @@ import type { AhBundleManifest } from '../packages/util/package-manifest/src/typ
 import { bundlePatchFiles, bundlePatchPaths } from '../packages/boot/app-boot/src/profile.ts'
 import { cordisConfigFiles } from './cordis-config-files.ts'
 import { isAgentPresetEntry, presetDefinitions, isCordisGroupEntry, isJsExpr, loadCordisYaml } from './cordis-yaml.ts'
+import { isExperimentalPackageName } from './experimental-package-policy.ts'
 
 export interface PackageManifest {
   name?: string
@@ -33,11 +36,12 @@ export interface PluginReference {
 }
 
 const root = resolve(import.meta.dirname, '..')
-// These overlays are consumed by the built ah app, so their bare specifiers
-// resolve from apps/cli.
-const appOverlayFiles = new Set([
+// User-facing optional overlays; exampleOverlayDependencyErrors decides which
+// manifest supplies each one's packages.
+const exampleOverlayFiles = new Set([
   ...globSync('apps/cli/config/examples/**/*.yml', { cwd: root }),
 ])
+const APP_DEPENDENCY_OWNER = 'apps/cli/package.json dependencies or a bundle manifest'
 const metadataFields = ['id', 'name', 'group', 'inject', 'intercept', 'isolate'] as const
 
 /** The adaptive directory-picker chooser package (mounts a backend row at boot). */
@@ -240,8 +244,9 @@ function recordPlugin(entry: Record<string, unknown>, file: string): void {
 function validateAppResolution(): string[] {
   const violations: string[] = []
   const bundleManifests = bundleManifestPaths()
-  // App overlays (and any config left under apps/cli/config) resolve from the
-  // ah app's own dependency surface — the runtime resolution mirrors it.
+  // Configs under apps/cli/config resolve from the ah app's own dependency
+  // surface — the runtime resolution mirrors it — except the example overlays
+  // that exampleOverlayDependencyErrors sends to a source checkout.
   const appManifest = readManifest('apps/cli/package.json')
   const appDependencies = {
     ...appManifest.dependencies,
@@ -253,11 +258,15 @@ function validateAppResolution(): string[] {
   }
   const shipped = new Set(globSync('*.cordis.yml', { cwd: resolve(root, 'apps/cli/config') })
     .map(file => `apps/cli/config/${file}`))
-  const appReferences = pluginReferences.filter(reference => shipped.has(reference.file) || appOverlayFiles.has(reference.file))
   violations.push(...missingPluginDependencies(
-    appReferences,
+    pluginReferences.filter(reference => shipped.has(reference.file)),
     appDependencies,
-    'apps/cli/package.json dependencies or a bundle manifest',
+    APP_DEPENDENCY_OWNER,
+  ))
+  violations.push(...exampleOverlayDependencyErrors(
+    pluginReferences.filter(reference => exampleOverlayFiles.has(reference.file)),
+    appDependencies,
+    Object.fromEntries(localPackageDirectories()),
   ))
   const appTestReferences = pluginReferences.filter(reference => reference.file.startsWith('apps/cli/tests/'))
   violations.push(...missingPluginDependencies(
@@ -278,6 +287,41 @@ function validateAppResolution(): string[] {
     violations.push(...bundlePluginDependencyErrors(manifestPath, manifest, references))
   }
   return violations
+}
+
+/**
+ * Validate the packages each `apps/cli/config/examples/` overlay names. The
+ * installed ah app resolves an overlay from the dependencies of the app and
+ * its in-box bundles. Default-product isolation keeps every experimental
+ * package out of those dependencies, so an overlay that names one runs from a
+ * source checkout instead, where `pnpm ah` resolves workspace packages through
+ * tsconfig `paths`; the source-plane check proves each resolves to source.
+ * @param references - named plugin references from example overlays.
+ * @param installationDependencies - runtime dependencies of the ah app and its in-box bundles.
+ * @param workspacePackages - workspace package directories by package name.
+ * @returns one diagnostic per named package that the overlay's resolution source lacks.
+ */
+export function exampleOverlayDependencyErrors(
+  references: readonly PluginReference[],
+  installationDependencies: Readonly<Record<string, string>>,
+  workspacePackages: Readonly<Record<string, string>>,
+): string[] {
+  const checkoutOverlays = new Set(references.filter((reference) => {
+    const packageName = packageNameFromSpecifier(reference.name)
+    return packageName !== undefined && isExperimentalPackageName(packageName)
+  }).map(reference => reference.file))
+  return [
+    ...missingPluginDependencies(
+      references.filter(reference => !checkoutOverlays.has(reference.file)),
+      installationDependencies,
+      APP_DEPENDENCY_OWNER,
+    ),
+    ...missingPluginDependencies(
+      references.filter(reference => checkoutOverlays.has(reference.file)),
+      workspacePackages,
+      'the workspace: an example overlay that names an experimental package runs from a source checkout',
+    ),
+  ]
 }
 
 /**

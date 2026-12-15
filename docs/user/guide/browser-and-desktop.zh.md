@@ -2,7 +2,7 @@
 
 [English](browser-and-desktop.md) | 中文
 
-本指南介绍 agent 如何读取你的图片、操作网页浏览器，以及观察并操作桌面窗口。图片无需任何设置即可使用；浏览器操作与桌面操作**默认关闭**，需要通过 overlay 分别开启。
+本指南介绍 agent 如何读取你的图片、操作网页浏览器，以及观察并操作桌面窗口。图片无需任何设置即可使用；浏览器操作与桌面操作**默认关闭**，需要通过 overlay 分别开启。它们的提供方都是 `ah` 安装不包含的实验性包，因此请在源码检出的根目录用 `pnpm ah` 启动这些 overlay，`pnpm ah` 会从检出中的包加载这些提供方。
 
 ## 图片
 
@@ -43,7 +43,7 @@ agent 通过 [Playwright MCP](../../../packages/experimental/browser-use-playwri
 2. 使用 overlay 启动 AH：
 
    ```sh
-   ah web --patch "$PWD/apps/cli/config/examples/browser-use/playwright.cordis.yml"
+   pnpm ah web --patch "$PWD/apps/cli/config/examples/browser-use/playwright.cordis.yml"
    ```
 
 要操作你已在使用的 Chrome（包括其标签页与登录状态），请以 `--remote-debugging-port=9222` 启动 Chrome，并改用 `playwright-attach.cordis.yml`。AH 复用该浏览器且从不关闭它。
@@ -53,7 +53,7 @@ agent 通过 [Playwright MCP](../../../packages/experimental/browser-use-playwri
 agent 通过原生 [Cua Driver](../../../packages/experimental/computer-use-cua-driver-native/README.zh.md) 运行时观察并操作窗口，该运行时提供 macOS、Linux 与 Windows 的二进制文件。
 
 ```sh
-ah web --patch "$PWD/apps/cli/config/examples/desktop-use/cua-driver-native.cordis.yml"
+pnpm ah web --patch "$PWD/apps/cli/config/examples/desktop-use/cua-driver-native.cordis.yml"
 ```
 
 AH 控制其运行所在机器与登录会话的桌面：
@@ -66,7 +66,7 @@ AH 控制其运行所在机器与登录会话的桌面：
 
 ## 跨次运行保留选择
 
-`--patch` 只对一次运行生效。要保留某个 overlay，请将其 `insert` patch 合并到 `$AH_HOME/profiles/<name>/cordis.patch.yml`（单个 profile）或 `$AH_HOME/cordis.patch.yml`（本机所有 profile）。
+`--patch` 只对一次运行生效。要保留某个 overlay，请将其 `insert` patch 合并到你用 `pnpm ah` 启动的 profile 的 `$AH_HOME/profiles/<name>/cordis.patch.yml`。home 级的 `$AH_HOME/cordis.patch.yml` 也作用于从安装版启动的进程（例如 Desktop），而它们无法加载这些包。
 
 ## 安全
 

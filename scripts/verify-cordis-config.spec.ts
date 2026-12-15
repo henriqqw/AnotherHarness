@@ -11,6 +11,7 @@ import { describe, expect, it } from 'vitest'
 import {
   bundleManifestPaths,
   bundlePluginDependencyErrors,
+  exampleOverlayDependencyErrors,
   metadataExpressionErrors,
   packageTestFixtureDependencyErrors,
   packageTestPluginDependencyErrors,
@@ -85,6 +86,46 @@ describe('workspace Bundle discovery and product dependency closures', () => {
       { file, name: '@anotherharness/ah-missing-plugin' },
     ])).toEqual([
       `${file}: @anotherharness/ah-missing-plugin must be declared in ${manifestPath} dependencies`,
+    ])
+  })
+})
+
+describe('example overlay package resolution', () => {
+  const installation = { '@anotherharness/ah-mcp-client': 'workspace:*' }
+  const workspace = {
+    '@anotherharness/ah-browser-use': 'packages/browser-use/browser-use',
+    '@anotherharness/ah-experimental-browser-use-playwright-mcp': 'packages/experimental/browser-use-playwright-mcp',
+    '@anotherharness/ah-mcp-client': 'packages/mcp/mcp-client',
+  }
+  const browserOverlay = 'apps/cli/config/examples/browser-use/playwright.cordis.yml'
+  const memoryOverlay = 'apps/cli/config/examples/mcp-memory/memorix.cordis.yml'
+
+  it('AC-10: resolves an overlay that names an experimental package from workspace packages', () => {
+    const references = [
+      { file: browserOverlay, name: '@anotherharness/ah-browser-use' },
+      { file: browserOverlay, name: '@anotherharness/ah-experimental-browser-use-playwright-mcp' },
+    ]
+    expect(exampleOverlayDependencyErrors(references, installation, workspace)).toEqual([])
+    expect(exampleOverlayDependencyErrors([
+      ...references,
+      { file: browserOverlay, name: '@anotherharness/ah-missing' },
+    ], installation, workspace)).toEqual([
+      `${browserOverlay}: @anotherharness/ah-missing must be declared in the workspace: `
+      + 'an example overlay that names an experimental package runs from a source checkout',
+    ])
+  })
+
+  it('AC-10: keeps every other overlay on the packages the ah installation declares', () => {
+    expect(exampleOverlayDependencyErrors([
+      { file: memoryOverlay, name: '@anotherharness/ah-mcp-client' },
+    ], installation, workspace)).toEqual([])
+    expect(exampleOverlayDependencyErrors([
+      { file: browserOverlay, name: '@anotherharness/ah-experimental-browser-use-playwright-mcp' },
+      { file: memoryOverlay, name: '@anotherharness/ah-mcp-client' },
+      { file: memoryOverlay, name: '@anotherharness/ah-browser-use' },
+    ], installation, workspace)).toEqual([
+      `${memoryOverlay}: @anotherharness/ah-browser-use must be declared in `
+      + 'apps/cli/package.json dependencies or a bundle manifest',
     ])
   })
 })
