@@ -30,7 +30,7 @@ Mount this plugin with Loader and [config-editor](../../boot/config-editor/READM
   name: '@anotherharness/ah-settings'
 ```
 
-This plugin has no configuration fields. Forms expose only volatile fields from active, uniquely addressed profile entries. Ordinary configuration remains editable through Cordis configuration files.
+This plugin has no configuration fields. Forms expose only volatile fields from active, uniquely addressed profile entries. Ordinary configuration remains editable through Cordis configuration files. A transform on a volatile field reaches the client as callback source text that the browser compiles to validate the form, so the callback may use only built-ins: one that reads its module's scope fails there, and the form never becomes ready.
 
 Once the Loader has settled every entry after Settings starts, a `settings.yaml` left in the harness home by earlier releases is imported once: each section is written into the entry of the same id (`ui-developer-tools` → `ui-settings`, `ui-onboarding` → `ui-settings-general`, `shell` → the platform's shell executor entry), the file is renamed to `settings.yaml.imported` before the first write, and a section the running composition rejects is logged and stays only in the renamed file.
 
