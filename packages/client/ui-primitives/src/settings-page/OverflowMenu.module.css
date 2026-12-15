@@ -1,0 +1,11 @@
+/* The ⋯ trigger: a square compact control beside a card's other actions. */
+
+.trigger {
+  width: 28px;
+  padding: 0;
+  color: var(--dsw-alias-settings-label-secondary);
+}
+
+.trigger:hover:not(:disabled) {
+  color: var(--dsw-alias-label-primary);
+}

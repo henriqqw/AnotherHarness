@@ -62,6 +62,12 @@ kind: "package-library"
 | `HoverCard` | 指针可停留、可选中的悬停预览；可选带复制按钮。 |
 | `ImageLightbox` | 共享图片浮层，支持焦点恢复与 Esc 关闭。 |
 | `Toast` | 顶部居中的瞬时横幅，保持时长由所有者的 `holdMs` 决定。 |
+| `SettingsPage`、`SettingsSection` | 单个设置页的布局：吸顶页头含标题、一行描述和右上角操作，其下是内容和可选页脚。页面自身从不滚动，设置对话框因此只有一个滚动区域。`SettingsSection` 添加分区标题。 |
+| `SettingsCard`、`SettingsRow` | 设置页上的卡片，含图标、标题、描述、一个徽标位和操作；以及带控件和可选「重置」的带标签行。标题换行而不截断。`anchor` 把元素标记为 `data-settings-row`，供搜索和深链接定位。 |
+| `EmptyState` | 页面或列表暂无内容时显示的居中提示，可附一个操作。 |
+| `UnsavedChangesFooter` | 多字段表单或凭据表单的吸底「放弃」与「保存」页脚。只在有未保存修改时出现，并通过 `onUnsavedChange` 上报，设置外壳据此在离开前确认。 |
+| `OverflowMenu` | 卡片的 ⋯ 菜单。带 `confirm` 的条目在选中前先打开确认对话框。 |
+| `useDeferredRemoval`、`UndoToast`、`UNDO_HOLD_MS` | 由撤销提示暂缓的删除。条目立即隐藏；「撤销」恢复条目且不写入；八秒窗口（七秒停留加淡出）结束、下一次删除开始或页面卸载时，写入执行一次。 |
 | `SettingsForm`、`SettingsValueField`、`SettingsSecretField` | 插件设置页的框架与控件：框架以 `labels` 接收文案，只在按钮点击时保存，卸载即丢弃；值字段显示暂存文本以及已覆盖标签和重置；密文字段每次为空，请求浏览器不要自动填入已保存的密码，只报告是否已配置。 |
 | `SettingsFormModel`、`settingsNumberField`、`settingsTextField` | 这类页面背后基于设置 scope 的暂存编辑模型：草稿先暂存、保存时写入，字段是否被覆盖看用户层是否含有它，未落地的保存保留草稿。 |
 | `JsonTree`、`JsonBlock` | 只读 JSON 查看。 |

@@ -1,0 +1,30 @@
+/* Sticks to the bottom of the Settings scroll area while a form has unsaved
+   changes. Its fill is the panel's, so rows scroll away underneath it. */
+
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 12px 0;
+  border-top: 0.5px solid var(--dsw-alias-border-l2);
+  background: var(--dsw-alias-bg-layer-2);
+}
+
+.message {
+  margin: 0;
+  min-width: 0;
+  color: var(--dsw-alias-settings-label-secondary);
+  font-size: var(--dsw-settings-description-size);
+  line-height: 20px;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
