@@ -80,6 +80,7 @@
     "@anotherharness/ah-schedule": "workspace:*",
     "@anotherharness/ah-scope": "workspace:*",
     "@anotherharness/ah-session-reference": "workspace:*",
+    "@anotherharness/ah-session-usage": "workspace:*",
     "@anotherharness/ah-settings": "workspace:*",
     "@anotherharness/ah-subagent": "workspace:*",
     "@anotherharness/ah-typert-protocol": "workspace:*",

@@ -11,6 +11,7 @@ import type {} from '@anotherharness/ah-deepseek-account/types'
 import type {} from '@anotherharness/ah-permission-presets/types'
 import type {} from '@anotherharness/ah-plugin-manager/types'
 import type {} from '@anotherharness/ah-schedule/client'
+import type {} from '@anotherharness/ah-session-usage/client'
 import type { TypertForwardableEventEntry } from '@anotherharness/ah-typert-protocol'
 
 /**
@@ -44,5 +45,6 @@ export const API_REMOTE_FORWARDED_EVENTS = [
   { event: 'plugin-manager/install-state', mode: 'emit' },
   { event: 'settings/document-updated', mode: 'emit' },
   { event: 'schedule/changed', mode: 'emit' },
+  { event: 'usage/updated', mode: 'emit' },
   { event: 'user-questions/request', mode: 'waterfall' },
 ] as const satisfies readonly TypertForwardableEventEntry[]

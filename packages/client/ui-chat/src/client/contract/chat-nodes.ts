@@ -3,6 +3,7 @@ import type {
   ConversationLocation, ConversationViewNode, ModelRetryNode, RunningToolCall,
   ToolCallBlock,
 } from '@anotherharness/ah-client-ui-conversation/client'
+import type { LlmFallbackEventData } from '@anotherharness/ah-llm-fallback/types'
 
 /** Final Chat render unit produced by a Chat business Definition. */
 export interface ChatConversationViewNode extends ConversationViewNode {
@@ -57,6 +58,18 @@ export interface ManualCompactionChatData {
 export interface RetryChatData {
   readonly attempts: readonly ModelRetryNode[]
   readonly current: ModelRetryNode
+}
+
+/** One durable `llm/fallback` decision with its session event position. */
+export type ModelFallbackEvent = LlmFallbackEventData & {
+  readonly seq: number
+  readonly time: number
+}
+
+/** One fallback episode's decisions within one step, rendered as a single row. */
+export interface ModelFallbackChatData {
+  readonly events: readonly ModelFallbackEvent[]
+  readonly current: ModelFallbackEvent
 }
 
 /** One provider/model route that contributed a billed request attempt. */

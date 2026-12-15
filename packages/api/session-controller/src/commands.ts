@@ -255,6 +255,7 @@ export class SessionCommandController {
     }
     if (!removed) throw new RemoteError('session/not-found', `session "${sessionId}" not found`, { sessionId })
     await this.ctx.get('sessionProjectionCache')?.forget(sessionId)
+    this.ctx.emit('api-session/deleted', sessionId)
     return { deleted: true }
   }
 

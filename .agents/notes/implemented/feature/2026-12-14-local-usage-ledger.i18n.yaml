@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-12-14-local-usage-ledger.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-12-14-local-usage-ledger.md
+/agent-note-local-usage-ledger-as-a-host-only-projection-unit:
+  en: d140b9a9bfc6ae3d
+  zh: 8da976b11f88f98a
+/agent-note-local-usage-ledger-as-a-host-only-projection-unit/problem:
+  en: b190e7c7f1e7c3d5
+  zh: aa5677b252fb379e
+/agent-note-local-usage-ledger-as-a-host-only-projection-unit/decision:
+  en: 63dd1c63676c9221
+  zh: 9f245781df8b07bd
+/agent-note-local-usage-ledger-as-a-host-only-projection-unit/alternatives-considered:
+  en: a925db5afd5c80ce
+  zh: cec6b70cc647dfe8
+/agent-note-local-usage-ledger-as-a-host-only-projection-unit/consequences:
+  en: 9878770d54338296
+  zh: 9a567c9f14b12c7d
+/agent-note-local-usage-ledger-as-a-host-only-projection-unit/testing:
+  en: 5bd8280ec97e137d
+  zh: aa73b4bf97c1de07

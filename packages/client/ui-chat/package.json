@@ -78,6 +78,7 @@
     "@anotherharness/ah-commands": "workspace:*",
     "@anotherharness/ah-compaction": "workspace:*",
     "@anotherharness/ah-llm": "workspace:*",
+    "@anotherharness/ah-llm-fallback": "workspace:*",
     "@anotherharness/ah-llm-retry": "workspace:*",
     "@anotherharness/ah-session": "workspace:*",
     "@anotherharness/ah-session-stats": "workspace:*",

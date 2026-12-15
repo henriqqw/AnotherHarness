@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { StreamChunk, TokenUsage } from '@anotherharness/ah-llm'
 import type { SessionEvent } from '@anotherharness/ah-session'
-import { deriveTurnTokenUsage } from '../src/turn-usage.ts'
+import { deriveTurnTokenUsage, normalizeAttemptUsage } from '../src/turn-usage.ts'
 
 function event(seq: number, type: string, data: unknown): SessionEvent {
   return { seq, time: seq, type, data } as unknown as SessionEvent
@@ -414,5 +414,19 @@ describe('deriveTurnTokenUsage', () => {
   it('requires the complete turn window', () => {
     expect(deriveTurnTokenUsage(completeAttempt(message(3, usage())).slice(1))).toBeUndefined()
     expect(deriveTurnTokenUsage(completeAttempt(message(3, usage())).slice(0, -1))).toBeUndefined()
+  })
+})
+
+describe('normalizeAttemptUsage', () => {
+  it('returns the validated counts of one sample without a route', () => {
+    expect(normalizeAttemptUsage(usage())).toEqual({
+      inputTokens: 100, outputTokens: 20, totalTokens: 170, cacheReadTokens: 50,
+    })
+  })
+
+  it('rejects a sample it cannot trust', () => {
+    expect(normalizeAttemptUsage(usage({ outputTokens: -1 }))).toBeUndefined()
+    expect(normalizeAttemptUsage(usage({ totalTokens: undefined }))).toBeUndefined()
+    expect(normalizeAttemptUsage(usage({ reasoningTokens: 21 }))).toBeUndefined()
   })
 })

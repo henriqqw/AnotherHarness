@@ -14,9 +14,9 @@ import type {} from '@anotherharness/ah-session-stats/client'
 import type { TokenUsageProjection } from '@anotherharness/ah-token-meter/client'
 import type { ChatViewSlotProps, PerformanceUsageInjected } from '../contract/slots.ts'
 import type { ChatSnapshot } from '../contract/snapshot.ts'
-import { formatTokensPerSecond } from './message-chrome.ts'
 import { assistantStepReading } from '../contract/turn-metrics.ts'
-import { formatCacheHitPercent, formatExactTokens, formatTokens } from './token-format.ts'
+import { formatCacheHitPercent, tokensPerSecondText } from '@anotherharness/ah-client-ui-primitives'
+import { formatExactTokens, formatTokens } from './token-format.ts'
 import { MEASURE_STYLE, useStatDialog } from './stat-dialog.ts'
 import css from './StatsPills.module.css'
 import dialogCss from './stat-dialog.module.css'
@@ -165,7 +165,7 @@ function useSessionStats(useChat: StatPillProps['useChat'], useProjection: UsePr
 
 function decodeSpeed(stats: WindowStats, t: Translate): string {
   return t('message.tokensPerSecond', {
-    tps: formatTokensPerSecond(stats.decodeTokens / (stats.decodeMs / 1_000)),
+    tps: tokensPerSecondText(stats.decodeTokens / (stats.decodeMs / 1_000)),
   })
 }
 

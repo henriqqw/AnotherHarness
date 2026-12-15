@@ -42,6 +42,7 @@ export const KNOWN_SESSION_EVENT_TYPES: ReadonlySet<string> = new Set([
   'hook/invoked',
   'hook/result',
   'image/offload',
+  'llm/fallback',
   'llm/limit-resume-cancelled',
   'llm/limit-resume-scheduled',
   'llm/retry',

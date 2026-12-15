@@ -1,0 +1,70 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/llm/llm-fallback/README.md
+/:
+  en: 256219a01e245f39
+  zh: 5d12573d84865e8f
+/anotherharness-ah-llm-fallback:
+  en: ec7a786f54abf2df
+  zh: d6976ec965c87784
+/anotherharness-ah-llm-fallback/summary:
+  en: 82e91ea44a52645a
+  zh: 743ae9b5b763458f
+/anotherharness-ah-llm-fallback/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/anotherharness-ah-llm-fallback/use-this-package:
+  en: 7de9253945591722
+  zh: 63474af367208f49
+/anotherharness-ah-llm-fallback/use-this-package/when-to-choose-it:
+  en: a438b271c29be17e
+  zh: d9992cc4b590ed04
+/anotherharness-ah-llm-fallback/use-this-package/minimal-configuration:
+  en: 4a8f78db772edb81
+  zh: 74b04756048ab9d9
+/anotherharness-ah-llm-fallback/use-this-package/what-you-can-observe:
+  en: eb42cb01b5c79162
+  zh: 353393ea321ce48d
+/anotherharness-ah-llm-fallback/use-this-package/failures-and-recovery:
+  en: 47850a2b8a204ccd
+  zh: 728dbd572701f4e7
+/anotherharness-ah-llm-fallback/understand-the-implementation:
+  en: 42b15ac6321706aa
+  zh: 4ed0861911abaf5d
+/anotherharness-ah-llm-fallback/understand-the-implementation/design-philosophy:
+  en: 2ba592e30164448a
+  zh: a4a433d5120ba58c
+/anotherharness-ah-llm-fallback/understand-the-implementation/source-map:
+  en: 9344de883732c555
+  zh: d95cf4f68a58a10c
+/anotherharness-ah-llm-fallback/understand-the-implementation/listener-placement:
+  en: abb10b5b12aeca9f
+  zh: f66c2c2084566d89
+/anotherharness-ah-llm-fallback/understand-the-implementation/cooldowns:
+  en: be128a1655b8edea
+  zh: 93b526d705e4c19e
+/anotherharness-ah-llm-fallback/further-exploration:
+  en: e8ceee0504d9b7a4
+  zh: cfa777051c02de2a
+/anotherharness-ah-llm-fallback/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/anotherharness-ah-llm-fallback/model-experience/route-changes:
+  en: 06f1f83f9806e2ad
+  zh: 437917d56cc21b24
+/anotherharness-ah-llm-fallback/model-experience/route-changes/what-the-model-sees:
+  en: f1222fba6e0dcbdd
+  zh: 7c97b55baa468c8b
+/anotherharness-ah-llm-fallback/model-experience/route-changes/token-effect:
+  en: 03c7198fd186644d
+  zh: 5e056eebca2cde07
+/anotherharness-ah-llm-fallback/model-experience/route-changes/kv-cache-effect:
+  en: f8b7e305a91cb5a9
+  zh: 7361a025c430d890
+/anotherharness-ah-llm-fallback/known-limitations-and-deferred-work:
+  en: 8ad1b50e9350f017
+  zh: 6e60ae818e3d678b
+/anotherharness-ah-llm-fallback/known-limitations-and-deferred-work/dev-note:
+  en: e8a31cffa2b2ca3e
+  zh: 154c7573a5052f27
