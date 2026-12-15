@@ -17,6 +17,14 @@ import SkillCatalog, { type SkillCatalogService, type SkillSourceId } from '../s
 
 export { MemoryMediaPool }
 
+/**
+ * Case budget for a suite whose cases build and clone real Git repositories, so process creation
+ * bounds them rather than their assertions. It matches AH_COVERAGE_TEST_TIMEOUT_MS, which the
+ * coverage lanes pass as --testTimeout: a describe value overrides that flag rather than yielding
+ * to it, so a smaller one would lower what the lane grants.
+ */
+export const GIT_SUITE_TIMEOUT_MS = 90_000
+
 /** A fresh real directory removed after the test. */
 export function scratch(prefix: string): string {
   const dir = realpathSync(mkdtempSync(join(tmpdir(), prefix)))

@@ -1,9 +1,11 @@
 import { existsSync, mkdirSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import { catalogHarness, commitAll, failure, git, gitRepo, installFrom, scratch, skillText, sourceId, writeTree } from './harness.ts'
+import {
+  catalogHarness, commitAll, failure, git, GIT_SUITE_TIMEOUT_MS, gitRepo, installFrom, scratch, skillText, sourceId, writeTree,
+} from './harness.ts'
 
-describe('skill catalog refresh', () => {
+describe('skill catalog refresh', { timeout: GIT_SUITE_TIMEOUT_MS }, () => {
   it('AC-3: a refreshed source lists valid bundles with metadata, the cloned commit, and invalid bundles with their reasons', async () => {
     const repo = gitRepo({
       'skills/alpha/SKILL.md': skillText('alpha', 'Alpha skill.'),

@@ -13,7 +13,9 @@ import * as StorageJson from '@anotherharness/ah-storage-json'
 import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
 import SkillCatalog, { gitTransport, isGitRef, newSourceId, sourceRejection, type SkillSourceRequest } from '../src/index.ts'
 import { sourceConfigs } from '../src/source.ts'
-import { catalogHarness, failure, gitRepo, installFrom, scratch, skillText, sourceId, writeTree } from './harness.ts'
+import {
+  catalogHarness, failure, GIT_SUITE_TIMEOUT_MS, gitRepo, installFrom, scratch, skillText, sourceId, writeTree,
+} from './harness.ts'
 
 /** Boot a profile whose bundle mounts the catalog with Settings, storage, and the local subprocess runtime. */
 async function profile() {
@@ -53,7 +55,7 @@ async function profile() {
 
 const patchText = (path: string): string => existsSync(path) ? readFileSync(path, 'utf8') : ''
 
-describe('skill catalog sources', () => {
+describe('skill catalog sources', { timeout: GIT_SUITE_TIMEOUT_MS }, () => {
   it('AC-1: Add source saves an accepted entry in the profile patch without contacting the network and refuses the rest unchanged', async () => {
     const { home, patchPath, start } = await profile()
     let ctx: Awaited<ReturnType<typeof boot>> | undefined

@@ -4,7 +4,9 @@ import { describe, expect, it, vi, type MockInstance } from 'vitest'
 import type { Context } from '@anotherharness/cordis'
 import type { SubprocessHandle, SubprocessSpawnSpec } from '@anotherharness/ah-subprocess'
 import { GIT_ENV, hardeningArgs } from '../src/index.ts'
-import { catalogHarness, failure, gitRepo, installFrom, scratch, skillText, sourceId, writeTree } from './harness.ts'
+import {
+  catalogHarness, failure, GIT_SUITE_TIMEOUT_MS, gitRepo, installFrom, scratch, skillText, sourceId, writeTree,
+} from './harness.ts'
 
 interface Spies {
   spawn?: MockInstance<Context['subprocess']['spawn']>
@@ -29,7 +31,7 @@ function hangingHandle(spec: SubprocessSpawnSpec): SubprocessHandle {
   }
 }
 
-describe('skill catalog Git boundary', () => {
+describe('skill catalog Git boundary', { timeout: GIT_SUITE_TIMEOUT_MS }, () => {
   it('AC-2: start, listing, review, install, view, enable, disable, remove, and a local Refresh spawn no subprocess', async () => {
     const repo = gitRepo({ 'x/SKILL.md': skillText('remote-skill') })
     const folder = scratch('ah-skill-catalog-local-')

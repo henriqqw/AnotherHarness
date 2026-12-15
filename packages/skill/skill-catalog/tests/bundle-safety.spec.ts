@@ -3,10 +3,11 @@ import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 import { isBundlePath, treeHashOf } from '../src/index.ts'
 import {
-  catalogHarness, failure, git, gitRepo, installFrom, MemoryMediaPool, scratch, seedLedger, skillText, sourceId, writeTree,
+  catalogHarness, failure, git, GIT_SUITE_TIMEOUT_MS, gitRepo, installFrom, MemoryMediaPool, scratch, seedLedger, skillText, sourceId,
+  writeTree,
 } from './harness.ts'
 
-describe('skill catalog bundle safety', () => {
+describe('skill catalog bundle safety', { timeout: GIT_SUITE_TIMEOUT_MS }, () => {
   it('AC-11: Git link and submodule entries make their bundles invalid, and preview and install refuse them', async () => {
     const repo = gitRepo({ 'linky/SKILL.md': skillText('linky'), 'subby/SKILL.md': skillText('subby'), 'fine/SKILL.md': skillText('fine') })
     const blob = git(repo.dir, 'hash-object', '-w', join('fine', 'SKILL.md')).trim()

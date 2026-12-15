@@ -3,11 +3,13 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { treeHashOf } from '../src/index.ts'
-import { catalogHarness, commitAll, failure, git, gitRepo, scratch, skillText, sourceId, writeTree } from './harness.ts'
+import {
+  catalogHarness, commitAll, failure, git, GIT_SUITE_TIMEOUT_MS, gitRepo, scratch, skillText, sourceId, writeTree,
+} from './harness.ts'
 
 const sha = (data: string | Buffer): string => createHash('sha256').update(data).digest('hex')
 
-describe('skill catalog install', () => {
+describe('skill catalog install', { timeout: GIT_SUITE_TIMEOUT_MS }, () => {
   it('AC-4: the review lists every file with size and SHA-256, flags scripts, opens text, and installs nothing before confirmation', async () => {
     const repo = gitRepo({
       'skills/review-pr/SKILL.md': skillText('review-pr', 'Review a pull request.'),
