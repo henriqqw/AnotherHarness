@@ -2841,7 +2841,7 @@ export type JsonlCompression = 'zstd' | 'none'
 ## `@anotherharness/ah-session-projection-cache`
 
 - `inject`: `storageDomain` · `sessionProjections` · `sessions`
-- `source`: [`packages/session/session-projection-cache/src/index.ts:75`](../packages/session/session-projection-cache/src/index.ts)
+- `source`: [`packages/session/session-projection-cache/src/index.ts:76`](../packages/session/session-projection-cache/src/index.ts)
 
 ```ts config-catalog
 /**
@@ -3038,6 +3038,25 @@ export interface Config extends SessionTitleLlmConfig {
 }
 ```
 <!-- END GENERATED config-catalog:@anotherharness/ah-session-title-first-prompt-llm -->
+
+<!-- BEGIN GENERATED config-catalog:@anotherharness/ah-session-usage -->
+<a id="anotherharnessah-session-usage"></a>
+
+## `@anotherharness/ah-session-usage`
+
+- `inject`: `sessionProjections` · `sessionProjectionCache` · `sessionQuery` · `sessions`
+- `source`: [`packages/session/session-usage/src/index.ts:31`](../packages/session/session-usage/src/index.ts)
+
+```ts config-catalog
+/** Plugin config. */
+export interface Config {
+  /** Stored Sessions read at once while indexing. */
+  backfillConcurrency: number
+  /** Heatmap length in local days; a multiple of 7. */
+  heatmapDays: number
+}
+```
+<!-- END GENERATED config-catalog:@anotherharness/ah-session-usage -->
 
 <!-- BEGIN GENERATED config-catalog:@anotherharness/ah-shell-env -->
 <a id="anotherharnessah-shell-env"></a>
@@ -4645,6 +4664,7 @@ export interface Config {
 | `@anotherharness/ah-client-ui-settings-session-log` | — | [`packages/client/ui-settings-session-log/src/index.ts`](../packages/client/ui-settings-session-log/src/index.ts) |
 | `@anotherharness/ah-client-ui-settings-shell` | — | [`packages/client/ui-settings-shell/src/index.ts`](../packages/client/ui-settings-shell/src/index.ts) |
 | `@anotherharness/ah-client-ui-settings-subagent` | — | [`packages/client/ui-settings-subagent/src/index.ts`](../packages/client/ui-settings-subagent/src/index.ts) |
+| `@anotherharness/ah-client-ui-settings-usage` | — | [`packages/client/ui-settings-usage/src/index.ts`](../packages/client/ui-settings-usage/src/index.ts) |
 | `@anotherharness/ah-client-ui-settings-web-search` | — | [`packages/client/ui-settings-web-search/src/index.ts`](../packages/client/ui-settings-web-search/src/index.ts) |
 | `@anotherharness/ah-client-ui-shortcuts` | — | [`packages/client/ui-shortcuts/src/index.ts`](../packages/client/ui-shortcuts/src/index.ts) |
 | `@anotherharness/ah-client-ui-sidebar` | — | [`packages/client/ui-sidebar/src/index.ts`](../packages/client/ui-sidebar/src/index.ts) |

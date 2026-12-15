@@ -427,6 +427,10 @@
     - id: ui-settings-web-search
       name: '@anotherharness/ah-client-ui-settings-web-search'
 
+    # Settings → Usage: local token totals over the Host usage Remote.
+    - id: ui-settings-usage
+      name: '@anotherharness/ah-client-ui-settings-usage'
+
     # Plan control: the composer plan seat over the plan projection + /plan channel.
     - id: ui-plan
       name: '@anotherharness/ah-client-ui-plan'

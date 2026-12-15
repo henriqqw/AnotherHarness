@@ -2684,6 +2684,9 @@ importers:
       '@anotherharness/ah-client-ui-settings-subagent':
         specifier: workspace:*
         version: link:../../client/ui-settings-subagent
+      '@anotherharness/ah-client-ui-settings-usage':
+        specifier: workspace:*
+        version: link:../../client/ui-settings-usage
       '@anotherharness/ah-client-ui-settings-web-search':
         specifier: workspace:*
         version: link:../../client/ui-settings-web-search
@@ -5453,6 +5456,48 @@ importers:
       '@anotherharness/ah-client-ui-slots':
         specifier: workspace:*
         version: link:../ui-slots
+      '@anotherharness/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@types/react':
+        specifier: ~18.3.1
+        version: 18.3.31
+      react:
+        specifier: ^18.2.0
+        version: 18.3.1
+
+  packages/client/ui-settings-usage:
+    devDependencies:
+      '@anotherharness/ah-api-remotes':
+        specifier: workspace:*
+        version: link:../../api/remotes
+      '@anotherharness/ah-client-connection':
+        specifier: workspace:*
+        version: link:../connection
+      '@anotherharness/ah-client-locale':
+        specifier: workspace:*
+        version: link:../locale
+      '@anotherharness/ah-client-store':
+        specifier: workspace:*
+        version: link:../store
+      '@anotherharness/ah-client-test-runtime':
+        specifier: workspace:*
+        version: link:../../test-support/client-runtime
+      '@anotherharness/ah-client-ui-primitives':
+        specifier: workspace:*
+        version: link:../ui-primitives
+      '@anotherharness/ah-client-ui-renderer':
+        specifier: workspace:*
+        version: link:../ui-renderer
+      '@anotherharness/ah-client-ui-settings':
+        specifier: workspace:*
+        version: link:../ui-settings
+      '@anotherharness/ah-client-ui-slots':
+        specifier: workspace:*
+        version: link:../ui-slots
+      '@anotherharness/ah-session-usage':
+        specifier: workspace:*
+        version: link:../../session/session-usage
       '@anotherharness/cordis':
         specifier: workspace:~
         version: link:../../../vendor/cordis

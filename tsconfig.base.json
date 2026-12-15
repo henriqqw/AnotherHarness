@@ -289,6 +289,7 @@
       "@anotherharness/ah-client-ui-settings-plugins": ["./packages/client/ui-settings-plugins/src"],
       "@anotherharness/ah-client-ui-settings-shell": ["./packages/client/ui-settings-shell/src"],
       "@anotherharness/ah-client-ui-settings-agent-loop": ["./packages/client/ui-settings-agent-loop/src"],
+      "@anotherharness/ah-client-ui-settings-usage": ["./packages/client/ui-settings-usage/src"],
       "@anotherharness/ah-client-ui-settings-session-log": ["./packages/client/ui-settings-session-log/src"],
       "@anotherharness/ah-client-ui-settings-subagent": ["./packages/client/ui-settings-subagent/src"],
       "@anotherharness/ah-client-ui-settings-web-search": ["./packages/client/ui-settings-web-search/src"],

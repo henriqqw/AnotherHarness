@@ -104,6 +104,7 @@
     "@anotherharness/ah-client-ui-settings-plugins": "workspace:*",
     "@anotherharness/ah-client-ui-settings-shell": "workspace:*",
     "@anotherharness/ah-client-ui-settings-agent-loop": "workspace:*",
+    "@anotherharness/ah-client-ui-settings-usage": "workspace:*",
     "@anotherharness/ah-client-ui-settings-subagent": "workspace:*",
     "@anotherharness/ah-client-ui-settings-web-search": "workspace:*",
     "@anotherharness/ah-client-ui-sidebar": "workspace:*",
