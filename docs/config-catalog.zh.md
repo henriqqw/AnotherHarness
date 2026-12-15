@@ -4452,6 +4452,50 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@anotherharness/ah-web-search-perplexity -->
 
+<!-- BEGIN GENERATED config-catalog:@anotherharness/ah-web-search-searxng -->
+<a id="anotherharnessah-web-search-searxng"></a>
+
+## `@anotherharness/ah-web-search-searxng`
+
+- `inject`: `web`
+- `source`: [`packages/web/web-search-searxng/src/index.ts:50`](../packages/web/web-search-searxng/src/index.ts)
+
+```ts config-catalog
+/** Plugin config (all optional — defaults work with the bundled docker-compose). */
+export interface Config {
+  /**
+   * SearXNG instance base URL.
+   * Falls back to `$SEARXNG_BASE_URL` env var, then `http://127.0.0.1:8888`.
+   */
+  baseURL?: string
+  /**
+   * Comma-separated SearXNG categories.
+   * Falls back to `$SEARXNG_CATEGORIES` env var, then `general`.
+   * Use `general,it,science` for broader technical coverage.
+   */
+  categories?: string
+  /**
+   * SearXNG language. Falls back to `$SEARXNG_LANGUAGE` env var, then `all`.
+   * Example: `en`, `pt`, `all`.
+   */
+  language?: string
+  /**
+   * Default result count when a request carries no `maxResults`.
+   * Omitted = no default (SearXNG returns however many engines produce).
+   */
+  numResults?: number
+  /**
+   * `user-agent` header sent on every search. Defaults to the generic
+   * `Mozilla/5.0 (compatible)`, which names neither the product nor its
+   * version; set it when a proxy or SearXNG limiter in front of the instance
+   * filters on the header. A value that is not a valid HTTP header value
+   * fails plugin load.
+   */
+  userAgent?: string
+}
+```
+<!-- END GENERATED config-catalog:@anotherharness/ah-web-search-searxng -->
+
 <!-- BEGIN GENERATED config-catalog:@anotherharness/ah-webhook-github -->
 <a id="anotherharnessah-webhook-github"></a>
 

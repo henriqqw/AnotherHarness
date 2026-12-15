@@ -33,7 +33,7 @@ kind: "package-reference"
 
 ### 最小配置
 
-加载服务并让唯一挂载的后端自动选择，或用 `searchProvider`／`fetchProvider` 固定提供方 id。环境变量 `$AH_WEB_SEARCH_PROVIDER` 与 `$AH_WEB_FETCH_PROVIDER` 提供相同字段，不是另一条优先级链。
+加载服务并让唯一挂载的后端自动选择，或用 `searchProvider`／`fetchProvider` 固定提供方 id。字段未设置时，服务改读 `$AH_WEB_SEARCH_PROVIDER` 或 `$AH_WEB_FETCH_PROVIDER`；已配置的值优先。[base 组合包](../../bundle/base/README.zh.md#web-search-provider)自己用 `$AH_WEB_SEARCH_PROVIDER` 设置 `searchProvider`，因此该变量会在每个基于 base 的 profile 中选择搜索提供方。
 
 ```yaml
 - name: '@anotherharness/ah-web'

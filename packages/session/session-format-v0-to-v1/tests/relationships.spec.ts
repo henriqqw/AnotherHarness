@@ -650,6 +650,8 @@ describe('released v1 whole-artifact relationships', () => {
     }
     const prefix = [{ type: 'turn/start', seq: 0, time: 1, data: { turn: 1 } }, direct]
     expect(decode([...prefix, request]).events).toHaveLength(3)
+    const historical = { ...request, data: { ...request.data, messages: [{ ...request.data.messages[0]!, source: { kind: 'plugin', plugin: 'dsh-session-title-llm' } }] } }
+    expect(decode([...prefix, historical]).events).toHaveLength(3)
     const mixedHuman = {
       type: 'user/message', seq: 1, time: 2, surfaceOp: 'append',
       data: {

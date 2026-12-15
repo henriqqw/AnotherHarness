@@ -12,6 +12,8 @@ const RELATIONSHIP_TYPES = new Set([
   'llm/retry', 'llm/retry-started', 'session/title', 'session/title-llm-request', 'command/run',
   'command/done', 'compaction/start', 'compaction/summary', 'compaction/end', 'compaction/prune', 'session/end-seed',
 ])
+/** The title model's producer kind, and the kind V4 logs recorded before that producer was renamed. */
+const TITLE_REQUEST_SOURCE_KINDS: ReadonlySet<SessionFormatJsonValue | undefined> = new Set(['ah-session-title-llm', 'dsh-session-title-llm'])
 
 function record(value: SessionFormatJsonValue | undefined, subject: string): SessionFormatJsonObject {
   if (!isSessionFormatJsonObject(value)) throw new SessionFormatError(`${subject} requires an object`)
@@ -368,7 +370,7 @@ function titleSources(
   const content = array(message['content'], 'title content')
   const block = content[0]
   if (references.length === 0 || messages.length !== 1 || message['role'] !== 'user'
-    || record(message['source'], 'title source')['kind'] !== 'ah-session-title-llm'
+    || !TITLE_REQUEST_SOURCE_KINDS.has(record(message['source'], 'title source')['kind'])
     || content.length !== 1 || !isSessionFormatJsonObject(block) || block['type'] !== 'text') {
     throw new SessionFormatError('session/title-llm-request messages do not represent messageSeqs')
   }
