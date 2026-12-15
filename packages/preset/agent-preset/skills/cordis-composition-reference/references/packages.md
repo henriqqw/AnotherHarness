@@ -80,6 +80,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@anotherharness/ah-client-ui-input-trigger` | no | Input trigger pipeline: '/' and '@' detection, candidate menu, pick routing to registered sources |
 | `@anotherharness/ah-client-ui-jobs` | no | Session-header background-job list with on-demand streaming record panels |
 | `@anotherharness/ah-client-ui-layout` | no | Shell plugin: three-column AppFrame with drag handles, ctx.layout viewing-state service (navigation + panels) |
+| `@anotherharness/ah-client-ui-llm-limits` | no | Model-limit controls of the ah web client: the resume-at-reset mode on the Models page and the resume action on a failed turn |
 | `@anotherharness/ah-client-ui-message-feedback` | no | The Web feedback surface: per-message Like/Dislike in the assistant-message action strip and the feedback dialog behind both ratings and /feedback, backed by the messageFeedback and sessionFeedback Host Remotes |
 | `@anotherharness/ah-client-ui-model-selection` | no | Model selection over the shared model catalog, Session projection, and session.selectModel |
 | `@anotherharness/ah-client-ui-open-in-app` | no | Web "Open In..." controls: the Session-header split button opening the workspace directory in an installed application, and the document preview's default-application controls for one file |
@@ -294,6 +295,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@anotherharness/ah-llm-deepseek-account` | yes | DeepSeek account provider authentication and discovery |
 | `@anotherharness/ah-llm-deepseek-api-key` | yes | DeepSeek api-key provider authentication and discovery |
 | `@anotherharness/ah-llm-fallback` | yes | User-configured model fallback across exact provider/model routes for the AnotherHarness |
+| `@anotherharness/ah-llm-limit-resume` | yes | Resume a conversation at the provider-reported reset time after a rate-limit or quota failure, through the Host schedule |
 | `@anotherharness/ah-llm-pi-ai` | yes | pi-ai-backed DeepSeek adapter for the AnotherHarness LLM seam (design-verification twin of ah-llm-deepseek) |
 | `@anotherharness/ah-llm-retry` | yes | Provider-routed LLM request retry policy for the AnotherHarness |
 | `@anotherharness/ah-llm-vision-bridge` | yes | Image descriptions from an image-capable model route for text-only models |

@@ -159,6 +159,25 @@ export function displayFailure(failure: unknown): DisplayFailure {
   }
 }
 
+/** Failure codes whose provider-reported delay names a limit reset time. */
+const LIMIT_RESET_CODES: ReadonlySet<string> = new Set(['RATE_LIMIT', 'QUOTA', 'ACCOUNT_QUOTA'])
+
+/**
+ * Reset time of a provider limit recorded on a terminal turn failure.
+ * @param time - Unix epoch ms of the turn/end event.
+ * @param failure - failure read from the Session log.
+ * @returns `time` plus the provider-requested delay for a `RATE_LIMIT`, `QUOTA`, or
+ *   `ACCOUNT_QUOTA` failure whose delay is a positive finite number, otherwise undefined.
+ */
+export function limitResetAt(
+  time: number,
+  failure: { readonly code?: unknown; readonly providerRetryAfterMs?: unknown },
+): number | undefined {
+  const delay = failure.providerRetryAfterMs
+  if (typeof failure.code !== 'string' || !LIMIT_RESET_CODES.has(failure.code)) return undefined
+  return typeof delay === 'number' && Number.isFinite(delay) && delay > 0 ? time + delay : undefined
+}
+
 /**
  * Whether a stream chunk carries visible model output for Chat timing.
  * @param chunk - Stream chunk to inspect.

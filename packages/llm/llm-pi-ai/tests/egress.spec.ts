@@ -36,6 +36,7 @@ import { Context } from '@anotherharness/cordis'
 import LlmRuntime from '@anotherharness/ah-llm'
 import * as LlmPiAi from '../src/index.ts'
 import { discoverModels } from '../src/discovery.ts'
+import { OBSERVED_FETCH_APIS } from '../src/response-facts.ts'
 
 /** Drive the shipping adapter's provider stream at an unresolvable endpoint. */
 async function streamOnce(): Promise<void> {
@@ -53,6 +54,30 @@ async function streamOnce(): Promise<void> {
     vi.unstubAllEnvs()
   }
 }
+/** Drive an Anthropic Messages route, whose requests go through the observing fetch, at an unresolvable endpoint. */
+async function observedStreamOnce(): Promise<void> {
+  vi.stubEnv('PI_TEST_KEY', 'probe-key')
+  try {
+    const ctx = new Context()
+    await ctx.plugin(LlmRuntime)
+    await ctx.plugin(LlmPiAi, {
+      providers: {
+        'observed-gateway': {
+          apiKeyEnv: 'PI_TEST_KEY',
+          api: 'anthropic-messages',
+          baseURL: 'http://pi-observed-probe.invalid',
+          models: [{ id: 'probe-model', contextWindow: 8192, maxTokens: 256 }],
+        },
+      },
+    })
+    for await (const _chunk of ctx.llm.stream({ provider: 'observed-gateway', model: 'probe-model', messages: [] })) {
+      // The endpoint never answers; the proxy record is the assertion.
+    }
+  } finally {
+    vi.unstubAllEnvs()
+  }
+}
+
 describe('pi-ai discovery egress', () => {
   it('goes through the proxy', async () => {
     const observed = await observe(() => discoverModels({ baseURL: 'http://pi-probe.invalid/v1', api: 'openai-completions', apiKey: 'probe' }))
@@ -64,5 +89,13 @@ describe('pi-ai provider stream egress', () => {
   it('sends the inference request through the proxy', async () => {
     const observed = await observe(streamOnce)
     expect(observed.join('|')).toContain('pi-stream-probe.invalid')
+  })
+})
+
+describe('pi-ai observing fetch egress', () => {
+  it('AC-6: sends a request made through the observing fetch through the installed proxy', async () => {
+    expect(OBSERVED_FETCH_APIS.has('anthropic-messages')).toBe(true)
+    const observed = await observe(observedStreamOnce)
+    expect(observed.join('|')).toContain('pi-observed-probe.invalid')
   })
 })

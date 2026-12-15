@@ -1364,6 +1364,9 @@ importers:
       '@anotherharness/ah-llm':
         specifier: workspace:*
         version: link:../../llm/llm
+      '@anotherharness/ah-llm-limit-resume':
+        specifier: workspace:*
+        version: link:../../llm/llm-limit-resume
       '@anotherharness/ah-message-feedback':
         specifier: workspace:*
         version: link:../../feedback/message-feedback
@@ -2630,6 +2633,9 @@ importers:
       '@anotherharness/ah-client-ui-layout':
         specifier: workspace:*
         version: link:../../client/ui-layout
+      '@anotherharness/ah-client-ui-llm-limits':
+        specifier: workspace:*
+        version: link:../../client/ui-llm-limits
       '@anotherharness/ah-client-ui-message-feedback':
         specifier: workspace:*
         version: link:../../client/ui-message-feedback
@@ -2789,6 +2795,9 @@ importers:
       '@anotherharness/ah-launch-environment':
         specifier: workspace:*
         version: link:../../util/launch-environment
+      '@anotherharness/ah-llm-limit-resume':
+        specifier: workspace:*
+        version: link:../../llm/llm-limit-resume
       '@anotherharness/ah-mcp-client':
         specifier: workspace:*
         version: link:../../mcp/mcp-client
@@ -4287,6 +4296,69 @@ importers:
       react:
         specifier: ^18.2.0
         version: 18.3.1
+
+  packages/client/ui-llm-limits:
+    devDependencies:
+      '@anotherharness/ah-api-remotes':
+        specifier: workspace:*
+        version: link:../../api/remotes
+      '@anotherharness/ah-api-session-controller':
+        specifier: workspace:*
+        version: link:../../api/session-controller
+      '@anotherharness/ah-client-locale':
+        specifier: workspace:*
+        version: link:../locale
+      '@anotherharness/ah-client-store':
+        specifier: workspace:*
+        version: link:../store
+      '@anotherharness/ah-client-test-runtime':
+        specifier: workspace:*
+        version: link:../../test-support/client-runtime
+      '@anotherharness/ah-client-ui-chat':
+        specifier: workspace:*
+        version: link:../ui-chat
+      '@anotherharness/ah-client-ui-conversation':
+        specifier: workspace:*
+        version: link:../ui-conversation
+      '@anotherharness/ah-client-ui-primitives':
+        specifier: workspace:*
+        version: link:../ui-primitives
+      '@anotherharness/ah-client-ui-renderer':
+        specifier: workspace:*
+        version: link:../ui-renderer
+      '@anotherharness/ah-client-ui-session':
+        specifier: workspace:*
+        version: link:../ui-session
+      '@anotherharness/ah-client-ui-settings':
+        specifier: workspace:*
+        version: link:../ui-settings
+      '@anotherharness/ah-client-ui-settings-models':
+        specifier: workspace:*
+        version: link:../ui-settings-models
+      '@anotherharness/ah-client-ui-slots':
+        specifier: workspace:*
+        version: link:../ui-slots
+      '@anotherharness/ah-llm-limit-resume':
+        specifier: workspace:*
+        version: link:../../llm/llm-limit-resume
+      '@anotherharness/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@testing-library/react':
+        specifier: ^16.3.3
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@types/react':
+        specifier: ~18.3.1
+        version: 18.3.31
+      '@types/react-dom':
+        specifier: ~18.3.0
+        version: 18.3.7(@types/react@18.3.31)
+      react:
+        specifier: ^18.2.0
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.2.0
+        version: 18.3.1(react@18.3.1)
 
   packages/client/ui-message-feedback:
     devDependencies:
@@ -11051,6 +11123,82 @@ importers:
         specifier: ^4.3.2
         version: 4.3.2
 
+  packages/llm/llm-limit-resume:
+    dependencies:
+      '@anotherharness/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+      zod:
+        specifier: ^4.4.3
+        version: 4.4.3
+    devDependencies:
+      '@anotherharness/ah-agent':
+        specifier: workspace:*
+        version: link:../../core/agent
+      '@anotherharness/ah-agent-loop':
+        specifier: workspace:*
+        version: link:../../core/agent-loop
+      '@anotherharness/ah-agent-loop-testkit':
+        specifier: workspace:*
+        version: link:../../test-support/agent-loop-testkit
+      '@anotherharness/ah-api-session-controller':
+        specifier: workspace:*
+        version: link:../../api/session-controller
+      '@anotherharness/ah-brand':
+        specifier: workspace:*
+        version: link:../../util/brand
+      '@anotherharness/ah-llm':
+        specifier: workspace:*
+        version: link:../llm
+      '@anotherharness/ah-schedule':
+        specifier: workspace:*
+        version: link:../../schedule/schedule
+      '@anotherharness/ah-session':
+        specifier: workspace:*
+        version: link:../../core/session
+      '@anotherharness/ah-session-persistence':
+        specifier: workspace:*
+        version: link:../../session/session-persistence
+      '@anotherharness/ah-session-persistence-jsonl':
+        specifier: workspace:*
+        version: link:../../session/session-persistence-jsonl
+      '@anotherharness/ah-session-projection':
+        specifier: workspace:*
+        version: link:../../session/session-projection
+      '@anotherharness/ah-settings':
+        specifier: workspace:*
+        version: link:../../settings/settings
+      '@anotherharness/ah-storage':
+        specifier: workspace:*
+        version: link:../../storage/storage
+      '@anotherharness/ah-storage-domain':
+        specifier: workspace:*
+        version: link:../../storage/storage-domain
+      '@anotherharness/ah-storage-json':
+        specifier: workspace:*
+        version: link:../../storage/storage-json
+      '@anotherharness/ah-subagent':
+        specifier: workspace:*
+        version: link:../../subagent/subagent
+      '@anotherharness/ah-system-prompt':
+        specifier: workspace:*
+        version: link:../../core/system-prompt
+      '@anotherharness/ah-tools':
+        specifier: workspace:*
+        version: link:../../core/tools
+      '@anotherharness/ah-typert-protocol':
+        specifier: workspace:*
+        version: link:../../typert/protocol
+      '@anotherharness/ah-workspace':
+        specifier: workspace:*
+        version: link:../../workspace/workspace
+      '@anotherharness/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@anotherharness/cordis-plugin-loader':
+        specifier: workspace:~
+        version: link:../../../vendor/loader
+
   packages/llm/llm-pi-ai:
     dependencies:
       '@anotherharness/ah-brand':
@@ -11093,6 +11241,9 @@ importers:
       '@anotherharness/ah-llm-deepseek-api-key':
         specifier: workspace:*
         version: link:../llm-deepseek-api-key
+      '@anotherharness/ah-llm-mock-server':
+        specifier: workspace:*
+        version: link:../../test-support/llm-mock-server
       '@anotherharness/ah-settings':
         specifier: workspace:*
         version: link:../../settings/settings

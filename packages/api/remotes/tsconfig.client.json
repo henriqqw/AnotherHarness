@@ -43,6 +43,9 @@
       "path": "../../schedule/schedule"
     },
     {
+      "path": "../../llm/llm-limit-resume"
+    },
+    {
       "path": "../../session/session-usage"
     },
     {

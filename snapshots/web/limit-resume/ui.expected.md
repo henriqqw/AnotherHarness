@@ -1,0 +1,5 @@
+- status:
+  - text: This turn failedProvider rate limit reached. Resets at {{time}}.
+  - code: RATE_LIMIT
+  - text: Resume scheduled for {{time}}
+  - button "Cancel"

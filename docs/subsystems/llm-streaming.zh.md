@@ -229,7 +229,7 @@ type StreamChunk =
 
 ## `LlmFailure`
 
-每个抛出的失败或最终适配器的带内失败都会规范化为一种可序列化、提供方无关的 payload。`providerRetryAfterMs` 是经校验、由提供方请求的正数延迟，而不是重试决策；`ProviderRequestId` 是用于诊断的不透明品牌字符串。
+每个抛出的失败或最终适配器的带内失败都会规范化为一种可序列化、提供方无关的 payload。`providerRetryAfterMs` 是经校验、由提供方请求的正数延迟，而不是重试决策；`ProviderRequestId` 是用于诊断的不透明品牌字符串。HTTP 适配器用共享的 `parseProviderHeaders()` 从响应头读取二者：DeepSeek 传输对每个请求如此，pi-ai 适配器则对接受其观察用 fetch 的 API 如此（[pi-ai 失败](../../packages/llm/llm-pi-ai/README.zh.md#use-this-package)）。
 
 ```ts type-equiv
 /** Serializable provider or transport failure facts; policy decides whether they are retryable. */
@@ -1110,6 +1110,36 @@ stream(options: GenerateOptions): AsyncIterable<StreamChunk>
 Types: [FileAttachmentRef](attachment.zh.md)
 
 Source: [`packages/llm/llm/src/index.ts`](../../packages/llm/llm/src/index.ts)
+
+<a id="ctxllmlimitresume--llmlimitresumeservice"></a>
+
+### `ctx.llmLimitResume` — `LlmLimitResumeService`
+
+Host service scheduling resumes and backing the `llmLimitResume` Remote.
+
+```ts cordis-catalog
+/**
+ * Schedule a resume for the Session's latest failed turn, as a click on its
+ * failure row does. Logs `trigger: 'ask'`.
+ * @param request - Session and failed turn.
+ * @returns the new resume, or the one already pending for the turn.
+ * @throws RemoteError `session/not-found` for an unknown Session, or
+ *   `limit-resume/not-eligible` when the turn cannot receive a resume.
+ */
+@Remote('schedule') async schedule(request: LimitResumeScheduleRequest): Promise<LimitResumeScheduleResult>
+
+/**
+ * Cancel a pending resume, as its Cancel button does: delete the task and
+ * log `user-cancel`.
+ * @param request - Session and resume.
+ * @returns whether a pending resume was cancelled; false when it had
+ *   delivered, was cancelled before, or lost its task.
+ * @throws RemoteError `session/not-found` for an unknown Session.
+ */
+@Remote('cancel') async cancel(request: LimitResumeCancelRequest): Promise<LimitResumeCancelResult>
+```
+
+Source: [`packages/llm/llm-limit-resume/src/index.ts`](../../packages/llm/llm-limit-resume/src/index.ts)
 
 <a id="ctxvisionbridge--visionbridge"></a>
 

@@ -131,6 +131,12 @@
     - id: schedule
       name: '@anotherharness/ah-schedule'
 
+    # Resumes a conversation at a provider's reported rate-limit or quota reset
+    # through a schedule task; the Client package `ui-llm-limits` renders its
+    # mode control and the failure-row buttons.
+    - id: llm-limit-resume
+      name: '@anotherharness/ah-llm-limit-resume'
+
     # Configuration-surface reads and writes over Typert Remote. Each method
     # reports an actionable error when its settings-domain provider is absent.
     - id: ui-settings-account
@@ -383,6 +389,11 @@
     # service mounted above.
     - id: ui-schedule
       name: '@anotherharness/ah-client-ui-schedule'
+
+    # Resume-at-reset mode on the Models page and the resume action on a
+    # failed turn, over the Host `llm-limit-resume` service mounted above.
+    - id: ui-llm-limits
+      name: '@anotherharness/ah-client-ui-llm-limits'
 
     # Goal surface: GoalBar in the input dock over the goal session projection.
     - id: ui-goal
