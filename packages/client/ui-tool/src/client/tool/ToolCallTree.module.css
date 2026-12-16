@@ -2,11 +2,43 @@
   border-radius: var(--dsw-radius-sm);
 }
 
+/* Turn timeline tree (specs/client/0006): each child draws its own branch, so
+   the last one closes as `└─` instead of a rail running past it. */
 .subCalls {
   display: flex;
   flex-direction: column;
   gap: 4px;
   margin: 4px 0 2px 22px;
-  padding-left: 8px;
+  padding-left: 12px;
+}
+
+.subCalls > * {
+  position: relative;
+}
+
+/* Vertical rail: through the gap to the next sibling, half height on the last. */
+.subCalls > *::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  bottom: 0;
+  left: -12px;
   border-left: 0.5px solid var(--dsw-alias-border-l2);
+  pointer-events: none;
+}
+
+.subCalls > :last-child::before {
+  bottom: auto;
+  height: 16px;
+}
+
+/* Horizontal tick into the row's first line. */
+.subCalls > *::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: -12px;
+  width: 8px;
+  border-top: 0.5px solid var(--dsw-alias-border-l2);
+  pointer-events: none;
 }

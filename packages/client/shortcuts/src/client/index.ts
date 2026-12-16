@@ -13,7 +13,7 @@ import { installNativeKeyboard } from './native.ts'
 import { Config } from '../config.ts'
 
 export type { ShortcutCatalogEntry, ShortcutCommand, ShortcutContext, ShortcutGesture, Shortcuts } from './types.ts'
-export type { ShortcutFixedInput, ShortcutFixedCommand, ShortcutFixedCatalogEntry } from './types.ts'
+export type { ShortcutFixedInput, ShortcutFixedCommand, ShortcutFixedCatalogEntry, ShortcutResolution } from './types.ts'
 export type { ShortcutBinding, ShortcutCommandId, ShortcutPlatform, ShortcutRuntime } from '../protocol.ts'
 
 declare module '@squidharness/cordis' {
@@ -78,6 +78,10 @@ export default class ShortcutsService extends Service implements Shortcuts {
     const off = this.registry.register(command)
     this.syncDefinitions()
     return () => { off(); this.syncDefinitions() }
+  }
+
+  resolve(id: Parameters<Shortcuts['resolve']>[0], context: Parameters<Shortcuts['resolve']>[1]): ReturnType<Shortcuts['resolve']> {
+    return this.registry.resolve(id, context)
   }
 
   registerFixed(command: Parameters<Shortcuts['registerFixed']>[0]): () => void {

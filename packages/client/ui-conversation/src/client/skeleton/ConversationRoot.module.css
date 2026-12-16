@@ -147,6 +147,17 @@ button.crumb:hover {
   background: var(--dsw-alias-interactive-bg-hover);
 }
 
+/* Workspace crumb: the path root, quieter than the Session it leads to. */
+.crumbWorkspace {
+  max-width: 160px;
+  padding-inline: 0 4px;
+  color: var(--dsw-alias-label-tertiary);
+  font-family: var(--ds-font-family-code);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  cursor: default;
+}
+
 .crumbCurrent {
   font-weight: 500;
   color: var(--dsw-alias-label-primary);

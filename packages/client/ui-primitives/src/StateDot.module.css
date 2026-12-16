@@ -1,4 +1,4 @@
-/* Solid states keep the 10px layout slot but paint one 6px currentColor core. */
+/* Solid states keep the 10px layout slot but paint one square currentColor core. */
 .dot {
   position: relative;
   display: inline-block;
@@ -8,9 +8,8 @@
 .dot::after {
   content: '';
   position: absolute;
-  inset: 20%;
-  border-radius: 50%;
-  corner-shape: round;
+  /* Square pixel core (specs/client/0005). */
+  inset: 25%;
   background: currentColor;
 }
 
@@ -26,72 +25,49 @@
   color: var(--dsw-alias-state-error-primary);
 }
 
+/* Attention and failure read as terminal glyphs, not colored dots
+ * (specs/workspace/0003): `!` waits for the user, `×` failed. The glyph is
+ * painted, so it never enters text or copy. */
+.dot[data-state='warning']::after,
+.dot[data-state='error']::after {
+  inset: -2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  font-family: var(--ds-font-family-code);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.dot[data-state='warning']::after {
+  content: '!';
+}
+
+.dot[data-state='error']::after {
+  content: '×';
+}
+
 /* Idle is the absence of activity and uses the theme's neutral state step. */
 .dot[data-state='idle'] {
   color: var(--dsw-alias-state-idle-primary);
 }
 
-/* Ongoing is the sole non-dot state: a quiet full ring sits behind a centered
- * breathing arc while the complete glyph rotates continuously. Both animations
- * share one 1.5s period so pinning their start times aligns them together. */
+/* Ongoing is the sole non-dot state: a braille spinner (specs/client/0006)
+ * stepped by the shared frame clock, centered in the same square slot. */
 .spinner {
+  display: inline-flex;
   flex: none;
+  align-items: center;
+  justify-content: center;
   color: var(--dsw-alias-label-tertiary);
+  font-family: var(--ds-font-family-code);
+  line-height: 1;
 }
 
-.spinnerMotion {
-  transform-origin: center;
-  animation: squid-state-dot-spin 1.5s linear infinite;
-}
-
-.spinnerTrack,
-.spinnerArc {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.spinnerTrack {
-  opacity: 0.25;
-}
-
-.spinnerArc {
-  stroke-dasharray: 12 150;
-  animation: squid-state-dot-dash 1.5s ease-in-out infinite;
-}
-
-@keyframes squid-state-dot-spin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes squid-state-dot-dash {
-  0% {
-    stroke-dasharray: 12 150;
-    stroke-dashoffset: 0;
-  }
-
-  50% {
-    stroke-dasharray: 24 150;
-    stroke-dashoffset: -6;
-  }
-
-  100% {
-    stroke-dasharray: 12 150;
-    stroke-dashoffset: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .spinnerMotion,
-  .spinnerArc {
-    animation: none;
-  }
-
-  .spinnerArc {
-    stroke-dasharray: 18 150;
-    stroke-dashoffset: -3;
-  }
+.spinner::before {
+  content: attr(data-frame);
 }
 
 .step { display: inline-flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 50%; corner-shape: round; border: 1.5px solid var(--dsw-alias-label-tertiary); color: var(--dsw-alias-label-primary-foreground); }

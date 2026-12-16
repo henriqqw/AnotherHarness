@@ -31,6 +31,7 @@ const contexts: Context[] = []
 
 afterEach(async () => {
   for (const ctx of contexts.splice(0)) await ctx.fiber.dispose()
+  globalThis.localStorage?.removeItem?.('squid.sessions.tabs.v1')
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
 })
@@ -1384,5 +1385,90 @@ describe('UiWorkspaceService', () => {
       ok: false, error: new RemoteError('directory-picker/unavailable', 'native', { capability: 'native' }),
     })
     await expect(b.uiWorkspace.listPlaces()).rejects.toMatchObject({ rpcError: { code: 'directory-picker/unavailable' } })
+  })
+})
+
+describe('UiWorkspaceService tabs (specs/client/0013)', () => {
+  const ready = (ids: readonly string[]) => bench({
+    sessions: sessionState(ids.map(id => summary(id))),
+    workspaces: workspaceState([workspace('w', ids.map(sid))]),
+  })
+
+  it('AC-1 opens each Session in a tab right after the active one and keeps an open tab in place', () => {
+    const b = ready(['a', 'b', 'c'])
+    b.uiWorkspace.openSession(sid('a'))
+    b.uiWorkspace.openSession(sid('b'))
+    b.uiWorkspace.openSession(sid('a'))
+    b.uiWorkspace.openSession(sid('c'))
+    expect(b.uiWorkspace.tabs.getSnapshot().ids).toEqual([sid('a'), sid('c'), sid('b')])
+  })
+
+  it('AC-8 retains only the active tab', () => {
+    const b = ready(['a', 'b'])
+    b.uiWorkspace.openSession(sid('a'))
+    b.uiWorkspace.openSession(sid('b'))
+    expect(b.sessions.retained.map(item => item.reference.sessionId)).toEqual([sid('a'), sid('b')])
+    expect(b.sessions.retained[0]!.release).toHaveBeenCalledOnce()
+    expect(b.sessions.retained[1]!.release).not.toHaveBeenCalled()
+    expect(b.uiWorkspace.tabs.getSnapshot().ids).toEqual([sid('a'), sid('b')])
+  })
+
+  it('AC-2 closing the active tab activates its right neighbor, else its left one', () => {
+    const b = ready(['a', 'b', 'c'])
+    for (const id of ['a', 'b', 'c']) b.uiWorkspace.openSession(sid(id))
+    b.uiWorkspace.openSession(sid('b'))
+    b.uiWorkspace.closeTab(sid('b'))
+    expect(b.sessions.retain).toHaveBeenLastCalledWith(sid('c'), { source: 'mainView' })
+    b.uiWorkspace.closeTab(sid('c'))
+    expect(b.sessions.retain).toHaveBeenLastCalledWith(sid('a'), { source: 'mainView' })
+    expect(b.uiWorkspace.tabs.getSnapshot().ids).toEqual([sid('a')])
+  })
+
+  it('AC-2 closing an inactive tab keeps the selection', () => {
+    const b = ready(['a', 'b'])
+    b.uiWorkspace.openSession(sid('a'))
+    b.uiWorkspace.openSession(sid('b'))
+    const retains = b.sessions.retain.mock.calls.length
+    b.uiWorkspace.closeTab(sid('a'))
+    expect(b.sessions.retain.mock.calls).toHaveLength(retains)
+    expect(b.uiWorkspace.tabs.getSnapshot().ids).toEqual([sid('b')])
+  })
+
+  it('AC-6 reopens the most recently closed tab that still exists', () => {
+    const b = ready(['a', 'b', 'c'])
+    for (const id of ['a', 'b', 'c']) b.uiWorkspace.openSession(sid(id))
+    b.uiWorkspace.closeTab(sid('a'))
+    b.uiWorkspace.closeTab(sid('b'))
+    b.sessions.list.set(sessionState([summary('a'), summary('c')]))
+    b.uiWorkspace.reopenClosedTab()
+    expect(b.sessions.retain).toHaveBeenLastCalledWith(sid('a'), { source: 'mainView' })
+    expect(b.uiWorkspace.tabs.getSnapshot().closed).toEqual([])
+  })
+
+  it('AC-5 archiving or deleting a Session removes its tab without making it reopenable', async () => {
+    const b = ready(['a', 'b', 'c'])
+    b.workspaces.onArchive = async () => {}
+    for (const id of ['a', 'b', 'c']) b.uiWorkspace.openSession(sid(id))
+    await b.uiWorkspace.archiveSession(sid('c'))
+    expect(b.sessions.retain).toHaveBeenLastCalledWith(sid('b'), { source: 'mainView' })
+    await b.uiWorkspace.deleteSession(sid('a'))
+    expect(b.uiWorkspace.tabs.getSnapshot()).toEqual({ ids: [sid('b')], pinned: [], closed: [] })
+  })
+
+  it('AC-5 drops tabs whose Session was archived elsewhere', () => {
+    const b = ready(['a', 'b'])
+    b.uiWorkspace.openSession(sid('a'))
+    b.uiWorkspace.openSession(sid('b'))
+    b.workspaces.list.set(workspaceState([workspace('w', [sid('a'), sid('b')])], [sid('a')]))
+    expect(b.uiWorkspace.tabs.getSnapshot().ids).toEqual([sid('b')])
+  })
+
+  it('AC-3 restores persisted tabs and discards malformed entries', () => {
+    const backing = persistSelection({})
+    backing.set('squid.sessions.tabs.v1', JSON.stringify({ ids: ['a', 'b', 'a', 7], pinned: ['b', 'x'], closed: ['c'] }))
+    const b = ready(['a', 'b', 'c'])
+    expect(b.uiWorkspace.tabs.getSnapshot()).toEqual({ ids: [sid('b'), sid('a')], pinned: [sid('b')], closed: [sid('c')] })
+    b.uiWorkspace.setTabPinned(sid('a'), true)
+    expect(JSON.parse(backing.get('squid.sessions.tabs.v1')!)).toMatchObject({ pinned: [sid('b'), sid('a')] })
   })
 })

@@ -363,6 +363,10 @@ describe('ApprovalPanel', () => {
     expect(renderSlot).toHaveBeenCalledWith('conversation.approval.detail', {
       callId: 'call-1',
     })
+    // Key hints are painted (specs/client/0006): announced as shortcuts, absent from the name.
+    expect(screen.getByRole('button', { name: 'Allow once' }).getAttribute('aria-keyshortcuts')).toBe('Enter')
+    expect(screen.getByRole('button', { name: 'Reject' }).getAttribute('data-key')).toBe('esc')
+    expect(screen.getByRole('button', { name: 'Reject' }).getAttribute('aria-keyshortcuts')).toBe('Escape')
     fireEvent.click(screen.getByRole('button', { name: 'Allow once' }))
     expect(document.querySelector('[data-approval-key] [data-state="ongoing"]')).not.toBeNull()
     expect(document.querySelector('[data-approval-key]')?.getAttribute('aria-busy')).toBe('true')

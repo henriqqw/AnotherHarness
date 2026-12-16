@@ -8,7 +8,7 @@ import type {
 import type { InboxState } from '@squidharness/squid-agent/types'
 import type { PendingSubmission } from '@squidharness/squid-api-session-controller/client'
 import {
-  Button, IconChevronDownOutlineRegular, MarkdownDelegateProvider, Modal,
+  Button, IconChevronDownOutlineRegular, MarkdownDelegateProvider, Modal, PixelSkeleton, useDeferredLoading,
 } from '@squidharness/squid-client-ui-primitives'
 import type { ChatFlowHookContext, ChatViewSlotProps, OpenFileOptions } from '../contract/slots.ts'
 import type { ChatSnapshot } from '../contract/snapshot.ts'
@@ -211,7 +211,7 @@ export function ChatView({
           <div ref={scroll.columnRef} className={css.column} data-chat-flow=""
             data-chat-motion={deferCompletedTurns && scroll.initialized
               && (running || motionTail || pendingInputs.length > 0) ? '' : undefined}>
-            {openState === 'loading' && <div className={css.hint}>{t('chat.loadingHistory')}</div>}
+            <HistoryLoading loading={openState === 'loading'} label={t('chat.loadingHistory')} />
             {openState === 'error' && openError !== null && (
               <div className={css.openError}>
                 {t('chat.loadError', { message: openError.message, code: openError.code })}
@@ -288,4 +288,17 @@ function FileOpenErrorDialog({
       )}
     />
   )
+}
+
+/**
+ * Dither turns that hold the transcript's place while history loads
+ * (specs/client/0006): shown only for loads past 150ms, then for 300ms at least.
+ * @param props.loading - whether the Session history is still opening.
+ * @param props.label - localized loading status.
+ * @returns three skeleton turns, or nothing for fast loads.
+ */
+function HistoryLoading({ loading, label }: { loading: boolean; label: string }) {
+  const visible = useDeferredLoading(loading)
+  if (!visible) return null
+  return <PixelSkeleton variant="turn" count={3} label={label} className={css.historySkeleton} />
 }

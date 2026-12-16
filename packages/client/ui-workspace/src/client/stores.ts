@@ -14,7 +14,11 @@ import { reconcileManualOrder, type ArchivedFilter, type SessionRowState } from 
 export const FLAT_SESSION_ORDER_KEY = '__flat_session_order__'
 
 /** Session-list grouping mode: sibling Workspace sections, a Workspace tree, or one flat list. */
-export type SessionGroupBy = 'workspace' | 'workspace-tree' | 'flat'
+export type SessionGroupBy = 'workspace' | 'workspace-tree' | 'flat' | 'date'
+
+/** Accent a user can give a Workspace glyph (specs/workspace/0003); absent means neutral. */
+export type WorkspaceColor = 'red' | 'amber' | 'green' | 'blue' | 'white'
+export const WORKSPACE_COLORS: readonly WorkspaceColor[] = ['red', 'amber', 'green', 'blue', 'white']
 /** Session order: saved manual positions or current recency. */
 export type SessionOrderBy = 'manual' | 'updated'
 
@@ -28,6 +32,10 @@ type WorkspaceViewState = {
   sessionOrderByAccount: Record<string, string[]>
   /** Archived-row visibility; omitted in pre-filter v5 snapshots and read as 'default'. */
   archivedFilter?: ArchivedFilter
+  /** Browser-local Workspace glyph accents by Workspace id. */
+  workspaceColors?: Record<string, WorkspaceColor>
+  /** Browser-local pinned Workspace ids; pinned Workspaces lead the list in this order. */
+  pinnedWorkspaces?: string[]
 }
 
 type SessionOrderSource = {
@@ -66,6 +74,8 @@ type WorkspaceViewActions = {
     source: SessionOrderSource,
   ) => void
   setArchivedFilter: (draft: WorkspaceViewState, filter: ArchivedFilter) => void
+  setWorkspaceColor: (draft: WorkspaceViewState, workspaceKey: string, color: WorkspaceColor | null) => void
+  setWorkspacePinned: (draft: WorkspaceViewState, workspaceKey: string, pinned: boolean) => void
 }
 
 /** Copy read-only projections into the persisted mutable store representation. */
@@ -105,6 +115,12 @@ export function createWorkspaceViewStore(): EngineStoreHandle<WorkspaceViewState
         d.sessionOrderByAccount = Object.fromEntries(
           Object.entries(d.sessionOrderByAccount).filter(([key]) => retained.has(key)),
         )
+        if (d.workspaceColors !== undefined) {
+          d.workspaceColors = Object.fromEntries(
+            Object.entries(d.workspaceColors).filter(([key]) => retained.has(key)),
+          )
+        }
+        if (d.pinnedWorkspaces !== undefined) d.pinnedWorkspaces = d.pinnedWorkspaces.filter(key => retained.has(key))
         delete (d as WorkspaceViewState & { sessionUpdatedAtByAccount?: unknown }).sessionUpdatedAtByAccount
       },
       syncSessionOrders: (d, orders) => {
@@ -125,6 +141,16 @@ export function createWorkspaceViewStore(): EngineStoreHandle<WorkspaceViewState
         }))
       },
       setArchivedFilter: (d, filter: ArchivedFilter) => { d.archivedFilter = filter },
+      setWorkspaceColor: (d, workspaceKey: string, color: WorkspaceColor | null) => {
+        const rest = Object.entries(d.workspaceColors ?? {}).filter(([key]) => key !== workspaceKey)
+        d.workspaceColors = Object.fromEntries(color === null || !WORKSPACE_COLORS.includes(color)
+          ? rest
+          : [...rest, [workspaceKey, color]])
+      },
+      setWorkspacePinned: (d, workspaceKey: string, pinned: boolean) => {
+        const rest = (d.pinnedWorkspaces ?? []).filter(key => key !== workspaceKey)
+        d.pinnedWorkspaces = pinned ? [...rest, workspaceKey] : rest
+      },
     },
   })
 }

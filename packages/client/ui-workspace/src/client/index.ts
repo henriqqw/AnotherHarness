@@ -40,6 +40,7 @@ import {
   type PinSessionInjected, type RenameSessionInjected, type RowToast, type RowToastInjected,
   type RowToastState, type SessionArchiveConfirmInjected, type SessionArchiveConfirmRequest,
   type SessionDeleteConfirmInjected, type SessionDeleteConfirmRequest, type SessionRenameDialogInjected,
+  type SessionTabBarInjected, type CommandPaletteFiles, type CommandPaletteInjected, type CommandPaletteState,
   type WorkspaceBrowserInjected, type WorkspacePickerInjected,
 } from './contract/slots.ts'
 import { createWorkspaceShortcutControls, installWorkspaceShortcuts } from './shortcuts.ts'
@@ -54,6 +55,10 @@ import { PinSessionMenuItem, PinSessionRowButton } from './session-actions/PinSe
 import { RenameSessionMenuItem, SessionRenameDialog } from './session-actions/RenameSession.tsx'
 import { RowActionToast } from './session-actions/RowActionToast.tsx'
 import { WorkspacePicker } from './WorkspacePicker.tsx'
+import { SessionTabBar } from './tabs/SessionTabBar.tsx'
+import { CommandPalette } from './palette/CommandPalette.tsx'
+import { fileAddressFor } from '@squidharness/squid-util-workspace-path'
+import { writeClipboard } from '@squidharness/squid-client-ui-primitives'
 import { en, zh, type WorkspaceKey } from './locales.ts'
 
 export type { StartSessionOptions, UiWorkspace } from './navigation.ts'
@@ -81,6 +86,8 @@ declare module '@squidharness/squid-client-ui-slots' {
 declare module '@squidharness/squid-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     workspaceOperation: unknown
+    /** Command palette file lookup in the current Session's Workspace (specs/client/0008). */
+    commandPalette: unknown
   }
 }
 
@@ -201,7 +208,38 @@ export function apply(ctx: Context): void {
     },
     unarchiveSession,
   })
-  installWorkspaceShortcuts(ctx, uiWorkspace, shortcutControls, archiveInjected().archiveSession)
+  // Command palette (specs/client/0008). Files join only when the Host's file
+  // lookup and the right sidebar that previews them are both present.
+  const paletteState = createSnapshotStore<CommandPaletteState>({ open: false })
+  const paletteFiles = createSnapshotStore<CommandPaletteFiles | null>(null)
+  ctx.inject(['sidebarRight', 'remote.fileReferences'], (child) => {
+    const sidebar = child.get('sidebarRight') as { openResource(address: string): void }
+    paletteFiles.set({
+      list: (sessionId, query, signal) => sessions.using(sessionId, { source: 'commandPalette', signal }, async (reference) => {
+        if (reference.binding.session.getSnapshot().openState !== 'open') return []
+        const result = await child.remote.fileReferences.list(sessionId, query, signal)
+        return result.ok ? result.value.filter(candidate => candidate.kind === 'file').map(candidate => candidate.path) : []
+      }),
+      open: (sessionId, path) => {
+        sidebar.openResource(fileAddressFor(sessionId, sessions.list.getSnapshot().byId[sessionId]?.cwd, path))
+      },
+    })
+    child.effect(() => () => { paletteFiles.set(null) }, 'ui-workspace: palette files')
+  })
+  const paletteInjected = (): CommandPaletteInjected => ({
+    close: () => { paletteState.set({ open: false }) },
+    openSession,
+    startSessionIn: (workspaceId) => { uiWorkspace.startSession(workspaceId) },
+    resolveCommand: (id, target) => ctx.shortcuts.resolve(id, { source: 'menu', region: 'page', modal: null, target }),
+    hooks: { palette: paletteState, tabs: uiWorkspace.tabs, shortcuts: ctx.shortcuts.catalog, files: paletteFiles },
+  })
+  ctx.slots.inject('shell.overlay', () => ctx.slots.register(
+    { name: 'shell.overlay', id: 'workspace.command-palette', locale: NS, inject: paletteInjected },
+    CommandPalette,
+  ))
+  installWorkspaceShortcuts(ctx, uiWorkspace, shortcutControls, archiveInjected().archiveSession, () => {
+    paletteState.set({ open: !paletteState.getSnapshot().open })
+  })
   const archiveConfirmInjected = (): SessionArchiveConfirmInjected => ({
     hooks: { archiveRequest },
     settleSessionArchive: () => { archiveRequest.set(null) },
@@ -341,6 +379,21 @@ export function apply(ctx: Context): void {
       name: 'shell.overlay', id: 'workspace.row-toast', locale: NS, store: viewStore, inject: rowToastInjected,
     }, RowActionToast)
   })
+  // Open Session tabs across the centre column (specs/client/0013).
+  const tabsInjected = (): SessionTabBarInjected => ({
+    activate: openSession,
+    close: (sessionId) => { uiWorkspace.closeTab(sessionId) },
+    closeMany: (sessionId, scope) => { uiWorkspace.closeTabs(sessionId, scope) },
+    move: (sessionId, index) => { uiWorkspace.moveTab(sessionId, index) },
+    setPinned: (sessionId, pinned) => { uiWorkspace.setTabPinned(sessionId, pinned) },
+    startSession: () => { uiWorkspace.startSession() },
+    copyId: (sessionId) => { void writeClipboard(sessionId) },
+    hooks: { tabs: uiWorkspace.tabs },
+  })
+  ctx.slots.inject('shell.tabs', () => ctx.slots.register(
+    { name: 'shell.tabs', locale: NS, inject: tabsInjected },
+    SessionTabBar,
+  ))
   ctx.slots.inject('conversation.hero.workspace', () => ctx.slots.register(
     {
       name: 'conversation.hero.workspace',

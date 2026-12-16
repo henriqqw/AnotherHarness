@@ -149,7 +149,7 @@ function TurnErrorItem({ node, actions, t }: {
 }) {
   const copy = failureMessage(node.message, node.code, t)
   return (
-    <div className={css.turnErrorRow} role="status">
+    <div className={css.turnErrorRow} data-tone="error" role="status">
       <StateDot state="error" className={css.turnErrorDot} />
       <div className={css.turnErrorCopy}>
         <span className={css.turnErrorTitle}>{node.code === 'ACCOUNT_SIGNED_OUT' ? t('message.accountStopped') : t('message.turnError')}</span>
@@ -168,7 +168,7 @@ function TurnMaxTokensItem({ t }: {
   t: ChatViewSlotProps['t']
 }) {
   return (
-    <div className={css.turnErrorRow} role="status">
+    <div className={css.turnErrorRow} data-tone="warn" role="status">
       <StateDot state="warning" className={css.turnErrorDot} />
       <div className={css.turnErrorCopy}>
         <span className={css.maxTokensTitle}>{t('message.maxTokens')}</span>
@@ -178,7 +178,7 @@ function TurnMaxTokensItem({ t }: {
   )
 }
 
-/** Right-aligned bubble shared by user and steering rows. */
+/** Prompt line shared by user and steering rows. */
 function UserStyleBubble({
   content, renderMessageImages, actions, pending = false, echo = false, referenceLabels = [], skillNames = [],
   previewAttachments, references, t,

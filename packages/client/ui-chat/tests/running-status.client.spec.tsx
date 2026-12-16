@@ -9,7 +9,13 @@ import { zh } from '../src/client/locale.ts'
 
 const t = makeTranslate(zh, commonZh)
 
-beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(5_000) })
+beforeEach(() => {
+  vi.useFakeTimers()
+  vi.setSystemTime(5_000)
+  // Reduced motion keeps the spinner on its static frame, so the timer count
+  // below measures only the Turn clock.
+  vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce'), media: query, addEventListener() {}, removeEventListener() {} }))
+})
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals() })
 
 function statusHarness(startTime?: number) {
@@ -66,4 +72,13 @@ describe('RunningStatus', () => {
     expect(view.content()?.textContent).not.toContain('-')
   })
 
+
+  it('AC-8 shows a decorative braille spinner beside the status text', () => {
+    const view = statusHarness(1_000)
+    const spinner = view.container.querySelector<HTMLElement>('[data-pixel-spinner]')!
+    expect(spinner.getAttribute('aria-hidden')).toBe('true')
+    expect(spinner.dataset['frame']).toBe('⠋')
+    expect(spinner.textContent).toBe('')
+    expect(view.container.querySelector('svg')).toBeNull()
+  })
 })

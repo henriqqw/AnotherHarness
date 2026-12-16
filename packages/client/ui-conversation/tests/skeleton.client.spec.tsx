@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import type { GlobalStandardProps, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createContext, useContext, type ReactNode } from 'react'
-import { act, cleanup, fireEvent, render } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, within } from '@testing-library/react'
 import type { Context } from '@squidharness/cordis'
 import type { SessionListState, SessionSnapshot } from '@squidharness/squid-api-session-controller/client'
 import type { WorkspaceSnapshot, WorkspaceView } from '@squidharness/squid-api-workspace-controller/client'
@@ -480,6 +480,16 @@ describe('ConversationRoot resident composer', () => {
     expect(b.view.queryByRole('button', { name: 'Child' })).toBeNull()
     expect(b.view.getByText('Child').tagName).toBe('SPAN')
     expect(b.view.queryByText('Root')).toBeNull()
+  })
+
+  it('leads the breadcrumb with the root Session Workspace as plain text (specs/client/0005)', () => {
+    const b = mount(sessionSnapshotOf())
+    const crumbs = b.view.getByRole('navigation')
+    expect(crumbs.textContent).toBe('one/Child')
+    expect(within(crumbs).getByText('one').tagName).toBe('SPAN')
+    expect(within(crumbs).queryByRole('button', { name: 'one' })).toBeNull()
+    const subagent = mount(sessionSnapshotOf(), [{ ...workspace('two'), sessionIds: [sid('root')] }], undefined, { summaryOrigin: 'subagent' })
+    expect(subagent.view.getAllByRole('navigation').at(-1)!.textContent).toBe('two/Root/Child')
   })
 
   it('shows hierarchy only for subagents and opens their ordinary owner', () => {

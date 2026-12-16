@@ -4377,9 +4377,20 @@ describe('ChatView', () => {
     })
     const view = render(<h.ChatView {...h.props} />)
     expect(view.getByText(/历史加载失败：boom/)).toBeTruthy()
-    const loading = makeHarness({}, { openState: 'loading' })
-    const lv = render(<loading.ChatView {...loading.props} />)
-    expect(lv.getByText('载入历史…')).toBeTruthy()
+  })
+
+  it('AC-4 holds slow history loads with dither turns after 150ms', () => {
+    vi.useFakeTimers()
+    try {
+      const loading = makeHarness({}, { openState: 'loading' })
+      const lv = render(<loading.ChatView {...loading.props} />)
+      expect(lv.queryByRole('status', { name: '载入历史…' })).toBeNull()
+      act(() => { vi.advanceTimersByTime(150) })
+      const skeleton = lv.getByRole('status', { name: '载入历史…' })
+      expect(skeleton.getAttribute('data-pixel-skeleton')).toBe('turn')
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('renders command nodes as durable rows: settled text, error state, executing spinner, run-less soft-fall', () => {
@@ -4490,10 +4501,10 @@ describe('ChatView', () => {
     expect(column.lastElementChild).toBe(status)
     expect(within(status as HTMLElement).getByRole('status').textContent).toBe('深度求索中')
     expect(status?.lastElementChild?.textContent).toBe('深度求索中')
-    const icon = status?.querySelector('svg')?.parentElement
+    const icon = status?.querySelector('[data-pixel-spinner]')
     expect(icon?.getAttribute('aria-hidden')).toBe('true')
     expect(icon?.tagName).toBe('SPAN')
-    expect(icon?.querySelectorAll('path')).toHaveLength(4)
+    expect(icon?.querySelector('svg')).toBeNull()
     expect(icon?.getAttribute('style')).toBeNull()
     expect(status?.querySelector('animate')).toBeNull()
     act(() => { h.setSession({ running: false }) })

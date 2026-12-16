@@ -29,16 +29,18 @@ function clientDocumentTitle(): Plugin {
   }
 }
 
-/** Keep the redistribution license beside the bundled brand font. */
+/** Keep the redistribution licenses beside the bundled brand fonts. */
 function brandFontLicense(): Plugin {
   return {
     name: 'squid-brand-font-license',
     async generateBundle() {
-      this.emitFile({
-        type: 'asset',
-        fileName: 'assets/fonts/PlusJakartaSans-OFL.txt',
-        source: await readFile(src('../../packages/client/ui-theme/src/styles/PlusJakartaSans-OFL.txt')),
-      })
+      for (const name of ['JetBrainsMono-OFL.txt', 'PixelifySans-OFL.txt']) {
+        this.emitFile({
+          type: 'asset',
+          fileName: `assets/fonts/${name}`,
+          source: await readFile(src(`../../packages/client/ui-theme/src/styles/${name}`)),
+        })
+      }
     },
   }
 }

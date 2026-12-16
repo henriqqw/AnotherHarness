@@ -462,7 +462,7 @@ describe('WorkspaceBrowser', () => {
     expect(screen.getByText('分组方式')).toBeTruthy() // the menu heading label
     expect(screen.getAllByRole('separator')).toHaveLength(2)
     expect(screen.getAllByRole('menuitem').map(item => item.textContent)).toEqual([
-      '按工作区', '按工作区树', '单列表', '手动排序', '最近更新', '隐藏已归档', '全部对话（显示已归档）', '仅显示已归档',
+      '按工作区', '按工作区树', '单列表', '按日期', '手动排序', '最近更新', '隐藏已归档', '全部对话（显示已归档）', '仅显示已归档',
     ])
     expect(screen.getByRole('menuitem', { name: '按工作区' }).querySelector('svg')).toBeTruthy()
     expect(screen.getByRole('menuitem', { name: '手动排序' }).querySelector('svg')).toBeTruthy()
@@ -2625,5 +2625,39 @@ describe('WorkspaceBrowser multi-selection', () => {
     fireEvent.click(rowOf('c'), { ctrlKey: true })
     rerender(b, { useSessions: hook(sessionState([summary('a', 50), summary('c', 30), summary('d', 20)], { main: sid('a') })) })
     expect(chosenIds()).toEqual(['c'])
+  })
+})
+
+describe('Workspace sidebar refresh (specs/workspace/0003)', () => {
+  it('AC-1 shows the By date view with bracketed bucket headers and no row dragging', () => {
+    const now = Date.now()
+    const b = mount({
+      useSessions: hook(sessionState([summary('fresh', now), summary('ancient', now - 60 * 24 * 60 * 60 * 1000)])),
+      useWorkspaces: hook(workspaceState([workspace('alpha', ['fresh', 'ancient'])])),
+    })
+    fireEvent.click(screen.getByRole('button', { name: '视图选项' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: '按日期' }))
+    expect(b.store.getSnapshot().groupBy).toBe('date')
+    const headers = [...document.querySelectorAll('[data-row-key^="bucket:"]')].map(row => row.textContent)
+    expect(headers).toEqual(['[ 今天 ]', '[ 更早 ]'])
+    const fresh = screen.getByText('fresh').closest('[role="treeitem"]') as HTMLElement
+    expect(fresh.getAttribute('draggable')).not.toBe('true')
+  })
+
+  it('AC-2 AC-3 AC-4 marks Workspaces with their initial, pins them first and colors their glyph', () => {
+    const b = mount({
+      useSessions: hook(sessionState([summary('one', 2), summary('two', 1)])),
+      useWorkspaces: hook(workspaceState([workspace('alpha', ['one']), workspace('beta', ['two'])])),
+    })
+    const glyphs = () => [...document.querySelectorAll('[data-row-key^="workspace:"] [data-initial]')]
+      .map(glyph => glyph.getAttribute('data-initial'))
+    expect(glyphs()).toEqual(['A', 'B'])
+    fireEvent.click(screen.getByRole('button', { name: '工作区“beta”的操作' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: '固定工作区' }))
+    expect(b.store.getSnapshot().pinnedWorkspaces).toEqual(['beta'])
+    expect(glyphs()).toEqual(['B', 'A'])
+    expect(screen.getByRole('img', { name: '已固定的工作区' })).toBeTruthy()
+    act(() => { b.store.actions.setWorkspaceColor('alpha', 'green') })
+    expect(document.querySelector('[data-row-key="workspace:alpha"] [data-initial]')?.getAttribute('data-color')).toBe('green')
   })
 })

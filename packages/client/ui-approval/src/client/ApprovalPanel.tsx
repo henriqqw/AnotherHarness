@@ -75,10 +75,14 @@ function ApprovalFlow({ pending, reason, detail, t }: {
           {detail !== null && <div className={css.command}>{detail}</div>}
         </div>
         <div className={css.actionRow}>
-          <Button variant="outline" className={css.reject} disabled={answered} onClick={() => { answer('rejected') }}>
+          {/* Key hints (specs/client/0006): painted from data-key, so the
+              button's name and copied text stay the action alone. */}
+          <Button variant="outline" className={`${css.reject ?? ''} ${css.keyed ?? ''}`} data-key="esc" aria-keyshortcuts="Escape"
+            disabled={answered} onClick={() => { answer('rejected') }}>
             {t('reject')}
           </Button>
-          <Button variant="primary" disabled={answered} onClick={() => { answer('allowed-once') }}>
+          <Button variant="primary" className={css.keyed ?? ''} data-key="⏎" aria-keyshortcuts="Enter"
+            disabled={answered} onClick={() => { answer('allowed-once') }}>
             {t('allowOnce')}
           </Button>
         </div>

@@ -1,0 +1,109 @@
+/* Pixel ornament primitives (specs/client/0006). Ornament moves in stepped
+   frames; geometry stays smooth elsewhere. No gradients, blur or glow. */
+
+.spinner {
+  display: inline-block;
+  width: 1ch;
+  font-family: var(--ds-font-family-code, monospace);
+  line-height: 1;
+  text-align: center;
+  color: inherit;
+}
+
+.spinner::before {
+  content: attr(data-frame);
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  margin-inline-start: 1px;
+  font-family: var(--ds-font-family-code, monospace);
+  line-height: 1;
+  color: var(--dsw-alias-brand-primary);
+  animation: squid-block-cursor-blink 1s steps(2, jump-none) infinite;
+}
+
+@keyframes squid-block-cursor-blink {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 1ch;
+  font-family: var(--ds-font-family-code, monospace);
+  white-space: nowrap;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.progressCells {
+  letter-spacing: 0;
+}
+
+.progressFilled {
+  color: var(--dsw-alias-brand-primary);
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* A 2x2 checker drawn as an SVG tile reads as ░ dither; the scan moves it in
+   whole-tile steps, so the pattern never blurs. */
+.dither {
+  --squid-dither-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='2' height='2' fill='%23808080'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%23808080'/%3E%3C/svg%3E");
+  display: block;
+  height: 12px;
+  background-color: var(--dsw-alias-bg-sunk, var(--dsw-alias-bg-layer-1));
+  background-image: var(--squid-dither-tile);
+  background-size: 4px 4px;
+  opacity: 0.55;
+  animation: squid-dither-scan 1.2s steps(6, end) infinite;
+}
+
+@keyframes squid-dither-scan {
+  0% { opacity: 0.35; }
+  50% { opacity: 0.7; }
+  100% { opacity: 0.35; }
+}
+
+.line { width: 100%; }
+.line:nth-child(3n + 2) { width: 82%; }
+.line:nth-child(3n) { width: 64%; }
+
+.block { height: 72px; }
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+}
+
+.rowGlyph { width: 12px; height: 12px; }
+.rowText { flex: 1; max-width: 70%; }
+
+.turn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-block: 8px;
+}
+
+.turnPrompt { width: 40%; }
+
+.decode {
+  white-space: pre;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor,
+  .dither {
+    animation: none;
+  }
+}

@@ -57,9 +57,9 @@
   padding: 0;
   border: 0;
   background: none;
-  /* Brand lime reads as the action against the always-dark toast surface
-     without an underline. */
-  color: var(--dsw-static-brand-lime);
+  /* The light signal red reads as the action against the always-dark toast
+     surface without an underline, at AA contrast. */
+  color: var(--dsw-static-brand-signal-light);
   font: inherit;
   cursor: pointer;
   /* Breathing room where the action text meets the surrounding copy. */

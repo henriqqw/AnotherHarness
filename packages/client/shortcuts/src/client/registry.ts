@@ -2,7 +2,7 @@
 import { createSnapshotStore } from '@squidharness/squid-client-store'
 import { bindingIssue, bindingKey, effectiveShortcuts, initialShortcutConfig, isWebBindingAllowed, normalizeBinding, overlappingBindings, presentBinding, resolveShortcutDefault } from '../protocol.ts'
 import type { ShortcutCommandId, ShortcutConfigSnapshot, ShortcutDefinition, ShortcutPlatform, ShortcutRuntime } from '../protocol.ts'
-import type { ShortcutCatalogEntry, ShortcutCommand, ShortcutContext, ShortcutGesture,
+import type { ShortcutCatalogEntry, ShortcutCommand, ShortcutContext, ShortcutGesture, ShortcutResolution,
   ShortcutFixedCommand, ShortcutFixedCatalogEntry } from './types.ts'
 
 /** Dispatch consumption is independent of later business-operation success. */
@@ -138,10 +138,20 @@ export class ShortcutRegistry {
    * @param context - live input owner and modal state.
    */
   invoke(id: ShortcutCommandId, context: ShortcutContext): void {
-    const command = this.commands.get(id)
-    if (command === undefined || (context.modal !== null && !command.modals.includes(context.modal))) return
-    const result = command.resolve({ ...context, source: 'menu' })
+    const result = this.resolve(id, { ...context, source: 'menu' })
     if (result.status === 'handled') result.run()
+  }
+
+  /**
+   * Resolve a command by id outside key dispatch (native menu, command palette).
+   * @param id - registered product command.
+   * @param context - live input owner and modal state.
+   * @returns the owner's resolution, or pass when unknown or out of modal scope.
+   */
+  resolve(id: ShortcutCommandId, context: ShortcutContext): ShortcutResolution {
+    const command = this.commands.get(id)
+    if (command === undefined || (context.modal !== null && !command.modals.includes(context.modal))) return { status: 'pass' }
+    return command.resolve({ ...context, source: context.source ?? 'menu' })
   }
 
   /**

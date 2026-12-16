@@ -180,8 +180,11 @@
   overflow-wrap: anywhere;
   outline: none;
   color: var(--dsw-alias-label-primary);
-  /* Business blue, not brand-primary: that token resolves to ink in this sheet. */
+  /* Signal red block caret (specs/client/0006); state-business-primary is the
+     signal red and stays readable where brand-primary resolves to ink.
+     Engines without caret-shape keep a bar caret in the same color. */
   caret-color: var(--dsw-alias-state-business-primary);
+  caret-shape: block;
 }
 
 /* Lexical paragraphs are <p> blocks: strip the UA margins so the surface

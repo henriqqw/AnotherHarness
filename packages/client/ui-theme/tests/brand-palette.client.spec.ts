@@ -1,81 +1,77 @@
-/** The design-platform sheet maps the SQUID palette onto the brand aliases with readable contrast. */
+/** The design-platform sheet maps the retro terminal palette (specs/client/0005) onto the aliases with readable contrast. */
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { contrast, dark, hex, light, resolve } from './palette.ts'
 
-describe('brand palette', () => {
-  it('AC-5 fills dark-mode primary actions with Primary Lime on the dark page that the boot paint matches', () => {
-    expect(hex(resolve(dark, '--dsw-alias-button-primary-fill'))).toBe('#B8F34A')
-    expect(hex(resolve(dark, '--dsw-alias-bg-base'))).toBe('#121311')
-    expect(hex(resolve(dark, '--dsw-alias-bg-layer-1'))).toBe('#1A1B19')
-    const boot = readFileSync(new URL('../src/boot-theme.ts', import.meta.url), 'utf8')
-    expect(boot.toUpperCase()).toContain(`DARK_BACKGROUND = '${hex(resolve(dark, '--dsw-alias-bg-base'))}'`)
+const boot = readFileSync(new URL('../src/boot-theme.ts', import.meta.url), 'utf8')
+
+describe('retro materials', () => {
+  it('AC-2 paints the near-black dark materials with the signal red accent that the boot paint matches', () => {
+    expect(hex(resolve(dark, '--dsw-alias-bg-base'))).toBe('#0A0A0B')
+    expect(hex(resolve(dark, '--dsw-specific-sidebar-fill'))).toBe('#070708')
+    expect(hex(resolve(dark, '--dsw-alias-bg-rail'))).toBe('#070708')
+    expect(hex(resolve(dark, '--dsw-alias-bg-layer-1'))).toBe('#111214')
+    expect(hex(resolve(dark, '--dsw-alias-border-hair'))).toBe('#1E1F22')
+    expect(hex(resolve(dark, '--dsw-alias-button-primary-fill'))).toBe('#EF3347')
+    expect(hex(resolve(dark, '--dsw-alias-brand-marker'))).toBe('#EF3347')
+    expect(boot).toContain("DARK_BACKGROUND = '#0A0A0B'")
   })
 
-  it('AC-6 uses Deep Forest primary actions and a dark leaf-green link on the ivory light-mode page', () => {
-    expect(hex(resolve(light, '--dsw-alias-button-primary-fill'))).toBe('#183D2B')
-    expect(hex(resolve(light, '--dsw-alias-link'))).toBe('#237A2A')
-    expect(hex(resolve(light, '--dsw-alias-bg-base'))).toBe('#F1F0E8')
+  it('AC-2 paints the paper light materials with the deep red accent that the boot paint matches', () => {
+    expect(hex(resolve(light, '--dsw-alias-bg-base'))).toBe('#F2F1EC')
+    expect(hex(resolve(light, '--dsw-alias-bg-layer-1'))).toBe('#FAFAF7')
+    expect(hex(resolve(light, '--dsw-alias-bg-rail'))).toBe('#E9E8E2')
+    expect(hex(resolve(light, '--dsw-alias-button-primary-fill'))).toBe('#C8102E')
+    expect(hex(resolve(light, '--dsw-alias-brand-marker'))).toBe('#C8102E')
+    expect(hex(resolve(light, '--dsw-alias-link'))).toBe('#C8102E')
+    expect(boot).toContain("LIGHT_BACKGROUND = '#F2F1EC'")
   })
 
   it.each([
+    ['light', light, '--dsw-alias-label-primary', '--dsw-alias-bg-base'],
+    ['light', light, '--dsw-alias-label-secondary', '--dsw-alias-bg-base'],
+    ['light', light, '--dsw-alias-label-tertiary', '--dsw-alias-bg-base'],
     ['light', light, '--dsw-alias-label-primary-foreground', '--dsw-alias-button-primary-fill'],
     ['light', light, '--dsw-alias-link', '--dsw-alias-bg-base'],
     ['light', light, '--dsw-alias-brand-accent-text', '--dsw-alias-bg-base'],
     ['light', light, '--dsw-alias-label-primary', '--dsw-specific-bubble'],
+    ['dark', dark, '--dsw-alias-label-primary', '--dsw-alias-bg-base'],
+    ['dark', dark, '--dsw-alias-label-secondary', '--dsw-alias-bg-base'],
+    ['dark', dark, '--dsw-alias-label-tertiary', '--dsw-alias-bg-base'],
+    ['dark', dark, '--dsw-alias-label-tertiary', '--dsw-alias-bg-layer-1'],
     ['dark', dark, '--dsw-alias-label-primary-foreground', '--dsw-alias-button-primary-fill'],
     ['dark', dark, '--dsw-alias-link', '--dsw-alias-bg-base'],
     ['dark', dark, '--dsw-alias-brand-accent-text', '--dsw-alias-bg-base'],
-    ['dark', dark, '--dsw-alias-label-primary', '--dsw-alias-bg-base'],
-  ] as const)('AC-6 keeps %s %s on %s at WCAG AA contrast', (_mode, theme, foreground, background) => {
+    ['dark', dark, '--dsw-static-brand-signal-light', '--dsw-alias-toast-bg'],
+    ['light', light, '--dsw-static-brand-signal-light', '--dsw-alias-toast-bg'],
+  ] as const)('AC-1 keeps %s %s on %s at WCAG AA contrast', (_mode, theme, foreground, background) => {
     expect(contrast(theme, foreground, background)).toBeGreaterThanOrEqual(4.5)
   })
 
-  it('AC-6 never uses lime as light-mode text', () => {
-    const lime = resolve(light, '--dsw-static-brand-lime')
-    for (const name of ['--dsw-alias-link', '--dsw-alias-brand-text', '--dsw-alias-brand-accent-text', '--dsw-alias-label-primary']) {
-      expect(resolve(light, name)).not.toEqual(lime)
+  it('AC-3 replaces the lime and forest brand tokens with shades of the signal red', () => {
+    const brand = [...light.keys()].filter(name => name.startsWith('--dsw-static-brand-'))
+    expect(brand.length).toBeGreaterThan(0)
+    expect(sheet).not.toMatch(/--dsw-static-brand-(?:lime|forest|leaf|mint|slate|graphite|ivory|obsidian)/)
+    for (const name of brand) {
+      const [r, g, b] = resolve(light, name)
+      expect(name.startsWith('--dsw-static-brand-signal'), name).toBe(true)
+      expect(r, name).toBeGreaterThan(g)
+      expect(r, name).toBeGreaterThan(b)
     }
   })
 })
 
-describe('Field Notes materials', () => {
-  it('AC-1 warms every intermediate neutral step', () => {
-    const steps = [...light.keys()].filter(name => /^--dsw-static-neutral-bluish-\d+$/.test(name))
-      .filter(name => !name.endsWith('-00') && !name.endsWith('-1000'))
-    expect(steps.length).toBeGreaterThan(15)
-    for (const theme of [light, dark]) {
-      for (const name of steps) {
-        const [r, g, b] = resolve(theme, name)
-        expect(r, name).toBeGreaterThanOrEqual(b)
-        expect(g, name).toBeGreaterThanOrEqual(b)
-      }
-    }
+describe('restrained effects', () => {
+  it.each(['design-platform.css', 'base.css', 'brand-font.css', 'onboarding.css'])('AC-7 keeps %s free of gradients, blur and shadows', (name) => {
+    const css = readFileSync(new URL(`../src/styles/${name}`, import.meta.url), 'utf8')
+    expect(css).not.toMatch(/gradient\(|blur\(|backdrop-filter|box-shadow/)
   })
+})
 
-  it('AC-2 paints the dark olive-black and light ivory materials that the boot paint matches', () => {
-    expect(hex(resolve(dark, '--dsw-alias-bg-base'))).toBe('#121311')
-    expect(hex(resolve(dark, '--dsw-specific-sidebar-fill'))).toBe('#0E0F0D')
-    expect(hex(resolve(dark, '--dsw-alias-bg-rail'))).toBe('#0E0F0D')
-    expect(hex(resolve(dark, '--dsw-alias-bg-layer-1'))).toBe('#1A1B19')
-    expect(hex(resolve(light, '--dsw-alias-bg-base'))).toBe('#F1F0E8')
-    expect(hex(resolve(light, '--dsw-alias-bg-layer-1'))).toBe('#FAF9F3')
-    expect(hex(resolve(light, '--dsw-alias-bg-rail'))).toBe('#E8E7DD')
-    expect(hex(resolve(dark, '--dsw-alias-brand-marker'))).toBe('#B8F34A')
-    expect(hex(resolve(light, '--dsw-alias-brand-marker'))).toBe('#3DBE3A')
-    const boot = readFileSync(new URL('../src/boot-theme.ts', import.meta.url), 'utf8')
-    expect(boot).toContain("LIGHT_BACKGROUND = '#F1F0E8'")
-    expect(boot).toContain("DARK_BACKGROUND = '#121311'")
-  })
-
-  it.each([
-    ['light', light, '--dsw-alias-label-primary', 4.5],
-    ['light', light, '--dsw-alias-label-secondary', 4.5],
-    ['light', light, '--dsw-alias-label-tertiary', 3],
-    ['dark', dark, '--dsw-alias-label-primary', 4.5],
-    ['dark', dark, '--dsw-alias-label-secondary', 4.5],
-    ['dark', dark, '--dsw-alias-label-tertiary', 3],
-  ] as const)('AC-3 keeps %s %s readable on the page', (_mode, theme, label, minimum) => {
-    expect(contrast(theme, label, '--dsw-alias-bg-base')).toBeGreaterThanOrEqual(minimum)
+describe('retired onboarding gradients (specs/client/0005 implementation step 5)', () => {
+  it('AC-7 keeps the onboarding cards solid: no gradient, blur or sweep', () => {
+    const css = readFileSync(new URL('../../ui-settings-account/src/client/DesktopOnboarding.module.css', import.meta.url), 'utf8')
+    expect(css).not.toMatch(/gradient\(|backdrop-filter|box-shadow|borderSweep/)
+    expect(css).toContain('border: 1px solid var(--dsw-alias-onboarding-accent);')
   })
 })

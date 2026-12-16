@@ -1,4 +1,4 @@
-/** Composer context-occupancy meter: a ring and percentage below the card fed by the
+/** Composer context-occupancy meter: an eight-cell block gauge and percentage below the card fed by the
  * `contextPressure` projection, with a click-open panel of the heuristic
  * `contextBreakdown` composition (system prompt, tools, conversation).
  * Renders nothing until a provider reports both pressure and a route
@@ -14,9 +14,31 @@ import type { ComposerBarProps } from '../contract/slots.ts'
 import { contextOccupancy } from '../context-occupancy.ts'
 import css from './ContextMeter.module.css'
 
-/** Ring geometry: 14px viewBox, 2px stroke. */
-const RADIUS = 5.5
-const CIRCUMFERENCE = 2 * Math.PI * RADIUS
+/** Retro block gauge (specs/client/0006): eight cells, each one eighth of the window. */
+const CELLS = 8
+/** Occupancy at which the gauge turns to the warning, then the error, tone. */
+const WARN_PERCENT = 80
+const FULL_PERCENT = 95
+
+/**
+ * Tone of the gauge for one occupancy.
+ * @param percent - provider-exact occupancy, 0..100.
+ * @returns the data-level the stylesheet paints.
+ */
+export function gaugeLevel(percent: number): 'ok' | 'warn' | 'full' {
+  return percent >= FULL_PERCENT ? 'full' : percent >= WARN_PERCENT ? 'warn' : 'ok'
+}
+
+/**
+ * Filled cells for one occupancy: any use lights the first cell, so a fresh
+ * Session never reads as an empty gauge, and only a full window lights all.
+ * @param percent - provider-exact occupancy, 0..100.
+ * @returns lit cells, 0..CELLS.
+ */
+export function gaugeCells(percent: number): number {
+  if (percent <= 0) return 0
+  return Math.min(CELLS, Math.max(1, Math.floor(percent / (100 / CELLS))))
+}
 
 /**
  * Marker the localized occupancy sentence is split on, so the panel headline
@@ -113,17 +135,11 @@ export function ContextMeter({ useProjection, t }: ContextMeterProps) {
           aria-expanded={open}
           onClick={() => { setOpen(!open) }}
         >
-          <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden>
-            <circle className={css.track} cx="7" cy="7" r={RADIUS} />
-            <circle
-              className={css.fill}
-              cx="7"
-              cy="7"
-              r={RADIUS}
-              strokeDasharray={`${CIRCUMFERENCE * percent / 100} ${CIRCUMFERENCE}`}
-              transform="rotate(-90 7 7)"
-            />
-          </svg>
+          <span className={css.gauge} data-level={gaugeLevel(percent)} data-gauge aria-hidden="true">
+            {Array.from({ length: CELLS }, (_, index) => (
+              <span key={index} className={css.cell} data-lit={index < gaugeCells(percent) ? '' : undefined} />
+            ))}
+          </span>
           <span>{reading}</span>
         </button>
       </Tooltip>

@@ -29,25 +29,13 @@ describe('StateDot.module.css', () => {
     expect(css).toMatch(/\.dot\[data-state='idle'\][^{]*\{[^}]*--dsw-alias-state-idle-primary/su)
   })
 
-  it('keeps ongoing on the rotating spinner rather than a solid-dot rule', () => {
+  it('keeps ongoing on the braille spinner rather than a solid-dot rule', () => {
     expect(css).not.toContain(".dot[data-state='ongoing']")
-    expect(css).toContain('.spinnerTrack')
-    expect(css).toContain('.spinnerArc')
-    expect(css).toContain('@keyframes squid-state-dot-spin')
-    expect(css).toContain('@keyframes squid-state-dot-dash')
-    expect(css).toMatch(/\.spinnerMotion[^{]*\{[^}]*animation: squid-state-dot-spin 1\.5s linear infinite/su)
+    expect(css).toMatch(/\.spinner\s*\{[^}]*--ds-font-family-code/su)
     expect(css).not.toMatch(/\.spinner\s*\{[^}]*animation:/su)
-    expect(css).toContain('stroke-dasharray: 12 150')
-    expect(css).toContain('stroke-dasharray: 24 150')
-    expect(css).toContain('stroke-dashoffset: -6')
   })
 
-  it('stops both animations and retains an intermediate arc for reduced motion', () => {
-    const reduced = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'))
-    expect(reduced).toContain('.spinnerMotion,')
-    expect(reduced).toContain('.spinnerArc')
-    expect(reduced).toContain('animation: none')
-    expect(reduced).toContain('stroke-dasharray: 18 150')
-    expect(reduced).toContain('stroke-dashoffset: -3')
+  it('paints square solid cores without rounding', () => {
+    expect(css).toMatch(/\.dot::after\s*\{(?:(?!border-radius)[^}])*\}/su)
   })
 })

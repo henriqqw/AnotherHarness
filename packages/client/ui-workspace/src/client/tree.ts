@@ -646,3 +646,62 @@ export function owningParentFolder(path: string, parents: readonly string[]): st
   }
   return owner
 }
+
+/** Recency bucket of the date view (specs/workspace/0003). */
+export type DateBucket = 'pinned' | 'today' | 'yesterday' | 'week' | 'older'
+
+/**
+ * Split rows into recency buckets by local calendar day: pinned rows lead,
+ * then today, yesterday, the previous seven days and older. Rows inside a
+ * bucket are newest first; empty buckets are omitted.
+ * @param rows - Session rows in any order.
+ * @param now - reference instant (epoch ms).
+ * @returns non-empty buckets in display order.
+ */
+export function bucketByDate(rows: readonly SessionNode[], now: number): { bucket: DateBucket; rows: SessionNode[] }[] {
+  const midnight = new Date(now)
+  midnight.setHours(0, 0, 0, 0)
+  const today = midnight.getTime()
+  const yesterday = new Date(midnight).setDate(midnight.getDate() - 1)
+  const week = new Date(midnight).setDate(midnight.getDate() - 7)
+  const buckets: Record<DateBucket, SessionNode[]> = { pinned: [], today: [], yesterday: [], week: [], older: [] }
+  // A blank Session has not been used yet: it belongs with today's work.
+  const at = (row: SessionNode): number => row.blank ? now : row.updatedAt
+  for (const row of rows) {
+    const time = at(row)
+    const bucket: DateBucket = row.pinned ? 'pinned'
+      : time >= today ? 'today'
+        : time >= yesterday ? 'yesterday'
+          : time >= week ? 'week' : 'older'
+    buckets[bucket].push(row)
+  }
+  return (Object.keys(buckets) as DateBucket[]).flatMap((bucket) => {
+    const members = buckets[bucket]
+    return members.length === 0 ? [] : [{ bucket, rows: members.toSorted((a, b) => at(b) - at(a)) }]
+  })
+}
+
+/**
+ * First letter or digit of a Workspace name for its glyph.
+ * @param title - Workspace title or path.
+ * @returns one uppercase character, `·` when the name has none.
+ */
+export function workspaceInitial(title: string | undefined): string {
+  const name = title?.split(/[\\/]/).filter(Boolean).at(-1) ?? ''
+  const letter = /[\p{L}\p{N}]/u.exec(name)?.[0]
+  return letter === undefined ? '·' : letter.toLocaleUpperCase()
+}
+
+/**
+ * Stable order with pinned Workspaces first, in pin order.
+ * @param workspaces - Workspaces in Host order.
+ * @param pinned - pinned Workspace ids in pin order.
+ * @returns pinned Workspaces, then the rest in Host order.
+ */
+export function pinnedFirst<T extends { readonly workspaceId: WorkspaceId }>(workspaces: readonly T[], pinned: readonly string[]): T[] {
+  if (pinned.length === 0) return [...workspaces]
+  const byId = new Map(workspaces.map(workspace => [workspace.workspaceId as string, workspace]))
+  const lead = pinned.flatMap(id => byId.get(id) ?? [])
+  const leadIds = new Set(lead.map(workspace => workspace.workspaceId))
+  return [...lead, ...workspaces.filter(workspace => !leadIds.has(workspace.workspaceId))]
+}

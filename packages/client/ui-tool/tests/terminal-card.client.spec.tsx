@@ -384,6 +384,20 @@ describe('chat row terminal body', () => {
     expect(view.getByText('Terminal 3')).toBeTruthy()
   })
 
+  it('names how a settled command ended in the collapsed header (specs/client/0006 exit chip)', () => {
+    const chip = (block: StartedToolCall | ToolResultNode) => {
+      const view = render(<GenericToolCard {...ownerProps(block)} />)
+      const element = view.container.querySelector('[data-exit-chip]')
+      const result = element === null ? null : { text: element.textContent, failed: element.className.includes('exitFailed') }
+      view.unmount()
+      return result
+    }
+    expect(chip(settled({ content: [{ type: 'text', text: 'ok\n[exit code: 0]' }] }))).toEqual({ text: '退出码 0', failed: false })
+    expect(chip(settled({ content: [{ type: 'text', text: 'boom\n[exit code: 2]' }] }))).toEqual({ text: '退出码 2', failed: true })
+    expect(chip(settled({ content: [{ type: 'text', text: 'gone\n[killed by signal: SIGTERM]' }] }))?.failed).toBe(true)
+    expect(chip(running())).toBeNull()
+  })
+
   it('a running terminal call expands to the prompt line with no output yet', () => {
     const view = render(<GenericToolCard {...ownerProps(running())} />)
     toggleRow(view)

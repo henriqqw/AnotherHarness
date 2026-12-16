@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, fireEvent, render } from '@testing-library/react'
 import { makeTranslate } from '@squidharness/squid-client-test-runtime'
 import { en as commonEn, zh as commonZh } from '@squidharness/squid-client-locale/src/locales/index.ts'
-import { ContextMeter, type ContextMeterProps } from '../src/client/skeleton/ContextMeter.tsx'
+import { ContextMeter, gaugeCells, gaugeLevel, type ContextMeterProps } from '../src/client/skeleton/ContextMeter.tsx'
 import { contextOccupancy } from '../src/client/context-occupancy.ts'
 import css from '../src/client/skeleton/ContextMeter.module.css'
 import { en, zh } from '../src/client/locales.ts'
@@ -45,7 +45,17 @@ describe('ContextMeter', () => {
     expect(meter({ contextPressure: { contextWindow: 128_000 } }).container.textContent).toBe('')
   })
 
-  it('shows the occupancy ring and opens the breakdown panel on click', () => {
+  it('draws the occupancy as an eight-cell block gauge whose tone follows the fill (specs/client/0006)', () => {
+    expect([0, 1, 12.4, 12.5, 50, 99, 100].map(gaugeCells)).toEqual([0, 1, 1, 1, 4, 7, 8])
+    expect([79, 80, 94, 95].map(gaugeLevel)).toEqual(['ok', 'warn', 'warn', 'full'])
+    const view = meter({ contextPressure: { pressureTokens: 104_000, contextWindow: 128_000 } })
+    const gauge = view.container.querySelector('[data-gauge]')!
+    expect(gauge.getAttribute('data-level')).toBe('warn')
+    expect(gauge.querySelectorAll('[data-lit]')).toHaveLength(6)
+    expect(gauge.textContent).toBe('')
+  })
+
+  it('shows the occupancy gauge and opens the breakdown panel on click', () => {
     const view = meter({
       contextPressure: { pressureTokens: 32_000, contextWindow: 128_000 },
       contextBreakdown: BREAKDOWN,
@@ -97,7 +107,7 @@ describe('ContextMeter', () => {
     expect(panel.textContent).toContain('~0 / 128K')
   })
 
-  it('reads the ring from the projected figure so a compaction shows at once', () => {
+  it('reads the gauge from the projected figure so a compaction shows at once', () => {
     // Same provider sample, a surface a compaction just shrank: the ring must
     // follow the projection rather than the sample it is anchored to.
     const view = meter({
