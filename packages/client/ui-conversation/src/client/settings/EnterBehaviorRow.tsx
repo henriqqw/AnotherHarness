@@ -2,8 +2,9 @@
 import { useState } from 'react'
 import type { SnapshotStore } from '@squidharness/squid-client-store'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
-import { IconChevronDownOutlineRegular, Menu } from '@squidharness/squid-client-ui-primitives'
+import { IconChevronDownOutlineRegular, Menu, ResetButton } from '@squidharness/squid-client-ui-primitives'
 import type { BusyEnterBehavior } from '../contract/composer-submission.ts'
+import { DEFAULT_BUSY_ENTER_BEHAVIOR } from '../../submission-settings.ts'
 import type { ConversationKey } from '../locales.ts'
 import css from './EnterBehaviorRow.module.css'
 
@@ -32,21 +33,33 @@ const OPTIONS: readonly {
 ]
 
 /**
- * Render the busy-state Enter behavior selector.
+ * Render the busy-state Enter behavior selector. A change or Reset writes at
+ * once and confirms with the shell's Saved toast; choosing the current value
+ * writes nothing.
  * @param props - composed Settings slot props.
  * @returns the preference row.
  */
-export function EnterBehaviorRow({ useBusyEnter, setBusyEnter, t }: EnterBehaviorRowProps) {
+export function EnterBehaviorRow({ useBusyEnter, setBusyEnter, saved, t }: EnterBehaviorRowProps) {
   const behavior = useBusyEnter(value => value)
   const [open, setOpen] = useState(false)
   const selectedLabel = behavior === 'queue' ? 'settings.enter.queue' : 'settings.enter.steer'
+  const title = t('settings.enter.title')
+  const write = (next: BusyEnterBehavior): void => {
+    if (next === behavior) return
+    setBusyEnter(next)
+    saved?.()
+  }
+  const reset = behavior === DEFAULT_BUSY_ENTER_BEHAVIOR
+    ? null
+    : <ResetButton label={t('settings.enter.reset')} ariaLabel={t('settings.enter.resetRow', { title })} onReset={() => { write(DEFAULT_BUSY_ENTER_BEHAVIOR) }} />
 
   return (
     <div className={css.row}>
       <div className={css.rowText}>
-        <div className={css.title}>{t('settings.enter.title')}</div>
+        <div className={css.title}>{title}</div>
         <div className={css.desc}>{t('settings.enter.description')}</div>
       </div>
+      {reset}
       <Menu
         open={open}
         onClose={() => { setOpen(false) }}
@@ -54,7 +67,7 @@ export function EnterBehaviorRow({ useBusyEnter, setBusyEnter, t }: EnterBehavio
         selectedId={behavior}
         onSelect={(id) => {
           setOpen(false)
-          setBusyEnter(id as BusyEnterBehavior)
+          write(id as BusyEnterBehavior)
         }}
         align="end"
         portal

@@ -1,10 +1,12 @@
-/** The Catalog tab: the Add source form, then each source with its refresh state and its bundles. */
+/** The Catalog tab: the Add source form, then each source with its refresh state, its bundles, and Remove source in its ⋯ menu. */
 import { useId, useState, type FormEvent, type ReactNode } from 'react'
 import type { SkillBundleView, SkillSourceId, SkillSourceRequest, SkillSourceView } from '@squidharness/squid-api-remotes/client'
-import { Button, Input, rankByName, SegmentedControl, Tag } from '@squidharness/squid-client-ui-primitives'
+import {
+  Button, EmptyState, Input, OverflowMenu, rankByName, SegmentedControl, SettingsCard, SettingsSection, Tag,
+} from '@squidharness/squid-client-ui-primitives'
 import type { SkillsFailure } from './skills-store.ts'
 import {
-  failureText, refreshErrorText, sizeText, sourceLocation, timeText, unavailableText, type SkillsTranslate,
+  failureText, refreshErrorText, removalConfirm, sizeText, sourceLocation, timeText, unavailableText, type SkillsTranslate,
 } from './text.ts'
 import css from './SkillsSection.module.css'
 
@@ -115,55 +117,67 @@ function SourceCard({ listed, pending, t, onRefresh, onRemove, onInstall }: {
       ...refresh.commit === undefined ? [] : [t('commit', { commit: refresh.commit.slice(0, 12) })],
     ].join(' · ')
   return (
-    <li className={css.card} data-skill-source={source.id}>
-      <div className={css.cardHead}>
-        <div className={css.cardMain}>
-          <span className={css.name}>{source.id}</span>
-          <code className={css.location}>{sourceLocation(source)}</code>
-          <span className={css.meta}>{status}</span>
-        </div>
-        <div className={css.actions}>
-          <Button variant="outline" disabled={refreshing} onClick={() => { onRefresh(source.id) }}>
-            {refreshing ? t('refreshing') : t('refresh')}
-          </Button>
-          <Button variant="ghost" disabled={pending.includes(`source:${source.id}`)} onClick={() => { onRemove(source.id) }}>
-            {t('removeSource')}
-          </Button>
-        </div>
-      </div>
-      {refresh.error === undefined ? null : <p className={css.error} role="alert">{refreshErrorText(refresh.error, t)}</p>}
-      {view.unavailable === undefined ? null : <p className={css.warning}>{unavailableText(view.unavailable, t)}</p>}
-      {bundles.length === 0
-        ? null
-        : (
-          <ul className={css.bundles}>
-            {bundles.map(({ bundle }) => (
-              <li key={bundle.name} className={css.bundle} data-skill-bundle={bundle.name}>
-                <div className={css.cardMain}>
-                  <span className={css.name}>{bundle.name}</span>
-                  <span className={css.description}>{bundle.description}</span>
-                  <span className={css.meta}>{sizeText(bundle.files, bundle.bytes, t)}</span>
-                </div>
-                <BundleAction bundle={bundle} t={t} onInstall={() => { onInstall(source.id, bundle.name) }} />
-              </li>
-            ))}
-          </ul>
+    <li data-skill-source={source.id}>
+      <SettingsCard
+        anchor={`source:${source.id}`}
+        title={source.id}
+        actions={(
+          <>
+            <Button variant="outline" disabled={refreshing} onClick={() => { onRefresh(source.id) }}>
+              {refreshing ? t('refreshing') : t('refresh')}
+            </Button>
+            <OverflowMenu
+              label={t('moreActions', { name: source.id })}
+              disabled={pending.includes(`source:${source.id}`)}
+              items={[{
+                id: 'remove',
+                label: t('removeSource'),
+                danger: true,
+                confirm: removalConfirm(
+                  t('confirmRemoveSourceTitle', { name: source.id }), t('confirmRemoveSourceDescription'), t('removeSource'), t,
+                ),
+              }]}
+              onSelect={() => { onRemove(source.id) }}
+            />
+          </>
         )}
-      {invalid.length === 0
-        ? null
-        : (
-          <div className={css.invalid}>
-            <h4 className={css.filesHead}>{t('notInstallable')}</h4>
+      >
+        <code className={css.location}>{sourceLocation(source)}</code>
+        <span className={css.meta}>{status}</span>
+        {refresh.error === undefined ? null : <p className={css.error} role="alert">{refreshErrorText(refresh.error, t)}</p>}
+        {view.unavailable === undefined ? null : <p className={css.warning}>{unavailableText(view.unavailable, t)}</p>}
+        {bundles.length === 0
+          ? null
+          : (
             <ul className={css.bundles}>
-              {invalid.map(({ item }) => (
-                <li key={item.path} className={css.bundle} data-skill-invalid={item.path}>
-                  <code className={css.location}>{item.path}</code>
-                  <span className={css.meta}>{t(`bundle.${item.reason}`)}</span>
+              {bundles.map(({ bundle }) => (
+                <li key={bundle.name} className={css.bundle} data-skill-bundle={bundle.name}>
+                  <div className={css.cardMain}>
+                    <span className={css.name}>{bundle.name}</span>
+                    <span className={css.description}>{bundle.description}</span>
+                    <span className={css.meta}>{sizeText(bundle.files, bundle.bytes, t)}</span>
+                  </div>
+                  <BundleAction bundle={bundle} t={t} onInstall={() => { onInstall(source.id, bundle.name) }} />
                 </li>
               ))}
             </ul>
-          </div>
-        )}
+          )}
+        {invalid.length === 0
+          ? null
+          : (
+            <div className={css.invalid}>
+              <h4 className={css.filesHead}>{t('notInstallable')}</h4>
+              <ul className={css.bundles}>
+                {invalid.map(({ item }) => (
+                  <li key={item.path} className={css.bundle} data-skill-invalid={item.path}>
+                    <code className={css.location}>{item.path}</code>
+                    <span className={css.meta}>{t(`bundle.${item.reason}`)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+      </SettingsCard>
     </li>
   )
 }
@@ -192,27 +206,33 @@ export function CatalogTab({ sources, query, pending, t, onAdd, onRefresh, onRem
   // A source shows while searching only when one of its bundles matches.
   const shown = trimmed === '' ? listed : listed.filter(entry => entry.bundles.length > 0 || entry.invalid.length > 0)
   return (
-    <div className={css.catalog}>
-      <AddSourceForm t={t} onAdd={onAdd} />
-      {sources.length === 0
-        ? <p className={css.status}>{t('sourcesEmpty')}</p>
-        : shown.length === 0
-          ? <p className={css.status}>{t('noMatches')}</p>
-          : (
-            <ul className={css.cards}>
-              {shown.map(entry => (
-                <SourceCard
-                  key={entry.view.source.id}
-                  listed={entry}
-                  pending={pending}
-                  t={t}
-                  onRefresh={onRefresh}
-                  onRemove={onRemoveSource}
-                  onInstall={onInstall}
-                />
-              ))}
-            </ul>
-          )}
-    </div>
+    <>
+      <SettingsSection title={t('addSource')}>
+        <SettingsCard>
+          <AddSourceForm t={t} onAdd={onAdd} />
+        </SettingsCard>
+      </SettingsSection>
+      <SettingsSection title={t('sourcesSection')}>
+        {sources.length === 0
+          ? <EmptyState title={t('sourcesEmptyTitle')} description={t('sourcesEmpty')} />
+          : shown.length === 0
+            ? <EmptyState title={t('noMatches')} />
+            : (
+              <ul className={css.cards}>
+                {shown.map(entry => (
+                  <SourceCard
+                    key={entry.view.source.id}
+                    listed={entry}
+                    pending={pending}
+                    t={t}
+                    onRefresh={onRefresh}
+                    onRemove={onRemoveSource}
+                    onInstall={onInstall}
+                  />
+                ))}
+              </ul>
+            )}
+      </SettingsSection>
+    </>
   )
 }

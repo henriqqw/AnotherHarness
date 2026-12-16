@@ -72,7 +72,7 @@ describe('permission settings store', () => {
       currentValue: 'read-only',
       revision: 4,
     })
-    await controller.select('workspace-write')
+    expect(await controller.select('workspace-write')).toBe(true)
     expect(mutate).toHaveBeenCalledWith(
       'permission',
       [{ op: 'set', path: ['defaultPreset'], value: 'workspace-write' }],
@@ -101,7 +101,7 @@ describe('permission settings store', () => {
       }),
     }).controller
     await failing.load()
-    await failing.select('workspace-write')
+    expect(await failing.select('workspace-write')).toBe(false)
     expect(failing.store.getSnapshot()).toMatchObject({ status: 'error', error: 'stale' })
   })
 
@@ -119,7 +119,7 @@ describe('permission settings store', () => {
       writable: false,
       revision: 2,
     })
-    await readOnly.select('workspace-write')
+    expect(await readOnly.select('workspace-write')).toBe(false)
     expect(mutate).not.toHaveBeenCalled()
 
     const rejected = permissionController({

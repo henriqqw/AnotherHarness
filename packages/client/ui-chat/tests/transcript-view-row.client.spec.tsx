@@ -35,7 +35,7 @@ function noPendingInteraction() {
 // The resource hook the resources plugin merges into GlobalStandardProps; this row reads no address.
 const useResource = (() => ({ status: 'none' as const, value: undefined, failure: undefined })) as GlobalStandardProps['useResource']
 
-function mount(mode: TranscriptViewMode = 'standard', dictionary: typeof en | typeof zh = en) {
+function mount(mode: TranscriptViewMode = 'standard', dictionary: typeof en | typeof zh = en, saved?: () => void) {
   const source = createSnapshotStore<TranscriptViewMode>(mode)
   const collapseTiming = createSnapshotStore<CollapseTiming>('completion')
   const setTranscriptView = vi.fn((next: TranscriptViewMode) => { source.set(next) })
@@ -49,9 +49,11 @@ function mount(mode: TranscriptViewMode = 'standard', dictionary: typeof en | ty
     useResource,
     useTranscriptView: bindSnapshotSelector(source),
     useCollapseTiming: bindSnapshotSelector(collapseTiming),
+    transcriptDefault: 'standard',
     setTranscriptView,
     setCollapseTiming,
     t: makeTranslate(dictionary),
+    ...saved === undefined ? {} : { saved },
   }
   render(<TranscriptViewRow {...props} />)
   return { setTranscriptView, setCollapseTiming, collapseTiming, props }
@@ -246,5 +248,63 @@ describe('PerformanceUsageRow', () => {
     expect(setPerformanceUsage).toHaveBeenCalledWith('compact')
     expect(screen.getAllByRole('button', { name: 'Compact' })).toHaveLength(1)
     expect(b.setTranscriptView).not.toHaveBeenCalled()
+  })
+})
+
+describe('General rows Reset and Saved (client/0004)', () => {
+  it('AC-18 shows Reset only while work details and collapse timing differ from their defaults, and Reset restores them', () => {
+    const b = mount('verbose')
+    expect(screen.queryByRole('button', { name: 'Reset When to Collapse Work Details' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Reset Work details' }))
+    expect(b.setTranscriptView).toHaveBeenLastCalledWith('standard')
+    expect(screen.queryByRole('button', { name: 'Reset Work details' })).toBeNull()
+    act(() => { b.collapseTiming.set('next-input') })
+    const reset = screen.getByRole('button', { name: 'Reset When to Collapse Work Details' })
+    expect(reset.textContent).toBe('Reset')
+    fireEvent.click(reset)
+    expect(b.setCollapseTiming).toHaveBeenLastCalledWith('completion')
+    expect(document.querySelector('[data-settings-reset]')).toBeNull()
+  })
+
+  it('AC-8 confirms each work-details write once with Saved, and none for an unchanged choice or collapse timing', () => {
+    const saved = vi.fn()
+    const b = mount('standard', en, saved)
+    fireEvent.click(screen.getByRole('button', { name: 'Standard' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Standard' }))
+    expect(b.setTranscriptView).not.toHaveBeenCalled()
+    expect(saved).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: 'Standard' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Detailed' }))
+    expect(saved).toHaveBeenCalledTimes(1)
+    fireEvent.click(screen.getByRole('button', { name: 'Reset Work details' }))
+    expect(saved).toHaveBeenCalledTimes(2)
+    fireEvent.click(screen.getByRole('button', { name: 'On completion' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'On next message' }))
+    expect(saved).toHaveBeenCalledTimes(2)
+  })
+
+  it('AC-18 AC-8 resets link opening and performance detail to their defaults with one Saved each', () => {
+    const saved = vi.fn()
+    const b = mount('standard', zh, saved)
+    const links = createSnapshotStore<LinkOpening>('new-tab')
+    const performance = createSnapshotStore<PerformanceUsageMode>('compact')
+    const setLinkOpening = vi.fn((destination: LinkOpening) => { links.set(destination) })
+    const setPerformanceUsage = vi.fn((mode: PerformanceUsageMode) => { performance.set(mode) })
+    render(<>
+      <LinkOpeningRow {...b.props} useLinkOpening={bindSnapshotSelector(links)}
+        useBrowserAvailable={bindSnapshotSelector(createSnapshotStore(true))} setLinkOpening={setLinkOpening} />
+      <PerformanceUsageRow {...b.props} usePerformanceUsage={bindSnapshotSelector(performance)} setPerformanceUsage={setPerformanceUsage} />
+    </>)
+    fireEvent.click(screen.getByRole('button', { name: '重置网页链接默认打开方式' }))
+    expect(setLinkOpening).toHaveBeenLastCalledWith('sidebar')
+    fireEvent.click(screen.getByRole('button', { name: '重置性能与用量' }))
+    expect(setPerformanceUsage).toHaveBeenLastCalledWith('detailed')
+    expect(saved).toHaveBeenCalledTimes(2)
+    expect(document.querySelector('[data-settings-reset]')).toBeNull()
+  })
+
+  it('AC-23 localizes the Reset copy in English and Chinese', () => {
+    expect([en['settings.reset'], en['settings.resetRow']]).toEqual(['Reset', 'Reset {title}'])
+    expect([zh['settings.reset'], zh['settings.resetRow']]).toEqual(['重置', '重置{title}'])
   })
 })

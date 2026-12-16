@@ -43,9 +43,9 @@ Mount the service beside the Session store, the projection registry, the project
 
 ### The summary
 
-`usage.summary({ timeZone, asOf })` takes an IANA time zone and the client's current epoch milliseconds. It returns today, this-week (Monday 00:00 local through today), and all-time totals; one row per kind (`chat` or `compaction`), provider, and model; `heatmapDays` local days with levels 0–4; the current and best streaks of active days; and the index coverage (`sessions`, `pending`, `failed`). The Host returns counters only. Clients derive cache hit, output speed, and time to first token from them.
+`usage.summary({ timeZone, asOf, period })` takes an IANA time zone, the client's current epoch milliseconds, and an optional `period` of `7d`, `30d`, `84d` (the default), or `all`. It returns today, this-week (Monday 00:00 local through today), and all-time totals; the `periodTotals` of the last 7, 30, or 84 local days ending today, or of every day; one row per kind (`chat` or `compaction`), provider, and model within that period; `heatmapDays` local days with levels 0–4; the current and best streaks of active days; and the index coverage (`sessions`, `pending`, `failed`). The Host returns counters only. Clients derive cache hit, output speed, and time to first token from them.
 
-An unknown zone or an invalid instant rejects with `gateway/bad-request`, and an aborted call with `gateway/cancelled`. The Host emits `usage/updated` after a live Session's turn or standalone compaction changed its ledger, after each indexed Session, and after a deletion; clients refetch.
+An unknown zone or period or an invalid instant rejects with `gateway/bad-request`, and an aborted call with `gateway/cancelled`. The Host emits `usage/updated` after a live Session's turn or standalone compaction changed its ledger, after each indexed Session, and after a deletion; clients refetch.
 
 ### Failures and recovery
 
@@ -69,7 +69,7 @@ The ledger is a pure fold registered on `ctx.sessionProjections` without a wire 
 |---|---|
 | [`src/index.ts`](src/index.ts) | `UsageService`: unit registration, the `usage.summary` method, background indexing, and `usage/updated` |
 | [`src/ledger.ts`](src/ledger.ts) | The `usageLedger` fold: attempt settlement and replacement, routes, timing, compaction rows |
-| [`src/summary.ts`](src/summary.ts) | Local days, the Monday week, quartile heatmap levels, streaks, and model rows |
+| [`src/summary.ts`](src/summary.ts) | Local days, the Monday week, periods, quartile heatmap levels, streaks, and model rows |
 | [`src/types.ts`](src/types.ts) | Request and summary fields and the `usage/updated` event |
 
 ### Read ladder

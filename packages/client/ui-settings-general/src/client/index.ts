@@ -32,7 +32,7 @@ import { DesktopUpdateBadge } from './DesktopUpdateIndicator.tsx'
 import type { DesktopUpdateBridge } from '../types.ts'
 import { DesktopUpdateSource } from './desktop-update-source.ts'
 import { CloseLabel, HeaderContent, TriggerContent } from './chrome.tsx'
-import { GeneralSection, type GeneralSectionInjected } from './GeneralSection.tsx'
+import { GeneralSection, type GeneralRow, type GeneralSectionInjected } from './GeneralSection.tsx'
 import { CurrentVersionRow } from './CurrentVersionRow.tsx'
 import { DeveloperToolsRow, type DeveloperToolsRowInjected } from './DeveloperToolsRow.tsx'
 import { SettingsDocumentAction } from './SettingsDocumentAction.tsx'
@@ -93,7 +93,7 @@ export function apply(ctx: ClientContext): void {
   // read — no locale/change re-registration wiring.
   const t = ctx.locale.bind(NS)
   ctx.slots.inject('settings.general.item', () => ctx.slots.register({
-    name: 'settings.general.item', id: 'developer-tools', order: 15, locale: NS,
+    name: 'settings.general.item', id: 'developer-tools', order: 15, section: 'about', locale: NS,
     search: () => [{ anchor: 'developer-tools', label: t('developerTools.title') }],
     inject: (): DeveloperToolsRowInjected => ({
       hooks: { developerTools: ctx.configForms.developerTools.enabled },
@@ -102,7 +102,7 @@ export function apply(ctx: ClientContext): void {
   }, DeveloperToolsRow))
   // Version information follows the core preferences.
   ctx.slots.inject('settings.general.item', () => ctx.slots.register({
-    name: 'settings.general.item', id: 'current-version', order: 100, locale: NS,
+    name: 'settings.general.item', id: 'current-version', order: 100, section: 'about', locale: NS,
     search: () => [{ anchor: 'current-version', label: t('general.versionSearch') }],
   }, CurrentVersionRow))
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'ui-settings-general: dictionaries')
@@ -323,18 +323,21 @@ export function apply(ctx: ClientContext): void {
   }
   ctx.slots.inject('settings.close', () =>
     ctx.slots.register({ name: 'settings.close', locale: NS }, CloseLabel))
-  // General row ids in ledger order, the anchors the General page renders.
+  // General rows in ledger order with their sections; the ids are the anchors the General page renders.
   let itemsVersion = -1
-  let itemIds: readonly string[] = []
-  const generalItems: HostObservable<readonly string[]> = {
+  let itemRows: readonly GeneralRow[] = []
+  const generalItems: HostObservable<readonly GeneralRow[]> = {
     getSnapshot: () => {
       const version = ctx.slots.getVersion('settings.general.item')
       if (version !== itemsVersion) {
         itemsVersion = version
-        /* v8 ignore next -- list-slot registration requires id */
-        itemIds = ctx.slots.entries('settings.general.item').map(entry => entry.options.id ?? '')
+        itemRows = ctx.slots.entries('settings.general.item').map(entry => ({
+          /* v8 ignore next -- list-slot registration requires id */
+          id: entry.options.id ?? '',
+          section: slotOptionsOf('settings.general.item', entry).section,
+        }))
       }
-      return itemIds
+      return itemRows
     },
     subscribe: listener => ctx.slots.subscribe('settings.general.item', listener),
   }

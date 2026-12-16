@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
-/** The Usage section as Settings renders it (session/0002 AC-4, AC-6, AC-7, AC-10). */
+/** The Usage page as Settings renders it (session/0002 AC-4, AC-6, AC-7, AC-10; client/0004 AC-7, AC-21, AC-23, AC-24). */
 
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { bindSnapshotSelector } from '@squidharness/squid-client-test-runtime'
 import { createSnapshotStore } from '@squidharness/squid-client-store'
-import { UsageSection, type UsageSectionProps } from '../src/client/UsageSection.tsx'
+import { monthLabels, UsageSection, type UsageSectionProps } from '../src/client/UsageSection.tsx'
 import type { UsageSectionState } from '../src/client/usage-controller.ts'
 import { en, zh, type UsageSettingsLocaleKey } from '../src/client/locales.ts'
 import { heatmap, modelRow, summary, totals, unroutedRow } from './summary-fixture.client.ts'
@@ -42,19 +42,24 @@ function translator(dictionary: Dictionary) {
   }
 }
 
-function renderSection(state: UsageSectionState, dictionary: Dictionary = en) {
+function renderSection(partial: Partial<UsageSectionState> & Pick<UsageSectionState, 'summary' | 'failed'>, dictionary: Dictionary = en) {
+  const state: UsageSectionState = { period: '84d', providers: new Set(), ...partial }
   const store = createSnapshotStore<UsageSectionState>(state)
   const load = vi.fn()
-  const props = { t: translator(dictionary), load, useUsageSection: bindSnapshotSelector(store) } as UsageSectionProps
+  const setPeriod = vi.fn()
+  const openProvider = vi.fn()
+  const useUsageSection = bindSnapshotSelector(store)
+  const props = { t: translator(dictionary), load, setPeriod, openProvider, useUsageSection } as UsageSectionProps
   render(<UsageSection {...props} />)
-  return { load, store }
+  return { load, store, setPeriod, openProvider }
 }
 
 const busy = summary({
   today: totals({ totalTokens: 1_250, requests: 1 }),
   week: totals({ totalTokens: 2_400_000, requests: 12 }),
-  allTime: totals({
-    inputTokens: 300, cacheReadTokens: 100, cacheWriteTokens: 600, totalTokens: 2_400_000,
+  allTime: totals({ totalTokens: 9_000_000, requests: 40 }),
+  periodTotals: totals({
+    inputTokens: 300, cacheReadTokens: 100, cacheWriteTokens: 600, totalTokens: 2_400_000, requests: 20,
     decodeTokens: 900, decodeMs: 3_000, ttftMs: 3_600, ttftSteps: 2,
   }),
   heatmap: heatmap({ '2026-03-28': [2, 500], '2026-03-29': [4, 1_250] }),
@@ -90,6 +95,7 @@ describe('UsageSection', () => {
 
   it('shows totals with request counts and streaks in days', () => {
     renderSection({ summary: busy, failed: false })
+    expect(screen.getByText('Last 84 days').parentElement!.textContent).toBe('Last 84 days2.4M20 requests')
     const today = screen.getByText(en.today).parentElement!
     expect(today.textContent).toBe('Today1.3K1 request')
     expect(within(today).getByTitle('1,250').textContent).toBe('1.3K')
@@ -111,7 +117,7 @@ describe('UsageSection', () => {
 
   it('AC-6, AC-7: shows overall cache hit, speed, and first-token time, and states each formula', () => {
     renderSection({ summary: busy, failed: false })
-    const tiles = screen.getByRole('heading', { name: en.efficiency }).parentElement!
+    const tiles = screen.getByRole('region', { name: en.efficiency })
     expect(within(tiles).getByText(en.cacheHit).closest('div')!.textContent).toBe('Cache hit25%')
     expect(within(tiles).getByText(en.outputSpeed).closest('div')!.textContent).toBe('Output speed300 tok/s')
     expect(within(tiles).getByText(en.ttft).closest('div')!.textContent).toBe('Time to first token1.8 s')
@@ -135,7 +141,7 @@ describe('UsageSection', () => {
     renderSection({ summary: summary({ index: { sessions: 3, pending: 2, failed: 1 } }), failed: false })
     expect(screen.getByRole('status').textContent).toBe('Indexing 2 conversations…')
     expect(screen.getByRole('note').textContent).toBe('1 conversation could not be read and is not counted.')
-    expect(screen.getByText(en.noUsage)).toBeTruthy()
+    expect(screen.getByText(en.noUsage).closest('[data-empty-state]')).not.toBeNull()
     expect(screen.queryByRole('table')).toBeNull()
     cleanup()
 
@@ -144,15 +150,93 @@ describe('UsageSection', () => {
     expect(screen.getByRole('note').textContent).toBe('2 conversations could not be read and are not counted.')
   })
 
-  it('AC-10: renders every visible string, accessible name, and tooltip from the zh dictionary', () => {
+  it('AC-7: lays the page out with SettingsPage, its sections, cards, and an EmptyState', () => {
+    renderSection({ summary: busy, failed: false })
+    const page = document.querySelector('[data-settings-page]')!
+    expect(within(page as HTMLElement).getByRole('heading', { level: 2 }).textContent).toBe(en.nav)
+    expect(page.textContent).toContain(en.intro)
+    expect(screen.getAllByRole('region').map(region => region.getAttribute('aria-labelledby') === null ? '' : document.getElementById(region.getAttribute('aria-labelledby')!)!.textContent))
+      .toEqual([en.nav, en.overview, en.activity, en.efficiency, en.models])
+    expect(document.querySelector('[data-settings-row="activity"]')).not.toBeNull()
+    expect(document.querySelector('[data-settings-row="models"]')).not.toBeNull()
+  })
+
+  it('AC-21: offers 7, 30, and 84 days and All at the top right, 84 days selected, and asks for the chosen period', () => {
+    const { setPeriod } = renderSection({ summary: busy, failed: false })
+    const control = screen.getByRole('tablist', { name: en.periodLabel })
+    expect(within(control).getAllByRole('tab').map(tab => tab.textContent)).toEqual(['7 days', '30 days', '84 days', 'All'])
+    expect(within(control).getByRole('tab', { selected: true }).textContent).toBe('84 days')
+    fireEvent.click(within(control).getByRole('tab', { name: '7 days' }))
+    expect(setPeriod).toHaveBeenCalledWith('7d')
+    const panel = screen.getByRole('tabpanel')
+    expect(panel.getAttribute('aria-labelledby')).toBe(within(control).getByRole('tab', { selected: true }).id)
+    expect(within(panel).getByRole('table')).toBeTruthy()
+    cleanup()
+
+    renderSection({ summary: busy, failed: false, period: 'all' })
+    expect(screen.getByRole('tab', { selected: true }).textContent).toBe('All')
+    expect(screen.getByText('All time').parentElement!.textContent).toBe('All time2.4M20 requests')
+  })
+
+  it('AC-21: spans the heatmap over one column per week, labels months, shows a five-level legend and a tooltip per day', () => {
+    renderSection({ summary: busy, failed: false })
+    const card = document.querySelector('[data-settings-row="activity"]') as HTMLElement
+    expect((card.querySelector('[style]') as HTMLElement).style.getPropertyValue('--usage-weeks')).toBe('12')
+    // The 84 days end 2026-03-29, so the columns start on 2026-01-05, 2026-02-02, and 2026-03-02.
+    const months = Array.from(card.querySelector('[aria-hidden="true"]')!.children, label => label.textContent)
+    expect(months).toHaveLength(12)
+    expect(months.filter(label => label !== '')).toEqual(['Jan', 'Feb', 'Mar'])
+    const legend = within(card).getByRole('img', { name: en.legendLabel })
+    expect(Array.from(legend.querySelectorAll('[data-level]'), swatch => swatch.getAttribute('data-level'))).toEqual(['0', '1', '2', '3', '4'])
+    expect(legend.textContent).toBe('LessMore')
+    fireEvent.mouseEnter(screen.getByLabelText('2026-03-29: 1.3K tokens'))
+    expect(screen.getByRole('tooltip').textContent).toBe('2026-03-29: 1.3K tokens')
+  })
+
+  it('AC-21: labels the first column only when the next month label is three columns away', () => {
+    const t = translator(en) as Parameters<typeof monthLabels>[0]
+    const week = (date: string) => [{ date, totalTokens: 0, level: 0 as const }]
+    expect(monthLabels(t, [week('2026-01-26'), week('2026-02-02'), week('2026-02-09')])).toEqual(['', 'Feb', ''])
+    expect(monthLabels(t, [week('2026-01-05'), week('2026-01-12'), week('2026-01-19'), week('2026-01-26'), week('2026-02-02')]))
+      .toEqual(['Jan', '', '', '', 'Feb'])
+    expect(monthLabels(t, [week('2026-05-04'), week('2026-05-11')])).toEqual(['May', ''])
+  })
+
+  it('AC-21, AC-24: shows each routed row\'s provider glyph and links it to the provider card only while the provider is configured', () => {
+    const { openProvider } = renderSection({ summary: busy, failed: false, providers: new Set(['acme']) })
+    const table = screen.getByRole('table')
+    const glyphs = table.querySelectorAll('[data-monogram]')
+    expect(Array.from(glyphs, glyph => glyph.getAttribute('data-monogram'))).toEqual(['A', 'A'])
+    for (const glyph of glyphs) expect(glyph.querySelector('img, svg image, use')).toBeNull()
+    const links = within(table).getAllByRole('button', { name: 'acme / fast-1' })
+    expect(links).toHaveLength(2)
+    fireEvent.mouseEnter(links[0]!)
+    expect(screen.getByRole('tooltip').textContent).toBe('Open acme in Models')
+    fireEvent.click(links[0]!)
+    expect(openProvider).toHaveBeenCalledWith('acme')
+    cleanup()
+
+    renderSection({ summary: busy, failed: false })
+    expect(within(screen.getByRole('table')).queryByRole('button')).toBeNull()
+    expect(screen.getByRole('table').querySelectorAll('[data-monogram]')).toHaveLength(2)
+    cleanup()
+
+    renderSection({ summary: summary({ models: [modelRow({ provider: '--' })] }), failed: false })
+    expect(screen.getByRole('table').querySelector('[data-monogram]')!.getAttribute('data-monogram')).toBe('?')
+  })
+
+  it('AC-10, AC-23: renders every visible string, accessible name, and tooltip from the zh dictionary', () => {
     renderSection({ summary: busy, failed: false }, zh)
     expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('用量')
     expect(screen.getByRole('list', { name: '每日 token，最近 84 天' })).toBeTruthy()
+    expect(screen.getByRole('tablist', { name: '时段' })).toBeTruthy()
+    expect(screen.getByRole('img', { name: zh.legendLabel })).toBeTruthy()
+    expect(screen.getByText('最近 84 天').parentElement!.textContent).toBe('最近 84 天2.4M20 次请求')
     expect(screen.getByLabelText('2026-03-29：1.3K token')).toBeTruthy()
     expect(screen.getByText('今天').parentElement!.textContent).toBe('今天1.3K1 次请求')
     expect(screen.getByRole('columnheader', { name: '缓存读取' })).toBeTruthy()
     expect(screen.getByText('未知模型')).toBeTruthy()
-    const tiles = screen.getByRole('heading', { name: '效率' }).parentElement!
+    const tiles = screen.getByRole('region', { name: '效率' })
     expect(within(tiles).getByText('首 token 时间').closest('div')!.textContent).toBe('首 token 时间1.8 秒')
     fireEvent.focus(within(tiles).getByText('输出速度'))
     expect(screen.getByRole('tooltip').textContent).toBe(zh.outputSpeedFormula)
@@ -162,7 +246,7 @@ describe('UsageSection', () => {
     }
   })
 
-  it('keeps the zh and en dictionaries on the same keys', () => {
+  it('AC-23: keeps the zh and en dictionaries on the same keys, each translated', () => {
     expect(Object.keys(zh).sort()).toEqual(Object.keys(en).sort())
   })
 })

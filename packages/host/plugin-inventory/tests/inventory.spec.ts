@@ -196,6 +196,19 @@ describe('PluginInventoryGateway', () => {
     expect((await inventory.list()).entries.some(entry => entry.entryId === pendingId)).toBe(false)
   })
 
+  it('AC-19 states why a row is off: its load failure with the error, or its condition', async () => {
+    const { ctx, inventory } = await harness()
+    ctx.loader.builtins.broken = () => { throw new Error('missing credential') }
+    const brokenId = await ctx.loader.create({ name: 'cordis:broken' }).catch(() => undefined)
+    const conditionalId = await ctx.loader.create({ name: 'cordis:active', disabled: { __jsExpr: 'true' } as never })
+    const entries = (await inventory.list()).entries
+    expect(entries.find(entry => entry.moduleName === 'cordis:broken')).toMatchObject({
+      fiberPhase: 'failed', loadError: 'missing credential',
+    })
+    expect(brokenId === undefined || entries.some(entry => entry.entryId === brokenId)).toBe(true)
+    expect(entries.find(entry => entry.entryId === conditionalId)).toMatchObject({ enabled: false, condition: 'true' })
+  })
+
   it('carries each composed preset with root-fiber states mapped to phases', async () => {
     const { ctx, inventory } = await harness()
     ctx.provide('agentPresets', {

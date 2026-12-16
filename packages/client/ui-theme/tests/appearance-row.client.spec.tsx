@@ -22,6 +22,7 @@ const COPY: Record<string, string> = {
   'appearance.light': 'Light',
   'appearance.dark': 'Dark',
   'appearance.system': 'System',
+  'reset': 'Reset',
 }
 
 function emptySessions() {
@@ -40,7 +41,7 @@ type AttentionSnapshot = Parameters<Parameters<AppearanceRowComponentProps['useS
 const noAttention: AttentionSnapshot = new Map()
 const useSessionStatus: AppearanceRowComponentProps['useSessionStatus'] = selector => selector(noAttention)
 
-function mount(preference: ThemePreference = 'system') {
+function mount(preference: ThemePreference = 'system', saved?: () => void) {
   // Real store instance — the sanctioned zero-machinery path for tests.
   const store = createAppearanceRowStore().create()
   store.actions.sync(preference, 0)
@@ -52,8 +53,9 @@ function mount(preference: ThemePreference = 'system') {
     useWorkspaces: emptyWorkspaces(),
     useStore: bindSnapshotSelector(store),
     actions: store.actions,
-    t: (key: string) => COPY[key] ?? key,
+    t: (key: string, params?: Record<string, unknown>) => (key === 'reset.label' ? `Reset ${String(params?.row)}` : COPY[key] ?? key),
     setTheme,
+    ...saved === undefined ? {} : { saved },
   }
   render(<AppearanceRow {...props} />)
   return { store, setTheme }
@@ -80,5 +82,28 @@ describe('AppearanceRow', () => {
     act(() => { b.store.actions.sync('light', 1) })
     expect(pressed(/Light/)).toBe('true')
     expect(pressed(/Dark/)).toBe('false')
+  })
+
+  it('AC-18 shows Reset only off the default preference, and Reset writes the default', () => {
+    const saved = vi.fn()
+    const b = mount('dark', saved)
+    const reset = screen.getByRole('button', { name: 'Reset Appearance' })
+    expect(reset.textContent).toBe('Reset')
+    fireEvent.click(reset)
+    expect(b.setTheme).toHaveBeenCalledWith('system')
+    expect(saved).toHaveBeenCalledOnce()
+    act(() => { b.store.actions.sync('system', 1) })
+    expect(screen.queryByRole('button', { name: 'Reset Appearance' })).toBeNull()
+  })
+
+  it('AC-8 writes a new preference once with the Saved toast, and the selected cube writes nothing', () => {
+    const saved = vi.fn()
+    const b = mount('system', saved)
+    fireEvent.click(screen.getByRole('button', { name: /System/ }))
+    expect(b.setTheme).not.toHaveBeenCalled()
+    expect(saved).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: /Dark/ }))
+    expect(b.setTheme).toHaveBeenCalledTimes(1)
+    expect(saved).toHaveBeenCalledTimes(1)
   })
 })

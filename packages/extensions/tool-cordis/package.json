@@ -25,6 +25,9 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
+  "squid": {
+    "category": "integrations"
+  },
   "files": [
     "lib/index.js",
     "lib/types/**/*.js",

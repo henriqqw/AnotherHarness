@@ -1140,6 +1140,27 @@ describe('ui-agent-preset apply', () => {
     conversation()
   })
 
+  it('AC-20 seeds the Creator draft with a request and sends nothing', async () => {
+    const { ctx, slots, calls } = await bench()
+    declareRoot(slots)
+    const conversation = declareConversation(slots)
+    ctx.provide('conversation', {} as never)
+    ctx.provide('sessions', sessionsDouble(ctx, { byId: {} }) as never)
+    const uiWorkspace = uiWorkspaceDouble()
+    ctx.provide('uiWorkspace', uiWorkspace as never)
+    await ctx.plugin({ inject: [...inject, 'conversation', 'sessions', 'uiWorkspace'], apply }).await()
+    const section = (slots.entries('settings.section')[0]!.inject as unknown as () => AgentPresetSectionInjected)()
+
+    await section.load()
+    section.startCreatorDraft?.('Duplicate Standard mode')
+
+    expect(uiWorkspace.starts).toEqual([
+      { workspaceId: undefined, options: { prompt: 'Duplicate Standard mode', clearPreviousDraft: false } },
+    ])
+    expect(calls.filter(call => call.startsWith('submit'))).toEqual([])
+    conversation()
+  })
+
   it.each([false, true])('keeps the bound Creator outcome when the roster load lands late (refused: %s)', async (refused) => {
     const selection = Promise.withResolvers<undefined>()
     const { ctx, slots, calls } = await bench({ selectGate: selection.promise })

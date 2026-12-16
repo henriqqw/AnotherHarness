@@ -2,10 +2,11 @@
 import { createSnapshotStore } from '@squidharness/squid-client-store'
 import type { ClientEntryState } from '@squidharness/squid-client-modules/client'
 import type { PluginEntryId } from '@squidharness/squid-api-remotes/client'
+import type { PluginCategory } from '@squidharness/squid-package-manifest'
 import { Context } from '@squidharness/cordis'
 import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
 import { bindSnapshotSelector } from '@squidharness/squid-client-test-runtime'
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { PluginInventorySettingsTab } from '../src/client/PluginInventorySettingsTab.tsx'
 import type {
@@ -95,6 +96,12 @@ const SNAPSHOT = {
     { id: 'shattered', name: '坏预设', isDefault: false, broken: 'the composition file is missing', rows: [] },
   ],
 } as unknown as Snapshot
+
+/** A Loader entry id as the inventory brands it. */
+const id = (value: string): PluginEntryId => value as PluginEntryId
+
+/** A category no package may declare, as a newer Host could still report it. */
+const unknownCategory = JSON.parse('"storage"') as PluginCategory
 
 async function renderReady(snapshot: Snapshot = SNAPSHOT): Promise<ReturnType<typeof render>> {
   const view = render(<PluginInventorySettingsTab {...props(async () => snapshot)} />)
@@ -328,10 +335,10 @@ describe('PluginInventorySettingsTab', () => {
     expect(presetToggle().getAttribute('aria-expanded')).toBe('true')
     expect(screen.getAllByRole('listitem')).toHaveLength(6)
     // Only the states that depart from plainly enabled carry a tag.
-    expect(screen.queryByText(en.enabledTag)).toBeNull()
-    expect(screen.getByText(en.conditionalTag)).toBeTruthy()
-    expect(screen.getByText(en.disabledTag)).toBeTruthy()
-    expect(screen.getByText(en.failedTag)).toBeTruthy()
+    expect(screen.queryByText(en.enabledTag, { selector: 'li *' })).toBeNull()
+    expect(screen.getByText(en.conditionalTag, { selector: 'li *' })).toBeTruthy()
+    expect(screen.getByText(en.disabledTag, { selector: 'li *' })).toBeTruthy()
+    expect(screen.getByText(en.failedTag, { selector: 'li *' })).toBeTruthy()
     // A settled row carries no phase dot: an active fiber and a row with no live
     // fiber both render without one.
     expect(screen.queryByRole('img', { name: en.active })).toBeNull()
@@ -346,9 +353,11 @@ describe('PluginInventorySettingsTab', () => {
     expect(screen.getByText(en.fromPreset)).toBeTruthy()
     expect(screen.getByText('标准模式')).toBeTruthy()
     expect(screen.getByText(en.condition)).toBeTruthy()
-    expect(screen.getByText('process.platform === \'win32\'')).toBeTruthy()
+    // The card states the condition as its reason, and the details repeat it.
+    expect(screen.getAllByText('process.platform === \'win32\'')).toHaveLength(2)
     fireEvent.click(screen.getByRole('button', { name: 'pwsh, Conditional' }))
     expect(screen.queryByText(en.condition)).toBeNull()
+    expect(screen.getAllByText('process.platform === \'win32\'')).toHaveLength(1)
 
     // A failed preset row names its runtime state instead of a condition.
     fireEvent.click(screen.getByRole('button', { name: 'crashy, Failed' }))
@@ -381,7 +390,7 @@ describe('PluginInventorySettingsTab', () => {
 
     fireEvent.click(globalToggle())
     expect(screen.getAllByRole('listitem')).toHaveLength(6)
-    expect(screen.queryByText(en.enabledTag)).toBeNull()
+    expect(screen.queryByText(en.enabledTag, { selector: 'li *' })).toBeNull()
     expect(screen.getByRole('img', { name: en.loadingPhase })).toBeTruthy()
     expect(screen.getByRole('img', { name: en.pending })).toBeTruthy()
     expect(screen.getByRole('img', { name: en.unloading })).toBeTruthy()
@@ -408,11 +417,11 @@ describe('PluginInventorySettingsTab', () => {
       .getAttribute('aria-expanded')).toBe('false')
     const secondary = screen.getByRole('button', { name: `tool-subagent, ${longId}, Disabled` })
     expect(secondary.getAttribute('aria-expanded')).toBe('false')
-    expect(secondary.children).toHaveLength(2)
-    expect(secondary.children[0]?.textContent).toContain('tool-subagent')
-    expect(secondary.children[0]?.textContent).toContain('Disabled')
-    expect(secondary.children[1]?.textContent).toBe(subtitle)
-    expect(screen.getByTitle(longId).textContent).toBe(subtitle)
+    // The card face names the module beneath the title; the entry id waits for the details.
+    const card = secondary.closest('li') as HTMLElement
+    expect(card.getAttribute('data-plugin-entry')).toBe(longId)
+    expect(card.textContent).toContain('@squidharness/squid-tool-subagent')
+    expect(card.textContent).not.toContain(subtitle)
 
     fireEvent.change(screen.getByRole('searchbox', { name: en.search }), { target: { value: 'include:agent-presets:tool-subagent-secondary' } })
     expect(screen.queryByRole('button', { name: 'tool-subagent, tool-subagent-primary, Enabled' })).toBeNull()
@@ -421,23 +430,29 @@ describe('PluginInventorySettingsTab', () => {
     expect(filteredSecondary.getAttribute('aria-expanded')).toBe('true')
   })
 
-  it('shows the entry id only where it adds to the title', async () => {
+  it('AC-19 shows the localized title with the module name beneath, and the entry id only in its name and details', async () => {
     await renderReady({
       entries: [
         { entryId: 'timer' as PluginEntryId, moduleName: 'cordis:timer', enabled: true, fiberPhase: 'active' },
         { entryId: 'include:hmr' as PluginEntryId, moduleName: '@squidharness/cordis-plugin-hmr', enabled: true, fiberPhase: 'active' },
-        { entryId: 'typert' as PluginEntryId, moduleName: '@fixture/typert-registry', enabled: true, fiberPhase: null },
+        {
+          entryId: 'typert' as PluginEntryId, moduleName: '@fixture/typert-registry', enabled: true, fiberPhase: null,
+          meta: { title: { en: 'Type registry', zh: '类型注册表' } },
+        },
       ],
     })
     fireEvent.click(globalToggle())
 
-    // An id equal to the title leaves both the card and its accessible name.
-    expect(screen.getByRole('button', { name: 'timer, Enabled' }).querySelector('code')).toBeNull()
-    // A composition id that matches the title once its include: marker drops is left out the same way.
-    expect(screen.getByRole('button', { name: 'hmr, Enabled' }).querySelector('code')).toBeNull()
-    const typert = screen.getByRole('button', { name: 'typert-registry, typert, Enabled' }).querySelector('code')
-    expect(typert?.textContent).toBe('typert')
-    expect(typert?.getAttribute('title')).toBe('typert')
+    // An id equal to the title leaves the accessible name; one that adds to it stays there.
+    expect(screen.getByRole('button', { name: 'timer, Enabled' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'hmr, Enabled' })).toBeTruthy()
+    const typert = screen.getByRole('button', { name: 'Type registry, typert, Enabled' })
+    const card = typert.closest('li') as HTMLElement
+    expect(within(card).getByText('Type registry')).toBeTruthy()
+    expect(within(card).getByText('@fixture/typert-registry')).toBeTruthy()
+    expect(card.querySelector('[data-loader-entry]')).toBeNull()
+    fireEvent.click(typert)
+    expect(card.querySelector('[data-loader-entry]')?.textContent).toBe('typert')
   })
 
   it('expands the global plane with failures first and preset-provided rows inline', async () => {
@@ -454,8 +469,10 @@ describe('PluginInventorySettingsTab', () => {
     // Rows the presets took over sit inline, marked instead of plainly disabled.
     expect(screen.getAllByText(en.presetEnabledTag)).toHaveLength(2)
 
+    // Each states why it is off here; the expanded one repeats it in its details.
+    expect(screen.getAllByText(en.presetProvidedDetail)).toHaveLength(2)
     fireEvent.click(screen.getByRole('button', { name: 'tool-bash, bash-host, Via presets' }))
-    expect(screen.getByText(en.presetProvidedDetail)).toBeTruthy()
+    expect(screen.getAllByText(en.presetProvidedDetail)).toHaveLength(3)
     expect(screen.getByText(en.enabledIn)).toBeTruthy()
     expect(screen.getByText('标准模式 · ptc')).toBeTruthy()
 
@@ -469,7 +486,9 @@ describe('PluginInventorySettingsTab', () => {
 
     // A disabled row outside every preset stays plainly disabled.
     fireEvent.click(screen.getByRole('button', { name: 'dormant, Disabled' }))
-    expect(screen.queryByText(en.presetProvidedDetail)).toBeNull()
+    expect(screen.getAllByText(en.presetProvidedDetail)).toHaveLength(2)
+    expect(within(screen.getByRole('button', { name: 'dormant, Disabled' }).closest('li') as HTMLElement)
+      .getByText(en.reasonProfile)).toBeTruthy()
 
     fireEvent.click(globalToggle())
     expect(globalToggle().getAttribute('aria-expanded')).toBe('false')
@@ -585,6 +604,120 @@ describe('PluginInventorySettingsTab', () => {
     expect(screen.queryAllByRole('listitem')).toHaveLength(0)
   })
 
+  it('AC-19 groups rows by category in display order with a missing or unknown category in Other, last', async () => {
+    const view = await renderReady({
+      entries: [
+        { entryId: id('untagged'), moduleName: '@fixture/untagged', enabled: true, fiberPhase: null },
+        { entryId: id('shell'), moduleName: '@fixture/shell', enabled: true, fiberPhase: null, meta: { category: 'tools' } },
+        { entryId: id('future'), moduleName: '@fixture/future', enabled: true, fiberPhase: null, meta: { category: unknownCategory } },
+        { entryId: id('llm'), moduleName: '@fixture/llm', enabled: true, fiberPhase: null, meta: { category: 'models' } },
+        { entryId: id('broken'), moduleName: '@fixture/broken', enabled: true, fiberPhase: 'failed', meta: { category: 'tools' } },
+      ],
+      agentPresets: [{
+        id: 'standard',
+        isDefault: true,
+        rows: [
+          { entryId: id('ui'), moduleName: '@fixture/ui', enabled: true, fiberPhase: null, meta: { category: 'interface' } },
+          { entryId: id('agent'), moduleName: '@fixture/agent', enabled: true, fiberPhase: null, meta: { category: 'agents' } },
+        ],
+      }],
+    })
+    fireEvent.click(globalToggle())
+
+    const groups = (scope: string) => [...view.container.querySelectorAll(`[data-plugin-scope="${scope}"] [data-plugin-category]`)]
+      .map(group => [group.getAttribute('data-plugin-category'), group.querySelector('h4')?.textContent])
+    expect(groups('preset')).toEqual([['agents', en.categoryAgents], ['interface', en.categoryInterface]])
+    expect(groups('global')).toEqual([['models', en.categoryModels], ['tools', en.categoryTools], ['other', en.categoryOther]])
+    // Within a category the failure still leads.
+    expect([...view.container.querySelectorAll('[data-plugin-category="tools"] li')].map(row => row.getAttribute('data-plugin-entry')))
+      .toEqual(['broken', 'shell'])
+    expect([...view.container.querySelectorAll('[data-plugin-category="other"] li')].map(row => row.getAttribute('data-plugin-entry')))
+      .toEqual(['untagged', 'future'])
+    // The category chips list the categories the inventory holds, in the same order.
+    expect(within(screen.getByRole('group', { name: en.categoryFilter })).getAllByRole('button').map(chip => chip.textContent))
+      .toEqual([en.filterAllCategories, en.categoryModels, en.categoryTools, en.categoryAgents, en.categoryInterface, en.categoryOther])
+  })
+
+  it('AC-19 narrows the rows with state and category chips and opens both groups while a chip narrows them', async () => {
+    const view = await renderReady({
+      entries: [
+        { entryId: id('shell'), moduleName: '@fixture/shell', enabled: true, fiberPhase: null, meta: { category: 'tools' } },
+        { entryId: id('web'), moduleName: '@fixture/web', enabled: false, fiberPhase: null, meta: { category: 'tools' } },
+        { entryId: id('llm'), moduleName: '@fixture/llm', enabled: true, fiberPhase: 'failed', meta: { category: 'models' } },
+      ],
+      agentPresets: [{
+        id: 'standard',
+        isDefault: true,
+        rows: [
+          { entryId: id('gated'), moduleName: '@fixture/gated', enabled: 'conditional', condition: 'flag', fiberPhase: null },
+          { entryId: id('on'), moduleName: '@fixture/on', enabled: true, fiberPhase: null, meta: { category: 'tools' } },
+        ],
+      }],
+    })
+    const rows = () => [...view.container.querySelectorAll('li[data-plugin-entry]')].map(row => row.getAttribute('data-plugin-entry'))
+    const stateChips = within(screen.getByRole('group', { name: en.stateFilter }))
+    const categoryChips = within(screen.getByRole('group', { name: en.categoryFilter }))
+    expect(stateChips.getByRole('button', { name: en.filterAll }).getAttribute('aria-pressed')).toBe('true')
+    expect(rows()).toEqual(['on', 'gated'])
+
+    fireEvent.click(stateChips.getByRole('button', { name: en.filterFailed }))
+    expect(stateChips.getByRole('button', { name: en.filterFailed }).getAttribute('aria-pressed')).toBe('true')
+    expect(globalToggle().getAttribute('aria-expanded')).toBe('true')
+    expect(rows()).toEqual(['llm'])
+    // A conditional preset row is off here.
+    fireEvent.click(stateChips.getByRole('button', { name: en.filterDisabled }))
+    expect(rows()).toEqual(['gated', 'web'])
+    fireEvent.click(stateChips.getByRole('button', { name: en.filterEnabled }))
+    expect(rows()).toEqual(['on', 'shell'])
+
+    fireEvent.click(categoryChips.getByRole('button', { name: en.categoryModels }))
+    expect(rows()).toEqual([])
+    expect(screen.getByText(en.emptySearch).closest('[data-empty-state]')).not.toBeNull()
+    fireEvent.click(stateChips.getByRole('button', { name: en.filterAll }))
+    expect(rows()).toEqual(['llm'])
+    fireEvent.click(categoryChips.getByRole('button', { name: en.categoryOther }))
+    expect(rows()).toEqual(['gated'])
+    fireEvent.click(categoryChips.getByRole('button', { name: en.filterAllCategories }))
+    expect(globalToggle().getAttribute('aria-expanded')).toBe('false')
+  })
+
+  it('AC-19 states why every disabled or failed row is off', async () => {
+    const view = await renderReady({
+      entries: [
+        { entryId: id('crash'), moduleName: '@fixture/crash', enabled: true, fiberPhase: 'failed', loadError: 'missing credential' },
+        { entryId: id('mute'), moduleName: '@fixture/mute', enabled: true, fiberPhase: 'failed' },
+        { entryId: id('gated'), moduleName: '@fixture/gated', enabled: false, fiberPhase: null, condition: 'env.OFF' },
+        { entryId: id('off'), moduleName: '@fixture/off', enabled: false, fiberPhase: null },
+        { entryId: id('on'), moduleName: '@fixture/on', enabled: true, fiberPhase: 'active' },
+      ],
+      agentPresets: [{
+        id: 'standard',
+        isDefault: true,
+        rows: [
+          { entryId: id('grouped'), moduleName: '@fixture/grouped', enabled: 'conditional', fiberPhase: null },
+          { entryId: id('skipped'), moduleName: '@fixture/skipped', enabled: false, fiberPhase: null },
+          { entryId: id('broke'), moduleName: '@fixture/broke', enabled: true, fiberPhase: 'failed', loadError: 'bad config' },
+        ],
+      }],
+    })
+    fireEvent.click(globalToggle())
+    const reason = (entry: string) => {
+      const line = view.container.querySelector(`li[data-plugin-entry="${entry}"] [data-plugin-reason]`)
+      return [line?.getAttribute('data-plugin-reason'), line?.textContent]
+    }
+    expect(reason('crash')).toEqual(['failed', 'Failed to load: missing credential'])
+    expect(reason('mute')).toEqual(['failed', en.reasonFailedUnknown])
+    expect(reason('gated')).toEqual(['condition', `${en.reasonCondition} env.OFF`])
+    expect(reason('off')).toEqual(['profile', en.reasonProfile])
+    expect(reason('on')).toEqual([undefined, undefined])
+    expect(reason('grouped')).toEqual(['condition', en.reasonConditionGroup])
+    expect(reason('skipped')).toEqual(['profile', en.reasonProfile])
+    expect(reason('broke')).toEqual(['failed', 'Failed to load: bad config'])
+    // A condition on a global entry also shows in its details.
+    fireEvent.click(screen.getByRole('button', { name: 'gated, Disabled' }))
+    expect(screen.getByText(en.condition)).toBeTruthy()
+  })
+
   it('renders a rosterless deployment as one global list, folded until opened', async () => {
     const view = await renderReady({
       entries: [
@@ -633,7 +766,8 @@ describe('PluginInventorySettingsTab', () => {
     expect(screen.queryByText('private transport detail')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: en.retry }))
     await waitFor(() => { expect(list).toHaveBeenCalledTimes(2) })
-    expect(await screen.findByText(en.empty)).toBeTruthy()
+    expect((await screen.findByText(en.empty)).closest('[data-empty-state]')).not.toBeNull()
+    expect(screen.queryByRole('searchbox')).toBeNull()
   })
 
   it('contains a synchronous Remote failure and ignores a result after unmount', async () => {

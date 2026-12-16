@@ -39,7 +39,8 @@
         "@squidharness/squid-client-shortcuts"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",

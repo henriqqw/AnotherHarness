@@ -7,7 +7,7 @@
 
 import type { ReactNode } from 'react'
 import clsx from 'clsx'
-import { Button } from '../Button.tsx'
+import { ResetButton } from './ResetButton.tsx'
 import css from './SettingsCard.module.css'
 
 /** Props of {@link SettingsCard}. */
@@ -72,7 +72,7 @@ export interface SettingsRowProps {
   /** The row's control, at the right. */
   control?: ReactNode
   /** Offer Reset beside the control while the value differs from its default. */
-  reset?: { label: string; onReset: () => void } | undefined
+  reset?: { label: string; ariaLabel?: string | undefined; onReset: () => void } | undefined
 }
 
 /**
@@ -92,7 +92,7 @@ export function SettingsRow({ anchor, label, description, badge, control, reset 
         {description !== undefined && description !== '' && <p className={css.description}>{description}</p>}
       </div>
       <div className={css.actions}>
-        {reset !== undefined && <Button size="sm" onClick={reset.onReset}>{reset.label}</Button>}
+        {reset !== undefined && <ResetButton {...reset} />}
         {control}
       </div>
     </div>

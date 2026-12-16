@@ -44,7 +44,8 @@
       ],
       "platform": "web",
       "immediately": true
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",

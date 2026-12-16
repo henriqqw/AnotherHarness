@@ -5432,6 +5432,9 @@ importers:
       '@squidharness/squid-client-test-runtime':
         specifier: workspace:*
         version: link:../../test-support/client-runtime
+      '@squidharness/squid-client-ui-primitives':
+        specifier: workspace:*
+        version: link:../ui-primitives
       '@squidharness/squid-client-ui-renderer':
         specifier: workspace:*
         version: link:../ui-renderer

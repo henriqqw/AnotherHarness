@@ -12,11 +12,12 @@ Days are local days in your browser's time zone, and a week starts on Monday.
 
 ## What it shows
 
-- **Today** and **This week**: total tokens and requests.
-- **Heatmap**: the last 84 days in 12 week columns. An empty cell had no usage; the other cells have levels 1–4 by quartile of the days with usage, so one heavy day does not flatten the rest. Each cell's accessible name gives its date and total.
+- **Period**: the control at the top right picks 7 days, 30 days, 84 days (the default), or All. The period total, Efficiency, and Models follow it; the other figures do not.
+- **Today**, **This week**, and the period total: total tokens and requests.
+- **Heatmap**: the last 84 days in 12 week columns across the page, with month labels and a legend from Less to More. An empty cell had no usage; the other cells have levels 1–4 by quartile of the days with usage, so one heavy day does not flatten the rest. Hovering a cell shows its date and total, which is also its accessible name.
 - **Current streak** and **Best streak**: consecutive days with usage. The current streak still counts when today has no usage yet and yesterday had some.
-- **Models**: one row per provider and model with requests, input, output, reasoning, cache-read, cache-write, and total tokens. Summaries written by compaction form their own row, so you can see what summarizing cost each model. Reasoning shows "—" when the provider did not report it separately.
-- **Efficiency**: cache hit, output speed, and time to first token, overall and per model. Hover each for its formula. "—" means nothing was measured.
+- **Models**: one row per provider and model in the period, led by the provider's glyph, with requests, input, output, reasoning, cache-read, cache-write, and total tokens. Summaries written by compaction form their own row, so you can see what summarizing cost each model. Reasoning shows "—" when the provider did not report it separately. While a provider is configured, its row's name opens that provider's card in Models.
+- **Efficiency**: cache hit, output speed, and time to first token, for the period and per model. Hover each for its formula. "—" means nothing was measured.
 
 ## How tokens are counted
 

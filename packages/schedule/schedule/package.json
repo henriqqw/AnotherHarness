@@ -34,6 +34,9 @@
       "default": "./lib/typert.remote-client.js"
     }
   },
+  "squid": {
+    "category": "sessions"
+  },
   "files": [
     "locale/*.json",
     "lib/index.js",

@@ -33,6 +33,9 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
+  "squid": {
+    "category": "interface"
+  },
   "files": [
     "lib/index.js",
     "lib/types/**/*.js",

@@ -34,7 +34,8 @@
         "@squidharness/squid-client-ui-theme"
       ],
       "platform": "web"
-    }
+    },
+    "category": "integrations"
   },
   "scripts": {
     "bundle": "tsdown",

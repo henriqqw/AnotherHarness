@@ -45,7 +45,7 @@ describe('usage summary days', () => {
     // and the hour from 18:00Z starts at 23:30 on the 15th, so all of it stays there.
     ['Asia/Kolkata', 11, 1_111],
   ])('AC-3: covers today and Monday through today in %s', (timeZone, today, week) => {
-    const summary = aggregateUsage([rows], new LocalDays(timeZone), AS_OF, 7)
+    const summary = aggregateUsage([rows], new LocalDays(timeZone), AS_OF, 7, 'all')
     expect(summary.today.totalTokens).toBe(today)
     expect(summary.week.totalTokens).toBe(week)
     expect(summary.allTime.totalTokens).toBe(1_111)
@@ -108,7 +108,7 @@ describe('usage summary models', () => {
       { a: row('2026-12-16T01:00:00Z', 5), b: row('2026-12-16T02:00:00Z', 50, { kind: 'compaction' }) },
       { c: row('2026-12-16T03:00:00Z', 5), d: row('2026-12-16T04:00:00Z', 5, {}, false) },
       { e: row('2026-12-16T05:00:00Z', 5, { provider: 'acme', model: 'other' }) },
-    ], new LocalDays('UTC'), AS_OF, 7)
+    ], new LocalDays('UTC'), AS_OF, 7, 'all')
     expect(summary.models.map(({ kind, provider, model, totalTokens, requests }) => ({ kind, provider, model, totalTokens, requests })))
       .toEqual([
         { kind: 'compaction', provider: 'acme', model: 'large', totalTokens: 50, requests: 1 },

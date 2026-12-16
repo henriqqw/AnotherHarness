@@ -24,6 +24,9 @@
       "default": "./lib/types/projection.js"
     }
   },
+  "squid": {
+    "category": "context"
+  },
   "files": [
     "lib/index.js",
     "lib/types/**/*.js",

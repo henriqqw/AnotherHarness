@@ -11,5 +11,6 @@ export type {
   SquidPackageManifest,
   SquidProfileManifest,
   LocalizedText,
+  PluginCategory,
   PluginLocalizedMeta,
 } from './types.ts'

@@ -78,6 +78,7 @@
         "@squidharness/squid-client-ui-session"
       ],
       "platform": "web"
-    }
+    },
+    "category": "sessions"
   }
 }

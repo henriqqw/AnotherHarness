@@ -38,7 +38,8 @@
         "@squidharness/squid-client-ui-sidebar"
       ],
       "platform": "web"
-    }
+    },
+    "category": "integrations"
   },
   "scripts": {
     "bundle": "tsdown",

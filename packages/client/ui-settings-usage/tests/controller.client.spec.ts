@@ -1,4 +1,7 @@
-/** The section's fetch discipline and the ratios it derives (session/0002 AC-6, AC-7, AC-9). */
+/**
+ * The section's fetch discipline, its period and provider routes, and the
+ * ratios it derives (session/0002 AC-6, AC-7, AC-9; client/0004 AC-21).
+ */
 
 import { describe, expect, it, vi } from 'vitest'
 import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
@@ -13,19 +16,21 @@ interface Pending {
   fail: (error: Error) => void
 }
 
-function bench() {
+function bench(providers: UsageSource['providers'] = async () => await Promise.resolve({ ok: true, value: [] })) {
   const pending: Pending[] = []
   const fetchSummary = vi.fn(async (request: UsageSummaryRequest) => await new Promise<RemoteResult<UsageSummary>>((settle, fail) => {
     pending.push({ request, settle, fail })
   }))
   const source: UsageSource = {
     summary: fetchSummary,
+    providers: vi.fn(providers),
     timeZone: () => 'Asia/Kolkata',
     now: () => 1_774_000_000_000,
   }
-  const controller = new UsageController(source)
+  const openProvider = vi.fn()
+  const controller = new UsageController(source, openProvider)
   const face = controller.inject()
-  return { controller, face, fetchSummary, pending, state: () => face.hooks.usageSection.getSnapshot() }
+  return { controller, face, fetchSummary, openProvider, pending, source, state: () => face.hooks.usageSection.getSnapshot() }
 }
 
 const ok = (value: UsageSummary): RemoteResult<UsageSummary> => ({ ok: true, value })
@@ -35,10 +40,10 @@ describe('UsageController', () => {
     const { controller, face, fetchSummary, pending, state } = bench()
     controller.invalidate()
     expect(fetchSummary).not.toHaveBeenCalled()
-    expect(state()).toEqual({ summary: null, failed: false })
+    expect(state()).toEqual({ summary: null, failed: false, period: '84d', providers: new Set() })
 
     face.load()
-    expect(pending[0]!.request).toEqual({ timeZone: 'Asia/Kolkata', asOf: 1_774_000_000_000 })
+    expect(pending[0]!.request).toEqual({ timeZone: 'Asia/Kolkata', asOf: 1_774_000_000_000, period: '84d' })
     const first = summary({ streak: { current: 2, best: 5 } })
     pending[0]!.settle(ok(first))
     await vi.waitFor(() => { expect(state().summary).toBe(first) })
@@ -66,16 +71,53 @@ describe('UsageController', () => {
     const { face, pending, state } = bench()
     face.load()
     pending[0]!.settle({ ok: false, error: new RemoteError('gateway/internal', 'down', {}) })
-    await vi.waitFor(() => { expect(state()).toEqual({ summary: null, failed: true }) })
+    await vi.waitFor(() => { expect(state()).toMatchObject({ summary: null, failed: true }) })
 
     face.load()
     const shown = summary()
     pending[1]!.settle(ok(shown))
-    await vi.waitFor(() => { expect(state()).toEqual({ summary: shown, failed: false }) })
+    await vi.waitFor(() => { expect(state()).toMatchObject({ summary: shown, failed: false }) })
 
     face.load()
     pending[2]!.fail(new Error('socket closed'))
-    await vi.waitFor(() => { expect(state()).toEqual({ summary: shown, failed: true }) })
+    await vi.waitFor(() => { expect(state()).toMatchObject({ summary: shown, failed: true }) })
+  })
+
+  it('AC-21: asks for a chosen period at once, and ignores the period already shown', async () => {
+    const { face, fetchSummary, pending, state } = bench()
+    face.setPeriod('84d')
+    expect(fetchSummary).not.toHaveBeenCalled()
+    face.setPeriod('7d')
+    expect(state().period).toBe('7d')
+    expect(pending[0]!.request.period).toBe('7d')
+    pending[0]!.settle(ok(summary()))
+    await vi.waitFor(() => { expect(state().summary).not.toBeNull() })
+    face.setPeriod('all')
+    expect(pending[1]!.request.period).toBe('all')
+  })
+
+  it('AC-21: keeps the non-virtual provider routes so rows link to their cards, and the last list when listing fails', async () => {
+    const routes = vi.fn<UsageSource['providers']>()
+      .mockResolvedValueOnce({ ok: true, value: [{ id: 'acme' }, { id: 'combo', virtual: true }] })
+      .mockResolvedValueOnce({ ok: false, error: new RemoteError('gateway/internal', 'down', {}) })
+      .mockRejectedValueOnce(new Error('socket closed'))
+    const { face, openProvider, pending, state } = bench(routes)
+    face.load()
+    pending[0]!.settle(ok(summary()))
+    await vi.waitFor(() => { expect(state().providers).toEqual(new Set(['acme'])) })
+    await new Promise(resolve => setTimeout(resolve, 0))
+    face.load()
+    pending[1]!.settle(ok(summary()))
+    await vi.waitFor(() => { expect(state().failed).toBe(false) })
+    await new Promise(resolve => setTimeout(resolve, 0))
+    face.load()
+    await vi.waitFor(() => { expect(pending).toHaveLength(3) })
+    pending[2]!.settle(ok(summary()))
+    await vi.waitFor(() => { expect(routes).toHaveBeenCalledTimes(3) })
+    await new Promise(resolve => setTimeout(resolve, 0))
+    expect(state().providers).toEqual(new Set(['acme']))
+    face.openProvider('acme')
+    expect(openProvider).toHaveBeenCalledWith('acme')
   })
 
   it('drops a fetch that lands after disposal and starts no other', async () => {

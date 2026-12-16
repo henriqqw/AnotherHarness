@@ -1,5 +1,5 @@
 /** Plugin inventory from declared configuration or an activated revision. */
-import { FiberState } from '@squidharness/cordis'
+import { FiberState, type Fiber } from '@squidharness/cordis'
 import { isJsExpr, type EntryTree } from '@squidharness/cordis-plugin-loader'
 import { entryListProblem } from './definition.ts'
 
@@ -32,6 +32,8 @@ export interface AgentPresetCompositionRow {
   readonly condition?: string
   /** Root-fiber state, present only when read from a live mount. */
   readonly fiberState?: FiberState
+  /** Why the root Fiber failed to load, present only while `fiberState` is `FAILED`. */
+  readonly loadError?: string
 }
 
 /** One preset's roster identity beside its composition rows. */
@@ -185,21 +187,35 @@ export function definitionComposition(
 /**
  * Plugin rows of one live standing composition, in Loader-entry order.
  * @param tree - the standing mount's entry tree.
- * @returns rows with the Loader's evaluated enablement and root-fiber states.
+ * @returns rows with the Loader's evaluated enablement, root-fiber states, and the startup error of a failed root Fiber.
  */
-export function mountedCompositionRows(tree: EntryTree): AgentPresetCompositionRow[] {
+export async function mountedCompositionRows(tree: EntryTree): Promise<AgentPresetCompositionRow[]> {
   const found: AgentPresetCompositionRow[] = []
   const owner = tree.ctx.fiber.entry
   const prefix = owner === undefined ? '' : `${owner.id}:`
   for (const entry of tree.entries()) {
     if (entry.options.group) continue
+    const loadError = entry.fiber?.state === FiberState.FAILED ? await startupError(entry.fiber) : undefined
     found.push({
       entryId: entry.id.slice(prefix.length),
       moduleName: entry.options.name,
       enabled: !entry.disabled,
       ...isJsExpr(entry.options.disabled) ? { condition: entry.options.disabled.__jsExpr } : {},
       ...entry.fiber === undefined ? {} : { fiberState: entry.fiber.state },
+      ...loadError === undefined ? {} : { loadError },
     })
   }
   return found
+}
+
+/** A failed Fiber holds no running transition, so awaiting it rethrows its startup error at once. */
+async function startupError(fiber: Fiber): Promise<string> {
+  try {
+    await fiber.await()
+  } catch (error) {
+    /* v8 ignore next -- Cordis wraps a non-Error rejection in an Error before storing it */
+    return error instanceof Error ? error.message : String(error)
+  }
+  /* v8 ignore next -- a FAILED Fiber always rethrows its startup error */
+  return ''
 }

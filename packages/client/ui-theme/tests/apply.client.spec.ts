@@ -4,6 +4,7 @@
 import { Context } from '@squidharness/cordis'
 import { describe, expect, it, vi } from 'vitest'
 import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import { slotOptionsOf } from '@squidharness/squid-client-ui-slots'
 import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
 import { TestRemote } from '@squidharness/squid-client-test-runtime'
 import { apply as settingsApply, inject as settingsInject } from '@squidharness/squid-client-ui-settings/client'
@@ -228,6 +229,13 @@ describe('ui-theme apply', () => {
     const theme = b.ctx.get('theme') as ThemeRuntime
     await vi.waitFor(() => { expect(b.describe).toHaveBeenCalledTimes(2) })
     expect(theme.getTheme().preference).toBe('system')
+  })
+
+  it('AC-18 registers both rows in the Appearance section of the General page', async () => {
+    const b = await bench()
+    declareItems(b.slots)
+    await b.ctx.plugin({ inject: [...inject], apply }).await()
+    expect(b.slots.entries(SLOT).map(entry => slotOptionsOf(SLOT, entry).section)).toEqual(['appearance', 'appearance'])
   })
 
   it('recovers after an HMR collapse of the declaring entry (stale disposer must not block)', async () => {

@@ -170,6 +170,7 @@ export function apply(ctx: Context, config: Config = Config({})): void {
     name: 'settings.general.item',
     id: 'composer-enter',
     order: 20,
+    section: 'sessions',
     locale: NS,
     inject: (): EnterBehaviorRowInjected => ({
       hooks: { busyEnter: submissionPolicy.busyEnter },

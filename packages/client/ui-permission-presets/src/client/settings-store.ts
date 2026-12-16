@@ -107,13 +107,13 @@ export class PermissionPresetSettingsController {
    * control is disabled during the save, so this only drops programmatic
    * double-submits rather than user intent.
    * @param preset - advertised preset key.
-   * @returns nothing; {@link store} carries success or failure.
+   * @returns whether the Host accepted the write; {@link store} carries the failure.
    */
-  async select(preset: string): Promise<void> {
+  async select(preset: string): Promise<boolean> {
     const state = this.store.getSnapshot()
     const view = this.describeFace.getSnapshot().view?.namespaces
       .find(entry => entry.ns === PERMISSION_SETTINGS_NS)
-    if (view === undefined || !state.writable || this.saving) return
+    if (view === undefined || !state.writable || this.saving) return false
     this.saving = true
     this.store.update((draft) => {
       draft.status = 'saving'
@@ -131,14 +131,15 @@ export class PermissionPresetSettingsController {
       // this row's own subscription and is skipped while a save is pending.
       this.saving = false
     }
-    if (this.disposed) return
+    if (this.disposed) return false
     if (!response.ok) {
       this.fail(response.error)
-      return
+      return false
     }
     // The mirror publish reaches this row's own subscription, so the fold
     // is also what republishes the accepted value here.
     this.describeFace.acceptView(response.value)
+    return true
   }
 
   /** Stop following the mirror; later publishes leave the snapshot alone. */

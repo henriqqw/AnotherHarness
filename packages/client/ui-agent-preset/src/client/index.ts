@@ -3,7 +3,8 @@
  * a chip on the new-session screen for the session about to start, a
  * read-only label in the session header, and a settings section that lists
  * the roster (selection, the new-task default, a read-only view of each
- * declared composition, and the way into Creator mode).
+ * declared composition, and the Creator-mode drafts that create, duplicate,
+ * and edit presets).
  *
  * A running session keeps the composition it began with (the host refuses to
  * adopt an existing session under a different preset). That is what splits
@@ -179,7 +180,7 @@ export function apply(ctx: ClientContext): void {
   // conversation scope below (the seat and the session flow live there) and
   // unbound with it, so the section's face reads the current binding per
   // render and simply hides the button while no flow exists.
-  let creatorDraft: (() => void) | undefined
+  let creatorDraft: ((prompt?: string) => void) | undefined
   ctx.inject(['slots', 'conversation', 'sessions', 'uiWorkspace'], (scope: ClientContext) => {
     const seatInjected = (sessionId: SessionId | undefined): AgentPresetSeatInjected => {
       const binding = sessionId === undefined ? undefined : ctx.sessions.binding(sessionId)
@@ -198,10 +199,15 @@ export function apply(ctx: ClientContext): void {
       load: () => controller.load(),
     })
 
-    const startCreatorDraft = () => {
+    // A request seeds the new task's composer through the draft
+    // initialization the workspace start performs; nothing is sent, and text
+    // the user already typed into a reused blank task is preserved.
+    const startCreatorDraft = (prompt?: string) => {
       const seat = mainBlankSeat() ?? unboundSeat
       seat.stage('cordis', true)
-      scope.uiWorkspace.startSession(undefined, { clearPreviousDraft: false })
+      scope.uiWorkspace.startSession(undefined, prompt === undefined
+        ? { clearPreviousDraft: false }
+        : { prompt, clearPreviousDraft: false })
       void seat.apply()
     }
 

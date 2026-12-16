@@ -56,7 +56,7 @@ export function heatmap(active: Record<string, [UsageHeatmapDay['level'], number
  */
 export function summary(overrides: Partial<UsageSummary> = {}): UsageSummary {
   return {
-    today: totals(), week: totals(), allTime: totals(), models: [], heatmap: heatmap(),
+    today: totals(), week: totals(), allTime: totals(), periodTotals: totals(), models: [], heatmap: heatmap(),
     streak: { current: 0, best: 0 }, index: { sessions: 0, pending: 0, failed: 0 }, ...overrides,
   }
 }

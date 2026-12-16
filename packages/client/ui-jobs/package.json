@@ -64,6 +64,7 @@
         "@squidharness/squid-client-ui-primitives"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   }
 }

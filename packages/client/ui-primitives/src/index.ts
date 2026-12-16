@@ -69,6 +69,8 @@ export type { SettingsPageProps, SettingsSectionProps } from './settings-page/Se
 export { SettingsCard, SettingsRow } from './settings-page/SettingsCard.tsx'
 export type { SettingsCardProps, SettingsRowProps } from './settings-page/SettingsCard.tsx'
 export { EmptyState } from './settings-page/EmptyState.tsx'
+export { ResetButton } from './settings-page/ResetButton.tsx'
+export type { ResetButtonProps } from './settings-page/ResetButton.tsx'
 export type { EmptyStateProps } from './settings-page/EmptyState.tsx'
 export { UnsavedChangesFooter } from './settings-page/UnsavedChangesFooter.tsx'
 export type { UnsavedChangesFooterProps } from './settings-page/UnsavedChangesFooter.tsx'

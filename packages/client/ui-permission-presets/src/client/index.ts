@@ -147,7 +147,7 @@ export function apply(ctx: ClientContext): void {
   const controller = new PermissionPresetSettingsController(
     ctx.configForms.describe(), ctx, catalog)
   const load = (): Promise<void> => controller.load()
-  const select = (preset: string): Promise<void> => controller.select(preset)
+  const select = (preset: string): Promise<boolean> => controller.select(preset)
   const injected = (): PermissionRowInjected => ({
     hooks: { permission: controller.store },
     load,
@@ -160,6 +160,7 @@ export function apply(ctx: ClientContext): void {
     name: 'settings.general.item',
     id: 'permission',
     order: -20,
+    section: 'sessions',
     locale: 'settings.permission',
     inject: injected,
   }, PermissionRow))

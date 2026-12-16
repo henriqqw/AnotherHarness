@@ -118,19 +118,20 @@ describe('shell ledgers', () => {
     unlabeled()
   }, COLD_BOOT_TIMEOUT_MS)
 
-  it('lists the General row ids in ledger order for their anchors', async ({ start }) => {
+  it('AC-18 lists the General rows in ledger order with their sections', async ({ start }) => {
     const c = await start()
     const general = c.ctx.slots.entries('settings.section').find(entry => entry.options.id === 'general')!
     const items = (general.inject as unknown as () => GeneralSectionInjected)().hooks.items
-    const ids = items.getSnapshot()
-    expect(ids).toContain('developer-tools')
-    expect(items.getSnapshot()).toBe(ids)
+    const rows = items.getSnapshot()
+    expect(rows).toContainEqual({ id: 'developer-tools', section: 'about' })
+    expect(rows).toContainEqual({ id: 'current-version', section: 'about' })
+    expect(items.getSnapshot()).toBe(rows)
     const listener = vi.fn()
     const off = items.subscribe(listener)
     const dispose = c.ctx.slots.register({ name: 'settings.general.item', id: 'probe-row', order: 1_000 }, () => null)
     await Promise.resolve()
     expect(listener).toHaveBeenCalled()
-    expect(items.getSnapshot().at(-1)).toBe('probe-row')
+    expect(items.getSnapshot().at(-1)).toEqual({ id: 'probe-row', section: undefined })
     dispose()
     off()
   }, COLD_BOOT_TIMEOUT_MS)
