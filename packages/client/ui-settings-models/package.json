@@ -30,7 +30,8 @@
       "inject": [
         "@squidharness/squid-client-ui-settings",
         "@squidharness/squid-client-locale",
-        "@squidharness/squid-api-remotes"
+        "@squidharness/squid-api-remotes",
+        "@squidharness/squid-client-ui-chat"
       ],
       "platform": "web"
     }
@@ -58,7 +59,10 @@
     "@squidharness/squid-client-ui-renderer": "workspace:*",
     "@squidharness/squid-util-values": "workspace:*",
     "@squidharness/squid-remote-mock": "workspace:*",
-    "@squidharness/squid-client-product-analytics": "workspace:*"
+    "@squidharness/squid-client-product-analytics": "workspace:*",
+    "@squidharness/squid-llm-health": "workspace:*",
+    "@squidharness/squid-client-ui-chat": "workspace:*",
+    "@squidharness/squid-client-ui-conversation": "workspace:*"
   },
   "dependencies": {
     "@squidharness/schemastery": "workspace:~"

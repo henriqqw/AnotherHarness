@@ -5330,6 +5330,12 @@ importers:
       '@squidharness/squid-client-test-runtime':
         specifier: workspace:*
         version: link:../../test-support/client-runtime
+      '@squidharness/squid-client-ui-chat':
+        specifier: workspace:*
+        version: link:../ui-chat
+      '@squidharness/squid-client-ui-conversation':
+        specifier: workspace:*
+        version: link:../ui-conversation
       '@squidharness/squid-client-ui-primitives':
         specifier: workspace:*
         version: link:../ui-primitives
@@ -5345,6 +5351,9 @@ importers:
       '@squidharness/squid-host-webserver':
         specifier: workspace:*
         version: link:../../host/webserver
+      '@squidharness/squid-llm-health':
+        specifier: workspace:*
+        version: link:../../llm/llm-health
       '@squidharness/squid-remote-mock':
         specifier: workspace:*
         version: link:../../test-support/remote-mock

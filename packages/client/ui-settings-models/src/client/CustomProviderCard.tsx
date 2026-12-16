@@ -1,21 +1,21 @@
 /**
- * The card that declares a provider pi-ai does not ship — an OpenAI-compatible
- * gateway, a self-hosted server, or a provider newer than the installed
- * catalog.
+ * Step 2 of Add provider for "Other (OpenAI/Anthropic-compatible)": declares a
+ * provider pi-ai does not ship — an OpenAI-compatible gateway, a self-hosted
+ * server, or a provider newer than the installed catalog.
  *
  * This is a create, not an edit, which is why it is its own form rather than
  * the provider editor with extra fields: the route id is being *chosen* here,
- * and the settings address does not exist until it is. It renders as the
- * custom-API panel of the section's add card; the card's mode switch names it
- * when both modes are offered, and with the custom mode alone the card shows
- * this form directly. One `settings.mutate` sets the whole profile at
- * `providers.<route>`; the key travels separately through `credentials/set`
- * under the reference the profile records, exactly as an existing provider's
- * key does.
+ * and the settings address does not exist until it is. The id follows the
+ * typed name until the user edits it, and an id that is taken, malformed, or
+ * `combo` (the virtual route of model combos) is refused before saving. The
+ * protocol is guessed from the base URL until the user picks one.
  *
- * The three fields a hand-declared route cannot default — endpoint, protocol,
- * and at least one model — are required here rather than at load, so the
- * failure names the field while the user is still looking at it.
+ * Connect writes the whole profile at `providers.<route>` in one
+ * `settings.mutate`, and the key travels separately through `credentials/set`
+ * under the reference the profile records. When the user listed no models by
+ * hand, Connect first asks the endpoint for its models with the typed key; a
+ * listing refused with 401, 404, or 405 is asked once more with the other
+ * protocol, and the protocol that lists models is the one saved.
  *
  * There is deliberately no reasoning-effort control, here or on the editor
  * card: effort is a per-MODEL capability, and the models under one provider
@@ -30,7 +30,7 @@ import type { JsonValue } from '@squidharness/squid-util-values'
 import { apiKeyFailure } from './apiKey.ts'
 import { EditorFooter } from './EditorFooter.tsx'
 import { validateDeepSeekModels } from './DeepSeekModelsEditor.tsx'
-import { ModelListEditor } from './ModelListEditor.tsx'
+import { adopt, ModelListEditor } from './ModelListEditor.tsx'
 import type { ModelDraft } from './ModelListEditor.tsx'
 import { deriveKeyRef } from './store.ts'
 import { protocolLabel } from './protocol-label.ts'
@@ -50,6 +50,41 @@ const NS = 'llm-pi-ai'
  * credential seam with a raw regular expression the user cannot act on.
  */
 const ROUTE_PATTERN = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/
+
+/** The route of model combos, which no provider may take. */
+const RESERVED_ROUTE = 'combo'
+
+/** Listing statuses that suggest the endpoint speaks the other protocol. */
+const OTHER_PROTOCOL_STATUSES: ReadonlySet<number> = new Set([401, 404, 405])
+
+const ANTHROPIC = 'anthropic-messages'
+const OPENAI = 'openai-completions'
+
+/**
+ * The route id a typed name suggests: lowercase, words joined by dashes, and
+ * a leading letter.
+ * @param name - the provider name as typed.
+ * @returns the suggested id; empty when the name has no letter or digit.
+ */
+export function routeFromName(name: string): string {
+  const slug = name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+  if (slug.length === 0) return ''
+  return /^[a-z]/.test(slug) ? slug : `p-${slug}`
+}
+
+/**
+ * The protocol a base URL suggests: Anthropic Messages when its path ends in
+ * `/anthropic` or its host serves Anthropic's API, else OpenAI Chat Completions.
+ * @param baseURL - the endpoint as typed.
+ * @returns the suggested protocol identifier.
+ */
+export function guessProtocol(baseURL: string): string {
+  if (!URL.canParse(baseURL)) return OPENAI
+  const url = new URL(baseURL)
+  const host = url.hostname.toLowerCase()
+  const anthropicHost = host === 'anthropic.com' || host.endsWith('.anthropic.com')
+  return anthropicHost || /\/anthropic\/?$/i.test(url.pathname) ? ANTHROPIC : OPENAI
+}
 
 function isHttpUrl(value: string): boolean {
   try {
@@ -85,6 +120,8 @@ export interface CustomProviderCardProps {
    * interrogation is in flight, so the owner can hold its surface still.
    */
   onBusyChange?: (busy: boolean) => void
+  /** Values the form opens with, such as a duplicated provider's name, endpoint, and protocol. */
+  initial?: { displayName?: string; baseURL?: string; protocol?: string } | undefined
 }
 
 /**
@@ -96,10 +133,18 @@ export function CustomProviderCard(props: CustomProviderCardProps): ReactNode {
   const { taken, protocols, operations, t, onBusyChange } = props
   // The write is checked against the revision on which this draft was opened.
   const [openedAt] = useState(() => props.revision)
-  const [route, setRoute] = useState('')
-  const [displayName, setDisplayName] = useState('')
-  const [baseURL, setBaseURL] = useState('')
-  const [protocol, setProtocol] = useState(protocols[0] ?? '')
+  const initial = props.initial
+  const [displayName, setDisplayName] = useState(initial?.displayName ?? '')
+  /** The id the user typed; undefined while it follows the name. */
+  const [typedRoute, setTypedRoute] = useState<string | undefined>(undefined)
+  const route = typedRoute ?? routeFromName(displayName)
+  const [baseURL, setBaseURL] = useState(initial?.baseURL ?? '')
+  /** The protocol the user picked; undefined while it follows the URL. */
+  const [pickedProtocol, setPickedProtocol] = useState<string | undefined>(
+    initial?.protocol !== undefined && protocols.includes(initial.protocol) ? initial.protocol : undefined,
+  )
+  const guessed = guessProtocol(baseURL.trim())
+  const protocol = pickedProtocol ?? (protocols.includes(guessed) ? guessed : protocols[0] ?? '')
   const [keyDraft, setKeyDraft] = useState('')
   const [models, setModels] = useState<readonly ModelDraft[]>([])
   const [busy, setBusy] = useState(false)
@@ -117,7 +162,7 @@ export function CustomProviderCard(props: CustomProviderCardProps): ReactNode {
   const profileDisabled = disabled || committed
 
   const routeInvalid = route.length > 0 && !ROUTE_PATTERN.test(route)
-  const routeTaken = taken.includes(route)
+  const routeTaken = taken.includes(route) || route === RESERVED_ROUTE
   const normalizedBaseURL = baseURL.trim()
   const baseUrlInvalid = baseURL.length > 0 && !isHttpUrl(normalizedBaseURL)
   // Rows are checked by the same per-row validator the editor cards use, so a
@@ -130,7 +175,7 @@ export function CustomProviderCard(props: CustomProviderCardProps): ReactNode {
   // legitimately authenticate through the provider's own ambient discovery.
   const keyValue = keyDraft.trim()
   const ready = route.length > 0 && !routeInvalid && !routeTaken
-    && normalizedBaseURL.length > 0 && !baseUrlInvalid && models.length > 0 && modelFailure === undefined
+    && normalizedBaseURL.length > 0 && !baseUrlInvalid && modelFailure === undefined
     && keyFailure === undefined
   // The one blocked gate worth a line under the form. A satisfied card says
   // nothing at all rather than printing an empty paragraph.
@@ -146,15 +191,54 @@ export function CustomProviderCard(props: CustomProviderCardProps): ReactNode {
     ? undefined
     : normalizedBaseURL.length === 0
       ? t('customNeedsBaseUrl')
-      : modelFailure !== undefined
-        ? `${t('model')} ${String(modelFailure.index + 1)}: ${t(modelFailure.key)}`
-        : t('customNeedsModels')
+      : rowHint(modelFailure)
+
+  /**
+   * The line naming a hand-listed row to fix. Every other gate is excluded
+   * before the hint reaches it, so a blocked card here has such a row.
+   */
+  function rowHint(failure: typeof modelFailure): string | undefined {
+    /* v8 ignore next -- the gates above leave only a row failure here */
+    if (failure === undefined) return undefined
+    return `${t('model')} ${String(failure.index + 1)}: ${t(failure.key)}`
+  }
+
+  /**
+   * The models and protocol to save: the hand-listed rows as they are, else
+   * the endpoint's own listing, asked once more with the other protocol when
+   * the first answer suggests the endpoint speaks it.
+   */
+  const listModels = async (): Promise<{ api: string; models: readonly ModelDraft[] } | string> => {
+    if (models.length > 0) return { api: protocol, models }
+    const ask = (api: string) => operations.discoverModels(NS, {
+      baseURL: normalizedBaseURL,
+      api,
+      ...keyValue.length === 0 ? {} : { apiKey: keyValue },
+    })
+    let api = protocol
+    let listed = await ask(api)
+    const other = api === ANTHROPIC ? OPENAI : ANTHROPIC
+    if (listed.kind === 'refused' && listed.status !== undefined && OTHER_PROTOCOL_STATUSES.has(listed.status)
+      && protocols.includes(other)) {
+      const retried = await ask(other)
+      if (retried.kind === 'found') {
+        api = other
+        listed = retried
+      }
+    }
+    if (listed.kind === 'refused') return listed.message
+    if (listed.models.length === 0) return t('fetchEmpty')
+    return { api, models: listed.models.map(adopt) }
+  }
 
   /** Perform the create, returning a failure message or undefined. */
   const createOnce = async (): Promise<string | undefined> => {
     const keyRef = deriveKeyRef(route)
     const storesKey = keyValue.length > 0
     if (!committed) {
+      const listing = await listModels()
+      if (typeof listing === 'string') return listing
+      if (listing.api !== protocol) setPickedProtocol(listing.api)
       const profile = {
         ...displayName.length === 0 ? {} : { displayName },
         // The profile names the conventional reference only when this card is
@@ -162,9 +246,9 @@ export function CustomProviderCard(props: CustomProviderCardProps): ReactNode {
         // key left blank keeps its provider-native auth path (a credential
         // chain, ADC) instead of resolving a reference nothing ever sets.
         ...storesKey ? { apiKeyEnv: keyRef } : {},
-        api: protocol,
+        api: listing.api,
         baseURL: normalizedBaseURL,
-        models: models.map(model => ({ ...model })),
+        models: listing.models.map(model => ({ ...model })),
       }
       // `taken` is a snapshot too, so the id check alone cannot see a route
       // declared after this card opened; the revision makes that race a
@@ -210,6 +294,18 @@ export function CustomProviderCard(props: CustomProviderCardProps): ReactNode {
   return (
     <div className={styles['editor']}>
       <div className={styles['field']}>
+        <span className={styles['fieldLabel']}>{t('customDisplayName')}</span>
+        <input
+          className={styles['input']}
+          type="text"
+          value={displayName}
+          placeholder={t('customDisplayNamePlaceholder')}
+          aria-label={t('customDisplayName')}
+          disabled={profileDisabled}
+          onChange={(event) => { setDisplayName(event.target.value) }}
+        />
+      </div>
+      <div className={styles['field']}>
         <span className={styles['fieldLabel']}>{t('customRoute')}</span>
         <input
           className={styles['input']}
@@ -218,26 +314,18 @@ export function CustomProviderCard(props: CustomProviderCardProps): ReactNode {
           placeholder="acme-gateway"
           aria-label={t('customRoute')}
           disabled={profileDisabled}
-          onChange={(event) => { setRoute(event.target.value) }}
+          onChange={(event) => { setTypedRoute(event.target.value) }}
         />
       </div>
       {/* A rejected id reads as a fault, not as guidance — the same split the
           key field below already makes between its failure and its hint. */}
       {routeInvalid || routeTaken
-        ? <p className={styles['error']}>{t(routeInvalid ? 'customRouteInvalid' : 'customRouteTaken')}</p>
+        ? (
+          <p className={styles['error']}>
+            {t(routeInvalid ? 'customRouteInvalid' : route === RESERVED_ROUTE ? 'customRouteReserved' : 'customRouteTaken')}
+          </p>
+        )
         : <p className={styles['advancedHint']}>{t('customRouteHint')}</p>}
-      <div className={styles['field']}>
-        <span className={styles['fieldLabel']}>{t('customDisplayName')}</span>
-        <input
-          className={styles['input']}
-          type="text"
-          value={displayName}
-          placeholder={route.length === 0 ? t('customDisplayName') : route}
-          aria-label={t('customDisplayName')}
-          disabled={profileDisabled}
-          onChange={(event) => { setDisplayName(event.target.value) }}
-        />
-      </div>
       <div className={styles['field']}>
         <span className={styles['fieldLabel']}>{t('baseUrl')}</span>
         <input
@@ -261,7 +349,7 @@ export function CustomProviderCard(props: CustomProviderCardProps): ReactNode {
           value={protocol}
           aria-label={t('customApi')}
           disabled={profileDisabled}
-          onChange={(event) => { setProtocol(event.target.value) }}
+          onChange={(event) => { setPickedProtocol(event.target.value) }}
         >
           {protocols.map(choice => <option key={choice} value={choice}>{protocolLabel(t, choice)}</option>)}
         </select>
@@ -310,8 +398,8 @@ export function CustomProviderCard(props: CustomProviderCardProps): ReactNode {
         t={t}
         busy={busy}
         submitDisabled={disabled || !ready}
-        submitLabelKey="create"
-        submitBusyLabelKey="creating"
+        submitLabelKey="connect"
+        submitBusyLabelKey="connecting"
         onCancel={() => { props.onClose(committed) }}
         onSubmit={() => { void create() }}
       />

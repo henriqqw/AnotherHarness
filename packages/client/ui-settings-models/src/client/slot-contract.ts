@@ -1,5 +1,5 @@
 /**
- * Models-page extension slots — the two seats through which a plugin
+ * Models-page extension slots — the seats through which a plugin
  * distributed outside this repository adds UI to the Models settings section
  * without editing it.
  *
@@ -18,6 +18,7 @@
  */
 
 import type {} from '@squidharness/squid-client-ui-slots'
+import type { ProviderHealthDot } from './health-store.ts'
 import type { ProviderDirectoryEntry } from './store.ts'
 
 declare module '@squidharness/squid-client-ui-slots' {
@@ -34,8 +35,14 @@ declare module '@squidharness/squid-client-ui-slots' {
     /** Optional account login choice before the credential editor. */
     'settings.models.sign-in': { kind: 'single'; scope: 'root'; owner: { complete: () => void; useApiKey: () => void } }
     /**
-     * Ordered extension area after the provider rows and the add controls.
-     * Without a registrant the area renders nothing.
+     * Ordered extension area above the providers, such as the Combos section.
+     * It takes the footer's owner props. Without a registrant the area
+     * renders nothing.
+     */
+    'settings.models.top': { kind: 'list'; scope: 'root'; owner: ModelsFooterOwnerProps }
+    /**
+     * Ordered extension area after the providers, such as the "Fallback for
+     * other models" card. Without a registrant the area renders nothing.
      */
     'settings.models.footer': { kind: 'list'; scope: 'root'; owner: ModelsFooterOwnerProps }
   }
@@ -51,8 +58,19 @@ export interface ProviderCardExtrasOwnerProps {
   keyConfigured: boolean
 }
 
-/** Owner share of the footer area (the section supplies nothing). */
+/** Owner share of the Models areas above and below the providers. */
 export interface ModelsFooterOwnerProps {
-  /** Marker field: footer owner props are intentionally empty. */
-  children?: never
+  /**
+   * The dot each provider route shows, for every route the user checked this
+   * session; a route absent here has not been checked.
+   */
+  health: Readonly<Record<string, ProviderHealthDot>>
+  /** Show the Settings "Saved" confirmation after an instant write; absent outside Settings. */
+  saved?: (() => void) | undefined
+  /**
+   * Report whether an area holds unsaved edits, so Settings marks the page and
+   * asks before leaving it; absent outside Settings.
+   * @param unsaved - whether the area's form differs from the stored values.
+   */
+  setUnsaved?: ((unsaved: boolean) => void) | undefined
 }

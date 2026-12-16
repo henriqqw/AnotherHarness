@@ -15,6 +15,9 @@ function operations(discoverModels: ModelsOperations['discoverModels']): ModelsO
     storeCredential: vi.fn(),
     removeCredential: vi.fn(),
     writeSettings: vi.fn(),
+    checkProvider: vi.fn(),
+    checkAllProviders: vi.fn(),
+    siteIcon: vi.fn(),
   }
 }
 

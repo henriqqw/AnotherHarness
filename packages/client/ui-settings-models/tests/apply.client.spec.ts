@@ -3,7 +3,7 @@ import type { JsonValue } from '@squidharness/squid-util-values'
 import Schema from '@squidharness/schemastery'
 import { Context } from '@squidharness/cordis'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { resolveSlotLabel } from '@squidharness/squid-client-ui-slots'
+import { resolveSlotLabel, slotOptionsOf } from '@squidharness/squid-client-ui-slots'
 import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
 import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
 import { TestRemote } from '@squidharness/squid-client-test-runtime'
@@ -34,6 +34,7 @@ async function bench(isLoopback = true, mock = RemoteMock.create().load(remoteDe
   const locale = new LocaleRuntime(ctx)
   locale.setLocale('zh')
   ctx.provide('locale', locale)
+  const modelCatalog = vi.fn(async (): Promise<unknown> => ({ ok: true, value: { groups: [{ id: 'p', name: 'P', models: [{ id: 'm', name: 'M' }] }] } }))
   const remote = new TestRemote(ctx, {
     credentials: {
       describe: vi.fn(() => Promise.resolve({ ok: true, value: {} })),
@@ -47,12 +48,17 @@ async function bench(isLoopback = true, mock = RemoteMock.create().load(remoteDe
       ...services,
     },
     settings: mock.remote.settings,
-    session: { initializeDefaultModel: vi.fn(async () => ({ ok: true, value: undefined })) },
+    session: { initializeDefaultModel: vi.fn(async () => ({ ok: true, value: undefined })), modelCatalog },
+    providerHealth: {
+      check: vi.fn(async () => ({ ok: true, value: [] })),
+      checkAll: vi.fn(async () => ({ ok: true, value: [] })),
+      siteIcon: vi.fn(),
+    },
   })
   // The fixed Host facts the settings provider reads its persistence from.
   remote.$host = { home: undefined, isLoopback }
   await ctx.plugin({ inject: [...settingsInject], apply: settingsApply }).await()
-  return { ctx, slots: ctx.get('slots') as SlotRegistry, locale, remote }
+  return { ctx, slots: ctx.get('slots') as SlotRegistry, locale, remote, modelCatalog }
 }
 
 function declare(slots: SlotRegistry): () => void {
@@ -111,7 +117,7 @@ describe('ui-settings-models apply', () => {
   it('declares the services it uses', () => {
     expect(inject).toEqual([
       'slots', 'locale', 'remote', 'remote.credentials', 'remote.llm', 'remote.settings', 'remote.session',
-      'configForms', 'settingsSchema',
+      'remote.providerHealth', 'configForms', 'settingsSchema',
     ])
   })
 
@@ -125,13 +131,32 @@ describe('ui-settings-models apply', () => {
     // The section claims its two extension seats in the same registration.
     expect(before.slots.spec('settings.models.provider-card')).toMatchObject({ kind: 'keyed', scope: 'root' })
     expect(before.slots.spec('settings.models.footer')).toMatchObject({ kind: 'list', scope: 'root' })
+    // spec client/0004 AC-13: the Combos seat opens the page.
+    expect(before.slots.spec('settings.models.top')).toMatchObject({ kind: 'list', scope: 'root' })
+    // spec client/0004 AC-3 and AC-4: an attention source and provider search rows.
+    const sectionOptions = slotOptionsOf('settings.section', entry)
+    expect(sectionOptions.attention?.getSnapshot()).toBe(false)
+    expect(typeof sectionOptions.search === 'function' ? sectionOptions.search() : undefined).toEqual([])
     // The nav label is a locale-following thunk; owners resolve at read time.
     expect(resolveSlotLabel(entry.options.label)).toBe('模型')
     const injected = (entry.inject as unknown as () => import('../src/client/ModelsSection.tsx').ModelsSectionInjected)()
     expect(injected.t('nav')).toBe('模型')
-    expect(injected.t('deleteTitle')).toBe('删除 {provider}？')
+    expect(injected.t('deleteTitle')).toBe('移除 {provider}？')
     expect(typeof injected.controller.load).toBe('function')
     expect(injected.hooks.snapshot).toBe(injected.controller.store)
+    expect(injected.hooks.health).toBe(injected.health.store)
+    // The model counts load once the page asks for its face (spec client/0004 AC-24: page-open local read only).
+    await vi.waitFor(() => { expect(injected.hooks.catalog.getSnapshot()?.groups).toHaveLength(1) })
+    // A refused or failed read keeps the last catalog; a topology change reloads it.
+    const { modelCatalog } = before
+    modelCatalog.mockResolvedValueOnce({ ok: false, error: { code: 'x', message: 'refused' } })
+    entry.inject!()
+    modelCatalog.mockRejectedValueOnce(new Error('Disconnected'))
+    entry.inject!()
+    await vi.waitFor(() => { expect(modelCatalog).toHaveBeenCalledTimes(3) })
+    expect(injected.hooks.catalog.getSnapshot()?.groups).toHaveLength(1)
+    before.remote.emit('llm/adapters-updated', [])
+    await vi.waitFor(() => { expect(modelCatalog).toHaveBeenCalledTimes(4) })
     expect(typeof injected.operations.writeSettings).toBe('function')
     const onboarding = before.slots.entries('settings.onboarding')
     expect(onboarding).toHaveLength(2)
@@ -173,10 +198,10 @@ describe('ui-settings-models apply', () => {
     b.locale.setLocale('en')
     expect(resolveSlotLabel(b.slots.entries('settings.section')[0]!.options.label)).toBe('Models')
     const injected = b.slots.entries('settings.section')[0]!.inject as unknown as () => import('../src/client/ModelsSection.tsx').ModelsSectionInjected
-    expect(injected().t('deleteTitle')).toBe('Delete {provider}?')
+    expect(injected().t('deleteTitle')).toBe('Remove {provider}?')
     b.locale.setLocale('zh')
     expect(resolveSlotLabel(b.slots.entries('settings.section')[0]!.options.label)).toBe('模型')
-    expect(injected().t('deleteTitle')).toBe('删除 {provider}？')
+    expect(injected().t('deleteTitle')).toBe('移除 {provider}？')
   })
 
   it('locale change while the slot is undeclared stays a no-op', async () => {
@@ -227,6 +252,36 @@ describe('ui-settings-models apply', () => {
     // Declarer unload cascades whatever extension entries remain.
     await fiber.dispose()
     expect(b.slots.entries('settings.models.footer')).toHaveLength(0)
+  })
+
+  it('registers Open provider settings on failed turns while the Settings shell navigates (spec client/0004 AC-5)', async () => {
+    const { ctx, slots } = await bench()
+    slots.register({
+      name: 'root',
+      children: {
+        'settings.section': { kind: 'list', scope: 'root' },
+        'settings.onboarding': { kind: 'list', scope: 'root' },
+        'conversation.chat.turn-error-actions': { kind: 'list', scope: 'session' },
+      },
+    } as never, () => null)
+    try {
+      await ctx.plugin({ inject: [...inject], apply }).await()
+      expect(slots.entries('conversation.chat.turn-error-actions')).toHaveLength(0)
+      const open = vi.fn()
+      const navigation = ctx.plugin({ apply: (scoped: Context) => { scoped.provide('settingsNavigation', { open } as never) } })
+      await navigation.await()
+      await vi.waitFor(() => { expect(slots.entries('conversation.chat.turn-error-actions')).toHaveLength(1) })
+      const entry = slots.entries('conversation.chat.turn-error-actions')[0]!
+      expect(entry.options).toMatchObject({ id: 'open-provider-settings', order: 20 })
+      const face = (entry.inject as () => { openProvider: (provider: string) => void; t: (key: 'openProviderSettings') => string })()
+      face.openProvider('openai')
+      expect(open).toHaveBeenCalledExactlyOnceWith({ section: 'models', anchor: 'provider:openai' })
+      expect(face.t('openProviderSettings')).toBe('打开提供商设置')
+      await navigation.dispose()
+      await vi.waitFor(() => { expect(slots.entries('conversation.chat.turn-error-actions')).toHaveLength(0) })
+    } finally {
+      await ctx.fiber.dispose()
+    }
   })
 
   it('registers the zh/en nav dictionaries and disposes everything with the fiber', async () => {
