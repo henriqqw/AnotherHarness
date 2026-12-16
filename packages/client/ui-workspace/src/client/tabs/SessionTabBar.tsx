@@ -24,22 +24,30 @@ export interface TabView {
   readonly workspaceTitle: string | undefined
   readonly pinned: boolean
   readonly active: boolean
+  /** Shown in one side of a split (specs/client/0011). */
+  readonly visible: boolean
   readonly status: TabStatus
 }
 
 /** The open Session tab strip. */
 export const SessionTabBar = memo(function SessionTabBar({
-  useTabs, useSessions, useSessionStatus, useWorkspaces, usePanelInfo,
-  activate, close, closeMany, move, setPinned, startSession, copyId, t,
+  useTabs, useSplit, useSessions, useSessionStatus, useWorkspaces, usePanelInfo,
+  activate, close, closeMany, move, setPinned, startSession, copyId, canOpenToSide, openToSide, t,
 }: SessionTabBarProps) {
   const tabs = useTabs(state => state)
   const list = useSessions(state => state)
   const statuses = useSessionStatus(state => state)
   const workspaces = useWorkspaces(state => state.items)
   const panelActive = usePanelInfo(info => info.activePanelId !== null)
-  const activeId = panelActive
-    ? undefined
-    : Object.values(list.byId).find(session => (session.retainedBy.mainView ?? 0) > 0)?.id
+  // With a split (specs/client/0011) the active tab is the focused side's.
+  const secondaryId = useSplit(state => state.reference?.sessionId)
+  const secondaryFocused = useSplit(state => state.focused === 'secondary')
+  const mainId = Object.values(list.byId).find(session => (session.retainedBy.mainView ?? 0) > 0)?.id
+  const activeId = panelActive ? undefined : secondaryFocused && secondaryId !== undefined ? secondaryId : mainId
+  const splitIds = useMemo(
+    () => panelActive || secondaryId === undefined ? [] : [mainId, secondaryId],
+    [panelActive, secondaryId, mainId],
+  )
 
   const views = useMemo((): TabView[] => tabs.ids.flatMap((id) => {
     const summary = list.byId[id]
@@ -58,9 +66,10 @@ export const SessionTabBar = memo(function SessionTabBar({
       workspaceTitle,
       pinned: tabs.pinned.includes(id),
       active: id === activeId,
+      visible: splitIds.includes(id),
       status: tabStatus,
     }]
-  }), [tabs, list.byId, workspaces, statuses, activeId, t])
+  }), [tabs, list.byId, workspaces, statuses, activeId, splitIds, t])
 
   const [menu, setMenu] = useState<{ id: SessionId; x: number; y: number } | null>(null)
   const [dragging, setDragging] = useState<SessionId | null>(null)
@@ -106,8 +115,9 @@ export const SessionTabBar = memo(function SessionTabBar({
     { id: 'closeRight', label: t('tabs.closeRight'), disabled: views.at(-1)?.id === menuView.id },
     { type: 'separator', id: 'sep-1' },
     { id: 'pin', label: menuView.pinned ? t('tabs.unpin') : t('tabs.pin') },
+    { id: 'openToSide', label: t('split.openToSide'), disabled: !canOpenToSide(menuView.id) },
     { id: 'copyId', label: t('tabs.copyId') },
-  ], [menuView, views, t])
+  ], [menuView, views, canOpenToSide, t])
   const onMenuSelect = useCallback((action: string) => {
     if (menuView === undefined) return
     const id = menuView.id
@@ -116,8 +126,9 @@ export const SessionTabBar = memo(function SessionTabBar({
     else if (action === 'closeRight') closeMany(id, 'right')
     else if (action === 'pin') setPinned(id, !menuView.pinned)
     else if (action === 'copyId') copyId(id)
+    else if (action === 'openToSide') openToSide(id)
     setMenu(null)
-  }, [menuView, close, closeMany, setPinned, copyId])
+  }, [menuView, close, closeMany, setPinned, copyId, openToSide])
 
   const statusLabel = useCallback((status: TabStatus): string | undefined => status === 'waiting' ? t('tabs.waiting')
     : status === 'running' ? t('tabs.running') : status === 'unread' ? t('tabs.unread') : undefined, [t])
@@ -180,6 +191,7 @@ export const SessionTabBar = memo(function SessionTabBar({
               className={clsx(css.tab, view.active && css.active, view.pinned && css.pinned, dragging === view.id && css.dragging)}
               data-tab-id={view.id}
               data-tab-status={view.status}
+              data-tab-visible={(view.visible && !view.active) || undefined}
               draggable
               onDragStart={(event) => { onDragStart(event, view.id) }}
               onDragOver={(event) => { if (dragging !== null) event.preventDefault() }}

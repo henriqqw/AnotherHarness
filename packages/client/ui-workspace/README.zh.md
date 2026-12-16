@@ -77,6 +77,8 @@ Session 行渲染运行时的实时 `pendingInteraction` 分类：审批显示**
 
 打开的会话标签页（[规格 0013](../../../specs/client/0013-session-tab-bar.md)）占据 root 作用域的 `shell.tabs` 插槽。`ctx.uiWorkspace.tabs` 是持久化列表（`squid.sessions.tabs.v1`：打开、固定和最近关闭的会话 id）。每次替换主视图都会把目标放在当前标签页之后；归档和删除会移除其标签页，导航对账在两份列表都加载后丢弃会话已不存在的标签页。`closeTab` 选中右侧邻居，否则左侧邻居，否则新建会话；`closeTabs`、`reopenClosedTab`、`moveTab` 和 `setTabPinned` 构成其余操作。只有当前标签页保留其会话。标签页状态读取统一的会话状态，因此已完成且未查看的会话即 `completionUnread`。快捷键 `tab.next`、`tab.previous`、`tab.goto.1…9`、`tab.close` 和 `tab.reopen` 在 Web 上加 `Alt`；`tab.close` 为 Mod+Shift+W，因为 Mod+W 仍用于关闭窗格与窗口。中间列窄于 560px 时，标签条改为一个切换器，显示当前标签页及其位置（`[2/5]`），并在菜单中列出所有标签页。
 
+标签页右键菜单中的 **在侧边打开** 会把该 Session 显示在主会话旁边（[规格 0011](../../../specs/client/0011-session-split-view.md)）。第二个 Session 以 `splitView` 来源保留一次；主视图保留自己的 `mainView` 引用。`main.secondary` 中的座先显示带标题和关闭按钮的紧凑标题行，再显示带独立输入框的共享 Conversation 内容；其分隔条通过 `ui-dockkit` 的分隔条计算调整分屏宽度，可用指针或方向键操作。活动标签页、标签页与会话快捷键以及 `openSession` 跟随聚焦侧：第二侧聚焦时打开其他标签页会替换第二个 Session。关闭任一侧的标签页会回到单列并显示另一侧；归档或删除任一侧同样如此。分屏、聚焦侧与比例保存在 `squid.sessions.split.v1` 中，重新加载并恢复主 Session 后随之恢复。低于 1024px 时无法打开分屏，已有分屏只显示聚焦侧。
+
 命令面板（[规格 0008](../../../specs/client/0008-command-palette.md)）是由 `palette.open` 打开的 `shell.overlay` 条目（Mod+Shift+P；Web 上加 `Alt`；Mod+P 仍是文件面板）。它用同一个模糊评分器对打开的标签页、会话、工作区和所有已注册的快捷命令排序；`>` 将查询限定为命令，`@` 限定为文件，粘贴的会话 id 排在最前。查询达到两个字符后，文件通过 Host 文件引用查询来自当前会话的工作区，并在右侧边栏中打开；仅当两个服务都存在时才有该分组。命令通过 `ctx.shortcuts.resolve` 针对面板打开前获得焦点的元素解析：被阻止的命令保持面板打开并显示其所有者给出的原因，已处理的命令在面板关闭并归还焦点后执行。
 
 导航和启动恢复通过所选 Session 的 `follow` 获取投影，不会另行刷新该 Session 或其父会话的投影。

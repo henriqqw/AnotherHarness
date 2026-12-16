@@ -24,6 +24,9 @@
       "path": "../ui-slots"
     },
     {
+      "path": "../ui-dockkit"
+    },
+    {
       "path": "../ui-settings/tsconfig.client.json"
     },
     {

@@ -21,6 +21,19 @@ export const SIDEBAR_COLLAPSED = 56
  * LG breakpoint); a manual toggle below it re-expands over the squeezed center
  * (stores.ts narrowExpanded). */
 export const SIDEBAR_AUTO_COLLAPSE = 1024
+/** Frame width below which the main split shows only its focused side (specs/client/0011). */
+export const MAIN_SPLIT_MIN = 1024
+/** Smallest share of the centre either split side keeps. */
+export const MAIN_SPLIT_MIN_RATIO = 0.2
+/**
+ * Clamp a primary-side split share so both sides keep their minimum.
+ * @param ratio - requested primary share of the centre column.
+ * @returns the clamped share; a non-finite request falls back to half.
+ */
+export function clampSplitRatio(ratio: number): number {
+  if (!Number.isFinite(ratio)) return 0.5
+  return Math.min(1 - MAIN_SPLIT_MIN_RATIO, Math.max(MAIN_SPLIT_MIN_RATIO, ratio))
+}
 /** Right column drag clamp floor. */
 export const RIGHTBAR_MIN = 300
 /** Maximum normal right panel width as a fraction of the frame. */

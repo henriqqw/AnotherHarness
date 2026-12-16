@@ -16,7 +16,7 @@ import type {
   IWorkspaces, WorkspaceId, WorkspaceSnapshot, WorkspaceView,
 } from '@squidharness/squid-api-workspace-controller/client'
 import type { SessionId } from '@squidharness/squid-session/types'
-import type {} from '@squidharness/squid-client-ui-layout/client'
+import type { MainSplitInfo, MainSplitSide } from '@squidharness/squid-client-ui-layout/client'
 import type { DraftInitializationOptions } from '@squidharness/squid-client-ui-conversation/client'
 import type { RowToast } from './contract/slots.ts'
 import { pinOrderAccounts, pinOrderSource } from './pin-order.ts'
@@ -30,6 +30,24 @@ interface MainSelection {
   readonly sessionId?: SessionId
   readonly subagentAddress?: SubagentAddress
 }
+
+/** The live split view (specs/client/0011): the second visible Session and the focused side. */
+export interface SessionSplitView {
+  /** Second Session, retained with the `splitView` source; absent while the main area shows one column. */
+  readonly reference: SessionReference | undefined
+  /** Side holding focus; the active tab, shortcuts and navigation follow it. */
+  readonly focused: MainSplitSide
+}
+
+/** Split view kept in browser storage so a reload brings it back. */
+interface SavedSplit {
+  readonly secondary?: SessionId | undefined
+  readonly focused: MainSplitSide
+  readonly ratio: number
+}
+
+/** Browser storage key of the split view. */
+export const SPLIT_STORAGE_KEY = 'squid.sessions.split.v1'
 
 /** Optional content preparation for the resolved target Session. */
 export type StartSessionOptions = DraftInitializationOptions
@@ -159,6 +177,21 @@ export interface UiWorkspace {
    * @param pinned - target state.
    */
   setTabPinned(sessionId: SessionId, pinned: boolean): void
+  /** Live split view (specs/client/0011). */
+  readonly split: { getSnapshot(): SessionSplitView; subscribe(listener: () => void): () => void }
+  /**
+   * Whether a Session can open beside the main one now: the frame is wide
+   * enough and the Session is not already the main or second Session.
+   * @param sessionId - candidate Session.
+   */
+  canOpenToSide(sessionId: SessionId): boolean
+  /**
+   * Show a Session beside the main one and focus it; replaces an earlier second Session.
+   * @param sessionId - Session to open; its tab opens too.
+   */
+  openToSide(sessionId: SessionId): void
+  /** Close the second Session; its tab stays open and the main area returns to one column. */
+  closeSplit(): void
 }
 
 declare module '@squidharness/cordis' {
@@ -188,6 +221,12 @@ class UiWorkspaceService extends Service implements UiWorkspace {
   private mainReference: SessionReference | undefined
   private readonly tabStore = createSnapshotStore<SessionTabsState>(EMPTY_TABS, { persist: { name: 'squid.sessions.tabs.v1' } })
   readonly tabs: UiWorkspace['tabs'] = this.tabStore
+  private readonly savedSplit = createSnapshotStore<SavedSplit>(
+    { focused: 'primary', ratio: 0.5 }, { persist: { name: SPLIT_STORAGE_KEY } },
+  )
+  private readonly splitStore = createSnapshotStore<SessionSplitView>({ reference: undefined, focused: 'primary' })
+  readonly split: UiWorkspace['split'] = this.splitStore
+  private stopSplitWatch: (() => void) | undefined
 
   /**
    * @param ctx - Client root Context.
@@ -215,6 +254,7 @@ class UiWorkspaceService extends Service implements UiWorkspace {
         const reference = this.mainReference
         this.mainReference = undefined
         reference?.release()
+        this.detachSplit()?.release()
       }
     }, 'ui-workspace: Workspace navigation policy')
   }
@@ -261,7 +301,113 @@ class UiWorkspaceService extends Service implements UiWorkspace {
   }
 
   openSession(target: SessionTarget): void {
+    const secondary = this.splitStore.getSnapshot().reference
+    if (secondary !== undefined && typeof target === 'string') {
+      // With a split, navigation lands on the focused side; a Session already
+      // on screen only takes focus.
+      if (target === secondary.sessionId) {
+        this.ctx.layout.focusMainSplit('secondary')
+        this.ctx.layout.selectPanel(null)
+        return
+      }
+      if (target === this.mainReference?.sessionId) {
+        this.ctx.layout.focusMainSplit('primary')
+      } else if (this.splitStore.getSnapshot().focused === 'secondary') {
+        this.replaceSecondary(target)
+        this.ctx.layout.selectPanel(null)
+        return
+      }
+    }
     this.replaceMain(target, this.lifetime.signal, 'reveal')
+  }
+
+  canOpenToSide(sessionId: SessionId): boolean {
+    return this.ctx.layout.mainSplit.getSnapshot().available
+      && sessionId !== this.mainReference?.sessionId
+      && sessionId !== this.splitStore.getSnapshot().reference?.sessionId
+  }
+
+  openToSide(sessionId: SessionId): void {
+    if (!this.canOpenToSide(sessionId)) return
+    this.replaceSecondary(sessionId)
+    this.ctx.layout.selectPanel(null)
+  }
+
+  closeSplit(): void {
+    this.detachSplit()?.release()
+  }
+
+  /** Show a Session in the second seat, keeping the split's ratio, and focus it. */
+  private replaceSecondary(sessionId: SessionId): void {
+    const reference = this.sessions.retain(sessionId, { source: 'splitView' })
+    const previous = this.splitStore.getSnapshot().reference
+    this.tabStore.set(openTab(this.tabStore.getSnapshot(), sessionId, previous?.sessionId ?? this.mainReference?.sessionId))
+    this.showSplit(reference, 'secondary', this.savedSplit.getSnapshot().ratio)
+    previous?.release()
+  }
+
+  /** Publish a second Session to the frame and follow its focus and ratio reports. */
+  private showSplit(reference: SessionReference, focused: MainSplitSide, ratio: number): void {
+    this.splitStore.set({ reference, focused })
+    this.savedSplit.set({ secondary: reference.sessionId, focused, ratio })
+    this.ctx.layout.openMainSplit(ratio, focused)
+    this.stopSplitWatch ??= this.watchSplit()
+  }
+
+  private watchSplit(): () => void {
+    const follow = (info: MainSplitInfo): void => {
+      // Another owner closing the frame's split ends ours too.
+      if (!info.shown) {
+        this.closeSplit()
+        return
+      }
+      const current = this.splitStore.getSnapshot()
+      if (current.focused !== info.focused) this.splitStore.set({ ...current, focused: info.focused })
+      const saved = this.savedSplit.getSnapshot()
+      if (saved.focused !== info.focused || saved.ratio !== info.ratio) {
+        this.savedSplit.set({ ...saved, focused: info.focused, ratio: info.ratio })
+      }
+    }
+    return this.ctx.layout.mainSplit.subscribe(() => { follow(this.ctx.layout.mainSplit.getSnapshot()) })
+  }
+
+  /**
+   * Return to one column without releasing the second Session.
+   * @returns the detached reference, for the caller to release or promote.
+   */
+  private detachSplit(): SessionReference | undefined {
+    const { reference } = this.splitStore.getSnapshot()
+    if (reference === undefined) return undefined
+    this.stopSplitWatch?.()
+    this.stopSplitWatch = undefined
+    this.splitStore.set({ reference: undefined, focused: 'primary' })
+    this.savedSplit.set({ focused: 'primary', ratio: this.savedSplit.getSnapshot().ratio })
+    if (!this.lifetime.signal.aborted) this.ctx.layout.closeMainSplit()
+    return reference
+  }
+
+  /** Close the split and make its second Session the only one, keeping it retained throughout. */
+  private promoteSecondary(): boolean {
+    const reference = this.detachSplit()
+    if (reference === undefined) return false
+    this.replaceMain(reference.sessionId, this.lifetime.signal, 'reveal')
+    reference.release()
+    return true
+  }
+
+  /** Bring back the saved split once the main Session is restored. */
+  private restoreSplit(): void {
+    const saved = this.savedSplit.getSnapshot()
+    const secondary = saved.secondary
+    if (secondary === undefined || this.splitStore.getSnapshot().reference !== undefined) return
+    if (secondary === this.mainReference?.sessionId || this.mainReference === undefined
+      || this.sessions.list.getSnapshot().byId[secondary] === undefined || !this.openable(secondary)) {
+      this.savedSplit.set({ focused: 'primary', ratio: saved.ratio })
+      return
+    }
+    const reference = this.sessions.retain(secondary, { source: 'splitView' })
+    this.tabStore.set(openTab(this.tabStore.getSnapshot(), secondary, this.mainReference.sessionId))
+    this.showSplit(reference, saved.focused, saved.ratio)
   }
 
   openWorkspace(workspaceId: WorkspaceId, beforeOpen?: (sessionId: SessionId) => void): Promise<void> {
@@ -361,7 +507,13 @@ class UiWorkspaceService extends Service implements UiWorkspace {
   closeTab(sessionId: SessionId): void {
     const { state, neighbor } = closeTab(this.tabStore.getSnapshot(), sessionId)
     this.tabStore.set(state)
+    // Closing either side of a split returns to one column showing the other.
+    if (this.splitStore.getSnapshot().reference?.sessionId === sessionId) {
+      this.closeSplit()
+      return
+    }
     if (this.mainReference?.sessionId !== sessionId) return
+    if (this.promoteSecondary()) return
     if (neighbor !== undefined) this.openSession(neighbor)
     else this.startSession()
   }
@@ -370,6 +522,8 @@ class UiWorkspaceService extends Service implements UiWorkspace {
     const before = this.tabStore.getSnapshot()
     const state = closeTabs(before, sessionId, scope)
     this.tabStore.set(state)
+    const secondary = this.splitStore.getSnapshot().reference?.sessionId
+    if (secondary !== undefined && !state.ids.includes(secondary)) this.closeSplit()
     const active = this.mainReference?.sessionId
     if (active !== undefined && before.ids.includes(active) && !state.ids.includes(active)) this.openSession(sessionId)
   }
@@ -393,7 +547,12 @@ class UiWorkspaceService extends Service implements UiWorkspace {
     const active = this.mainReference?.sessionId === sessionId
     const { state, neighbor } = closeTab(this.tabStore.getSnapshot(), sessionId)
     this.tabStore.set({ ...state, closed: state.closed.filter(id => id !== sessionId) })
+    if (this.splitStore.getSnapshot().reference?.sessionId === sessionId) {
+      this.closeSplit()
+      return
+    }
     if (!active) return
+    if (this.promoteSecondary()) return
     if (neighbor !== undefined) this.openSession(neighbor)
     else this.clearMain()
   }
@@ -455,11 +614,15 @@ class UiWorkspaceService extends Service implements UiWorkspace {
       if (workspace.phase !== 'ready' || sessions.phase !== 'ready') return
       if (this.mainReference !== undefined) {
         initial = 'done'
+        this.restoreSplit()
         return
       }
       initial = 'connecting'
       void this.restoreSelection(workspace, sessions).then(
-        () => { initial = 'done' },
+        () => {
+          initial = 'done'
+          this.restoreSplit()
+        },
         (reason: unknown) => {
           if (this.lifetime.signal.aborted) return
           initial = 'waiting'
@@ -522,11 +685,16 @@ class UiWorkspaceService extends Service implements UiWorkspace {
   private pruneClosedSessions(): void {
     if (this.sessions.list.getSnapshot().phase !== 'ready' || this.workspaces.list.getSnapshot().phase !== 'ready') return
     const current = this.mainReference?.sessionId
-    this.tabStore.set(pruneTabs(this.tabStore.getSnapshot(), id => id === current || this.openable(id)))
+    const secondary = this.splitStore.getSnapshot().reference?.sessionId
+    this.tabStore.set(pruneTabs(this.tabStore.getSnapshot(), id => id === current || id === secondary || this.openable(id)))
   }
 
   /** @returns true when an archived current selection was cleared. */
   private clearArchivedCurrent(): boolean {
+    const secondary = this.splitStore.getSnapshot().reference?.sessionId
+    if (secondary !== undefined && this.workspaces.list.getSnapshot().archivedSessionIds.includes(secondary)) {
+      this.dropTab(secondary)
+    }
     const current = this.mainReference?.sessionId
     if (current === undefined
       || !this.workspaces.list.getSnapshot().archivedSessionIds.includes(current)) return false

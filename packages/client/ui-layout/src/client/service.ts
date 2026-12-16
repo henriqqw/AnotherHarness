@@ -21,6 +21,24 @@ export interface PanelInfo {
   readonly activePanelId: MainPanelId | null
 }
 
+/** One side of the main split: the main view or the second seat. */
+export type MainSplitSide = 'primary' | 'secondary'
+
+/** Presentation of the second main seat (specs/client/0011). */
+export interface MainSplitInfo {
+  /** Whether the occupant shows a second Session beside the main one. */
+  readonly shown: boolean
+  /** Primary share of the centre column, clamped so both sides keep a minimum. */
+  readonly ratio: number
+  /** Side holding keyboard focus; shortcuts and the active tab follow it. */
+  readonly focused: MainSplitSide
+  /** Whether the frame is wide enough to show both sides; narrow frames show the focused side only. */
+  readonly available: boolean
+}
+
+/** Split presentation before any occupant reports one. */
+const NO_SPLIT: MainSplitInfo = { shown: false, ratio: 0.5, focused: 'primary', available: false }
+
 /** The layout store's bound action set (framework-baked, draft params peeled). */
 export type PanelActions = BoundActions<ReturnType<typeof createLayoutStore>>
 
@@ -51,6 +69,21 @@ export interface ILayout {
   openRightbar(track: boolean, fullscreen: boolean): void
   /** Report the right panel as hidden: no track, no handle. */
   closeRightbar(): void
+  /** Second main seat presentation, including the focused side and narrow-frame availability. */
+  readonly mainSplit: HostObservable<MainSplitInfo>
+  /**
+   * Report the second main seat as shown.
+   * @param ratio - primary share of the centre column; clamped.
+   * @param focused - side that takes focus.
+   */
+  openMainSplit(ratio: number, focused: MainSplitSide): void
+  /** Report the second main seat as gone; focus returns to the primary side. */
+  closeMainSplit(): void
+  /**
+   * Move focus to one side of a shown split; ignored while no split is shown.
+   * @param side - side that takes focus.
+   */
+  focusMainSplit(side: MainSplitSide): void
 }
 
 /** Cross-plugin panel-action face (ctx.layout). */
@@ -61,11 +94,13 @@ export class LayoutController implements ILayout {
    * @param panels - actions of the instance shared with the root entry.
    * @param hasMainPanel - checks the live main-slot registry for a panel id.
    * @param panelInfo - root store's shared central-panel selection source.
+   * @param mainSplit - root store's second-seat presentation source.
    */
   constructor(
     private readonly panels: PanelActions,
     private readonly hasMainPanel: (id: MainPanelId) => boolean,
     readonly panelInfo: HostObservable<PanelInfo>,
+    readonly mainSplit: HostObservable<MainSplitInfo> = { getSnapshot: () => NO_SPLIT, subscribe: () => () => {} },
   ) {}
 
   /** Select a global panel or return to the Conversation. */
@@ -102,5 +137,20 @@ export class LayoutController implements ILayout {
   /** Report the right panel as hidden: no track, no handle. */
   closeRightbar(): void {
     this.panels.closeRightbar()
+  }
+
+  /** Report the second main seat as shown. */
+  openMainSplit(ratio: number, focused: MainSplitSide): void {
+    this.panels.openMainSplit(ratio, focused)
+  }
+
+  /** Report the second main seat as gone. */
+  closeMainSplit(): void {
+    this.panels.closeMainSplit()
+  }
+
+  /** Move focus to one side of a shown split. */
+  focusMainSplit(side: MainSplitSide): void {
+    this.panels.focusMainSplit(side)
   }
 }

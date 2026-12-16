@@ -64,6 +64,7 @@
     "@squidharness/squid-client-store": "workspace:*",
     "@squidharness/squid-client-test-runtime": "workspace:*",
     "@squidharness/squid-client-ui-conversation": "workspace:*",
+    "@squidharness/squid-client-ui-dockkit": "workspace:*",
     "@squidharness/squid-client-ui-layout": "workspace:*",
     "@squidharness/squid-client-ui-primitives": "workspace:*",
     "@squidharness/squid-client-ui-renderer": "workspace:*",

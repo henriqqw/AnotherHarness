@@ -52,7 +52,7 @@ import type { SessionActivity, WorkspaceId, WorkspaceView } from '@squidharness/
 import type { SessionId } from '@squidharness/squid-session/types'
 import type { ShortcutCatalogEntry, ShortcutResolution } from '@squidharness/squid-client-shortcuts/client'
 import type { WorkspaceShortcutState } from '../shortcuts.ts'
-import type { StartSessionOptions } from '../navigation.ts'
+import type { SessionSplitView, StartSessionOptions } from '../navigation.ts'
 import type { createWorkspaceViewStore } from '../stores.ts'
 import type { SessionTabsState } from '../tabs.ts'
 
@@ -115,6 +115,8 @@ export interface SessionRowScheduleOwnerProps {
 
 declare module '@squidharness/squid-client-ui-slots' {
   interface SlotMap {
+    /** The second Session's Conversation inside the split seat (specs/client/0011; declared by the seat entry). */
+    'main.secondary.conversation': { kind: 'single'; scope: 'session' }
     /** Directory-flow hole under the conversation empty-state picker (declared by the WorkspacePicker entry). */
     'conversation.hero.workspace.directoryFlow': { kind: 'single'; scope: 'root'; owner: DirectoryFlowOwnerProps }
     /** Directory-flow hole under the sidebar browsing region (declared by the WorkspaceBrowser entry). */
@@ -552,9 +554,15 @@ export interface SessionTabBarInjected {
   startSession: () => void
   /** Copy a Session id to the clipboard. */
   copyId: (sessionId: SessionId) => void
+  /** Whether a tab's Session can open beside the main one now (specs/client/0011). */
+  canOpenToSide: (sessionId: SessionId) => boolean
+  /** Show a tab's Session beside the main one. */
+  openToSide: (sessionId: SessionId) => void
   hooks: {
     /** Open tabs, pinned first. */
     tabs: HostObservable<SessionTabsState>
+    /** Live split view; the active tab follows its focused side. */
+    split: HostObservable<SessionSplitView>
   }
 }
 

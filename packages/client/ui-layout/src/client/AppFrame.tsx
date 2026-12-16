@@ -27,7 +27,7 @@ import css from './AppFrame.module.css'
 /** Full composed props: runtime share + child-slot render share + store share. */
 export type AppFrameProps =
   & PropsRuntime<'root'>
-  & PropsRenderSlots<'sidebar' | 'main' | 'rightbar' | 'shell.bottom' | 'shell.overlay' | 'shell.leading' | 'shell.tabs'>
+  & PropsRenderSlots<'sidebar' | 'main' | 'main.secondary' | 'rightbar' | 'shell.bottom' | 'shell.overlay' | 'shell.leading' | 'shell.tabs'>
   & PropsStore<ReturnType<typeof createLayoutStore>>
   & PropsLocale<'common'>
 
@@ -36,10 +36,77 @@ function CenterColumn(props: { children?: ReactNode }) {
   return <div className={css.centerCol}>{props.children}</div>
 }
 
-/** Subscribe to the main key without subscribing the column frame to each panel id. */
-function MainPanel({ usePanelInfo, renderSlot }: Pick<PropsRuntime<'root'>, 'usePanelInfo'> & PropsRenderSlots<'main'>) {
+/** Focusable elements a side hands keyboard focus to, composer first. */
+const FOCUS_TARGET = '[contenteditable="true"], textarea, input, button, [tabindex]:not([tabindex="-1"])'
+
+/**
+ * Main panels, with the optional second seat beside the Conversation
+ * (specs/client/0011). Subscribes to the main key and the split without
+ * subscribing the column frame to either. The primary pane wrapper is always
+ * present so opening or closing the split never remounts the main panel; on a
+ * narrow frame the unfocused primary stays mounted but hidden and the
+ * unfocused second seat is not rendered.
+ */
+function MainArea({ usePanelInfo, useStore, actions, renderSlot }:
+  Pick<PropsRuntime<'root'>, 'usePanelInfo'> & PropsRenderSlots<'main' | 'main.secondary'>
+  & Pick<AppFrameProps, 'useStore' | 'actions'>) {
   const panelId = usePanelInfo(info => info.activePanelId)
-  return renderSlot('main', {}, { entryKey: panelId ?? 'conversation' })
+  const split = useStore(state => state.mainSplit)
+  const primaryRef = useRef<HTMLDivElement | null>(null)
+  const secondaryRef = useRef<HTMLDivElement | null>(null)
+  const active = panelId === null && split.shown
+  const solo = active && !split.available
+  const showPrimary = !solo || split.focused === 'primary'
+  const showSecondary = active && (!solo || split.focused === 'secondary')
+  const focused = active ? split.focused : 'primary'
+  // Keyboard focus follows the focused side: a side focused from elsewhere
+  // (a tab, a shortcut, opening to the side) takes focus unless it already
+  // holds it.
+  useEffect(() => {
+    if (!active) return
+    const pane = focused === 'primary' ? primaryRef.current : secondaryRef.current
+    if (pane === null || pane.contains(document.activeElement)) return
+    const target = pane.querySelector<HTMLElement>(FOCUS_TARGET) ?? pane
+    target.focus()
+  }, [active, focused])
+  const report = (side: 'primary' | 'secondary') => active ? () => { actions.focusMainSplit(side) } : undefined
+  const setRatio = useCallback((ratio: number) => { actions.setMainSplitRatio(ratio) }, [actions])
+  const main = useMemo(() => renderSlot('main', {}, { entryKey: panelId ?? 'conversation' }), [renderSlot, panelId])
+  const secondary = useMemo(
+    () => showSecondary ? renderSlot('main.secondary', { ratio: split.ratio, solo, setRatio }) : null,
+    [showSecondary, renderSlot, split.ratio, solo, setRatio],
+  )
+  return (
+    <div className={css.mainRow} data-main-split={active ? (solo ? 'solo' : 'split') : undefined}>
+      <div
+        ref={primaryRef}
+        className={css.mainPane}
+        data-main-side="primary"
+        data-focused={(active && focused === 'primary') || undefined}
+        hidden={!showPrimary || undefined}
+        tabIndex={active ? -1 : undefined}
+        style={active && !solo ? { flexGrow: split.ratio } : undefined}
+        onFocusCapture={report('primary')}
+        onPointerDownCapture={report('primary')}
+      >
+        {main}
+      </div>
+      {showSecondary && (
+        <div
+          ref={secondaryRef}
+          className={css.mainPane}
+          data-main-side="secondary"
+          data-focused={focused === 'secondary' || undefined}
+          tabIndex={-1}
+          style={solo ? undefined : { flexGrow: 1 - split.ratio }}
+          onFocusCapture={report('secondary')}
+          onPointerDownCapture={report('secondary')}
+        >
+          {secondary}
+        </div>
+      )}
+    </div>
+  )
 }
 
 /**
@@ -244,8 +311,8 @@ export function AppFrame({
     width: cols.sidebar,
   }), [renderSlot, sidebarCollapsed, cols.sidebar])
   const main = useMemo(() => (
-    <MainPanel usePanelInfo={usePanelInfo} renderSlot={renderSlot} />
-  ), [usePanelInfo, renderSlot])
+    <MainArea usePanelInfo={usePanelInfo} useStore={useStore} actions={actions} renderSlot={renderSlot} />
+  ), [usePanelInfo, useStore, actions, renderSlot])
   const overlays = useMemo(() => renderSlot('shell.overlay', {}), [renderSlot])
   const tabs = useMemo(() => renderSlot('shell.tabs', {}), [renderSlot])
   // Window-chrome seat over the main panels' top-left corner: only a fully
@@ -284,7 +351,7 @@ export function AppFrame({
       <>
         <CenterColumn>
           <div className={css.tabsRow} data-shell-tabs>{tabs}</div>
-          <div className={css.mainRow}>{main}</div>
+          {main}
         </CenterColumn>
         <RightbarColumn>
           {renderSlot('rightbar', { width: normal.rightbar, viewportWidth: viewport, canShow: normal.rightbar > 0 })}

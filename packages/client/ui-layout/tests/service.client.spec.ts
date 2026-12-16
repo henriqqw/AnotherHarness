@@ -13,6 +13,10 @@ function fakePanels(): PanelActions {
     setRightbar: vi.fn(),
     openRightbar: vi.fn(),
     closeRightbar: vi.fn(),
+    openMainSplit: vi.fn(),
+    closeMainSplit: vi.fn(),
+    setMainSplitRatio: vi.fn(),
+    focusMainSplit: vi.fn(),
   }
 }
 
@@ -101,5 +105,21 @@ describe('LayoutController', () => {
     service.dispose()
     expect(pending.aborted).toBe(true)
     service.dispose()
+  })
+
+  it('client/0011 forwards the second main seat reports and exposes its presentation', () => {
+    const panels = fakePanels()
+    const closed = new LayoutController(panels, () => true, createSnapshotStore({ activePanelId: null }))
+    expect(closed.mainSplit.getSnapshot()).toEqual({ shown: false, ratio: 0.5, focused: 'primary', available: false })
+    expect(() => { closed.mainSplit.subscribe(() => {})() }).not.toThrow()
+    const info = createSnapshotStore({ shown: true, ratio: 0.4, focused: 'secondary' as const, available: true })
+    const service = new LayoutController(panels, () => true, createSnapshotStore({ activePanelId: null }), info)
+    expect(service.mainSplit).toBe(info)
+    service.openMainSplit(0.4, 'secondary')
+    service.focusMainSplit('primary')
+    service.closeMainSplit()
+    expect(panels.openMainSplit).toHaveBeenCalledWith(0.4, 'secondary')
+    expect(panels.focusMainSplit).toHaveBeenCalledWith('primary')
+    expect(panels.closeMainSplit).toHaveBeenCalledOnce()
   })
 })

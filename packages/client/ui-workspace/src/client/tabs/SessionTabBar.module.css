@@ -63,6 +63,16 @@
   transform: scaleX(1);
 }
 
+/* The other side of a split (specs/client/0011): on screen, not focused. */
+.tab[data-tab-visible] {
+  color: var(--dsw-alias-label-primary);
+}
+
+.tab[data-tab-visible]::before {
+  transform: scaleX(1);
+  opacity: 0.4;
+}
+
 .pinned {
   flex: none;
   min-width: 0;

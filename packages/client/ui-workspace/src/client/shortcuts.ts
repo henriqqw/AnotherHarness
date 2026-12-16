@@ -65,14 +65,19 @@ export function createWorkspaceShortcutControls(): WorkspaceShortcutControls {
  */
 export function installWorkspaceShortcuts(
   ctx: Context,
-  navigation: Pick<UiWorkspace, 'startSession' | 'forkSession' | 'tabs' | 'closeTab' | 'reopenClosedTab' | 'openSession'>,
+  navigation: Pick<UiWorkspace, 'startSession' | 'forkSession' | 'tabs' | 'closeTab' | 'reopenClosedTab' | 'openSession' | 'split'>,
   controls: ReturnType<typeof createWorkspaceShortcutControls>,
   archiveSession: (sessionId: SessionId) => void,
   togglePalette?: () => void,
 ): void {
   const t = ctx.locale.bind('workspace')
-  const current = () => Object.values(ctx.sessions.list.getSnapshot().byId)
-    .find(row => (row.retainedBy.mainView ?? 0) > 0)
+  // With a split (specs/client/0011) the focused side's Session is the target.
+  const current = () => {
+    const { byId } = ctx.sessions.list.getSnapshot()
+    const split = navigation.split.getSnapshot()
+    if (split.focused === 'secondary' && split.reference !== undefined) return byId[split.reference.sessionId]
+    return Object.values(byId).find(row => (row.retainedBy.mainView ?? 0) > 0)
+  }
   const addReason = () => ctx.slots.entries('sidebar.workspaces.directoryFlow').length === 0
     ? t('shortcut.noPicker')
     : controls.state.getSnapshot().directoryBusy ? t('shortcut.directoryBusy') : null

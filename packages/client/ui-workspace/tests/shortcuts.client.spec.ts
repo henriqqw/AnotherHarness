@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { createSnapshotStore } from '@squidharness/squid-client-store'
 import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
 import { RemoteError } from '@squidharness/squid-client-test-runtime'
-import type { SessionListState, SessionSummary, SessionSnapshot } from '@squidharness/squid-api-session-controller/client'
+import type { SessionListState, SessionReference, SessionSummary, SessionSnapshot } from '@squidharness/squid-api-session-controller/client'
 import { SessionForkError } from '@squidharness/squid-api-session-controller/client'
 import type { SessionId } from '@squidharness/squid-session/types'
 import type { ShortcutCommand, ShortcutGesture, ShortcutPlatform } from '@squidharness/squid-client-shortcuts/client'
@@ -13,6 +13,7 @@ import { ShortcutRegistry } from '../../shortcuts/src/client/registry.ts'
 import { createWorkspaceShortcutControls, installWorkspaceShortcuts } from '../src/client/shortcuts.ts'
 import { en, zh } from '../src/client/locales.ts'
 import type { SessionTabsState } from '../src/client/tabs.ts'
+import type { SessionSplitView } from '../src/client/navigation.ts'
 
 const sid = (value: string) => value as SessionId
 const context = { region: 'page', modal: null, target: null } as const
@@ -52,9 +53,10 @@ async function bench(runtime: 'web' | 'desktop' = 'desktop', platform: ShortcutP
   locale.setLocale('en')
   ctx.provide('locale', locale)
   const tabs = createSnapshotStore<SessionTabsState>({ ids: [sid('a'), sid('b')], pinned: [], closed: [] })
+  const split = createSnapshotStore<SessionSplitView>({ reference: undefined, focused: 'primary' })
   const navigation = {
     startSession: vi.fn(), forkSession: vi.fn(async () => 'fork-child' as SessionId), archiveSession: vi.fn(async (_sessionId: SessionId) => {}),
-    tabs, openSession: vi.fn(), closeTab: vi.fn(), reopenClosedTab: vi.fn(),
+    tabs, openSession: vi.fn(), closeTab: vi.fn(), reopenClosedTab: vi.fn(), split,
   }
   const controls = createWorkspaceShortcutControls()
   const fiber = ctx.plugin((scoped) => {
@@ -64,7 +66,7 @@ async function bench(runtime: 'web' | 'desktop' = 'desktop', platform: ShortcutP
   const select = (id: string) => { list.set({ ...list.getSnapshot(), byId: {
     [sid('a')]: row('a', id === 'a'), [sid('b')]: row('b', id === 'b'),
   } }) }
-  return { ctx, fiber, registry, commands, navigation, controls, list, directory, select, history, loadOlder, panelInfo, tabs }
+  return { ctx, fiber, registry, commands, navigation, controls, list, directory, select, history, loadOlder, panelInfo, tabs, split }
 }
 
 afterEach(() => { vi.restoreAllMocks() })
@@ -225,15 +227,19 @@ it('opens an empty rename draft for unnamed history instead of its directory lab
   expect(b.controls.state.getSnapshot().renameTarget).toEqual({ sessionId: 'a', currentTitle: '' })
 })
 
+function runner(b: { commands: Map<string, ShortcutCommand> }) {
+  return (id: string): void => {
+    const result = b.commands.get(id)!.resolve(context)
+    if (result.status !== 'handled') throw new Error(`${id} is ${result.status}`)
+    result.run()
+  }
+}
+
 describe('tab shortcuts (specs/client/0013)', () => {
   it('AC-9 cycles, closes, reopens and jumps between open tabs', async () => {
     const b = await bench()
     b.select('a')
-    const run = (id: string) => {
-      const result = b.commands.get(id)!.resolve(context)
-      if (result.status !== 'handled') throw new Error(`${id} is ${result.status}`)
-      result.run()
-    }
+    const run = runner(b)
     run('tab.next')
     expect(b.navigation.openSession).toHaveBeenLastCalledWith(sid('b'))
     run('tab.previous')
@@ -249,6 +255,25 @@ describe('tab shortcuts (specs/client/0013)', () => {
     b.tabs.set({ ...b.tabs.getSnapshot(), closed: [sid('c')] })
     run('tab.reopen')
     expect(b.navigation.reopenClosedTab).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('split view shortcuts (specs/client/0011)', () => {
+  it('AC-2 targets the focused side: tab cycling, closing and Session commands follow it', async () => {
+    const b = await bench()
+    b.select('a')
+    const secondary = { sessionId: sid('b') } as SessionReference
+    b.split.set({ reference: secondary, focused: 'secondary' })
+    const run = runner(b)
+    run('tab.close')
+    expect(b.navigation.closeTab).toHaveBeenLastCalledWith(sid('b'))
+    run('tab.next')
+    expect(b.navigation.openSession).toHaveBeenLastCalledWith(sid('a'))
+    run('session.archive')
+    expect(b.navigation.archiveSession).toHaveBeenLastCalledWith('b')
+    b.split.set({ reference: secondary, focused: 'primary' })
+    run('tab.close')
+    expect(b.navigation.closeTab).toHaveBeenLastCalledWith(sid('a'))
   })
 })
 

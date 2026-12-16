@@ -22,7 +22,29 @@ describe('createLayoutStore', () => {
         rightbarFullscreen: false,
         rightbarInstant: false,
       },
+      mainSplit: { shown: false, ratio: 0.5, focused: 'primary', available: true },
     })
+  })
+
+  it('client/0011 reports the second main seat, clamps its ratio and tracks narrow frames', () => {
+    const { store, actions } = createLayoutStore().create()
+    actions.focusMainSplit('secondary')
+    expect(store.getSnapshot().mainSplit.focused).toBe('primary')
+    actions.openMainSplit(0.05, 'secondary')
+    expect(store.getSnapshot().mainSplit).toEqual({ shown: true, ratio: 0.2, focused: 'secondary', available: true })
+    actions.setMainSplitRatio(0.97)
+    expect(store.getSnapshot().mainSplit.ratio).toBe(0.8)
+    actions.setMainSplitRatio(Number.NaN)
+    expect(store.getSnapshot().mainSplit.ratio).toBe(0.5)
+    actions.focusMainSplit('primary')
+    expect(store.getSnapshot().mainSplit.focused).toBe('primary')
+    actions.setViewportWidth(900)
+    expect(store.getSnapshot().mainSplit.available).toBe(false)
+    actions.setViewportWidth(1024)
+    expect(store.getSnapshot().mainSplit.available).toBe(true)
+    actions.focusMainSplit('secondary')
+    actions.closeMainSplit()
+    expect(store.getSnapshot().mainSplit).toEqual({ shown: false, ratio: 0.5, focused: 'primary', available: true })
   })
 
   it('creates independent instances without browser persistence', () => {

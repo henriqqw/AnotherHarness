@@ -56,6 +56,7 @@ import { RenameSessionMenuItem, SessionRenameDialog } from './session-actions/Re
 import { RowActionToast } from './session-actions/RowActionToast.tsx'
 import { WorkspacePicker } from './WorkspacePicker.tsx'
 import { SessionTabBar } from './tabs/SessionTabBar.tsx'
+import { SplitConversation, SplitSessionSeat, type SplitSessionSeatInjected } from './split/SplitSessionSeat.tsx'
 import { CommandPalette } from './palette/CommandPalette.tsx'
 import { NotificationSettingsRow, type NotificationSettingsRowInjected } from './NotificationSettingsRow.tsx'
 import {
@@ -428,12 +429,27 @@ export function apply(ctx: Context): void {
     setPinned: (sessionId, pinned) => { uiWorkspace.setTabPinned(sessionId, pinned) },
     startSession: () => { uiWorkspace.startSession() },
     copyId: (sessionId) => { void writeClipboard(sessionId) },
-    hooks: { tabs: uiWorkspace.tabs },
+    canOpenToSide: sessionId => uiWorkspace.canOpenToSide(sessionId),
+    openToSide: (sessionId) => { uiWorkspace.openToSide(sessionId) },
+    hooks: { tabs: uiWorkspace.tabs, split: uiWorkspace.split },
   })
   ctx.slots.inject('shell.tabs', () => ctx.slots.register(
     { name: 'shell.tabs', locale: NS, inject: tabsInjected },
     SessionTabBar,
   ))
+  // Split view (specs/client/0011): the second main seat and its Conversation.
+  ctx.slots.inject('main.secondary', function* () {
+    yield ctx.slots.register({
+      name: 'main.secondary',
+      locale: NS,
+      children: { 'main.secondary.conversation': { kind: 'single', scope: 'session' } },
+      inject: (): SplitSessionSeatInjected => ({
+        hooks: { split: uiWorkspace.split },
+        closeSplit: () => { uiWorkspace.closeSplit() },
+      }),
+    }, SplitSessionSeat)
+    yield ctx.slots.register({ name: 'main.secondary.conversation' }, SplitConversation)
+  })
   ctx.slots.inject('conversation.hero.workspace', () => ctx.slots.register(
     {
       name: 'conversation.hero.workspace',
