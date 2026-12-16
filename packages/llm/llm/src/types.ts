@@ -270,6 +270,13 @@ export interface LlmConfigurableProvider {
   declared?: boolean
   /** Configuration diagnostic for repair; unaffected models may remain serviceable. */
   error?: string
+  /**
+   * Endpoint the route sends requests to: the profile's own, else the one its
+   * adapter ships for it. Absent when the route has no single endpoint.
+   */
+  baseURL?: string
+  /** Wire protocol the route speaks by default, when its adapter names one. */
+  api?: string
 }
 
 /**
@@ -309,6 +316,8 @@ declare module '@squidharness/squid-typert-protocol' {
     'llm/model-discovery-rejected': {
       readonly settingsNs: string
       readonly baseURL?: string
+      /** HTTP status the endpoint answered with, when it answered at all. */
+      readonly status?: number
     }
   }
 }

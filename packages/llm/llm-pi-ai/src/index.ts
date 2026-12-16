@@ -66,7 +66,7 @@ import type {} from '@squidharness/squid-fs'
 import { deepEqualJson } from '@squidharness/squid-util-values'
 import { PiAiAdapter } from './adapter.ts'
 import { authContextFrom, credentialStoreFrom } from './auth.ts'
-import { catalogProviderIds } from './catalog.ts'
+import { catalogModels, catalogProvider, catalogProviderIds } from './catalog.ts'
 import { assertServiceable, Config, resolveProfiles } from './config.ts'
 import type { ResolvedPiAiProviderProfile } from './config.ts'
 import { discoverModels } from './discovery.ts'
@@ -113,11 +113,31 @@ function registrationFacts(profiles: ReadonlyMap<string, ResolvedPiAiProviderPro
     .sort((left, right) => left.provider.localeCompare(right.provider))
 }
 
+/** The endpoint and protocol of one route, without the fields nothing names. */
+interface RouteEndpoint { baseURL?: string; api?: string }
+
+/**
+ * The endpoint and protocol of one route.
+ * @param baseURL - the endpoint, when one is named.
+ * @param api - the protocol, when one is named.
+ * @returns the named fields alone.
+ */
+function routeEndpoint(baseURL: string | undefined, api: string | undefined): RouteEndpoint {
+  return Object.fromEntries(Object.entries({ baseURL, api }).filter(([, value]) => value !== undefined))
+}
+
+/** The endpoint and protocol one catalog route ships with, as far as its catalog names them. */
+function catalogEndpoint(provider: string): RouteEndpoint {
+  return routeEndpoint(catalogProvider(provider)?.baseUrl, catalogModels(provider).values().next().value?.api)
+}
+
 /**
  * The configurable-provider directory: every installed catalog route, plus
  * every route the current profiles declare. A hand-declared route has no
  * catalog entry, so without this union it would have no settings address and
- * configuration surfaces could neither show nor edit it.
+ * configuration surfaces could neither show nor edit it. A catalog route is
+ * named by its catalog `name` and a profile route by its resolved display
+ * name; each entry carries the endpoint and protocol the route uses.
  * @param profiles - the currently resolved provider profiles.
  * @returns the directory entries in catalog order, declared routes last.
  */
@@ -127,7 +147,12 @@ function directoryEntries(
 ): LlmConfigurableProvider[] {
   const catalog = new Set(catalogProviderIds())
   const entries = new Map<string, LlmConfigurableProvider>()
-  const declare = (provider: string, displayName: string, error?: string): void => {
+  const declare = (
+    provider: string,
+    displayName: string,
+    endpoint: RouteEndpoint,
+    error?: string,
+  ): void => {
     entries.set(provider, {
       provider,
       displayName,
@@ -137,11 +162,24 @@ function directoryEntries(
       // narrowing a shipped provider's models stores a profile too, and that
       // route is still one pi-ai knows.
       declared: !catalog.has(provider),
+      ...endpoint,
       ...error === undefined ? {} : { error },
     })
   }
-  for (const provider of catalog) declare(provider, provider)
-  for (const [provider, profile] of profiles) declare(provider, profile.displayName, profile.catalogError)
+  for (const provider of catalog) {
+    /* v8 ignore next -- every installed catalog id names a catalog provider */
+    const name = catalogProvider(provider)?.name ?? provider
+    declare(provider, name, catalogEndpoint(provider))
+  }
+  for (const [provider, profile] of profiles) {
+    const shipped = catalogEndpoint(provider)
+    declare(
+      provider,
+      profile.displayName,
+      routeEndpoint(profile.baseURL ?? shipped.baseURL, profile.api ?? shipped.api),
+      profile.catalogError,
+    )
+  }
   return [...entries.values()]
 }
 

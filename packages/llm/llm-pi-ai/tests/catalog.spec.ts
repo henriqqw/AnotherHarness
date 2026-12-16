@@ -141,6 +141,8 @@ describe('hand-declared providers', () => {
       // Nothing in the installed catalog answers for this route, which is what
       // configuration surfaces mark as a route this deployment declared.
       declared: true,
+      baseURL: `${server.url}/v1`,
+      api: 'openai-completions',
     })
     // Membership of the catalog, not of the settings document: a shipped
     // provider carries a stored profile the moment anyone corrects it.
@@ -1261,10 +1263,12 @@ describe('configurable-provider directory', () => {
 
     expect(ctx.llm.listConfigurableProviders()).toContainEqual({
       provider: 'openai-codex',
-      displayName: 'openai-codex',
+      displayName: 'OpenAI Codex (legacy)',
       settingsNs: 'llm-pi-ai',
       settingsPath: ['providers', 'openai-codex'],
       declared: false,
+      baseURL: 'https://chatgpt.com/backend-api',
+      api: 'openai-codex-responses',
     })
   })
 })

@@ -197,6 +197,7 @@ export async function discoverModels(
     throw new LlmError(
       `${url} answered ${response.status}${response.status === 401 || response.status === 403 ? '; check the API key' : ''}`,
       'DISCOVERY_FAILED',
+      { status: response.status },
     )
   }
   let parsed: ModelListing

@@ -251,6 +251,7 @@ describe('model discovery registry', () => {
       ])
       .mockRejectedValueOnce(new Error('endpoint offline'))
       .mockRejectedValueOnce('provider refused')
+      .mockRejectedValueOnce(new LlmError('listing answered 404', 'DISCOVERY_FAILED', { status: 404 }))
     ctx.llm.registerModelDiscovery('llm-example', discover)
     const signal = new AbortController().signal
 
@@ -285,6 +286,14 @@ describe('model discovery registry', () => {
       code: 'llm/model-discovery-rejected',
       message: 'provider refused',
       details: { settingsNs: 'llm-example' },
+    })
+    await expect(ctx.llm.remoteDiscoverModels(
+      'llm-example',
+      { baseURL: 'https://gateway.example/v1' },
+      signal,
+    )).rejects.toMatchObject({
+      code: 'llm/model-discovery-rejected',
+      details: { settingsNs: 'llm-example', baseURL: 'https://gateway.example/v1', status: 404 },
     })
   })
 
