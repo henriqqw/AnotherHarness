@@ -1,7 +1,9 @@
-/* Settings card and row. The card is the shared settings material (R20, the
-   settings card fill and its hairline stroke); a row is a flat line that
-   separates from the next by the same hairline. Titles wrap anywhere, so a
-   long provider or preset name never truncates. */
+/* Settings card and row. The card is a btop-style panel (specs/client/0005
+   AC-13): a square hairline frame on the settings card fill, with the title
+   embedded in its top border. The legend paints the same fill as the page
+   panel, so it cuts the border line without a second material. A row is a
+   flat line that separates from the next by the same hairline. Titles wrap
+   anywhere, so a long provider or preset name never truncates. */
 
 .card {
   display: flex;
@@ -10,7 +12,26 @@
   min-width: 0;
   padding: 16px;
   border: 0.5px solid var(--dsw-alias-settings-card-stroke);
-  border-radius: var(--dsw-radius-xl);
+  border-radius: var(--dsw-radius-xs);
+  background: var(--dsw-alias-settings-card-fill);
+}
+
+/* Room above the frame for the half of the legend that sits outside it. */
+.titled {
+  margin-top: 11px;
+}
+
+/* The legend's first line is centered on the top border: the card padding
+   plus half the 22px line pulls it up. */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  max-width: calc(100% - 8px);
+  margin: -27px 0 -4px -6px;
+  padding: 0 6px;
   background: var(--dsw-alias-settings-card-fill);
 }
 
@@ -54,6 +75,11 @@
   line-height: 22px;
   font-weight: 500;
   overflow-wrap: anywhere;
+}
+
+.title {
+  font-family: var(--ds-font-family-code);
+  font-weight: 600;
 }
 
 .badge {

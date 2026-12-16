@@ -163,7 +163,7 @@
   content: '';
   width: 5px;
   height: 5px;
-  border-radius: 50%;
+  border-radius: var(--dsw-radius-xs);
   corner-shape: round;
   background: currentColor;
 }

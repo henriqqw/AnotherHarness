@@ -1,11 +1,13 @@
 .root {
-  --json-tree-property: #881391;
-  --json-tree-string: #c41a16;
-  --json-tree-number: #1c00cf;
-  --json-tree-keyword: #1c00cf;
-  --json-tree-punctuation: #202124;
-  --json-tree-icon: #5f6368;
-  --json-tree-hover: rgb(60 64 67 / 4%);
+  /* Value tones share the theme's syntax palette (ui-theme shiki.css), so a
+     JSON tree and a highlighted code block color the same kinds alike. */
+  --json-tree-property: var(--shiki-token-function);
+  --json-tree-string: var(--shiki-token-string);
+  --json-tree-number: var(--shiki-token-constant);
+  --json-tree-keyword: var(--shiki-token-constant);
+  --json-tree-punctuation: var(--shiki-token-punctuation);
+  --json-tree-icon: var(--dsw-alias-label-tertiary);
+  --json-tree-hover: var(--dsw-alias-interactive-bg-hover);
 
   min-width: 0;
   overflow: auto;
@@ -15,16 +17,6 @@
   font: 12px/16px var(--ds-font-family-code);
   overscroll-behavior-x: contain;
   overscroll-behavior-y: auto;
-}
-
-:global(body[data-ds-dark-theme]) .root {
-  --json-tree-property: #5db0d7;
-  --json-tree-string: #f28b82;
-  --json-tree-number: #99c8ff;
-  --json-tree-keyword: #99c8ff;
-  --json-tree-punctuation: #e8eaed;
-  --json-tree-icon: #9aa0a6;
-  --json-tree-hover: rgb(232 234 237 / 5%);
 }
 
 .container {

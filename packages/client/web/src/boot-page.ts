@@ -6,6 +6,9 @@
 import type { LoaderEntryState } from './loader-status.ts'
 import css from './boot-page.module.css'
 
+/** Cells of the boot block meter. */
+const BOOT_CELLS = 10
+
 /** Create a div with one module class and optional text. */
 function div(className: string | undefined, text?: string): HTMLDivElement {
   const el = document.createElement('div')
@@ -45,7 +48,7 @@ export class BootPage {
   }
 
   /**
-   * Set the number of loader entries represented by the progress arc.
+   * Set the number of loader entries represented by the block meter.
    * @param total - Complete boot roster size.
    */
   setTotal(total: number): void {
@@ -95,9 +98,10 @@ export class BootPage {
     this.card.replaceChildren(this.wordmark, report)
   }
 
-  /** Grow the rotating arc monotonically as loader entries activate. */
+  /** Fill the block meter monotonically as loader entries activate. */
   private updateProgress(): void {
     const ratio = this.total === 0 ? 0 : Math.min(this.active.size / this.total, 1)
-    this.spinner.style.setProperty('--squid-boot-arc', `${String(Math.round(72 + ratio * 216))}deg`)
+    const filled = Math.round(ratio * BOOT_CELLS)
+    this.spinner.dataset.cells = '■'.repeat(filled) + '□'.repeat(BOOT_CELLS - filled)
   }
 }

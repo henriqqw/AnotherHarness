@@ -10,7 +10,7 @@
   height: 20px;
   padding: 2px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--dsw-radius-xs);
   corner-shape: round;
   background: var(--dsw-alias-border-l3);
   cursor: pointer;
@@ -34,7 +34,7 @@
   display: block;
   width: 16px;
   height: 16px;
-  border-radius: 50%;
+  border-radius: var(--dsw-radius-xs);
   corner-shape: round;
   background: var(--dsw-alias-label-primary-foreground);
   transition: transform 120ms ease;

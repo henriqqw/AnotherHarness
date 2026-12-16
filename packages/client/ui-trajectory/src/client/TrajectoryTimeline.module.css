@@ -76,12 +76,9 @@
   padding-left: 3px;
   border: 0;
   outline: none;
-  background: linear-gradient(
-    to right,
-    var(--dsw-alias-bg-layer-2) 0,
-    var(--dsw-alias-bg-layer-2) 38%,
-    transparent 100%
-  );
+  /* A solid ground under the glyph that ends square (specs/client/0005: no
+     gradient fades). */
+  background: var(--dsw-alias-bg-layer-2);
   color: var(--dsw-alias-label-secondary);
   font: var(--dsw-font-xs-13);
   line-height: 1;
@@ -182,11 +179,7 @@
 }
 
 .span[data-timeline-span='message'] {
-  --trajectory-assistant-decoding-color: color-mix(
-    in srgb,
-    var(--dsw-alias-brand-primary-new-colorprimary-new-color) 60%,
-    var(--dsw-alias-state-error-secondary)
-  );
+  --trajectory-assistant-decoding-color: var(--dsw-static-violet-500);
   --trajectory-assistant-ttft-color: color-mix(
     in srgb,
     var(--trajectory-assistant-decoding-color) 54%,
@@ -197,14 +190,14 @@
   opacity: 1;
 }
 
-.span[data-timeline-span='message'][data-assistant-timing='true'] {
-  background: linear-gradient(
-    to right,
-    var(--trajectory-assistant-ttft-color) 0,
-    var(--trajectory-assistant-ttft-color) var(--trajectory-assistant-ttft),
-    var(--trajectory-assistant-decoding-color) var(--trajectory-assistant-ttft),
-    var(--trajectory-assistant-decoding-color) 100%
-  );
+/* The recorded time-to-first-token share paints as a solid leading block
+   over the decoding color, square-edged at the split. */
+.span[data-timeline-span='message'][data-assistant-timing='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--trajectory-assistant-ttft);
+  background: var(--trajectory-assistant-ttft-color);
 }
 
 .span[data-timeline-span='tool'],

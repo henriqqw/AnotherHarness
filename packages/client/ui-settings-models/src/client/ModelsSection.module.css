@@ -90,9 +90,8 @@
 }
 
 /* Reads as an annotation on the name, not as a second name: caption size and
-   the secondary label tone, so it never competes with the row's own title. It
-   sits inside `rowIdentity` with the credential dot, which is what keeps it
-   beside the name rather than drifting toward the actions. */
+   the secondary label tone, so it never competes with the card title it sits
+   beside in the panel legend. */
 .rowTag {
   flex: none;
   padding: 1px 6px;
@@ -104,23 +103,6 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--dsw-alias-label-secondary);
-}
-
-.credentialDot {
-  box-sizing: border-box;
-  display: inline-block;
-  flex: none;
-  width: 7px;
-  height: 7px;
-}
-
-/* Status squares: filled brand marker when a credential is set, an error outline when missing. */
-.credentialDotConfigured {
-  background: var(--dsw-alias-brand-marker);
-}
-
-.credentialDotMissing {
-  border: 1.5px solid var(--dsw-alias-state-error-primary);
 }
 
 .rowActions {
@@ -734,38 +716,38 @@ select.input {
 }
 
 /* A provider card's status: its latest check this session, else whether its
-   key is stored. Tones follow the shared state palette. */
-.statusDot {
-  box-sizing: border-box;
-  display: inline-block;
+   key is stored. A terminal glyph painted from `data-glyph`, never a colored
+   dot (specs/client/0005 AC-13); tones follow the shared state palette. */
+.statusGlyph {
+  display: inline-flex;
   flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  corner-shape: round;
-  background: var(--dsw-alias-state-idle-primary);
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  color: var(--dsw-alias-label-tertiary);
+  font-family: var(--ds-font-family-code);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
 }
 
-.statusDot[data-tone='good'],
-.statusDot[data-tone='configured'] {
-  background: var(--dsw-alias-state-success-primary);
+.statusGlyph[data-glyph]::before {
+  content: attr(data-glyph);
 }
 
-.statusDot[data-tone='warn'] {
-  background: var(--dsw-alias-state-warn-primary);
+.statusGlyph[data-tone='good'],
+.statusGlyph[data-tone='configured'] {
+  color: var(--dsw-alias-state-success-primary);
 }
 
-.statusDot[data-tone='bad'] {
-  background: var(--dsw-alias-state-error-primary);
+.statusGlyph[data-tone='warn'] {
+  color: var(--dsw-alias-state-warn-primary);
 }
 
-.statusDot[data-tone='missing'] {
-  border: 1.5px solid var(--dsw-alias-state-error-primary);
-  background: transparent;
-}
-
-.statusDot[data-tone='checking'] {
-  background: var(--dsw-alias-label-tertiary);
+.statusGlyph[data-tone='bad'],
+.statusGlyph[data-tone='missing'] {
+  color: var(--dsw-alias-state-error-primary);
 }
 
 .iconRow {
@@ -821,7 +803,7 @@ select.input {
 }
 
 .providerTile:focus-visible {
-  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color);
+  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
   outline-offset: 1px;
 }
 

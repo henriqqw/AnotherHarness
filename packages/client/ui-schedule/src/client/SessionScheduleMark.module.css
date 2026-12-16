@@ -30,7 +30,7 @@
   display: inline-flex;
   align-items: center;
   height: 16px;
-  color: #CFD3D6;
+  color: var(--dsw-static-neutral-bluish-200);
 }
 
 .taskBody {
@@ -43,14 +43,14 @@
 .taskName {
   font-size: 12px;
   line-height: 16px;
-  color: #FFFFFF;
+  color: var(--dsw-static-neutral-bluish-00);
   overflow-wrap: break-word;
 }
 
 .taskTiming {
   font-size: 12px;
   line-height: 16px;
-  color: #CFD3D6;
+  color: var(--dsw-static-neutral-bluish-200);
 }
 
 /* The distance beside the absolute next run. The card's surface is the fixed
@@ -58,14 +58,14 @@
    the theme tokens (which flip with the surface); this one is a step below
    `.taskTiming`. The card is narrow, so a long stamp still wraps. */
 .taskRelative {
-  color: #ADB2B8;
+  color: var(--dsw-static-neutral-bluish-300);
   overflow-wrap: anywhere;
 }
 
 .omitted {
   font-size: 12px;
   line-height: 16px;
-  color: #ADB2B8;
+  color: var(--dsw-static-neutral-bluish-300);
 }
 
 /* Accessible name of the icon-only mark (same pattern as the row's status

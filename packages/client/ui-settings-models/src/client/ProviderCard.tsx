@@ -1,14 +1,14 @@
 /**
  * One provider's card on the Models page: its glyph, display name, base URL
- * host, model count, and status dot, then Test, Edit, and a ⋯ menu with
- * Duplicate and Remove. The status dot shows the route's latest health check
+ * host, model count, and status glyph, then Test, Edit, and a ⋯ menu with
+ * Duplicate and Remove. The status glyph shows the route's latest health check
  * when the user ran one this session, else whether its API key is stored. The
  * card renders `data-settings-row="provider:<route>"`, so a Settings search
  * result or a deep link scrolls to it.
  */
 
 import type { ReactNode } from 'react'
-import { Button, OverflowMenu, ProviderGlyph, SettingsCard } from '@squidharness/squid-client-ui-primitives'
+import { Button, OverflowMenu, PixelSpinner, ProviderGlyph, SettingsCard } from '@squidharness/squid-client-ui-primitives'
 import type { OverflowMenuItem } from '@squidharness/squid-client-ui-primitives'
 import type { ProviderHealthEntry } from './health-store.ts'
 import { providerCopy } from './provider-copy.ts'
@@ -57,6 +57,14 @@ function hostOf(baseURL: string | undefined): string | undefined {
 }
 
 /** The localized health text and dot tone of one fact. */
+/**
+ * Terminal status glyph of each tone (specs/client/0005 AC-13): `•` usable,
+ * `!` needs the user, `×` failed; a running check is the braille spinner.
+ */
+const TONE_GLYPHS: Readonly<Record<string, string>> = {
+  good: '•', configured: '•', neutral: '•', warn: '!', missing: '!', bad: '×',
+}
+
 function healthCopy(entry: ProviderHealthEntry, t: ProviderCardProps['t']): { label: string; tone: string } {
   if (entry.status === 'checking') return { label: t('healthChecking'), tone: 'checking' }
   if (entry.status === 'failed') return { label: t('healthFailed'), tone: 'bad' }
@@ -146,12 +154,15 @@ export function ProviderCard(props: ProviderCardProps): ReactNode {
             ? null
             : (
               <span
-                className={styles['statusDot']}
+                className={styles['statusGlyph']}
                 data-tone={dot.tone}
+                data-glyph={TONE_GLYPHS[dot.tone]}
                 role="img"
                 aria-label={dot.label}
                 title={dot.label}
-              />
+              >
+                {dot.tone === 'checking' ? <PixelSpinner /> : null}
+              </span>
             )}
           <Button
             size="sm"

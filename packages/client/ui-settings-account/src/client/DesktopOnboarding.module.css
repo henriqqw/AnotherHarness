@@ -279,10 +279,6 @@
   outline-offset: 3px;
 }
 
-.page:lang(en) .navigation button {
-  font-family: var(--dsw-font-family-brand);
-}
-
 .cardCheckbox input { position: absolute; width: 24px; height: 24px; margin: 0; opacity: 0; }
 .indicator {
   box-sizing: border-box;

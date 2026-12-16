@@ -109,7 +109,7 @@
   gap: 1px;
   margin: 10px 0 12px;
   height: 4px;
-  border-radius: 999px;
+  border-radius: var(--dsw-radius-xs);
   corner-shape: round;
   background: var(--dsw-alias-interactive-bg-hover);
   overflow: hidden;
@@ -139,7 +139,7 @@
 
 .colorTools {
   /* The design platform ships no purple static token; violet-400 literal. */
-  --meter-tint: rgb(167, 139, 250);
+  --meter-tint: var(--dsw-static-violet-500);
 }
 
 .colorMessages {

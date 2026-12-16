@@ -120,7 +120,7 @@
 }
 
 .markBusy::before {
-  animation: squid-turn-mark-busy 1s ease-in-out infinite;
+  animation: squid-turn-mark-busy 1s steps(1, end) infinite;
 }
 
 .markActive::before {

@@ -1,16 +1,20 @@
-/* Solid states keep the 10px layout slot but paint one square currentColor core. */
+/* Solid states are terminal glyphs, never colored dots (specs/client/0005
+ * AC-13, specs/workspace/0003): `•` done, `!` waits for the user, `×` failed,
+ * `◷` idle. The glyph is painted from `data-glyph`, so it never enters text
+ * or copy, and keeps the square layout slot the size prop sets. */
 .dot {
-  position: relative;
-  display: inline-block;
+  display: inline-flex;
   flex: none;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ds-font-family-code);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
 }
 
-.dot::after {
-  content: '';
-  position: absolute;
-  /* Square pixel core (specs/client/0005). */
-  inset: 25%;
-  background: currentColor;
+.dot::before {
+  content: attr(data-glyph);
 }
 
 .dot[data-state='done'] {
@@ -23,30 +27,6 @@
 
 .dot[data-state='error'] {
   color: var(--dsw-alias-state-error-primary);
-}
-
-/* Attention and failure read as terminal glyphs, not colored dots
- * (specs/workspace/0003): `!` waits for the user, `×` failed. The glyph is
- * painted, so it never enters text or copy. */
-.dot[data-state='warning']::after,
-.dot[data-state='error']::after {
-  inset: -2px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: none;
-  font-family: var(--ds-font-family-code);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.dot[data-state='warning']::after {
-  content: '!';
-}
-
-.dot[data-state='error']::after {
-  content: '×';
 }
 
 /* Idle is the absence of activity and uses the theme's neutral state step. */
@@ -70,7 +50,7 @@
   content: attr(data-frame);
 }
 
-.step { display: inline-flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 50%; corner-shape: round; border: 1.5px solid var(--dsw-alias-label-tertiary); color: var(--dsw-alias-label-primary-foreground); }
+.step { display: inline-flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; border: 1.5px solid var(--dsw-alias-label-tertiary); color: var(--dsw-alias-label-primary-foreground); }
 .step[data-state='done'] { border-color: var(--dsw-alias-state-success-primary); background: var(--dsw-alias-state-success-primary); }
 .step[data-state='error'] { border-color: var(--dsw-alias-state-error-primary); background: var(--dsw-alias-state-error-primary); }
 .step[data-state='warning'] { border-color: var(--dsw-alias-state-warn-primary); }

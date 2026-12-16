@@ -29,25 +29,45 @@
   margin: 0;
 }
 
+/* Each tile is a btop-style panel (specs/client/0005 AC-13): the label sits in
+   the top border, cutting it with the card fill, and the value is a big pixel
+   number. */
 .tile {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 10px 12px;
+  margin-top: 9px;
+  padding: 14px 12px 10px;
   border: 0.5px solid var(--dsw-alias-settings-card-stroke);
-  border-radius: var(--dsw-radius-md);
+  border-radius: var(--dsw-radius-xs);
   background: var(--dsw-alias-settings-card-fill);
 }
 
 .tileLabel {
-  font-size: 12px;
+  position: absolute;
+  top: -9px;
+  left: 8px;
+  max-width: calc(100% - 16px);
+  padding: 0 4px;
+  overflow-wrap: anywhere;
+  background: var(--dsw-alias-settings-card-fill);
+  font-family: var(--ds-font-family-code);
+  font-size: 11px;
+  line-height: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--dsw-alias-settings-label-secondary);
 }
 
+/* Big numbers are display type (specs/client/0005): Pixelify Sans at its
+   24px floor, tabular so tiles line up. */
 .tileValue {
   margin: 0;
-  font-size: 18px;
-  font-weight: 700;
+  font-family: var(--dsw-font-family-brand);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
@@ -107,10 +127,12 @@
   list-style: none;
 }
 
+/* Square cells in the neutral ink at four strengths (specs/client/0005): the
+   signal red is kept for actions and markers, so activity reads in ink. */
 .day,
 .swatch {
-  border-radius: 3px;
-  background: var(--dsw-alias-fill-tsp-secondary);
+  border-radius: 0;
+  background: var(--dsw-alias-interactive-bg-hover);
 }
 
 .day {
@@ -119,13 +141,13 @@
 }
 
 .day[data-level='1'],
-.swatch[data-level='1'] { background: color-mix(in srgb, var(--dsw-alias-brand-primary) 25%, transparent); }
+.swatch[data-level='1'] { background: color-mix(in srgb, var(--dsw-alias-label-primary) 25%, transparent); }
 .day[data-level='2'],
-.swatch[data-level='2'] { background: color-mix(in srgb, var(--dsw-alias-brand-primary) 50%, transparent); }
+.swatch[data-level='2'] { background: color-mix(in srgb, var(--dsw-alias-label-primary) 50%, transparent); }
 .day[data-level='3'],
-.swatch[data-level='3'] { background: color-mix(in srgb, var(--dsw-alias-brand-primary) 75%, transparent); }
+.swatch[data-level='3'] { background: color-mix(in srgb, var(--dsw-alias-label-primary) 75%, transparent); }
 .day[data-level='4'],
-.swatch[data-level='4'] { background: var(--dsw-alias-brand-primary); }
+.swatch[data-level='4'] { background: var(--dsw-alias-label-primary); }
 
 .legend {
   display: flex;
@@ -205,7 +227,8 @@
   margin-left: 6px;
   padding: 1px 6px;
   border-radius: var(--dsw-radius-xs);
-  background: var(--dsw-alias-fill-tsp-secondary);
+  background: var(--dsw-alias-interactive-bg-hover);
+  font-family: var(--ds-font-family-code);
   font-size: 11px;
   font-weight: 400;
   color: var(--dsw-alias-settings-label-secondary);

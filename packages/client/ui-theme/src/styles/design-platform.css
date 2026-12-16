@@ -41,6 +41,7 @@ body {
   --dsw-static-azure-400: rgb(122, 170, 255);
   --dsw-static-azure-450: rgb(86, 134, 254);
   --dsw-static-azure-500: rgb(65, 118, 230);
+  --dsw-static-violet-500: rgb(139, 118, 246);
   --dsw-static-azure-50: rgb(237, 243, 254);
   --dsw-static-azure-600: rgb(72, 104, 178);
   --dsw-static-azure-700-delete: rgb(47, 76, 143);
@@ -155,6 +156,7 @@ body[data-ds-dark-theme] {
   --dsw-static-azure-400: rgb(122, 170, 255);
   --dsw-static-azure-450: rgb(86, 134, 254);
   --dsw-static-azure-500: rgb(65, 118, 230);
+  --dsw-static-violet-500: rgb(139, 118, 246);
   --dsw-static-azure-50: rgb(237, 243, 254);
   --dsw-static-azure-600: rgb(72, 104, 178);
   --dsw-static-azure-700-delete: rgb(47, 76, 143);

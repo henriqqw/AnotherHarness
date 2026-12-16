@@ -42,8 +42,7 @@
   flex: none;
   width: 8px;
   height: 8px;
-  border-radius: 50%;
-  corner-shape: round;
+  border-radius: var(--dsw-radius-xs);
   background: var(--dsw-alias-state-error-primary);
 }
 

@@ -39,7 +39,7 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: var(--dsw-radius-xs);
   corner-shape: round;
   color: var(--dsw-alias-label-tertiary);
   background: var(--dsw-alias-bg-skeleton);

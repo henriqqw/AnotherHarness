@@ -1,41 +1,45 @@
 @import url('./assets/window-material.css');
 
-/* Figma 2121:39336 / 2138:44626, Platform modes. Native material supplies the blur. */
+/* The welcome window loads no theme sheet, so it carries the retro palette
+   (specs/client/0005) as local values. Native material supplies the blur. */
 body {
   color-scheme: light dark;
-  --dsw-alias-label-primary: #0f1115;
-  --dsw-alias-label-secondary: #61666b;
-  --dsw-alias-label-tertiary: #81858c;
+  --dsw-alias-label-primary: #121214;
+  --dsw-alias-label-secondary: #45454a;
+  --dsw-alias-label-tertiary: #68686d;
   --dsw-alias-label-primary-inverted: #fff;
-  --dsw-alias-brand-primary: var(--dsw-alias-label-primary);
-  --dsw-alias-button-primary-hover: #43454a;
-  --dsw-alias-button-elevated-fill: #fff;
-  --dsw-alias-button-floating-hover: #f1f3f5;
+  /* The deep signal red marks the primary action, with white text on it. */
+  --dsw-alias-brand-primary: #c8102e;
+  --dsw-alias-button-primary-hover: #a50d26;
+  --dsw-alias-button-elevated-fill: #fafaf7;
+  --dsw-alias-button-floating-hover: #e9e8e2;
   --dsw-alias-border-l2: #0000001a;
   --dsw-alias-border-l4: #00000029;
-  --dsw-alias-label-caption: #adb2b8;
+  --dsw-alias-label-caption: #85858a;
   --welcome-tint: var(--dsw-desktop-window-tint);
-  --ds-transition-duration: 0.2s;
-  --ds-transition-duration-slow: 0.3s;
+  --ds-transition-duration: 0.18s;
+  --ds-transition-duration-slow: 0.26s;
   --ds-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-  --dsw-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --dsw-font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', Menlo, monospace;
   --dsw-font-family-brand: 'Pixelify Sans', var(--dsw-font-family);
   /* Retro identity (specs/client/0005): mono interface text, pixel display only at 24px and above. */
-  --dsw-font-family-text: 'JetBrains Mono', var(--dsw-font-family);
+  --dsw-font-family-text: var(--dsw-font-family);
 }
 
 @media (prefers-color-scheme: dark) {
   body {
-    --dsw-alias-label-primary: #f9fafb;
-    --dsw-alias-label-secondary: #cfd3d6;
-    --dsw-alias-label-tertiary: #adb2b8;
-    --dsw-alias-label-primary-inverted: #353638;
-    --dsw-alias-button-primary-hover: #ebeef2;
-    --dsw-alias-button-elevated-fill: #43454a;
-    --dsw-alias-button-floating-hover: #353638;
+    --dsw-alias-label-primary: #e8e6e1;
+    --dsw-alias-label-secondary: #a6a5a0;
+    --dsw-alias-label-tertiary: #85858a;
+    /* The bright signal red carries near-black text. */
+    --dsw-alias-label-primary-inverted: #0a0a0b;
+    --dsw-alias-brand-primary: #ef3347;
+    --dsw-alias-button-primary-hover: #f25565;
+    --dsw-alias-button-elevated-fill: #111214;
+    --dsw-alias-button-floating-hover: #1e1f22;
     --dsw-alias-border-l2: #ffffff1f;
     --dsw-alias-border-l4: #ffffff33;
-    --dsw-alias-label-caption: #81858c;
+    --dsw-alias-label-caption: #68686d;
   }
 }
 
@@ -151,7 +155,7 @@ body {
   height: 44px;
   padding: 8px 16px;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: 2px;
   font-family: var(--dsw-font-family);
   font-size: 14px;
   font-weight: 500;
@@ -201,8 +205,7 @@ body {
   height: 28px;
   padding: 4px 10px;
   border: 0;
-  border-radius: 24px;
-  corner-shape: round;
+  border-radius: 2px;
   background: transparent;
   color: var(--dsw-alias-label-secondary);
   font-family: var(--dsw-font-family-text);
@@ -276,7 +279,7 @@ body {
   height: 48px;
   padding: 7px 14px;
   border: 1px solid var(--dsw-alias-border-l4);
-  border-radius: 12px;
+  border-radius: 2px;
   outline: none;
   background: transparent;
   color: var(--dsw-alias-label-primary);

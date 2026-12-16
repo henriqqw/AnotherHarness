@@ -32,8 +32,9 @@ describe('Button', () => {
   it('AC-11 gives buttons, inputs, and segmented controls the one control height', () => {
     expect(rule(sheet('Button.module.css'), '.md')).toContain('height: var(--dsw-control-height)')
     expect(rule(sheet('Input.module.css'), '.wrap')).toMatch(/box-sizing: border-box;[\s\S]*height: var\(--dsw-control-height\)/)
-    // The segmented track pads its tabs by 4px on each side.
-    expect(rule(sheet('SegmentedControl.module.css'), '.control')).toContain('padding: 4px')
-    expect(rule(sheet('SegmentedControl.module.css'), '.tab')).toContain('height: calc(var(--dsw-control-height) - 8px)')
+    // The segmented track pads its tabs by 3px and a 0.5px hairline on each side.
+    expect(rule(sheet('SegmentedControl.module.css'), '.control')).toContain('padding: 3px')
+    expect(rule(sheet('SegmentedControl.module.css'), '.control')).toContain('border: 0.5px solid')
+    expect(rule(sheet('SegmentedControl.module.css'), '.tab')).toContain('height: calc(var(--dsw-control-height) - 7px)')
   })
 })

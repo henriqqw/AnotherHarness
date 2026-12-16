@@ -12,7 +12,7 @@ export interface SegmentedTab<Value extends string = string> {
 }
 
 /**
- * Render equal-width, controlled tabs with a sliding selection indicator.
+ * Render equal-width, controlled tabs whose selected label reads `[label]`.
  * @param props.items - non-empty ordered tabs with unique values and DOM ids.
  * @param props.value - selected value, which must belong to items.
  * @param props.onChange - selection requested by click, Left/Right, or Home/End.
@@ -28,8 +28,6 @@ export function SegmentedTabs<Value extends string>({ items, value, onChange, la
   label: string
   className?: string | undefined
 }): ReactNode {
-  const selectedIndex = items.findIndex(item => item.value === value)
-
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let next: number
     switch (event.key) {
@@ -56,11 +54,6 @@ export function SegmentedTabs<Value extends string>({ items, value, onChange, la
       className={clsx(css.tabs, className)}
       style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
     >
-      <span
-        className={css.indicator}
-        aria-hidden="true"
-        style={{ width: `calc((100% - 8px) / ${items.length})`, transform: `translateX(${selectedIndex * 100}%)` }}
-      />
       {items.map((item, index) => (
         <Pill
           key={item.value}

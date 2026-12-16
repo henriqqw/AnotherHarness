@@ -7,7 +7,7 @@
   padding: 0 10px;
   height: calc(22px + var(--squid-content-font-delta, 0px));
   border: none;
-  border-radius: 999px;
+  border-radius: var(--dsw-radius-xs);
   corner-shape: round;
   background: var(--dsw-alias-button-floating-fill);
   color: var(--dsw-alias-label-primary);

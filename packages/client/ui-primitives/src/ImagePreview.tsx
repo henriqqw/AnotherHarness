@@ -1,7 +1,7 @@
 /** Passive, contained image preview for Markdown image links. */
 import { useState } from 'react'
-import { IconLoadingOutlineRegular } from './icons/index.tsx'
 import css from './ImagePreview.module.css'
+import { PixelSpinner } from './PixelMotion.tsx'
 
 /**
  * Render an image without introducing a second activation target.
@@ -29,7 +29,7 @@ function Preview({ src, alt, loadingLabel, failedLabel }: {
       className={css.image} data-ready={state === 'ready' || undefined}
       onLoad={() => { setState('ready') }} onError={() => { setState('failed') }} />}
     {state !== 'ready' && <span className={css.status} role="status">
-      {state === 'loading' && <IconLoadingOutlineRegular size={16} />}
+      {state === 'loading' && <PixelSpinner />}
       <span>{state === 'loading' ? loadingLabel : failedLabel}</span>
     </span>}
   </span>

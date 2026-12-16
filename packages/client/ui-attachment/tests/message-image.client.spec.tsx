@@ -162,7 +162,7 @@ describe('MessageImage', () => {
     expect(loading.getAttribute('title')).toBe(statusLabels.loading)
     expect(loading.getAttribute('aria-busy')).toBe('true')
     expect(loading.textContent).toBe('')
-    expect(loading.querySelector('svg')).not.toBeNull()
+    expect(loading.querySelector('[data-pixel-spinner]')).not.toBeNull()
 
     await act(async () => { pending.reject(new Error('offline')) })
     const retry = view.getByRole('button', { name: statusLabels.loadFailed })

@@ -2,8 +2,8 @@
 
 import { useEffect, useId, type CSSProperties, type ReactNode } from 'react'
 import {
-  Button, compactTokenCount, EmptyState, ProviderGlyph, SegmentedControl, SettingsCard, SettingsPage, SettingsSection,
-  tokenDigitGroups, tokensPerSecondText, Tooltip,
+  Button, compactTokenCount, EmptyState, PixelSkeleton, ProviderGlyph, SegmentedControl, SettingsCard, SettingsPage,
+  SettingsSection, tokenDigitGroups, tokensPerSecondText, Tooltip, useDeferredLoading,
 } from '@squidharness/squid-client-ui-primitives'
 import type { InjectFace, PropsLocale, PropsRuntime, TranslateNS } from '@squidharness/squid-client-ui-slots'
 import type {
@@ -325,6 +325,7 @@ export function UsageSection(props: UsageSectionProps) {
   const periodId = useId()
   useEffect(() => { load() }, [load])
   const { summary, period } = state
+  const loading = useDeferredLoading(summary === null && !state.failed)
   return (
     <SettingsPage
       title={t('nav')}
@@ -343,7 +344,7 @@ export function UsageSection(props: UsageSectionProps) {
         ? <p className={css.error} role="alert">{t('loadFailed')} <Button size="sm" variant="outline" onClick={load}>{t('retry')}</Button></p>
         : null}
       {summary === null
-        ? (state.failed ? null : <p className={css.notice} role="status">{t('loading')}</p>)
+        ? (loading ? <PixelSkeleton variant="block" count={2} label={t('loading')} /> : null)
         : <>
           <IndexNotices t={t} summary={summary} />
           <SettingsSection title={t('overview')}>

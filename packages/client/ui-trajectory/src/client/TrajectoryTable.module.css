@@ -234,7 +234,7 @@
   left: 5.5px;
   width: 5px;
   height: 5px;
-  border-radius: 50%;
+  border-radius: var(--dsw-radius-xs);
   corner-shape: round;
   background: var(--dsw-alias-label-caption);
   box-shadow:
@@ -256,7 +256,6 @@
   border-radius: 2px;
   color: var(--dsw-alias-label-secondary);
   background: var(--dsw-alias-bg-layer-1);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
   content: attr(data-label);
   font: 9px/12px var(--ds-font-family-code);
   opacity: 0;
@@ -271,7 +270,7 @@
 
 .requestBoundaryControl:hover::before,
 .requestBoundaryControl:focus-visible::before {
-  background: var(--dsw-alias-brand-primary-new-colorprimary-new-color);
+  background: var(--dsw-alias-label-primary);
 }
 
 .requestBoundaryControlActive::before,
@@ -672,20 +671,9 @@
 }
 
 .assistantVioletBright {
-  color: color-mix(
-    in srgb,
-    var(--dsw-alias-brand-primary-new-colorprimary-new-color) 60%,
-    var(--dsw-alias-state-error-secondary)
-  );
-  background: color-mix(
-    in srgb,
-    color-mix(
-      in srgb,
-      var(--dsw-alias-brand-primary-new-colorprimary-new-color) 55%,
-      var(--dsw-alias-state-error-secondary)
-    ) 15%,
-    var(--dsw-alias-bg-layer-1)
-  );
+  /* The assistant category is violet, not the signal red (specs/client/0005). */
+  color: var(--dsw-static-violet-500);
+  background: color-mix(in srgb, var(--dsw-static-violet-500) 15%, var(--dsw-alias-bg-layer-1));
 }
 
 .toolAmber {
@@ -785,8 +773,7 @@
 
 .toolCallNameTypeface {
   color: var(--dsw-alias-label-primary);
-  font: 400 12px/18px Menlo, Consolas, 'Liberation Mono', 'PingFang SC',
-    'Microsoft YaHei';
+  font: 400 12px/18px var(--ds-font-family-code);
 }
 
 .toolCallPayload {
@@ -905,7 +892,7 @@
   flex: none;
   width: 5px;
   height: 5px;
-  border-radius: 50%;
+  border-radius: var(--dsw-radius-xs);
   corner-shape: round;
   background: var(--dsw-alias-label-secondary);
 }
@@ -1979,7 +1966,6 @@
     width: min(92%, 420px);
     max-width: 92%;
     border-left-color: var(--dsw-alias-border-l3);
-    box-shadow: -12px 0 32px rgba(0, 0, 0, 0.14);
   }
 }
 

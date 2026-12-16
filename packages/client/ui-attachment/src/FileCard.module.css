@@ -6,15 +6,15 @@
   width: 240px;
   height: 64px;
   padding: 0 12px;
-  border: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.12));
+  border: 0.5px solid var(--dsw-alias-border-l2);
   border-radius: var(--dsw-radius-lg);
-  background: var(--dsw-specific-input-major, transparent);
+  background: var(--dsw-specific-input-major);
   box-sizing: border-box;
   text-align: left;
 }
 
 .failed {
-  border-color: var(--dsw-alias-state-error-primary, #d54941);
+  border-color: var(--dsw-alias-state-error-primary);
 }
 
 .icon {
@@ -27,17 +27,8 @@
 }
 
 .spinner {
-  width: 20px;
-  height: 20px;
-  border: 2px solid currentColor;
-  border-top-color: transparent;
-  border-radius: 50%;
-  corner-shape: round;
-  animation: file-card-spin 0.8s linear infinite;
-}
-
-@keyframes file-card-spin {
-  to { transform: rotate(360deg); }
+  font-size: 16px;
+  color: var(--dsw-alias-label-secondary);
 }
 
 .body {
@@ -72,13 +63,13 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: var(--dsw-alias-label-tertiary, rgba(0, 0, 0, 0.45));
+  color: var(--dsw-alias-label-tertiary);
   font-size: 12px;
   line-height: 15px;
 }
 
 .metaFailed {
-  color: var(--dsw-alias-state-error-primary, #d54941);
+  color: var(--dsw-alias-state-error-primary);
 }
 
 .remove {
@@ -92,13 +83,13 @@
   height: 18px;
   padding: 0;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--dsw-radius-xs);
   corner-shape: round;
-  background: var(--dsw-alias-button-contrast-fill, rgba(0, 0, 0, 0.72));
-  color: var(--dsw-alias-label-primary-inverted, #fff);
+  background: var(--dsw-alias-button-contrast-fill);
+  color: var(--dsw-alias-label-primary-inverted);
   opacity: 0;
   cursor: pointer;
-  transition: opacity 0.2s ease-in-out;
+  transition: opacity var(--squid-motion-base) var(--squid-ease-out);
 }
 
 .card:hover .remove,
@@ -124,38 +115,25 @@
 }
 
 .removeFailed {
-  background: var(--dsw-alias-state-error-primary, #d54941);
-  color: #fff;
+  background: var(--dsw-alias-state-error-primary);
+  color: var(--dsw-alias-label-primary-foreground);
   opacity: 1;
 }
 
-.progressTrack {
+/* Upload block meter (specs/client/0006): eight cells, filled from the left. */
+.progressCells {
   position: absolute;
   right: 12px;
-  bottom: 5px;
-  left: 12px;
-  overflow: hidden;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--dsw-alias-fill-tertiary, rgba(0, 0, 0, 0.08));
+  bottom: 4px;
+  font-family: var(--ds-font-family-code);
+  font-size: 8px;
+  line-height: 10px;
+  letter-spacing: 0;
+  color: var(--dsw-alias-label-tertiary);
 }
 
-.progressBar {
-  display: block;
-  width: 35%;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--dsw-alias-brand-primary, #4d6bfe);
-  animation: file-card-progress 1.2s ease-in-out infinite alternate;
-}
-
-.progressBar[style] {
-  animation: none;
-}
-
-@keyframes file-card-progress {
-  from { transform: translateX(-70%); }
-  to { transform: translateX(220%); }
+.progressFilled {
+  color: var(--dsw-alias-label-primary);
 }
 
 @media (pointer: coarse) {

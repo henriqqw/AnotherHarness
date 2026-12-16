@@ -9,8 +9,8 @@
   justify-content: center;
   pointer-events: none;
   background-color: var(--dsw-alias-bg-mask-drop);
-  backdrop-filter: blur(10px);
-  animation: fade-in 160ms ease-out;
+  backdrop-filter: var(--dsw-mask-blur);
+  animation: fade-in var(--squid-motion-base) var(--squid-ease-out);
 }
 
 @keyframes fade-in {

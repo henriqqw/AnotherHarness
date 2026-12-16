@@ -86,6 +86,25 @@ describe('SettingsCard and SettingsRow', () => {
     expect(container.querySelectorAll('[data-settings-row]')).toHaveLength(0)
   })
 
+  it('specs/client/0005 AC-13 embeds the card title in the top border as a btop panel legend', () => {
+    const { container } = render(
+      <>
+        <SettingsCard title="OpenAI" description="Connected." badge={<span>Default</span>} />
+        <SettingsCard><span>untitled</span></SettingsCard>
+      </>,
+    )
+    const [titled, untitled] = [...container.children] as HTMLElement[]
+    const legend = titled!.querySelector('[data-panel-title]')!
+    expect(legend.parentElement).toBe(titled)
+    expect(legend.textContent).toBe('OpenAIDefault')
+    expect(titled!.firstElementChild).toBe(legend)
+    expect(untitled!.querySelector('[data-panel-title]')).toBeNull()
+    const legendRule = rule(cardCss, '.legend')
+    expect(legendRule).toMatch(/margin: -\d+px/)
+    expect(legendRule).toContain('background: var(--dsw-alias-settings-card-fill)')
+    expect(rule(cardCss, '.card')).toContain('border-radius: var(--dsw-radius-xs)')
+  })
+
   it('AC-11 wraps a long title instead of truncating it', () => {
     const title = rule(cardCss, '.title,\n.label')
     expect(title).toContain('overflow-wrap: anywhere')

@@ -111,12 +111,19 @@
   opacity: 1;
 }
 
+/* The hover rule is a solid 1px line in the middle of the 8px target: the
+   fill is clipped to the content box between 3.5px of padding on each side
+   (specs/client/0005: square hairlines, no gradient fades). */
 .splitRow > .divider::after {
-  background: linear-gradient(to bottom, transparent, var(--dsw-alias-label-caption) 50%, transparent) center / 1px 100% no-repeat;
+  box-sizing: border-box;
+  padding-inline: 3.5px;
+  background: var(--dsw-alias-label-caption) content-box;
 }
 
 .splitColumn > .divider::after {
-  background: linear-gradient(to right, transparent, var(--dsw-alias-label-caption) 50%, transparent) center / 100% 1px no-repeat;
+  box-sizing: border-box;
+  padding-block: 3.5px;
+  background: var(--dsw-alias-label-caption) content-box;
 }
 
 /* Both floors: a flex item's minimum is its content's, and a body's longest
@@ -202,7 +209,9 @@
   bottom: 0;
   left: -4px;
   right: -4px;
-  background: linear-gradient(to bottom, transparent, var(--dsw-alias-label-caption) 50%, transparent) center / 1px 100% no-repeat;
+  box-sizing: border-box;
+  padding-inline: 3.5px;
+  background: var(--dsw-alias-label-caption) content-box;
 }
 
 /* A body that overflows scrolls inside its pane; nothing escapes the pane. */
@@ -616,8 +625,8 @@
      is a lighter bluish step than the column's `bg-base`, which tinted the
      whole scrim away from the content beneath it. */
   background: color-mix(in srgb, var(--dsw-alias-bg-base) 72%, transparent);
-  backdrop-filter: blur(6px);
-  animation: dockScrimIn 140ms ease-out;
+  backdrop-filter: var(--dsw-mask-blur);
+  animation: dockScrimIn var(--squid-motion-fast) var(--squid-ease-out);
 }
 
 .dockHint {

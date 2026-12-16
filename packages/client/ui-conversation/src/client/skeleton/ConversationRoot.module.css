@@ -289,28 +289,21 @@ button.crumb:hover {
   left: calc(50% + var(--squid-chat-content-width) / 2 + 24px);
 }
 
-/* The glow: a short 2px bar following the captured pointer's Y, centered in the strip
-   (29px from the content column), not a full-height rule — a 16px solid core
-   centered on the pointer
-   (published during drag as --squid-width-handle-pointer-y), fading to
-   transparent over 28px each side (72px total). A solid CORE, not a single
-   solid stop: a lone peak washes out over the fade. The resting scrollbar
-   tint keeps this secondary affordance quiet in both themes. Before the first
-   drag move the fallback centers the glow at 50% height; hover leaves its position unchanged. */
+/* The indicator: a short 2px bar following the captured pointer's Y, centered
+   in the strip (29px from the content column), not a full-height rule. It is
+   a solid 72px segment from `pointer - 36px` to `pointer + 36px` (published
+   during drag as --squid-width-handle-pointer-y), square-ended with no fade,
+   in the resting scrollbar tint so this secondary affordance stays quiet in
+   both themes (specs/client/0005: no gradients or glow). Before the first
+   drag move the fallback centers it at 50% height; hover leaves its position
+   unchanged. */
 .widthHandle::after {
   content: '';
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: calc(var(--squid-width-handle-pointer-y, 50%) - 36px);
+  height: 72px;
   width: 2px;
-  border-radius: 2px;
-  background: linear-gradient(
-    to bottom,
-    transparent calc(var(--squid-width-handle-pointer-y, 50%) - 36px),
-    var(--dsw-alias-scrollbar-bg-l1) calc(var(--squid-width-handle-pointer-y, 50%) - 8px),
-    var(--dsw-alias-scrollbar-bg-l1) calc(var(--squid-width-handle-pointer-y, 50%) + 8px),
-    transparent calc(var(--squid-width-handle-pointer-y, 50%) + 36px)
-  );
+  background: var(--dsw-alias-scrollbar-bg-l1);
   opacity: 0;
   pointer-events: none;
 }
@@ -450,17 +443,22 @@ button.crumb:hover {
      composer stays above the pinned header on the extreme small-viewport
      overlap and the pinned header stays above the rail. */
   z-index: 7;
-  /* Input mask (figma 1205:27463): transcript fades out under a FIXED 36px
-     band at the seat's top (the figma 24% of the resting ~150px composer),
-     solid below — px stops, not %, so a growing draft only widens the solid
-     region and the fade band never stretches. The 0px stop is bg-base at
-     zero alpha (not white, which the figma export hardcodes) so both themes
-     fade from their own base. */
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--dsw-alias-bg-base) 0%, transparent) 0px,
-    var(--dsw-alias-bg-base) 36px
-  );
+  /* The transcript fades out under a fixed 36px band at the seat's top and
+     is solid below. The fill sits on ::before behind the composer, and an
+     alpha mask (not a painted gradient, specs/client/0005) draws the fade, so
+     a growing draft only widens the solid region. */
+  isolation: isolate;
+}
+
+.root[data-phase='active'] .composerSeat::before,
+.embeddedBody[data-content-phase='active'] .composerSeat::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--dsw-alias-bg-base);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 36px);
+  pointer-events: none;
 }
 
 /* An open @/slash menu (data-trigger-menu, ui-input-trigger) renders inside
