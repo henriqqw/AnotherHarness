@@ -379,7 +379,7 @@ export function apply(ctx: Context): void {
       name: 'shell.overlay', id: 'workspace.row-toast', locale: NS, store: viewStore, inject: rowToastInjected,
     }, RowActionToast)
   })
-  // Open Session tabs across the centre column (specs/client/0004).
+  // Open Session tabs across the centre column (specs/client/0013).
   const tabsInjected = (): SessionTabBarInjected => ({
     activate: openSession,
     close: (sessionId) => { uiWorkspace.closeTab(sessionId) },

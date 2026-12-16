@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-/** Open Session tabs: the pure tab list and the tab strip (specs/client/0004). */
+/** Open Session tabs: the pure tab list and the tab strip (specs/client/0013). */
 import { cleanup, fireEvent, render, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { makeTranslate } from '@anotherharness/ah-client-test-runtime'

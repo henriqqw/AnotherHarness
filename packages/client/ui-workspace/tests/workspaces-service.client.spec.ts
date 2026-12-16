@@ -1388,7 +1388,7 @@ describe('UiWorkspaceService', () => {
   })
 })
 
-describe('UiWorkspaceService tabs (specs/client/0004)', () => {
+describe('UiWorkspaceService tabs (specs/client/0013)', () => {
   const ready = (ids: readonly string[]) => bench({
     sessions: sessionState(ids.map(id => summary(id))),
     workspaces: workspaceState([workspace('w', ids.map(sid))]),

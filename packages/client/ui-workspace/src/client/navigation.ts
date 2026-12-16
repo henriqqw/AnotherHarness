@@ -131,7 +131,7 @@ export interface UiWorkspace {
    * @returns created absolute path.
    */
   createDirectory(path: string, name: string): Promise<string>
-  /** Open Session tabs shown above the main panel (specs/client/0004). */
+  /** Open Session tabs shown above the main panel (specs/client/0013). */
   readonly tabs: { getSnapshot(): SessionTabsState; subscribe(listener: () => void): () => void }
   /**
    * Close a tab. Closing the active tab activates its right neighbor, else its

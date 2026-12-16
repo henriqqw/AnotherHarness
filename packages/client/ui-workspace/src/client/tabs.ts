@@ -1,5 +1,5 @@
 /**
- * Open Session tabs (specs/client/0004): a pure, persisted list of Session
+ * Open Session tabs (specs/client/0013): a pure, persisted list of Session
  * ids shown above the main panel. Pinned tabs lead; the order is the user's.
  * Only the active tab retains its Session; the others are ids rendered from
  * the Session list.

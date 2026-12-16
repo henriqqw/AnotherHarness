@@ -124,7 +124,7 @@ export function installWorkspaceShortcuts(
         archiveSession(target.id)
       } }
   })
-  // Open Session tabs (specs/client/0004). Web takes Alt variants: the browser
+  // Open Session tabs (specs/client/0013). Web takes Alt variants: the browser
   // owns Ctrl+W, Ctrl+Tab and Ctrl+1..9 for its own tabs.
   const activeTab = (): SessionId | undefined => {
     const id = current()?.id

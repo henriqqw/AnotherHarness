@@ -119,7 +119,7 @@ declare module '@anotherharness/ah-client-ui-slots' {
     'shell.leading': { kind: 'single'; scope: 'root' }
     /**
      * Strip across the top of the centre column, above every main panel
-     * (specs/client/0004). OCCUPIED by ui-workspace's open Session tabs. Empty
+     * (specs/client/0013). OCCUPIED by ui-workspace's open Session tabs. Empty
      * content reserves no space. It receives no Session binding and stays
      * mounted across main-panel navigation. While the macOS shell.leading seat
      * is mounted, the occupant pads its start by --ah-frame-leading-clearance.

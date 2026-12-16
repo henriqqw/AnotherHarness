@@ -532,7 +532,7 @@ export type WorkspacePickerProps =
   & PropsHooks<WorkspacePickerInjected['hooks']>
   & PropsLocale<'workspace'>
 
-/** Plain callbacks and the tab source for the open Session tabs (specs/client/0004). */
+/** Plain callbacks and the tab source for the open Session tabs (specs/client/0013). */
 export interface SessionTabBarInjected {
   /** Show a tab's Session. */
   activate: (sessionId: SessionId) => void

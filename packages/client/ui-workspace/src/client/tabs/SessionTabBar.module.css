@@ -1,4 +1,4 @@
-/* Open Session tabs (specs/client/0004): mono, 32px, square, a 2px signal
+/* Open Session tabs (specs/client/0013): mono, 32px, square, a 2px signal
    rule on the active tab. Geometry is smooth; nothing glows. */
 .bar {
   display: flex;

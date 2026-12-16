@@ -1,4 +1,4 @@
-# 0004 — Session tab bar
+# 0013 — Session tab bar
 
 | Field | Value |
 | --- | --- |

@@ -6,7 +6,7 @@
 | Area | workspace |
 | Owner | henriqqw |
 | Created | 2026-12-15 |
-| Related | [client/0004 Session tab bar](../client/0004-session-tab-bar.md), [client/0005 retro terminal identity](../client/0005-retro-terminal-identity.md), [client/0006 pixel chat and motion](../client/0006-pixel-chat-and-motion.md) |
+| Related | [client/0013 Session tab bar](../client/0013-session-tab-bar.md), [client/0005 retro terminal identity](../client/0005-retro-terminal-identity.md), [client/0006 pixel chat and motion](../client/0006-pixel-chat-and-motion.md) |
 
 ## Problem
 

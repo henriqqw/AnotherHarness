@@ -225,7 +225,7 @@ it('opens an empty rename draft for unnamed history instead of its directory lab
   expect(b.controls.state.getSnapshot().renameTarget).toEqual({ sessionId: 'a', currentTitle: '' })
 })
 
-describe('tab shortcuts (specs/client/0004)', () => {
+describe('tab shortcuts (specs/client/0013)', () => {
   it('AC-9 cycles, closes, reopens and jumps between open tabs', async () => {
     const b = await bench()
     b.select('a')

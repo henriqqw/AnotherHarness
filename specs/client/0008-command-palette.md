@@ -6,7 +6,7 @@
 | Area | client |
 | Owner | henriqqw |
 | Created | 2026-12-15 |
-| Related | [client/0004 Session tab bar](0004-session-tab-bar.md), `ui-shortcuts`, `ui-commands` |
+| Related | [client/0013 Session tab bar](0013-session-tab-bar.md), `ui-shortcuts`, `ui-commands` |
 
 ## Problem
 

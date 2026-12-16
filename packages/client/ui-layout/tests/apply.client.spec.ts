@@ -82,7 +82,7 @@ describe('ui-layout client apply', () => {
     expect(inject).toEqual(['slots', 'theme', 'locale', 'shortcuts'])
   })
 
-  it('provides ctx.layout and declares the root-scoped frame slots, including 0004 AC-7 shell.tabs', async () => {
+  it('provides ctx.layout and declares the root-scoped frame slots, including 0013 AC-7 shell.tabs', async () => {
     const { ctx, slots } = await bench()
     const fiber = ctx.plugin({ inject: [...inject], apply })
     await fiber.await()

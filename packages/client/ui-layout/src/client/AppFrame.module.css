@@ -69,7 +69,7 @@
   overflow: hidden;
 }
 
-/* The shell.tabs strip (specs/client/0004): its own height, none when empty.
+/* The shell.tabs strip (specs/client/0013): its own height, none when empty.
    The main panel below takes the remaining height. */
 .tabsRow {
   flex: none;

@@ -1,5 +1,5 @@
 /**
- * Open Session tabs across the top of the centre column (specs/client/0004).
+ * Open Session tabs across the top of the centre column (specs/client/0013).
  * Every tab is a light id rendered from the Session list; only the active one
  * is retained by the main view. Status comes from the unified Session status:
  * a braille spinner while running, `!` while it waits for the user, a red dot
