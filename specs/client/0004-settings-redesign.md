@@ -262,28 +262,28 @@ No setting is removed or renamed, so no upgrade-guide entry is needed.
 | --- | --- | --- |
 | AC-1 | `packages/client/ui-settings-general/tests/settings-root.client.spec.tsx`, `apps/web/tests/settings-chrome.e2e.ts` | ☑ unit and web check; golden refresh pending |
 | AC-2 | `packages/client/ui-settings-general/tests/settings-root.client.spec.tsx`, `packages/client/ui-settings-general/tests/navigation.client.spec.ts` | ☑ |
-| AC-3 | `packages/client/ui-settings-general/tests/settings-root.client.spec.tsx` (attention), `packages/client/ui-settings-general/tests/navigation.client.spec.ts` | ☑ shell; provider `auth` source with Models |
+| AC-3 | `packages/client/ui-settings-general/tests/settings-root.client.spec.tsx` (attention), `packages/client/ui-settings-general/tests/navigation.client.spec.ts` | ☑ shell; Models reports unsaved forms and a provider whose last check failed (`components.client.spec.tsx` AC-12 Check all, `apply.client.spec.ts`) |
 | AC-4 | `packages/client/ui-settings-general/tests/search.client.spec.tsx`, `packages/client/ui-settings-general/tests/navigation.client.spec.ts` | ☑ |
-| AC-5 | `packages/client/ui-settings-general/tests/navigation.client.spec.ts`, `packages/client/ui-settings-general/tests/settings-root.client.spec.tsx`, `packages/client/ui-model-selection/tests/model-select.client.spec.tsx`, `packages/client/ui-settings-models/tests/turn-error-action.client.spec.tsx` | ☑ service and shell; picker and error row with Models |
+| AC-5 | `packages/client/ui-settings-general/tests/navigation.client.spec.ts`, `packages/client/ui-settings-general/tests/settings-root.client.spec.tsx`, `packages/client/ui-model-selection/tests/model-select.client.spec.tsx`, `packages/client/ui-settings-models/tests/turn-error-action.client.spec.tsx` | ☑ service, shell, and error row; picker "Manage models…" still open |
 | AC-6 | `packages/client/ui-settings-general/tests/navigation.client.spec.ts`, `packages/client/shortcuts/tests/configuration.client.spec.ts`, `apps/web/tests/shortcuts.e2e.ts` | ☑ unit and web check |
 | AC-7 | `packages/client/ui-primitives/tests/settings-page.client.spec.tsx` | ☑ primitives; page adoption in steps 2 and 3 |
 | AC-8 | `packages/client/ui-settings-general/tests/components.client.spec.tsx`, `packages/client/ui-settings-general/tests/settings-root.client.spec.tsx` (saved toast) | ☑ |
-| AC-9 | `packages/client/ui-primitives/tests/unsaved-changes-footer.client.spec.tsx`, `packages/client/ui-settings-general/tests/settings-root.client.spec.tsx`, `packages/client/ui-settings-models/tests/provider-form.client.spec.tsx` | ☑ footer and shell; provider form with Models |
-| AC-10 | `packages/client/ui-primitives/tests/overflow-menu.client.spec.tsx`, `packages/client/ui-settings-models/tests/remove-undo.client.spec.tsx` | ☑ primitive; provider removal with Models |
+| AC-9 | `packages/client/ui-primitives/tests/unsaved-changes-footer.client.spec.tsx`, `packages/client/ui-settings-general/tests/settings-root.client.spec.tsx`, `packages/client/ui-settings-models/tests/provider-form.client.spec.tsx` | ☑ footer, shell, and provider form |
+| AC-10 | `packages/client/ui-primitives/tests/overflow-menu.client.spec.tsx`, `packages/client/ui-settings-models/tests/remove-undo.client.spec.tsx` | ☑ primitive and provider removal; combo delete in `packages/client/ui-llm-limits/tests/combo-editor.client.spec.tsx` |
 | AC-11 | `packages/client/ui-theme/tests/settings-tokens.client.spec.ts`, `packages/client/ui-primitives/tests/button.client.spec.tsx`, `packages/client/ui-primitives/tests/settings-page.client.spec.tsx` | ☑ |
-| AC-12 | `packages/client/ui-settings-models/tests/components.client.spec.tsx`, `apps/web/tests/models-settings.e2e.ts` | ☐ |
-| AC-13 | `packages/client/ui-llm-limits/tests/combo-editor.client.spec.tsx`, `packages/client/ui-llm-limits/tests/fallback-card.client.spec.tsx` | ☐ |
-| AC-14 | `packages/client/ui-settings-models/tests/add-provider.client.spec.tsx` | ☐ |
-| AC-15 | `packages/llm/llm-pi-ai/tests/directory.spec.ts`, `packages/client/ui-model-selection/tests/catalog.client.spec.ts` | ☐ |
-| AC-16 | `packages/client/ui-primitives/tests/provider-glyph.client.spec.tsx` | ☐ |
-| AC-17 | `packages/llm/llm-health/tests/site-icon.spec.ts`, `packages/llm/llm-pi-ai/tests/config.spec.ts`, `packages/client/ui-settings-models/tests/site-icon.client.spec.tsx` | ☐ |
+| AC-12 | `packages/client/ui-settings-models/tests/components.client.spec.tsx`, `apps/web/tests/models-settings.e2e.ts` | ☑ unit; web golden refresh pending on Linux |
+| AC-13 | `packages/client/ui-llm-limits/tests/combo-editor.client.spec.tsx`, `packages/client/ui-llm-limits/tests/fallback-card.client.spec.tsx` | ☑ |
+| AC-14 | `packages/client/ui-settings-models/tests/add-provider.client.spec.tsx` | ☑ |
+| AC-15 | `packages/llm/llm-pi-ai/tests/directory.spec.ts`, `packages/client/ui-model-selection/tests/catalog.client.spec.ts` | ☑ |
+| AC-16 | `packages/client/ui-primitives/tests/provider-glyph.client.spec.tsx` | ☑ |
+| AC-17 | `packages/llm/llm-health/tests/site-icon.spec.ts`, `packages/llm/llm-pi-ai/tests/config.spec.ts`, `packages/client/ui-settings-models/tests/site-icon.client.spec.tsx` | ☑ |
 | AC-18 | `packages/client/ui-settings-general/tests/components.client.spec.tsx`, `apps/web/tests/settings-appearance.e2e.ts` | ☐ |
 | AC-19 | `packages/client/ui-settings-plugin-inventory/tests/components.client.spec.tsx`, `packages/util/package-manifest/tests/meta.spec.ts` | ☐ |
 | AC-20 | `packages/client/ui-agent-preset/tests/section.client.spec.tsx` | ☐ |
 | AC-21 | `packages/session/session-usage/tests/period.spec.ts`, `packages/client/ui-settings-usage/tests/card.client.spec.tsx`, `apps/web/tests/usage-dashboard.e2e.ts` | ☐ |
 | AC-22 | the F4 Skills page component test | ☐ |
-| AC-23 | `pnpm run verify-client-ui-i18n` and each package's locale test (`packages/client/ui-settings-general/tests/locales.client.spec.ts` for the shell) | ☑ shell; page dictionaries with each page |
-| AC-24 | `apps/web/tests/settings-chrome.e2e.ts` (network log), `packages/llm/llm-health/tests/explicit-only.spec.ts` | ☑ shell web check; health with Models |
+| AC-23 | `pnpm run verify-client-ui-i18n` and each package's locale test (`packages/client/ui-settings-general/tests/locales.client.spec.ts` for the shell) | ☑ shell and Models dictionaries (`ui-settings-models`, `ui-llm-limits`) |
+| AC-24 | `apps/web/tests/settings-chrome.e2e.ts` (network log), `packages/llm/llm-health/tests/explicit-only.spec.ts` | ☑ shell web check; Models page open sends nothing (`components.client.spec.tsx` AC-24), health explicit-only |
 
 Each test name contains its criterion ID. Additional checks: `test:gui`, `SQUID_SNAPSHOT=replay pnpm run test:web`, `gen-client-catalog`, `gen-config-catalog`, and the root `AGENTS.md` gates.
 
