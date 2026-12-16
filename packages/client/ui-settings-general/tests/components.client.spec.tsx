@@ -91,6 +91,27 @@ it('toggles developer tools using the accepted setting and disables duplicate wr
   expect(toggle.hasAttribute('disabled')).toBe(false)
 })
 
+it('AC-8 writes a switch change once and confirms it with Saved, with no footer', async () => {
+  const state = createSnapshotStore(false)
+  const saved = vi.fn()
+  const setEnabled = vi.fn(async (enabled: boolean) => { state.set(enabled) })
+  render(<DeveloperToolsRow {...kit} t={t} useDeveloperTools={bindSnapshotSelector(state)} setEnabled={setEnabled} saved={saved} />)
+  fireEvent.click(screen.getByRole('switch', { name: 'Show coding view' }))
+  await waitFor(() => { expect(saved).toHaveBeenCalledTimes(1) })
+  expect(setEnabled).toHaveBeenCalledTimes(1)
+  expect(document.querySelector('[data-unsaved-changes-footer]')).toBeNull()
+})
+
+it('AC-8 shows no Saved confirmation for a write that failed', async () => {
+  const state = createSnapshotStore(false)
+  const saved = vi.fn()
+  const setEnabled = vi.fn().mockRejectedValue(new Error('offline'))
+  render(<DeveloperToolsRow {...kit} t={t} useDeveloperTools={bindSnapshotSelector(state)} setEnabled={setEnabled} saved={saved} />)
+  fireEvent.click(screen.getByRole('switch', { name: 'Show coding view' }))
+  await screen.findByRole('alert')
+  expect(saved).not.toHaveBeenCalled()
+})
+
 describe('chrome content', () => {
   it('TriggerContent renders the icon with the label in the wide column', () => {
     const { container } = render(<TriggerContent {...kit} wide t={t} />)
@@ -113,19 +134,31 @@ describe('chrome content', () => {
 })
 
 describe('GeneralSection', () => {
-  function mount() {
+  function mount(saved?: () => void) {
     const renderSlot = vi.fn(
-      ((key: string) => <div data-testid={`slot-${key}`} />) as GeneralSectionComponentProps['renderSlot'],
+      ((key: string, _owner: unknown, opts?: { only?: string }) => <div data-testid={`slot-${opts?.only ?? key}`} />) as GeneralSectionComponentProps['renderSlot'],
     )
-    const props: GeneralSectionComponentProps = { ...kit, renderSlot, close: vi.fn() }
+    const props: GeneralSectionComponentProps = {
+      ...kit, renderSlot, close: vi.fn(), useItems: select => select(['language', 'developer-tools']),
+      ...saved === undefined ? {} : { saved },
+    }
     const view = render(<GeneralSection {...props} />)
     return { view, renderSlot }
   }
 
-  it('renders the item slot as the section body', () => {
+  it('renders each row inside its search anchor and hands it the Saved confirmation', () => {
+    const saved = vi.fn()
+    const { view, renderSlot } = mount(saved)
+    expect(renderSlot).toHaveBeenCalledWith('settings.general.item', { saved }, { only: 'language' })
+    expect(renderSlot).toHaveBeenCalledWith('settings.general.item', { saved }, { only: 'developer-tools' })
+    const anchors = [...view.container.querySelectorAll('[data-settings-row]')].map(node => node.getAttribute('data-settings-row'))
+    expect(anchors).toEqual(['language', 'developer-tools'])
+    expect(screen.getByTestId('slot-language').parentElement?.getAttribute('data-settings-row')).toBe('language')
+  })
+
+  it('passes no owner props where the page renders outside Settings', () => {
     const { renderSlot } = mount()
-    expect(renderSlot).toHaveBeenCalledWith('settings.general.item', {})
-    expect(screen.getByTestId('slot-settings.general.item')).toBeTruthy()
+    expect(renderSlot).toHaveBeenCalledWith('settings.general.item', {}, { only: 'language' })
   })
 })
 

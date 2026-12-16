@@ -48,6 +48,7 @@ export function apply(ctx: ClientContext): void {
   // After Agent presets (20): a skill extends the agents those presets compose.
   ctx.slots.inject('settings.section', () => ctx.slots.register({
     name: 'settings.section',
+    group: 'ai',
     id: 'skills',
     order: 25,
     label: () => ctx.locale.bind(NS)('nav'),

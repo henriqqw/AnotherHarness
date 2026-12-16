@@ -41,6 +41,10 @@ Every registered component receives props composed from five framework shares: t
 
 A register call may declare a store seat with `store: defineStore(...)`: `init` infers the state schema and `actions` is the complete draft-transform write set. Components read through the selector hook and write through the baked callbacks; the engine implementation of `defineStore` lives in the runtime package and satisfies the `DefineStore` contract exported here.
 
+### Slot-specific options
+
+A `SlotMap` entry may declare `options: { ... }`, registration members that only that slot accepts, such as the nav group of a Settings page. They are typed on `register` for that slot alone. The framework keeps them apart from its own option names, and the slot's owner reads them back with `slotOptionsOf(key, entry)`. The client catalog lists them under the slot's register options.
+
 ### Declaration discipline
 
 Declaring a slot is claiming it: the registering entry becomes the only entry allowed to render that key, and registering into an undeclared slot, declaring an already-declared child, mounting one shared handle under two scopes, or registering a chain without `select` throws at load. An entry's disposer collapses its declared child slots recursively — ledger rows, contributions, and store mounts die on one lifecycle axis.

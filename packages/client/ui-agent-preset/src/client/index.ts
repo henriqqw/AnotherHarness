@@ -266,6 +266,7 @@ export function apply(ctx: ClientContext): void {
   // agent is the deployment-shaping act behind it.
   ctx.slots.inject('settings.section', () => ctx.slots.register({
     name: 'settings.section',
+    group: 'ai',
     id: 'agent-presets',
     order: 20,
     label: () => ctx.locale.bind('settings.agentPreset')('nav'),

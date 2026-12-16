@@ -75,6 +75,7 @@ export function apply(ctx: ClientContext): void {
   // chrome; feature plugins contribute pages without competing for Settings nav rows.
   ctx.slots.inject('settings.section', () => ctx.slots.register({
     name: 'settings.section',
+    group: 'extensions',
     id: 'plugins',
     order: 15,
     label: () => t('nav'),

@@ -21,6 +21,10 @@
   --dsw-radius-lg: 16px;
   --dsw-radius-xl: 20px;
   --dsw-radius-panel: 28px;
+  /* One height for buttons, inputs, selects, and segmented controls. */
+  --dsw-control-height: 36px;
+  /* Settings descriptions: the one-line sentence under a page, card, or row title. */
+  --dsw-settings-description-size: 13px;
 }
 
 /* User font lists (--ah-font-family-text/-code, written on body by the theme
@@ -31,6 +35,10 @@ body {
   --ds-font-family-code: var(--ah-font-family-code, var(--ah-font-family-code-default)), var(--ah-font-family-code-default);
   --dsw-alias-settings-card-fill: var(--dsw-alias-bg-layer-2);
   --dsw-alias-settings-card-stroke: var(--dsw-alias-border-l4);
+  /* Settings secondary text (descriptions, hints, metadata): at least 4.5:1
+     against the panel and card fills in both palettes. Tertiary ink does not
+     reach that ratio, so it stays out of Settings text. */
+  --dsw-alias-settings-label-secondary: var(--dsw-alias-label-secondary);
 }
 
 [data-ah-automatic-focus]:focus,

@@ -1,8 +1,10 @@
 .wrap {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 32px;
+  /* The theme's one control height, shared with buttons and segmented controls. */
+  height: var(--dsw-control-height);
   padding: 0 8px;
   border: 0.5px solid var(--dsw-alias-border-l4);
   border-radius: var(--dsw-radius-md);

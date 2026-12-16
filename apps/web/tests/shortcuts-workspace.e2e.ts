@@ -265,9 +265,10 @@ it.skipIf(mode === 'record')('explains a first-turn fork refusal and retries fro
 })
 
 it.skipIf(mode === 'record').each([
-  { platform: 'Win32', primary: 'Control', file: '../shortcuts/en-US', custom: 'Control+Alt+Shift+Meta+J' },
-  { platform: 'MacIntel', primary: 'Meta', file: 'macos-defaults', custom: 'Meta+Alt+Shift+J' },
-])('runs $platform defaults over recorded history and restores them after a multi-modifier binding', async ({ platform, primary, file, custom }) => {
+  // client/0004 AC-6: Ctrl+, opens Settings on Windows and Linux; Cmd+, stays with macOS.
+  { platform: 'Win32', primary: 'Control', file: '../shortcuts/en-US', custom: 'Control+Alt+Shift+Meta+J', commaOpensSettings: true },
+  { platform: 'MacIntel', primary: 'Meta', file: 'macos-defaults', custom: 'Meta+Alt+Shift+J', commaOpensSettings: false },
+])('runs $platform defaults over recorded history and restores them after a multi-modifier binding', async ({ platform, primary, file, custom, commaOpensSettings }) => {
   const scaffold = await launchWebScaffold({ developerTools: false })
   let browser: Browser | undefined
   try {
@@ -291,7 +292,12 @@ it.skipIf(mode === 'record').each([
         document.activeElement!.dispatchEvent(event)
         return event.defaultPrevented
       })
-    }, primary)).toEqual([false, false])
+    }, primary)).toEqual([false, commaOpensSettings])
+    if (commaOpensSettings) {
+      await page.getByRole('dialog', { name: 'Settings', exact: true }).waitFor()
+      await page.keyboard.press('Escape')
+      await page.getByRole('dialog', { name: 'Settings', exact: true }).waitFor({ state: 'detached' })
+    }
     expect(await page.getByRole('dialog').count()).toBe(0)
     const rename = page.getByRole('dialog', { name: 'Rename session', exact: true })
     expect(await rename.count()).toBe(0)
@@ -299,7 +305,7 @@ it.skipIf(mode === 'record').each([
     await rename.getByLabel('Session name').waitFor()
     await page.keyboard.press('Escape')
     await rename.waitFor({ state: 'hidden' })
-    await page.keyboard.press(`${primary}+Alt+Comma`)
+    await page.keyboard.press(commaOpensSettings ? `${primary}+Comma` : `${primary}+Alt+Comma`)
     const settings = page.getByRole('dialog', { name: 'Settings', exact: true })
     await settings.waitFor()
     await page.keyboard.press(`${primary}+Alt+G`)

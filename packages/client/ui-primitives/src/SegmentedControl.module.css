@@ -38,7 +38,8 @@
   box-sizing: border-box;
   position: relative;
   z-index: 1;
-  height: 28px;
+  /* The track's 4px padding on each side brings the control to the theme's one control height. */
+  height: calc(var(--dsw-control-height) - 8px);
   padding: 0 16px;
   border: 0;
   border-radius: var(--dsw-radius-sm);

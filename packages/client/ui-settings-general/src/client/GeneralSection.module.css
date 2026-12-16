@@ -7,6 +7,11 @@
   width: 100%;
 }
 
-.section > :global([data-slot='settings.general.item']) > :last-child {
+/* A row's search anchor adds no box of its own. */
+.item {
+  display: contents;
+}
+
+.item:last-child > :global([data-slot='settings.general.item']) > :last-child {
   border-bottom: none;
 }

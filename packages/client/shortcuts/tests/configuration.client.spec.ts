@@ -86,6 +86,10 @@ describe('preference document validation and conflict resolution', () => {
     expect(check('KeyL', ['meta', 'control'], 'desktop')).toBe('reserved')
   })
 
+  it.each(['linux', 'windows'] as const)('AC-6 admits the Ctrl+Comma Settings binding in %s browsers', (platform) => {
+    expect(bindingIssue(normalizeBinding({ code: 'Comma', modifiers: ['primary'] }, platform), 'web', platform)).toBeNull()
+  })
+
   it.each(['macos', 'windows'] as const)('accepts %s desktop editing and system combinations, and single keys', (platform) => {
     for (const [code, modifiers] of [
       ...['KeyC', 'KeyV', 'KeyX', 'KeyZ', 'KeyY', 'KeyA', 'KeyQ', 'KeyH', 'Tab', 'Space'].map(code => [code, ['primary']] as const),

@@ -41,6 +41,16 @@ kind: "package-reference"
 
 设置界面会注册进本包声明的 slot 类型。外壳（`sidebar.settings` 占位方、导航、界面框架）位于 ui-settings-general；功能页面注册 `settings.section` 贡献；「插件」分区承载 `settings.plugins.tab` 页面；首次使用引导步骤注册 `settings.onboarding`。跨命名空间的表面（schema 内省、已服务命名空间目录、`hasDocument`）通过 `ctx.configForms.describe()` 读同一面镜像。
 
+### 注册页面
+
+`settings.section` 注册时指定导航分组 `group`（`general`、`ai`、`extensions` 或 `data`）；未知分组归入「扩展」。另有两个可选成员供外壳使用。`attention` 是一个可观察的布尔值，为真时导航项显示带标签的圆点；外壳实时读取它，页面无需重新注册即可显示或清除圆点。`search` 以 `{ anchor, label, keywords? }` 列出页面的行，也可以是 thunk，使标签跟随语言切换；外壳的搜索框匹配标签和关键词，不区分大小写和重音。行用 `data-settings-row="<anchor>"` 标记自身元素，搜索结果或深链接据此滚动到该行。`settings.general.item` 接受同样的 `search` 成员，供「通用」页使用。
+
+页面组件收到 `close`，以及两个可选的保存模型回调。即时写入落地后，`saved()` 显示「已保存」提示。`setUnsaved(true)` 告诉外壳多字段表单或凭据表单有未保存的修改：导航项显示圆点，离开页面前先询问。ui-primitives 中的 UnsavedChangesFooter 原语会替页面上报此状态。
+
+### 从别处打开设置
+
+`ctx.settingsNavigation.open({ section, anchor? })` 打开设置并定位到某页；带 anchor 时滚动到该行并高亮。外壳最多等待五秒让页面渲染出该行。若当前页面有未保存的修改，用户确认后外壳才离开该页。没有挂载外壳时，调用不做任何事。
+
 ### 可观察的成功与失败
 
 已提交的写入将应答合入共享镜像。被拒绝的写入刷新最新 Host 值。浏览器使用序列化的 Config schema 校验；Host 校验完整配置，包括无法序列化的检查。

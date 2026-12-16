@@ -120,6 +120,25 @@ describe('client slot projection', () => {
     expect(entry?.registerOptions.map(option => option.name)).toEqual(['id', 'order', 'label'])
   })
 
+  it('teaches the register options a slot declares beside its cardinality\'s', () => {
+    const types = new Map(OWNER_TYPES)
+    types.set('DemoOptions', {
+      name: 'DemoOptions',
+      text: "export interface DemoOptions {\n  /** Nav group. */\n  group: 'a' | 'b'\n  /** Extra terms. */\n  keywords?: readonly string[]\n}",
+      source: 'packages/client/demo/src/client/contract/slots.ts:40',
+    })
+    // Entries come back sorted by key: the inline seat sorts first.
+    const [inline, named] = resolveSlotEntries([
+      declaration({ kind: 'list', optionsType: 'DemoOptions' }),
+      declaration({ key: 'demo.inline', kind: 'single', optionsType: '{ tone?: string }' }),
+    ], [], types, kits)
+    expect(named?.registerOptions.slice(3)).toEqual([
+      { name: 'group', requirement: 'required', type: "'a' | 'b'", doc: 'Nav group.' },
+      { name: 'keywords', requirement: 'optional', type: 'readonly string[]', doc: 'Extra terms.' },
+    ])
+    expect(inline?.registerOptions).toEqual([{ name: 'tone', requirement: 'optional', type: 'string', doc: '' }])
+  })
+
   it('names the entry whose mount makes a child seat exist', () => {
     const parent = registration({ key: 'demo.parent', children: ['demo.seat'] })
     const entries = resolveSlotEntries(

@@ -153,7 +153,7 @@ async function bench() {
     return dispose
   })
   runtime.ctx.slots.inject('settings.section', () => runtime.ctx.slots.register({
-    name: 'settings.section', id: 'account', locale: 'settings.account',
+    name: 'settings.section', id: 'account', group: 'general', locale: 'settings.account',
     inject: () => sectionOperations(accountSnapshot.getSnapshot(), pages),
   }, AccountSection))
   runtime.ctx.slots.inject('shell.overlay', () => runtime.ctx.slots.register({

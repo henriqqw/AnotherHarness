@@ -133,14 +133,16 @@ Settings outgrew its dialog.
 ### Shell and navigation (ui-settings, ui-settings-general)
 
 - **Section options.** `settings.section` options (`packages/client/ui-settings/src/client/contract/slots.ts:46-57`) gain:
-  - `group: 'general' | 'ai' | 'extensions' | 'data'`;
-  - `attention?: boolean`;
-  - `search?: SettingsSearchRow[]`.
+  - `group: 'general' | 'ai' | 'extensions' | 'data'`; an unknown group lists under Extensions;
+  - `attention?: ObservableSnapshot<boolean>`;
+  - `search?: SettingsSearchRow[] | (() => SettingsSearchRow[])`.
 
-  Registrants re-register when these change, as they already do for `label`. The shell's `navIcon(id)` (`SettingsRoot.tsx:32`) maps the new ids.
+  `attention` is a live observable rather than a boolean, because re-registering a section remounts its open page and would drop the page's edits. `search` may be a thunk so its labels follow the locale, as `label` does. The shell's `navIcon(id)` (`SettingsRoot.tsx:32`) maps the new ids.
+- **Slot-specific options.** These members are slot-specific, so `ui-slots` gains `options` on a `SlotMap` entry: `register` accepts them for that slot alone, and the owner reads them with `slotOptionsOf(key, entry)`. The client catalog lists them under the slot's register options.
+- **Section owner props.** The section component receives two optional callbacks beside `close`. `saved()` shows the Saved toast after an instant write. `setUnsaved(unsaved)` marks the page as having unsaved edits, which shows the attention dot and makes leaving ask first. General rows receive `saved` too.
 - **`SettingsSearchRow`** is `{ anchor: string; label: string; keywords?: string[] }`, localized by its registrant. Rows render `data-settings-row="<anchor>"`. Provider cards use `provider:<route>` and combos use `combo:<id>`.
-- **`settings.general.item` options** gain `section: 'appearance' | 'sessions' | 'language' | 'shortcuts' | 'about'` and `search?`. A row without `section` renders at the end of Sessions.
-- **The `settingsNavigation` service.** Its type is declared in the ui-settings contract, and ui-settings-general provides it from `shell-store` (`openSection`, `packages/client/ui-settings-general/src/client/shell-store.ts:23`). It has one method, `open(target: { section: string; anchor?: string }): void`.
+- **`settings.general.item` options** gain `section: 'appearance' | 'sessions' | 'language' | 'shortcuts' | 'about'` and `search?`. A row without `section` renders at the end of Sessions. Step 1 adds only `search`; `section` lands with the General page in step 3, together with the rows it sorts. Until then each General row renders inside a box-less `data-settings-row="<item id>"` anchor.
+- **The `settingsNavigation` service.** Its type is declared in the ui-settings contract, and ui-settings-general provides it from `shell-store` (`openSection`, `packages/client/ui-settings-general/src/client/shell-store.ts:23`). It has one method, `open(target: { section: string; anchor?: string }): void`. The shell waits up to five seconds for the page to render the anchored row. A call that would leave a page with unsaved changes asks first, and a call with no shell mounted does nothing.
 - **Shortcut defaults.** `settings.open` (`packages/client/ui-settings-general/src/client/index.ts:180-186`) keeps `primary` + `Comma` on desktop. It sets `web:windows` and `web:linux` to `primary` + `Comma` and keeps `web:macos` at `primary` + `alt` + `Comma`.
 
 ### Shared primitives (ui-primitives)
@@ -258,17 +260,17 @@ No setting is removed or renamed, so no upgrade-guide entry is needed.
 
 | Criterion | Test | Verified |
 | --- | --- | --- |
-| AC-1 | `packages/client/ui-settings-general/tests/settings-root.client.spec.tsx`, `apps/web/tests/settings-chrome.e2e.ts` | ☐ |
-| AC-2 | `packages/client/ui-settings-general/tests/settings-root.client.spec.tsx` | ☐ |
-| AC-3 | `packages/client/ui-settings-general/tests/settings-root.client.spec.tsx` (attention) | ☐ |
-| AC-4 | `packages/client/ui-settings-general/tests/search.client.spec.tsx` | ☐ |
-| AC-5 | `packages/client/ui-settings-general/tests/navigation.client.spec.ts`, `packages/client/ui-model-selection/tests/model-select.client.spec.tsx`, `packages/client/ui-settings-models/tests/turn-error-action.client.spec.tsx` | ☐ |
-| AC-6 | `packages/client/ui-settings-general/tests/apply.client.spec.ts`, `apps/web/tests/shortcuts.e2e.ts` | ☐ |
-| AC-7 | `packages/client/ui-primitives/tests/settings-page.client.spec.tsx` | ☐ |
-| AC-8 | `packages/client/ui-settings-general/tests/components.client.spec.tsx` (saved toast) | ☐ |
-| AC-9 | `packages/client/ui-primitives/tests/unsaved-changes-footer.client.spec.tsx`, `packages/client/ui-settings-models/tests/provider-form.client.spec.tsx` | ☐ |
-| AC-10 | `packages/client/ui-primitives/tests/overflow-menu.client.spec.tsx`, `packages/client/ui-settings-models/tests/remove-undo.client.spec.tsx` | ☐ |
-| AC-11 | `packages/client/ui-theme/tests/settings-tokens.client.spec.ts`, `packages/client/ui-primitives/tests/button.client.spec.tsx` | ☐ |
+| AC-1 | `packages/client/ui-settings-general/tests/settings-root.client.spec.tsx`, `apps/web/tests/settings-chrome.e2e.ts` | ☑ unit and web check; golden refresh pending |
+| AC-2 | `packages/client/ui-settings-general/tests/settings-root.client.spec.tsx`, `packages/client/ui-settings-general/tests/navigation.client.spec.ts` | ☑ |
+| AC-3 | `packages/client/ui-settings-general/tests/settings-root.client.spec.tsx` (attention), `packages/client/ui-settings-general/tests/navigation.client.spec.ts` | ☑ shell; provider `auth` source with Models |
+| AC-4 | `packages/client/ui-settings-general/tests/search.client.spec.tsx`, `packages/client/ui-settings-general/tests/navigation.client.spec.ts` | ☑ |
+| AC-5 | `packages/client/ui-settings-general/tests/navigation.client.spec.ts`, `packages/client/ui-settings-general/tests/settings-root.client.spec.tsx`, `packages/client/ui-model-selection/tests/model-select.client.spec.tsx`, `packages/client/ui-settings-models/tests/turn-error-action.client.spec.tsx` | ☑ service and shell; picker and error row with Models |
+| AC-6 | `packages/client/ui-settings-general/tests/navigation.client.spec.ts`, `packages/client/shortcuts/tests/configuration.client.spec.ts`, `apps/web/tests/shortcuts.e2e.ts` | ☑ unit and web check |
+| AC-7 | `packages/client/ui-primitives/tests/settings-page.client.spec.tsx` | ☑ primitives; page adoption in steps 2 and 3 |
+| AC-8 | `packages/client/ui-settings-general/tests/components.client.spec.tsx`, `packages/client/ui-settings-general/tests/settings-root.client.spec.tsx` (saved toast) | ☑ |
+| AC-9 | `packages/client/ui-primitives/tests/unsaved-changes-footer.client.spec.tsx`, `packages/client/ui-settings-general/tests/settings-root.client.spec.tsx`, `packages/client/ui-settings-models/tests/provider-form.client.spec.tsx` | ☑ footer and shell; provider form with Models |
+| AC-10 | `packages/client/ui-primitives/tests/overflow-menu.client.spec.tsx`, `packages/client/ui-settings-models/tests/remove-undo.client.spec.tsx` | ☑ primitive; provider removal with Models |
+| AC-11 | `packages/client/ui-theme/tests/settings-tokens.client.spec.ts`, `packages/client/ui-primitives/tests/button.client.spec.tsx`, `packages/client/ui-primitives/tests/settings-page.client.spec.tsx` | ☑ |
 | AC-12 | `packages/client/ui-settings-models/tests/components.client.spec.tsx`, `apps/web/tests/models-settings.e2e.ts` | ☐ |
 | AC-13 | `packages/client/ui-llm-limits/tests/combo-editor.client.spec.tsx`, `packages/client/ui-llm-limits/tests/fallback-card.client.spec.tsx` | ☐ |
 | AC-14 | `packages/client/ui-settings-models/tests/add-provider.client.spec.tsx` | ☐ |
@@ -280,8 +282,8 @@ No setting is removed or renamed, so no upgrade-guide entry is needed.
 | AC-20 | `packages/client/ui-agent-preset/tests/section.client.spec.tsx` | ☐ |
 | AC-21 | `packages/session/session-usage/tests/period.spec.ts`, `packages/client/ui-settings-usage/tests/card.client.spec.tsx`, `apps/web/tests/usage-dashboard.e2e.ts` | ☐ |
 | AC-22 | the F4 Skills page component test | ☐ |
-| AC-23 | `pnpm run verify-client-ui-i18n` and each package's locale test | ☐ |
-| AC-24 | `apps/web/tests/settings-chrome.e2e.ts` (network log), `packages/llm/llm-health/tests/explicit-only.spec.ts` | ☐ |
+| AC-23 | `pnpm run verify-client-ui-i18n` and each package's locale test (`packages/client/ui-settings-general/tests/locales.client.spec.ts` for the shell) | ☑ shell; page dictionaries with each page |
+| AC-24 | `apps/web/tests/settings-chrome.e2e.ts` (network log), `packages/llm/llm-health/tests/explicit-only.spec.ts` | ☑ shell web check; health with Models |
 
 Each test name contains its criterion ID. Additional checks: `test:gui`, `AH_SNAPSHOT=replay pnpm run test:web`, `gen-client-catalog`, `gen-config-catalog`, and the root `AGENTS.md` gates.
 

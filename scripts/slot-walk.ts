@@ -36,6 +36,8 @@ export interface SlotDeclaration {
   hookContext?: string
   /** Type name of the slot-level inject face, absent when the slot declares none. */
   injectType?: string
+  /** Type text of the slot-specific register options, absent when the slot declares none. */
+  optionsType?: string
   /** The member's JSDoc with container indentation removed, '' when undocumented. */
   jsDoc: string
   /** Workspace package that declares the contract. */
@@ -166,6 +168,7 @@ export function slotDeclarations(file: ScannedFile): SlotDeclaration[] {
         const keyProps = memberTypeText(entry, 'keyProps', file.sf)
         const hookContext = memberTypeText(entry, 'hookContext', file.sf)
         const injectType = memberTypeText(entry, 'inject', file.sf)
+        const optionsType = memberTypeText(entry, 'options', file.sf)
         out.push({
           key,
           kind: literalMember(entry, 'kind'),
@@ -174,6 +177,7 @@ export function slotDeclarations(file: ScannedFile): SlotDeclaration[] {
           ...keyProps === undefined ? {} : { keyProps },
           ...hookContext === undefined ? {} : { hookContext },
           ...injectType === undefined ? {} : { injectType },
+          ...optionsType === undefined ? {} : { optionsType },
           jsDoc: jsDocOf(member, file.sf),
           package: file.package,
           source: `${file.rel}:${String(lineOf(file.sf, member))}`,
@@ -286,6 +290,45 @@ export function declaredTypes(
   return [...names]
     .flatMap(name => index.get(name) ?? [])
     .sort((left, right) => left.name.localeCompare(right.name))
+}
+
+/** One property of an object type, as written in source. */
+export interface TypeMember {
+  /** Property name. */
+  name: string
+  /** Whether the property is optional (`?`). */
+  optional: boolean
+  /** Property type text on one line. */
+  type: string
+  /** The property's JSDoc, '' when undocumented. */
+  jsDoc: string
+}
+
+/**
+ * Read the properties of one object type: an interface or type-alias
+ * declaration's text, or a bare type literal.
+ * @param text - declaration text from {@link indexExportedTypes}, or a type literal.
+ * @returns the properties in source order; empty when the text declares no object type.
+ */
+export function typeMembers(text: string): TypeMember[] {
+  const sf = ts.createSourceFile('members.ts', /^\s*\{/.test(text) ? `type Members = ${text}` : text, ts.ScriptTarget.Latest, true)
+  const out: TypeMember[] = []
+  const collect = (members: ts.NodeArray<ts.TypeElement>): void => {
+    for (const member of members) {
+      if (!ts.isPropertySignature(member) || member.type === undefined) continue
+      out.push({
+        name: memberName(member.name),
+        optional: member.questionToken !== undefined,
+        type: collapse(member.type.getText(sf)),
+        jsDoc: jsDocOf(member, sf),
+      })
+    }
+  }
+  for (const statement of sf.statements) {
+    if (ts.isInterfaceDeclaration(statement)) collect(statement.members)
+    else if (ts.isTypeAliasDeclaration(statement) && ts.isTypeLiteralNode(statement.type)) collect(statement.type.members)
+  }
+  return out
 }
 
 /** Every slot-contract module block in one file, in source order. */

@@ -32,8 +32,8 @@ describe('web e2e: shortcut reference', () => {
       await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
       await page.waitForSelector('[class*="frame"]', { timeout: 30_000 })
       const trigger = page.getByRole('button', { name: settings, exact: true })
-      expect(await trigger.getAttribute('aria-keyshortcuts')).toBe(key === 'Meta' ? 'Alt+Meta+,' : 'Control+Alt+,')
-      const settingsHint = `${settings} ${key === 'Meta' ? '⌥ ⌘ ,' : 'Ctrl + Alt + ,'}`
+      expect(await trigger.getAttribute('aria-keyshortcuts')).toBe(key === 'Meta' ? 'Alt+Meta+,' : 'Control+,')
+      const settingsHint = `${settings} ${key === 'Meta' ? '⌥ ⌘ ,' : 'Ctrl + ,'}`
       await trigger.hover()
       await page.getByRole('tooltip', { name: settingsHint, exact: true }).waitFor()
       await trigger.click()
@@ -308,7 +308,7 @@ describe('web e2e: shortcut reference', () => {
       await dialog.getByRole('button', { name: locale === 'zh-CN' ? '恢复默认' : 'Restore default', exact: true }).click()
       await dialog.getByRole('group').waitFor({ state: 'hidden' })
       await page.keyboard.press('Escape')
-      expect(await trigger.getAttribute('aria-keyshortcuts')).toBe(key === 'Meta' ? 'Alt+Meta+,' : 'Control+Alt+,')
+      expect(await trigger.getAttribute('aria-keyshortcuts')).toBe(key === 'Meta' ? 'Alt+Meta+,' : 'Control+,')
       await trigger.hover()
       await page.getByRole('tooltip', { name: settingsHint, exact: true }).waitFor()
       const sidebar = page.getByRole('button', { name: locale === 'zh-CN' ? '收起侧边栏' : 'Collapse sidebar', exact: true })
@@ -318,6 +318,25 @@ describe('web e2e: shortcut reference', () => {
       expect(await sidebar.getAttribute('aria-keyshortcuts')).toBe(key === 'Meta' ? 'Alt+Meta+B' : 'Control+Alt+B')
       expect(console.pageErrors).toEqual([])
       expect(console.warnings).toEqual([])
+    } finally { await context.close() }
+  })
+
+  it.each([
+    { platform: 'Win32', press: 'Control+Comma' },
+    { platform: 'Linux x86_64', press: 'Control+Comma' },
+    { platform: 'MacIntel', press: 'Meta+Alt+Comma' },
+  ])('AC-6 opens Settings with its default shortcut on $platform', async ({ platform, press }) => {
+    const context = await browser.newContext({ locale: 'en-US', viewport: { width: 1440, height: 1000 } })
+    try {
+      await context.addInitScript((value) => { Object.defineProperty(navigator, 'platform', { value }) }, platform)
+      const page = await context.newPage()
+      await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
+      await page.getByRole('button', { name: 'Settings', exact: true }).waitFor()
+      await page.keyboard.press(press)
+      const dialog = page.getByRole('dialog', { name: 'Settings', exact: true })
+      await dialog.waitFor()
+      await page.keyboard.press(press)
+      await dialog.waitFor({ state: 'hidden' })
     } finally { await context.close() }
   })
 

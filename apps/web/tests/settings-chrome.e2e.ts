@@ -265,6 +265,44 @@ describe('web e2e: settings modal and General preferences', () => {
     expect(console.warnings).toEqual([])
   })
 
+  it('AC-1 sizes the dialog to 1100px by 85vh on a wide screen and fills a narrow one', async () => {
+    const sizedPage = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: ZH_BROWSER_LOCALE })
+    onTestFinished(() => sizedPage.close())
+    onTestFailed(() => saveFailureShot(sizedPage, 'web-e2e-settings-size'))
+    await sizedPage.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
+    await openSettings(sizedPage, 'zh')
+    const dialog = sizedPage.getByRole('dialog', { name: '设置', exact: true })
+    const wide = (await dialog.boundingBox())!
+    expect(wide.width).toBe(1100)
+    expect(wide.height).toBeLessThanOrEqual(850)
+    const navBox = (await dialog.getByRole('navigation').boundingBox())!
+    expect(navBox.x + navBox.width).toBeLessThanOrEqual(wide.x + wide.width / 2)
+    await sizedPage.setViewportSize({ width: 800, height: 700 })
+    await expect.poll(async () => dialog.boundingBox()).toMatchObject({ x: 0, y: 0, width: 800, height: 700 })
+  })
+
+  it('AC-24 navigates and searches Settings without a request off the machine', async () => {
+    const localPage = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: ZH_BROWSER_LOCALE })
+    onTestFinished(() => localPage.close())
+    onTestFailed(() => saveFailureShot(localPage, 'web-e2e-settings-local'))
+    await localPage.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
+    const origin = new URL(scaffold.authenticatedUrl).origin
+    const outbound: string[] = []
+    localPage.on('request', (request: Request) => {
+      const url = request.url()
+      if (!url.startsWith(origin) && !url.startsWith('data:') && !url.startsWith('blob:')) outbound.push(url)
+    })
+    await openSettings(localPage, 'zh')
+    const dialog = localPage.getByRole('dialog', { name: '设置', exact: true })
+    for (const button of await dialog.getByRole('navigation').getByRole('button').all()) {
+      await button.click()
+      await expect.poll(() => button.getAttribute('aria-current')).toBe('true')
+    }
+    await dialog.getByRole('searchbox').fill('model')
+    await dialog.getByRole('searchbox').fill('')
+    expect(outbound).toEqual([])
+  })
+
   it('stores Permission as the default for future sessions without changing an existing session', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-settings-permission'))
     const existing = scaffold.ctx.sessions.create(SessionId('settings-permission-before'))

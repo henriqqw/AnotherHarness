@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { SlotComponent, StoreHandle } from '@anotherharness/ah-client-ui-slots'
-import { SlotCore } from '@anotherharness/ah-client-ui-slots'
+import { SlotCore, slotOptionsOf } from '@anotherharness/ah-client-ui-slots'
 
 // 'root' is NOT merged here: ui-renderer owns the built-in row, and
 // the client aggregate program would see both merges collide.
@@ -9,6 +9,7 @@ declare module '@anotherharness/ah-client-ui-slots' {
     'test.single': { kind: 'single'; scope: 'root' }
     'test.session': { kind: 'single'; scope: 'session' }
     'test.list': { kind: 'list'; scope: 'root' }
+    'test.tagged': { kind: 'list'; scope: 'root'; options: { group: 'a' | 'b'; hint?: () => string } }
     'test.keyed': { kind: 'keyed'; scope: 'session' }
     'test.chain': { kind: 'chain'; scope: 'session'; owner: { tags: string[] } }
     'test.grandchild': { kind: 'single'; scope: 'root' }
@@ -191,6 +192,32 @@ describe('kind semantics', () => {
     core.register({ name: 'test.chain', select: sel, priority: -1, registrant: 'first' }, Comp as never)
     expect(core.entries('test.chain').map(e => e.registrant))
       .toEqual(['first', 'default-a', 'default-b', 'late'])
+  })
+
+  it('slot-specific options reach the stored entry apart from the core options', () => {
+    const core = new SlotCore()
+    mountFrame(core)
+    core.register({ name: 'test.single', children: { 'test.tagged': { kind: 'list', scope: 'root' } } }, Comp as never)
+    const hint = () => 'hint'
+    core.register({ name: 'test.tagged', id: 'one', order: 1, label: 'One', group: 'b', hint }, Comp)
+    core.register({ name: 'test.tagged', id: 'two', order: 2, group: 'a' }, Comp)
+    // @ts-expect-error a slot that declares options requires its required members
+    core.register({ name: 'test.tagged', id: 'three', order: 3 }, Comp)
+    const [one, two, three] = core.entries('test.tagged')
+    expect(one!.options).toEqual({ id: 'one', order: 1, label: 'One' })
+    expect(slotOptionsOf('test.tagged', one!)).toEqual({ group: 'b', hint })
+    expect(Object.isFrozen(one!.slotOptions)).toBe(true)
+    expect(slotOptionsOf('test.tagged', two!)).toEqual({ group: 'a' })
+    // A registration that bypassed the type passes no options; the reader still answers.
+    expect(three!.slotOptions).toBeUndefined()
+    expect(slotOptionsOf('test.tagged', three!)).toEqual({})
+  })
+
+  it('slots without declared options store no slot-specific options', () => {
+    const core = new SlotCore()
+    mountFrame(core)
+    core.register({ name: 'test.list', id: 'plain', registrant: 'pkg' }, Comp)
+    expect(core.entries('test.list')[0]!.slotOptions).toBeUndefined()
   })
 
   it('single: second registration throws, disposer frees the seat', () => {

@@ -1,12 +1,21 @@
 - dialog "Settings":
   - navigation:
     - text: Settings
-    - button "General"
-    - button "Models"
-    - button "Built-in plugins"
-    - button "Agent presets"
-    - button "Skills"
-    - button "Usage"
+    - searchbox "Search settings"
+    - group "General":
+      - text: General
+      - button "General"
+    - group "AI":
+      - text: AI
+      - button "Models"
+      - button "Agent presets"
+      - button "Skills"
+    - group "Extensions":
+      - text: Extensions
+      - button "Built-in plugins"
+    - group "Data":
+      - text: Data
+      - button "Usage"
   - button "Open configuration file"
   - button "Close"
   - text: Permission Choose the default permission mode for new sessions
@@ -35,6 +44,4 @@
   - button "Queue"
   - text: Performance & usage Choose how much performance and usage information to show
   - button "Detailed"
-  - text: Upload Session Log when using the official model API Help improve DeepSeek models and products.
-  - switch "Upload Session Log when using the official model API"
   - text: "Current version: {{version}}"

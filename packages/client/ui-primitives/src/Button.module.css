@@ -1,4 +1,4 @@
-/* Button sizes share the global control-radius scale. */
+/* Button sizes share the global control-radius scale; `md` takes the theme's one control height. */
 .button {
   box-sizing: border-box;
   display: inline-flex;
@@ -21,7 +21,7 @@
 }
 
 .md {
-  height: 36px;
+  height: var(--dsw-control-height);
 }
 
 /* Compact controls retain their dimensions across filled and outlined variants. */
@@ -40,6 +40,14 @@
 
 .primary:hover:not(:disabled) {
   background: var(--dsw-alias-button-primary-hover);
+}
+
+/* A disabled primary action turns neutral gray instead of a faded brand
+   fill, so it never reads as an available brand action in either theme. */
+.primary:disabled {
+  opacity: 1;
+  background: var(--dsw-alias-button-primary-disabled-fill);
+  color: var(--dsw-alias-button-primary-disabled-label);
 }
 
 .ghost:hover:not(:disabled) {

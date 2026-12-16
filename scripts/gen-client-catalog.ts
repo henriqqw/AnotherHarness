@@ -23,6 +23,7 @@ import {
   slotDeclarations,
   slotRegistrations,
   standardKitMembers,
+  typeMembers,
 } from './slot-walk.ts'
 import type { ScannedFile, SlotDeclaration, SlotRegistration, TypeDeclaration } from './slot-walk.ts'
 
@@ -280,7 +281,7 @@ function entryOf(
     scope: declaration.scope,
     summary: firstSentence(doc),
     doc,
-    registerOptions: REGISTER_OPTIONS[declaration.kind as (typeof KINDS)[number]],
+    registerOptions: [...REGISTER_OPTIONS[declaration.kind as (typeof KINDS)[number]], ...slotOptionDocs(declaration, types)],
     ownerProps: owner.declarations.map(type => truncate(type.text)),
     ownerPropsReferences: owner.references,
     standardProps: kits.get(declaration.scope) ?? [],
@@ -304,6 +305,22 @@ function entryOf(
     example: exampleOf(declaration),
     source: declaration.source,
   }
+}
+
+/**
+ * The register options a slot adds beside its cardinality's, read from its
+ * `options` member: a named declaration through the type index, or an inline
+ * literal. Each member's own JSDoc is the teaching text.
+ */
+function slotOptionDocs(declaration: SlotDeclaration, types: ReadonlyMap<string, TypeDeclaration>): OptionDoc[] {
+  if (declaration.optionsType === undefined) return []
+  const text = types.get(declaration.optionsType)?.text ?? declaration.optionsType
+  return typeMembers(text).map(member => ({
+    name: member.name,
+    requirement: member.optional ? 'optional' : 'required',
+    type: member.type,
+    doc: docProse(member.jsDoc),
+  }))
 }
 
 /**

@@ -62,6 +62,12 @@ Check this table before writing a control in a feature package. A plugin cannot 
 | `HoverCard` | Hover preview the pointer can rest on and select from; optional copy button. |
 | `ImageLightbox` | Shared image modal with focus restoration and Escape dismissal. |
 | `Toast` | Transient top-center banner held for the owner's `holdMs`. |
+| `SettingsPage`, `SettingsSection` | The layout of one Settings page: a sticky header with the title, a one-line description, and a top-right action, then content and an optional footer. The page never scrolls itself, so the Settings dialog keeps one scroll area. `SettingsSection` adds a section header. |
+| `SettingsCard`, `SettingsRow` | A card on a Settings page, with icon, title, description, one badge seat, and actions, and a labeled row with a control and an optional Reset. Titles wrap instead of truncating. `anchor` marks the element as `data-settings-row` for search and deep links. |
+| `EmptyState` | The centered message a page or list shows when it has nothing yet, with an optional action. |
+| `UnsavedChangesFooter` | The sticky Discard and Save footer of a multi-field or credential form. It appears only while there are unsaved changes and reports them through `onUnsavedChange`, which the Settings shell uses for its leave confirmation. |
+| `OverflowMenu` | The ⋯ menu of a card. An item with `confirm` opens a dialog before it is selected. |
+| `useDeferredRemoval`, `UndoToast`, `UNDO_HOLD_MS` | A removal held behind an undo toast. The item hides at once; Undo restores it without a write, and the write runs once when the eight-second window (a seven-second hold plus the fade) ends, the next removal starts, or the page unmounts. |
 | `SettingsForm`, `SettingsValueField`, `SettingsSecretField` | The frame and the controls of a plugin's settings page: the frame takes its copy as `labels`, saves only on its button, and discards on unmount; a value field shows staged text with the overridden badge and reset; a secret field starts blank, requests no saved-password autofill, and reports only whether a value is configured. |
 | `SettingsFormModel`, `settingsNumberField`, `settingsTextField` | The staged-edit model behind such a page over a settings scope: drafts are staged and written on save, a field is overridden by its presence in the user layer, and a save that did not land keeps its drafts. |
 | `JsonTree`, `JsonBlock` | Read-only JSON inspection. |
