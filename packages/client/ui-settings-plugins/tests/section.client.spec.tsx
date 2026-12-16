@@ -23,10 +23,10 @@ function renderSection(rows: readonly PluginsSettingsTabEntry[]) {
 }
 
 describe('PluginsSettingsSection', () => {
-  it('says so when no plugin contributed a tab', () => {
+  it('AC-7 says so through the shared EmptyState when no plugin contributed a tab', () => {
     renderSection([])
 
-    expect(screen.getByText(en.empty)).toBeTruthy()
+    expect(screen.getByText(en.empty).closest('[data-empty-state]')).not.toBeNull()
     expect(screen.queryByRole('tab')).toBeNull()
   })
 
@@ -52,10 +52,12 @@ describe('PluginsSettingsSection', () => {
     expect(screen.getByText('all').closest('[role="tabpanel"]')).toHaveProperty('hidden', true)
   })
 
-  it('leads with its own heading and intro', () => {
+  it('AC-7 lays the page out on SettingsPage with its title and one-line description', () => {
     renderSection([{ id: 'configurable', order: 0, label: 'Configurable' }])
 
-    expect(screen.getByRole('heading', { name: en.title })).toBeTruthy()
+    const page = screen.getByRole('region', { name: en.title })
+    expect(page.hasAttribute('data-settings-page')).toBe(true)
+    expect(screen.getByRole('heading', { name: en.title, level: 2 })).toBeTruthy()
     expect(screen.getByText(en.intro)).toBeTruthy()
   })
 

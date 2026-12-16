@@ -1,5 +1,7 @@
 /** Copy dictionaries for the plugin inventory Settings section. */
 
+import type { PluginCategory } from '@anotherharness/ah-package-manifest'
+
 /** Simplified Chinese dictionary and key source of truth. */
 export const zh = {
   tab: '插件列表',
@@ -42,6 +44,26 @@ export const zh = {
   active: '运行中',
   failed: '启动失败',
   unloading: '卸载中',
+  reasonFailed: '启动失败：{error}',
+  reasonFailedUnknown: '启动失败，详情见服务端日志。',
+  reasonCondition: '满足此条件时停用：',
+  reasonConditionGroup: '由所在分组的条件决定是否启用。',
+  reasonProfile: '已被配置文件关闭。',
+  stateFilter: '按状态筛选',
+  categoryFilter: '按类别筛选',
+  filterAll: '全部',
+  filterEnabled: '已启用',
+  filterDisabled: '已停用',
+  filterFailed: '失败',
+  filterAllCategories: '全部类别',
+  categoryModels: '模型',
+  categoryTools: '工具',
+  categoryContext: '上下文',
+  categorySessions: '会话',
+  categoryAgents: '智能体',
+  categoryInterface: '界面',
+  categoryIntegrations: '集成',
+  categoryOther: '其他',
 } satisfies Record<string, string>
 
 /** Plugin inventory locale key union. */
@@ -89,4 +111,39 @@ export const en = {
   active: 'Running',
   failed: 'Failed to start',
   unloading: 'Unloading',
+  reasonFailed: 'Failed to load: {error}',
+  reasonFailedUnknown: 'Failed to load; the Host log has the details.',
+  reasonCondition: 'Turned off while this condition holds:',
+  reasonConditionGroup: 'A condition on its group decides whether it runs.',
+  reasonProfile: 'Turned off by the profile.',
+  stateFilter: 'Filter by state',
+  categoryFilter: 'Filter by category',
+  filterAll: 'All',
+  filterEnabled: 'Enabled',
+  filterDisabled: 'Disabled',
+  filterFailed: 'Failed',
+  filterAllCategories: 'All categories',
+  categoryModels: 'Models',
+  categoryTools: 'Tools',
+  categoryContext: 'Context',
+  categorySessions: 'Sessions',
+  categoryAgents: 'Agents',
+  categoryInterface: 'Interface',
+  categoryIntegrations: 'Integrations',
+  categoryOther: 'Other',
 } satisfies Record<PluginInventoryLocaleKey, string>
+
+/** A category group on the page: a declared category or Other. */
+export type CategoryGroup = PluginCategory | 'other'
+
+/** Heading and chip key of each category group. */
+export const CATEGORY_KEYS = {
+  models: 'categoryModels',
+  tools: 'categoryTools',
+  context: 'categoryContext',
+  sessions: 'categorySessions',
+  agents: 'categoryAgents',
+  interface: 'categoryInterface',
+  integrations: 'categoryIntegrations',
+  other: 'categoryOther',
+} as const satisfies Record<CategoryGroup, PluginInventoryLocaleKey>

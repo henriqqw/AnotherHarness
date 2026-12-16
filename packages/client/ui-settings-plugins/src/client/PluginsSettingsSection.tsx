@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import type {
   HostObservable, InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime,
 } from '@anotherharness/ah-client-ui-slots'
+import { EmptyState, SettingsPage } from '@anotherharness/ah-client-ui-primitives'
 import type { PluginsSettingsLocaleKey } from './locales.ts'
 import css from './PluginsSettingsSection.module.css'
 
@@ -29,7 +30,10 @@ export type PluginsSettingsSectionProps =
   & PropsRenderSlots<'settings.plugins.tab'>
   & InjectFace<PluginsSettingsSectionInjected>
 
-/** Render one Plugins page whose contents arrive from feature-owned tabs; one contribution shows as the page itself. */
+/**
+ * Render the Built-in plugins page whose contents arrive from feature-owned
+ * tabs; one contribution shows as the page itself.
+ */
 export function PluginsSettingsSection({ t, renderSlot, useTabs }: PluginsSettingsSectionProps) {
   const tabsId = useId()
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
@@ -51,10 +55,8 @@ export function PluginsSettingsSection({ t, renderSlot, useTabs }: PluginsSettin
   }, [active])
 
   return (
-    <div className={css.section}>
-      <h2 className={css.heading}>{t('title')}</h2>
-      <p className={css.intro}>{t('intro')}</p>
-      {rows.length === 0 ? <p className={css.empty}>{t('empty')}</p> : single !== undefined ? (
+    <SettingsPage title={t('title')} description={t('intro')}>
+      {rows.length === 0 ? <EmptyState title={t('empty')} /> : single !== undefined ? (
         <div className={css.panel}>{renderSlot('settings.plugins.tab', {}, { only: single.id })}</div>
       ) : (
         <>
@@ -114,7 +116,7 @@ export function PluginsSettingsSection({ t, renderSlot, useTabs }: PluginsSettin
             })}
         </>
       )}
-    </div>
+    </SettingsPage>
   )
 }
 

@@ -95,133 +95,109 @@
   list-style: none;
 }
 
-/* Cards stretch to their grid row's height. The button fills a stretched card:
-   the title row and description stay at the top, in line with the other card's,
-   and the spare height sits above the entry id chip or at the bottom. */
-.card {
+/* A list item carries the row's identity; its SettingsCard is the material.
+   An expanded card's row partner keeps its own height instead of stretching
+   alongside the details. The selectors assume the two columns `.cards`
+   declares, where each row starts at an odd position. */
+.item {
   display: flex;
-  flex-direction: column;
   min-width: 0;
-  overflow: hidden;
-  border: 0.5px solid var(--dsw-alias-border-hair);
-  border-radius: var(--dsw-radius-md);
-  background: var(--dsw-alias-settings-card-fill);
 }
 
-.card[data-open='true'] {
-  border-color: var(--dsw-alias-border-hair-strong);
+.item > .card {
+  flex: 1;
 }
 
-/* The other card in an expanded card's row keeps its own height instead of
-   stretching alongside the details. The selectors assume the two columns
-   `.cards` declares, where each row starts at an odd position, and must change
-   with that count; in one column the matched card sits alone in its row. */
-.card:nth-child(odd)[data-open='true'] + .card,
-.card:nth-child(odd):has(+ .card[data-open='true']) {
+.item:nth-child(odd)[data-open='true'] + .item,
+.item:nth-child(odd):has(+ .item[data-open='true']) {
   align-self: start;
 }
 
-.cardContent {
-  box-sizing: border-box;
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 2px;
-  width: 100%;
-  min-height: 52px;
+.card.open {
+  border-color: var(--dsw-alias-border-hair-strong);
+}
+
+.card.failedCard {
+  border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 45%, transparent);
+}
+
+/* The card's disclosure: one control-height square, so the module name
+   beneath the title stays plain text. */
+.cardToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--dsw-control-height);
+  height: var(--dsw-control-height);
   border: 0;
-  padding: 12px 14px;
+  border-radius: var(--dsw-radius-md);
+  padding: 0;
   background: transparent;
   color: inherit;
-  font: inherit;
-  text-align: left;
   cursor: pointer;
 }
 
-.cardContent:hover,
-.card[data-open='true'] > .cardContent {
+.cardToggle:hover {
   background: var(--dsw-alias-interactive-bg-hover);
 }
 
-.cardContent:focus-visible {
+.cardToggle:focus-visible {
   outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
   outline-offset: -2px;
 }
 
-.cardMainRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-width: 0;
+.cardToggle[aria-expanded='true'] > .chevron {
+  transform: rotate(180deg);
 }
 
-.cardTitle,
-.cardIdentity {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.cardTitle {
-  flex: 1;
-  min-width: 0;
-  font-size: 14px;
+.cardDescription,
+.reason {
+  margin: 0;
+  color: var(--dsw-alias-settings-label-secondary);
+  font-size: var(--dsw-settings-description-size);
   line-height: 20px;
-  font-weight: 500;
+  overflow-wrap: anywhere;
 }
 
-/* Two lines at most while collapsed; the expanded card shows the full text. */
-.cardDescription {
-  display: -webkit-box;
-  overflow: hidden;
-  color: var(--dsw-alias-label-tertiary);
-  font-size: 12px;
-  line-height: 18px;
-  text-wrap: pretty;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+.reason[data-failed='true'] {
+  color: var(--dsw-alias-state-error-primary);
 }
 
-.card[data-open='true'] .cardDescription {
-  display: block;
-}
-
-/* The entry id is metadata, not prose: a code chip in the card's bottom-left
-   corner whose left edge lines up with the title. */
-.cardMeta {
-  display: flex;
-  margin-top: auto;
-  padding-top: 6px;
-}
-
-/* The Loader entry id keeps one size in the card chip and the row it expands into;
-   the collapsed chip stays on the quieter label tier, while the expanded row carries
-   the card's primary value. */
-.cardIdentity,
+.code,
 .entryValue {
   font-family: var(--ds-font-family-code);
   font-size: 12px;
   line-height: 18px;
 }
 
-.cardIdentity {
-  display: block;
-  box-sizing: border-box;
-  max-width: 100%;
-  border-radius: var(--dsw-radius-xs);
-  padding: 1px 6px;
-  background: var(--dsw-alias-bg-module-platform);
-  color: var(--dsw-alias-label-secondary);
+.code {
+  overflow-wrap: anywhere;
 }
 
-.cardTrailing {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
+.category {
+  display: flex;
+  flex-direction: column;
   gap: 8px;
-  color: var(--dsw-alias-label-tertiary);
+}
+
+.categoryTitle {
+  margin: 0;
+  color: var(--dsw-alias-settings-label-secondary);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 /* Accessible-name and layout wrapper: StateDot is aria-hidden and carries no
@@ -422,23 +398,14 @@
   gap: 4px 10px;
 }
 
-.card[data-failed='true'] {
-  border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 45%, transparent);
-}
-
 .chevron {
   flex: none;
   color: var(--dsw-alias-label-tertiary);
 }
 
-.card[data-open='true'] .chevron {
-  transform: rotate(180deg);
-}
-
 .cardDetails {
   border-top: 0.5px solid var(--dsw-alias-border-l2);
-  padding: 10px 14px 12px;
-  background: var(--dsw-alias-bg-module-platform);
+  padding-top: 10px;
 }
 
 .entryValue {
