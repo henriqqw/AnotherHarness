@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/user/guide/edit-code.md
 /edit-code:
-  en: e10bd181b7c800af
-  zh: 6bf7f162fdb0e238
+  en: da9dd850fefaf285
+  zh: 5e4a11dada88bafa
 /edit-code/open-and-edit-a-file:
-  en: f83010551c405a85
-  zh: 28497c830233d186
+  en: 495727eae83f6f1f
+  zh: 2b5d0901e6685086
 /edit-code/when-the-file-changes-on-disk:
   en: d5b9d60f17feb019
   zh: 123d7560420ad98f

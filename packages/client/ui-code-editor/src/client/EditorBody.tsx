@@ -1,10 +1,11 @@
 /**
- * The document-preview body that edits a file in place. It opens read-only,
- * like the code preview it replaces; Edit turns on input. The draft lives in
- * the plugin's draft store, so it survives tab switches and re-opens.
+ * The document-preview body that edits a file in place. It accepts input as
+ * soon as the file loads; Ctrl/Cmd+S anywhere in the body and the Save button
+ * write the draft. The draft lives in the plugin's draft store, so it survives
+ * tab switches and re-opens.
  */
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import type { ReactNode } from 'react'
+import type { KeyboardEvent, ReactNode } from 'react'
 import type { InjectFace, PropsLocale } from '@squidharness/squid-client-ui-slots'
 import type { DocumentPreviewProps } from '@squidharness/squid-client-ui-sidebar-documentpreview/client'
 import type {} from '@squidharness/squid-client-resources/client'
@@ -70,7 +71,6 @@ export function EditorBody({ resourceAddress, content, wrap, useResource, drafts
   const contentRef = useRef(content)
   contentRef.current = content
   const dirty = drafts.isDirty(resourceAddress)
-  const editing = draft?.editing ?? false
 
   // Read the file for every owner revision: first open, explicit reload, or a
   // disk change the owner picked up. A dirty draft survives the read.
@@ -184,7 +184,7 @@ export function EditorBody({ resourceAddress, content, wrap, useResource, drafts
       parent: host,
       text: initial.text,
       language,
-      readOnly: !initial.editing,
+      readOnly: false,
       wrap,
       onChange: (text) => { drafts.edit(resourceAddress, text) },
       onSave: () => { void saveRef.current() },
@@ -210,14 +210,16 @@ export function EditorBody({ resourceAddress, content, wrap, useResource, drafts
 
   const text = draft?.text
   useEffect(() => { if (text !== undefined) editorRef.current?.setText(text) }, [text])
-  useEffect(() => { editorRef.current?.setReadOnly(!editing) }, [editing])
   useEffect(() => { editorRef.current?.setWrap(wrap) }, [wrap])
   useEffect(() => { void editorRef.current?.setLanguage(language) }, [language])
   useEffect(() => { editorRef.current?.setWhitespace(whitespace) }, [whitespace])
 
-  const startEditing = (): void => {
-    drafts.setEditing(resourceAddress, true)
-    window.setTimeout(() => editorRef.current?.focus(), 0)
+  // Ctrl/Cmd+S from the toolbar, status bar, or banner; CodeMirror handles its own focus.
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
+    if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 's') return
+    event.preventDefault()
+    if (event.altKey) void saveAllRef.current()
+    else void saveRef.current()
   }
   const reloadFromDisk = (): void => {
     drafts.discard(resourceAddress)
@@ -249,19 +251,13 @@ export function EditorBody({ resourceAddress, content, wrap, useResource, drafts
 
   const indent = cursor?.indent ?? detectIndent(draft.text)
   return (
-    <div className={css.root} data-code-editor data-editing={editing} data-dirty={dirty}>
+    <div className={css.root} data-code-editor data-dirty={dirty} onKeyDown={onKeyDown}>
       <div className={css.toolbar}>
-        {editing
-          ? <>
-            <button type="button" className={css.primary} disabled={!dirty || draft.saving} onClick={() => { void save() }}
-              title={t('save.shortcut')}>
-              {draft.saving ? t('saving') : t('save')}
-            </button>
-            {dirty && <button type="button" className={css.button} onClick={reloadFromDisk}>{t('discard')}</button>}
-            <button type="button" className={css.button} disabled={dirty}
-              onClick={() => { drafts.setEditing(resourceAddress, false) }}>{t('done')}</button>
-          </>
-          : <button type="button" className={css.primary} onClick={startEditing}>{t('edit')}</button>}
+        <button type="button" className={css.primary} disabled={!dirty || draft.saving} onClick={() => { void save() }}
+          title={t('save.shortcut')}>
+          {draft.saving ? t('saving') : t('save')}
+        </button>
+        {dirty && <button type="button" className={css.button} onClick={reloadFromDisk}>{t('discard')}</button>}
         <span className={css.state} aria-live="polite">
           {dirty && <><span className={css.dot} aria-hidden />{t('unsaved')}</>}
           {savedFlash !== undefined && !dirty && savedFlash}

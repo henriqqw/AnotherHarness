@@ -30,7 +30,7 @@ The Web UI shows workspace files read-only: the workspace-files service exposes 
 
 ## User-visible behavior
 
-- **Open** — a source or text file opens in the editor, read-only until **Edit**; the previous read-only preview stays in the viewer menu as **Code**, and files with a rendered view keep it as the default; **Open in editor** (or double-click in the Files tree) opens the full-screen editor area, which holds one tab per open file.
+- **Open** — every readable text file opens in the editor and accepts input at once, with no Edit step; Markdown, HTML, CSV, and TSV open in the editor too and keep their rendered view in the viewer menu, images and notebooks keep their visual view as the default and offer the editor beside it, and files no suffix claims open in the editor as the text fallback; the previous read-only preview stays in the viewer menu as **Code**; **Open in editor** (or double-click in the Files tree) opens the full-screen editor area, which holds one tab per open file.
 - **Editing** — syntax highlighting for the common languages (TypeScript/JavaScript/JSX, Python, JSON, CSS, HTML, Markdown, YAML, Rust, Go, Java, C/C++, SQL, PHP, XML, shell, Dockerfile, TOML), line numbers, active-line and matching-bracket highlight, auto-closing brackets and quotes, smart indentation, indentation guides, code folding, word wrap toggle, whitespace rendering toggle, and a minimap.
 - **VS Code keys** — multiple cursors (Alt+Click, Ctrl/Cmd+D, Ctrl/Cmd+Alt+Up/Down), column selection (Shift+Alt+drag), move and copy lines (Alt/Shift+Alt+Up/Down), toggle comment (Ctrl/Cmd+/), indent and outdent, go to line (Ctrl+G), search (Ctrl/Cmd+F) and replace (Ctrl/Cmd+H) with case, whole-word, and regex options, select all occurrences (Ctrl/Cmd+Shift+L).
 - **Autocomplete** — suggestions from words in open files, the language's keywords, and built-in snippets; Tab or Enter accepts, Escape dismisses.
@@ -56,6 +56,7 @@ The Web UI shows workspace files read-only: the workspace-files service exposes 
 - **AC-11** — Given the Files tree, when the user creates, renames, or deletes a file or folder, then the workspace reflects it, open tabs follow renames, and deletions ask for confirmation first.
 - **AC-12** — Given a configured language server, when the user hovers a symbol, presses F12, or presses Shift+F12, then hover text, the definition, or the references appear; without one, these actions are absent.
 - **AC-13** — Given typing in the editor, when completions are available, then suggestions from file words, keywords, and snippets appear and Tab or Enter accepts one.
+- **AC-14** — Given any readable text file, including Markdown, CSV, and a file without a known suffix, when it opens, then the editor is the default viewer, accepts input with no Edit button, and Ctrl/Cmd+S from anywhere in the editor body or the Save button writes it; images and notebooks keep their visual view as the default with the editor in the viewer menu.
 
 ## Contracts
 
@@ -84,7 +85,7 @@ The Web UI shows workspace files read-only: the workspace-files service exposes 
 - New dependencies → CodeMirror 6 and the minimap are MIT-licensed, loaded lazily, recorded in third-party notices, and isolated behind `FileEditor`.
 - Lost edits → version-guarded saves, drafts that survive conflicts and disk changes, close confirmation, and recoverable drafts after rename or delete.
 - Destructive file operations → containment, version guards, confirmation naming the item, and no recursive delete without an explicit flag.
-- Bundle size → the editor chunk loads on first Edit; read-only previews keep Shiki.
+- Bundle size → the editor chunk loads when the first text file opens; read-only previews keep Shiki.
 - Key conflicts with the app's shortcuts → editor bindings apply only while the editor has focus, through the existing shortcut regions.
 
 ## Rollout
@@ -118,3 +119,4 @@ Ships in the `web-app` composition with no flag; language intelligence activates
 | AC-11 | file-operations.spec.ts, ui-sidebar-files/tests/file-actions.client.spec.tsx, flows.client.spec.ts, apply.client.spec.tsx | ☑ |
 | AC-12 | api/workspace-files/tests/navigate.spec.ts, flows.client.spec.ts; no language server in the default web app, so not checked in a browser | ☐ |
 | AC-13 | CodeMirror word completion composition; manual browser check pending | ☐ |
+| AC-14 | ui-code-editor/tests/apply.client.spec.tsx, ui-sidebar-documentpreview/tests/document-registry.client.spec.ts, apps/web/tests/document-preview.e2e.ts | ☑ |

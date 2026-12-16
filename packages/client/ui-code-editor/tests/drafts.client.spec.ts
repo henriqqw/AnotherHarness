@@ -46,11 +46,10 @@ describe('DraftStore', () => {
   it('AC-4: a reload while dirty keeps the draft and marks the conflict', () => {
     const drafts = new DraftStore()
     drafts.loaded(A, text('one'), 'v1')
-    drafts.setEditing(A, true)
     drafts.edit(A, 'mine')
     expect(drafts.loaded(A, text('agent'), 'v1').text).toBe('mine')
     drafts.loaded(A, text('agent'), 'v2')
-    expect(drafts.get(A)).toMatchObject({ text: 'mine', baseText: 'one', conflict: { version: 'v2' }, editing: true })
+    expect(drafts.get(A)).toMatchObject({ text: 'mine', baseText: 'one', conflict: { version: 'v2' } })
   })
 
   it('AC-2 and AC-3: a stale save conflicts; discard drops the draft; failures show and clear', () => {
@@ -73,7 +72,6 @@ describe('DraftStore', () => {
     drafts.setLineEnding(A, 'LF')
     drafts.setLineEnding(A, 'CRLF')
     expect(isDirty(drafts.get(A))).toBe(true)
-    drafts.setEditing(A, false)
     const B = `${A}.bak`
     drafts.rename(A, B)
     drafts.rename(A, B)
@@ -89,7 +87,6 @@ describe('DraftStore', () => {
     const listener = vi.fn()
     drafts.subscribe(listener)
     drafts.edit(A, 'x')
-    drafts.setEditing(A, true)
     drafts.setLineEnding(A, 'CRLF')
     drafts.saving(A)
     drafts.saved(A, 'x', 'v')

@@ -1,12 +1,12 @@
 /**
  * Browser half: register the code editor as a document preview renderer.
  *
- * Source and text files open in the editor by default (the `extension` band
- * outranks the read-only code preview, which stays in the viewer menu as
- * **Code**). Files with a rendered view, such as Markdown, HTML, or CSV, keep
- * that view as the default and offer the editor beside it. The editor starts
- * read-only until the user presses Edit. Every import from another client
- * plugin is a type.
+ * Every readable text file opens in the editor by default and accepts input
+ * at once: the `extension` band outranks the read-only code preview and the
+ * rendered views (Markdown, HTML, CSV, TSV), which stay in the viewer menu.
+ * Images and notebooks keep their visual view and offer the editor beside
+ * it. Files no suffix claims, such as `Makefile` or `LICENSE`, open in it as
+ * the text fallback. Every import from another client plugin is a type.
  *
  * The right sidebar's own tabs, splits, and fullscreen mode are the editor
  * area: each open file is a tab. Closing a tab with unsaved changes asks
@@ -49,18 +49,19 @@ export type { MoveEffects, OpenTab } from './follow-moves.ts'
 export type { EditorLanguage } from './languages.ts'
 export type { EditableText, LineEnding } from './text-codec.ts'
 
-/** Identity of the default editor renderer for source and text files. */
+/** Identity of the editor renderer, the default for every text file. */
 export const CODE_EDITOR_ID = '@squidharness/squid-client-ui-code-editor'
-/** Identity of the editor offered beside a rendered view. */
-export const CODE_EDITOR_ALT_ID = '@squidharness/squid-client-ui-code-editor/alternative'
 
-/** Suffixes whose rendered view stays the default; the editor is offered beside it. */
-export const RENDERED_SUFFIXES: readonly string[] = ['md', 'markdown', 'mdx', 'html', 'htm', 'xhtml', 'csv', 'ipynb', 'svg']
+/** Text suffixes with a rendered view; the editor outranks it, and the rendered view stays in the viewer menu. */
+export const RENDERED_SUFFIXES: readonly string[] = ['md', 'markdown', 'mdx', 'html', 'htm', 'xhtml', 'csv', 'tsv']
 
-/** Suffixes that open in the editor by default. */
+/** Visual formats whose image or notebook view stays the default; the editor reaches them as the text fallback. */
+export const VISUAL_SUFFIXES: readonly string[] = ['svg', 'ipynb']
+
+/** Suffixes that open in the editor by default; other text files reach it as the text fallback. */
 export const EDITOR_SUFFIXES: readonly string[] = [...new Set([
-  ...CODE_HIGHLIGHT_EXTENSIONS.filter(suffix => !RENDERED_SUFFIXES.includes(suffix)),
-  'txt', 'text', 'gitignore', 'dockerignore', 'editorconfig', 'npmrc', 'nvmrc', 'lock',
+  ...CODE_HIGHLIGHT_EXTENSIONS.filter(suffix => !VISUAL_SUFFIXES.includes(suffix)), ...RENDERED_SUFFIXES,
+  'txt', 'text', 'log', 'env', 'gitignore', 'gitattributes', 'dockerignore', 'editorconfig', 'npmrc', 'nvmrc', 'lock',
 ])]
 
 /** The right-sidebar tab kind that file previews open as. */
@@ -79,12 +80,9 @@ export function apply(ctx: ClientContext): void {
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'ui-code-editor: dictionaries')
   const t = ctx.locale.bind(NS)
   ctx.effect(() => ctx.documentPreviews.register({
-    id: CODE_EDITOR_ID, extensions: EDITOR_SUFFIXES, priority: 'extension', title: () => t('title'), loading: 'renderer', wrap: true,
-  }), 'ui-code-editor: source files')
-  // Same band as the rendered viewers and registered after them: they stay the default.
-  ctx.effect(() => ctx.documentPreviews.register({
-    id: CODE_EDITOR_ALT_ID, extensions: RENDERED_SUFFIXES, priority: 'builtin', title: () => t('title'), loading: 'renderer', wrap: true,
-  }), 'ui-code-editor: rendered files')
+    id: CODE_EDITOR_ID, extensions: EDITOR_SUFFIXES, priority: 'extension', textFallback: true,
+    title: () => t('title'), loading: 'renderer', wrap: true,
+  }), 'ui-code-editor: text files')
   const sidebar = ctx.sidebarRight
   const close = (sessionId: string, tabId: string): void => { sidebar.closeIn(sessionId as SessionId, tabId as TabId) }
   const flow = createCloseFlow(drafts, files, close)
@@ -105,11 +103,9 @@ export function apply(ctx: ClientContext): void {
     sidebar.openResource(target.address)
   }
   const inject = (): EditorBodyInjected => ({ drafts, files, openAt })
-  for (const key of [CODE_EDITOR_ID, CODE_EDITOR_ALT_ID]) {
-    ctx.effect(() => ctx.slots.inject('sidebar.right.tab.document', () => ctx.slots.register(
-      { name: 'sidebar.right.tab.document', key, locale: NS, inject }, LazyEditorBody,
-    )), `ui-code-editor: body ${key}`)
-  }
+  ctx.effect(() => ctx.slots.inject('sidebar.right.tab.document', () => ctx.slots.register(
+    { name: 'sidebar.right.tab.document', key: CODE_EDITOR_ID, locale: NS, inject }, LazyEditorBody,
+  )), 'ui-code-editor: body')
   // Leaving the page with unsaved drafts asks first, like VS Code.
   // Browsers show their own wording; preventDefault alone asks for confirmation.
   const beforeUnload = (event: BeforeUnloadEvent): void => {

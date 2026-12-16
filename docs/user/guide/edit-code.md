@@ -2,11 +2,11 @@
 
 English | [中文](edit-code.zh.md)
 
-Workspace files open in the right sidebar. Source files open in a code editor, read-only until you choose **Edit**.
+Workspace files open in the right sidebar. Every text file opens in a code editor that accepts input at once.
 
 ## Open and edit a file
 
-Open a file from the Files panel or from a link in the conversation. Choose **Edit** to type, then **Save** or Ctrl/Cmd+S. A dot marks unsaved changes; **Discard changes** goes back to the file on disk. Files with a rendered view, such as Markdown, HTML, or CSV, open rendered; pick **Editor** from the viewer menu to edit them. The viewer menu also offers **Code**, the read-only preview, which handles files above the 1 MiB editing limit.
+Open a file from the Files panel or from a link in the conversation, type, then choose **Save** or press Ctrl/Cmd+S anywhere in the editor. A dot marks unsaved changes; **Discard changes** goes back to the file on disk. Markdown, HTML, CSV, TSV, and files without a known suffix, such as `Makefile` or `LICENSE`, open in the editor too; pick **Markdown**, **HTML**, or **Spreadsheet** from the viewer menu to see the rendered view. Images and notebooks open in their visual view and offer **Editor** in the viewer menu. The viewer menu also offers **Code**, the read-only preview, which handles files above the 1 MiB editing limit.
 
 The editor uses VS Code key bindings: Alt+Click and Ctrl/Cmd+D for more cursors, Alt+Up/Down to move lines, Ctrl/Cmd+/ to comment, Ctrl/Cmd+F and Ctrl/Cmd+H to search and replace, and Ctrl+G to go to a line. Suggestions come from words in the file. The status bar shows the cursor position and lets you change the language, indentation, and line endings.
 

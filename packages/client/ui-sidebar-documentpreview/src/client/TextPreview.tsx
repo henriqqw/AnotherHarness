@@ -25,7 +25,7 @@ import { LoadingIndicator } from './LoadingIndicator.tsx'
 import { hostFileOf } from './rpc.ts'
 import type { TextStore } from './store.ts'
 import type { DocumentContent } from './document/contract.ts'
-import { binaryDocumentPath, matchingDocumentPreviews } from './document/registry.ts'
+import { documentPreviewChoices } from './document/registry.ts'
 import type { DocumentPreviewDefinition } from './document/registry.ts'
 import { unviewableBinaryPath } from './document/unviewable.ts'
 import { PLAIN_BODY_ID } from './text/index.ts'
@@ -66,13 +66,10 @@ export function TextPreview({
   const state = useStore(s => s.byTab[tab.id])
   const definitions = useDocumentPreviews(value => value)
   const unviewable = useMemo(() => unviewableBinaryPath(file.path), [file.path])
-  const candidates = useMemo(() => {
-    const matched = matchingDocumentPreviews(definitions, file.path)
-    if (matched.length > 0 && binaryDocumentPath(definitions, file.path)) return matched
-    if (matched.length === 0 && unviewable) return matched
-    const fallback = definitions.find(definition => definition.id === PLAIN_BODY_ID)
-    return fallback === undefined ? matched : [...matched, fallback]
-  }, [definitions, file.path, unviewable])
+  const candidates = useMemo(
+    () => documentPreviewChoices(definitions, file.path, PLAIN_BODY_ID, unviewable),
+    [definitions, file.path, unviewable],
+  )
   const selected = candidates.find(candidate => candidate.id === state?.rendererId) ?? candidates[0]
   const mode = selected?.loading
   const contentRendererId = mode === 'renderer' ? selected?.id : undefined

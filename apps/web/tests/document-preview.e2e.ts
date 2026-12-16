@@ -743,6 +743,11 @@ else process.exit(1);
     const openFile = openPreviewFile.bind(undefined, column, filesTab, preview)
     const viewer = preview.locator('[data-document-viewer-menu]')
     const body = preview.locator('[data-textpreview-body]')
+    const chooseViewer = async (label: string): Promise<void> => {
+      await viewer.click()
+      await page.getByRole('menuitem', { name: label, exact: true }).click()
+      await expect.poll(() => viewer.innerText()).toBe(label)
+    }
     const sections = ['# Document preview']
     sections.push([
       '## Sidebar tabs', '',
@@ -753,7 +758,9 @@ else process.exit(1);
     ].join('\n'))
 
     await openFile('smoke.md')
-    await expect.poll(() => viewer.innerText()).toBe('Markdown')
+    // Text files open in the editor; the rendered view stays in the viewer menu.
+    await expect.poll(() => viewer.innerText()).toBe('Editor')
+    await chooseViewer('Markdown')
     await preview.getByRole('heading', { name: 'Markdown smoke', exact: true }).waitFor({ timeout: 15_000 })
     await preview.getByText('Rendered from the workspace.', { exact: true }).waitFor({ state: 'visible' })
     const heading = await preview.getByRole('heading', { name: 'Markdown smoke', exact: true }).innerText()
@@ -813,6 +820,7 @@ else process.exit(1);
     ].join('\n'))
 
     await openFile('hostile.html')
+    await chooseViewer('HTML')
     const hostileFrame = page.frameLocator('[data-html-preview]')
     await hostileFrame.getByRole('heading', { name: 'Static adversarial preview' }).waitFor()
     expect(await hostileFrame.locator('html').getAttribute('class')).toBe('dark')
@@ -832,7 +840,7 @@ else process.exit(1);
     await hostileFrame.getByRole('heading', { name: 'Static adversarial preview' }).waitFor()
 
     await openFile('smoke.html')
-    await expect.poll(() => viewer.innerText()).toBe('HTML')
+    await chooseViewer('HTML')
     const iframe = preview.locator('[data-html-preview]')
     await iframe.waitFor({ timeout: 15_000 })
     expect(await iframe.getAttribute('sandbox')).toBe('')
@@ -1378,7 +1386,8 @@ else process.exit(1);
 
     for (const extension of ['csv', 'tsv']) {
       await openFile(`table.${extension}`)
-      await expect.poll(() => viewer.innerText()).toBe('Spreadsheet')
+      await expect.poll(() => viewer.innerText()).toBe('Editor')
+      await chooseViewer('Spreadsheet')
       await excel.getByText(extension.toUpperCase(), { exact: true }).waitFor()
       await excel.locator('.fortune-sheet-overlay').click({ position: { x: 70, y: 30 } })
       await expect.poll(() => excel.locator('.fortune-fx-input').innerText()).toBe('00123')
@@ -1404,20 +1413,21 @@ else process.exit(1);
       await successShot(page, `excel-${extension}`)
     }
     sections.push(['## Delimited spreadsheets', '',
-      '- CSV and TSV default to Spreadsheet; Plain text remains selectable',
+      '- CSV and TSV open in the Editor; Spreadsheet and Plain text remain selectable',
       '- Copied ID: 00123; copied literal formula: =SUM(1,2)',
       '- Plain-text round trip retains complete source lines',
       '- Reload replaces parsed cells: 00123 -> 00999',
     ].join('\n'))
 
     await openFile('notes.unknown')
+    // The editor is the text fallback; Plain text stays in the viewer menu.
+    await expect.poll(() => viewer.innerText()).toBe('Editor')
+    await chooseViewer('Plain text')
     const plainLines = preview.locator('[data-textpreview-line]')
     await expect.poll(() => plainLines.count()).toBe(2)
-    // Plain text is the only candidate, so no viewer menu renders.
-    expect(await viewer.count()).toBe(0)
     const fallback = (await plainLines.allTextContents()).map(line => line.trim())
     expect(fallback).toEqual(['UNKNOWN_SUFFIX', 'Plain fallback.'])
-    sections.push(['## Unknown suffix', '', `- Viewer menu hidden: ${String(await viewer.count() === 0)}`, `- Text: ${fallback.join(' | ')}`].join('\n'))
+    sections.push(['## Unknown suffix', '', '- Default viewer: Editor', `- Text: ${fallback.join(' | ')}`].join('\n'))
 
     await filesTab.click()
     await column.locator('[data-files-entry="file"]').getByRole('button', { name: 'clip.mp4', exact: true }).click()

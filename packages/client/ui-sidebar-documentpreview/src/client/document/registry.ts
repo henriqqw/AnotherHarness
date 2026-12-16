@@ -25,6 +25,34 @@ export interface DocumentPreviewDefinition {
   readonly loading: DocumentLoadMode
   /** Whether the implementation consumes the document's wrap preference. */
   readonly wrap?: boolean
+  /**
+   * Whether the implementation also opens readable text files that no suffix
+   * claims (such as `Makefile` or `LICENSE`), ahead of the plain-text body, and
+   * is offered for every text file another implementation matched.
+   */
+  readonly textFallback?: boolean
+}
+
+/**
+ * Viewer choices for one file: suffix matches first, then text fallbacks, then the plain body.
+ * @param definitions - registered implementations in registration order.
+ * @param path - decoded filename or file path.
+ * @param plainId - the plain-text body's implementation id.
+ * @param unviewable - whether the path is a known binary format no implementation may read as text.
+ * @returns implementations in automatic-selection order; empty when nothing can show the file.
+ */
+export function documentPreviewChoices(
+  definitions: readonly DocumentPreviewDefinition[],
+  path: string,
+  plainId: string,
+  unviewable: boolean,
+): readonly DocumentPreviewDefinition[] {
+  const matched = matchingDocumentPreviews(definitions, path)
+  if (matched.length > 0 && binaryDocumentPath(definitions, path)) return matched
+  if (matched.length === 0 && unviewable) return matched
+  const fallbacks = definitions.filter(definition => definition.textFallback === true && !matched.includes(definition))
+  const plain = definitions.find(definition => definition.id === plainId)
+  return [...matched, ...fallbacks, ...(plain === undefined ? [] : [plain])]
 }
 
 /**

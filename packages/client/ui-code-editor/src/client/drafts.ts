@@ -30,8 +30,6 @@ export interface FileDraft {
   readonly baseEol: LineEnding
   /** Whether the file carries a byte order mark. */
   readonly bom: boolean
-  /** Whether the user turned the read-only view into an editor. */
-  readonly editing: boolean
   /** Whether a save is in flight. */
   readonly saving: boolean
   /** Set when disk moved on while the draft was dirty, or a save was refused as stale. */
@@ -146,7 +144,7 @@ export class DraftStore {
     }
     return this.set({
       address, baseVersion: version, baseText: loaded.text, text: loaded.text, eol: loaded.eol, baseEol: loaded.eol, bom: loaded.bom,
-      editing: current?.editing ?? false, saving: false, conflict: undefined, error: undefined,
+      saving: false, conflict: undefined, error: undefined,
     })
   }
 
@@ -174,16 +172,6 @@ export class DraftStore {
     const current = this.drafts.get(address)
     if (current === undefined || current.text === text) return
     this.set({ ...current, text, error: undefined })
-  }
-
-  /**
-   * Turn input on or off.
-   * @param address - file address.
-   * @param editing - whether the editor accepts input.
-   */
-  setEditing(address: string, editing: boolean): void {
-    const current = this.drafts.get(address)
-    if (current !== undefined && current.editing !== editing) this.set({ ...current, editing })
   }
 
   /**

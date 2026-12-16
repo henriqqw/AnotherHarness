@@ -15,8 +15,6 @@ declare module '@squidharness/squid-client-ui-slots' {
 export const zh = {
   title: '编辑器',
   loading: '正在打开文件…',
-  edit: '编辑',
-  done: '完成编辑',
   save: '保存',
   saving: '正在保存…',
   saved: '已保存',
@@ -73,8 +71,6 @@ export const zh = {
 export const en = {
   title: 'Editor',
   loading: 'Opening file…',
-  edit: 'Edit',
-  done: 'Done editing',
   save: 'Save',
   saving: 'Saving…',
   saved: 'Saved',

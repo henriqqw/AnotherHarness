@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { binaryDocumentPath, DocumentPreviewRegistry } from '../src/client/document/registry.ts'
+import { binaryDocumentPath, documentPreviewChoices, DocumentPreviewRegistry } from '../src/client/document/registry.ts'
 import type { DocumentPreviewDefinition } from '../src/client/document/registry.ts'
 
 function definition(id: string, overrides: Partial<DocumentPreviewDefinition> = {}): DocumentPreviewDefinition {
@@ -88,5 +88,18 @@ describe('document preview implementations', () => {
     registry.register(replacement)
     disposeOld()
     expect(registry.candidates('notes.txt')).toEqual([replacement])
+  })
+
+  it('offers text fallbacks after suffix matches, ahead of the plain body, and never for binary files', () => {
+    const plain = definition('plain', { extensions: [], priority: 'builtin' })
+    const markdown = definition('markdown', { priority: 'builtin' })
+    const editor = definition('editor', { extensions: ['md', 'ts'], textFallback: true })
+    const image = definition('image', { extensions: ['png'], binaryExtensions: ['png'] })
+    const all = [plain, markdown, editor, image]
+    expect(documentPreviewChoices(all, '/work/notes.md', 'plain', false)).toEqual([editor, markdown, plain])
+    expect(documentPreviewChoices(all, '/work/Makefile', 'plain', false)).toEqual([editor, plain])
+    expect(documentPreviewChoices(all, '/work/logo.png', 'plain', false)).toEqual([image])
+    expect(documentPreviewChoices(all, '/work/app.exe', 'plain', true)).toEqual([])
+    expect(documentPreviewChoices([markdown], '/work/LICENSE', 'plain', false)).toEqual([])
   })
 })

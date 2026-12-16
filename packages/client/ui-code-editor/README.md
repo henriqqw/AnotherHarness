@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Edit workspace files in the right Sidebar. Source files open in a CodeMirror 6 editor, read-only until **Edit**; saves are guarded by the version the editor loaded, so neither the user nor the agent overwrites the other's change unseen. The Sidebar's tabs and fullscreen mode are the editor area.
+Edit workspace files in the right Sidebar. Every text file opens in a CodeMirror 6 editor that accepts input at once, and Ctrl/Cmd+S anywhere in the body or **Save** writes it; saves are guarded by the version the editor loaded, so neither the user nor the agent overwrites the other's change unseen. The Sidebar's tabs and fullscreen mode are the editor area.
 
 ## Table of Contents
 
@@ -24,7 +24,7 @@ Edit workspace files in the right Sidebar. Source files open in a CodeMirror 6 e
 <a id="what-it-registers"></a>
 ## What it registers
 
-- **Two document renderers** on [`ctx.documentPreviews`](../ui-sidebar-documentpreview/README.md): `@squidharness/squid-client-ui-code-editor` in the `extension` band for source and text files, so it opens by default and the read-only code preview stays in the viewer menu as **Code**; and `…/alternative` in the `builtin` band for files with a rendered view (Markdown, HTML, CSV, notebooks, SVG), where the rendered view stays the default and **Editor** is offered beside it. Files above 1 MiB are refused with a pointer to **Code**. Both load the renderer lazily: CodeMirror and its grammars arrive in the `client.EditorBody.js` chunk on first open.
+- **One document renderer** on [`ctx.documentPreviews`](../ui-sidebar-documentpreview/README.md): `@squidharness/squid-client-ui-code-editor` in the `extension` band for source files and text files with a rendered view (`RENDERED_SUFFIXES`: Markdown, HTML, CSV, TSV), so it opens by default and the read-only code preview and rendered views stay in the viewer menu. It sets `textFallback`, so it also opens text files no suffix claims and is offered beside image and notebook views (`VISUAL_SUFFIXES`). Files above 1 MiB are refused with a pointer to **Code**. It loads lazily: CodeMirror and its grammars arrive in the `client.EditorBody.js` chunk on first open.
 - **A close guard** for the `text` tab kind through `ctx.sidebarRight.registerCloseGuard`: closing a tab whose file has unsaved changes keeps the tab and opens the Save / Don't save / Cancel dialog, registered in `shell.overlay` under `codeEditor.close-prompt`.
 - **A listener** for `workspace-file/moved`, emitted by [`ui-sidebar-files`](../ui-sidebar-files/README.md): drafts move to the new address and tabs reopen there after a rename; tabs close after a delete, asking first when they hold unsaved changes.
 - **A `beforeunload` guard** while any draft is unsaved.

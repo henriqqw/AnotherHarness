@@ -101,14 +101,14 @@
 
 ## Delimited spreadsheets
 
-- CSV and TSV default to Spreadsheet; Plain text remains selectable
+- CSV and TSV open in the Editor; Spreadsheet and Plain text remain selectable
 - Copied ID: 00123; copied literal formula: =SUM(1,2)
 - Plain-text round trip retains complete source lines
 - Reload replaces parsed cells: 00123 -> 00999
 
 ## Unknown suffix
 
-- Viewer menu hidden: true
+- Default viewer: Editor
 - Text: UNKNOWN_SUFFIX | Plain fallback.
 
 ## Unviewable binary
