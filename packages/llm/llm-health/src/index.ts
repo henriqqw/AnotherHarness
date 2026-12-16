@@ -60,7 +60,7 @@ interface SharedCheck {
  * @returns true when the entry carries `virtual: true`.
  */
 export function isVirtualRoute(info: LlmProviderInfo): boolean {
-  return 'virtual' in info && info.virtual === true
+  return info.virtual === true
 }
 
 function unknownProvider(provider: string): RemoteError<'provider-health/unknown-provider'> {

@@ -1,9 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { installModelSelection } from '@anotherharness/ah-agent'
-import type { Agent, ModelSelection, ModelSelectionRef } from '@anotherharness/ah-agent'
 import { SessionId } from '@anotherharness/ah-session'
 import { routeKey } from '../src/index.ts'
-import { eventTypes, harness, rateLimit, text, turn, type Harness } from './harness.ts'
+import { controllerSelection, eventTypes, harness, rateLimit, text, turn, type Harness } from './harness.ts'
 
 const NOW = 1_000_000
 
@@ -13,33 +11,6 @@ afterEach(async () => {
   await h?.dispose()
   h = undefined
 })
-
-/**
- * Install the Session-local selection the way the session controller does:
- * a pending pick wins, otherwise the last logged request header.
- * @param agent - the agent.
- * @returns the select command.
- */
-function controllerSelection(agent: Agent): (selection: ModelSelection) => void {
-  let picked: ModelSelection | undefined
-  const ref: ModelSelectionRef = {
-    get current(): ModelSelection | undefined {
-      if (picked !== undefined) return picked
-      const logged = agent.session.requestHeader()?.config
-      return logged === undefined ? undefined : { provider: logged.provider, model: logged.model }
-    },
-    set current(next: ModelSelection | undefined) {
-      picked = next
-    },
-    assembled: undefined,
-  }
-  installModelSelection(agent.ctx, ref)
-  return (selection) => {
-    // `model/selection` is declared by the session controller, outside this package's dependencies.
-    Reflect.apply(agent.session.append.bind(agent.session), undefined, ['model/selection', selection])
-    picked = selection
-  }
-}
 
 describe('explicit model selection', () => {
   it('AC-6 ends the episode, keeps cooldowns, and serves the selected model even while it cools', async () => {

@@ -45,6 +45,7 @@ kind: "package-reference"
 | 字段 | 默认值 | 含义 |
 |---|---|---|
 | `chain` | `[]` | 有序的 `{ provider, model, reasoningEffort? }` 路由；任意两项不能有相同的提供方和模型。 |
+| `combos` | `[]` | 命名的 `{ id, name, entries }` 路由顺序，作为虚拟 `combo` 路由的模型 `<id>` 选择；`id` 匹配 `^[a-z0-9][a-z0-9-]{0,63}$` 且唯一，`name` 不为空白，条目遵循 `chain` 规则，没有条目的组合是不提供选择的草稿。`chain` 和组合条目都不能指向提供方 `combo`。 |
 | `codes` | `RATE_LIMIT`、`QUOTA`、`ACCOUNT_QUOTA` | 触发回退的失败 code；非空且不重复。 |
 | `defaultCooldownMs` | `300000` | 提供方未给出延迟时失败路由的冷却时间；不超过 `maxCooldownMs`。 |
 | `maxCooldownMs` | `86400000` | 所有冷却时间的上限。 |
@@ -56,6 +57,8 @@ kind: "package-reference"
 ### 你可以观察到什么
 
 一次切换会追加 `phase: switched` 的 `llm/fallback`，记录失败的路由、新路由、保存的主模型、失败信息、失败路由的冷却结束时间，以及每个被跳过的链条目及其原因（`cooling`、`unroutable`、`context-window` 或 `image-input`）。loop 随后记录新路由的 `request/header` 和 `request/context`。之后某个轮次的第一步若发现主模型已冷却结束，会在其请求前写入 `phase: restored`。没有合格条目时，一个 `phase: exhausted` 事件列出所有条目，轮次以原始失败结束。`llmFallback` 投影提供当前路由、主模型以及主模型何时再次尝试。
+
+当 `combos` 非空时，插件注册虚拟 `combo` 路由（`LlmProviderInfo.virtual`），为每个有条目的组合列出一个模型；热更新会替换路由集合。组合会话的请求发往第一个未冷却且未被任何跳过原因排除的条目。服务条目变化时会在请求前追加 `phase: routed` 的 `llm/combo`；配置的失败会追加 `phase: switched` 并在下一个条目上重试同一步骤；没有合格条目时追加 `phase: exhausted`：在准备请求时轮次以 `COMBO_EXHAUSTED` 结束，失败之后则以原始失败结束。组合从不查询 `chain`，`returnToPrimary` 也不适用于组合。投影的 `combo` 视图给出组合、其服务条目，以及被跳过的冷却条目中最早的恢复时间。
 
 ### 失败与恢复
 
@@ -78,14 +81,15 @@ kind: "package-reference"
 | 文件 | 作用 |
 |---|---|
 | [`src/index.ts`](src/index.ts) | 函数插件：Config、切换决策和三个监听器 |
+| [`src/combo-route.ts`](src/combo-route.ts) | 虚拟 `combo` 路由适配器与组合查找 |
 | [`src/policy.ts`](src/policy.ts) | `fallbackCooldownUntil` 与精确路由标识 |
 | [`src/projection.ts`](src/projection.ts) | `llmFallback` 折叠及其客户端视图 |
 | [`src/types.ts`](src/types.ts) | 浏览器安全的 `llm/fallback` 负载与视图类型 |
-| [`src/brand.ts`](src/brand.ts) | `FallbackId` 品牌类型 |
+| [`src/brand.ts`](src/brand.ts) | `FallbackId` 与 `ComboId` 品牌类型 |
 
 ### 监听器位置
 
-`agent/request-error` 先委托下游，再遍历回退链。`agent/request` 和 `system-prompt/assemble` 是 Host 级的前置监听器，因此运行在 Agent 级模型选择之外并看到其结果；它们只改写指向保存的主模型、当前路由或在当前步骤中已失败路由的提议，其他插件选择的路由原样通过。恢复只在之后某轮次第一步组装提示词时决定一次，并由该步骤的第一个请求执行。
+`agent/request-error` 先委托下游，再遍历回退链。`agent/request` 和 `system-prompt/assemble` 是 Host 级的前置监听器，因此运行在 Agent 级模型选择之外并看到其结果；它们只改写指向保存的主模型、当前路由或在当前步骤中已失败路由的提议，其他插件选择的路由原样通过。恢复只在之后某轮次第一步组装提示词时决定一次，并由该步骤的第一个请求执行。对组合而言，三个监听器共用同一个解析函数：指向 `combo/<id>`、组合当前服务条目或本步骤已失败条目的提议都会经由组合路由，组装后的 `provider` 和 `model` 变量指向同一解析选出的条目。
 
 ### 冷却
 
@@ -99,6 +103,7 @@ kind: "package-reference"
 ## 进一步探索
 
 - [规范 llm/0002](../../../specs/llm/0002-user-configured-model-fallback.md)——验收标准与设计。
+- [规范 llm/0003](../../../specs/llm/0003-named-model-combos.md)——命名模型组合。
 - [用户配置的模型回退](../../../.agents/notes/implemented/feature/2026-12-14-user-configured-model-fallback.zh.md)——决策记录。
 - [有界 LLM 请求恢复](../../../.agents/notes/implemented/architecture/2026-06-21-bounded-llm-request-recovery.zh.md)——本包所扩展的同路由恢复。
 - [ah-llm-retry](../llm-retry/README.zh.md)——在回退之前运行的同路由重试执行器。

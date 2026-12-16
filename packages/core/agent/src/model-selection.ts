@@ -40,6 +40,16 @@ function sameRoute(left: ModelSelection, right: ModelSelection): boolean {
   return left.provider === right.provider && left.model === right.model
 }
 
+/**
+ * Whether the mounted LLM runtime marks a provider route virtual.
+ * @param ctx - context whose `llm` service, when mounted, lists the routes.
+ * @param provider - the selected provider route.
+ * @returns true only for a registered route marked `virtual`.
+ */
+function isVirtualRoute(ctx: Context, provider: string): boolean {
+  return ctx.get('llm')?.listProviders().some(info => info.id === provider && info.virtual === true) === true
+}
+
 function routeLabel(route: ModelSelection, other: ModelSelection): string {
   return route.provider === other.provider ? route.model : `${route.provider}/${route.model}`
 }
@@ -120,6 +130,8 @@ export function installModelSelection(agentCtx: Context, selection: ModelSelecti
       const selected = selection.assembled
       const previous = agent.session.requestHeader()?.config
       if (selected === undefined || previous === undefined || sameRoute(selected, previous)) return decision
+      // A virtual route forwards to concrete routes, so no header ever names it.
+      if (isVirtualRoute(agentCtx, selected.provider)) return decision
       return { ...decision, messages: [...decision.messages, modelSwitchNotice(previous, selected)] }
     },
     { prepend: true },

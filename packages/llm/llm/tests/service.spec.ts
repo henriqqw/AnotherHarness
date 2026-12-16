@@ -709,6 +709,22 @@ describe('LlmRuntime', () => {
     await expect(ctx.llm.resolveModelInfo('missing', 'm')).rejects.toMatchObject({ code: 'NO_ADAPTER' })
   })
 
+  it('keeps the virtual marker of a forwarding route, including across a route replacement', async () => {
+    const ctx = new Context()
+    await ctx.plugin(LlmRuntime)
+    const forwarding = ctx.llm.registerAdapter(['combo'], new CatalogAdapter({ id: 'combo', name: 'Combos', virtual: true }, []))
+    ctx.llm.registerAdapter(['plain'], new ScriptedAdapter(SCRIPT))
+
+    expect(ctx.llm.listProviders()).toEqual([
+      { id: 'combo', name: 'Combos', virtual: true },
+      { id: 'plain', name: 'plain' },
+    ])
+    forwarding.replace(['combo'])
+    expect(ctx.llm.listProviders()).toContainEqual({ id: 'combo', name: 'Combos', virtual: true })
+    expect(ctx.llm.listProviders().find(provider => provider.id === 'plain')).not.toHaveProperty('virtual')
+    await ctx.fiber.dispose()
+  })
+
   it.each([
     [{ provider: 1, id: 'model', name: 'Model' }, 'non-string provider'],
     [{ provider: 'other', id: 'model', name: 'Model' }, 'mismatched provider'],

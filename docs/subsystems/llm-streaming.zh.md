@@ -471,6 +471,11 @@ interface LlmProviderInfo {
   id: string
   /** Human-readable provider name for selectors and diagnostics. */
   name: string
+  /**
+   * Present when the route serves no provider of its own and forwards each
+   * request to other registered routes, so no request header names it.
+   */
+  virtual?: true
 }
 ```
 

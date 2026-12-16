@@ -1,8 +1,10 @@
 import { Context } from '@anotherharness/cordis'
 import type { Fiber } from '@anotherharness/cordis'
-import LlmRuntime, { createUserMessage, LlmAdapter, LlmError, resolveRetryPolicy } from '@anotherharness/ah-llm'
+import LlmRuntime, { createUserMessage, LlmAdapter, LlmError, ReasoningEffortId, resolveRetryPolicy } from '@anotherharness/ah-llm'
 import type {
   GenerateOptions,
+  LlmModelInfo,
+  LlmModelReasoningInfo,
   LlmResolvedModelInfo,
   ResolvedRetryPolicy,
   RetryPolicyConfig,
@@ -13,12 +15,12 @@ import type { SessionEvent } from '@anotherharness/ah-session'
 import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
 import SystemPrompt from '@anotherharness/ah-system-prompt'
 import ToolRuntime from '@anotherharness/ah-tools'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
+import AgentRegistry, { installModelSelection } from '@anotherharness/ah-agent'
+import type { Agent, ModelSelection, ModelSelectionRef } from '@anotherharness/ah-agent'
 import AgentLoop from '@anotherharness/ah-agent-loop'
 import * as retry from '@anotherharness/ah-llm-retry'
 import * as fallback from '../src/index.ts'
-import type { LlmFallbackEventData } from '../src/types.ts'
+import type { LlmComboEventData, LlmFallbackEventData } from '../src/types.ts'
 
 /** One scripted response: a thrown failure or a stream. */
 export type ScriptEntry = Error | readonly StreamChunk[]
@@ -35,6 +37,8 @@ export interface SentRequest {
 export class ScriptedAdapter extends LlmAdapter {
   readonly requests: SentRequest[] = []
   readonly models = new Map<string, Partial<LlmResolvedModelInfo>>()
+  /** Advertised models per provider. */
+  readonly listed = new Map<string, LlmModelInfo[]>()
   policies: Record<string, ResolvedRetryPolicy | undefined> = {}
   /** Runs before each exact-model lookup. */
   onResolve: ((provider: string, model: string) => void) | undefined
@@ -45,6 +49,10 @@ export class ScriptedAdapter extends LlmAdapter {
 
   override providerRetryPolicy(provider: string): ResolvedRetryPolicy | undefined {
     return this.policies[provider]
+  }
+
+  override listModels(provider: string): Promise<readonly LlmModelInfo[]> {
+    return Promise.resolve(this.listed.get(provider) ?? [])
   }
 
   override resolveModel(provider: string, model: string): Promise<LlmResolvedModelInfo> {
@@ -79,6 +87,15 @@ export function text(text: string): StreamChunk[] {
     { type: 'block-end', index: 0, block: { type: 'text', text } },
     { type: 'finish', reason: { kind: 'stop' } },
   ]
+}
+
+/**
+ * Reasoning metadata offering the given efforts.
+ * @param ids - effort ids from least to greatest.
+ * @returns the metadata.
+ */
+export function efforts(...ids: string[]): LlmModelReasoningInfo {
+  return { efforts: ids.map(id => ({ id: ReasoningEffortId(id), name: id })) }
 }
 
 /**
@@ -197,6 +214,42 @@ export async function turn(agent: Agent, message: string): Promise<void> {
  */
 export function fallbackEvents(agent: Agent): LlmFallbackEventData[] {
   return events(agent).flatMap(event => event.type === 'llm/fallback' ? [event.data] : [])
+}
+
+/**
+ * The Session's `llm/combo` payloads in log order.
+ * @param agent - the agent.
+ * @returns the payloads.
+ */
+export function comboEvents(agent: Agent): LlmComboEventData[] {
+  return events(agent).flatMap(event => event.type === 'llm/combo' ? [event.data] : [])
+}
+
+/**
+ * Install the Session-local selection the way the session controller does:
+ * a pending pick wins, otherwise the last logged request header.
+ * @param agent - the agent.
+ * @returns the select command.
+ */
+export function controllerSelection(agent: Agent): (selection: ModelSelection) => void {
+  let picked: ModelSelection | undefined
+  const ref: ModelSelectionRef = {
+    get current(): ModelSelection | undefined {
+      if (picked !== undefined) return picked
+      const logged = agent.session.requestHeader()?.config
+      return logged === undefined ? undefined : { provider: logged.provider, model: logged.model }
+    },
+    set current(next: ModelSelection | undefined) {
+      picked = next
+    },
+    assembled: undefined,
+  }
+  installModelSelection(agent.ctx, ref)
+  return (selection) => {
+    // `model/selection` is declared by the session controller, outside this package's dependencies.
+    Reflect.apply(agent.session.append.bind(agent.session), undefined, ['model/selection', selection])
+    picked = selection
+  }
 }
 
 /**

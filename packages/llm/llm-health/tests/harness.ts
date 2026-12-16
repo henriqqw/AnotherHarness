@@ -22,6 +22,11 @@ export class ScriptedAdapter extends LlmAdapter {
     super()
   }
 
+  /** The `combo` route stands for a virtual route, which forwards to others. */
+  override providerInfo(provider: string): LlmProviderInfo {
+    return provider === 'combo' ? { id: provider, name: provider, virtual: true } : { id: provider, name: provider }
+  }
+
   override healthRequest(provider: string): Promise<LlmHealthRequest | undefined> {
     const scripted = this.health[provider]
     if (scripted === 'missing-credential') return Promise.reject(new LlmError('no key', 'MISSING_CREDENTIAL'))
@@ -107,13 +112,6 @@ export async function mount(
   await ctx.plugin(LlmRuntime)
   const routes = Object.keys(health)
   if (routes.length > 0) ctx.llm.registerAdapter(routes, new ScriptedAdapter(health, origins))
-  // The registry keeps only id and name until llm/0003 lands; the `combo` route
-  // stands for its virtual route, which forwards to others.
-  const listProviders = ctx.llm.listProviders.bind(ctx.llm)
-  vi.spyOn(ctx.llm, 'listProviders').mockImplementation(() => listProviders().map((info): LlmProviderInfo => {
-    const virtual = { ...info, virtual: true }
-    return info.id === 'combo' ? virtual : info
-  }))
   const fiber = await ctx.plugin(ProviderHealthService, config)
   return { ctx, fiber, service: ctx.providerHealth }
 }

@@ -16,7 +16,24 @@ import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
 import SystemPrompt from '@anotherharness/ah-system-prompt'
 import ToolRuntime from '@anotherharness/ah-tools'
 import * as fallback from '../src/index.ts'
-import { fallbackEvents, rateLimit, ScriptedAdapter, text, turn } from './harness.ts'
+import { comboEvents, fallbackEvents, rateLimit, ScriptedAdapter, text, turn } from './harness.ts'
+
+/** Routes a later prepended assemble listener observed, as session-reference records them. */
+const observedRoutes: { provider: string | undefined; model: string | undefined }[] = []
+
+/** Stand-in for session-reference, which the web-app patch mounts after the base row of llm-fallback. */
+const routeObserver = {
+  name: 'route-observer',
+  apply(ctx: Context): void {
+    ctx.on('system-prompt/assemble', async (_assembly, assembleContext, next) => {
+      const assembly = await next()
+      if (assembleContext.agent !== undefined) {
+        observedRoutes.push({ provider: assembly.variables.provider, model: assembly.variables.model })
+      }
+      return assembly
+    }, { prepend: true })
+  },
+}
 
 let root: string | undefined
 let context: Context | undefined
@@ -26,6 +43,7 @@ afterEach(async () => {
   context = undefined
   if (root !== undefined) await rm(root, { recursive: true, force: true })
   root = undefined
+  observedRoutes.length = 0
 })
 
 async function shippedRow(): Promise<Record<string, unknown>> {
@@ -55,6 +73,7 @@ async function load(lines: readonly string[]): Promise<Context> {
     ['@anotherharness/ah-agent', AgentRegistry],
     ['@anotherharness/ah-llm-fallback', fallback],
     ['@anotherharness/ah-agent-loop', AgentLoop],
+    ['route-observer', routeObserver],
   ])
   ctx.loader.internal = {
     version: 'v2',
@@ -124,5 +143,36 @@ describe('llm-fallback Loader composition', () => {
 
     expect(adapter.requests.map(request => request.provider)).toEqual(['p', 'f', 'f'])
     expect(adapter.requests[2]?.system).toContain('route=f/fm')
+  })
+
+  it('gives a later prepended observer such as session-reference a route that resolves to a combo entry', async () => {
+    const ctx = await load([
+      '- name: \'@anotherharness/ah-llm\'',
+      '- name: \'@anotherharness/ah-session\'',
+      '- name: \'@anotherharness/ah-session-projection\'',
+      '- name: \'@anotherharness/ah-system-prompt\'',
+      '- name: \'@anotherharness/ah-tools\'',
+      '- name: \'@anotherharness/ah-agent\'',
+      '- id: llm-fallback',
+      '  name: \'@anotherharness/ah-llm-fallback\'',
+      '  config:',
+      '    combos: [{ id: work, name: Work, entries: [{ provider: p, model: a }, { provider: f, model: b }] }]',
+      '- name: route-observer',
+      '- name: \'@anotherharness/ah-agent-loop\'',
+      '  config: { agents: [] }',
+    ])
+    const adapter = new ScriptedAdapter([text('on a')])
+    adapter.models.set('p/a', { context: { contextWindow: 32_000 } })
+    ctx.llm.registerAdapter(['p', 'f'], adapter)
+    const agent = await ctx.agentLoop.create(SessionId('loader-combo'), { provider: 'p', model: 'm' })
+    installModelSelection(agent.ctx, { current: { provider: 'combo', model: 'work' }, assembled: undefined })
+    await turn(agent, 'go')
+
+    expect(adapter.requests.map(request => `${request.provider}/${request.model}`)).toEqual(['p/a'])
+    expect(comboEvents(agent).map(event => event.phase)).toEqual(['routed'])
+    // The Loader runs the earlier prepended listener outermost, so the observer
+    // reads the selected combo; resolving it yields the first resolvable entry's capacity.
+    expect(observedRoutes.at(-1)).toEqual({ provider: 'combo', model: 'work' })
+    await expect(ctx.llm.resolveModelInfo('combo', 'work')).resolves.toMatchObject({ context: { contextWindow: 32_000 } })
   })
 })

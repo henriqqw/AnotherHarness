@@ -1,0 +1,20 @@
+# Named model combo `work`: the first entry fails with a configured limit code,
+# so llm-fallback logs `llm/combo` and the same step continues on the second
+# entry. The default model selects the combo instead of a concrete route.
+- id: llm-fallback
+  name: '@anotherharness/ah-llm-fallback'
+  config:
+    combos:
+      - id: work
+        name: Work
+        entries:
+          - provider: deepseek-official
+            model: deepseek-v4-flash
+          - provider: deepseek-official
+            model: deepseek-v4-pro
+
+- id: agent-default-model
+  name: '@anotherharness/ah-agent-default-model'
+  config:
+    provider: combo
+    model: work

@@ -10340,6 +10340,238 @@
       }
     },
     {
+      "key": "event:llm/combo",
+      "kind": "event",
+      "event": "llm/combo",
+      "surface": false,
+      "digest": "27cf8cb3042fb91ee0f090b777eba8c92d1206f6957311c5645fee0ab6c86403",
+      "schema": {
+        "root": 0,
+        "nodes": [
+          {
+            "kind": "object",
+            "properties": [
+              {
+                "name": "data",
+                "type": 1,
+                "optional": false
+              },
+              {
+                "name": "ignorable",
+                "type": 17,
+                "optional": true
+              },
+              {
+                "name": "seq",
+                "type": 3,
+                "optional": false
+              },
+              {
+                "name": "time",
+                "type": 3,
+                "optional": false
+              },
+              {
+                "name": "type",
+                "type": 18,
+                "optional": false
+              }
+            ],
+            "indices": []
+          },
+          {
+            "kind": "object",
+            "properties": [
+              {
+                "name": "comboId",
+                "type": 2,
+                "optional": false
+              },
+              {
+                "name": "cooldownUntil",
+                "type": 3,
+                "optional": true
+              },
+              {
+                "name": "failure",
+                "type": 4,
+                "optional": true
+              },
+              {
+                "name": "from",
+                "type": 5,
+                "optional": true
+              },
+              {
+                "name": "phase",
+                "type": 6,
+                "optional": false
+              },
+              {
+                "name": "skipped",
+                "type": 10,
+                "optional": false
+              },
+              {
+                "name": "step",
+                "type": 3,
+                "optional": false
+              },
+              {
+                "name": "to",
+                "type": 5,
+                "optional": true
+              },
+              {
+                "name": "turn",
+                "type": 3,
+                "optional": false
+              }
+            ],
+            "indices": []
+          },
+          {
+            "kind": "primitive",
+            "type": "string"
+          },
+          {
+            "kind": "primitive",
+            "type": "number"
+          },
+          {
+            "kind": "object",
+            "properties": [
+              {
+                "name": "code",
+                "type": 2,
+                "optional": false
+              },
+              {
+                "name": "message",
+                "type": 2,
+                "optional": false
+              },
+              {
+                "name": "offloadImages",
+                "type": 3,
+                "optional": true
+              },
+              {
+                "name": "providerRetryAfterMs",
+                "type": 3,
+                "optional": true
+              },
+              {
+                "name": "requestId",
+                "type": 2,
+                "optional": true
+              },
+              {
+                "name": "status",
+                "type": 3,
+                "optional": true
+              }
+            ],
+            "indices": []
+          },
+          {
+            "kind": "object",
+            "properties": [
+              {
+                "name": "model",
+                "type": 2,
+                "optional": false
+              },
+              {
+                "name": "provider",
+                "type": 2,
+                "optional": false
+              },
+              {
+                "name": "reasoningEffort",
+                "type": 2,
+                "optional": true
+              }
+            ],
+            "indices": []
+          },
+          {
+            "kind": "union",
+            "types": [
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "kind": "literal",
+            "value": "exhausted"
+          },
+          {
+            "kind": "literal",
+            "value": "routed"
+          },
+          {
+            "kind": "literal",
+            "value": "switched"
+          },
+          {
+            "kind": "array",
+            "element": 11
+          },
+          {
+            "kind": "object",
+            "properties": [
+              {
+                "name": "reason",
+                "type": 12,
+                "optional": false
+              },
+              {
+                "name": "route",
+                "type": 5,
+                "optional": false
+              }
+            ],
+            "indices": []
+          },
+          {
+            "kind": "union",
+            "types": [
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          {
+            "kind": "literal",
+            "value": "context-window"
+          },
+          {
+            "kind": "literal",
+            "value": "cooling"
+          },
+          {
+            "kind": "literal",
+            "value": "image-input"
+          },
+          {
+            "kind": "literal",
+            "value": "unroutable"
+          },
+          {
+            "kind": "literal",
+            "value": true
+          },
+          {
+            "kind": "literal",
+            "value": "llm/combo"
+          }
+        ]
+      }
+    },
+    {
       "key": "event:llm/fallback",
       "kind": "event",
       "event": "llm/fallback",
@@ -22523,7 +22755,7 @@
         "packages/llm/llm-fallback/src/types.ts#LlmFallbackEventData"
       ],
       "sources": [
-        "packages/llm/llm-fallback/src/types.ts:52"
+        "packages/llm/llm-fallback/src/types.ts:55"
       ]
     },
     {
@@ -22633,7 +22865,7 @@
         "packages/llm/llm/src/types.ts#ReplayEnvelope"
       ],
       "sources": [
-        "packages/llm/llm/src/types.ts:430"
+        "packages/llm/llm/src/types.ts:435"
       ]
     },
     {
@@ -22943,6 +23175,15 @@
       ]
     },
     {
+      "digest": "1d0c17cdecd21571d6063b8e51c7f90251e78b3b0a3c1476813f977c238ae76d",
+      "names": [
+        "packages/llm/llm-fallback/src/types.ts#LlmComboEventData"
+      ],
+      "sources": [
+        "packages/llm/llm-fallback/src/types.ts:86"
+      ]
+    },
+    {
       "digest": "1d5f04a03ea75fc8eeece544129eba0f49f0c82046e9c404461920390135c7b2",
       "names": [],
       "sources": []
@@ -23138,6 +23379,11 @@
       "sources": []
     },
     {
+      "digest": "27cf8cb3042fb91ee0f090b777eba8c92d1206f6957311c5645fee0ab6c86403",
+      "names": [],
+      "sources": []
+    },
+    {
       "digest": "287211846beea1eccb5f9acee00d20388a38fcb2e95858fa2332d6f58529379a",
       "names": [],
       "sources": [
@@ -23168,7 +23414,7 @@
       "digest": "2abb711460e6238d851c30f3e4bdd87a2aa1887ee70575b3d3b7b25610673095",
       "names": [],
       "sources": [
-        "packages/llm/llm/src/types.ts:455"
+        "packages/llm/llm/src/types.ts:460"
       ]
     },
     {
@@ -23423,7 +23669,7 @@
       "digest": "3bec87f9e6ab3da03346f49923d3c51621debc0159df68605e543c3b2a026f90",
       "names": [],
       "sources": [
-        "packages/llm/llm/src/types.ts:453"
+        "packages/llm/llm/src/types.ts:458"
       ]
     },
     {
@@ -23547,7 +23793,7 @@
         "packages/llm/llm-fallback/src/types.ts#FallbackPhase"
       ],
       "sources": [
-        "packages/llm/llm-fallback/src/types.ts:45"
+        "packages/llm/llm-fallback/src/types.ts:48"
       ]
     },
     {
@@ -23568,7 +23814,7 @@
         "packages/llm/llm/src/types.ts#StreamChunk"
       ],
       "sources": [
-        "packages/llm/llm/src/types.ts:452"
+        "packages/llm/llm/src/types.ts:457"
       ]
     },
     {
@@ -23664,6 +23910,7 @@
         "packages/goal/goal/src/types.ts#GoalId",
         "packages/interaction/commands/src/brand.ts#CommandId",
         "packages/interaction/user-approval/src/types.ts#ApprovalRequestId",
+        "packages/llm/llm-fallback/src/brand.ts#ComboId",
         "packages/llm/llm-fallback/src/brand.ts#FallbackId",
         "packages/llm/llm-limit-resume/src/brand.ts#LimitResumeId",
         "packages/llm/llm-retry/src/brand.ts#RetryId",
@@ -23691,6 +23938,7 @@
         "packages/goal/goal/src/types.ts:17",
         "packages/interaction/commands/src/brand.ts:31",
         "packages/interaction/user-approval/src/types.ts:17",
+        "packages/llm/llm-fallback/src/brand.ts:16",
         "packages/llm/llm-fallback/src/brand.ts:4",
         "packages/llm/llm-limit-resume/src/brand.ts:4",
         "packages/llm/llm-retry/src/brand.ts:4",
@@ -23833,6 +24081,11 @@
     },
     {
       "digest": "53cf1704ae0709c7678bcf070c83c619fc48ca1b5c173b74cfa8702f22a8e492",
+      "names": [],
+      "sources": []
+    },
+    {
+      "digest": "5406f9fe25b4de2471c3f800ca97557b9a848a8a325f95e4975fe2e24e72d359",
       "names": [],
       "sources": []
     },
@@ -24079,7 +24332,7 @@
         "packages/llm/llm/src/types.ts#ToolSchema"
       ],
       "sources": [
-        "packages/llm/llm/src/types.ts:473"
+        "packages/llm/llm/src/types.ts:478"
       ]
     },
     {
@@ -24591,7 +24844,7 @@
       "digest": "88a610b831be6d92612a464be5c7d0b88ec24d97bd299837bf74bf7672183c9a",
       "names": [],
       "sources": [
-        "packages/llm/llm/src/types.ts:456"
+        "packages/llm/llm/src/types.ts:461"
       ]
     },
     {
@@ -24712,7 +24965,7 @@
         "packages/llm/llm-fallback/src/types.ts#FallbackSkip"
       ],
       "sources": [
-        "packages/llm/llm-fallback/src/types.ts:39"
+        "packages/llm/llm-fallback/src/types.ts:42"
       ]
     },
     {
@@ -24776,7 +25029,7 @@
       "digest": "95080295115fbd83544520ba247b68a03790131f6a2eac323d388758cb542f65",
       "names": [],
       "sources": [
-        "packages/llm/llm/src/types.ts:454"
+        "packages/llm/llm/src/types.ts:459"
       ]
     },
     {
@@ -24969,7 +25222,7 @@
       "digest": "a2b49331716ba0a7078b026d145306a70eae64b7313c3e6204bd931e75ec3bb1",
       "names": [],
       "sources": [
-        "packages/llm/llm/src/types.ts:459"
+        "packages/llm/llm/src/types.ts:464"
       ]
     },
     {
@@ -25671,7 +25924,7 @@
       "digest": "d4b739491689cc6bb13d07ffac1a32239875abda364c0d5edd8f74faf5e9c00d",
       "names": [],
       "sources": [
-        "packages/llm/llm/src/types.ts:457"
+        "packages/llm/llm/src/types.ts:462"
       ]
     },
     {
@@ -25708,6 +25961,15 @@
       "digest": "d6e654b88b584fcdf290a56802b1730bc7b9847ae86baa4265ab7769eb48990c",
       "names": [],
       "sources": []
+    },
+    {
+      "digest": "d73528e7390e8c9d7e7d08d6dc51e12f565e0771f7bbb624668ac5b99f0e2172",
+      "names": [
+        "packages/llm/llm-fallback/src/types.ts#ComboPhase"
+      ],
+      "sources": [
+        "packages/llm/llm-fallback/src/types.ts:71"
+      ]
     },
     {
       "digest": "d85590a5675c6e2fd8164e5792a6cceac714605b8ac228adae5ee668facb1490",
@@ -26067,7 +26329,7 @@
       ],
       "sources": [
         "packages/api/session-controller/src/types.ts:100",
-        "packages/llm/llm-fallback/src/types.ts:29"
+        "packages/llm/llm-fallback/src/types.ts:32"
       ]
     },
     {
@@ -26094,10 +26356,15 @@
       ]
     },
     {
+      "digest": "f19e565cb82301ac2cc765be387dd3944230bca3af981dbbd4be8cca399b6c77",
+      "names": [],
+      "sources": []
+    },
+    {
       "digest": "f1a96afe7503ac1817de769cd0ba13d9b80111c7034c50106b3344ecc14cc515",
       "names": [],
       "sources": [
-        "packages/llm/llm/src/types.ts:458"
+        "packages/llm/llm/src/types.ts:463"
       ]
     },
     {
@@ -26125,7 +26392,7 @@
         "packages/llm/llm/src/types.ts#SystemPromptUpdate"
       ],
       "sources": [
-        "packages/llm/llm/src/types.ts:396"
+        "packages/llm/llm/src/types.ts:401"
       ]
     },
     {
@@ -26202,7 +26469,7 @@
         "packages/llm/llm-fallback/src/types.ts#FallbackSkipReason"
       ],
       "sources": [
-        "packages/llm/llm-fallback/src/types.ts:36"
+        "packages/llm/llm-fallback/src/types.ts:39"
       ]
     },
     {

@@ -38,7 +38,8 @@
     "@anotherharness/ah-session-projection": "workspace:*",
     "@anotherharness/ah-system-prompt": "workspace:*",
     "@anotherharness/ah-token-meter": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@anotherharness/cordis": "workspace:~",
+    "@anotherharness/cordis-plugin-loader": "workspace:~"
   },
   "dependencies": {
     "@anotherharness/schemastery": "workspace:~",
@@ -61,5 +62,10 @@
     "@anotherharness/cordis-plugin-include": "workspace:~",
     "@anotherharness/cordis-plugin-loader": "workspace:~",
     "js-yaml": "^4.3.2"
+  },
+  "peerDependenciesMeta": {
+    "@anotherharness/cordis-plugin-loader": {
+      "optional": true
+    }
   }
 }
