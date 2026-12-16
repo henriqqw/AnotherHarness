@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | draft |
+| Status | approved (owner, 2026-12-16) |
 | Area | session |
 | Owner | henriqqw |
 | Created | 2026-12-15 |
@@ -40,9 +40,13 @@ When the agent changes files, the user reviews the diff and then has to describe
 - A structured user content block `review-comment` in the Session log (new event payload, logged before the model sees it).
 - `ui-deliverables` ReviewTab gains a comment layer; the composer gains a "send review" entry.
 
+Implemented contract (2026-12-16): the review is sent as one ordinary text `user/message` through `session.prompt`, so no new event payload, content block or Session format change exists. The text lists each comment as `<path>:L<start>[-L<end>] (before|after)`, the quoted lines, the comment, and `[the diff changed since this comment]` for a stale anchor. The logged message is the exact model input, which AC-2 requires; a structured block would add a persistence type and SDK projections without changing what the model sees. The "send review" entry lives in the review tab (a pending-comments strip with "Send N comments" and Mod+Enter), not in the composer. Pending comments are kept in browser storage under `squid.review.comments.v1`; nothing leaves the machine until the user sends them.
+
 ## Design
 
 Comments are drafts in the browser until sent. Sending goes through the normal user-message path so the log stays the single source of what the model saw.
+
+Each review tab (one turn's changes) holds and sends its own comments. A comment is anchored to one side: deleted lines and the left split column are the turn-start side (`before`), added and context lines and the right column the turn-end side (`after`). The anchor records a fingerprint of the file's comparison; when the comparison shown later differs, the card says so and shows the quoted text. The pending count shows in the review panel's comment strip; the tab title API takes no live count.
 
 ## Risks and mitigations
 
@@ -62,7 +66,7 @@ Ships as the default after approval.
 
 | Criterion | Test | Verified |
 | --- | --- | --- |
-| AC-1 | `packages/client/ui-deliverables/tests/review-comments.client.spec.tsx` | ☐ |
-| AC-2 | `packages/session/tests/review-comment-event.spec.ts` | ☐ |
-| AC-3 | `packages/client/ui-deliverables/tests/review-comments.client.spec.tsx` | ☐ |
-| AC-4 | `packages/client/ui-deliverables/tests/review-comments.client.spec.tsx` | ☐ |
+| AC-1 | `packages/client/ui-deliverables/tests/review-comments.client.spec.tsx` (line range, side, stale anchor) | ☑ |
+| AC-2 | `packages/client/ui-deliverables/tests/review-comment-event.host.spec.ts` (logged `user/message` equals the model request), `packages/client/ui-deliverables/tests/review-comments.client.spec.tsx` (message text), `packages/client/ui-deliverables/tests/deliverables.client.spec.tsx` (send wiring); `packages/session/tests/` is not a package, so the test lives with the code | ☑ |
+| AC-3 | `packages/client/ui-deliverables/tests/review-comments.client.spec.tsx` (steer while running, Mod+Enter), `packages/client/ui-deliverables/tests/review-comment-event.host.spec.ts` (one turn, steered step) | ☑ |
+| AC-4 | `packages/client/ui-deliverables/tests/review-comments.client.spec.tsx` | ☑ |

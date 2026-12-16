@@ -855,6 +855,15 @@ describe('plugin registration', () => {
     } as never)
     ctx.provide('remote.session', session as never)
     ctx.provide('configForms', { developerTools: { enabled: createSnapshotStore(true) }, get: () => stubConfigForm().scope } as never)
+    // Review comments reach the reviewed Session through one held reference and its ordinary prompt call.
+    const reviewed = {
+      getSnapshot: () => ({ running: true }),
+      prompt: vi.fn(() => Promise.resolve({ ok: true as const, value: { accepted: true as const } })),
+    }
+    ctx.provide('sessions', {
+      using: (_id: unknown, _options: unknown, operation: (reference: unknown) => unknown) =>
+        Promise.resolve(operation({ ready: Promise.resolve({ session: reviewed }) })),
+    } as never)
     await ctx.plugin({ inject: localeInject, apply: applyLocale }).await()
 
     const fiber = ctx.plugin({ inject: [...inject], apply })
@@ -920,6 +929,14 @@ describe('plugin registration', () => {
     expect(openResource).toHaveBeenCalledWith('squid-resource://changes-review/session/child-session/5/3', { params: { index: 1 } })
     expect((registered as { title(address: string): string }).title('squid-resource://changes-review/session/child-session/5/3')).toBe('Review · turn 3')
     const tabFace = tabEntry!.inject!(SessionId('child-session') as never) as unknown as ReviewInjected
+    tabFace.addReviewComment(SessionId('child-session'), {
+      path: 'src/a.ts', side: 'new', start: 1, end: 1, seq: 5, revision: '00000000', quote: ['x'], text: 'why?',
+    })
+    expect(tabFace.hooks.reviewComments.getSnapshot()[SessionId('child-session')]).toHaveLength(1)
+    tabFace.removeReviewComment(SessionId('child-session'), 'missing')
+    expect(await tabFace.sendReviewComments(SessionId('child-session'), 5, () => false)).toBe(true)
+    expect(reviewed.prompt).toHaveBeenCalledWith([{ type: 'text', text: 'Review comment on your changes:\n\n1. src/a.ts:L1 (after)\n   > x\n   why?' }], 'steer')
+    expect(tabFace.hooks.reviewComments.getSnapshot()).toEqual({})
     fetcher.mockResolvedValueOnce(Response.json({ turn: 3, files: [], total: 0, added: 0, deleted: 0 }))
     await tabFace.loadChangesSummary(SessionId('child-session'), 6)
     expect(tabFace.hooks.changesSummary.getSnapshot()['api/changes.summary?sessionId=child-session&seq=6']).toEqual({ turn: 3, files: [], total: 0, added: 0, deleted: 0 })

@@ -2,7 +2,7 @@
  * Deliverables plugin, browser half: registers the changed-files card and
  * delivery cards into the chat view's turn-tail list, the `changes-review`
  * right-Sidebar tab type that reviews one turn's changed files one comparison
- * at a time, and provides the `chatFileMentions` service that links
+ * at a time and sends line comments on them to the agent, and provides the `chatFileMentions` service that links
  * inline-code mentions of produced or delivered files in the closing prose.
  * All policy lives here — the supported mutation calls, mention matching, row
  * cap, and copy — so composing this plugin out of cordis.yml removes every
@@ -11,6 +11,7 @@
 import './file-actions.ts'
 import type { Context as ClientContext } from '@squidharness/cordis'
 import type {} from '@squidharness/squid-api-remotes/client'
+import type {} from '@squidharness/squid-api-session-controller/client'
 import type {} from '@squidharness/squid-client-connection/client'
 import type { ChatFileMentions } from '@squidharness/squid-client-ui-chat/client'
 import type {} from '@squidharness/squid-client-locale/client'
@@ -27,10 +28,18 @@ import { DeliverablesTail, type DeliverablesInjected } from './Deliverables.tsx'
 import { ReviewTab, type ReviewInjected } from './ReviewTab.tsx'
 import { CHANGES_REVIEW_ID, changesReviewDefinition } from './review-definition.ts'
 import { createReviewStore } from './review-store.ts'
+import { ReviewCommentsController } from './review-comments.ts'
 import { en, NS, zh, type DeliverablesKey } from './locales.ts'
 import {
   deliverablesDefinition, presentedForClosing, producedFileMentions, selectProducedFiles,
 } from './turn-deliverables.ts'
+
+declare module '@squidharness/squid-api-session-controller/client' {
+  interface SessionReferenceSourceMap {
+    /** A review's line comments being sent to the reviewed Session. */
+    reviewComments: unknown
+  }
+}
 
 declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
@@ -40,7 +49,7 @@ declare module '@squidharness/squid-client-ui-slots' {
 }
 
 /** Required services for the tail-slot and tab-type registrations and their dictionaries. */
-export const inject = ['slots', 'locale', 'uiConversation', 'remote', 'remote.session', 'sidebarRightTabs', 'sidebarRight', 'configForms']
+export const inject = ['slots', 'locale', 'uiConversation', 'remote', 'remote.session', 'sidebarRightTabs', 'sidebarRight', 'configForms', 'sessions']
 
 /**
  * Client plugin body: register the dictionaries, the turn-tail entry, and the comparison tab type.
@@ -50,6 +59,7 @@ export function apply(ctx: ClientContext): void {
   const opener = new PresentedOpenController()
   const summaries = new ChangesSummaryStore()
   const diffs = new ChangesDiffStore()
+  const reviewComments = new ReviewCommentsController(typeof localStorage === 'undefined' ? undefined : localStorage)
   ctx.effect(() => () => Promise.all([opener.dispose(), summaries.dispose(), diffs.dispose()]))
   ctx.on('connection/reset', () => {
     opener.resetHost()
@@ -89,7 +99,20 @@ export function apply(ctx: ClientContext): void {
       name: 'sidebar.right.pane.tab', key: CHANGES_REVIEW_ID, locale: NS, store: createReviewStore(),
       children: { 'deliverables.review.file.actions': { kind: 'list', scope: 'session' } },
       inject: (): ReviewInjected => ({
-        hooks: { changesSummary: summaries.state, changesDiff: diffs.state, presentedOpen: opener.state, presentedHost: opener.host },
+        hooks: {
+          changesSummary: summaries.state, changesDiff: diffs.state, presentedOpen: opener.state, presentedHost: opener.host,
+          reviewComments: reviewComments.state,
+        },
+        addReviewComment: (sessionId, comment) => { reviewComments.add(sessionId, comment) },
+        removeReviewComment: (sessionId, id) => { reviewComments.remove(sessionId, id) },
+        // The review goes through the ordinary prompt path, so the logged user message is what the model sees.
+        sendReviewComments: (sessionId, seq, stale) => ctx.sessions.using(sessionId, { source: 'reviewComments' }, async (reference) => {
+          const binding = await reference.ready
+          return reviewComments.send(sessionId, seq, {
+            running: () => binding.session.getSnapshot().running,
+            prompt: async (text, mode) => (await binding.session.prompt([{ type: 'text', text }], mode)).ok,
+          }, stale)
+        }),
         loadChangesSummary: (sessionId, seq) => summaries.load(sessionId, seq),
         loadChangesDiff: (sessionId, seq, index) => diffs.load(sessionId, seq, index),
         reloadPresentedHost: () => opener.loadHost(),

@@ -161,6 +161,9 @@ describe('ReviewTab', () => {
       loadChangesDiff: vi.fn<ReviewInjected['loadChangesDiff']>(() => Promise.resolve()),
       reloadPresentedHost: vi.fn<ReviewInjected['reloadPresentedHost']>(() => Promise.resolve()),
       openChanged: vi.fn<ReviewInjected['openChanged']>(() => Promise.resolve(null)),
+      addReviewComment: vi.fn<ReviewInjected['addReviewComment']>(),
+      removeReviewComment: vi.fn<ReviewInjected['removeReviewComment']>(),
+      sendReviewComments: vi.fn<ReviewInjected['sendReviewComments']>(() => Promise.resolve(true)),
     }
     const sessions: SessionListState = {
       ids: [SESSION],
@@ -183,6 +186,7 @@ describe('ReviewTab', () => {
       useChangesDiff: hookOf(diffs.state),
       usePresentedOpen: hookOf(controller.state),
       usePresentedHost: hookOf(controller.host),
+      useReviewComments: <T,>(select: (state: Record<string, never>) => T): T => select({}),
       t: makeTranslate(options.locale ?? en),
       ...injected,
     } as ReviewTabProps

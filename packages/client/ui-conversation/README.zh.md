@@ -104,6 +104,8 @@ Send 和 Stop 按钮禁用时不显示提示气泡，轮次结束后由 Stop 切
 
 在获得焦点的 Chat 或 Composer 中连续独立按下两次 Esc，可停止当前运行轮次并保留排队消息。间隔由 shortcuts 插件的 `stopSequenceMs` 配置决定，默认 500 ms。菜单、审批、模态层、终端、内嵌网页、输入法、重复按键，以及输入区域、Session 或轮次变化会清空序列。快捷键与 Stop 按钮调用同一作用域取消操作。插件将 Stop 注册为 `input` 展示分组中的固定操作。该注册使普通 Esc 不能分配给可编辑快捷键，并为 Stop 按钮的悬停和键盘聚焦提示提供 `Esc Esc` 序列。
 
+composer 工具行中的 `⇶` 控件把同一条 prompt 发送给多个模型（spec session/0004）。它要求草稿为普通、非命令且不含附件，在子 agent Session 中不显示。选择器按 provider 列出 Host 模型目录中可路由的模型，接受两到四个，并说明此次发送将启动多少次运行。每个选中的模型在源 Session 的 Workspace 中获得独立的 Session：源为空白时新建 Session；否则每个成员在源的最近一个已完成轮次处 fork。成员的模型通过 `session.selectModel` 设置并由 Host 记录，prompt 走普通发送路径，因此每个 Session 日志都记录其模型与 prompt。成员相互独立地建立：一个失败不影响其他成员运行，并记录失败所在的步骤。成员以 tab 形式打开，至少一个成员启动后草稿即清空。分组记录（prompt、成员、失败）保存在浏览器存储中，保留最近 20 组，因此在同一浏览器刷新后，组内每个 Session（包括源）都会在 composer 下方显示 `fan-out n/N · compare` 条带。对比视图在显示期间保持成员打开，并列出每个成员的模型、状态、从轮次开始到结束的耗时、输入与输出 token 以及最终回复，或其失败原因。
+
 <a id="temporary-composer-entries"></a>
 ## 临时 composer entry
 

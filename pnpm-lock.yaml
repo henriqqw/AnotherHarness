@@ -3933,6 +3933,9 @@ importers:
       '@squidharness/squid-agent':
         specifier: workspace:*
         version: link:../../core/agent
+      '@squidharness/squid-agent-loop':
+        specifier: workspace:*
+        version: link:../../core/agent-loop
       '@squidharness/squid-api-remotes':
         specifier: workspace:*
         version: link:../../api/remotes
@@ -3996,6 +3999,9 @@ importers:
       '@squidharness/squid-session':
         specifier: workspace:*
         version: link:../../core/session
+      '@squidharness/squid-session-projection':
+        specifier: workspace:*
+        version: link:../../session/session-projection
       '@squidharness/squid-session-query':
         specifier: workspace:*
         version: link:../../session-query/session-query
@@ -4005,6 +4011,9 @@ importers:
       '@squidharness/squid-tool-present':
         specifier: workspace:*
         version: link:../../deliverables/tool-present
+      '@squidharness/squid-tools':
+        specifier: workspace:*
+        version: link:../../core/tools
       '@squidharness/squid-util-values':
         specifier: workspace:*
         version: link:../../util/values
