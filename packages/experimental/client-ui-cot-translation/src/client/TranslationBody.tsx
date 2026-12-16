@@ -1,6 +1,6 @@
 /** Translation controls for one expanded reasoning body. */
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Button, IconLoadingOutlineRegular } from '@squidharness/squid-client-ui-primitives'
+import { Button, PixelSpinner } from '@squidharness/squid-client-ui-primitives'
 import type { LocaleSnapshot } from '@squidharness/squid-client-locale/client'
 import type {} from '@squidharness/squid-client-ui-chat/client'
 import type { HostObservable, InjectFace, PropsLocale, PropsRenderFactories, PropsRuntime } from '@squidharness/squid-client-ui-slots'
@@ -52,7 +52,7 @@ export function TranslationBody(props: TranslationBodyProps) {
     <div className={css.toolbar}>
       <Button className={css.viewToggle} size="sm" variant="ghost" disabled={state.failed}
         onClick={() => { setOriginal(!showOriginal) }}>{actionLabel}</Button>
-      {state.pending && <span role="status" aria-label={t('translating')}><IconLoadingOutlineRegular size={14} className={css.spinner} /></span>}
+      {state.pending && <span role="status" aria-label={t('translating')}><PixelSpinner className={css.spinner} /></span>}
       {state.failed && <><span className={css.failure} role="status">{t('failed')}</span>
         <Button size="sm" variant="ghost" onClick={() => { translation.current?.retry() }}>{t('retry')}</Button></>}
     </div>
