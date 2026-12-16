@@ -32,7 +32,8 @@
         "@squidharness/squid-client-ui-settings"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",
@@ -46,6 +47,7 @@
     "@squidharness/cordis": "workspace:~",
     "@squidharness/squid-client-locale": "workspace:*",
     "@squidharness/squid-client-test-runtime": "workspace:*",
+    "@squidharness/squid-client-ui-primitives": "workspace:*",
     "@squidharness/squid-client-ui-renderer": "workspace:*",
     "@squidharness/squid-client-ui-settings": "workspace:*",
     "@squidharness/squid-client-ui-slots": "workspace:*",
