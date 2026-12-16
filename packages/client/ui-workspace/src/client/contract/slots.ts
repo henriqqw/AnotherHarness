@@ -48,7 +48,9 @@ import type {} from '@squidharness/squid-client-ui-conversation/client'
 import type {} from '@squidharness/squid-client-ui-layout/client'
 import type { SessionSearchResultItem } from '@squidharness/squid-api-session-controller/client'
 import type { RemoteHostFacts } from '@squidharness/squid-api-remotes/client'
-import type { SessionActivity, WorkspaceId, WorkspaceView } from '@squidharness/squid-api-workspace-controller/client'
+import type {
+  SessionActivity, WorkspaceId, WorkspaceIssue, WorkspacePullRequestValue, WorkspaceView,
+} from '@squidharness/squid-api-workspace-controller/client'
 import type { SessionId } from '@squidharness/squid-session/types'
 import type { ShortcutCatalogEntry, ShortcutResolution } from '@squidharness/squid-client-shortcuts/client'
 import type { WorkspaceShortcutState } from '../shortcuts.ts'
@@ -209,6 +211,23 @@ export type DirectoryPickingInjected = {
 /** Component-side view of the picking share: the bound occupancy selector hook. */
 export type DirectoryPickingHooks = PropsHooks<DirectoryPickingInjected['hooks']>
 
+/** First line of each Session's unsent composer draft, by Session id; empty without the conversation plugin. */
+export type SessionDrafts = Readonly<Record<string, string>>
+
+/**
+ * Why a GitHub action could not complete (specs/workspace/0004): `missing`
+ * and `signed-out` name the `gh` state the user must fix, `invalid-url` a
+ * pasted text that is not an issue URL, `failed` any other refusal.
+ */
+export type GitHubFailure =
+  | { readonly kind: 'missing' | 'signed-out' | 'invalid-url' }
+  | { readonly kind: 'failed'; readonly message: string }
+
+/** Outcome of one explicit GitHub action. */
+export type GitHubResult<T> =
+  | { readonly ok: true; readonly value: T }
+  | { readonly ok: false; readonly failure: GitHubFailure }
+
 /**
  * Browser-private injected share (arrives via the register inject factory).
  * Data reads use the global framework hooks; these are the Host actions the
@@ -225,6 +244,8 @@ export type WorkspaceBrowserInjected = {
     hostInfo: HostObservable<RemoteHostFacts>
     workspaceShortcuts: HostObservable<WorkspaceShortcutState>
     shortcuts: HostObservable<readonly ShortcutCatalogEntry[]>
+    /** First line of each Session's unsent composer draft, by Session id (specs/client/0010). */
+    drafts: HostObservable<SessionDrafts>
   }
   /** Open the browser search and focus its input. */
   requestSearch: () => void
@@ -273,6 +294,16 @@ export type WorkspaceBrowserInjected = {
   unarchiveSession: (sessionId: SessionId) => Promise<void>
   /** Adopt a picked host directory as a real Workspace before targeting a Session. */
   createWorkspace: (input: { path: string }) => Promise<WorkspaceView>
+  /**
+   * Fetch a GitHub issue with the user's own `gh` login. Call only from a
+   * user gesture: nothing else may reach GitHub (specs/workspace/0004).
+   */
+  fetchIssue: (workspaceId: WorkspaceId, url: string, signal: AbortSignal) => Promise<GitHubResult<WorkspaceIssue>>
+  /** Look up the open pull request for a Workspace's branch; call only from a user gesture. */
+  lookupPullRequest: (
+    workspaceId: WorkspaceId,
+    signal: AbortSignal,
+  ) => Promise<GitHubResult<WorkspacePullRequestValue>>
 }
 
 /** The browser's declared viewing store handle, shared with the row actions that write view state. */
@@ -551,6 +582,8 @@ export interface SessionTabBarInjected {
   hooks: {
     /** Open tabs, pinned first. */
     tabs: HostObservable<SessionTabsState>
+    /** Sessions holding an unsent composer draft (specs/client/0010). */
+    drafts: HostObservable<SessionDrafts>
   }
 }
 

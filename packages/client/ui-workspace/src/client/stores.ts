@@ -36,6 +36,8 @@ type WorkspaceViewState = {
   workspaceColors?: Record<string, WorkspaceColor>
   /** Browser-local pinned Workspace ids; pinned Workspaces lead the list in this order. */
   pinnedWorkspaces?: string[]
+  /** The "Only drafts" filter (specs/client/0010); omitted in earlier snapshots and read as off. */
+  draftsOnly?: boolean
 }
 
 type SessionOrderSource = {
@@ -76,6 +78,7 @@ type WorkspaceViewActions = {
   setArchivedFilter: (draft: WorkspaceViewState, filter: ArchivedFilter) => void
   setWorkspaceColor: (draft: WorkspaceViewState, workspaceKey: string, color: WorkspaceColor | null) => void
   setWorkspacePinned: (draft: WorkspaceViewState, workspaceKey: string, pinned: boolean) => void
+  setDraftsOnly: (draft: WorkspaceViewState, draftsOnly: boolean) => void
 }
 
 /** Copy read-only projections into the persisted mutable store representation. */
@@ -151,6 +154,7 @@ export function createWorkspaceViewStore(): EngineStoreHandle<WorkspaceViewState
         const rest = (d.pinnedWorkspaces ?? []).filter(key => key !== workspaceKey)
         d.pinnedWorkspaces = pinned ? [...rest, workspaceKey] : rest
       },
+      setDraftsOnly: (d, draftsOnly: boolean) => { d.draftsOnly = draftsOnly },
     },
   })
 }

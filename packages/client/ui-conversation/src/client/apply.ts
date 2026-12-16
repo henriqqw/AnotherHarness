@@ -22,6 +22,7 @@ import type {
 import type { InputNotice } from './contract/input.ts'
 import type { ReferenceInsert } from './contract/draft-editor.ts'
 import { createConversationStore, readConversationViewPreference } from './stores.ts'
+import { DraftIndex } from './draft-index.ts'
 import { formatFileMention } from '@squidharness/squid-file-reference/grammar'
 import { relativizeToCwd, workspaceTitleOf } from '@squidharness/squid-util-workspace-path'
 import { ConversationController, UnsupportedImageMediaTypeError, isImageMediaType } from './service.ts'
@@ -160,6 +161,7 @@ export function apply(ctx: Context, config: Config = Config({})): void {
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'ui-conversation: dictionaries')
   const t = ctx.locale.bind(NS)
   const conversationStore = createConversationStore()
+  const draftIndex = new DraftIndex()
   const submissionPolicy = new ComposerSubmissionPolicy(
     ctx.configForms.get<ConversationSettings>(CONVERSATION_SETTINGS_NAMESPACE),
   )
@@ -384,7 +386,10 @@ export function apply(ctx: Context, config: Config = Config({})): void {
             },
           },
         },
-        bindDraftPersistence: write => inputHub.shell(sessionId).bindDraftPersistence(write),
+        bindDraftPersistence: write => inputHub.shell(sessionId).bindDraftPersistence((draft) => {
+          write(draft)
+          draftIndex.record(sessionId, draft)
+        }),
         openView,
       }
     },
@@ -547,6 +552,7 @@ export function apply(ctx: Context, config: Config = Config({})): void {
   ctx.plugin(ConversationController, {
     input: inputHub,
     blocks: composerBlocks,
+    drafts: draftIndex.source,
     maxConcurrentFileUploads,
   })
   ctx.plugin(todoDockEntry)

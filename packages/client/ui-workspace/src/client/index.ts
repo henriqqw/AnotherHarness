@@ -41,7 +41,7 @@ import {
   type RowToastState, type SessionArchiveConfirmInjected, type SessionArchiveConfirmRequest,
   type SessionDeleteConfirmInjected, type SessionDeleteConfirmRequest, type SessionRenameDialogInjected,
   type SessionTabBarInjected, type CommandPaletteFiles, type CommandPaletteInjected, type CommandPaletteState,
-  type WorkspaceBrowserInjected, type WorkspacePickerInjected,
+  type SessionDrafts, type WorkspaceBrowserInjected, type WorkspacePickerInjected,
 } from './contract/slots.ts'
 import { createWorkspaceShortcutControls, installWorkspaceShortcuts } from './shortcuts.ts'
 import { UiWorkspaceService } from './navigation.ts'
@@ -55,6 +55,7 @@ import { PinSessionMenuItem, PinSessionRowButton } from './session-actions/PinSe
 import { RenameSessionMenuItem, SessionRenameDialog } from './session-actions/RenameSession.tsx'
 import { RowActionToast } from './session-actions/RowActionToast.tsx'
 import { WorkspacePicker } from './WorkspacePicker.tsx'
+import { githubResult } from './github/github-text.ts'
 import { SessionTabBar } from './tabs/SessionTabBar.tsx'
 import { CommandPalette } from './palette/CommandPalette.tsx'
 import { fileAddressFor } from '@squidharness/squid-util-workspace-path'
@@ -144,6 +145,18 @@ export function apply(ctx: Context): void {
     subscribe: listener => ctx.slots.subscribe(hole, listener),
   })
   const browserFlowSource = flowSource('sidebar.workspaces.directoryFlow')
+  // Unsent drafts (specs/client/0010) are relayed from the conversation
+  // plugin's read-only index while it is present; without it nothing is a draft.
+  const drafts = createSnapshotStore<SessionDrafts>({})
+  ctx.inject(['conversation'], (scope) => {
+    const source = scope.conversation.drafts
+    drafts.set(source.getSnapshot())
+    const unsubscribe = source.subscribe(() => { drafts.set(source.getSnapshot()) })
+    scope.effect(() => () => {
+      unsubscribe()
+      drafts.set({})
+    }, 'ui-workspace: draft relay')
+  })
   const hostInfo: HostObservable<RemoteHostFacts> = {
     getSnapshot: () => ctx.remote.$host,
     subscribe: listener => ctx.on('connection/reset', listener),
@@ -312,12 +325,16 @@ export function apply(ctx: Context): void {
     },
     unarchiveSession: async (sessionId) => { await uiWorkspace.unarchiveSession(sessionId) },
     createWorkspace: input => workspaces.create(input),
+    fetchIssue: (workspaceId, url, signal) => githubResult(workspaces.fetchIssue(workspaceId, url, signal)),
+    lookupPullRequest: (workspaceId, signal) => githubResult(workspaces.lookupPullRequest(workspaceId, signal)),
     requestSearch: shortcutControls.search,
     requestAddWorkspace: shortcutControls.add,
     closeAddWorkspace: shortcutControls.closeAdd,
     setDirectoryBusy: shortcutControls.directoryBusy,
     dismissForkError: shortcutControls.dismissForkError,
-    hooks: { directoryFlow: browserFlowSource, hostInfo, workspaceShortcuts: shortcutControls.state, shortcuts: ctx.shortcuts.catalog },
+    hooks: {
+      directoryFlow: browserFlowSource, hostInfo, workspaceShortcuts: shortcutControls.state, shortcuts: ctx.shortcuts.catalog, drafts,
+    },
   })
   const pickerInjected = (): WorkspacePickerInjected => ({
     createWorkspace: input => workspaces.create(input),
@@ -388,7 +405,7 @@ export function apply(ctx: Context): void {
     setPinned: (sessionId, pinned) => { uiWorkspace.setTabPinned(sessionId, pinned) },
     startSession: () => { uiWorkspace.startSession() },
     copyId: (sessionId) => { void writeClipboard(sessionId) },
-    hooks: { tabs: uiWorkspace.tabs },
+    hooks: { tabs: uiWorkspace.tabs, drafts },
   })
   ctx.slots.inject('shell.tabs', () => ctx.slots.register(
     { name: 'shell.tabs', locale: NS, inject: tabsInjected },

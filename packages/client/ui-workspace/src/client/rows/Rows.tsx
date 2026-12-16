@@ -16,7 +16,7 @@ import clsx from 'clsx'
 import type { PropsRenderSlots } from '@squidharness/squid-client-ui-slots'
 import {
   HoverCard, IconArchiveOutlineRegular, IconEditOutlineRegular,
-  IconEllipsisOutlineRegular,
+  IconEllipsisOutlineRegular, IconLinkOutlineRegular,
   IconNewChatOutlineRegular, IconPinFillRegular, IconPinOutlineRegular, IconTrashOutlineRegular,
   IconTriangleRightFillRegular, IconUnarchiveOutlineRegular, Menu, relativeTime, StateDot, Tooltip,
   type MenuItem,
@@ -24,7 +24,9 @@ import {
 import type { ShortcutCatalogEntry } from '@squidharness/squid-client-shortcuts/client'
 import type { StateDotState } from '@squidharness/squid-client-ui-primitives'
 import { abbreviateHomePath } from '@squidharness/squid-util-workspace-path'
-import type { MenuOpenState, WorkspaceBrowserProps } from '../contract/slots.ts'
+import type { WorkspacePullRequestValue } from '@squidharness/squid-api-workspace-controller/client'
+import type { GitHubResult, MenuOpenState, WorkspaceBrowserProps } from '../contract/slots.ts'
+import { PullRequestCheck } from '../github/PullRequestCheck.tsx'
 import { workspaceInitial, type GroupNode, type SearchResultNode, type SessionNode } from '../tree.ts'
 import { WORKSPACE_COLORS, type WorkspaceColor } from '../stores.ts'
 import css from './Rows.module.css'
@@ -161,10 +163,11 @@ function createdLabel(createdAt: number, t: RowTranslate): string {
 }
 
 /** Hover-card body: workspace title, display directory path, absolute creation time. */
-function WorkspaceHoverContent({ label, cwd, createdAt, t }: {
+function WorkspaceHoverContent({ label, cwd, createdAt, checkPullRequest, t }: {
   label: string
   cwd: string | undefined
   createdAt: number
+  checkPullRequest?: ((signal: AbortSignal) => Promise<GitHubResult<WorkspacePullRequestValue>>) | undefined
   t: RowTranslate
 }) {
   return (
@@ -172,6 +175,7 @@ function WorkspaceHoverContent({ label, cwd, createdAt, t }: {
       <div className={css.hoverTitle}>{label}</div>
       <div className={css.hoverPath}>{cwd}</div>
       <div className={css.hoverTime}>{createdLabel(createdAt, t)}</div>
+      {checkPullRequest !== undefined && <PullRequestCheck lookup={checkPullRequest} t={t} />}
     </div>
   )
 }
@@ -220,7 +224,8 @@ function rowHalf(e: { clientY: number; currentTarget: HTMLElement }): 'before' |
  * @returns the row element.
  */
 export function ProjectRowItem({
-  group, containsCurrentDescendant = false, onToggle, onCreate, actions, drag, home, newShortcut, color, pinned = false, t,
+  group, containsCurrentDescendant = false, onToggle, onCreate, actions, drag, home, newShortcut, color, pinned = false,
+  checkPullRequest, t,
 }: {
   group: GroupNode
   /** Browser-local glyph accent (specs/workspace/0003). */
@@ -237,7 +242,11 @@ export function ProjectRowItem({
     delete: () => void
     setColor?: ((color: WorkspaceColor | null) => void) | undefined
     setPinned?: ((pinned: boolean) => void) | undefined
+    /** Open the "New session from issue…" dialog (specs/workspace/0004). */
+    newFromIssue?: (() => void) | undefined
   } | undefined
+  /** Hover-card pull request lookup for a branch Workspace; runs only on its button press. */
+  checkPullRequest?: ((signal: AbortSignal) => Promise<GitHubResult<WorkspacePullRequestValue>>) | undefined
   /** Present only for real Workspace rows in the grouped view. */
   drag?: WorkspaceRowDragProps | undefined
   /** Host account home; POSIX home-rooted hover paths display as `~`. */
@@ -268,6 +277,9 @@ export function ProjectRowItem({
         })),
       ],
     }],
+    ...actions?.newFromIssue === undefined ? [] : [{
+      id: 'issue', label: t('issue.menu'), icon: <IconLinkOutlineRegular />,
+    }],
     { id: 'delete', label: t('delete.workspace'), icon: <IconTrashOutlineRegular />, danger: true },
   ]
   const ownRow = (
@@ -276,6 +288,7 @@ export function ProjectRowItem({
       data-row-key={`workspace:${group.key}`}
       role="treeitem"
       aria-expanded={row.expanded}
+      aria-label={workspaceRowName(label, row.git, t)}
       onClick={onToggle}
       draggable={drag !== undefined}
       onDragStart={drag === undefined
@@ -300,6 +313,12 @@ export function ProjectRowItem({
       </span>
       <span className={css.projectText}>
         <span className={css.title}>{label}</span>
+        {row.git !== undefined && (
+          // The branch mark is painted from data-git (client/0006), so only the name enters the row text.
+          <span className={css.gitChip} data-git={row.git.kind}>
+            {row.git.kind === 'branch' ? row.git.name : row.git.commit}
+          </span>
+        )}
       </span>
       {pinned && (
         <span className={css.workspacePin} role="img" aria-label={t('workspace.pinned')} title={t('workspace.pinned')}>
@@ -317,6 +336,7 @@ export function ProjectRowItem({
               // Unknown ids leave before the dispatch: a future menu row must
               // not inherit the destructive branch as an else fallback.
               if (id === 'pin') { actions.setPinned?.(!pinned); return }
+              if (id === 'issue') { actions.newFromIssue?.(); return }
               if (id.startsWith('color:')) {
                 const option = id.slice('color:'.length)
                 actions.setColor?.(WORKSPACE_COLORS.find(candidate => candidate === option) ?? null)
@@ -364,6 +384,7 @@ export function ProjectRowItem({
         label={row.label}
         cwd={row.cwd === undefined ? undefined : abbreviateHomePath(row.cwd, home)}
         createdAt={row.createdAt}
+        checkPullRequest={row.git?.kind === 'branch' ? checkPullRequest : undefined}
         t={t}
       />}
       openDelayMs={800}
@@ -373,6 +394,14 @@ export function ProjectRowItem({
       copiedLabel={t('hover.copied')}
     />
   )
+}
+
+/** Workspace row name: the label alone, or with the branch after it (specs/workspace/0005). */
+function workspaceRowName(label: string, git: GroupNode['git'], t: RowTranslate): string | undefined {
+  if (git === undefined) return undefined
+  return git.kind === 'branch'
+    ? t('workspace.git.branch.aria', { name: label, branch: git.name })
+    : t('workspace.git.detached.aria', { name: label, commit: git.commit })
 }
 
 /* v8 ignore next 3 -- closed-union backstop; only reached if the status is forged */
@@ -456,6 +485,12 @@ function SessionStatusDots({ statuses }: { statuses: readonly [SessionStatus, ..
 }
 
 /** Non-interactive pinned-row marker; the enclosing row remains the only action. */
+/** `✎` beside a Session holding an unsent draft (specs/client/0010); the glyph is painted, the name is text. */
+function DraftMark({ t }: { t: RowTranslate }) {
+  const label = t('draft.mark')
+  return <span className={css.draftMark} role="img" aria-label={label} title={label} data-draft-mark />
+}
+
 function PinnedIndicator({ t }: { t: RowTranslate }) {
   const label = t('row.pinned')
   return (
@@ -486,6 +521,12 @@ function SessionHoverContent({ node, now, renderSlot, t }: {
       {/* Same placeholder rule as the row's trailing cell: no timestamp
           before the first prompt. */}
       {!node.blank && <div className={css.hoverTime}>{hoverTimeLabel(node.updatedAt, now, t)}</div>}
+      {node.draft !== undefined && (
+        <div className={css.hoverDraft}>
+          <span className={css.hoverDraftLabel}>{t('draft.label')}</span>
+          <span className={css.hoverDraftLine}>{node.draft}</span>
+        </div>
+      )}
       {renderSlot('sidebar.session.row.hover', { sessionId: node.id })}
       {statuses.map(status => (
         <div className={css.hoverStatus} key={status.label}>
@@ -696,6 +737,7 @@ export function SessionNodeItem({
       >
         {title}
       </span>
+      {node.draft !== undefined && <DraftMark t={t} />}
       {/* A blank New Session row is a provisional placeholder: nothing has
           happened in it yet, so a "now" timestamp and the row verbs
           (rename/fork/archive) would all act on content that does not

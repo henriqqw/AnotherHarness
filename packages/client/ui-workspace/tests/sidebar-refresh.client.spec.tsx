@@ -2,11 +2,20 @@
 /** Workspace sidebar refresh (specs/workspace/0003): date view, Workspace glyphs, colors and pins. */
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
-import type { WorkspaceId } from '@squidharness/squid-api-workspace-controller/client'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, render, screen } from '@testing-library/react'
+import type { WorkspaceId, WorkspaceView } from '@squidharness/squid-api-workspace-controller/client'
 import type { SessionId } from '@squidharness/squid-session/types'
-import { bucketByDate, pinnedFirst, workspaceInitial, type SessionNode } from '../src/client/tree.ts'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { en as commonEn } from '@squidharness/squid-client-locale/src/locales/en.ts'
+import {
+  bucketByDate, deriveGroups, pinnedFirst, workspaceInitial, type GroupNode, type SessionNode,
+} from '../src/client/tree.ts'
 import { createWorkspaceViewStore } from '../src/client/stores.ts'
+import { ProjectRowItem } from '../src/client/rows/Rows.tsx'
+import { en } from '../src/client/locales.ts'
+
+afterEach(cleanup)
 
 const DAY = 24 * 60 * 60 * 1000
 // Local noon, so day arithmetic never crosses midnight by accident.
@@ -77,5 +86,46 @@ describe('Workspace glyphs, colors and pins', () => {
     expect(dot).toMatch(/\.dot\[data-state='error'\]::after \{\s*content: '×';/)
     const rows = readFileSync(resolve(import.meta.dirname, '../src/client/rows/Rows.module.css'), 'utf8')
     expect(rows).toMatch(/\.marker::before \{\s*content: attr\(data-initial\);/)
+  })
+})
+
+describe('Workspace git branch chip (specs/workspace/0005)', () => {
+  const tEn = makeTranslate(en, commonEn) as never
+  const view = (id: string, git?: WorkspaceView['git']): WorkspaceView => ({
+    workspaceId: id as WorkspaceId, path: `/projects/${id}`, title: id, sessionIds: [],
+    createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z',
+    ...(git === undefined ? {} : { git }),
+  })
+  const group = (git?: GroupNode['git']): GroupNode => ({
+    key: 'alpha', workspaceId: 'alpha' as WorkspaceId, cwd: '/projects/alpha', createdAt: 0, label: 'alpha',
+    sessionCount: 0, expanded: false, containsCurrent: false, sessions: [],
+    ...(git === undefined ? {} : { git }),
+  })
+
+  it('AC-7 carries the Host git state into the Workspace group', () => {
+    const list = { ids: [], byId: {}, phase: 'ready' as const, projectionsBySession: {} }
+    const rows = { pinnedSessionIds: [], archivedSessionIds: [], archivedFilter: 'default' as const }
+    const groups = deriveGroups(list, [view('alpha', { kind: 'branch', name: 'main' }), view('plain')], rows, new Map(), { expandedGroups: [] })
+    expect(groups.map(item => item.git)).toEqual([{ kind: 'branch', name: 'main' }, undefined])
+  })
+
+  it('AC-7 shows the branch as chip text after the name, with the mark painted', () => {
+    render(<ProjectRowItem group={group({ kind: 'branch', name: 'main' })} onToggle={vi.fn()} onCreate={vi.fn()} t={tEn} />)
+    const chip = screen.getByText('main')
+    expect(chip.getAttribute('data-git')).toBe('branch')
+    expect(chip.textContent).toBe('main')
+    expect(screen.getByRole('treeitem', { name: 'alpha, branch main' })).toBeTruthy()
+    const rowsCss = readFileSync(resolve(import.meta.dirname, '../src/client/rows/Rows.module.css'), 'utf8')
+    expect(rowsCss).toMatch(/\.gitChip::before \{\s*content: '⎇ ';/)
+    expect(rowsCss).toMatch(/\.gitChip \{[^}]*font-family: var\(--ds-font-family-code\);[^}]*color: var\(--dsw-alias-label-tertiary\);/)
+  })
+
+  it('AC-7 shows a detached commit and nothing outside git', () => {
+    const { unmount } = render(<ProjectRowItem group={group({ kind: 'detached', commit: '3f2a9c1' })} onToggle={vi.fn()} onCreate={vi.fn()} t={tEn} />)
+    expect(screen.getByText('3f2a9c1').getAttribute('data-git')).toBe('detached')
+    expect(screen.getByRole('treeitem', { name: 'alpha, detached at 3f2a9c1' })).toBeTruthy()
+    unmount()
+    const { container } = render(<ProjectRowItem group={group()} onToggle={vi.fn()} onCreate={vi.fn()} t={tEn} />)
+    expect(container.querySelector('[data-git]')).toBeNull()
   })
 })

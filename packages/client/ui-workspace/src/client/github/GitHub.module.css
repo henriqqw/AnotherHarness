@@ -1,0 +1,119 @@
+/* GitHub issue dialog and pull request check (specs/workspace/0004), in the
+   retro terminal language: code font, square geometry, glyph status. */
+
+.hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-family: var(--ds-font-family-code);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.error {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.preview {
+  margin-top: 12px;
+  border: 0.5px solid var(--dsw-alias-border-l4);
+}
+
+.previewHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l4);
+}
+
+.issueNumber {
+  flex: none;
+  font-family: var(--ds-font-family-code);
+  font-size: 12px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.issueTitle {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  color: var(--dsw-alias-label-primary);
+}
+
+.issueBody {
+  max-height: 220px;
+  overflow: auto;
+  padding: 8px 10px;
+  font-family: var(--ds-font-family-code);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.checkButton {
+  margin-top: 6px;
+  padding: 2px 6px;
+  border: 0.5px solid var(--dsw-alias-border-l4);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--ds-font-family-code);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+}
+
+.checkButton:hover {
+  color: var(--dsw-alias-label-primary);
+}
+
+/* `[PR #123 open]`: the brackets are painted, so only the label is text. */
+.prChip,
+.prNone {
+  display: inline-block;
+  margin-top: 6px;
+  font-family: var(--ds-font-family-code);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.prChip {
+  color: var(--dsw-alias-state-success-primary);
+  text-decoration: none;
+}
+
+.prChip:hover {
+  text-decoration: underline;
+}
+
+.prNone {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.prChip::before,
+.prNone::before {
+  content: '[';
+}
+
+.prChip::after,
+.prNone::after {
+  content: ']';
+}
