@@ -64,6 +64,7 @@ export const SessionTabBar = memo(function SessionTabBar({
 
   const [menu, setMenu] = useState<{ id: SessionId; x: number; y: number } | null>(null)
   const [dragging, setDragging] = useState<SessionId | null>(null)
+  const [switcherOpen, setSwitcherOpen] = useState(false)
   const stripRef = useRef<HTMLDivElement>(null)
 
   const focusTab = (index: number) => {
@@ -118,12 +119,58 @@ export const SessionTabBar = memo(function SessionTabBar({
     setMenu(null)
   }, [menuView, close, closeMany, setPinned, copyId])
 
+  const statusLabel = useCallback((status: TabStatus): string | undefined => status === 'waiting' ? t('tabs.waiting')
+    : status === 'running' ? t('tabs.running') : status === 'unread' ? t('tabs.unread') : undefined, [t])
+  // Narrow columns swap the strip for one switcher (CSS container query); its
+  // menu lists every tab with its status mark, the active one first-marked.
+  const switcherItems = useMemo((): MenuEntry[] => views.map((view) => {
+    const label = statusLabel(view.status)
+    return {
+      id: view.id,
+      label: (
+        <span className={clsx(css.switcherRow, view.active && css.switcherActive)}>
+          <span className={css.title}>{view.title}</span>
+          <TabStatusGlyph status={view.status} />
+          {label !== undefined && <span className={css.visuallyHidden}>, {label}</span>}
+          {view.active && <span className={css.visuallyHidden}>, {t('tabs.current')}</span>}
+        </span>
+      ),
+      icon: <span className={clsx(css.glyph, view.active && css.glyphActive)} data-initial={view.initial} aria-hidden="true" />,
+    }
+  }), [views, statusLabel, t])
+
   if (views.length === 0) return null
-  const statusLabel = (status: TabStatus): string | undefined => status === 'waiting' ? t('tabs.waiting')
-    : status === 'running' ? t('tabs.running') : status === 'unread' ? t('tabs.unread') : undefined
 
   return (
     <div className={css.bar} data-session-tabs>
+      <Menu
+        open={switcherOpen}
+        anchor={(() => {
+          const index = views.findIndex(view => view.active)
+          const current = views[index]
+          return (
+            <button
+              type="button"
+              className={css.switcher}
+              aria-haspopup="menu"
+              aria-expanded={switcherOpen}
+              aria-label={t('tabs.switch')}
+              onClick={() => { setSwitcherOpen(open => !open) }}
+            >
+              <span className={css.count} aria-hidden="true">[{index === -1 ? '-' : index + 1}/{views.length}]</span>
+              <span className={css.title}>{current?.title ?? t('tabs.switch')}</span>
+              {current !== undefined && <TabStatusGlyph status={current.status} />}
+              <span className={css.caret} aria-hidden="true">▾</span>
+            </button>
+          )
+        })()}
+        items={switcherItems}
+        onSelect={(id) => { setSwitcherOpen(false); activate(id as SessionId) }}
+        onClose={() => { setSwitcherOpen(false) }}
+        portal
+        dense
+        autoFocus
+      />
       <div ref={stripRef} className={css.strip} role="tablist" aria-label={t('tabs.aria')} aria-orientation="horizontal">
         {views.map((view, index) => {
           const label = statusLabel(view.status)

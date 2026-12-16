@@ -122,8 +122,16 @@ describe('retro materials', () => {
 })
 
 describe('restrained effects', () => {
-  it.each(['design-platform.css', 'base.css', 'brand-font.css'])('AC-7 keeps %s free of gradients, blur and shadows', (name) => {
+  it.each(['design-platform.css', 'base.css', 'brand-font.css', 'onboarding.css'])('AC-7 keeps %s free of gradients, blur and shadows', (name) => {
     const css = readFileSync(new URL(`../src/styles/${name}`, import.meta.url), 'utf8')
     expect(css).not.toMatch(/gradient\(|blur\(|backdrop-filter|box-shadow/)
+  })
+})
+
+describe('retired onboarding gradients (specs/client/0005 implementation step 5)', () => {
+  it('AC-7 keeps the onboarding cards solid: no gradient, blur or sweep', () => {
+    const css = readFileSync(new URL('../../ui-settings-account/src/client/DesktopOnboarding.module.css', import.meta.url), 'utf8')
+    expect(css).not.toMatch(/gradient\(|backdrop-filter|box-shadow|borderSweep/)
+    expect(css).toContain('border: 1px solid var(--dsw-alias-onboarding-accent);')
   })
 })

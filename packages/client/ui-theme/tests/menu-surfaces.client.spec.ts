@@ -69,6 +69,8 @@ describe('shared menu material', () => {
       'client/ui-directory-picker-browse/src/client/DirectoryBrowser.tsx: listbox',
       'client/ui-schedule/src/client/ClockPicker.tsx: listbox',
       'client/ui-schedule/src/client/TaskMenu.tsx: menu',
+      // The command palette's results are the modal's own content, like the folder list.
+      'client/ui-workspace/src/client/palette/CommandPalette.tsx: listbox',
     ])
   })
 

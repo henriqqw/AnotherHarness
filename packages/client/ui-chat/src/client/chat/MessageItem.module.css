@@ -274,14 +274,25 @@
   color: var(--dsw-alias-label-secondary);
 }
 
+/* Error panel (specs/client/0006): a square hairline frame with a 2px rule
+   in the failure tone, so a stopped turn reads as a terminal panel. */
 .turnErrorRow {
+  --turn-tone: var(--dsw-alias-state-error-primary);
   display: grid;
   grid-template-columns: 10px minmax(0, 1fr) auto;
   gap: 8px;
   align-items: start;
-  padding: 2px 0;
+  padding: 8px 12px;
+  border: 0.5px solid color-mix(in srgb, var(--turn-tone) 40%, transparent);
+  border-left: 2px solid var(--turn-tone);
+  border-radius: var(--dsw-radius-sm);
+  background: color-mix(in srgb, var(--turn-tone) 6%, transparent);
   font-size: var(--ah-content-font-size-secondary, 13px);
   line-height: calc(20px + var(--ah-content-font-delta-secondary, 0px));
+}
+
+.turnErrorRow[data-tone='warn'] {
+  --turn-tone: var(--dsw-alias-state-warn-primary);
 }
 
 .turnErrorDot {
@@ -307,6 +318,10 @@
   color: var(--dsw-alias-label-tertiary);
   font: var(--dsw-font-markdown-code-block-small);
 }
+
+/* The code reads as a bracketed tag; brackets are painted, not copied. */
+.turnErrorCode::before { content: '['; }
+.turnErrorCode::after { content: ']'; }
 
 .turnErrorActions {
   display: flex;

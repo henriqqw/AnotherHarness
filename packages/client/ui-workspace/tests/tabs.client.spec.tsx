@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /** Open Session tabs: the pure tab list and the tab strip (specs/client/0013). */
-import { cleanup, fireEvent, render, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, within, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
 import type { SessionListState, SessionSummary } from '@anotherharness/ah-api-session-controller/client'
@@ -179,5 +179,21 @@ describe('SessionTabBar', () => {
     const { view } = bar({ state: tabs(['a'], ['a']), sessions: [summary('a')] })
     expect(view.queryByRole('button', { name: /Close tab/ })).toBeNull()
     expect(view.getByRole('tab').textContent).toContain('Pinned')
+  })
+
+  it('AC-11 offers one switcher for narrow columns that names the position and lists every tab', async () => {
+    const { view, actions } = bar({
+      state: tabs(['a', 'b', 'c']),
+      sessions: [summary('a'), summary('b', { retainedBy: { mainView: 1 } }), summary('c')],
+      statuses: [['c', { pendingInteraction: {} as never }]],
+    })
+    const switcher = view.getByRole('button', { name: 'Switch tab' })
+    expect(switcher.textContent).toContain('[2/3]')
+    expect(switcher.textContent).toContain('Title b')
+    fireEvent.click(switcher)
+    const items = await screen.findAllByRole('menuitem')
+    expect(items.map(item => item.textContent)).toEqual(['Title a', 'Title b, current', 'Title c!, Waiting for you'])
+    fireEvent.click(items[2]!)
+    expect(actions.activate).toHaveBeenCalledWith('c')
   })
 })

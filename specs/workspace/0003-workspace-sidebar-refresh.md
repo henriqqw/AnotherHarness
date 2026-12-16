@@ -73,7 +73,7 @@ Ships as the default. Users who never pin or color see only the new glyphs. No u
 2. Workspace header glyph, menu and pin mark.
 3. By date view.
 4. Status glyphs in `StateDot`.
-5. Follow-up: Host-reported git branch and worktrees per Workspace.
+5. Follow-up: Host-reported git branch ([workspace/0005](0005-workspace-git-branch.md), draft) and worktrees per Workspace.
 
 ## Verification
 

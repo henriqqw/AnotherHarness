@@ -56,13 +56,20 @@ function equalBreadcrumbs(left: readonly Breadcrumb[], right: readonly Breadcrum
  * @returns Session navigation controls, with title and tabs after conversation starts.
  */
 export function ConversationSessionHeader({
-  sessionId, hideChrome, useSessions, useConversationViews, useStore,
+  sessionId, hideChrome, useSessions, useConversationViews, useStore, useWorkspaces,
   renderSlot, open, selectView, t,
 }: ConversationSessionHeaderProps) {
   const tabs = useConversationViews(value => value)
   const selectedId = useStore(s => s.view)
   const active = resolveActiveView(tabs, selectedId)
   const ancestry = useSessions(s => deriveAncestry(s, sessionId), equalBreadcrumbs)
+  // Workspace crumb (specs/client/0005): the root Session's Workspace leads the
+  // path, so a header reads `dotfiles / fix the build` like a prompt path.
+  const rootId = ancestry[0]?.id ?? sessionId
+  const workspaceName = useWorkspaces((s) => {
+    const workspace = s.items.find(item => item.sessionIds.includes(rootId))
+    return workspace === undefined ? undefined : workspace.title === '' ? workspace.path : workspace.title
+  })
   const showTabs = !hideChrome && tabs.length > 1
   return (
     <>
@@ -71,6 +78,11 @@ export function ConversationSessionHeader({
           <>
             <div className={css.titleCluster}>
               <nav className={css.crumbs} aria-label={t('session.hierarchy')}>
+                {workspaceName !== undefined && workspaceName !== '' && (
+                  <span className={css.crumbSeg}>
+                    <span className={clsx(css.crumb, css.crumbWorkspace)} title={workspaceName}>{workspaceName}</span>
+                  </span>
+                )}
                 {ancestry.map((summary, index) => {
                   const last = index === ancestry.length - 1
                   // The current crumb has no navigation, so it is plain text
@@ -100,7 +112,9 @@ export function ConversationSessionHeader({
                   }
                   return (
                     <span key={summary.id} className={css.crumbSeg}>
-                      {index > 0 && <span className={css.crumbSep}>/</span>}
+                      {(index > 0 || (workspaceName !== undefined && workspaceName !== '')) && (
+                        <span className={css.crumbSep} aria-hidden="true">/</span>
+                      )}
                       {lineage
                         ? summary.subagent
                           ? renderSlot(

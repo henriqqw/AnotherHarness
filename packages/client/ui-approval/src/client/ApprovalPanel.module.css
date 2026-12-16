@@ -60,6 +60,18 @@
   padding: 14px 16px;
 }
 
+/* Key hint keycap, painted so it never joins the accessible name or copy. */
+.keyed::after {
+  content: attr(data-key);
+  margin-inline-start: 8px;
+  padding: 0 4px;
+  border: 0.5px solid currentcolor;
+  font-family: var(--ds-font-family-code);
+  font-size: 10px;
+  line-height: 14px;
+  opacity: 0.6;
+}
+
 .reject:hover:not(:disabled) {
   background: var(--dsw-alias-interactive-bg-hover-danger);
   color: var(--dsw-alias-state-error-primary);

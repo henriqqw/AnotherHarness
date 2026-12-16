@@ -23,8 +23,7 @@ After 0005 the colors and type are retro, but movement and loading still belong 
 ## Non-goals
 
 - Owner mascot art in the running status, loader and hero (waits for the owner's assets).
-- Turn timeline tree, tool headers and error panels (follow-up changes in this spec's language).
-- Session tabs and the workspace sidebar (specs 0004 and workspace/0003).
+- Session tabs and the workspace sidebar (specs 0013 and workspace/0003).
 
 ## User-visible behavior
 
@@ -47,6 +46,11 @@ After 0005 the colors and type are retro, but movement and loading still belong 
 - **AC-6** — Given block progress and skeletons, then progress is a named progressbar with its percentage and a skeleton is one busy status whose items are decorative.
 - **AC-7** — Given the theme, then the motion tokens `--ah-motion-fast` 120ms, `--ah-motion-base` 180ms and `--ah-motion-slow` 260ms exist, the upstream duration and easing variables alias them, and reduced motion sets all three to 0ms.
 - **AC-8** — Given a running Session, then its status shows a decorative braille spinner and no SVG.
+- **AC-9** — Given a settled shell call, then its collapsed header shows the exit code or signal as a chip, in the error tone when it failed, and no chip while it runs.
+- **AC-10** — Given a pending approval, then Allow once and Reject announce Enter and Escape as shortcuts and paint the keycaps from `data-key`, outside the accessible name.
+- **AC-11** — Given a turn error, subcalls and the composer trigger menus, then the error is a toned panel with a painted bracketed code, each subcall draws its own branch so the last closes the rail, and the highlighted menu row carries the signal rule with bracketed group titles.
+- **AC-12** — Given context occupancy, then the composer meter is an eight-cell block gauge that lights from the left, warns at 80% and turns signal red at 95%.
+- **AC-13** — Given a Session in a Workspace, then the header breadcrumb leads with the Workspace name as plain text.
 
 ## Contracts
 
@@ -77,7 +81,7 @@ Ships as the default. Visual only: no upgrade guide is needed.
 1. Motion tokens and the reduced-motion rule.
 2. Frame clock and primitives with tests.
 3. `StateDot`, running status, user prompt line, code panel, composer caret, history skeleton.
-4. Follow-ups in this language: turn timeline tree, tool headers with exit chips, error panels, approval key buttons, TUI trigger menu.
+4. Follow-ups in this language (AC-9..AC-13): turn timeline tree, tool headers with exit chips, error panels, approval key buttons, TUI trigger menu, block context gauge and the Workspace crumb.
 
 ## Verification
 
@@ -91,3 +95,8 @@ Ships as the default. Visual only: no upgrade guide is needed.
 | AC-6 | `packages/client/ui-primitives/tests/pixel-motion.client.spec.tsx` | ☑ |
 | AC-7 | `packages/client/ui-theme/tests/motion-tokens.client.spec.ts` | ☑ |
 | AC-8 | `packages/client/ui-chat/tests/running-status.client.spec.tsx` | ☑ |
+| AC-9 | `packages/client/ui-tool/tests/terminal-card.client.spec.tsx` | ☑ |
+| AC-10 | `packages/client/ui-approval/tests/ui-approval.client.spec.tsx` | ☑ |
+| AC-11 | `packages/client/ui-theme/tests/retro-follow-ups.client.spec.ts` | ☑ |
+| AC-12 | `packages/client/ui-conversation/tests/context-meter.client.spec.tsx` | ☑ |
+| AC-13 | `packages/client/ui-conversation/tests/skeleton.client.spec.tsx` | ☑ |

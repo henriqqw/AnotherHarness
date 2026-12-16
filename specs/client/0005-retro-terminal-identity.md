@@ -23,7 +23,7 @@ The "Field Notes" identity (olive-warm neutrals, lime accent, Plus Jakarta Sans)
 
 - The SQUID mascot, app icons and loader art. They come from owner-supplied pixel art in a later change of this spec.
 - Motion, skeletons and chat layout (spec 0006).
-- Session tabs and the workspace sidebar (specs 0004 and workspace/0003).
+- Session tabs and the workspace sidebar (specs 0013 and workspace/0003).
 
 ## User-visible behavior
 
@@ -72,7 +72,7 @@ Ships as the default theme for both modes. The change is visual only, so no upgr
 2. Font faces, licenses and build wiring (this change).
 3. Tests replacing the 0001/0003 palette and font assertions (this change).
 4. Mascot, app icons, loader and hero art from the owner's pixel art (later).
-5. Component language: bracket labels, btop panels, status glyphs (with specs 0004 and 0006).
+5. Component language: bracket labels, btop panels, status glyphs (with specs 0013 and 0006); the onboarding cards drop their gradient sweep, blur and large radii for a solid card with a signal-red frame.
 
 ## Verification
 

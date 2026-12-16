@@ -61,6 +61,25 @@
    optically larger than the sans path at the same size. The
    half-pixel nudge closes the baseline gap the size difference leaves under
    the row's box-centering (a transform, so flex layout is untouched). */
+/* Exit chip (specs/client/0006): a square bracketed tag in the code font;
+   success stays quiet, a failure takes the error tone. */
+.exitChip {
+  flex: none;
+  margin-left: 8px;
+  padding: 0 4px;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  color: var(--dsw-alias-label-tertiary);
+  font-family: var(--ds-font-family-code);
+  font-size: calc(var(--ah-content-font-size-secondary, 13px) - 2px);
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.exitFailed {
+  border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 50%, transparent);
+  color: var(--dsw-alias-state-error-primary);
+}
+
 .diffStat {
   margin-left: 10px;
   font-family: var(--ds-font-family-code);

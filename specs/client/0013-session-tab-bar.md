@@ -57,6 +57,7 @@ The only way to move between Sessions is the sidebar tree. A user who works on t
 - **AC-8** — Given several open tabs, then only the active tab's Session is retained by the main view.
 - **AC-9** — Given the tab shortcuts, then they cycle, jump, close and reopen tabs, and every Web binding adds `Alt` so the browser's own tab keys are untouched.
 - **AC-10** — Given the strip, then it is a named tablist with one selected tab, arrow keys, Home and End move focus between tabs, and Delete closes the focused tab.
+- **AC-11** — Given a centre column narrower than 560px, then the strip gives way to one switcher that shows the active tab with its position (`[2/5]`) and opens a menu listing every tab with its status; picking one activates it.
 
 ## Contracts
 
@@ -106,3 +107,4 @@ Ships as the default. Users who keep a single Session see one tab. No upgrade gu
 | AC-8 | `packages/client/ui-workspace/tests/workspaces-service.client.spec.ts` | ☑ |
 | AC-9 | `packages/client/ui-workspace/tests/shortcuts.client.spec.ts` | ☑ |
 | AC-10 | `packages/client/ui-workspace/tests/tabs.client.spec.tsx` | ☑ |
+| AC-11 | `packages/client/ui-workspace/tests/tabs.client.spec.tsx` | ☑ |
