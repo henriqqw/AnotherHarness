@@ -1775,26 +1775,28 @@ export interface Config extends ProtocolConfig {
 
 - `inject`: `agents` · `sessionProjections` · `llm`
 - `refs`: `Volatile` (`@anotherharness/cordis`)
-- `source`: [`packages/llm/llm-fallback/src/index.ts:60`](../packages/llm/llm-fallback/src/index.ts)
+- `source`: [`packages/llm/llm-fallback/src/index.ts:67`](../packages/llm/llm-fallback/src/index.ts)
 
 ```ts config-catalog
 /** Live fallback configuration; every field takes effect at the next decision without a remount. */
 export interface Config {
   /** Ordered routes tried after the current one fails; empty disables fallback. */
   chain: Volatile<FallbackChainEntry[]>
+  /** Named route orders selectable as models of the `combo` route; empty registers no route. */
+  combos: Volatile<ModelCombo[]>
   /** Failure codes that start a fallback; non-empty, unique, non-empty items. */
   codes: Volatile<string[]>
   /** Cooldown in milliseconds when the provider names no delay; at most `maxCooldownMs`. */
   defaultCooldownMs: Volatile<number>
   /** Upper bound in milliseconds for any cooldown. */
   maxCooldownMs: Volatile<number>
-  /** Whether a later turn returns to the primary once its cooldown ends. */
+  /** Whether a later turn returns to the primary once its cooldown ends; combos always prefer their own order. */
   returnToPrimary: Volatile<boolean>
   /** Whether a text-only route may continue a request that carries images. */
   allowTextOnlyWithImages: Volatile<boolean>
 }
 
-/** One route of the user's fallback chain. */
+/** One entry of a combo or of the global chain. */
 export interface FallbackChainEntry {
   /** Registered provider route. */
   provider: string
@@ -1803,8 +1805,38 @@ export interface FallbackChainEntry {
   /** Effort to request when the model offers it; otherwise the model's default applies. */
   reasoningEffort?: string
 }
+
+/** One named, ordered list of routes the user selects like a model. */
+export interface ModelCombo {
+  /** Model id of the combo under the `combo` route. */
+  id: string
+  /** Display name. */
+  name: string
+  /** Routes tried in order; empty keeps the combo as an unoffered draft. */
+  entries: FallbackChainEntry[]
+}
 ```
 <!-- END GENERATED config-catalog:@anotherharness/ah-llm-fallback -->
+
+<!-- BEGIN GENERATED config-catalog:@anotherharness/ah-llm-health -->
+<a id="anotherharnessah-llm-health"></a>
+
+## `@anotherharness/ah-llm-health`
+
+- `inject`: `llm`
+- `refs`: `Volatile` (`@anotherharness/cordis`)
+- `source`: [`packages/llm/llm-health/src/index.ts:39`](../packages/llm/llm-health/src/index.ts)
+
+```ts config-catalog
+/** Live check configuration; both fields apply to the next check without a remount. */
+export interface Config {
+  /** Checks in flight at once across every call, 1–16. */
+  concurrency: Volatile<number>
+  /** Milliseconds from send until the body is read, 1000–60000. */
+  timeoutMs: Volatile<number>
+}
+```
+<!-- END GENERATED config-catalog:@anotherharness/ah-llm-health -->
 
 <!-- BEGIN GENERATED config-catalog:@anotherharness/ah-llm-limit-resume -->
 <a id="anotherharnessah-llm-limit-resume"></a>

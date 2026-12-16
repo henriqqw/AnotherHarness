@@ -70,6 +70,8 @@ flowchart LR
   pkg_llm_limit_resume["llm-limit-resume"]
   svc_llmLimitResume["ctx.llmLimitResume<br/>Resume at a provider limit reset"]
   pkg_ui_llm_limits["ui-llm-limits"]
+  pkg_llm_health["llm-health"]
+  svc_providerHealth["ctx.providerHealth<br/>Provider health check"]
   pkg_deepseek_llm_api_extensions["deepseek-llm-api-extensions"]
   svc_deepseekLlmApiExtensions["ctx.deepseekLlmApiExtensions<br/>Official DeepSeek request extensions"]
   pkg_session_log_deepseek["session-log-deepseek"]
@@ -368,6 +370,7 @@ flowchart LR
   pkg_jobs_local --> svc_jobs
   pkg_llm --> svc_llm
   pkg_llm_deepseek --> svc_llm
+  pkg_llm_health --> svc_providerHealth
   pkg_llm_limit_resume --> svc_llmLimitResume
   pkg_llm_pi_ai --> svc_llm
   pkg_llm_replay --> svc_llm
@@ -627,6 +630,7 @@ flowchart LR
 | `ctx.llm` | `seam` | [`llm`](../packages/llm/llm) | [`llm-deepseek`](../packages/llm/llm-deepseek), [`llm-pi-ai`](../packages/llm/llm-pi-ai), [`llm-replay`](../packages/test-support/llm-replay) | [`agent-loop`](../packages/core/agent-loop), [`compaction-basic`](../packages/compaction/compaction-basic) | - | 适配器注册提供方实现；agent loop（智能体循环）与压缩功能调用提供方无关的流服务。 |
 | `ctx.visionBridge` | `core` | [`llm-vision-bridge`](../packages/llm/llm-vision-bridge) | - | [`api-session-controller`](../packages/api/session-controller) | - | 使用所配置的支持图片的路由描述已存储的图片；提示词接收会在被卸载的图片旁记录每条描述。 |
 | `ctx.llmLimitResume` | `core` | [`llm-limit-resume`](../packages/llm/llm-limit-resume) | - | `ui-llm-limits` | - | 通过宿主 schedule 在速率限制或配额失败报告的重置时间安排继续，由点击触发或自动进行，并在用户先行操作时取消。 |
+| `ctx.providerHealth` | `core` | [`llm-health`](../packages/llm/llm-health) | - | - | - | 用户检查提供方路由时，经同一个共享限流器为每条路由发送一个不花 token 的列表或密钥请求，并按要求获取网站图标；不保留任何结果。 |
 | `ctx.deepseekLlmApiExtensions` | `seam` | [`deepseek-llm-api-extensions`](../packages/llm/deepseek-llm-api-extensions) | [`session-log-deepseek`](../packages/session/session-log-deepseek), [`plugin-package-inventory-deepseek`](../packages/llm/plugin-package-inventory-deepseek) | [`llm-deepseek`](../packages/llm/llm-deepseek) | - | 插件准备彼此独立的顶层字段；官方适配器会合并这些字段，并在 HTTP 接受后提交其交付状态。 |
 | `ctx.tokenMeter` | `core` | [`token-meter`](../packages/llm/token-meter) | - | [`compaction-basic`](../packages/compaction/compaction-basic) | - | 拥有按会话隔离的回放折叠区；压力消费方共享不可变且带修订版本的测量结果。 |
 | `ctx.toolResultPruner` | `core` | [`compaction-tool-result-pruner`](../packages/compaction/compaction-tool-result-pruner) | - | [`compaction-basic`](../packages/compaction/compaction-basic) | - | 在摘要压缩前，通过可回放的单节点表层替换来改写过大的当前工具结果。 |

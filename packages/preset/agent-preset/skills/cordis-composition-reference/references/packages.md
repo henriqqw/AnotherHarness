@@ -296,6 +296,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@anotherharness/ah-llm-deepseek-account` | yes | DeepSeek account provider authentication and discovery |
 | `@anotherharness/ah-llm-deepseek-api-key` | yes | DeepSeek api-key provider authentication and discovery |
 | `@anotherharness/ah-llm-fallback` | yes | User-configured model fallback across exact provider/model routes for the AnotherHarness |
+| `@anotherharness/ah-llm-health` | yes | Explicit, token-free provider health checks and site-icon fetches behind the providerHealth Remote namespace |
 | `@anotherharness/ah-llm-limit-resume` | yes | Resume a conversation at the provider-reported reset time after a rate-limit or quota failure, through the Host schedule |
 | `@anotherharness/ah-llm-pi-ai` | yes | pi-ai-backed DeepSeek adapter for the AnotherHarness LLM seam (design-verification twin of ah-llm-deepseek) |
 | `@anotherharness/ah-llm-retry` | yes | Provider-routed LLM request retry policy for the AnotherHarness |

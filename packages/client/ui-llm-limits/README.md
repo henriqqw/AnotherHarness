@@ -56,7 +56,7 @@ Both times come from the failure row's own formatter, so the action and the row'
 
 While the Host serves the [`llm-fallback`](../../llm/llm-fallback/README.md) configuration, **Settings → Models** also shows a **Fallback models** card. It lists the chain in order with **Up**, **Down** and **Remove** on each entry, a reasoning-effort choice for models that offer one, and a provider and model picker that adds an entry. Every change writes the whole `chain` field through the shared configuration form; a refused or failed save keeps the accepted chain and shows an error. Entries the model catalog cannot serve are flagged: a provider that is not configured, a model the provider does not list, or an effort the model does not offer. A provider whose own listing failed is not flagged.
 
-While a fallback serves a Session, a chip below the composer names the active model and when the original model is tried again, from the Session's `llmFallback` projection view.
+While a fallback serves a Session, a chip below the composer names the active model and when the original model is tried again, from the Session's `llmFallback` projection view. While a model combo serves the Session, the chip names the combo and the entry in use, and while an earlier entry cools down, when it is tried again. The chain editor does not offer the `combo` route as a fallback provider.
 
 -----
 

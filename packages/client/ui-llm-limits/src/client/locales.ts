@@ -37,6 +37,8 @@ export const en = {
   'fallback.chip': 'Using {active} in place of {primary}',
   'fallback.chipUntil': 'Using {active} · {primary} is tried again after {time}',
   'fallback.timeLocale': 'en-US',
+  'fallback.combo': '{combo} · using {entry}',
+  'fallback.comboUntil': '{combo} · using {entry} · an earlier model is tried again after {time}',
 }
 
 /** Chinese copy. */
@@ -78,4 +80,6 @@ export const zh: Record<keyof typeof en, string> = {
   'fallback.chip': '正在使用 {active} 代替 {primary}',
   'fallback.chipUntil': '正在使用 {active} · {primary} 将在 {time} 后重试',
   'fallback.timeLocale': 'zh-CN',
+  'fallback.combo': '{combo} · 正在使用 {entry}',
+  'fallback.comboUntil': '{combo} · 正在使用 {entry} · 更靠前的模型将在 {time} 后重试',
 }

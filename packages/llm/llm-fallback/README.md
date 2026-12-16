@@ -45,6 +45,7 @@ Choose it for agent runs where a provider limit should not stop the conversation
 | Field | Default | Meaning |
 |---|---|---|
 | `chain` | `[]` | Ordered `{ provider, model, reasoningEffort? }` routes; no two entries share a provider and model. |
+| `combos` | `[]` | Named `{ id, name, entries }` route orders, selected as model `<id>` of the virtual `combo` route; `id` matches `^[a-z0-9][a-z0-9-]{0,63}$` and is unique, `name` is not blank, entries follow the `chain` rules, and a combo without entries is an unoffered draft. Neither `chain` nor a combo entry may name provider `combo`. |
 | `codes` | `RATE_LIMIT`, `QUOTA`, `ACCOUNT_QUOTA` | Failure codes that start a fallback; non-empty and unique. |
 | `defaultCooldownMs` | `300000` | Cooldown of a failed route when the provider names no delay; at most `maxCooldownMs`. |
 | `maxCooldownMs` | `86400000` | Upper bound of every cooldown. |
@@ -56,6 +57,8 @@ Every field is live: an edit applies at the next decision without a remount. The
 ### What you can observe
 
 A switch appends `llm/fallback` with `phase: switched`, the failed route, the new route, the stored primary, the failure, the failed route's cooldown end, and every chain entry passed over with its reason (`cooling`, `unroutable`, `context-window`, or `image-input`). The loop then logs the new route's `request/header` and `request/context`. A later turn's first step whose primary has cooled down writes `phase: restored` before its request. When no entry is eligible, one `phase: exhausted` event lists them and the turn ends with the original failure. The `llmFallback` projection exposes the active route, the primary, and when the primary is tried again.
+
+While `combos` is non-empty, the plugin registers the virtual `combo` route (`LlmProviderInfo.virtual`), which lists one model per combo with entries; live edits replace the route set. A request of a combo Session goes to the first entry that is not cooling and that no skip reason excludes. A change of serving entry appends `llm/combo` with `phase: routed` before the request, a configured failure appends `phase: switched` and retries the same step on the next entry, and no eligible entry appends `phase: exhausted`: at request preparation the turn ends with `COMBO_EXHAUSTED`, after a failure with the original failure. A combo never consults `chain`, and `returnToPrimary` does not apply to it. The projection's `combo` view names the combo, its serving entry, and the earliest return time of a cooling entry passed over.
 
 ### Failures and recovery
 
@@ -78,14 +81,15 @@ The user's chain is the only source of routes, and the Session log is the only s
 | File | Role |
 |---|---|
 | [`src/index.ts`](src/index.ts) | The function plugin: Config, the switch decision, and the three listeners |
+| [`src/combo-route.ts`](src/combo-route.ts) | The virtual `combo` route adapter and combo lookup |
 | [`src/policy.ts`](src/policy.ts) | `fallbackCooldownUntil` and exact-route identity |
 | [`src/projection.ts`](src/projection.ts) | The `llmFallback` fold and its client view |
 | [`src/types.ts`](src/types.ts) | Browser-safe `llm/fallback` payload and view types |
-| [`src/brand.ts`](src/brand.ts) | The `FallbackId` brand |
+| [`src/brand.ts`](src/brand.ts) | The `FallbackId` and `ComboId` brands |
 
 ### Listener placement
 
-`agent/request-error` delegates first, then walks the chain. `agent/request` and `system-prompt/assemble` are Host-level prepended listeners, so they run outside the Agent-scoped model selection and see its result; they rewrite only a proposal that names the stored primary, the active route, or a route that already failed in the current step, so a route another plugin chose passes through. A restore is decided once, when the first step of a later turn assembles its prompt, and applied by that step's first request.
+`agent/request-error` delegates first, then walks the chain. `agent/request` and `system-prompt/assemble` are Host-level prepended listeners, so they run outside the Agent-scoped model selection and see its result; they rewrite only a proposal that names the stored primary, the active route, or a route that already failed in the current step, so a route another plugin chose passes through. A restore is decided once, when the first step of a later turn assembles its prompt, and applied by that step's first request. One resolution function serves all three listeners for combos: a proposal that names `combo/<id>`, the combo's serving entry, or an entry that failed in this step is routed through the combo, and the assembled `provider` and `model` variables name the entry the same resolution picks.
 
 ### Cooldowns
 
@@ -99,6 +103,7 @@ The user's chain is the only source of routes, and the Session log is the only s
 ## Further Exploration
 
 - [Spec llm/0002](../../../specs/llm/0002-user-configured-model-fallback.md) — the acceptance criteria and design.
+- [Spec llm/0003](../../../specs/llm/0003-named-model-combos.md) — named model combos.
 - [User-configured model fallback](../../../.agents/notes/implemented/feature/2026-12-14-user-configured-model-fallback.md) — the decision record.
 - [Bounded LLM request recovery](../../../.agents/notes/implemented/architecture/2026-06-21-bounded-llm-request-recovery.md) — the same-route recovery this package extends.
 - [ah-llm-retry](../llm-retry/README.md) — the same-route retry executor that runs before a fallback.

@@ -51,6 +51,7 @@ export * from './assistant-stream.ts'
 export * from './message.ts'
 export * from './retry-policy.ts'
 export * from './provider-headers.ts'
+export * from './model-listing.ts'
 export { BlockAssembler } from './assembler.ts'
 export { callConfigEquals, isAgentLoopRequest, markAgentLoopRequest } from './call-config.ts'
 export type { ConfigureCall, LlmCallConfig, LlmCallConfigAdapterDefaults, LlmCallControls } from './call-config.ts'
@@ -201,6 +202,22 @@ export interface PreparedAdapterCall {
 }
 
 /**
+ * The one token-free request that checks a route's endpoint and credential,
+ * sent as a `GET` without a body. It carries the credential, so it stays on
+ * the Host: it is never returned through a Remote and never logged.
+ */
+export interface LlmHealthRequest {
+  /** Absolute URL; its origin is the route's configured endpoint origin. */
+  url: string
+  /** Includes the credential; held by the Host only, never returned or logged. */
+  headers: Record<string, string>
+  /** How a 2xx body is read: as a model listing, or as a key description whose fields are not kept. */
+  reads: 'model-listing' | 'key-info'
+  /** False when no credential is sent or the endpoint answers without checking it. */
+  verifiesKey: boolean
+}
+
+/**
  * Provider-wire adapter for the harness message and stream vocabulary. Register implementations
  * with `ctx.llm.registerAdapter(providers, adapter)`. Every provider HTTP request must include
  * `attributionHeaders()`; prove the headers are added in the wire request or library header hook. The direct-fetch
@@ -281,6 +298,29 @@ export abstract class LlmAdapter {
       model: await this.resolveModel(provider, model, signal),
       stream: options => this.stream(options),
     }
+  }
+
+  /**
+   * Build the one token-free request that checks a route's endpoint and
+   * credential, for the provider health check. The default has none, which
+   * the check reports as unverifiable.
+   * @param _provider - a route passed to `registerAdapter()` for this instance.
+   * @param _signal - cancellation for the credential lookup.
+   * @returns the request, or `undefined` when the route has no token-free check.
+   * @throws LlmError `MISSING_CREDENTIAL` when the route needs a credential and none resolves.
+   */
+  healthRequest(_provider: string, _signal?: AbortSignal): Promise<LlmHealthRequest | undefined> {
+    return Promise.resolve(undefined)
+  }
+
+  /**
+   * Name the origin a route's model requests reach, for a surface that fetches
+   * the provider's own site icon. The default names none.
+   * @param _provider - a route passed to `registerAdapter()` for this instance.
+   * @returns an `http(s)://host[:port]` origin, or `undefined` when the route has no single endpoint.
+   */
+  endpointOrigin(_provider: string): string | undefined {
+    return undefined
   }
 
   /**
@@ -440,7 +480,7 @@ export class LlmRuntime extends TypertRemoteService {
         ?? resolveRetryPolicy(undefined, `llm: provider "${provider}" retryPolicy`)
       registrations.push({
         adapter,
-        provider: { id: info.id, name: info.name },
+        provider: { id: info.id, name: info.name, ...info.virtual === true ? { virtual: true } : {} },
         retryPolicy,
       })
     }
@@ -669,6 +709,31 @@ export class LlmRuntime extends TypertRemoteService {
    */
   imageRequestPricing(provider: string, model: string): LlmImageRequestPricing | undefined {
     return this.adapters.get(provider)?.adapter.imageRequestPricing(provider, model)
+  }
+
+  /**
+   * Build the token-free health request of one registered route. Not a Remote
+   * method: the headers carry the credential, which never leaves the Host.
+   * @param provider - registered provider route.
+   * @param signal - cancellation for the adapter's credential lookup.
+   * @returns the adapter's request with detached headers, or `undefined` when
+   *   the route has no token-free check.
+   * @throws LlmError `NO_ADAPTER` for an unregistered route, or the adapter's
+   *   `MISSING_CREDENTIAL` when the route needs a credential and none resolves.
+   */
+  async healthRequest(provider: string, signal?: AbortSignal): Promise<LlmHealthRequest | undefined> {
+    const request = await this.registration(provider).adapter.healthRequest(provider, signal)
+    return request === undefined ? undefined : { ...request, headers: { ...request.headers } }
+  }
+
+  /**
+   * Name the origin one registered route's model requests reach.
+   * @param provider - registered provider route.
+   * @returns the adapter's `http(s)://host[:port]` origin, or `undefined` when it names none.
+   * @throws LlmError `NO_ADAPTER` for an unregistered route.
+   */
+  endpointOrigin(provider: string): string | undefined {
+    return this.registration(provider).adapter.endpointOrigin(provider)
   }
 
   /**

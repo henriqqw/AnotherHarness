@@ -11,3 +11,15 @@ export type FallbackId = Branded<'FallbackId'>
 export function FallbackId(id: string): FallbackId {
   return id as FallbackId
 }
+
+/** User-chosen identity of one model combo, selected as model `<id>` of the `combo` route. */
+export type ComboId = Branded<'ComboId'>
+
+/**
+ * Brand a combo identity read from the Config or a durable event.
+ * @param id - combo identity.
+ * @returns the same string, branded; no validation is performed.
+ */
+export function ComboId(id: string): ComboId {
+  return id as ComboId
+}

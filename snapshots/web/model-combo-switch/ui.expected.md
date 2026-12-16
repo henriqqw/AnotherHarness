@@ -1,0 +1,2 @@
+- group:
+  - status: "Switched from deepseek-official/deepseek-v4-flash to deepseek-official/deepseek-v4-pro in combo work: deepseek-official/deepseek-v4-flash ran out of quota and will be tried again after {{time}}"

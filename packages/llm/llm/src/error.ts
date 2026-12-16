@@ -50,6 +50,19 @@ export const EMPTY_RESPONSE_CODE = 'EMPTY_RESPONSE'
  */
 export const INVALID_CREDENTIAL_CODE = 'INVALID_CREDENTIAL'
 
+/**
+ * Code for a request that names a model combo without entries. It is raised
+ * before any provider request and is not retryable.
+ */
+export const COMBO_EMPTY_CODE = 'COMBO_EMPTY'
+
+/**
+ * Code for a request whose model combo has no eligible entry. It is raised
+ * before any provider request and is not retryable; the message names the
+ * combo and each entry's reason.
+ */
+export const COMBO_EXHAUSTED_CODE = 'COMBO_EXHAUSTED'
+
 /** Structured codes and plain phrases that explicitly name a context bound being exceeded. */
 const STRUCTURED_CONTEXT_OVERFLOW = new RegExp(
   String.raw`(?:^|[^a-z0-9])context[\s_-](?:length|window)[\s_-]`

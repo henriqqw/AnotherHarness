@@ -34,6 +34,7 @@ llm 组提供 harness 的模型调用能力：一个提供方无关的服务，�
 | [`llm-fallback/`](llm-fallback/README.zh.md) | 让受速率或配额限制的请求在用户回退链中第一个合格的路由上继续，之后再恢复主模型 | 监听 `agent/request-error`、`agent/request`、`system-prompt/assemble` |
 | [`llm-retry/`](llm-retry/README.zh.md) | 在持久 agent 步骤边界上按各提供方策略重试失败的模型请求 | 监听 `agent/request-error` |
 | [`llm-limit-resume/`](llm-limit-resume/README.zh.md) | 在提供方报告的速率限制或配额重置时间安排继续，由点击触发或自动进行 | `ctx.llmLimitResume` |
+| [`llm-health/`](llm-health/README.zh.md) | 在用户要求时用一次不花 token 的列表或密钥请求检查提供方路由，并获取路由的网站图标 | `ctx.providerHealth` |
 | [`token-meter/`](token-meter/README.zh.md) | 用固定启发式规则从持久会话日志测量请求与上下文压力 | `ctx.tokenMeter` |
 
 -----

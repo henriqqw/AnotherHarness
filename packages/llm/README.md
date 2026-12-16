@@ -34,6 +34,7 @@ The llm group provides the harness's model-call capability: one provider-neutral
 | [`llm-fallback/`](llm-fallback/README.md) | Continues a rate- or quota-limited request on the first eligible route of the user's chain and restores the primary later | listens to `agent/request-error`, `agent/request`, `system-prompt/assemble` |
 | [`llm-retry/`](llm-retry/README.md) | Retries failed model requests under each provider's policy at durable agent-step boundaries | listens to `agent/request-error` |
 | [`llm-limit-resume/`](llm-limit-resume/README.md) | Schedules a resume at the time a provider says its rate limit or quota resets, on a click or automatically | `ctx.llmLimitResume` |
+| [`llm-health/`](llm-health/README.md) | Checks provider routes with one token-free listing or key request when the user asks, and fetches a route's site icon | `ctx.providerHealth` |
 | [`token-meter/`](token-meter/README.md) | Measures request and context pressure from the durable session log with a fixed heuristic | `ctx.tokenMeter` |
 
 -----

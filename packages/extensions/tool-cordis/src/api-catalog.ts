@@ -1492,6 +1492,20 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         returns: 'the owning adapter\'s image pricing for the route, when declared.',
       },
       {
+        signature: 'async healthRequest(provider: string, signal?: AbortSignal): Promise<LlmHealthRequest | undefined>',
+        description: 'Build the token-free health request of one registered route. Not a Remote method: the headers carry the credential, which never leaves the Host.',
+        parameters: [{ name: 'provider', description: 'registered provider route.' }, { name: 'signal', description: 'cancellation for the adapter\'s credential lookup.' }],
+        returns: 'the adapter\'s request with detached headers, or `undefined` when the route has no token-free check.',
+        throws: ['LlmError `NO_ADAPTER` for an unregistered route, or the adapter\'s `MISSING_CREDENTIAL` when the route needs a credential and none resolves.'],
+      },
+      {
+        signature: 'endpointOrigin(provider: string): string | undefined',
+        description: 'Name the origin one registered route\'s model requests reach.',
+        parameters: [{ name: 'provider', description: 'registered provider route.' }],
+        returns: 'the adapter\'s `http(s)://host[:port]` origin, or `undefined` when it names none.',
+        throws: ['LlmError `NO_ADAPTER` for an unregistered route.'],
+      },
+      {
         signature: 'fileRequestText(ref: FileAttachmentRef): string',
         description: 'Resolve the exact text one durable file occurrence contributes to every provider request in the current execution environment.',
         parameters: [{ name: 'ref', description: 'durable verbatim file reference from model history.' }],
@@ -1874,6 +1888,34 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         signature: 'readonly telemetryDisabledEnv: string | undefined',
         description: 'Launch-time AH_TELEMETRY_DISABLED value; any non-empty value opts out.',
         parameters: [],
+      },
+    ],
+  },
+  {
+    key: 'providerHealth',
+    summary: 'Host service behind the `providerHealth` Remote.',
+    description: 'Host service behind the `providerHealth` Remote.',
+    methods: [
+      {
+        signature: '@Remote(\'check\') async check(request: ProviderCheckRequest, signal: AbortSignal): Promise<ProviderCheck>',
+        description: 'Check one registered route.',
+        parameters: [{ name: 'request', description: 'the route to check.' }, { name: 'signal', description: 'caller cancellation.' }],
+        returns: 'the route\'s check.',
+        throws: ['RemoteError `provider-health/unknown-provider` for an unregistered or virtual route, or `gateway/cancelled` when the caller aborts.'],
+      },
+      {
+        signature: '@Remote(\'checkAll\') async checkAll(_request: ProviderCheckAllRequest, signal: AbortSignal): Promise<ProviderCheck[]>',
+        description: 'Check every registered route that is not virtual, through the same limiter.',
+        parameters: [{ name: '_request', description: 'takes no fields.' }, { name: 'signal', description: 'caller cancellation.' }],
+        returns: 'one check per route, in `listProviders()` order.',
+        throws: ['RemoteError `gateway/cancelled` when the caller aborts.'],
+      },
+      {
+        signature: '@Remote(\'siteIcon\') async siteIcon(request: SiteIconRequest, signal: AbortSignal): Promise<SiteIcon>',
+        description: 'Fetch the site icon of one route\'s endpoint origin, without its credential.',
+        parameters: [{ name: 'request', description: 'the route whose origin serves the icon.' }, { name: 'signal', description: 'caller cancellation.' }],
+        returns: 'the icon as a data URI, which the Host does not store.',
+        throws: ['RemoteError `provider-health/unknown-provider`, `provider-icon/*`, or `gateway/cancelled`.'],
       },
     ],
   },
@@ -6141,7 +6183,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'LlmAdapter',
-    declaration: 'export abstract class LlmAdapter {\n    providerInfo(provider: string): LlmProviderInfo;\n    providerRetryPolicy(_provider: string): ResolvedRetryPolicy | undefined;\n    imageRequestPricing(_provider: string, _model: string): LlmImageRequestPricing | undefined;\n    listModels(_provider: string): Promise<readonly LlmModelInfo[]>;\n    resolveModel(provider: string, model: string, _signal?: AbortSignal): Promise<LlmResolvedModelInfo>;\n    async prepareCall(provider: string, model: string, signal?: AbortSignal): Promise<PreparedAdapterCall>;\n    abstract stream(options: GenerateOptions): AsyncIterable<StreamChunk>;\n}',
+    declaration: 'export abstract class LlmAdapter {\n    providerInfo(provider: string): LlmProviderInfo;\n    providerRetryPolicy(_provider: string): ResolvedRetryPolicy | undefined;\n    imageRequestPricing(_provider: string, _model: string): LlmImageRequestPricing | undefined;\n    listModels(_provider: string): Promise<readonly LlmModelInfo[]>;\n    resolveModel(provider: string, model: string, _signal?: AbortSignal): Promise<LlmResolvedModelInfo>;\n    async prepareCall(provider: string, model: string, signal?: AbortSignal): Promise<PreparedAdapterCall>;\n    healthRequest(_provider: string, _signal?: AbortSignal): Promise<LlmHealthRequest | undefined>;\n    endpointOrigin(_provider: string): string | undefined;\n    abstract stream(options: GenerateOptions): AsyncIterable<StreamChunk>;\n}',
   },
   {
     name: 'LlmAttemptId',
@@ -6172,6 +6214,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface LlmFailure {\n    readonly message: string;\n    readonly code: string;\n    readonly status?: number;\n    readonly providerRetryAfterMs?: number;\n    readonly requestId?: ProviderRequestId;\n    readonly offloadImages?: number;\n}',
   },
   {
+    name: 'LlmHealthRequest',
+    declaration: 'export interface LlmHealthRequest {\n    url: string;\n    headers: Record<string, string>;\n    reads: \'model-listing\' | \'key-info\';\n    verifiesKey: boolean;\n}',
+  },
+  {
     name: 'LlmImageRequestPrice',
     declaration: 'export interface LlmImageRequestPrice {\n    visualTokens: number;\n    text: string;\n}',
   },
@@ -6197,7 +6243,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'LlmProviderInfo',
-    declaration: 'export interface LlmProviderInfo {\n    id: string;\n    name: string;\n}',
+    declaration: 'export interface LlmProviderInfo {\n    id: string;\n    name: string;\n    virtual?: true;\n}',
   },
   {
     name: 'LlmReasoningEffortInfo',
@@ -6209,7 +6255,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'LlmRuntime',
-    declaration: 'export class LlmRuntime extends TypertRemoteService {\n    constructor(ctx: Context);\n    registerAdapter(providers: string[], adapter: LlmAdapter): AdapterRegistrationHandle;\n    @Remote\n    listProviders(): LlmProviderInfo[];\n    registerConfigurableProviders(entries: readonly LlmConfigurableProvider[]): DirectoryRegistrationHandle;\n    @Remote\n    listConfigurableProviders(): LlmConfigurableProvider[];\n    registerModelDiscovery(settingsNs: string, discover: (request: LlmModelDiscoveryRequest, signal?: AbortSignal) => Promise<readonly LlmDiscoveredModel[]>): () => void;\n    async discoverModels(settingsNs: string, request: LlmModelDiscoveryRequest, signal?: AbortSignal): Promise<LlmDiscoveredModel[]>;\n    @Remote(\'discoverModels\')\n    async remoteDiscoverModels(settingsNs: string, request: LlmModelDiscoveryRequest, signal: AbortSignal): Promise<LlmDiscoveredModel[]>;\n    providerRetryPolicy(provider: string): ResolvedRetryPolicy;\n    imageRequestPricing(provider: string, model: string): LlmImageRequestPricing | undefined;\n    fileRequestText(ref: FileAttachmentRef): string;\n    async listModels(provider: string): Promise<LlmModelInfo[]>;\n    async resolveModelInfo(provider: string, model: string, signal?: AbortSignal): Promise<LlmResolvedModelInfo>;\n    async resolveCallConfig(config: LlmCallConfig, signal?: AbortSignal): Promise<LlmCallConfig>;\n    async prepareCall(config: LlmCallConfig, signal?: AbortSignal, configure?: ConfigureCall): Promise<PreparedLlmCall>;\n    strea /* …truncated — full shape in source */',
+    declaration: 'export class LlmRuntime extends TypertRemoteService {\n    constructor(ctx: Context);\n    registerAdapter(providers: string[], adapter: LlmAdapter): AdapterRegistrationHandle;\n    @Remote\n    listProviders(): LlmProviderInfo[];\n    registerConfigurableProviders(entries: readonly LlmConfigurableProvider[]): DirectoryRegistrationHandle;\n    @Remote\n    listConfigurableProviders(): LlmConfigurableProvider[];\n    registerModelDiscovery(settingsNs: string, discover: (request: LlmModelDiscoveryRequest, signal?: AbortSignal) => Promise<readonly LlmDiscoveredModel[]>): () => void;\n    async discoverModels(settingsNs: string, request: LlmModelDiscoveryRequest, signal?: AbortSignal): Promise<LlmDiscoveredModel[]>;\n    @Remote(\'discoverModels\')\n    async remoteDiscoverModels(settingsNs: string, request: LlmModelDiscoveryRequest, signal: AbortSignal): Promise<LlmDiscoveredModel[]>;\n    providerRetryPolicy(provider: string): ResolvedRetryPolicy;\n    imageRequestPricing(provider: string, model: string): LlmImageRequestPricing | undefined;\n    async healthRequest(provider: string, signal?: AbortSignal): Promise<LlmHealthRequest | undefined>;\n    endpointOrigin(provider: string): string | undefined;\n    fileRequestText(ref: FileAttachmentRef): string;\n    async listModels(provider: string): Promise<LlmModelInfo[]>;\n    async resolveModelInfo(provider: string, model: string, signal?: AbortSignal): Promise<LlmResolvedModelInfo>;\n    async resolveCallConfig(config: LlmCallConfig, signal?: AbortS /* …truncated — full shape in source */',
   },
   {
     name: 'LocalAtInput',
@@ -6730,6 +6776,22 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'PromptSubmitResult',
     declaration: 'export type PromptSubmitResult = {\n    text: string;\n    context?: readonly string[];\n    drop?: undefined;\n} | {\n    drop: string;\n    text?: undefined;\n    context?: undefined;\n};',
+  },
+  {
+    name: 'ProviderCheck',
+    declaration: 'export interface ProviderCheck {\n    provider: string;\n    checkedAt: number;\n    result: ProviderCheckResult;\n}',
+  },
+  {
+    name: 'ProviderCheckAllRequest',
+    declaration: 'export type ProviderCheckAllRequest = Record<string, never>;',
+  },
+  {
+    name: 'ProviderCheckRequest',
+    declaration: 'export interface ProviderCheckRequest {\n    provider: string;\n}',
+  },
+  {
+    name: 'ProviderCheckResult',
+    declaration: 'export type ProviderCheckResult = {\n    kind: \'ok\';\n    latencyMs: number;\n    modelCount?: number;\n    keyVerified: boolean;\n} | {\n    kind: \'auth\';\n    status?: number;\n} | {\n    kind: \'rate-limited\';\n    retryAfterMs?: number;\n} | {\n    kind: \'unreachable\';\n    timedOut: boolean;\n} | {\n    kind: \'unverifiable\';\n    status?: number;\n} | {\n    kind: \'error\';\n    status: number;\n};',
   },
   {
     name: 'ProviderRequestId',
@@ -7730,6 +7792,14 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'SignInErrorCode',
     declaration: 'export type SignInErrorCode = \'no-response\' | \'network\' | \'protocol\' | \'expired\' | \'storage\';',
+  },
+  {
+    name: 'SiteIcon',
+    declaration: 'export interface SiteIcon {\n    icon: string;\n}',
+  },
+  {
+    name: 'SiteIconRequest',
+    declaration: 'export interface SiteIconRequest {\n    provider: string;\n}',
   },
   {
     name: 'SkillBundleReason',
