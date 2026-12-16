@@ -742,6 +742,7 @@ select.input {
   width: 8px;
   height: 8px;
   border-radius: 50%;
+  corner-shape: round;
   background: var(--dsw-alias-state-idle-primary);
 }
 
@@ -820,7 +821,7 @@ select.input {
 }
 
 .providerTile:focus-visible {
-  outline: 2px solid var(--dsw-alias-brand-marker);
+  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color);
   outline-offset: 1px;
 }
 
