@@ -1,0 +1,9 @@
+version: 1
+scenario: model-fallback
+profile: web
+composition: default
+recording: authored
+header:
+  class: default
+session:
+  source: ../../session/model-fallback-switch/session.v4.jsonl

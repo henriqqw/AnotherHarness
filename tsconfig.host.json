@@ -176,6 +176,7 @@
     "apps/web/tests/rate-limit-reset.e2e.ts",
     "apps/web/tests/limit-resume.e2e.ts",
     "apps/web/tests/model-combo-switch.e2e.ts",
+    "apps/web/tests/model-fallback.e2e.ts",
     "apps/web/tests/skill-tool-row.e2e.ts",
     "apps/web/tests/tool-details.e2e.ts",
     "apps/web/tests/turn-tail-actions.e2e.ts",
