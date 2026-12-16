@@ -160,7 +160,7 @@ export function installWorkspaceShortcuts(
       ? { status: 'blocked', reason: t('shortcut.noSession') }
       : { status: 'handled', run: () => { navigation.reopenClosedTab() } }))
   for (let n = 1; n <= 9; n++) {
-    register(`tab.goto.${String(n)}`, () => t('tabs.goto', { n }), [`tab ${String(n)}`], `Digit${String(n)}`, ['primary'], ['primary', 'alt'], () => {
+    register(`tab.goto-${String(n)}`, () => t('tabs.goto', { n }), [`tab ${String(n)}`], `Digit${String(n)}`, ['primary'], ['primary', 'alt'], () => {
       const { ids } = navigation.tabs.getSnapshot()
       // Tab 9 is the last tab, as in browsers.
       const target = n === 9 ? ids.at(-1) : ids[n - 1]

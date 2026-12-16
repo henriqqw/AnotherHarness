@@ -64,7 +64,7 @@ The only way to move between Sessions is the sidebar tree. A user who works on t
 - New root slot `shell.tabs` (`kind: 'single'`, `scope: 'root'`) in `@squidharness/squid-client-ui-layout/client`'s `SlotMap`. `AppFrame` renders it at the top of the centre column and wraps the main panels in their own flex row.
 - `UiWorkspace` gains `tabs` (observable `SessionTabsState`), `closeTab`, `closeTabs`, `reopenClosedTab`, `moveTab` and `setTabPinned`.
 - New inject contract `SessionTabBarInjected` and props `SessionTabBarProps` in `ui-workspace`'s `contract/slots.ts`.
-- New shortcut ids `tab.next`, `tab.previous`, `tab.close`, `tab.reopen`, `tab.goto.1` … `tab.goto.9`.
+- New shortcut ids `tab.next`, `tab.previous`, `tab.close`, `tab.reopen`, `tab.goto-1` … `tab.goto-9`.
 - New browser storage key `squid.sessions.tabs.v1` holding `{ ids, pinned, closed }` Session ids. Nothing leaves the machine.
 - No Host, Session-log or wire change.
 

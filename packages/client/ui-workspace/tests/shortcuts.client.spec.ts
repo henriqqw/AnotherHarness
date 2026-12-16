@@ -10,6 +10,7 @@ import type { SessionId } from '@squidharness/squid-session/types'
 import type { ShortcutCommand, ShortcutGesture, ShortcutPlatform } from '@squidharness/squid-client-shortcuts/client'
 import type { PanelInfo, MainPanelId } from '@squidharness/squid-client-ui-layout/client'
 import { ShortcutRegistry } from '../../shortcuts/src/client/registry.ts'
+import { parseShortcutDefinitions } from '../../shortcuts/src/configuration.ts'
 import { createWorkspaceShortcutControls, installWorkspaceShortcuts } from '../src/client/shortcuts.ts'
 import { en, zh } from '../src/client/locales.ts'
 import type { SessionTabsState } from '../src/client/tabs.ts'
@@ -84,12 +85,14 @@ describe('workspace shortcut ownership', () => {
   })
   it('registers the Session and tab commands with Desktop and Web defaults and removes registrations with the plugin', async () => {
     const b = await bench()
-    const gotos = Array.from({ length: 9 }, (_, index) => `tab.goto.${String(index + 1)}`)
+    const gotos = Array.from({ length: 9 }, (_, index) => `tab.goto-${String(index + 1)}`)
     expect(b.registry.catalog.getSnapshot().map(row => row.id)).toEqual([
       'session.new', 'session.search', 'workspace.add', 'session.rename', 'session.fork', 'session.archive',
       'tab.next', 'tab.previous', 'tab.close', 'tab.reopen', ...gotos,
     ])
     expect(b.registry.catalog.getSnapshot().every(row => row.keys.length > 0)).toBe(true)
+    // The Desktop main process validates this catalog at IPC ingress and rejects all of it on one bad id.
+    expect(() => parseShortcutDefinitions(b.registry.definitions())).not.toThrow()
     const web = await bench('web')
     expect(web.registry.catalog.getSnapshot().map(row => row.aria).slice(0, 6)).toEqual([
       'Alt+Meta+N', 'Alt+Meta+K', 'Alt+Meta+O', 'Alt+Meta+G', 'Shift+Meta+F', 'Alt+Meta+A',
@@ -246,11 +249,11 @@ describe('tab shortcuts (specs/client/0013)', () => {
     expect(b.navigation.openSession).toHaveBeenLastCalledWith(sid('b'))
     run('tab.close')
     expect(b.navigation.closeTab).toHaveBeenCalledWith(sid('a'))
-    run('tab.goto.1')
+    run('tab.goto-1')
     expect(b.navigation.openSession).toHaveBeenLastCalledWith(sid('a'))
-    run('tab.goto.9')
+    run('tab.goto-9')
     expect(b.navigation.openSession).toHaveBeenLastCalledWith(sid('b'))
-    expect(b.commands.get('tab.goto.3')!.resolve(context).status).toBe('blocked')
+    expect(b.commands.get('tab.goto-3')!.resolve(context).status).toBe('blocked')
     expect(b.commands.get('tab.reopen')!.resolve(context).status).toBe('blocked')
     b.tabs.set({ ...b.tabs.getSnapshot(), closed: [sid('c')] })
     run('tab.reopen')
