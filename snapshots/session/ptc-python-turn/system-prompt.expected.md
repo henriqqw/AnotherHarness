@@ -323,6 +323,7 @@ class ReadImageOutputImage(TypedDict):
     width: int
     height: int
     name: NotRequired[str]
+    description: NotRequired[str]
     originalDimensions: NotRequired[ReadImageOutputImageOriginalDimensions]
 
 class ReadImageOutput(TypedDict):

@@ -55,6 +55,8 @@ export const RESIDUE_ALLOWED_TOKENS: readonly RegExp[] = [
   /henriqqw\/AnotherHarness/g,
   /github\.com\/another-harness\//g,
   /0001-anotherharness-brand-identity/g,
+  // Text a recorded model response produced; refreshed expectations copy it verbatim.
+  /ah-sdk-proof-7391/g,
 ]
 
 /** Long base64 or digest runs, which may contain any letter sequence. */

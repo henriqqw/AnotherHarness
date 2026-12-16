@@ -460,6 +460,7 @@ interface ToolOutputMap {
       width: number;
       height: number;
       name?: string;
+      description?: string;
       originalDimensions?: {
         width: number;
         height: number;
