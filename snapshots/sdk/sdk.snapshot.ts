@@ -137,6 +137,10 @@ const SDK_ASSERTIONS: Readonly<Record<string, SdkAssertions>> = {
     patches: [fileURLToPath(new URL('./tool-error-details/runtime.cordis.yml', import.meta.url))],
     expectedFinalResponse: 'ERROR_DETAILS_OK',
   },
+  'model-fallback-restore': {
+    patches: [fileURLToPath(new URL('./model-fallback-restore/runtime.cordis.yml', import.meta.url))],
+    expectedFinalResponse: 'AGAIN',
+  },
   'ptc-turn': {
     patches: [fileURLToPath(new URL('./ptc-turn/runtime.cordis.yml', import.meta.url))],
     expectedFinalResponse: 'CODE_ONE+CODE_TWO',

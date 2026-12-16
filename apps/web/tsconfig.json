@@ -191,6 +191,7 @@
     "tests/rate-limit-reset.e2e.ts",
     "tests/limit-resume.e2e.ts",
     "tests/model-combo-switch.e2e.ts",
+    "tests/model-fallback.e2e.ts",
     "tests/skill-tool-row.e2e.ts",
     "tests/tool-details.e2e.ts",
     "tests/turn-tail-actions.e2e.ts",
