@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | approved |
+| Status | implemented |
 | Area | session (new session-usage; session-projection, session-projection-cache, session-controller, token-meter, api-remotes; client ui-primitives, ui-chat, new ui-settings-usage) |
 | Owner | henriqqw |
 | Created | 2026-12-14 |
@@ -174,14 +174,14 @@ Gates for P8 and P9: `pnpm run typecheck`, `pnpm run lint`, `pnpm run duplicatio
 
 | Criterion | Test | Verified |
 | --- | --- | --- |
-| AC-1 | `packages/session/session-usage/tests/ledger.spec.ts` | ☐ |
-| AC-2 | `packages/session/session-usage/tests/ledger.spec.ts` (inherited cut), `packages/session/session-usage/tests/service.host.spec.ts` (parent and fork), `apps/web/tests/usage-dashboard.e2e.ts` | ☐ |
-| AC-3 | `packages/session/session-usage/tests/summary.spec.ts` (UTC, `America/Sao_Paulo`, `Asia/Kolkata`) | ☐ |
-| AC-4 | `packages/session/session-usage/tests/summary.spec.ts` (levels), `packages/client/ui-settings-usage/tests/card.client.spec.tsx` (grid) | ☐ |
-| AC-5 | `packages/session/session-usage/tests/summary.spec.ts` | ☐ |
-| AC-6 | `packages/client/ui-settings-usage/tests/card.client.spec.tsx`, `packages/client/ui-primitives/tests/token-format.client.spec.ts` | ☐ |
-| AC-7 | `packages/session/session-usage/tests/ledger.spec.ts` (timing counters), `packages/client/ui-settings-usage/tests/card.client.spec.tsx` | ☐ |
-| AC-8 | `packages/session/session-usage/tests/service.host.spec.ts` (pending, concurrency, push, no fetch), `apps/web/tests/usage-dashboard.e2e.ts` (local origin only) | ☐ |
-| AC-9 | `packages/session/session-usage/tests/service.host.spec.ts`, `packages/api/session-controller/tests/session-delete.host.spec.ts`, `packages/client/ui-settings-usage/tests/controller.client.spec.ts` | ☐ |
-| AC-10 | `packages/client/ui-settings-usage/tests/card.client.spec.tsx` (zh and en), `pnpm run verify-client-ui-i18n` | ☐ |
-| AC-11 | `packages/session/session-usage/tests/ledger.spec.ts` (compaction row) | ☐ |
+| AC-1 | `packages/session/session-usage/tests/ledger.spec.ts` | ☑ |
+| AC-2 | `packages/session/session-usage/tests/ledger.spec.ts` (inherited cut), `packages/session/session-usage/tests/service.host.spec.ts` (parent and fork), `apps/web/tests/usage-dashboard.e2e.ts` | ☑ |
+| AC-3 | `packages/session/session-usage/tests/summary.spec.ts` (UTC, `America/Sao_Paulo`, `Asia/Kolkata`) | ☑ |
+| AC-4 | `packages/session/session-usage/tests/summary.spec.ts` (levels), `packages/client/ui-settings-usage/tests/card.client.spec.tsx` (grid) | ☑ |
+| AC-5 | `packages/session/session-usage/tests/summary.spec.ts` | ☑ |
+| AC-6 | `packages/client/ui-settings-usage/tests/card.client.spec.tsx`, `packages/client/ui-primitives/tests/token-format.client.spec.ts` | ☑ |
+| AC-7 | `packages/session/session-usage/tests/ledger.spec.ts` (timing counters), `packages/client/ui-settings-usage/tests/card.client.spec.tsx` | ☑ |
+| AC-8 | `packages/session/session-usage/tests/service.host.spec.ts` (pending, concurrency, push, no fetch), `apps/web/tests/usage-dashboard.e2e.ts` (local origin only) | ☑ |
+| AC-9 | `packages/session/session-usage/tests/service.host.spec.ts`, `packages/api/session-controller/tests/session-delete.host.spec.ts`, `packages/client/ui-settings-usage/tests/controller.client.spec.ts` | ☑ |
+| AC-10 | `packages/client/ui-settings-usage/tests/card.client.spec.tsx` (zh and en), `pnpm run verify-client-ui-i18n` | ☑ |
+| AC-11 | `packages/session/session-usage/tests/ledger.spec.ts` (compaction row) | ☑ |

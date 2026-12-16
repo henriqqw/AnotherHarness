@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | approved |
+| Status | implemented |
 | Area | llm (new llm-health, llm, llm-pi-ai, llm-deepseek; client ui-settings-models) |
 | Owner | henriqqw |
 | Created | 2026-12-15 |

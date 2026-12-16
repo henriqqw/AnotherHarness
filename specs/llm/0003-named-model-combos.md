@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | approved |
+| Status | implemented |
 | Area | llm (llm-fallback, llm; core agent; client ui-model-selection, ui-chat, ui-llm-limits) |
 | Owner | henriqqw |
 | Created | 2026-12-15 |
@@ -186,7 +186,7 @@ These change llm/0002's listeners.
 
 - **ui-model-selection.** It orders the `combo` group first (`packages/client/ui-model-selection/src/client/provider-order.ts:8`). It localizes the group's name by its id, as it does for `deepseek-account` (`packages/client/ui-model-selection/src/client/index.ts:55`). It shows each combo's `description` as its summary. Combos publish no reasoning metadata, so they show no effort control.
 - **ui-chat.** The `model-fallback` node (`packages/client/ui-chat/src/client/conversation-nodes/model-fallback.ts`) also matches `llm/combo`, with one row per combo and step. A `routed` event without `from` renders nothing.
-- **ui-llm-limits.** The FallbackChip in `conversation.composer.dock` (F2 UI, pending) also reads the wire view's `combo`. It shows:
+- **ui-llm-limits.** The FallbackChip in `conversation.composer.dock` (F2 UI) also reads the wire view's `combo`. It shows:
   - the combo's display name from the model catalog;
   - the serving entry;
   - `returnAt`, while it is in the future.
@@ -252,7 +252,7 @@ A combo sends the conversation only to routes the user listed, each with its own
 The feature ships inert: `combos` defaults to `[]`, so no route is registered and no listener changes behavior.
 
 - **P1 (Host)** adds the Config field, the virtual route, the event and projection change, the listeners, the `virtual` flag and notice rule, the error codes, the persistence record, the privacy line, README updates, and the session snapshot `model-combo-switch` with both SDK expected outputs.
-- **P2 (Client)** adds the picker group, the chat rows, and the chip. The chip extends the FallbackChip (F2 UI, pending) and lands with or after it. The combo editor ships with client/0004.
+- **P2 (Client)** adds the picker group, the chat rows, and the chip. The chip extends the FallbackChip (F2 UI) and lands with or after it. The combo editor ships with client/0004.
 
 Nothing breaks for existing users, so no upgrade-guide entry is needed.
 

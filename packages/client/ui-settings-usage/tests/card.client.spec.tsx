@@ -128,8 +128,14 @@ describe('UsageSection', () => {
 
   it('AC-6, AC-7: lists models with "—" where nothing was measured or reasoning was not reported', () => {
     renderSection({ summary: busy, failed: false })
+    // The provider glyph is aria-hidden and unselectable, so leave its letters out of the cell text.
+    const cellText = (cell: Element) => {
+      const copy = cell.cloneNode(true) as Element
+      for (const glyph of copy.querySelectorAll('[data-provider-glyph]')) glyph.remove()
+      return copy.textContent
+    }
     const rows = within(screen.getByRole('table')).getAllByRole('row').slice(1).map(row =>
-      Array.from(row.querySelectorAll('th, td'), cell => cell.textContent))
+      Array.from(row.querySelectorAll('th, td'), cellText))
     expect(rows).toEqual([
       ['acme / fast-1', '1,234', '300', '0', '—', '100', '0', '12.3K', '25%', '20 tok/s', '420 ms'],
       ['acme / fast-1 Compaction', '1', '0', '0', '40', '0', '0', '900', '—', '—', '—'],
@@ -205,8 +211,8 @@ describe('UsageSection', () => {
   it('AC-21, AC-24: shows each routed row\'s provider glyph and links it to the provider card only while the provider is configured', () => {
     const { openProvider } = renderSection({ summary: busy, failed: false, providers: new Set(['acme']) })
     const table = screen.getByRole('table')
-    const glyphs = table.querySelectorAll('[data-monogram]')
-    expect(Array.from(glyphs, glyph => glyph.getAttribute('data-monogram'))).toEqual(['A', 'A'])
+    const glyphs = table.querySelectorAll('[data-provider-glyph]')
+    expect(Array.from(glyphs, glyph => [glyph.getAttribute('data-provider-glyph'), glyph.textContent])).toEqual([['monogram', 'A'], ['monogram', 'A']])
     for (const glyph of glyphs) expect(glyph.querySelector('img, svg image, use')).toBeNull()
     const links = within(table).getAllByRole('button', { name: 'acme / fast-1' })
     expect(links).toHaveLength(2)
@@ -218,11 +224,11 @@ describe('UsageSection', () => {
 
     renderSection({ summary: busy, failed: false })
     expect(within(screen.getByRole('table')).queryByRole('button')).toBeNull()
-    expect(screen.getByRole('table').querySelectorAll('[data-monogram]')).toHaveLength(2)
+    expect(screen.getByRole('table').querySelectorAll('[data-provider-glyph]')).toHaveLength(2)
     cleanup()
 
-    renderSection({ summary: summary({ models: [modelRow({ provider: '--' })] }), failed: false })
-    expect(screen.getByRole('table').querySelector('[data-monogram]')!.getAttribute('data-monogram')).toBe('?')
+    renderSection({ summary: summary({ models: [modelRow({ provider: 'anthropic' })] }), failed: false })
+    expect(screen.getByRole('table').querySelector('[data-provider-glyph]')!.getAttribute('data-provider-glyph')).toBe('mark')
   })
 
   it('AC-10, AC-23: renders every visible string, accessible name, and tooltip from the zh dictionary', () => {
