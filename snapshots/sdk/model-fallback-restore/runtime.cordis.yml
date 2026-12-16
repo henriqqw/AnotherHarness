@@ -1,0 +1,12 @@
+# Model fallback chain `[deepseek-v4-pro]` with a 1 ms default cooldown: the
+# first turn's deepseek-v4-flash request fails with a configured limit code
+# and switches to the chain entry; by the second turn the primary's cooldown
+# has ended, so llm-fallback logs a `restored` `llm/fallback` event and that
+# turn's first request returns to deepseek-v4-flash.
+- id: llm-fallback
+  name: '@squidharness/squid-llm-fallback'
+  config:
+    chain:
+      - provider: deepseek-official
+        model: deepseek-v4-pro
+    defaultCooldownMs: 1

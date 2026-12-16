@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | approved |
+| Status | implemented |
 | Area | llm (llm-fallback; client ui-chat, ui-llm-limits) |
 | Owner | henriqqw |
 | Created | 2026-12-14 |
@@ -207,7 +207,7 @@ The feature ships off: the base row has an empty chain. **P4** (Host) adds the p
 2. P4: add contract tests for `fallbackCooldownUntil` first; the user writes the function against them.
 3. P4: declare `llm/fallback`, register the `llmFallback` projection, and install the three listeners with lifetime-tracked disposal.
 4. P4: add the base row, the loader composition test, and the snapshot-harness support for `cooldownUntil` (the generic id normalizer already tokenizes `fallbackId`, `packages/test-support/session-snapshot/src/identity.ts:6`).
-5. P4: record `model-fallback-switch` and `model-fallback-restore` under `snapshots/session/` with llm-replay's `providers` routes and an `overrideFile` that injects the failures (`packages/test-support/llm-replay/src/index.ts:113-153`); regenerate the TypeScript (`snapshots/sdk/`) and Python (`scripts/snapshots/python-sdk-single-exe/`) expected outputs.
+5. P4: record `model-fallback-switch` under `snapshots/session/` and the two-turn `model-fallback-restore` under `snapshots/sdk/`, with llm-replay's `providers` routes and the failures injected (`packages/test-support/llm-replay/src/index.ts:113-153`); regenerate the TypeScript (`snapshots/sdk/`) and Python (`scripts/snapshots/python-sdk-single-exe/`) expected outputs.
 6. P4: write the Agent Note triplet, the old note's cross-link, the privacy line, and the README updates; record the persistence change, an established `same-version` case.
 7. P5: add the ui-chat node, the ui-llm-limits chip and editor with English and Chinese copy, the web-app client rows, and a `snapshots/web/` rendering that borrows `model-fallback-switch`.
 
@@ -215,10 +215,10 @@ The feature ships off: the base row has an empty chain. **P4** (Host) adds the p
 
 | Criterion | Test | Verified |
 | --- | --- | --- |
-| AC-1 | `packages/llm/llm-fallback/tests/switch.spec.ts`, `snapshots/session/model-fallback-switch` | ☑ unit; snapshot deferred |
-| AC-2 | `packages/client/ui-chat/tests/model-fallback-node.client.spec.ts`, `packages/client/ui-llm-limits/tests/fallback-chip.client.spec.tsx`, `snapshots/web/model-fallback` | ☑ row and chip; web snapshot deferred |
+| AC-1 | `packages/llm/llm-fallback/tests/switch.spec.ts`, `snapshots/session/model-fallback-switch` | ☑ |
+| AC-2 | `packages/client/ui-chat/tests/model-fallback-node.client.spec.ts`, `packages/client/ui-llm-limits/tests/fallback-chip.client.spec.tsx`, `apps/web/tests/model-fallback.e2e.ts` (`snapshots/web/model-fallback`) | ☑ |
 | AC-3 | `packages/llm/llm-fallback/tests/switch.spec.ts` (skip reasons, exhausted chain) | ☑ |
-| AC-4 | `packages/llm/llm-fallback/tests/restore.spec.ts`, `snapshots/session/model-fallback-restore` | ☑ unit; snapshot deferred |
+| AC-4 | `packages/llm/llm-fallback/tests/restore.spec.ts`, `snapshots/sdk/model-fallback-restore` | ☑ |
 | AC-5 | `packages/llm/llm-fallback/tests/restore.spec.ts` (cooling primary, after `exhausted`, `returnToPrimary: false`) | ☑ |
 | AC-6 | `packages/llm/llm-fallback/tests/model-selection.spec.ts` (session-controller composition, kept cooldowns, default-model spy) | ☑ |
 | AC-7 | `packages/llm/llm-fallback/tests/retry-composition.spec.ts` (`always` mode) | ☑ |
@@ -229,6 +229,6 @@ The feature ships off: the base row has an empty chain. **P4** (Host) adds the p
 | AC-12 | `packages/llm/llm-fallback/tests/persistence.spec.ts` | ☑ |
 | AC-13 | `packages/llm/llm-fallback/tests/switch.spec.ts` (effort handling) | ☑ |
 
-The P4 change and the ui-chat row landed first; the composer chip and the chain editor followed in `packages/client/ui-llm-limits` once the resume-at-reset change created it. The session snapshots `model-fallback-switch` and `model-fallback-restore` and the `snapshots/web/model-fallback` rendering are deferred, because recording them needs a Linux or macOS run.
+The P4 change and the ui-chat row landed first; the composer chip and the chain editor followed in `packages/client/ui-llm-limits` once the resume-at-reset change created it. The restore snapshot lives under `snapshots/sdk/` instead of `snapshots/session/`, because a headless run sends one task and a restore needs a second turn; the SDK lane drives every recorded turn.
 
 Each test name contains its criterion ID. Additional checks: the listener order test in `packages/llm/llm-fallback/tests/loader-composition.spec.ts` (model-selection and session-reference in the shipped web-app profile), the inert base row in `packages/bundle/base/tests/base.spec.ts`, `pnpm run test:snapshot -t model-fallback`, `pnpm run gen-persistence-catalog` with `pnpm --silent run verify-persistence-changes --json`, both SDK expected outputs, and the root `AGENTS.md` gates: `typecheck`, `lint`, `duplication`, `test:coverage`, `doc-sync`, `build`, `hygiene`, `gen-cordis-catalog`, `gen-config-catalog`, and for P5 `test:gui`, `test:web` in replay mode, `verify-client-ui-i18n`, and `gen-client-catalog`.

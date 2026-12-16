@@ -1,0 +1,14 @@
+version: 1
+scenario: model-fallback-restore
+profile: sdk
+composition: default
+recording: authored
+# The switch (flash -> pro) and the next turn's restore (pro -> flash) each
+# re-send the request header, so this scenario pins its own three-header class
+# and owns the default tool set's sidecar with two unchanged change sets. The
+# system prompt names the primary in both turns.
+header:
+  class: model-fallback-restore
+  pin: true
+  changes: 2
+  systemPromptSource: session/text-turn

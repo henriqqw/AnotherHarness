@@ -1,0 +1,10 @@
+# Model fallback chain `[deepseek-v4-pro]`: the primary deepseek-v4-flash
+# request fails with a configured limit code, so llm-fallback logs a
+# `switched` `llm/fallback` event and the same step continues on the chain
+# entry.
+- id: llm-fallback
+  name: '@squidharness/squid-llm-fallback'
+  config:
+    chain:
+      - provider: deepseek-official
+        model: deepseek-v4-pro
