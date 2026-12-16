@@ -1,4 +1,4 @@
-/** Models page card editing the ordered fallback chain of `llm-fallback`. */
+/** The ordered global fallback chain of `llm-fallback`, shown inside the "Fallback for other models" card. */
 import { useId, useState } from 'react'
 import { Button } from '@anotherharness/ah-client-ui-primitives'
 import type { ModelCatalog } from '@anotherharness/ah-api-session-controller/types'
@@ -7,6 +7,7 @@ import type { ConfigFormSnapshot } from '@anotherharness/ah-client-ui-settings/c
 import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
 import type { FallbackRoute } from '@anotherharness/ah-llm-fallback/types'
 import { chainEntryIssue, type FallbackConfig } from './fallback-chain.ts'
+import { effortOptions, movedTo, routeLabel, sameRoute, withEffort } from './route-entries.ts'
 import type { FieldMutation } from './field-preference.ts'
 import css from './ChainEditor.module.css'
 
@@ -24,36 +25,6 @@ type Face = InjectFace<ChainEditorInjected> & PropsLocale<'llmLimits'>
 type Translate = Face['t']
 
 const NO_CHAIN: readonly FallbackRoute[] = []
-
-function routeLabel(route: FallbackRoute): string {
-  return `${route.provider}/${route.model}`
-}
-
-function sameRoute(left: FallbackRoute, right: FallbackRoute): boolean {
-  return left.provider === right.provider && left.model === right.model
-}
-
-/** The chain with one entry moved by `offset` places. */
-function moved(chain: readonly FallbackRoute[], index: number, offset: number): FallbackRoute[] {
-  const next = [...chain]
-  const [entry] = next.splice(index, 1)
-  next.splice(index + offset, 0, entry as FallbackRoute)
-  return next
-}
-
-/** The entry with its effort replaced; an empty choice sends the model's default. */
-function withEffort(entry: FallbackRoute, effort: string): FallbackRoute {
-  const { reasoningEffort: _dropped, ...route } = entry
-  return effort === '' ? route : { ...route, reasoningEffort: effort as FallbackRoute['reasoningEffort'] & string }
-}
-
-/** Effort choices for one entry: the model's own, plus the saved one when the model does not offer it. */
-function effortOptions(entry: FallbackRoute, catalog: ModelCatalog | null): string[] {
-  const offered = catalog?.groups.find(group => group.id === entry.provider)?.models
-    .find(model => model.id === entry.model)?.reasoning?.efforts.map(effort => effort.id) ?? []
-  const saved = entry.reasoningEffort
-  return saved === undefined || offered.includes(saved) ? offered : [...offered, saved]
-}
 
 function EntryRow({ entry, index, count, catalog, disabled, write, t }: {
   entry: FallbackRoute
@@ -81,9 +52,9 @@ function EntryRow({ entry, index, count, catalog, disabled, write, t }: {
       </select>
     ) : null}
     <Button size="sm" disabled={disabled || index === 0} aria-label={t('fallback.moveUp', { route: label })}
-      onClick={() => { write(chain => moved(chain, index, -1)) }}>{t('fallback.up')}</Button>
+      onClick={() => { write(chain => movedTo(chain, index, index - 1)) }}>{t('fallback.up')}</Button>
     <Button size="sm" disabled={disabled || index === count - 1} aria-label={t('fallback.moveDown', { route: label })}
-      onClick={() => { write(chain => moved(chain, index, 1)) }}>{t('fallback.down')}</Button>
+      onClick={() => { write(chain => movedTo(chain, index, index + 1)) }}>{t('fallback.down')}</Button>
     <Button size="sm" disabled={disabled} aria-label={t('fallback.removeEntry', { route: label })}
       onClick={() => { write(chain => chain.filter((_entry, at) => at !== index)) }}>{t('fallback.remove')}</Button>
     {issue === undefined ? null : <span className={css.issue} role="note">{t(`fallback.issue.${issue}` as const)}</span>}
@@ -127,19 +98,16 @@ function AddRow({ chain, catalog, disabled, write, t }: {
 /**
  * Render the accepted fallback chain with its catalog checks and editing controls.
  * @param props - settings hooks, writer, and localized copy.
- * @returns the card under the provider rows.
+ * @returns the chain list, its add row, and the write failure.
  */
-export function ChainEditor({ useFallback, useCatalog, useMutation, setChain, t }: PropsRuntime<'settings.models.footer'> & Face) {
-  const id = useId()
+export function ChainEditor({ useFallback, useCatalog, useMutation, setChain, t }: Omit<PropsRuntime<'settings.models.footer'>, 'health'> & Face) {
   const fallback = useFallback(value => value)
   const catalog = useCatalog(value => value)
   const mutation = useMutation(value => value)
   const chain = fallback.value?.chain ?? NO_CHAIN
   const disabled = fallback.status !== 'ready' || !fallback.writable || mutation.busy
   const write = (update: (current: FallbackRoute[]) => FallbackRoute[]): void => { void setChain(update([...chain])) }
-  return <section className={css.card} aria-labelledby={`${id}-title`}>
-    <div className={css.title} id={`${id}-title`}>{t('fallback.title')}</div>
-    <div className={css.description}>{t('fallback.description')}</div>
+  return <div className={css.chain}>
     {chain.length === 0
       ? <div className={css.hint}>{t('fallback.empty')}</div>
       : <ol className={css.entries} aria-label={t('fallback.listLabel')}>
@@ -150,5 +118,5 @@ export function ChainEditor({ useFallback, useCatalog, useMutation, setChain, t 
       </ol>}
     <AddRow chain={chain} catalog={catalog} disabled={disabled} write={write} t={t} />
     {mutation.failed ? <div className={css.error} role="alert">{t('fallback.saveFailed')}</div> : null}
-  </section>
+  </div>
 }

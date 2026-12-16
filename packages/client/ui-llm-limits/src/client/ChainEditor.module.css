@@ -1,17 +1,9 @@
-.card {
+.chain {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 16px 0;
-  border-top: 0.5px solid var(--dsw-alias-border-l2);
 }
 
-.title {
-  font-size: 14px;
-  line-height: 20px;
-}
-
-.description,
 .hint,
 .field {
   color: var(--dsw-alias-label-secondary);
