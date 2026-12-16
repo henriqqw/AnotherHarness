@@ -141,3 +141,24 @@
   color: var(--dsw-alias-label-primary);
   cursor: pointer;
 }
+
+/* TUI trigger menu (specs/client/0006): the highlighted row carries the 2px
+   signal rule and group titles read as bracketed labels; both are painted, so
+   names and copied text stay the item alone. */
+.row {
+  position: relative;
+}
+
+.row::before {
+  content: '';
+  position: absolute;
+  inset: 4px auto 4px 0;
+  width: 2px;
+  background: var(--dsw-alias-brand-marker);
+  opacity: 0;
+  transition: opacity var(--ah-motion-fast) var(--ah-ease-out);
+}
+
+.rowActive::before {
+  opacity: 1;
+}

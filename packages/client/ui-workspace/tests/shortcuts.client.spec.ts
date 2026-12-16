@@ -12,6 +12,7 @@ import type { PanelInfo, MainPanelId } from '@anotherharness/ah-client-ui-layout
 import { ShortcutRegistry } from '../../shortcuts/src/client/registry.ts'
 import { createWorkspaceShortcutControls, installWorkspaceShortcuts } from '../src/client/shortcuts.ts'
 import { en, zh } from '../src/client/locales.ts'
+import type { SessionTabsState } from '../src/client/tabs.ts'
 
 const sid = (value: string) => value as SessionId
 const context = { region: 'page', modal: null, target: null } as const
@@ -23,7 +24,7 @@ const row = (id: string, main = false): SessionSummary => ({
   id: sid(id), title: id, displayTitle: id, cwd: `/workspace/${id}`, blank: false,
   running: false, updatedAt: 0, retainedBy: main ? { mainView: 1 } : {},
 })
-async function bench(runtime: 'web' | 'desktop' = 'desktop', platform: ShortcutPlatform = 'macos') {
+async function bench(runtime: 'web' | 'desktop' = 'desktop', platform: ShortcutPlatform = 'macos', togglePalette?: () => void) {
   const ctx = new Context()
   onTestFinished(async () => { await ctx.fiber.dispose() })
   const registry = new ShortcutRegistry(runtime, platform)
@@ -50,18 +51,20 @@ async function bench(runtime: 'web' | 'desktop' = 'desktop', platform: ShortcutP
   locale.register('workspace', { en, zh })
   locale.setLocale('en')
   ctx.provide('locale', locale)
+  const tabs = createSnapshotStore<SessionTabsState>({ ids: [sid('a'), sid('b')], pinned: [], closed: [] })
   const navigation = {
     startSession: vi.fn(), forkSession: vi.fn(async () => 'fork-child' as SessionId), archiveSession: vi.fn(async (_sessionId: SessionId) => {}),
+    tabs, openSession: vi.fn(), closeTab: vi.fn(), reopenClosedTab: vi.fn(),
   }
   const controls = createWorkspaceShortcutControls()
   const fiber = ctx.plugin((scoped) => {
-    installWorkspaceShortcuts(scoped, navigation, controls, (id) => { void navigation.archiveSession(id) })
+    installWorkspaceShortcuts(scoped, navigation, controls, (id) => { void navigation.archiveSession(id) }, togglePalette)
   })
   await fiber.await()
   const select = (id: string) => { list.set({ ...list.getSnapshot(), byId: {
     [sid('a')]: row('a', id === 'a'), [sid('b')]: row('b', id === 'b'),
   } }) }
-  return { ctx, fiber, registry, commands, navigation, controls, list, directory, select, history, loadOlder, panelInfo }
+  return { ctx, fiber, registry, commands, navigation, controls, list, directory, select, history, loadOlder, panelInfo, tabs }
 }
 
 afterEach(() => { vi.restoreAllMocks() })
@@ -77,16 +80,20 @@ describe('workspace shortcut ownership', () => {
     b.controls.add()
     expect(b.controls.state.getSnapshot().addRequested).toBe(false)
   })
-  it('registers six commands with Desktop and Web defaults and removes registrations with the plugin', async () => {
+  it('registers the Session and tab commands with Desktop and Web defaults and removes registrations with the plugin', async () => {
     const b = await bench()
+    const gotos = Array.from({ length: 9 }, (_, index) => `tab.goto.${String(index + 1)}`)
     expect(b.registry.catalog.getSnapshot().map(row => row.id)).toEqual([
       'session.new', 'session.search', 'workspace.add', 'session.rename', 'session.fork', 'session.archive',
+      'tab.next', 'tab.previous', 'tab.close', 'tab.reopen', ...gotos,
     ])
     expect(b.registry.catalog.getSnapshot().every(row => row.keys.length > 0)).toBe(true)
     const web = await bench('web')
-    expect(web.registry.catalog.getSnapshot().map(row => row.aria)).toEqual([
+    expect(web.registry.catalog.getSnapshot().map(row => row.aria).slice(0, 6)).toEqual([
       'Alt+Meta+N', 'Alt+Meta+K', 'Alt+Meta+O', 'Alt+Meta+G', 'Shift+Meta+F', 'Alt+Meta+A',
     ])
+    // The browser owns Ctrl+W, Ctrl+Tab and Ctrl+digits; every Web tab command adds Alt.
+    for (const row of web.registry.catalog.getSnapshot().filter(entry => entry.id.startsWith('tab.'))) expect(row.aria).toContain('Alt')
     await b.fiber.dispose()
     expect(b.registry.catalog.getSnapshot()).toEqual([])
   })
@@ -216,4 +223,45 @@ it('opens an empty rename draft for unnamed history instead of its directory lab
   expect(command.status).toBe('handled')
   if (command.status === 'handled') command.run()
   expect(b.controls.state.getSnapshot().renameTarget).toEqual({ sessionId: 'a', currentTitle: '' })
+})
+
+describe('tab shortcuts (specs/client/0013)', () => {
+  it('AC-9 cycles, closes, reopens and jumps between open tabs', async () => {
+    const b = await bench()
+    b.select('a')
+    const run = (id: string) => {
+      const result = b.commands.get(id)!.resolve(context)
+      if (result.status !== 'handled') throw new Error(`${id} is ${result.status}`)
+      result.run()
+    }
+    run('tab.next')
+    expect(b.navigation.openSession).toHaveBeenLastCalledWith(sid('b'))
+    run('tab.previous')
+    expect(b.navigation.openSession).toHaveBeenLastCalledWith(sid('b'))
+    run('tab.close')
+    expect(b.navigation.closeTab).toHaveBeenCalledWith(sid('a'))
+    run('tab.goto.1')
+    expect(b.navigation.openSession).toHaveBeenLastCalledWith(sid('a'))
+    run('tab.goto.9')
+    expect(b.navigation.openSession).toHaveBeenLastCalledWith(sid('b'))
+    expect(b.commands.get('tab.goto.3')!.resolve(context).status).toBe('blocked')
+    expect(b.commands.get('tab.reopen')!.resolve(context).status).toBe('blocked')
+    b.tabs.set({ ...b.tabs.getSnapshot(), closed: [sid('c')] })
+    run('tab.reopen')
+    expect(b.navigation.reopenClosedTab).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('command palette shortcut (specs/client/0008)', () => {
+  it('toggles the palette with Mod+Shift+P, adding Alt on Web, and leaves Mod+P to the Files panel', async () => {
+    const toggle = vi.fn()
+    const desktop = await bench('desktop', 'windows', toggle)
+    const row = desktop.registry.catalog.getSnapshot().find(entry => entry.id === 'palette.open')!
+    expect(row.aria).toBe('Control+Shift+P')
+    const result = desktop.commands.get('palette.open')!.resolve(context)
+    if (result.status === 'handled') result.run()
+    expect(toggle).toHaveBeenCalledOnce()
+    const web = await bench('web', 'windows', toggle)
+    expect(web.registry.catalog.getSnapshot().find(entry => entry.id === 'palette.open')!.aria).toBe('Control+Alt+Shift+P')
+  })
 })

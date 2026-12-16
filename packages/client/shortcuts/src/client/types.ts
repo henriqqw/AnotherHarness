@@ -130,6 +130,15 @@ export interface Shortcuts {
    */
   closeWindow(): Promise<void>
   /**
+   * Resolve a registered command by id for an explicit surface such as the
+   * command palette, honoring its modal scope. Nothing runs until the caller
+   * calls the handled resolution's `run`, so it can close its own surface first.
+   * @param id - registered product command.
+   * @param context - live input owner and modal state; `source` defaults to `menu`.
+   * @returns the owner's resolution, or pass when the id is unknown or out of scope.
+   */
+  resolve(id: ShortcutCommandId, context: ShortcutContext): ShortcutResolution
+  /**
    * Register a command; duplicate ids and overlapping default bindings throw.
    * @param command - feature-owned labels, defaults, and target resolver.
    * @returns disposer removing the binding and catalog entry.

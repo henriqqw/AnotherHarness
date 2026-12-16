@@ -117,6 +117,14 @@ declare module '@anotherharness/ah-client-ui-slots' {
      * the lights or the controls.
      */
     'shell.leading': { kind: 'single'; scope: 'root' }
+    /**
+     * Strip across the top of the centre column, above every main panel
+     * (specs/client/0013). OCCUPIED by ui-workspace's open Session tabs. Empty
+     * content reserves no space. It receives no Session binding and stays
+     * mounted across main-panel navigation. While the macOS shell.leading seat
+     * is mounted, the occupant pads its start by --ah-frame-leading-clearance.
+     */
+    'shell.tabs': { kind: 'single'; scope: 'root' }
   }
 }
 
@@ -185,6 +193,7 @@ export function apply(ctx: ClientContext): void {
         'shell.bottom': { kind: 'single', scope: 'root' },
         'shell.overlay': { kind: 'list', scope: 'root' },
         'shell.leading': { kind: 'single', scope: 'root' },
+        'shell.tabs': { kind: 'single', scope: 'root' },
       },
       store,
     }, AppFrame)

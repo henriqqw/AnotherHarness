@@ -12,8 +12,8 @@ import {
   type FontFamilies, type FontSizes, type ThemePreference,
 } from './theme-settings.ts'
 
-const LIGHT_BACKGROUND = '#F1F0E8'
-const DARK_BACKGROUND = '#121311'
+const LIGHT_BACKGROUND = '#F2F1EC'
+const DARK_BACKGROUND = '#0A0A0B'
 
 /** CSS that colors the document canvas before any script executes. */
 function bootThemeStyle(preference: ThemePreference): string {

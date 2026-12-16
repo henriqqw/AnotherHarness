@@ -5,7 +5,7 @@
  * (`resources/brand/mascot-on-black.webp`). {@link extractMascot} removes the
  * background that is connected to the image border, so the enclosed dark pupils
  * survive, and un-premultiplies the anti-aliased rim against black. The
- * wordmark is outlined from Plus Jakarta Sans Bold, so no output depends on an
+ * wordmark is outlined from Pixelify Sans Bold, so no output depends on an
  * installed font.
  *
  * Outputs: Desktop application, macOS and tray icons with their SVG sources,
@@ -44,7 +44,7 @@ const desktop = (relative: string): string => fileURLToPath(new URL(`../${relati
 /** Source render and brand font consumed by the generator. */
 export const BRAND_SOURCES = {
   mascot: desktop('resources/brand/mascot-on-black.webp'),
-  font: repo('packages/client/ui-theme/src/styles/plus-jakarta-sans-700.woff2'),
+  font: repo('packages/client/ui-theme/src/styles/pixelify-sans-700.woff2'),
 } as const
 
 /** Pixels whose brightest channel is at or below this value may belong to the black background. */
@@ -151,7 +151,7 @@ const WORDMARK_TRACKING = -0.02
 
 /**
  * Outline the wordmark with its em box starting at the origin.
- * @param font - Plus Jakarta Sans Bold.
+ * @param font - Pixelify Sans Bold.
  * @param size - Font size in output units; the result is `size` tall.
  * @returns both halves of the wordmark and the combined advance width.
  */

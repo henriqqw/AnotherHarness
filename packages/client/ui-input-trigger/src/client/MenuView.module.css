@@ -102,6 +102,7 @@
 
 .itemName {
   flex: none;
+  font-family: var(--ds-font-family-code);
   max-width: 40%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -271,4 +272,41 @@
   flex: none;
   display: inline-flex;
   color: var(--dsw-alias-menu-icon);
+}
+
+/* TUI trigger menu (specs/client/0006): the highlighted row carries the 2px
+   signal rule and group titles read as bracketed labels; both are painted, so
+   names and copied text stay the item alone. */
+.item {
+  position: relative;
+}
+
+.item::before {
+  content: '';
+  position: absolute;
+  inset: 4px auto 4px 0;
+  width: 2px;
+  background: var(--dsw-alias-brand-marker);
+  opacity: 0;
+  transition: opacity var(--ah-motion-fast) var(--ah-ease-out);
+}
+
+.item.active::before {
+  opacity: 1;
+}
+
+.sectionTitle, .groupTitle {
+  font-family: var(--ds-font-family-code);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sectionTitle::before,
+.groupTitle::before {
+  content: '[ ';
+}
+
+.sectionTitle::after,
+.groupTitle::after {
+  content: ' ]';
 }

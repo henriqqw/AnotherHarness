@@ -1,37 +1,13 @@
 import clsx from 'clsx'
 import css from './StateDot.module.css'
 import { IconCheckOutlineRegular } from './icons/index.tsx'
+import { SPINNER_FRAMES, useAsciiFrame } from './ascii-frame.ts'
 
 /**
- * State semantic: green done / amber user-attention / tertiary-grey loading /
+ * State semantic: green done / amber user-attention / braille loading spinner /
  * red error / neutral-grey idle for a tracked subject with nothing in progress.
  */
 export type StateDotState = 'done' | 'warning' | 'ongoing' | 'error' | 'idle'
-
-/**
- * Pin the loader's CSS animations to document time zero. A CSS animation starts
- * when its element is inserted and restarts when the element is moved or shown
- * again, so loaders started at different moments rotate out of phase; one shared
- * start time keeps every visible loader in step. Mount pins the first start; the
- * element's own `animationstart` listener pins each restart.
- * @param element - the mounted loader, or null on unmount.
- */
-function syncSpinner(element: SVGSVGElement | null): void {
-  if (element === null) return
-  pinSpinner(element)
-  element.addEventListener('animationstart', () => { pinSpinner(element) })
-}
-
-/**
- * Set every CSS animation in the loader's subtree to start at document time zero.
- * @param element - the mounted loader.
- */
-function pinSpinner(element: SVGSVGElement): void {
-  // jsdom (the unit lane) implements no Web Animations despite lib.dom's
-  // non-optional typing; the optional call leaves that lane unsynced.
-  const spinner = element as { getAnimations?: SVGSVGElement['getAnimations'] }
-  for (const animation of spinner.getAnimations?.({ subtree: true }) ?? []) animation.startTime = 0
-}
 
 /**
  * Render a state dot.
@@ -48,24 +24,7 @@ export function StateDot({ state, size, className, appearance = 'dot' }: {
   appearance?: 'dot' | 'step'
 }) {
   const edge = size ?? (state === 'ongoing' ? 14 : 10)
-  if (state === 'ongoing') {
-    return (
-      <svg
-        ref={syncSpinner}
-        className={clsx(css.spinner, className)}
-        data-state="ongoing"
-        width={edge}
-        height={edge}
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <g className={css.spinnerMotion}>
-          <circle className={css.spinnerTrack} cx="12" cy="12" r="9.5" />
-          <circle className={css.spinnerArc} cx="12" cy="12" r="9.5" />
-        </g>
-      </svg>
-    )
-  }
+  if (state === 'ongoing') return <OngoingSpinner edge={edge} className={className} />
   return (
     <span
       className={clsx(appearance === 'step' ? css.step : css.dot, className)}
@@ -73,5 +32,25 @@ export function StateDot({ state, size, className, appearance = 'dot' }: {
       style={{ width: edge, height: edge }}
       aria-hidden="true"
     >{appearance === 'step' && state === 'done' && <IconCheckOutlineRegular size={edge - 2} />}</span>
+  )
+}
+
+/**
+ * Braille loader on the shared frame clock. Every spinner reads the same
+ * absolute tick, so loaders started at different moments stay in phase.
+ * @param props.edge - glyph cell size in px.
+ * @param props.className - placement class.
+ * @returns the decorative spinner.
+ */
+function OngoingSpinner({ edge, className }: { edge: number; className?: string | undefined }) {
+  const ref = useAsciiFrame(SPINNER_FRAMES)
+  return (
+    <span
+      ref={ref}
+      className={clsx(css.spinner, className)}
+      data-state="ongoing"
+      style={{ width: edge, height: edge, fontSize: edge }}
+      aria-hidden="true"
+    />
   )
 }

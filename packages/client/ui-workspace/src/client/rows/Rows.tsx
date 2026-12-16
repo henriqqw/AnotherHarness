@@ -17,14 +17,16 @@ import type { PropsRenderSlots } from '@anotherharness/ah-client-ui-slots'
 import {
   HoverCard, IconArchiveOutlineRegular, IconEditOutlineRegular,
   IconEllipsisOutlineRegular,
-  IconNewChatOutlineRegular, IconPinFillRegular, IconTrashOutlineRegular,
+  IconNewChatOutlineRegular, IconPinFillRegular, IconPinOutlineRegular, IconTrashOutlineRegular,
   IconTriangleRightFillRegular, IconUnarchiveOutlineRegular, Menu, relativeTime, StateDot, Tooltip,
+  type MenuItem,
 } from '@anotherharness/ah-client-ui-primitives'
 import type { ShortcutCatalogEntry } from '@anotherharness/ah-client-shortcuts/client'
 import type { StateDotState } from '@anotherharness/ah-client-ui-primitives'
 import { abbreviateHomePath } from '@anotherharness/ah-util-workspace-path'
 import type { MenuOpenState, WorkspaceBrowserProps } from '../contract/slots.ts'
-import type { GroupNode, SearchResultNode, SessionNode } from '../tree.ts'
+import { workspaceInitial, type GroupNode, type SearchResultNode, type SessionNode } from '../tree.ts'
+import { WORKSPACE_COLORS, type WorkspaceColor } from '../stores.ts'
 import css from './Rows.module.css'
 import { SessionSelectionContext } from './selection.ts'
 
@@ -217,14 +219,25 @@ function rowHalf(e: { clientY: number; currentTarget: HTMLElement }): 'before' |
  * @param props.t - the browser root's locale seat.
  * @returns the row element.
  */
-export function ProjectRowItem({ group, containsCurrentDescendant = false, onToggle, onCreate, actions, drag, home, newShortcut, t }: {
+export function ProjectRowItem({
+  group, containsCurrentDescendant = false, onToggle, onCreate, actions, drag, home, newShortcut, color, pinned = false, t,
+}: {
   group: GroupNode
+  /** Browser-local glyph accent (specs/workspace/0003). */
+  color?: WorkspaceColor | undefined
+  /** Browser-local pin: the Workspace leads the list. */
+  pinned?: boolean
   newShortcut?: ShortcutCatalogEntry | undefined
   containsCurrentDescendant?: boolean
   onToggle: () => void
   onCreate: () => void
   /** Real-Workspace actions; absent for the ungrouped bucket (no menu shown). */
-  actions?: { rename: () => void; delete: () => void } | undefined
+  actions?: {
+    rename: () => void
+    delete: () => void
+    setColor?: ((color: WorkspaceColor | null) => void) | undefined
+    setPinned?: ((pinned: boolean) => void) | undefined
+  } | undefined
   /** Present only for real Workspace rows in the grouped view. */
   drag?: WorkspaceRowDragProps | undefined
   /** Host account home; POSIX home-rooted hover paths display as `~`. */
@@ -236,8 +249,25 @@ export function ProjectRowItem({ group, containsCurrentDescendant = false, onTog
   const label = row.workspaceId === undefined ? t('group.ungrouped') : row.label
   const active = containsCurrentDescendant || (group.expanded && group.containsCurrent)
   const [menuOpen, setMenuOpen] = useState(false)
-  const workspaceMenuItems = [
+  const workspaceMenuItems: MenuItem[] = [
     { id: 'rename', label: t('rename'), icon: <IconEditOutlineRegular /> },
+    ...actions?.setPinned === undefined ? [] : [{
+      id: 'pin', label: pinned ? t('workspace.unpin') : t('workspace.pin'),
+      icon: pinned ? <IconPinFillRegular /> : <IconPinOutlineRegular />,
+    }],
+    ...actions?.setColor === undefined ? [] : [{
+      id: 'color',
+      label: t('workspace.color'),
+      icon: <span className={css.swatch} data-color={color} aria-hidden="true" />,
+      submenu: [
+        { id: 'color:none', label: t('workspace.color.none'), icon: <span className={css.swatch} aria-hidden="true" /> },
+        ...WORKSPACE_COLORS.map(option => ({
+          id: `color:${option}`,
+          label: t(`workspace.color.${option}`),
+          icon: <span className={css.swatch} data-color={option} aria-hidden="true" />,
+        })),
+      ],
+    }],
     { id: 'delete', label: t('delete.workspace'), icon: <IconTrashOutlineRegular />, danger: true },
   ]
   const ownRow = (
@@ -258,7 +288,12 @@ export function ProjectRowItem({ group, containsCurrentDescendant = false, onTog
       onDragEnd={drag?.end}
     >
       <span className={clsx(css.slot, css.folder, active && css.folderActive)}>
-        <span className={css.marker} aria-hidden="true" />
+        <span
+          className={css.marker}
+          data-color={color}
+          data-initial={row.workspaceId === undefined ? undefined : workspaceInitial(row.label)}
+          aria-hidden="true"
+        />
       </span>
       <span className={clsx(css.slot, css.chevron)}>
         <IconTriangleRightFillRegular className={clsx(css.arrow, row.expanded && css.arrowOpen)} />
@@ -266,6 +301,11 @@ export function ProjectRowItem({ group, containsCurrentDescendant = false, onTog
       <span className={css.projectText}>
         <span className={css.title}>{label}</span>
       </span>
+      {pinned && (
+        <span className={css.workspacePin} role="img" aria-label={t('workspace.pinned')} title={t('workspace.pinned')}>
+          <IconPinFillRegular size={12} />
+        </span>
+      )}
       <span className={css.rowActions}>
         {actions !== undefined && (
           <Menu
@@ -276,7 +316,13 @@ export function ProjectRowItem({ group, containsCurrentDescendant = false, onTog
               setMenuOpen(false)
               // Unknown ids leave before the dispatch: a future menu row must
               // not inherit the destructive branch as an else fallback.
-              /* v8 ignore next -- Menu can emit only the rename and delete rows supplied above. */
+              if (id === 'pin') { actions.setPinned?.(!pinned); return }
+              if (id.startsWith('color:')) {
+                const option = id.slice('color:'.length)
+                actions.setColor?.(WORKSPACE_COLORS.find(candidate => candidate === option) ?? null)
+                return
+              }
+              /* v8 ignore next -- Menu can emit only the rows supplied above. */
               if (id !== 'rename' && id !== 'delete') return
               if (id === 'rename') actions.rename()
               else actions.delete()

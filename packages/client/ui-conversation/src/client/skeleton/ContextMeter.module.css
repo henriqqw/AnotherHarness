@@ -30,17 +30,32 @@
   color: var(--dsw-alias-label-secondary);
 }
 
-.track {
-  fill: none;
-  stroke: var(--dsw-alias-border-l3);
-  stroke-width: 2;
+/* Block gauge (specs/client/0006): square cells, lit from the left; the tone
+   follows occupancy so a nearly full window reads before it overflows. */
+.gauge {
+  display: inline-flex;
+  gap: 1px;
+  height: 10px;
+  --gauge-lit: var(--dsw-alias-label-tertiary);
 }
 
-.fill {
-  fill: none;
-  stroke: var(--dsw-alias-label-tertiary);
-  stroke-width: 2;
-  stroke-linecap: round;
+.gauge[data-level='warn'] {
+  --gauge-lit: var(--dsw-alias-state-warn-primary);
+}
+
+.gauge[data-level='full'] {
+  --gauge-lit: var(--dsw-alias-brand-marker);
+}
+
+.cell {
+  width: 4px;
+  height: 100%;
+  background: var(--dsw-alias-border-l2);
+  transition: background-color var(--ah-motion-fast) var(--ah-ease-out);
+}
+
+.cell[data-lit] {
+  background: var(--gauge-lit);
 }
 
 .panel {

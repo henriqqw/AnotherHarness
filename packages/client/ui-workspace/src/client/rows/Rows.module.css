@@ -153,16 +153,77 @@
 }
 
 /* Workspace marker: an outline square, filled with the brand marker for the active workspace. */
+/* Workspace glyph (specs/workspace/0003): the name's initial in a square
+   cell, outlined at rest, filled while it holds the current Session. A user
+   accent recolors both states. */
 .marker {
+  --workspace-accent: var(--dsw-alias-label-tertiary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 0.5px solid var(--workspace-accent);
+  color: var(--workspace-accent);
+  font-family: var(--ds-font-family-code);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* The initial is painted, so it never enters the row's text or copy. */
+.marker::before {
+  content: attr(data-initial);
+}
+
+/* The ungrouped bucket has no initial: a small outlined square. */
+.marker:not([data-initial]) {
   width: 8px;
   height: 8px;
-  box-sizing: border-box;
-  border: 1.5px solid var(--dsw-alias-label-tertiary);
 }
 
 .folderActive .marker {
-  border-color: var(--dsw-alias-brand-marker);
-  background: var(--dsw-alias-brand-marker);
+  --workspace-accent: var(--dsw-alias-brand-marker);
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent);
+  color: var(--dsw-alias-label-primary-foreground);
+}
+
+.marker[data-color='red'],
+.swatch[data-color='red'] { --workspace-accent: var(--dsw-alias-brand-marker); }
+.marker[data-color='amber'],
+.swatch[data-color='amber'] { --workspace-accent: var(--dsw-alias-state-warn-primary); }
+.marker[data-color='green'],
+.swatch[data-color='green'] { --workspace-accent: var(--dsw-alias-state-success-primary); }
+.marker[data-color='blue'],
+.swatch[data-color='blue'] { --workspace-accent: var(--dsw-static-status-info); }
+.marker[data-color='white'],
+.swatch[data-color='white'] { --workspace-accent: var(--dsw-alias-label-primary); }
+
+.folderActive .marker[data-color] {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent);
+}
+
+/* Menu swatch for the Workspace color picker. */
+.swatch {
+  --workspace-accent: var(--dsw-alias-label-tertiary);
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 0.5px solid var(--workspace-accent);
+}
+
+.swatch[data-color] {
+  background: var(--workspace-accent);
+}
+
+.workspacePin {
+  display: inline-flex;
+  flex: none;
+  margin-inline-start: 4px;
+  color: var(--dsw-alias-label-tertiary);
 }
 
 

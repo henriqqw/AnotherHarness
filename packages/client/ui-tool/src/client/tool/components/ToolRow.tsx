@@ -194,6 +194,15 @@ export const ToolRow = memo(function ToolRow({
     }
     : undefined, [filePath, filePathLine, onOpenFile, settledWithCue])
   const linkHref = settledWithCue ? undefined : href
+  // Exit chip (specs/client/0006): a settled shell call names how it ended in
+  // the header, so a failing command reads without expanding the row.
+  const exitChip = useMemo(() => {
+    const card = terminalBody?.card
+    if (card === undefined || card.running === true) return null
+    if (card.signal !== undefined) return { failed: true, text: t('terminal.signal', { signal: card.signal }) }
+    if (card.exitCode === undefined) return null
+    return { failed: card.exitCode !== 0, text: t('terminal.exitCode', { code: card.exitCode }) }
+  }, [terminalBody, t])
   // Keep Enter/Space on the focused path or URL link from bubbling to the row's
   // keydown handler, which would preventDefault() the key and toggle expand
   // instead of activating the link — the keyboard analogue of the click
@@ -249,8 +258,11 @@ export const ToolRow = memo(function ToolRow({
           <span className={css.diffAdded}>{`+${totals.added}`}</span>{' '}<span className={css.diffRemoved}>{`-${totals.removed}`}</span>
         </TextShimmer>
       )}
+      {exitChip !== null && (
+        <span className={clsx(css.exitChip, exitChip.failed && css.exitFailed)} data-exit-chip>{exitChip.text}</span>
+      )}
     </>
-  ), [summaryLinkKeyDown, linkHref, openFile, state, suffix, totals, summaryText])
+  ), [summaryLinkKeyDown, linkHref, openFile, state, suffix, totals, summaryText, exitChip])
   const expandedContent = useMemo(() => open ? (
     <div className={clsx(css.bodyWrap, detailsBody !== null && css.detailsBodyWrap)}>
       {askQuestionBody !== null
