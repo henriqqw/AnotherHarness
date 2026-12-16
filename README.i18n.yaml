@@ -2,30 +2,30 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write README.md
-/anotherharness:
-  en: faa373adf468dfed
-  zh: 28a6e60b5e1ecfde
-/anotherharness/developer-preview:
-  en: 6d18aff842cebba2
-  zh: 775f10087a941a23
-/anotherharness/run:
+/squidharness:
+  en: 32b10dbb92bf8d1d
+  zh: ac63a14fd2419c79
+/squidharness/developer-preview:
+  en: 514d0bce7fed9c5c
+  zh: 36dc56583c9da949
+/squidharness/run:
   en: 4e0248e4c6474fc6
   zh: 5491f0aa70750247
-/anotherharness/run/run-from-source:
-  en: e95e44935580d1ea
-  zh: 87011854f5dfd17c
-/anotherharness/run/model-credentials:
+/squidharness/run/run-from-source:
+  en: 67c500f569f71e44
+  zh: c9af6b197114af8a
+/squidharness/run/model-credentials:
   en: fec33d2e6d841110
   zh: 84731f2b5d1440b4
-/anotherharness/contributing:
-  en: 41516a65bf5e1926
-  zh: 97a97663072da599
-/anotherharness/development:
+/squidharness/contributing:
+  en: 88ac7855577a8380
+  zh: 73dcd3f0ce0b38e2
+/squidharness/development:
   en: c89a0f38a37b9c87
   zh: 0e73660f64deed6f
-/anotherharness/acknowledgements:
-  en: 8a42a346746d8260
-  zh: 7881a31c9cdf2f18
-/anotherharness/license:
+/squidharness/acknowledgements:
+  en: 46d337017e8e9511
+  zh: 3a98744bbfaff8b7
+/squidharness/license:
   en: 0b154d35a8ea6dfb
   zh: fcafba92226dff43

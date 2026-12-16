@@ -10577,6 +10577,252 @@
       }
     },
     {
+      "key": "event:llm/limit-resume-cancelled",
+      "kind": "event",
+      "event": "llm/limit-resume-cancelled",
+      "surface": false,
+      "digest": "bc804fe56fa9537b02d9d423e02cb3c68bdcfd95be02e0d8cb882fcacd0ab018",
+      "schema": {
+        "root": 0,
+        "nodes": [
+          {
+            "kind": "object",
+            "properties": [
+              {
+                "name": "data",
+                "type": 1,
+                "optional": false
+              },
+              {
+                "name": "ignorable",
+                "type": 8,
+                "optional": true
+              },
+              {
+                "name": "seq",
+                "type": 9,
+                "optional": false
+              },
+              {
+                "name": "time",
+                "type": 9,
+                "optional": false
+              },
+              {
+                "name": "type",
+                "type": 10,
+                "optional": false
+              }
+            ],
+            "indices": []
+          },
+          {
+            "kind": "object",
+            "properties": [
+              {
+                "name": "reason",
+                "type": 2,
+                "optional": false
+              },
+              {
+                "name": "resumeId",
+                "type": 7,
+                "optional": false
+              }
+            ],
+            "indices": []
+          },
+          {
+            "kind": "union",
+            "types": [
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "kind": "literal",
+            "value": "archived"
+          },
+          {
+            "kind": "literal",
+            "value": "task-missing"
+          },
+          {
+            "kind": "literal",
+            "value": "user-cancel"
+          },
+          {
+            "kind": "literal",
+            "value": "user-message"
+          },
+          {
+            "kind": "primitive",
+            "type": "string"
+          },
+          {
+            "kind": "literal",
+            "value": true
+          },
+          {
+            "kind": "primitive",
+            "type": "number"
+          },
+          {
+            "kind": "literal",
+            "value": "llm/limit-resume-cancelled"
+          }
+        ]
+      }
+    },
+    {
+      "key": "event:llm/limit-resume-scheduled",
+      "kind": "event",
+      "event": "llm/limit-resume-scheduled",
+      "surface": false,
+      "digest": "12330dcf70d9a0e1672f28475a8fe52037df75dc29eeab087b136524e4eab93a",
+      "schema": {
+        "root": 0,
+        "nodes": [
+          {
+            "kind": "object",
+            "properties": [
+              {
+                "name": "data",
+                "type": 1,
+                "optional": false
+              },
+              {
+                "name": "ignorable",
+                "type": 8,
+                "optional": true
+              },
+              {
+                "name": "seq",
+                "type": 2,
+                "optional": false
+              },
+              {
+                "name": "time",
+                "type": 2,
+                "optional": false
+              },
+              {
+                "name": "type",
+                "type": 9,
+                "optional": false
+              }
+            ],
+            "indices": []
+          },
+          {
+            "kind": "object",
+            "properties": [
+              {
+                "name": "at",
+                "type": 2,
+                "optional": false
+              },
+              {
+                "name": "failure",
+                "type": 3,
+                "optional": false
+              },
+              {
+                "name": "resumeId",
+                "type": 4,
+                "optional": false
+              },
+              {
+                "name": "scheduleId",
+                "type": 4,
+                "optional": false
+              },
+              {
+                "name": "trigger",
+                "type": 5,
+                "optional": false
+              },
+              {
+                "name": "turn",
+                "type": 2,
+                "optional": false
+              }
+            ],
+            "indices": []
+          },
+          {
+            "kind": "primitive",
+            "type": "number"
+          },
+          {
+            "kind": "object",
+            "properties": [
+              {
+                "name": "code",
+                "type": 4,
+                "optional": false
+              },
+              {
+                "name": "message",
+                "type": 4,
+                "optional": false
+              },
+              {
+                "name": "offloadImages",
+                "type": 2,
+                "optional": true
+              },
+              {
+                "name": "providerRetryAfterMs",
+                "type": 2,
+                "optional": true
+              },
+              {
+                "name": "requestId",
+                "type": 4,
+                "optional": true
+              },
+              {
+                "name": "status",
+                "type": 2,
+                "optional": true
+              }
+            ],
+            "indices": []
+          },
+          {
+            "kind": "primitive",
+            "type": "string"
+          },
+          {
+            "kind": "union",
+            "types": [
+              6,
+              7
+            ]
+          },
+          {
+            "kind": "literal",
+            "value": "ask"
+          },
+          {
+            "kind": "literal",
+            "value": "auto"
+          },
+          {
+            "kind": "literal",
+            "value": true
+          },
+          {
+            "kind": "literal",
+            "value": "llm/limit-resume-scheduled"
+          }
+        ]
+      }
+    },
+    {
       "key": "event:llm/retry",
       "kind": "event",
       "event": "llm/retry",
@@ -22504,6 +22750,11 @@
       ]
     },
     {
+      "digest": "12330dcf70d9a0e1672f28475a8fe52037df75dc29eeab087b136524e4eab93a",
+      "names": [],
+      "sources": []
+    },
+    {
       "digest": "124aa62078ca3311353b39cc3bf6c75da281338be6bbf672f8b361d828cddca3",
       "names": [],
       "sources": []
@@ -22733,6 +22984,15 @@
       "sources": []
     },
     {
+      "digest": "1e703241c90480fd1a91c428ee1e7970bb6a1d53494da545986bd26ab3597342",
+      "names": [
+        "packages/llm/llm-limit-resume/src/types.ts#LimitResumeCancelledEventData"
+      ],
+      "sources": [
+        "packages/llm/llm-limit-resume/src/types.ts:71"
+      ]
+    },
+    {
       "digest": "1e709346005826eb81809eeb76a3f713cf13ad6c5cec75146d07020ab9adc938",
       "names": [],
       "sources": []
@@ -22913,6 +23173,11 @@
     },
     {
       "digest": "2aed07493b1c65b6d00de5586da1e743cf501684b9ad43a1765fb4007d4ea456",
+      "names": [],
+      "sources": []
+    },
+    {
+      "digest": "2be4277422eb6c2ed3ce2a9667a68282d3097ffb9547a79f3fb35fd2e2605fc9",
       "names": [],
       "sources": []
     },
@@ -23400,6 +23665,7 @@
         "packages/interaction/commands/src/brand.ts#CommandId",
         "packages/interaction/user-approval/src/types.ts#ApprovalRequestId",
         "packages/llm/llm-fallback/src/brand.ts#FallbackId",
+        "packages/llm/llm-limit-resume/src/brand.ts#LimitResumeId",
         "packages/llm/llm-retry/src/brand.ts#RetryId",
         "packages/llm/llm/src/brand.ts#MessageId",
         "packages/llm/llm/src/brand.ts#ProviderRequestId",
@@ -23426,6 +23692,7 @@
         "packages/interaction/commands/src/brand.ts:31",
         "packages/interaction/user-approval/src/types.ts:17",
         "packages/llm/llm-fallback/src/brand.ts:4",
+        "packages/llm/llm-limit-resume/src/brand.ts:4",
         "packages/llm/llm-retry/src/brand.ts:4",
         "packages/llm/llm/src/brand.ts:16",
         "packages/llm/llm/src/brand.ts:31",
@@ -23760,6 +24027,11 @@
       "sources": []
     },
     {
+      "digest": "62458c1f6c5e65dcf46c1d1b45997b87a2ee8dc73ae8423314baed38f21ec166",
+      "names": [],
+      "sources": []
+    },
+    {
       "digest": "6292bcbedaa97feaec5b48a03bb8144b581b93309d9d6c905f26da7a6a7a0a4f",
       "names": [],
       "sources": []
@@ -23816,7 +24088,7 @@
         "packages/skill/skill/src/index.ts#SkillInvocationSource"
       ],
       "sources": [
-        "packages/skill/skill/src/index.ts:146"
+        "packages/skill/skill/src/index.ts:141"
       ]
     },
     {
@@ -24302,6 +24574,15 @@
       "sources": []
     },
     {
+      "digest": "88060a51f18d512e28dab5920c6c38de9195de2f17202f0a114af23f0c3a7ebf",
+      "names": [
+        "packages/llm/llm-limit-resume/src/types.ts#LimitResumeScheduledEventData"
+      ],
+      "sources": [
+        "packages/llm/llm-limit-resume/src/types.ts:55"
+      ]
+    },
+    {
       "digest": "88841202942c7683b3b7e5ea6a796047ec326b6701ac23e58cc236d85613b9fa",
       "names": [],
       "sources": []
@@ -24409,6 +24690,15 @@
       "names": [],
       "sources": [
         "packages/core/tools/src/index.ts:35"
+      ]
+    },
+    {
+      "digest": "8fe6a55f2c45af378f89014fa75ff638c5a3649dd159d50f5c9f614daae3a547",
+      "names": [
+        "packages/llm/llm-limit-resume/src/types.ts#LimitResumeTrigger"
+      ],
+      "sources": [
+        "packages/llm/llm-limit-resume/src/types.ts:46"
       ]
     },
     {
@@ -24592,6 +24882,11 @@
     },
     {
       "digest": "9d80129e13edfb6feb03ed327e6085c6ef60b97ad074244b2f5fd4667424a6a4",
+      "names": [],
+      "sources": []
+    },
+    {
+      "digest": "9df52d66d9d40bbb8ae623a8a212bbaccd582e4df78d1938564ff40452c68667",
       "names": [],
       "sources": []
     },
@@ -25157,6 +25452,16 @@
       "sources": []
     },
     {
+      "digest": "bc804fe56fa9537b02d9d423e02cb3c68bdcfd95be02e0d8cb882fcacd0ab018",
+      "names": [],
+      "sources": []
+    },
+    {
+      "digest": "bcdbe3ce1fa44dbca9bad43dd41c2eeef27f67dd7dbd61660b15c26011275939",
+      "names": [],
+      "sources": []
+    },
+    {
       "digest": "bcf0caf62d964b2fcf5404bd5c909cfa9a21c3f3c96e6b7e36d9e33565223825",
       "names": [],
       "sources": [
@@ -25606,6 +25911,11 @@
       "sources": []
     },
     {
+      "digest": "e604a48c0a468bc572e9f086c3a99c15dc9a2625d23884208c75df63a89e4eaa",
+      "names": [],
+      "sources": []
+    },
+    {
       "digest": "e6063d0451dc02026fd9b54ad3f77c7b1b6392ad3e872a7737ac84e13ca72344",
       "names": [
         "packages/schedule/schedule/src/types.ts#EveryScheduleDispatchChange"
@@ -25669,11 +25979,21 @@
       ]
     },
     {
+      "digest": "ea0999b9d1f21b24eeda3d3806ab145c2c6ebbe73ce2b102ca59c72ddf000131",
+      "names": [],
+      "sources": []
+    },
+    {
       "digest": "eaa71be0fbf0f702df8ea6c11d0aa2f9782263d45a10d0fb14eda662f4bfe04c",
       "names": [],
       "sources": [
         "packages/core/session/src/types.ts:196"
       ]
+    },
+    {
+      "digest": "eb8f1a55cc831f7b806c139f16f6fc5adf865dcb8bd8138c18a98011937259d8",
+      "names": [],
+      "sources": []
     },
     {
       "digest": "ebb768d85ec87fb68e42fc14fd7d8535b5ac11791b14d04c6770180f0a719bf8",
@@ -25954,6 +26274,15 @@
       "digest": "fc351843b8ecbd05d739c4ca4fcd4bc7cfad6c0beacbbd48389959bb1bf06cf3",
       "names": [],
       "sources": []
+    },
+    {
+      "digest": "fce37db5ba4bc2a4717232e9f0eba28548f9567fff6e8a85d42a8cb489bef46c",
+      "names": [
+        "packages/llm/llm-limit-resume/src/types.ts#LimitResumeCancelReason"
+      ],
+      "sources": [
+        "packages/llm/llm-limit-resume/src/types.ts:49"
+      ]
     },
     {
       "digest": "fcf427290c6213c2a7feb57492d832ce324f5b9737a759f424dab69e6bd101a0",

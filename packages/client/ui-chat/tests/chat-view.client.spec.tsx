@@ -47,10 +47,13 @@ import {
 import { TurnTailNodeView } from '../src/client/chat/TurnTailNodeView.tsx'
 import { TurnProcessNodeView } from '../src/client/chat/TurnProcessNodeView.tsx'
 import { SystemPromptNodeView } from '../src/client/chat/SystemPromptRow.tsx'
-import { formatRunDuration as durationParts } from '../src/client/chat/message-chrome.ts'
+import {
+  formatResetTime, formatRunDuration as durationParts, withResetTime,
+} from '../src/client/chat/message-chrome.ts'
 import { ChatSnapshotBuilder } from '../src/client/conversation-nodes/chat-snapshot-builder.ts'
 import { ProcessState } from '../src/client/conversation-nodes/process-groups.ts'
 import type { TurnProcessSpec } from '../src/client/contract/turn-process.ts'
+import type { TurnErrorActionOwnerProps } from '../src/client/contract/slots.ts'
 import { chatSnapshotFixture } from './chat-snapshot-fixture.client.ts'
 import { installTurnNavigatorObserver } from './turn-navigator-fixture.ts'
 import { renderReasoningSlot } from './reasoning-component-fixture.tsx'
@@ -288,13 +291,16 @@ function HarnessChatFlow({ standard, owner, hookContext, renderSlot }: {
   return <ChatFlow {...shared} {...owner} {...hooks} renderSlot={renderSlot} />
 }
 
-function HarnessChatNode({ standard, owner, hookContext, usePerformanceUsage, toolOwners, fallback }: {
+function HarnessChatNode({
+  standard, owner, hookContext, usePerformanceUsage, toolOwners, fallback, renderTurnErrorSlot,
+}: {
   readonly standard: ChatViewSlotProps
   readonly owner: RoutedChatNodeOwner
   readonly hookContext: ChatNodeHookContext
   readonly usePerformanceUsage: React.ComponentProps<typeof TurnTailNodeView>['usePerformanceUsage']
   readonly toolOwners: ToolOwner[]
   readonly fallback: React.ReactNode
+  readonly renderTurnErrorSlot: React.ComponentProps<typeof TurnErrorNodeView>['renderSlot']
 }) {
   const hooks = useMemo(() => ({
     useTurnData: CHAT_NODE_INJECT.hooks.turnData(standard, hookContext),
@@ -321,7 +327,7 @@ function HarnessChatNode({ standard, owner, hookContext, usePerformanceUsage, to
     case 'model-retry':
       return <RetryNodeView {...nodeProps} node={owner.node} />
     case 'turn-error':
-      return <TurnErrorNodeView {...nodeProps} node={owner.node} />
+      return <TurnErrorNodeView {...nodeProps} node={owner.node} renderSlot={renderTurnErrorSlot} />
     case 'turn-max-tokens':
       return <TurnMaxTokensNodeView {...nodeProps} node={owner.node} />
     case 'turn-process':
@@ -357,6 +363,7 @@ function makeHarness(
   init: HarnessUpdate = {},
   sessionOverrides: Partial<TestSessionSnapshot> = {},
   chatSnapshot?: ChatSnapshot,
+  t: ChatViewSlotProps['t'] = makeTranslate(zh, commonZh),
 ) {
   const {
     chat: initialChat, nodes, partial, runningCalls, turnTimings, turnEnds, turnUsages,
@@ -411,16 +418,19 @@ function makeHarness(
   const transcriptView = createSnapshotStore<TranscriptViewMode>('compact')
   const collapseTiming = createSnapshotStore<CollapseTiming>('completion')
   const performanceUsage = createSnapshotStore<'compact' | 'detailed'>('detailed')
-  const t = makeTranslate(zh, commonZh)
   const toolOwners: ToolOwner[] = []
   const usePerformanceUsage = bindSnapshotSelector(performanceUsage)
   let nodeSlotOverride: NodeRenderer | undefined
   let imageSlotOverride: ImageRenderer | undefined
+  // Registered turn-error action entries; none by default, like a bundle without one.
+  let turnErrorActions: ((owner: TurnErrorActionOwnerProps) => React.ReactNode) | undefined
+  const renderTurnErrorSlot: React.ComponentProps<typeof TurnErrorNodeView>['renderSlot'] = (_key: string, owner: object) =>
+    turnErrorActions === undefined ? null : turnErrorActions(owner as TurnErrorActionOwnerProps)
   const renderNodeSlot: NodeRenderer = (key, owner, opts) => {
     if (nodeSlotOverride !== undefined) return nodeSlotOverride(key, owner, opts)
     return <HarnessChatNode standard={props} owner={owner}
       hookContext={opts.hookContext} usePerformanceUsage={usePerformanceUsage}
-      toolOwners={toolOwners} fallback={opts.fallback} />
+      toolOwners={toolOwners} fallback={opts.fallback} renderTurnErrorSlot={renderTurnErrorSlot} />
   }
   const renderFlowSlot: ChatFlowSlotProps['renderSlot'] = (key: string, owner: object, opts?: {
     fallback?: React.ReactNode
@@ -524,6 +534,7 @@ function makeHarness(
     setOutline: (value: unknown) => { outlineValue = value },
     chatScroll, forkAt, editMessage, toolOwners,
     setPerformanceUsage: (mode: 'compact' | 'detailed') => { performanceUsage.set(mode) },
+    setTurnErrorActions: (next: (owner: TurnErrorActionOwnerProps) => React.ReactNode) => { turnErrorActions = next },
     setGrouped: (value: ConversationGroupedView<ProcessGroupData> | undefined) => {
       grouped = value
       conversation.set({ ...conversation.getSnapshot() })
@@ -714,6 +725,17 @@ describe('Chat node rendering', () => {
   it('formatRunDuration uses the English hour template', () => {
     const t = makeTranslate(en, commonEn)
     expect(formatRunDuration(3_903_000, t)).toBe('1h 5m 3s')
+  })
+
+  it('AC-1: formats a reset time with the year in another year and keeps copy without one', () => {
+    // Local wall-clock instants keep the expectations independent of the runner's time zone.
+    const now = new Date(2026, 11, 14, 9, 30).getTime()
+    expect(formatResetTime(new Date(2027, 0, 2, 8, 30).getTime(), 'zh-CN', now)).toBe('2027年1月2日 8:30')
+    // An empty <html lang> falls back to the runtime's default locale instead of throwing.
+    const at = new Date(2026, 11, 14, 14, 5).getTime()
+    expect(formatResetTime(at, '', now)).toBe(formatResetTime(at, new Intl.DateTimeFormat().resolvedOptions().locale, now))
+    const t = makeTranslate(en, commonEn)
+    expect(withResetTime('Request quota exhausted.', undefined, t, 'en', now)).toBe('Request quota exhausted.')
   })
 
 })
@@ -2313,6 +2335,100 @@ describe('ChatView', () => {
     expect(view.queryByRole('alert')).toBeNull()
     expect(view.queryByRole('dialog')).toBeNull()
     expect(view.queryByRole('button', { name: '去充值' })).toBeNull()
+  })
+
+  describe('provider limit failures', () => {
+    // Local wall-clock instants keep the expectations independent of the runner's time zone.
+    const NOW = new Date(2026, 11, 14, 9, 30).getTime()
+    const SAME_DAY = new Date(2026, 11, 14, 14, 5).getTime()
+    const NEXT_DAY = new Date(2026, 11, 15, 14, 5).getTime()
+    const limited = (seq: number, code: string, resetAt?: number): TurnErrorNode => ({
+      ...turnError(seq, code), message: 'provider says slow down', ...resetAt === undefined ? {} : { resetAt },
+    })
+    let language = ''
+    beforeEach(() => {
+      language = document.documentElement.lang
+      vi.spyOn(Date, 'now').mockReturnValue(NOW)
+    })
+    afterEach(() => { document.documentElement.lang = language })
+
+    it('AC-1: shows the zh limit copy and reset time, with the date for another local day', () => {
+      document.documentElement.lang = 'zh-CN'
+      const h = makeHarness({ nodes: [
+        user(1, 'try'),
+        limited(2, 'RATE_LIMIT', SAME_DAY), limited(3, 'QUOTA', NEXT_DAY), limited(4, 'ACCOUNT_QUOTA', SAME_DAY),
+        limited(5, 'RATE_LIMIT'), limited(6, 'QUOTA'), limited(7, 'ACCOUNT_QUOTA'),
+      ] })
+      const view = render(<h.ChatView {...h.props} />)
+      expect(view.getAllByRole('status').map(status => status.textContent)).toEqual([
+        '本轮运行失败已达到提供方的请求速率限制，将于 14:05 重置。RATE_LIMIT',
+        '本轮运行失败当前请求的额度已用尽，将于 12月15日 14:05 重置。QUOTA',
+        '本轮运行失败当前请求的额度已用尽，将于 14:05 重置。ACCOUNT_QUOTA',
+        '本轮运行失败已达到提供方的请求速率限制RATE_LIMIT',
+        '本轮运行失败当前请求的额度已用尽QUOTA',
+        '本轮运行失败当前请求的额度已用尽ACCOUNT_QUOTA',
+      ])
+    })
+
+    it('AC-1: shows the en limit copy and reset time in the active locale', () => {
+      document.documentElement.lang = 'en'
+      const h = makeHarness({ nodes: [
+        user(1, 'try'), limited(2, 'RATE_LIMIT', SAME_DAY), limited(3, 'ACCOUNT_QUOTA', NEXT_DAY),
+        limited(4, 'RATE_LIMIT'), limited(5, 'QUOTA'),
+      ] }, {}, undefined, makeTranslate(en, commonEn))
+      const view = render(<h.ChatView {...h.props} />)
+      const [rate, account, bareRate, bareQuota] = view.getAllByRole('status').map(status => status.textContent)
+      // ICU may separate the day period with a narrow no-break space, which \s matches.
+      expect(rate).toMatch(/^This turn failedProvider rate limit reached\. Resets at 2:05\sPM\.RATE_LIMIT$/u)
+      expect(account).toMatch(/^This turn failedRequest quota exhausted\. Resets at Dec 15, 2:05\sPM\.ACCOUNT_QUOTA$/u)
+      expect(bareRate).toBe('This turn failedProvider rate limit reached.RATE_LIMIT')
+      expect(bareQuota).toBe('This turn failedRequest quota exhausted.QUOTA')
+    })
+
+    it('offers each failure row to its action entries with whether its turn is the latest', () => {
+      const h = makeHarness({ nodes: [
+        user(1, 'try'), { ...limited(2, 'RATE_LIMIT', SAME_DAY), turn: 1 }, { ...limited(4, 'QUOTA'), turn: 2 },
+      ] })
+      const bare = render(<h.ChatView {...h.props} />)
+      // With no entries, each row keeps exactly its dot, copy, and code.
+      expect(bare.getAllByRole('status').map(status => status.childElementCount)).toEqual([3, 3])
+      bare.unmount()
+      const latest = new Map<number, boolean>()
+      h.setTurnErrorActions((owner) => {
+        latest.set(owner.node.seq, owner.latest)
+        return owner.latest ? <button type="button">{`act on ${owner.node.code ?? ''}`}</button> : null
+      })
+      const view = render(<h.ChatView {...h.props} />)
+      expect(Object.fromEntries(latest)).toEqual({ 2: false, 4: true })
+      expect(view.getByRole('button', { name: 'act on QUOTA' })).toBeDefined()
+      expect(view.queryByRole('button', { name: 'act on RATE_LIMIT' })).toBeNull()
+      // A later turn takes the latest flag away from the failure. The fixture
+      // keeps its timeline while the timing maps are unchanged, so a fresh map
+      // re-derives the turn order from the nodes, as a new turn/start would.
+      act(() => {
+        h.setChat({ nodes: [
+          user(1, 'try'), { ...limited(2, 'RATE_LIMIT', SAME_DAY), turn: 1 }, { ...limited(4, 'QUOTA'), turn: 2 },
+          { ...limited(6, 'AUTH'), turn: 3 },
+        ], turnTimings: new Map() })
+      })
+      expect(Object.fromEntries(latest)).toEqual({ 2: false, 4: false, 6: true })
+      expect(view.queryByRole('button', { name: 'act on QUOTA' })).toBeNull()
+      expect(view.getByRole('button', { name: 'act on AUTH' })).toBeDefined()
+    })
+
+    it('hands action entries the formatter the row uses for its reset time', () => {
+      document.documentElement.lang = 'en'
+      const h = makeHarness({ nodes: [user(1, 'try'), limited(2, 'RATE_LIMIT', SAME_DAY)] })
+      let formatted: string[] = []
+      h.setTurnErrorActions((owner) => {
+        formatted = [owner.formatTime(SAME_DAY), owner.formatTime(NEXT_DAY)]
+        return null
+      })
+      render(<h.ChatView {...h.props} />)
+      // ICU may separate the day period with a narrow no-break space, which \s matches.
+      expect(formatted[0]).toMatch(/^2:05\sPM$/u)
+      expect(formatted[1]).toMatch(/^Dec 15, 2:05\sPM$/u)
+    })
   })
 
   it('renders the max-tokens notice with localized guidance, distinct from turn errors', () => {

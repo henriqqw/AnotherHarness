@@ -5,6 +5,7 @@
     - button "模型"
     - button "内置插件"
     - button "Agent 预设"
+    - button "技能"
     - button "用量"
   - button "打开配置文件"
   - button "关闭"
@@ -65,3 +66,19 @@
     - group: 自定义设置
     - button "取消"
     - button "保存"
+  - region "提供方限额后继续":
+    - text: 提供方限额后继续 当提供方报告速率限制或配额的重置时间时，在该时间继续对话。
+    - tablist "继续方式":
+      - tab "关闭"
+      - tab "询问" [selected]
+      - tab "自动"
+    - tabpanel "询问": 在失败的轮次上提供继续按钮。
+  - region "备用模型":
+    - text: 备用模型 当前模型触发速率或配额限制时，对话会在此列表中第一个可用的模型上继续，并在原模型限制重置后切回。 没有备用模型。受限的请求会像以前一样失败。 提供方
+    - combobox "提供方":
+      - option "DeepSeek" [selected]
+    - text: 模型
+    - combobox "模型":
+      - option "DeepSeek-V4-Flash" [selected]
+      - option "DeepSeek-V4-Flash-Vision-Exp"
+    - button "添加"

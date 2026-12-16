@@ -1492,6 +1492,20 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         returns: 'the owning adapter\'s image pricing for the route, when declared.',
       },
       {
+        signature: 'async healthRequest(provider: string, signal?: AbortSignal): Promise<LlmHealthRequest | undefined>',
+        description: 'Build the token-free health request of one registered route. Not a Remote method: the headers carry the credential, which never leaves the Host.',
+        parameters: [{ name: 'provider', description: 'registered provider route.' }, { name: 'signal', description: 'cancellation for the adapter\'s credential lookup.' }],
+        returns: 'the adapter\'s request with detached headers, or `undefined` when the route has no token-free check.',
+        throws: ['LlmError `NO_ADAPTER` for an unregistered route, or the adapter\'s `MISSING_CREDENTIAL` when the route needs a credential and none resolves.'],
+      },
+      {
+        signature: 'endpointOrigin(provider: string): string | undefined',
+        description: 'Name the origin one registered route\'s model requests reach.',
+        parameters: [{ name: 'provider', description: 'registered provider route.' }],
+        returns: 'the adapter\'s `http(s)://host[:port]` origin, or `undefined` when it names none.',
+        throws: ['LlmError `NO_ADAPTER` for an unregistered route.'],
+      },
+      {
         signature: 'fileRequestText(ref: FileAttachmentRef): string',
         description: 'Resolve the exact text one durable file occurrence contributes to every provider request in the current execution environment.',
         parameters: [{ name: 'ref', description: 'durable verbatim file reference from model history.' }],
@@ -1526,6 +1540,27 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         description: 'Stream one model call as raw chunks (token-level deltas). Replay state is retained only when the same adapter instance owns its historical provider and the target provider. Final adapter selection remains fixed through asynchronous exact-model resolution and dispatch. Adapter selection, dispatch, and iteration failures become terminal `error` or `aborted` finish chunks; middleware, nested-call, cleanup, and consumer failures remain thrown.',
         parameters: [{ name: 'options', description: 'the full request; `options.provider` selects the adapter.' }],
         returns: 'the chunk stream, possibly wrapped by `llm/stream` listeners.',
+      },
+    ],
+  },
+  {
+    key: 'llmLimitResume',
+    summary: 'Host service scheduling resumes and backing the `llmLimitResume` Remote.',
+    description: 'Host service scheduling resumes and backing the `llmLimitResume` Remote.',
+    methods: [
+      {
+        signature: '@Remote(\'schedule\') async schedule(request: LimitResumeScheduleRequest): Promise<LimitResumeScheduleResult>',
+        description: 'Schedule a resume for the Session\'s latest failed turn, as a click on its failure row does. Logs `trigger: \'ask\'`.',
+        parameters: [{ name: 'request', description: 'Session and failed turn.' }],
+        returns: 'the new resume, or the one already pending for the turn.',
+        throws: ['RemoteError `session/not-found` for an unknown Session, or `limit-resume/not-eligible` when the turn cannot receive a resume.'],
+      },
+      {
+        signature: '@Remote(\'cancel\') async cancel(request: LimitResumeCancelRequest): Promise<LimitResumeCancelResult>',
+        description: 'Cancel a pending resume, as its Cancel button does: delete the task and log `user-cancel`.',
+        parameters: [{ name: 'request', description: 'Session and resume.' }],
+        returns: 'whether a pending resume was cancelled; false when it had delivered, was cancelled before, or lost its task.',
+        throws: ['RemoteError `session/not-found` for an unknown Session.'],
       },
     ],
   },
@@ -1853,6 +1888,34 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         signature: 'readonly telemetryDisabledEnv: string | undefined',
         description: 'Launch-time AH_TELEMETRY_DISABLED value; any non-empty value opts out.',
         parameters: [],
+      },
+    ],
+  },
+  {
+    key: 'providerHealth',
+    summary: 'Host service behind the `providerHealth` Remote.',
+    description: 'Host service behind the `providerHealth` Remote.',
+    methods: [
+      {
+        signature: '@Remote(\'check\') async check(request: ProviderCheckRequest, signal: AbortSignal): Promise<ProviderCheck>',
+        description: 'Check one registered route.',
+        parameters: [{ name: 'request', description: 'the route to check.' }, { name: 'signal', description: 'caller cancellation.' }],
+        returns: 'the route\'s check.',
+        throws: ['RemoteError `provider-health/unknown-provider` for an unregistered or virtual route, or `gateway/cancelled` when the caller aborts.'],
+      },
+      {
+        signature: '@Remote(\'checkAll\') async checkAll(_request: ProviderCheckAllRequest, signal: AbortSignal): Promise<ProviderCheck[]>',
+        description: 'Check every registered route that is not virtual, through the same limiter.',
+        parameters: [{ name: '_request', description: 'takes no fields.' }, { name: 'signal', description: 'caller cancellation.' }],
+        returns: 'one check per route, in `listProviders()` order.',
+        throws: ['RemoteError `gateway/cancelled` when the caller aborts.'],
+      },
+      {
+        signature: '@Remote(\'siteIcon\') async siteIcon(request: SiteIconRequest, signal: AbortSignal): Promise<SiteIcon>',
+        description: 'Fetch the site icon of one route\'s endpoint origin, without its credential.',
+        parameters: [{ name: 'request', description: 'the route whose origin serves the icon.' }, { name: 'signal', description: 'caller cancellation.' }],
+        returns: 'the icon as a data URI, which the Host does not store.',
+        throws: ['RemoteError `provider-health/unknown-provider`, `provider-icon/*`, or `gateway/cancelled`.'],
       },
     ],
   },
@@ -2716,6 +2779,75 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         description: 'Enumerate plugin-contributed variables without executing their resolvers.',
         parameters: [],
         returns: 'declarations sorted by environment variable name.',
+      },
+    ],
+  },
+  {
+    key: 'skillCatalog',
+    summary: 'Host service serving the `skillCatalog` Remote.',
+    description: 'Host service serving the `skillCatalog` Remote. Only `refresh` of a Git source runs Git; every other operation reads and writes files under `root` and the ledger.',
+    methods: [
+      {
+        signature: '@Remote(\'sources\') async sources(): Promise<SkillSourceView[]>',
+        description: 'List every source with its refresh record and the listing of its last scan. After a Host start the first call scans existing clones and refreshed local folders without Git.',
+        parameters: [],
+        returns: 'one view per configured source, in Config order.',
+      },
+      {
+        signature: '@Remote(\'addSource\') async addSource(request: SkillSourceRequest): Promise<SkillSourceView>',
+        description: 'Validate a source, assign its id, and save it in the profile patch. Never contacts the network.',
+        parameters: [{ name: 'request', description: 'Git URL with optional ref, or an absolute local folder.' }],
+        returns: 'the new source, not yet refreshed.',
+        throws: ['RemoteError `skill-catalog/invalid-source` with the reason; nothing is saved.'],
+      },
+      {
+        signature: '@Remote(\'removeSource\') async removeSource(request: SkillSourceTarget): Promise<SkillRemoval>',
+        description: 'Remove a source from the profile patch with its clone and refresh record; skills installed from it stay installed.',
+        parameters: [{ name: 'request', description: 'source to remove.' }],
+        returns: 'the removal.',
+      },
+      {
+        signature: '@Remote(\'refresh\') async refresh(request: SkillSourceTarget): Promise<SkillSourceView>',
+        description: 'Refresh one source: clone a Git source into staging and replace its clone, or rescan a local folder. The only operation that runs Git. A failure keeps the previous clone, commit, and listing and is stored on the refresh record.',
+        parameters: [{ name: 'request', description: 'source to refresh.' }],
+        returns: 'the refreshed source.',
+      },
+      {
+        signature: '@Remote(\'preview\') async preview(request: SkillBundleTarget): Promise<SkillReview>',
+        description: 'Read a bundle for review: every file with its size, SHA-256, executable bit, and script and binary flags, plus the tree hash `installSkill` requires.',
+        parameters: [{ name: 'request', description: 'source and bundle name.' }],
+        returns: 'the review.',
+      },
+      {
+        signature: '@Remote(\'installSkill\') async installSkill(request: SkillInstallRequest): Promise<InstalledSkillView>',
+        description: 'Install the reviewed bytes of a bundle, or update a skill installed from the same source, keeping its enabled state.',
+        parameters: [{ name: 'request', description: 'source, bundle name, and the tree hash the review showed.' }],
+        returns: 'the installed skill.',
+        throws: ['RemoteError `skill-catalog/changed-since-review` when any file changed; nothing is written.'],
+      },
+      {
+        signature: '@Remote(\'installed\') async installed(): Promise<InstalledSkillView[]>',
+        description: 'List installed skills with their integrity status and the views where another skill with the same name wins.',
+        parameters: [],
+        returns: 'the ledger entries in name order.',
+      },
+      {
+        signature: '@Remote(\'view\') async view(request: SkillFileRequest): Promise<SkillFileView>',
+        description: 'Show one file as source text: a file of an installed skill\'s managed copy, or of a bundle in a source.',
+        parameters: [{ name: 'request', description: 'target and bundle-relative path; the path defaults to `SKILL.md`.' }],
+        returns: 'the file\'s size, hash, and text unless it is binary.',
+      },
+      {
+        signature: '@Remote(\'setEnabled\') async setEnabled(request: SkillEnableRequest): Promise<InstalledSkillView>',
+        description: 'Enable or disable an installed skill; files stay.',
+        parameters: [{ name: 'request', description: 'skill name and the new state.' }],
+        returns: 'the installed skill.',
+      },
+      {
+        signature: '@Remote(\'removeSkill\') async removeSkill(request: InstalledSkillTarget): Promise<SkillRemoval>',
+        description: 'Delete an installed skill\'s managed copy and ledger entry; no other path changes.',
+        parameters: [{ name: 'request', description: 'skill name.' }],
+        returns: 'the removal.',
       },
     ],
   },
@@ -4538,6 +4670,14 @@ export const EVENT_API: readonly EventApiEntry[] = [
     parameters: [{ name: 'ns', description: 'Profile entry id.' }, { name: 'revision', description: 'The entry\'s new revision.' }],
   },
   {
+    name: 'skill-catalog/changed',
+    mode: 'emit',
+    signature: '\'skill-catalog/changed\'(): void',
+    summary: 'Sources, refresh records, or the installed-skill ledger changed, or an installed skill was newly found modified.',
+    description: 'Sources, refresh records, or the installed-skill ledger changed, or an installed skill was newly found modified. Emitted after the change is committed; clients refetch. Listener failures are contained.',
+    parameters: [],
+  },
+  {
     name: 'skills/change',
     mode: 'emit',
     signature: '\'skills/change\'(): void',
@@ -5678,6 +5818,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export type GitFileState = \'modified\' | \'added\' | \'deleted\' | \'untracked\' | \'conflicted\';',
   },
   {
+    name: 'GitSkillSource',
+    declaration: 'export interface GitSkillSource {\n    readonly id: SkillSourceId;\n    readonly kind: \'git\';\n    readonly url: string;\n    readonly ref?: string;\n}',
+  },
+  {
     name: 'GitStatus',
     declaration: 'export interface GitStatus {\n    repository: boolean;\n    entries: GitStatusEntry[];\n    truncated: boolean;\n}',
   },
@@ -5820,6 +5964,22 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'InstallBundleOptions',
     declaration: 'export interface InstallBundleOptions {\n    enabled?: boolean;\n    saveExact?: boolean;\n    requestId?: PluginInstallRequestId;\n    approvedBuilds?: string[];\n    registry?: Registry;\n}',
+  },
+  {
+    name: 'InstalledSkillFile',
+    declaration: 'export interface InstalledSkillFile {\n    readonly path: string;\n    readonly bytes: number;\n    readonly sha256: string;\n    readonly executable: boolean;\n}',
+  },
+  {
+    name: 'InstalledSkillOrigin',
+    declaration: 'export type InstalledSkillOrigin = {\n    readonly kind: \'git\';\n    readonly url: string;\n    readonly ref?: string;\n    readonly commit: string;\n} | {\n    readonly kind: \'local\';\n    readonly path: string;\n};',
+  },
+  {
+    name: 'InstalledSkillTarget',
+    declaration: 'export interface InstalledSkillTarget {\n    readonly name: string;\n}',
+  },
+  {
+    name: 'InstalledSkillView',
+    declaration: 'export interface InstalledSkillView {\n    readonly name: string;\n    readonly sourceId: SkillSourceId;\n    readonly sourceRemoved: boolean;\n    readonly origin: InstalledSkillOrigin;\n    readonly treeHash: string;\n    readonly files: readonly InstalledSkillFile[];\n    readonly description: string;\n    readonly whenToUse?: string;\n    readonly invocation: {\n        readonly modelInvocable: boolean;\n        readonly userInvocable: boolean;\n    };\n    readonly installedAt: string;\n    readonly enabled: boolean;\n    readonly status: \'ok\' | \'modified\';\n    readonly modifiedPaths?: readonly string[];\n    readonly shadowedBy?: readonly SkillShadow[];\n}',
   },
   {
     name: 'InstallSpecKind',
@@ -6002,8 +6162,28 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface KvUnitDescriptor {\n    readonly name: string;\n    readonly version: number;\n    readonly tables: readonly string[];\n    readonly hasGlobal: boolean;\n    readonly layout?: \'single\' | \'per-record\';\n    readonly compatibleVersions?: readonly number[];\n}',
   },
   {
+    name: 'LimitResumeCancelRequest',
+    declaration: 'export interface LimitResumeCancelRequest {\n    readonly sessionId: SessionId;\n    readonly resumeId: LimitResumeId;\n}',
+  },
+  {
+    name: 'LimitResumeCancelResult',
+    declaration: 'export interface LimitResumeCancelResult {\n    readonly cancelled: boolean;\n}',
+  },
+  {
+    name: 'LimitResumeId',
+    declaration: 'export type LimitResumeId = Branded<\'LimitResumeId\'>;',
+  },
+  {
+    name: 'LimitResumeScheduleRequest',
+    declaration: 'export interface LimitResumeScheduleRequest {\n    readonly sessionId: SessionId;\n    readonly turn: number;\n}',
+  },
+  {
+    name: 'LimitResumeScheduleResult',
+    declaration: 'export interface LimitResumeScheduleResult {\n    readonly resumeId: LimitResumeId;\n    readonly at: number;\n}',
+  },
+  {
     name: 'LlmAdapter',
-    declaration: 'export abstract class LlmAdapter {\n    providerInfo(provider: string): LlmProviderInfo;\n    providerRetryPolicy(_provider: string): ResolvedRetryPolicy | undefined;\n    imageRequestPricing(_provider: string, _model: string): LlmImageRequestPricing | undefined;\n    listModels(_provider: string): Promise<readonly LlmModelInfo[]>;\n    resolveModel(provider: string, model: string, _signal?: AbortSignal): Promise<LlmResolvedModelInfo>;\n    async prepareCall(provider: string, model: string, signal?: AbortSignal): Promise<PreparedAdapterCall>;\n    abstract stream(options: GenerateOptions): AsyncIterable<StreamChunk>;\n}',
+    declaration: 'export abstract class LlmAdapter {\n    providerInfo(provider: string): LlmProviderInfo;\n    providerRetryPolicy(_provider: string): ResolvedRetryPolicy | undefined;\n    imageRequestPricing(_provider: string, _model: string): LlmImageRequestPricing | undefined;\n    listModels(_provider: string): Promise<readonly LlmModelInfo[]>;\n    resolveModel(provider: string, model: string, _signal?: AbortSignal): Promise<LlmResolvedModelInfo>;\n    async prepareCall(provider: string, model: string, signal?: AbortSignal): Promise<PreparedAdapterCall>;\n    healthRequest(_provider: string, _signal?: AbortSignal): Promise<LlmHealthRequest | undefined>;\n    endpointOrigin(_provider: string): string | undefined;\n    abstract stream(options: GenerateOptions): AsyncIterable<StreamChunk>;\n}',
   },
   {
     name: 'LlmAttemptId',
@@ -6032,6 +6212,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'LlmFailure',
     declaration: 'export interface LlmFailure {\n    readonly message: string;\n    readonly code: string;\n    readonly status?: number;\n    readonly providerRetryAfterMs?: number;\n    readonly requestId?: ProviderRequestId;\n    readonly offloadImages?: number;\n}',
+  },
+  {
+    name: 'LlmHealthRequest',
+    declaration: 'export interface LlmHealthRequest {\n    url: string;\n    headers: Record<string, string>;\n    reads: \'model-listing\' | \'key-info\';\n    verifiesKey: boolean;\n}',
   },
   {
     name: 'LlmImageRequestPrice',
@@ -6071,7 +6255,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'LlmRuntime',
-    declaration: 'export class LlmRuntime extends TypertRemoteService {\n    constructor(ctx: Context);\n    registerAdapter(providers: string[], adapter: LlmAdapter): AdapterRegistrationHandle;\n    @Remote\n    listProviders(): LlmProviderInfo[];\n    registerConfigurableProviders(entries: readonly LlmConfigurableProvider[]): DirectoryRegistrationHandle;\n    @Remote\n    listConfigurableProviders(): LlmConfigurableProvider[];\n    registerModelDiscovery(settingsNs: string, discover: (request: LlmModelDiscoveryRequest, signal?: AbortSignal) => Promise<readonly LlmDiscoveredModel[]>): () => void;\n    async discoverModels(settingsNs: string, request: LlmModelDiscoveryRequest, signal?: AbortSignal): Promise<LlmDiscoveredModel[]>;\n    @Remote(\'discoverModels\')\n    async remoteDiscoverModels(settingsNs: string, request: LlmModelDiscoveryRequest, signal: AbortSignal): Promise<LlmDiscoveredModel[]>;\n    providerRetryPolicy(provider: string): ResolvedRetryPolicy;\n    imageRequestPricing(provider: string, model: string): LlmImageRequestPricing | undefined;\n    fileRequestText(ref: FileAttachmentRef): string;\n    async listModels(provider: string): Promise<LlmModelInfo[]>;\n    async resolveModelInfo(provider: string, model: string, signal?: AbortSignal): Promise<LlmResolvedModelInfo>;\n    async resolveCallConfig(config: LlmCallConfig, signal?: AbortSignal): Promise<LlmCallConfig>;\n    async prepareCall(config: LlmCallConfig, signal?: AbortSignal, configure?: ConfigureCall): Promise<PreparedLlmCall>;\n    strea /* …truncated — full shape in source */',
+    declaration: 'export class LlmRuntime extends TypertRemoteService {\n    constructor(ctx: Context);\n    registerAdapter(providers: string[], adapter: LlmAdapter): AdapterRegistrationHandle;\n    @Remote\n    listProviders(): LlmProviderInfo[];\n    registerConfigurableProviders(entries: readonly LlmConfigurableProvider[]): DirectoryRegistrationHandle;\n    @Remote\n    listConfigurableProviders(): LlmConfigurableProvider[];\n    registerModelDiscovery(settingsNs: string, discover: (request: LlmModelDiscoveryRequest, signal?: AbortSignal) => Promise<readonly LlmDiscoveredModel[]>): () => void;\n    async discoverModels(settingsNs: string, request: LlmModelDiscoveryRequest, signal?: AbortSignal): Promise<LlmDiscoveredModel[]>;\n    @Remote(\'discoverModels\')\n    async remoteDiscoverModels(settingsNs: string, request: LlmModelDiscoveryRequest, signal: AbortSignal): Promise<LlmDiscoveredModel[]>;\n    providerRetryPolicy(provider: string): ResolvedRetryPolicy;\n    imageRequestPricing(provider: string, model: string): LlmImageRequestPricing | undefined;\n    async healthRequest(provider: string, signal?: AbortSignal): Promise<LlmHealthRequest | undefined>;\n    endpointOrigin(provider: string): string | undefined;\n    fileRequestText(ref: FileAttachmentRef): string;\n    async listModels(provider: string): Promise<LlmModelInfo[]>;\n    async resolveModelInfo(provider: string, model: string, signal?: AbortSignal): Promise<LlmResolvedModelInfo>;\n    async resolveCallConfig(config: LlmCallConfig, signal?: AbortS /* …truncated — full shape in source */',
   },
   {
     name: 'LocalAtInput',
@@ -6080,6 +6264,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'LocalizedText',
     declaration: 'export type LocalizedText = string | {\n    readonly en: string;\n    readonly [locale: string]: string;\n};',
+  },
+  {
+    name: 'LocalSkillSource',
+    declaration: 'export interface LocalSkillSource {\n    readonly id: SkillSourceId;\n    readonly kind: \'local\';\n    readonly path: string;\n}',
   },
   {
     name: 'LogExporterOptions',
@@ -6588,6 +6776,22 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'PromptSubmitResult',
     declaration: 'export type PromptSubmitResult = {\n    text: string;\n    context?: readonly string[];\n    drop?: undefined;\n} | {\n    drop: string;\n    text?: undefined;\n    context?: undefined;\n};',
+  },
+  {
+    name: 'ProviderCheck',
+    declaration: 'export interface ProviderCheck {\n    provider: string;\n    checkedAt: number;\n    result: ProviderCheckResult;\n}',
+  },
+  {
+    name: 'ProviderCheckAllRequest',
+    declaration: 'export type ProviderCheckAllRequest = Record<string, never>;',
+  },
+  {
+    name: 'ProviderCheckRequest',
+    declaration: 'export interface ProviderCheckRequest {\n    provider: string;\n}',
+  },
+  {
+    name: 'ProviderCheckResult',
+    declaration: 'export type ProviderCheckResult = {\n    kind: \'ok\';\n    latencyMs: number;\n    modelCount?: number;\n    keyVerified: boolean;\n} | {\n    kind: \'auth\';\n    status?: number;\n} | {\n    kind: \'rate-limited\';\n    retryAfterMs?: number;\n} | {\n    kind: \'unreachable\';\n    timedOut: boolean;\n} | {\n    kind: \'unverifiable\';\n    status?: number;\n} | {\n    kind: \'error\';\n    status: number;\n};',
   },
   {
     name: 'ProviderRequestId',
@@ -7590,6 +7794,30 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export type SignInErrorCode = \'no-response\' | \'network\' | \'protocol\' | \'expired\' | \'storage\';',
   },
   {
+    name: 'SiteIcon',
+    declaration: 'export interface SiteIcon {\n    icon: string;\n}',
+  },
+  {
+    name: 'SiteIconRequest',
+    declaration: 'export interface SiteIconRequest {\n    provider: string;\n}',
+  },
+  {
+    name: 'SkillBundleReason',
+    declaration: 'export type SkillBundleReason = \'frontmatter-missing\' | \'frontmatter-invalid\' | \'name-invalid\' | \'name-duplicate\' | \'symbolic-link\' | \'submodule\' | \'special-file\' | \'too-many-files\' | \'too-large\';',
+  },
+  {
+    name: 'SkillBundleState',
+    declaration: 'export type SkillBundleState = \'absent\' | \'installed\' | \'update\' | \'name-taken\';',
+  },
+  {
+    name: 'SkillBundleTarget',
+    declaration: 'export interface SkillBundleTarget {\n    readonly sourceId: SkillSourceId;\n    readonly name: string;\n}',
+  },
+  {
+    name: 'SkillBundleView',
+    declaration: 'export interface SkillBundleView {\n    readonly name: string;\n    readonly description: string;\n    readonly path: string;\n    readonly files: number;\n    readonly bytes: number;\n    readonly treeHash: string;\n    readonly state: SkillBundleState;\n}',
+  },
+  {
     name: 'SkillCandidate',
     declaration: 'export interface SkillCandidate extends SkillSummary {\n    readonly rank: number;\n    readonly locator: unknown;\n    readonly metadata?: Readonly<Record<string, unknown>>;\n}',
   },
@@ -7602,8 +7830,28 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface SkillDefinition extends SkillSummary {\n    readonly content: string;\n    readonly metadata?: Readonly<Record<string, unknown>>;\n}',
   },
   {
+    name: 'SkillEnableRequest',
+    declaration: 'export interface SkillEnableRequest {\n    readonly name: string;\n    readonly enabled: boolean;\n}',
+  },
+  {
     name: 'SkillEntry',
     declaration: 'export interface SkillEntry {\n    readonly path?: string;\n    readonly name: string;\n    readonly description: string;\n    readonly whenToUse?: string;\n    readonly modelInvocable: boolean;\n}',
+  },
+  {
+    name: 'SkillFileRequest',
+    declaration: 'export interface SkillFileRequest {\n    readonly target: {\n        readonly kind: \'installed\';\n        readonly name: string;\n    } | {\n        readonly kind: \'source\';\n        readonly sourceId: SkillSourceId;\n        readonly name: string;\n    };\n    readonly path?: string;\n}',
+  },
+  {
+    name: 'SkillFileView',
+    declaration: 'export interface SkillFileView {\n    readonly path: string;\n    readonly bytes: number;\n    readonly sha256: string;\n    readonly binary: boolean;\n    readonly text?: string;\n}',
+  },
+  {
+    name: 'SkillInstallRequest',
+    declaration: 'export interface SkillInstallRequest {\n    readonly sourceId: SkillSourceId;\n    readonly name: string;\n    readonly treeHash: string;\n}',
+  },
+  {
+    name: 'SkillInvalidBundleView',
+    declaration: 'export interface SkillInvalidBundleView {\n    readonly path: string;\n    readonly name?: string;\n    readonly reason: SkillBundleReason;\n}',
   },
   {
     name: 'SkillInvocationPolicy',
@@ -7634,16 +7882,64 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface SkillProviderObservation {\n    readonly candidates: readonly SkillCandidate[];\n    readonly complete: boolean;\n}',
   },
   {
+    name: 'SkillRefreshError',
+    declaration: 'export interface SkillRefreshError {\n    readonly code: string;\n    readonly message: string;\n    readonly failedAt: string;\n}',
+  },
+  {
     name: 'SkillRegistration',
     declaration: 'export type SkillRegistration = Omit<SkillDefinition, \'invocation\' | \'provider\'> & {\n    readonly invocation?: SkillInvocationPolicy;\n    readonly provider?: string;\n};',
+  },
+  {
+    name: 'SkillRemoval',
+    declaration: 'export interface SkillRemoval {\n    readonly removed: true;\n}',
   },
   {
     name: 'SkillResourceBase',
     declaration: 'export type SkillResourceBase = {\n    readonly kind: \'directory\';\n    readonly path: string;\n} | {\n    readonly kind: \'url\';\n    readonly url: string;\n} | {\n    readonly kind: \'opaque\';\n    readonly description: string;\n};',
   },
   {
+    name: 'SkillReview',
+    declaration: 'export interface SkillReview {\n    readonly sourceId: SkillSourceId;\n    readonly name: string;\n    readonly commit?: string;\n    readonly treeHash: string;\n    readonly files: readonly SkillReviewFile[];\n}',
+  },
+  {
+    name: 'SkillReviewFile',
+    declaration: 'export interface SkillReviewFile {\n    readonly path: string;\n    readonly bytes: number;\n    readonly sha256: string;\n    readonly executable: boolean;\n    readonly script: boolean;\n    readonly binary: boolean;\n}',
+  },
+  {
+    name: 'SkillShadow',
+    declaration: 'export interface SkillShadow {\n    readonly view: string;\n    readonly source: string;\n    readonly provider: string;\n}',
+  },
+  {
     name: 'SkillSource',
     declaration: 'export type SkillSource = \'project-ah\' | \'project-agents\' | \'runtime\' | \'user-ah\' | \'user-agents\' | \'custom\' | \'bundled\' | (string & {});',
+  },
+  {
+    name: 'SkillSourceConfig',
+    declaration: 'export type SkillSourceConfig = GitSkillSource | LocalSkillSource;',
+  },
+  {
+    name: 'SkillSourceId',
+    declaration: 'export type SkillSourceId = Branded<\'SkillSourceId\'>;',
+  },
+  {
+    name: 'SkillSourceRefresh',
+    declaration: 'export interface SkillSourceRefresh {\n    readonly refreshedAt?: string;\n    readonly commit?: string;\n    readonly error?: SkillRefreshError;\n}',
+  },
+  {
+    name: 'SkillSourceRequest',
+    declaration: 'export type SkillSourceRequest = {\n    readonly kind: \'git\';\n    readonly url: string;\n    readonly ref?: string;\n} | {\n    readonly kind: \'local\';\n    readonly path: string;\n};',
+  },
+  {
+    name: 'SkillSourceTarget',
+    declaration: 'export interface SkillSourceTarget {\n    readonly sourceId: SkillSourceId;\n}',
+  },
+  {
+    name: 'SkillSourceUnavailable',
+    declaration: 'export interface SkillSourceUnavailable {\n    readonly code: \'skill-catalog/invalid-source\' | \'skill-catalog/refresh-required\';\n    readonly message: string;\n}',
+  },
+  {
+    name: 'SkillSourceView',
+    declaration: 'export interface SkillSourceView {\n    readonly source: SkillSourceConfig;\n    readonly refresh: SkillSourceRefresh;\n    readonly bundles: readonly SkillBundleView[];\n    readonly invalid: readonly SkillInvalidBundleView[];\n    readonly unavailable?: SkillSourceUnavailable;\n}',
   },
   {
     name: 'SkillSummary',

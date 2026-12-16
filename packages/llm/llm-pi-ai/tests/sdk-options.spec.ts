@@ -1,7 +1,33 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { StreamChunk } from '@anotherharness/ah-llm'
+import type { Api, AssistantMessageEventStream, Model, SimpleStreamOptions } from '@earendil-works/pi-ai'
+import { AssistantMessageEventStream as EventStream } from '@earendil-works/pi-ai/utils/event-stream'
+import { getBuiltinModels } from '@earendil-works/pi-ai/providers/all'
 
 const streamSimple = vi.hoisted(() => vi.fn())
+
+// Every collection the adapter builds records what reaches its `streamSimple`;
+// a test that sets `stub` answers without the provider's own transport.
+const collection = vi.hoisted(() => ({
+  calls: [] as { api: string; options: SimpleStreamOptions | undefined }[],
+  stub: undefined as ((model: Model<Api>) => AssistantMessageEventStream) | undefined,
+}))
+
+vi.mock('../src/models.ts', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../src/models.ts')>()
+  return {
+    ...actual,
+    createModels: (...args: Parameters<typeof actual.createModels>) => {
+      const models = actual.createModels(...args)
+      const original = models.streamSimple.bind(models)
+      models.streamSimple = (model, context, options) => {
+        collection.calls.push({ api: model.api, options })
+        return collection.stub?.(model) ?? original(model, context, options)
+      }
+      return models
+    },
+  }
+})
 
 // A hand-declared route is built by `createProvider` over the protocol table in
 // `src/provider.ts`, so the table's lazy api module is the SDK boundary this
@@ -13,9 +39,14 @@ vi.mock('@earendil-works/pi-ai/api/openai-completions.lazy', () => ({
 
 import { PiAiAdapter } from '../src/adapter.ts'
 import { resolveProfiles } from '../src/config.ts'
+import { OBSERVED_FETCH_APIS } from '../src/response-facts.ts'
 import { memoryAuth } from './auth-double.ts'
 
-afterEach(() => { streamSimple.mockReset() })
+afterEach(() => {
+  streamSimple.mockReset()
+  collection.calls.splice(0)
+  collection.stub = undefined
+})
 
 /** A hand-declared OpenAI-compatible route with one fully described model. */
 function gatewayAdapter(): PiAiAdapter {
@@ -71,5 +102,68 @@ describe('pi-ai SDK retry boundary', () => {
       contextWindow: 8192,
       maxTokens: 1024,
     })
+  })
+})
+
+describe('pi-ai observing fetch allowlist', () => {
+  it('AC-5: passes a per-request fetch only to an allowlisted API', async () => {
+    streamSimple.mockImplementation(() => { throw new Error('mock SDK boundary') })
+    const adapter = gatewayAdapter()
+
+    await drain(adapter)
+    await drain(adapter)
+
+    const [first, second] = collection.calls
+    expect(first?.api).toBe('openai-completions')
+    expect(first?.options?.fetch).toBeTypeOf('function')
+    expect(second?.options?.fetch).toBeTypeOf('function')
+    expect(second?.options?.fetch).not.toBe(first?.options?.fetch)
+  })
+
+  it.each([
+    ['google', 'google-generative-ai'],
+    ['google-vertex', 'google-vertex'],
+    ['amazon-bedrock', 'bedrock-converse-stream'],
+  ])('AC-5: gives the %s route (%s) no fetch and maps its failure as before', async (provider, api) => {
+    const [catalogModel] = getBuiltinModels(provider as Parameters<typeof getBuiltinModels>[0])
+    if (catalogModel === undefined) throw new Error(`the installed catalog ships no ${provider} model`)
+    collection.stub = (model) => {
+      const events = new EventStream()
+      events.push({
+        type: 'error',
+        reason: 'error',
+        error: {
+          role: 'assistant', content: [], api: model.api, provider: model.provider, model: model.id,
+          usage: {
+            input: 0, output: 0, cacheRead: 0, cacheWrite: 0, totalTokens: 0,
+            cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 },
+          },
+          stopReason: 'error', errorMessage: 'HTTP 429: rate limit', timestamp: 0,
+        },
+      })
+      events.end()
+      return events
+    }
+    const adapter = new PiAiAdapter({
+      profiles: () => resolveProfiles({ [provider]: {} }),
+      resolveApiKey: () => Promise.resolve('test-key'),
+      auth: memoryAuth(),
+    })
+
+    const chunks: StreamChunk[] = []
+    for await (const chunk of adapter.stream({ provider, model: catalogModel.id, messages: [] })) chunks.push(chunk)
+
+    expect(collection.calls.map(call => call.api)).toEqual([api])
+    expect(collection.calls[0]?.options).not.toHaveProperty('fetch')
+    expect(chunks.at(-1)).toEqual({
+      type: 'finish',
+      reason: { kind: 'error', failure: { message: 'HTTP 429: rate limit', code: 'RATE_LIMIT' } },
+    })
+  })
+
+  it('AC-5: leaves an API outside the allowlist unobserved', () => {
+    for (const api of ['google-generative-ai', 'google-vertex', 'bedrock-converse-stream', 'quantum-telepathy']) {
+      expect(OBSERVED_FETCH_APIS.has(api)).toBe(false)
+    }
   })
 })

@@ -1,13 +1,16 @@
-import { Fragment, memo, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { PendingSubmission } from '@anotherharness/ah-api-session-controller/client'
 import type { MessageImageSource } from '@anotherharness/ah-client-ui-conversation/client'
+import type { PropsRenderSlots } from '@anotherharness/ah-client-ui-slots'
 import { fileExtension, FileTypeIcon, fileSizeText, JsonBlock, projectUserText, StateDot, TextShimmer } from '@anotherharness/ah-client-ui-primitives'
 import type { ChatNodeOwnerProps, ChatNodeViewProps, ChatViewSlotProps } from '../contract/slots.ts'
 import type { ModelRetryNode, TurnErrorNode, UserMessageNode } from '../contract/snapshot.ts'
 import { CompactionItem } from './CompactionItem.tsx'
 import { ContextInjectionRow } from './ContextInjectionRow.tsx'
 import { MessageIconActions } from './MessageIconActions.tsx'
+import { formatResetTime, withResetTime } from './message-chrome.ts'
+import { useCalendarDay } from './use-calendar-day.ts'
 import css from './MessageItem.module.css'
 
 type UserImage = Extract<UserMessageNode['content'][number], { type: 'image' }>
@@ -55,7 +58,18 @@ function failureMessage(
   if (code === 'ACCOUNT_SIGNED_OUT') return t('message.failure.accountSignedOut')
   if (code === 'ACCOUNT_SIGN_IN_REQUIRED') return t('message.failure.accountSignInRequired')
   if (code === 'QUOTA' || code === 'ACCOUNT_QUOTA') return t('message.failure.quota')
+  if (code === 'RATE_LIMIT') return t('message.failure.rateLimit')
   return code === 'AUTH' ? t('message.failure.auth') : message
+}
+
+/** Failure copy followed by the provider limit's reset time; the date label follows each local midnight. */
+function ResetCopy({ copy, resetAt, t }: {
+  copy: string
+  resetAt: number
+  t: ChatViewSlotProps['t']
+}) {
+  const day = useCalendarDay()
+  return <>{withResetTime(copy, resetAt, t, document.documentElement.lang, day)}</>
 }
 
 function ModelRetryItem({ node, active, t }: {
@@ -127,18 +141,24 @@ function ModelRetryItem({ node, active, t }: {
 }
 
 /** Persistent, turn-positioned feedback for a terminal failure. */
-function TurnErrorItem({ node, t }: {
+function TurnErrorItem({ node, actions, t }: {
   node: TurnErrorNode
+  /** Rendered `conversation.chat.turn-error-actions` entries, or null with none registered. */
+  actions: ReactNode
   t: ChatViewSlotProps['t']
 }) {
+  const copy = failureMessage(node.message, node.code, t)
   return (
     <div className={css.turnErrorRow} role="status">
       <StateDot state="error" className={css.turnErrorDot} />
       <div className={css.turnErrorCopy}>
         <span className={css.turnErrorTitle}>{node.code === 'ACCOUNT_SIGNED_OUT' ? t('message.accountStopped') : t('message.turnError')}</span>
-        <span className={css.turnErrorMessage}>{failureMessage(node.message, node.code, t)}</span>
+        <span className={css.turnErrorMessage}>
+          {node.resetAt === undefined ? copy : <ResetCopy copy={copy} resetAt={node.resetAt} t={t} />}
+        </span>
       </div>
       {node.code !== undefined && <code className={css.turnErrorCode}>{node.code}</code>}
+      {actions !== null && <div className={css.turnErrorActions}>{actions}</div>}
     </div>
   )
 }
@@ -434,8 +454,15 @@ export const RetryNodeView = memo(function RetryNodeView({ node, t }: ChatNodeVi
 })
 
 /** Terminal turn-error keyed Chat renderer. */
-export const TurnErrorNodeView = memo(function TurnErrorNodeView({ node, t }: ChatNodeViewProps<'turn-error'>) {
-  return <TurnErrorItem node={node.data} t={t} />
+export const TurnErrorNodeView = memo(function TurnErrorNodeView({
+  node, renderSlot, useChat, t,
+}: ChatNodeViewProps<'turn-error'> & PropsRenderSlots<'conversation.chat.turn-error-actions'>) {
+  const data = node.data
+  const latest = useChat(snapshot => snapshot.timeline.turnOrder.at(-1) === data.turn)
+  const day = useCalendarDay()
+  const formatTime = useCallback((at: number) => formatResetTime(at, document.documentElement.lang, day), [day])
+  const actions = renderSlot('conversation.chat.turn-error-actions', { node: data, latest, formatTime })
+  return <TurnErrorItem node={data} actions={actions} t={t} />
 })
 
 /** Max-tokens turn-end notice keyed Chat renderer. */

@@ -99,6 +99,11 @@
     - id: session-usage
       name: '@anotherharness/ah-session-usage'
 
+    # providerHealth Remote namespace behind Settings → Models Test and Check
+    # all. It sends a request only when the user asks, and keeps no result.
+    - id: llm-health
+      name: '@anotherharness/ah-llm-health'
+
     # Resolve bind host, SSH launch, and display once at boot, then mount the
     # matching dual-face directory picker. Mount -native or -browse directly in
     # an overlay to pin the interaction.
@@ -130,6 +135,20 @@
     # which declare them in their own scope.
     - id: schedule
       name: '@anotherharness/ah-schedule'
+
+    # Skill sources the user adds, reviewed installs into this managed root, and
+    # the `catalog` provider in the skill registry's global layer. Git runs only
+    # when the user refreshes a Git source; nothing else contacts the network.
+    - id: skill-catalog
+      name: '@anotherharness/ah-skill-catalog'
+      config:
+        root: !!js ahHomePath('skill-catalog')
+
+    # Resumes a conversation at a provider's reported rate-limit or quota reset
+    # through a schedule task; the Client package `ui-llm-limits` renders its
+    # mode control and the failure-row buttons.
+    - id: llm-limit-resume
+      name: '@anotherharness/ah-llm-limit-resume'
 
     # Configuration-surface reads and writes over Typert Remote. Each method
     # reports an actionable error when its settings-domain provider is absent.
@@ -299,6 +318,11 @@
     - id: ui-settings-models
       name: '@anotherharness/ah-client-ui-settings-models'
 
+    # The Skills settings section: installed skills, the sources the user adds,
+    # and the review before each install, over the skill-catalog Remote.
+    - id: ui-settings-skills
+      name: '@anotherharness/ah-client-ui-settings-skills'
+
     # Plugin management: the sidebar Plugins page installs, enables, disables,
     # and removes the profile's bundles through the `pluginManager` Remote.
     # Without a profile-backed Host it reports itself unavailable.
@@ -383,6 +407,13 @@
     # service mounted above.
     - id: ui-schedule
       name: '@anotherharness/ah-client-ui-schedule'
+
+    # Resume-at-reset mode and the fallback chain editor on the Models page,
+    # the resume action on a failed turn, and the composer fallback chip, over
+    # the Host `llm-limit-resume` service mounted above and the base bundle's
+    # `llm-fallback`. Each control appears only while its namespace is served.
+    - id: ui-llm-limits
+      name: '@anotherharness/ah-client-ui-llm-limits'
 
     # Goal surface: GoalBar in the input dock over the goal session projection.
     - id: ui-goal

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Provider health check",
+    "description": "Checks a provider's endpoint and key with one token-free request when you click Test or Check all, and fetches its site icon when you ask."
+  }
+}

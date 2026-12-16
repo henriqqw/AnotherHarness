@@ -308,6 +308,19 @@
   font: var(--dsw-font-markdown-code-block-small);
 }
 
+.turnErrorActions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2 / -1;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Entries that render nothing leave no gap under the failure copy. */
+.turnErrorActions:empty {
+  display: none;
+}
+
 .maxTokensTitle {
   margin-right: 6px;
   color: var(--dsw-alias-state-warn-primary);

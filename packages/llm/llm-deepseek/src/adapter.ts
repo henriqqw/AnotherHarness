@@ -1,7 +1,9 @@
 /** Direct Messages transport with one cancellable lifecycle per model request. */
 
 import { attributionHeaders, LlmAdapter, LlmError } from '@anotherharness/ah-llm'
-import type { GenerateOptions, ImageAttachmentAccessResolver, PreparedAdapterCall, StreamChunk } from '@anotherharness/ah-llm'
+import type {
+  GenerateOptions, ImageAttachmentAccessResolver, LlmHealthRequest, PreparedAdapterCall, StreamChunk,
+} from '@anotherharness/ah-llm'
 import type { DeepSeekLlmApiJson } from '@anotherharness/ah-deepseek-llm-api-extensions'
 import { idleWatchdog, timeoutOf } from '@anotherharness/ah-timeout'
 import { modelInfo } from './model-info.ts'
@@ -33,6 +35,10 @@ export class DeepSeekAdapter<C extends Connection = Connection> extends LlmAdapt
   override providerRetryPolicy(_provider: string) { return this.dependencies.options().retryPolicy }
   override async listModels(provider: string) {
     return this.dependencies.discoverModels?.(provider) ?? []
+  }
+  override async healthRequest(_provider: string, _signal?: AbortSignal): Promise<LlmHealthRequest | undefined> {
+    const build = this.dependencies.healthRequest
+    return build === undefined ? undefined : build(this.dependencies.options())
   }
   override resolveModel(provider: string, model: string, _signal?: AbortSignal) {
     return Promise.resolve(modelInfo(this.dependencies.options(), provider, model))

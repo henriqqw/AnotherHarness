@@ -277,6 +277,7 @@
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^4.1.11",
     "@anotherharness/ah-skill-office": "workspace:*",
+    "@anotherharness/ah-skill-catalog": "workspace:*",
     "@anotherharness/ah-tool-workspace-dependencies": "workspace:*",
     "@anotherharness/ah-tool-working-directory": "workspace:*",
     "@anotherharness/ah-working-directory": "workspace:*",

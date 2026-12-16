@@ -20,7 +20,9 @@
  * prewarms the session's key; a preset switch drops that one key (the
  * catalog is the preset's, and a blank session may switch after the warm);
  * connection/reset clears everything — the host
- * catalog may differ across generations. A shared in-flight fetch
+ * catalog may differ across generations — and so does
+ * skill-catalog/changed, since a skill installed, enabled, disabled, removed,
+ * or found modified in the global layer reaches every session's catalog. A shared in-flight fetch
  * deliberately outlives any single menu interaction: closing the menu must
  * not kill the prewarm other consumers will hit, so it carries its own
  * abort (fired only on invalidation/teardown) while a candidates caller
@@ -228,6 +230,9 @@ export function apply(ctx: ClientContext): void {
   // A preset decides which skill providers an agent reads, so a switched
   // session's cached catalog belongs to the composition it no longer runs.
   ctx.remote.$on('agent-preset/selected', invalidate)
+  // Catalog-installed skills live in the registry's global layer, which every
+  // session's composition reads, so one change stales every cached catalog.
+  ctx.remote.$on('skill-catalog/changed', clearAll)
   ctx.on('connection/reset', clearAll)
   ctx.effect(() => {
     const unregister = inputTriggers.registerSource(source)

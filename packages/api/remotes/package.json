@@ -82,6 +82,7 @@
     "@anotherharness/ah-session-reference": "workspace:*",
     "@anotherharness/ah-session-usage": "workspace:*",
     "@anotherharness/ah-settings": "workspace:*",
+    "@anotherharness/ah-skill-catalog": "workspace:*",
     "@anotherharness/ah-subagent": "workspace:*",
     "@anotherharness/ah-typert-protocol": "workspace:*",
     "@anotherharness/ah-user-approval": "workspace:*",
@@ -95,6 +96,8 @@
     "@anotherharness/ah-office-to-pdf": "workspace:*",
     "@anotherharness/ah-api-account-controller": "workspace:*",
     "@anotherharness/ah-deepseek-account": "workspace:*",
-    "@anotherharness/ah-client-product-analytics": "workspace:*"
+    "@anotherharness/ah-client-product-analytics": "workspace:*",
+    "@anotherharness/ah-llm-limit-resume": "workspace:*",
+    "@anotherharness/ah-llm-health": "workspace:*"
   }
 }

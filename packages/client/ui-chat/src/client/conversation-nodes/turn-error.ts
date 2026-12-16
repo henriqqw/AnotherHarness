@@ -3,7 +3,7 @@ import type {
   ConversationMatch, ConversationNodeContext, ConversationNodeDefinition, TurnErrorNode,
 } from '@anotherharness/ah-client-ui-conversation/client'
 import { chatNode } from './common.ts'
-import { displayFailure } from './event-projection.ts'
+import { displayFailure, limitResetAt } from './event-projection.ts'
 
 declare module '../contract/chat-nodes.ts' {
   interface ChatNodeDataMap {
@@ -19,6 +19,7 @@ interface TurnErrorState {
     readonly time: number
     readonly message: string
     readonly code?: string
+    readonly resetAt?: number
   }
 }
 
@@ -37,11 +38,13 @@ function failureFrom(match: ConversationMatch): TurnErrorState['failure'] | unde
       ? { message: 'Stopped because you signed out of DeepSeek.', code: 'ACCOUNT_SIGNED_OUT' } : undefined
   if (failure === undefined) return undefined
   const display = displayFailure(failure)
+  const resetAt = reason.kind === 'error' ? limitResetAt(match.event.time, reason.error) : undefined
   return {
     seq: match.event.seq,
     time: match.event.time,
     message: display.message,
     ...(display.code === undefined ? {} : { code: display.code }),
+    ...(resetAt === undefined ? {} : { resetAt }),
   }
 }
 
@@ -90,6 +93,7 @@ export const turnErrorDefinition: ConversationNodeDefinition<TurnErrorState> = {
       step: lastStep(context),
       message: failure.message,
       ...failure.code === undefined ? {} : { code: failure.code },
+      ...failure.resetAt === undefined ? {} : { resetAt: failure.resetAt },
     }
     return chatNode(context, 'turn-error', node.seq, node)
   },

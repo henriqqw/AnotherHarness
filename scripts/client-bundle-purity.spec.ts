@@ -138,6 +138,8 @@ describe('client bundle purity gate', () => {
     expect(resolveId('@anotherharness/ah-token-meter/client')).toBeNull()
     expect(() => resolveId('@anotherharness/ah-token-meter')).toThrow(/purity/)
     expect(() => resolveId('@anotherharness/ah-token-meter/client/internal')).toThrow(/purity/)
+    expect(resolveId('@anotherharness/ah-llm-limit-resume/client')).toBeNull()
+    expect(() => resolveId('@anotherharness/ah-llm-limit-resume')).toThrow(/purity/)
     expect(resolveId('@anotherharness/ah-host-open-in-app/shared')).toBeNull()
     expect(resolveId('@anotherharness/ah-native-command/types')).toBeNull()
     expect(() => resolveId('@anotherharness/ah-native-command')).toThrow('client bundle purity')

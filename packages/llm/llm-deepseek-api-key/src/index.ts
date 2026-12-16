@@ -1,6 +1,6 @@
 /** API-key authentication and credential-gated discovery for the official DeepSeek route. */
 import type { Context } from '@anotherharness/cordis'
-import { assertUsableApiKey, LlmError } from '@anotherharness/ah-llm'
+import { assertUsableApiKey, LlmError, modelListingRequest } from '@anotherharness/ah-llm'
 import type {} from '@anotherharness/cordis-plugin-loader'
 import { launchEnvironmentOf } from '@anotherharness/ah-launch-environment'
 import { registerDeepSeekProvider, catalogModelInfo } from '@anotherharness/ah-llm-deepseek'
@@ -39,6 +39,18 @@ export function apply(ctx: Context, config: Config): void {
   registerDeepSeekProvider(ctx, PROVIDER, {
     options, providerName: 'DeepSeek',
     resolveAuth: async connection => ({ headers: { 'x-api-key': await resolveApiKey(connection) } }),
+    // The Messages surface under /anthropic documents no model listing, but the
+    // endpoint's origin serves DeepSeek's OpenAI-style `GET /models`, which takes
+    // the same key as bearer: the check costs no tokens and sends the key to the
+    // origin that already receives it.
+    healthRequest: async (connection) => {
+      const listing = modelListingRequest({
+        baseURL: new URL(connection.baseURL).origin,
+        api: 'openai-completions',
+        apiKey: await resolveApiKey(connection),
+      })
+      return { ...listing, reads: 'model-listing', verifiesKey: true }
+    },
     discoverModels: async (provider) => {
       const connection = options()
       try { await resolveApiKey(connection) }

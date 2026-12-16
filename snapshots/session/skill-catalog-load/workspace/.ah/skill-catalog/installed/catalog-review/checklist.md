@@ -1,0 +1,2 @@
+- Tests cover the change.
+- Docs match the behavior.

@@ -1,0 +1,4 @@
+- status:
+  - text: This turn failedProvider rate limit reached. Resets at 1:30 PM.
+  - code: RATE_LIMIT
+  - button "Resume at 1:30 PM"

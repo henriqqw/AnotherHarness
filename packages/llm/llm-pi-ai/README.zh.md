@@ -114,9 +114,15 @@ profile 的 `models` 列表会替换而非扩展路由的已安装目录；每�
 
 插件会回答「该提供方可以提供哪些模型？」，供配置界面正在编辑或起草的路由使用。已安装目录提供的路由直接由目录回答，不发网络请求，并将其 `input` 数组保留为发现结果的 `inputModalities`；只有目录未描述的路由才会经网络询问。`openai-completions` 与 `openai-responses` 使用带 bearer 鉴权的 `GET {baseURL}/models`，`anthropic-messages` 则以 `x-api-key` 和 `anthropic-version` 使用原生 `GET /v1/models?limit=1000` 语义；其列表 URL 接受带或不带末尾 `/v1` 的 API 根地址，因为网关文档两种写法都会发布，且只有该列表 URL 会归一化这一段，模型请求收到的仍是配置原样的 `baseURL`。已配置且具名的路由会在 Host 内部提供已存凭据与 profile `headers`，因此通过 `cordis.patch.yml` 或 Cordis 配置设置的部署标头可以到达模型发现请求，但不会成为发现请求或 Models 页面的字段；表单中新键入的密钥仍优先于已存凭据。解析器接受标准 `data` 数组或富信息 `models` 对象，并归一化每个候选的 id、显示名、上下文窗口与最大输出 token 数；Anthropic 的 `max_input_tokens` 与 `max_tokens` 会进入相同容量字段，即使对象条目点名了另一个规范 id，对象键仍是请求 id，原始类型的对象属性会被忽略，缺失的显示名则回退到该请求 id。每个列出模型的输入类型在列表披露时取自列表，否则取自对知名视觉模型家族的精选匹配，因此具备图像能力的模型到达界面时已默认勾选图像输入；该匹配为尽力而为，用户在保存前确认或更正。回答是界面可以提供给用户采纳的候选元数据——不存储任何内容，`cordis.patch.yml` 仍然是决定路由服务内容的唯一事实。
 
+### 健康检查请求
+
+为提供方健康检查，`healthRequest` 为每条路由构建一个不花 token 的 `GET`，本身不发送任何请求。基础 URL 取 profile 的 `baseURL`，否则取已安装目录提供方的，再否则取第一个模型的；协议取 profile 的 `api`，否则取该基础 URL 上第一个模型的协议。`anthropic-messages`、`google-generative-ai`、`mistral-conversations`、`openai-completions` 与 `openai-responses` 使用模型请求会发送的凭据请求其模型列表；源为 `https://openrouter.ai` 时改用其 `/api/v1/key` 端点，因为它的模型列表无需密钥即可应答。其他协议以及仍含 `{…}` 模板的 URL 没有检查。具名凭据解析为空时抛出 `MISSING_CREDENTIAL`；未指定凭据的自定义路由不带凭据请求列表，并报告为未验证密钥。`endpointOrigin` 返回该基础 URL 的源。
+
 ### 失败与恢复
 
 pi-ai 不提供的路由需要 `api`、`baseURL` 与非空 `models` 列表；无法服务的 profile 会在写入处被拒绝，并点名路由与模型。失败携带稳定 code：无法使用的凭据以 `INVALID_CREDENTIAL` 失败并点名路由与引用，`apiKeyEnv` 引用解析为空的路由以 `MISSING_CREDENTIAL` 失败，未配置模型以 `UNKNOWN_MODEL` 失败，终止性提供方失败则区分 `QUOTA` 与暂时性 `RATE_LIMIT`。`GenerateOptions.stop` 以 `UNSUPPORTED_OPTION` 被拒绝，因为 pi-ai 的通用流式 UI 无法跨提供方保证它。
+
+在 `openai-completions`、`openai-responses`、`azure-openai-responses`、`openai-codex-responses`（SSE）、`anthropic-messages`、`mistral-conversations` 与 `pi-messages` 路由上，每个请求都向 pi-ai 传入一个只观察提供方响应头、不读取响应体的 fetch。失败因此携带 HTTP `status`、提供方要求的 `providerRetryAfterMs` 与提供方 `requestId`，并按 DeepSeek 适配器的顺序由状态选择 code：401 或 403 为 `AUTH`，额度措辞或 402 为 `QUOTA`，429 为 `RATE_LIMIT`，400 或 413 为 `INVALID_REQUEST`，500 及以上为 `SERVER`。其他状态以及其他 API 上的每个请求仍按错误文本分类。
 
 Config 更新严格验证发生变化的 provider。初始加载将已存储的目录故障保留为可编辑的 provider 诊断；未更改的故障 provider 不阻止其他编辑。可用模型仍可选择，无法解析的模型在网络 I/O 前失败。修复或删除问题配置会清除其诊断。
 
@@ -153,6 +159,8 @@ Config 更新严格验证发生变化的 provider。初始加载将已存储的�
 | [`src/stream.ts`](src/stream.ts) | 把 pi-ai 事件转换为 harness `StreamChunk` 值 |
 | [`src/replay.ts`](src/replay.ts) | 带版本的 `ReplayEnvelope` 存储与校验 |
 | [`src/discovery.ts`](src/discovery.ts) | 面向配置界面的端点询问 |
+| [`src/health.ts`](src/health.ts) | 单条路由的端点与不花 token 的健康检查请求 |
+| [`src/response-facts.ts`](src/response-facts.ts) | 受观察 API 允许列表，以及记录状态、延迟与请求 ID 的逐请求 fetch |
 
 ### 注册与目录
 
@@ -227,13 +235,15 @@ pi-ai 事件变成 harness 的推理、文本、工具调用、用量与 finish 
 - **`headers` 可以携带 redactor 永远看不到的凭据**——profile 解析会拒绝 Fetch 无法表示的名称与值，但该字典仍是纯字符串；以 `apiKeyEnv` 引用存储凭据。
 - **发现操作不更改已配置模型**——需显式将发现结果采纳到路由配置中。
 - **Anthropic 模型发现最多读取 1,000 个模型**——请求使用 API 的最大页大小，但不会遍历 `has_more`；第一页之外的条目需要手工添加。
+- **未指定凭据引用的目录路由无法做健康检查**——其密钥来自 pi-ai 登录或环境，检查不会解析，因此报告为无法检查。检查也不发送 profile 的 `headers`，所以只靠这些请求头认证的路由会报告 `auth`。
 - **每条路由一种协议格式**——混合协议目录路由无法承载另一协议格式的模型；把提供方拆到两个路由键是变通办法。
 - **模态声明不受校验**——声明 `image` 而其网关不支持的模型会在提示词准入后被提供方拒绝。持久图片仍留在历史中，同一误声明模型可能再次失败；切换到纯文本模型仍然可行，因为共享 LLM 运行时会针对该请求把图片引用投影为稳定文本。
 - **未认证路由取决于其协议**——不点名凭据的路由解析为已配置但无密钥，但 pi-ai 的 OpenAI 兼容实现仍要求 API 密钥或 `Authorization` 标头，因此无密钥本地服务器需要由 `apiKeyEnv` 引用或 `headers` 中的 `Authorization` 条目提供的占位凭据。
 - **不支持 `GenerateOptions.stop`**——pi-ai 的通用流式选项无法跨提供方保证停止序列行为。
 - **对话更新支持只来自已安装的 pi-ai 目录**——只有当路由的目录模型声明了对话中 compat 标志时，该路由才会在历史中接收提示词与工具更新，且 profile 不能设置这些标志；手工声明的路由与未标记的模型会在每次请求开头接收拼接后的系统消息与完整的当前工具列表。
 - **图片只在 user 与工具结果消息中被接受**——system、developer 或 assistant 历史中的图片在两条转换路径上都会以 `UNSUPPORTED_CONTENT` 失败。
-- **提供方 HTTP 状态不可用**——pi-ai 错误事件不跨提供方暴露稳定 HTTP 状态。
+- **提供方 HTTP 事实只存在于允许列表中的 API**——`google-generative-ai` 与 `google-vertex` 拒绝自定义 fetch，`bedrock-converse-stream` 从不调用它，Codex 的 WebSocket 传输绕过它，因此这些失败不携带 `status`、`providerRetryAfterMs` 或 `requestId`，仍按文本分类。允许列表对应固定的 pi-ai 版本，每次升级都须重新核对。
+- **Anthropic 工作负载身份联合会逐请求构建客户端**——pi-ai 为复用访问令牌而按 fetch 保留一个联合客户端，而观察用 fetch 每个请求都是新的，因此联合路由在每个请求上都会交换一次身份令牌。
 - **重试策略由提供方自有，而非 SDK 重试**——pi-ai SDK 重试保持禁用，因此持久 agent（智能体）步骤与 `llm/retry` 事件拥有每个可见尝试，直接 `ctx.llm.stream()` 调用仍是单次尝试。
 - **流式工具调用参数只在调用结束时解析一次**——安装的 pi-ai 带有 [`patches/@earendil-works__pi-ai@1.0.2.patch`](../../../patches/@earendil-works__pi-ai@1.0.2.patch)，它移除了每个流适配器中对整段累计参数 JSON 的逐 delta 重新解析（上游 [earendil-works/pi#9265](https://github.com/earendil-works/pi/issues/9265)）；未打补丁时，数 MB 的参数流会在事件循环上消耗 O(n²) CPU，并使进程内所有会话停滞。在 `toolcall_end` 之前，pi-ai partial 的工具调用 `arguments` 保持为 `{}`；本适配器只读取 delta 字符串与最终参数。每次升级 pi-ai 时都要重新应用或撤销该补丁。
 

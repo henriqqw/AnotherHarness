@@ -227,7 +227,7 @@ Process-local `agent/assistant-stream` frames carry live presentation. Durable r
 
 ## `LlmFailure`
 
-Every thrown or in-band final-adapter failure normalizes to one serializable provider-neutral payload. `providerRetryAfterMs` is a validated positive delay requested by the provider, not a retry decision; `ProviderRequestId` is an opaque branded string for diagnostics.
+Every thrown or in-band final-adapter failure normalizes to one serializable provider-neutral payload. `providerRetryAfterMs` is a validated positive delay requested by the provider, not a retry decision; `ProviderRequestId` is an opaque branded string for diagnostics. HTTP adapters read both from response headers with the shared `parseProviderHeaders()`: the DeepSeek transport for every request, and the pi-ai adapter for the APIs that accept its observing fetch ([pi-ai failures](../../packages/llm/llm-pi-ai/README.md#use-this-package)).
 
 ```ts type-equiv
 /** Serializable provider or transport failure facts; policy decides whether they are retryable. */
@@ -896,6 +896,23 @@ declare abstract class LlmAdapter {
    */
   async prepareCall(provider: string, model: string, signal?: AbortSignal): Promise<PreparedAdapterCall>;
   /**
+   * Build the one token-free request that checks a route's endpoint and
+   * credential, for the provider health check. The default has none, which
+   * the check reports as unverifiable.
+   * @param _provider - a route passed to `registerAdapter()` for this instance.
+   * @param _signal - cancellation for the credential lookup.
+   * @returns the request, or `undefined` when the route has no token-free check.
+   * @throws LlmError `MISSING_CREDENTIAL` when the route needs a credential and none resolves.
+   */
+  healthRequest(_provider: string, _signal?: AbortSignal): Promise<LlmHealthRequest | undefined>;
+  /**
+   * Name the origin a route's model requests reach, for a surface that fetches
+   * the provider's own site icon. The default names none.
+   * @param _provider - a route passed to `registerAdapter()` for this instance.
+   * @returns an `http(s)://host[:port]` origin, or `undefined` when the route has no single endpoint.
+   */
+  endpointOrigin(_provider: string): string | undefined;
+  /**
    * Stream one model call as raw chunks. The only required method.
    * @param options - the fully-assembled request; implementations must honor `options.signal`.
    * @returns the chunk stream, obeying the adapter contract documented on `StreamChunk`.
@@ -1034,6 +1051,26 @@ providerRetryPolicy(provider: string): ResolvedRetryPolicy
 imageRequestPricing(provider: string, model: string): LlmImageRequestPricing | undefined
 
 /**
+ * Build the token-free health request of one registered route. Not a Remote
+ * method: the headers carry the credential, which never leaves the Host.
+ * @param provider - registered provider route.
+ * @param signal - cancellation for the adapter's credential lookup.
+ * @returns the adapter's request with detached headers, or `undefined` when
+ *   the route has no token-free check.
+ * @throws LlmError `NO_ADAPTER` for an unregistered route, or the adapter's
+ *   `MISSING_CREDENTIAL` when the route needs a credential and none resolves.
+ */
+async healthRequest(provider: string, signal?: AbortSignal): Promise<LlmHealthRequest | undefined>
+
+/**
+ * Name the origin one registered route's model requests reach.
+ * @param provider - registered provider route.
+ * @returns the adapter's `http(s)://host[:port]` origin, or `undefined` when it names none.
+ * @throws LlmError `NO_ADAPTER` for an unregistered route.
+ */
+endpointOrigin(provider: string): string | undefined
+
+/**
  * Resolve the exact text one durable file occurrence contributes to every
  * provider request in the current execution environment.
  * @param ref - durable verbatim file reference from model history.
@@ -1104,6 +1141,74 @@ stream(options: GenerateOptions): AsyncIterable<StreamChunk>
 Types: [FileAttachmentRef](attachment.md)
 
 Source: [`packages/llm/llm/src/index.ts`](../../packages/llm/llm/src/index.ts)
+
+<a id="ctxllmlimitresume--llmlimitresumeservice"></a>
+
+### `ctx.llmLimitResume` — `LlmLimitResumeService`
+
+Host service scheduling resumes and backing the `llmLimitResume` Remote.
+
+```ts cordis-catalog
+/**
+ * Schedule a resume for the Session's latest failed turn, as a click on its
+ * failure row does. Logs `trigger: 'ask'`.
+ * @param request - Session and failed turn.
+ * @returns the new resume, or the one already pending for the turn.
+ * @throws RemoteError `session/not-found` for an unknown Session, or
+ *   `limit-resume/not-eligible` when the turn cannot receive a resume.
+ */
+@Remote('schedule') async schedule(request: LimitResumeScheduleRequest): Promise<LimitResumeScheduleResult>
+
+/**
+ * Cancel a pending resume, as its Cancel button does: delete the task and
+ * log `user-cancel`.
+ * @param request - Session and resume.
+ * @returns whether a pending resume was cancelled; false when it had
+ *   delivered, was cancelled before, or lost its task.
+ * @throws RemoteError `session/not-found` for an unknown Session.
+ */
+@Remote('cancel') async cancel(request: LimitResumeCancelRequest): Promise<LimitResumeCancelResult>
+```
+
+Source: [`packages/llm/llm-limit-resume/src/index.ts`](../../packages/llm/llm-limit-resume/src/index.ts)
+
+<a id="ctxproviderhealth--providerhealthservice"></a>
+
+### `ctx.providerHealth` — `ProviderHealthService`
+
+Host service behind the `providerHealth` Remote.
+
+```ts cordis-catalog
+/**
+ * Check one registered route.
+ * @param request - the route to check.
+ * @param signal - caller cancellation.
+ * @returns the route's check.
+ * @throws RemoteError `provider-health/unknown-provider` for an unregistered or
+ *   virtual route, or `gateway/cancelled` when the caller aborts.
+ */
+@Remote('check') async check(request: ProviderCheckRequest, signal: AbortSignal): Promise<ProviderCheck>
+
+/**
+ * Check every registered route that is not virtual, through the same limiter.
+ * @param _request - takes no fields.
+ * @param signal - caller cancellation.
+ * @returns one check per route, in `listProviders()` order.
+ * @throws RemoteError `gateway/cancelled` when the caller aborts.
+ */
+@Remote('checkAll') async checkAll(_request: ProviderCheckAllRequest, signal: AbortSignal): Promise<ProviderCheck[]>
+
+/**
+ * Fetch the site icon of one route's endpoint origin, without its credential.
+ * @param request - the route whose origin serves the icon.
+ * @param signal - caller cancellation.
+ * @returns the icon as a data URI, which the Host does not store.
+ * @throws RemoteError `provider-health/unknown-provider`, `provider-icon/*`, or `gateway/cancelled`.
+ */
+@Remote('siteIcon') async siteIcon(request: SiteIconRequest, signal: AbortSignal): Promise<SiteIcon>
+```
+
+Source: [`packages/llm/llm-health/src/index.ts`](../../packages/llm/llm-health/src/index.ts)
 
 <a id="ctxvisionbridge--visionbridge"></a>
 

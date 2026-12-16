@@ -35,6 +35,19 @@ it('detaches references and strips secret defaults throughout a live container',
   expect(projectForm(form, {})).toEqual({})
 })
 
+it('keeps live transform callbacks in the form a browser rebuilds', () => {
+  const schema = z.object({
+    tags: z.transform(z.array(z.string()), (tags) => {
+      if (new Set(tags).size !== tags.length) throw new TypeError('$.tags must not repeat')
+      return tags
+    }, true).default([]).volatile(),
+  })
+  // The browser receives the form as JSON and rebuilds it; a dropped callback would fail every value.
+  const browser: typeof schema = new z(JSON.parse(JSON.stringify(volatileForm(schema)!.toJSON())) as z)
+  expect(browser({ tags: ['a', 'b'] })).toEqual({ tags: ['a', 'b'] })
+  expect(() => browser({ tags: ['a', 'a'] })).toThrow('$.tags must not repeat')
+})
+
 it('omits an object schema with no declared fields', () => {
   const schema = new z({ type: 'object' })
   expect(volatileForm(schema)).toBeUndefined()

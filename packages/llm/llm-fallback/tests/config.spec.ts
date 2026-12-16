@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { Context } from '@anotherharness/cordis'
+import z from '@anotherharness/schemastery'
 import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
 import SessionStore from '@anotherharness/ah-session'
 import * as fallback from '../src/index.ts'
@@ -34,6 +35,15 @@ describe('Config', () => {
     ['a negative maximum', { maxCooldownMs: -1 }, /maxCooldownMs/],
   ])('AC-9 refuses %s before persistence, naming the field', (_label, input, message) => {
     expect(() => fallback.Config(input)).toThrow(message)
+  })
+
+  it('AC-11 validates the same way after the settings wire round trip the browser form uses', () => {
+    // The browser rebuilds the schema from its JSON envelope; transform callbacks arrive as source text.
+    const wire: typeof fallback.Config = new z(JSON.parse(JSON.stringify(fallback.Config.toJSON())) as z)
+    const chain = [{ provider: 'p', model: 'm' }, { provider: 'f', model: 'm', reasoningEffort: 'high' }]
+    expect(() => wire({ chain, codes: ['QUOTA'] })).not.toThrow()
+    expect(() => wire({ chain: [...chain, { provider: 'p', model: 'm' }] })).toThrow(/\$\.chain repeats route p\/m/)
+    expect(() => wire({ codes: ['QUOTA', 'QUOTA'] })).toThrow(/\$\.codes must not repeat a code/)
   })
 
   it('AC-9 fails loading when defaultCooldownMs exceeds maxCooldownMs', async () => {

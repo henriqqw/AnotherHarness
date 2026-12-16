@@ -19,6 +19,11 @@ export function plainConfig(value: unknown): unknown {
 function plainSchema(schema: z): z {
   const result = new z(schema.toJSON())
   const walk = (node: z): void => {
+    // Rehydration compiles a transform callback from its source without the toJSON hook that
+    // `z.transform()` attaches, so the form's own toJSON would drop it and the browser would
+    // receive a transform node with no callback, which fails every validation.
+    const callback = node.callback
+    if (typeof callback === 'function') Object.assign(callback, { toJSON: () => callback.toString() })
     delete node.meta.volatile
     if (node.meta.role === 'secret') { delete node.meta.default; delete node.meta.required }
     else if (node.meta.default !== undefined) node.meta.default = redactSecrets(node as z<never>, node.meta.default).value

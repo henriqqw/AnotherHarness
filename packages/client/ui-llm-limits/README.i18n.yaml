@@ -1,0 +1,55 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-llm-limits/README.md
+/:
+  en: 4260395815e9eeaf
+  zh: bbafb8351b1f712d
+/anotherharness-ah-client-ui-llm-limits:
+  en: c08c4665d58eb4fa
+  zh: 41efbf51250fc225
+/anotherharness-ah-client-ui-llm-limits/summary:
+  en: f901dd3b065d940c
+  zh: dfb01fd6658b2101
+/anotherharness-ah-client-ui-llm-limits/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/anotherharness-ah-client-ui-llm-limits/use-this-package:
+  en: 62cf8c85c6f46b24
+  zh: 30df21e5f619cc82
+/anotherharness-ah-client-ui-llm-limits/use-this-package/when-to-choose-it:
+  en: c7d217efcf73b4a0
+  zh: 942770f743c52911
+/anotherharness-ah-client-ui-llm-limits/use-this-package/minimal-configuration:
+  en: 7079ed5478987a38
+  zh: 9e4c0ec72805e76b
+/anotherharness-ah-client-ui-llm-limits/use-this-package/the-resume-action:
+  en: c50c6dab5f81a036
+  zh: 90fa92a57ee7904d
+/anotherharness-ah-client-ui-llm-limits/use-this-package/fallback-models:
+  en: 7c6029c010c6e14d
+  zh: 56b30e3acaa46a85
+/anotherharness-ah-client-ui-llm-limits/understand-the-implementation:
+  en: 42b15ac6321706aa
+  zh: 4ed0861911abaf5d
+/anotherharness-ah-client-ui-llm-limits/understand-the-implementation/design-concept:
+  en: 4d74d3b9d7a75a16
+  zh: 2dd9fcae45d45ab0
+/anotherharness-ah-client-ui-llm-limits/understand-the-implementation/source-map:
+  en: 6c52daec23315a1c
+  zh: 58fc16a9116aa48e
+/anotherharness-ah-client-ui-llm-limits/further-exploration:
+  en: 0380e5f803166a08
+  zh: 7c794118c1fdfaad
+/anotherharness-ah-client-ui-llm-limits/model-experience:
+  en: 19a5d497d7bb0ea4
+  zh: 4275c0b1e4143a5b
+/anotherharness-ah-client-ui-llm-limits/model-experience/kv-cache-effect:
+  en: 2b5d82d016030799
+  zh: 010393b9e4baeac7
+/anotherharness-ah-client-ui-llm-limits/known-limitations-and-deferred-work:
+  en: 149b56ea85a8a455
+  zh: 24e181338c0b986a
+/anotherharness-ah-client-ui-llm-limits/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

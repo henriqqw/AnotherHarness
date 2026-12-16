@@ -46,9 +46,11 @@ describe.skipIf(webSnapshotMode() === 'record')('web e2e: DeepSeek Messages sett
     await openSettings(page, 'zh')
     const dialog = page.getByRole('dialog', { name: '设置', exact: true })
     await dialog.getByRole('button', { name: '模型', exact: true }).click()
-    await dialog.getByText('DeepSeek', { exact: true }).waitFor()
-    expect(await dialog.getByText('DeepSeek', { exact: true }).count()).toBe(1)
-    await dialog.getByText('DeepSeek', { exact: true }).locator('xpath=ancestor::li').getByRole('button', { name: '编辑' }).click()
+    // The fallback models card also names DeepSeek, as a provider option; the card counted here is the provider row.
+    const card = dialog.getByRole('listitem').getByText('DeepSeek', { exact: true })
+    await card.waitFor()
+    expect(await card.count()).toBe(1)
+    await card.locator('xpath=ancestor::li').getByRole('button', { name: '编辑' }).click()
     const messages = dialog
     await messages.getByText('自定义设置', { exact: true }).click()
     expect(await messages.getByLabel('API 地址', { exact: true }).getAttribute('placeholder'))

@@ -6,6 +6,7 @@
 import { Fragment } from 'react'
 import { IconWarningOutlineRegular, Toast } from '@anotherharness/ah-client-ui-primitives'
 import type { QuotaNoticeHostProps, QuotaNoticeOwnerProps } from '../contract/slots.ts'
+import { withResetTime } from './message-chrome.ts'
 
 /**
  * @param props - the live notice, its dismissal, the chain outlet, and the locale seat.
@@ -14,8 +15,13 @@ import type { QuotaNoticeHostProps, QuotaNoticeOwnerProps } from '../contract/sl
 export function QuotaNoticeHost({ useNotice, dismissNotice, keepNoticeOpen, renderSlotChain, t }: QuotaNoticeHostProps) {
   const notice = useNotice(current => current)
   if (notice === null) return null
+  const copy = notice.code === 'RATE_LIMIT' ? t('message.failure.rateLimit') : t('message.failure.quota')
   const owner: QuotaNoticeOwnerProps = {
-    code: notice.code, message: t('message.failure.quota'), dismiss: dismissNotice, keepOpen: keepNoticeOpen,
+    code: notice.code,
+    message: withResetTime(copy, notice.resetAt, t, document.documentElement.lang, Date.now()),
+    ...notice.resetAt === undefined ? {} : { resetAt: notice.resetAt },
+    dismiss: dismissNotice,
+    keepOpen: keepNoticeOpen,
   }
   return (
     <Fragment key={`quota-notice-${String(notice.seq)}`}>
