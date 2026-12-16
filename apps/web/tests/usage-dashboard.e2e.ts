@@ -201,7 +201,12 @@ describe('web e2e: Settings → Usage aggregates local Sessions', () => {
     await expect.poll(() => section.locator('dt:text-is("Today") + dd').textContent(), { timeout: 20_000 }).toBe('615')
     expect(await section.locator('dt:text-is("This week") + dd').textContent()).toBe('692')
     expect(await section.locator('dt:text-is("Current streak") + dd').textContent()).toBe('2 days')
-    const rows = await section.locator('tbody tr').evaluateAll(trs => trs.map(tr => tr.querySelector('th')?.textContent))
+    // Leave out the aria-hidden provider glyph's monogram letters.
+    const rows = await section.locator('tbody tr').evaluateAll(trs => trs.map((tr) => {
+      const cell = tr.querySelector('th')?.cloneNode(true) as Element | undefined
+      for (const glyph of cell?.querySelectorAll('[data-provider-glyph]') ?? []) glyph.remove()
+      return cell?.textContent
+    }))
     expect(rows).toEqual(['snapshot / usage-summarizer Compaction', 'snapshot / usage-large', 'other / usage-small'])
     expect(await section.locator('dt:text-is("Last 84 days") + dd').textContent()).toBe('692')
     // client/0004 AC-21: the period control refetches the period totals and model rows.
