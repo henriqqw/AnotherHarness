@@ -1,13 +1,19 @@
-/** The Skills settings section: Installed and Catalog tabs under one search field, and their dialogs. */
+/**
+ * The Skills settings page: Installed and Catalog tabs under one search field,
+ * and their dialogs. Remove and Remove source hide their item behind an undo
+ * toast and write when the toast ends, when another removal starts, or when
+ * the page unmounts; Undo writes nothing.
+ */
 import { useEffect, useId, useState, type ReactNode } from 'react'
-import type { SkillSourceId } from '@anotherharness/ah-api-remotes/client'
-import { Input, SegmentedTabs } from '@anotherharness/ah-client-ui-primitives'
+import {
+  Input, SegmentedTabs, SettingsPage, UndoToast, useDeferredRemoval,
+} from '@anotherharness/ah-client-ui-primitives'
 import type { SnapshotStore } from '@anotherharness/ah-client-store'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
 import type { SkillsController, SkillsSectionState } from './skills-store.ts'
 import { CatalogTab } from './CatalogTab.tsx'
 import { InstalledTab } from './InstalledTab.tsx'
-import { ConfirmDialog, ReviewDialog, ViewerDialog } from './dialogs.tsx'
+import { ReviewDialog, ViewerDialog } from './dialogs.tsx'
 import { failureText } from './text.ts'
 import css from './SkillsSection.module.css'
 
@@ -28,8 +34,9 @@ export type SkillsSectionProps = PropsRuntime<'settings.section'> & PropsLocale<
 
 type SkillsTab = 'installed' | 'catalog'
 
-/** A removal waiting on its confirmation. */
-type Confirmation = { readonly kind: 'skill'; readonly name: string } | { readonly kind: 'source'; readonly sourceId: SkillSourceId }
+/** Pending-removal key prefixes, matching the controller's busy keys. */
+const SKILL = 'skill:'
+const SOURCE = 'source:'
 
 /**
  * Render the section.
@@ -41,38 +48,38 @@ export function SkillsSection({ useSkillsSection, actions, t }: SkillsSectionPro
   const id = useId()
   const [tab, setTab] = useState<SkillsTab>('installed')
   const [query, setQuery] = useState('')
-  const [confirm, setConfirm] = useState<Confirmation | null>(null)
+  const removal = useDeferredRemoval()
   useEffect(() => { void actions.load() }, [actions])
   const viewer = state.viewer
   const viewed = viewer === null ? undefined : state.installed.find(skill => skill.name === viewer.name)
+  const installed = state.installed.filter(skill => removal.pending !== SKILL + skill.name)
+  const sources = state.sources.filter(view => removal.pending !== SOURCE + view.source.id)
   const panel = tab === 'installed'
     ? (
       <InstalledTab
-        skills={state.installed}
+        skills={installed}
         query={query}
         pending={state.pending}
         t={t}
         onToggle={(name, enabled) => { void actions.setEnabled(name, enabled) }}
         onView={(name) => { void actions.openViewer(name) }}
-        onRemove={(name) => { setConfirm({ kind: 'skill', name }) }}
+        onRemove={(name) => { removal.remove(SKILL + name, () => { void actions.remove(name) }) }}
       />
     )
     : (
       <CatalogTab
-        sources={state.sources}
+        sources={sources}
         query={query}
         pending={state.pending}
         t={t}
         onAdd={request => actions.addSource(request)}
         onRefresh={(sourceId) => { void actions.refresh(sourceId) }}
-        onRemoveSource={(sourceId) => { setConfirm({ kind: 'source', sourceId }) }}
+        onRemoveSource={(sourceId) => { removal.remove(SOURCE + sourceId, () => { void actions.removeSource(sourceId) }) }}
         onInstall={(sourceId, name) => { void actions.openReview(sourceId, name) }}
       />
     )
   return (
-    <section className={css.section}>
-      <h2 className={css.title}>{t('nav')}</h2>
-      <p className={css.intro}>{t('intro')}</p>
+    <SettingsPage title={t('nav')} description={t('intro')}>
       <div className={css.toolbar}>
         <SegmentedTabs
           items={[
@@ -85,7 +92,7 @@ export function SkillsSection({ useSkillsSection, actions, t }: SkillsSectionPro
         />
         <Input
           type="search"
-          className={css.search as string}
+          className={css.search}
           aria-label={t('search')}
           placeholder={t('search')}
           value={query}
@@ -120,29 +127,17 @@ export function SkillsSection({ useSkillsSection, actions, t }: SkillsSectionPro
             onClose={() => { actions.closeViewer() }}
           />
         )}
-      {confirm === null
+      {removal.pending === undefined
         ? null
-        : confirm.kind === 'skill'
-          ? (
-            <ConfirmDialog
-              title={t('confirmRemoveTitle', { name: confirm.name })}
-              description={t('confirmRemoveDescription')}
-              confirmLabel={t('remove')}
-              t={t}
-              onConfirm={() => { setConfirm(null); void actions.remove(confirm.name) }}
-              onCancel={() => { setConfirm(null) }}
-            />
-          )
-          : (
-            <ConfirmDialog
-              title={t('confirmRemoveSourceTitle', { name: confirm.sourceId })}
-              description={t('confirmRemoveSourceDescription')}
-              confirmLabel={t('removeSource')}
-              t={t}
-              onConfirm={() => { setConfirm(null); void actions.removeSource(confirm.sourceId) }}
-              onCancel={() => { setConfirm(null) }}
-            />
-          )}
-    </section>
+        : (
+          <UndoToast
+            removal={removal}
+            text={removal.pending.startsWith(SOURCE)
+              ? t('removedSource', { name: removal.pending.slice(SOURCE.length) })
+              : t('removedSkill', { name: removal.pending.slice(SKILL.length) })}
+            undoLabel={t('undo')}
+          />
+        )}
+    </SettingsPage>
   )
 }
