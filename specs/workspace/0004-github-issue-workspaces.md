@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | draft |
+| Status | approved (owner, 2026-12-16) |
 | Area | workspace |
 | Owner | henriqqw |
 | Created | 2026-12-15 |
@@ -37,6 +37,7 @@ Work often starts from a GitHub issue. The user copies the issue text into a new
 ## Contracts
 
 - Host operations `workspace.issue.fetch` and `workspace.pullRequest.lookup`, running `gh` in the Workspace directory on explicit calls only. Depends on a Host-reported branch (follow-up of workspace/0003).
+- As built, Typert endpoint names are single segments, so the operations are `workspace/issueFetch` and `workspace/pullRequestLookup`. The branch comes from workspace/0005. Refusals are `workspace/issue-url-invalid`, `workspace/github-unavailable` (`reason: missing | signed-out`) and `workspace/github-failed`. `gh` runs with its update and extension notifiers off, prompts disabled and `DO_NOT_TRACK=1`.
 
 ## Design
 
@@ -60,7 +61,9 @@ Ships as the default after approval.
 
 | Criterion | Test | Verified |
 | --- | --- | --- |
-| AC-1 | `packages/workspace/tests/github-issue.spec.ts` | ☐ |
-| AC-2 | `packages/workspace/tests/github-issue.spec.ts` | ☐ |
-| AC-3 | `packages/workspace/tests/github-issue.spec.ts` | ☐ |
-| AC-4 | `packages/workspace/tests/github-issue.spec.ts` | ☐ |
+| AC-1 | `packages/api/workspace-controller/tests/github-issue.host.spec.ts`, `packages/client/ui-workspace/tests/github-issue.client.spec.tsx` | ☑ (partial) |
+| AC-2 | `packages/api/workspace-controller/tests/github-issue.host.spec.ts`, `packages/client/ui-workspace/tests/github-issue.client.spec.tsx` | ☑ |
+| AC-3 | `packages/api/workspace-controller/tests/github-issue.host.spec.ts`, `packages/client/ui-workspace/tests/github-issue.client.spec.tsx` | ☑ |
+| AC-4 | `packages/api/workspace-controller/tests/github-issue.host.spec.ts`, `packages/client/ui-workspace/tests/github-issue.client.spec.tsx` | ☑ |
+
+AC-1 is partial. The new Session starts with the issue URL, title and body as its first-prompt draft. The Session log records the URL when the user sends that prompt. Nothing is written to the Session before then, and the session format is unchanged. The `packages/workspace` path in the original table does not exist; the tests live in the Workspace Controller and `ui-workspace` packages.

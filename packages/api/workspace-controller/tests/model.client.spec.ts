@@ -12,6 +12,10 @@ import type {
   WorkspaceFollowFrame,
   WorkspaceInsertBeforeRequest,
   WorkspaceInsertSessionBeforeRequest,
+  WorkspaceIssueFetchRequest,
+  WorkspaceIssueValue,
+  WorkspacePullRequestLookupRequest,
+  WorkspacePullRequestValue,
   WorkspaceOrderValue,
   WorkspacePinSessionRequest,
   WorkspacePinValue,
@@ -146,6 +150,21 @@ class FakeWorkspaceRemote implements WorkspaceRemote {
   unpinSession(request: WorkspaceUnpinSessionRequest): Promise<RemoteResult<WorkspacePinValue>> {
     this.record('unpinSession', request)
     return this.onUnpinSession(request)
+  }
+
+  issueFetch(request: WorkspaceIssueFetchRequest, _signal?: AbortSignal): Promise<RemoteResult<WorkspaceIssueValue>> {
+    this.record('issueFetch', request)
+    return Promise.resolve(remoteOk({
+      issue: { url: request.url, number: 1, title: 'Issue', body: '', state: 'OPEN' },
+    }))
+  }
+
+  pullRequestLookup(
+    request: WorkspacePullRequestLookupRequest,
+    _signal?: AbortSignal,
+  ): Promise<RemoteResult<WorkspacePullRequestValue>> {
+    this.record('pullRequestLookup', request)
+    return Promise.resolve(remoteOk({ branch: 'main' }))
   }
 
   follow(_signal?: AbortSignal): RemoteStreamHandle<WorkspaceFollowFrame, never> {

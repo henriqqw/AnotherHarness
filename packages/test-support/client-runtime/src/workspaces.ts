@@ -1,7 +1,7 @@
 /** Test-owned workspaces face: the renderer standard-kit observable plus recorded actions. */
 import { createSnapshotStore } from '@squidharness/squid-client-store'
 import type {
-  IWorkspaces, WorkspaceId, WorkspaceSnapshot, WorkspaceView,
+  IWorkspaces, WorkspaceId, WorkspaceIssue, WorkspacePullRequestValue, WorkspaceSnapshot, WorkspaceView,
 } from '@squidharness/squid-api-workspace-controller/client'
 import type { SessionId } from '@squidharness/squid-session/types'
 import type { SnapshotStore } from '@squidharness/squid-client-store'
@@ -121,6 +121,33 @@ export class TestWorkspaces implements IWorkspaces {
   async insertBefore(workspaceId: WorkspaceId, beforeWorkspaceId?: WorkspaceId): Promise<void> {
     this.calls.push({ method: 'insertBefore', args: [workspaceId, beforeWorkspaceId] })
     await (this.stubs.get('insertBefore')?.(workspaceId, beforeWorkspaceId) as Promise<void> | undefined)
+  }
+
+  /**
+   * Fetch a GitHub issue (recorded). The default echoes an empty open issue at the URL.
+   * @param workspaceId - Workspace whose directory runs `gh`.
+   * @param url - pasted issue URL.
+   * @param signal - caller lifetime.
+   * @returns the issue.
+   */
+  async fetchIssue(workspaceId: WorkspaceId, url: string, signal?: AbortSignal): Promise<WorkspaceIssue> {
+    this.calls.push({ method: 'fetchIssue', args: [workspaceId, url, signal] })
+    const stub = this.stubs.get('fetchIssue')
+    if (stub !== undefined) return await (stub(workspaceId, url, signal) as Promise<WorkspaceIssue>)
+    return { url, number: 0, title: '', body: '', state: 'OPEN' }
+  }
+
+  /**
+   * Look up a Workspace's open pull request (recorded). The default reports no branch.
+   * @param workspaceId - target Workspace.
+   * @param signal - caller lifetime.
+   * @returns the lookup result.
+   */
+  async lookupPullRequest(workspaceId: WorkspaceId, signal?: AbortSignal): Promise<WorkspacePullRequestValue> {
+    this.calls.push({ method: 'lookupPullRequest', args: [workspaceId, signal] })
+    const stub = this.stubs.get('lookupPullRequest')
+    if (stub !== undefined) return await (stub(workspaceId, signal) as Promise<WorkspacePullRequestValue>)
+    return {}
   }
 
   /**

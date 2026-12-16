@@ -26,6 +26,10 @@ Host 控制器会串行执行正确性取决于当前注册表状态的变更，
 
 Client 入口提供 `ClientWorkspaceModel` 和 `createWorkspaceStateStream()`。该模型拥有 Workspace 行、registry 顺序、归档与置顶会话身份、一元变更回显，以及流与一元调用的竞态处理。较新的 Host 行按 `updatedAt` 获胜；已提交的流顺序优先于较旧的一元响应；已经移除的 Workspace id 不会被延迟数据复活。置顶快照仅在会话身份或顺序变化时更新。该包公开与框架无关的快照和订阅，把导航策略与 React 钩子留给 UI owner。`WorkspaceController.archiveSession(sessionId, { stopActivity })` 抛出携带 Host `rpcError` 的 `WorkspaceArchiveError`，界面因此能区分"仍有工作在跑"的拒绝与会话缺失或载体故障，并提议停止这些工作。
 
+每一行带有可选的 `git` 字段：`{ kind: 'branch', name }`，或 `{ kind: 'detached', commit }`（取前七位十六进制）。Host 自己读取 `.git/HEAD`，并为 worktree 跟随 `gitdir:` 文件。它从不运行 `git`，最多读取 4 KiB，每次读取限时一秒。不在仓库中的文件夹、无法读取的 HEAD 和超时的读取都会让该行不带此字段；超时的读取保留之前的状态。只要有人在订阅该流，Host 每三秒重新检查一次，只为状态有变化的行发送 `upsert`。
+
+`issueFetch` 与 `pullRequestLookup` 在 Workspace 文件夹中运行用户自己的 `gh`，且仅在 Client 因用户操作调用时运行。`issueFetch` 只接受 `https://github.com/<owner>/<repo>/issues/<n>`，返回 issue 的编号、标题、正文和状态。`pullRequestLookup` 返回该 Workspace 分支上打开的 pull request，没有则返回空；不在分支上的文件夹不会发起调用。缺少 `gh` 或 `gh` 未登录会以 `workspace/github-unavailable` 拒绝，`reason` 为 `'missing' | 'signed-out'`；其他失败为 `workspace/github-failed`。`gh` 运行时关闭更新与扩展提示、禁用交互提示，并设置 `DO_NOT_TRACK=1`。结果不缓存。Client service 抛出携带 Host `rpcError` 的 `WorkspaceGitHubError`。
+
 <a id="first-use-workspace"></a>
 ### 首次使用工作区
 

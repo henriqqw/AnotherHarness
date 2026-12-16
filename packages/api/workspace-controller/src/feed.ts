@@ -9,18 +9,24 @@ import {
   workspaceRecord,
   WorkspaceId,
 } from '@squidharness/squid-workspace'
+import { WorkspaceGitStates } from './git-states.ts'
 import type {
   WorkspaceBaseline,
   WorkspaceFollowFrame,
+  WorkspaceGitState,
   WorkspaceView,
 } from './types.ts'
+
+/** Interval between git `HEAD` re-reads while at least one client follows. */
+const GIT_REFRESH_INTERVAL_MS = 3_000
 
 /**
  * Project one authoritative Workspace entity into its Remote value.
  * @param workspace - authoritative registry entity.
+ * @param git - last-known git state of its folder; omitted when absent.
  * @returns detached Workspace projection for Remote consumers.
  */
-export function workspaceView(workspace: Workspace): WorkspaceView {
+export function workspaceView(workspace: Workspace, git?: WorkspaceGitState): WorkspaceView {
   return {
     workspaceId: workspace.id,
     path: workspace.path,
@@ -28,10 +34,11 @@ export function workspaceView(workspace: Workspace): WorkspaceView {
     sessionIds: [...workspace.sessionIds],
     createdAt: workspace.createdAt,
     updatedAt: workspace.updatedAt,
+    ...(git === undefined ? {} : { git }),
   }
 }
 
-function changedWorkspaceView(workspaceId: string, value: unknown): WorkspaceView {
+function changedWorkspaceView(workspaceId: string, value: unknown, git: WorkspaceGitState | undefined): WorkspaceView {
   const record: WorkspaceRecord = workspaceRecord.parse(value)
   return {
     workspaceId: WorkspaceId(workspaceId),
@@ -40,6 +47,7 @@ function changedWorkspaceView(workspaceId: string, value: unknown): WorkspaceVie
     sessionIds: [...record.sessionIds],
     createdAt: record.createdAt,
     updatedAt: record.updatedAt,
+    ...(git === undefined ? {} : { git }),
   }
 }
 
@@ -50,9 +58,16 @@ export class WorkspaceFeed {
   private order: readonly string[]
   private archived: readonly string[]
   private pinned: readonly string[]
+  private readonly git: WorkspaceGitStates
+  private gitTimer: ReturnType<typeof setInterval> | undefined
+  private gitRefresh: Promise<void> | undefined
 
-  /** @param ctx - Host context containing the authoritative Workspace registry. */
-  constructor(private readonly ctx: Context) {
+  /**
+   * @param ctx - Host context containing the authoritative Workspace registry.
+   * @param git - git state cache; a file-only reader by default.
+   */
+  constructor(private readonly ctx: Context, git: WorkspaceGitStates = new WorkspaceGitStates()) {
+    this.git = git
     const baseline = ctx.workspaceRegistry.list()
     this.knownIds = new Set(baseline.map(workspace => String(workspace.id)))
     this.order = baseline.map(workspace => String(workspace.id))
@@ -62,7 +77,17 @@ export class WorkspaceFeed {
     ctx.effect(() => () => {
       for (const follower of this.followers) follower.close()
       this.followers.clear()
+      this.stopGitRefresh()
     }, 'workspace-controller.feed')
+  }
+
+  /**
+   * Read the last-known git state of one Workspace folder.
+   * @param workspaceId - Workspace identity.
+   * @returns the branch or detached commit, or undefined when absent or not read yet.
+   */
+  gitState(workspaceId: string): WorkspaceGitState | undefined {
+    return this.git.get(workspaceId)
   }
 
   /**
@@ -71,7 +96,7 @@ export class WorkspaceFeed {
    */
   baseline(): WorkspaceBaseline {
     return {
-      items: this.ctx.workspaceRegistry.list().map(workspaceView),
+      items: this.ctx.workspaceRegistry.list().map(workspace => workspaceView(workspace, this.git.get(workspace.id))),
       archivedSessionIds: [...this.ctx.workspaceRegistry.archivedSessionIds],
       pinnedSessionIds: [...this.ctx.workspaceRegistry.pinnedSessionIds],
     }
@@ -84,15 +109,44 @@ export class WorkspaceFeed {
    */
   async *follow(signal: AbortSignal): AsyncIterable<WorkspaceFollowFrame> {
     signal.throwIfAborted()
+    // The opening baseline carries git states read for this generation; a
+    // refresh in flight is joined rather than repeated.
+    await this.refreshGit()
+    signal.throwIfAborted()
     const follower = new WorkspaceFollower()
     this.followers.add(follower)
+    this.startGitRefresh()
     try {
       yield { type: 'baseline', value: this.baseline() }
       yield* follower.read(signal)
     } finally {
       this.followers.delete(follower)
       follower.close()
+      if (this.followers.size === 0) this.stopGitRefresh()
     }
+  }
+
+  private startGitRefresh(): void {
+    if (this.gitTimer !== undefined) return
+    this.gitTimer = setInterval(() => { void this.refreshGit() }, GIT_REFRESH_INTERVAL_MS)
+  }
+
+  private stopGitRefresh(): void {
+    clearInterval(this.gitTimer)
+    this.gitTimer = undefined
+  }
+
+  /** Re-read every Workspace's git state and publish only the rows that changed. */
+  private refreshGit(): Promise<void> {
+    this.gitRefresh ??= (async () => {
+      const changed = await this.git.refresh(this.ctx.workspaceRegistry.list())
+      for (const id of changed) {
+        const workspace = this.ctx.workspaceRegistry.get(WorkspaceId(id))
+        if (workspace === undefined || !this.knownIds.has(id)) continue
+        this.publish({ type: 'upsert', workspace: workspaceView(workspace, this.git.get(id)) })
+      }
+    })().finally(() => { this.gitRefresh = undefined })
+    return this.gitRefresh
   }
 
   private changed(change: DomainChanged): void {
@@ -109,7 +163,7 @@ export class WorkspaceFeed {
           throw new Error(`committed Workspace registry references missing Workspace "${id}"`)
         }
         this.knownIds.add(id)
-        this.publish({ type: 'upsert', workspace: workspaceView(workspace) })
+        this.publish({ type: 'upsert', workspace: workspaceView(workspace, this.git.get(id)) })
       }
       this.order = nextOrder
       if (orderChanged) this.publish({ type: 'order', workspaceIds: [...state.workspaceIds] })
@@ -134,7 +188,7 @@ export class WorkspaceFeed {
     if (!this.knownIds.has(change.key)) return
     this.publish({
       type: 'upsert',
-      workspace: changedWorkspaceView(change.key, change.value),
+      workspace: changedWorkspaceView(change.key, change.value, this.git.get(change.key)),
     })
   }
 

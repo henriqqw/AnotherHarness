@@ -4,7 +4,7 @@ import { Service, type Context } from '@squidharness/cordis'
 import type { SessionId } from '@squidharness/squid-session/types'
 import type { RemoteFailure } from '@squidharness/squid-typert-protocol'
 import type { WorkspaceId } from '@squidharness/squid-workspace/types'
-import type { WorkspaceView } from '../types.ts'
+import type { WorkspaceIssue, WorkspacePullRequestValue, WorkspaceView } from '../types.ts'
 import type { ClientWorkspaceModel, WorkspaceSnapshot } from './model.ts'
 
 /** Structured create failure for callers that distinguish Host business errors. */
@@ -28,6 +28,20 @@ export class WorkspaceArchiveError extends Error {
   /** @param rpcError - Host business or folded carrier failure. */
   constructor(readonly rpcError: RemoteFailure) {
     super(`workspace session archive failed: ${rpcError.code}: ${rpcError.message}`)
+  }
+}
+
+/**
+ * A GitHub call failed on the Host. `rpcError.code` distinguishes a missing
+ * or signed-out `gh` (`workspace/github-unavailable`, whose details name the
+ * reason), an invalid issue URL, and a failed `gh` run.
+ */
+export class WorkspaceGitHubError extends Error {
+  override readonly name = 'WorkspaceGitHubError'
+
+  /** @param rpcError - Host business or folded carrier failure. */
+  constructor(readonly rpcError: RemoteFailure) {
+    super(`workspace GitHub call failed: ${rpcError.code}: ${rpcError.message}`)
   }
 }
 
@@ -101,6 +115,23 @@ export interface IWorkspaces {
    */
   unpinSession(sessionId: SessionId): Promise<void>
   /**
+   * Fetch a GitHub issue with the user's own `gh` login; call only on a user action.
+   * @param workspaceId - Workspace whose directory runs `gh`.
+   * @param url - pasted issue URL.
+   * @param signal - caller lifetime.
+   * @returns the issue.
+   * @throws {WorkspaceGitHubError} when the URL is invalid, `gh` is missing or signed out, or the call fails.
+   */
+  fetchIssue(workspaceId: WorkspaceId, url: string, signal?: AbortSignal): Promise<WorkspaceIssue>
+  /**
+   * Look up the open pull request for a Workspace's branch; call only on a user action.
+   * @param workspaceId - target Workspace.
+   * @param signal - caller lifetime.
+   * @returns the branch and its open pull request, if any.
+   * @throws {WorkspaceGitHubError} when `gh` is missing or signed out, or the call fails.
+   */
+  lookupPullRequest(workspaceId: WorkspaceId, signal?: AbortSignal): Promise<WorkspacePullRequestValue>
+  /**
    * Move a Session within one Workspace account.
    * @param workspaceId - owning Workspace.
    * @param sessionId - Session to move.
@@ -173,6 +204,18 @@ export class WorkspaceController extends Service implements IWorkspaces {
   async unpinSession(sessionId: SessionId): Promise<void> {
     const result = await this.model.unpinSession(sessionId)
     if (!result.ok) throw commandError('session unpin', result.error)
+  }
+
+  async fetchIssue(workspaceId: WorkspaceId, url: string, signal?: AbortSignal): Promise<WorkspaceIssue> {
+    const result = await this.model.fetchIssue(workspaceId, url, signal)
+    if (!result.ok) throw new WorkspaceGitHubError(result.error)
+    return result.value.issue
+  }
+
+  async lookupPullRequest(workspaceId: WorkspaceId, signal?: AbortSignal): Promise<WorkspacePullRequestValue> {
+    const result = await this.model.lookupPullRequest(workspaceId, signal)
+    if (!result.ok) throw new WorkspaceGitHubError(result.error)
+    return result.value
   }
 
   async insertSessionBefore(
