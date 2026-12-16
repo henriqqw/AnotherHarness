@@ -62,6 +62,7 @@
     "@squidharness/squid-agent": "workspace:*",
     "@squidharness/squid-agent-preset-registry": "workspace:*",
     "@squidharness/squid-api-gateway": "workspace:*",
+    "@squidharness/squid-api-github-connector": "workspace:*",
     "@squidharness/squid-api-job-controller": "workspace:*",
     "@squidharness/squid-api-session-controller": "workspace:*",
     "@squidharness/squid-api-settings-controller": "workspace:*",

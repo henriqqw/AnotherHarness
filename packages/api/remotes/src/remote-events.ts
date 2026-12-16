@@ -7,6 +7,7 @@
  */
 
 import type {} from '@squidharness/squid-api-session-controller/remote-events'
+import type {} from '@squidharness/squid-api-github-connector/types'
 import type {} from '@squidharness/squid-deepseek-account/types'
 import type {} from '@squidharness/squid-permission-presets/types'
 import type {} from '@squidharness/squid-plugin-manager/types'
@@ -32,6 +33,7 @@ export const API_REMOTE_FORWARDED_EVENTS = [
   { event: 'deepseek-account/model-sign-in-required', mode: 'emit' },
   { event: 'credentials/record-updated', mode: 'emit' },
   { event: 'credentials/reference-updated', mode: 'emit' },
+  { event: 'github-connector/changed', mode: 'emit' },
   { event: 'goal/activation-changed', mode: 'emit' },
   { event: 'cordis/request-run', mode: 'emit' },
   { event: 'cordis/request-run-resolved', mode: 'emit' },

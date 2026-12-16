@@ -97,6 +97,9 @@
       "path": "../settings-controller"
     },
     {
+      "path": "../github-connector"
+    },
+    {
       "path": "../workspace-controller/tsconfig.client.json"
     },
     {

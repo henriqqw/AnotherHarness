@@ -24,7 +24,7 @@ export type Row = { id: string; order: number; label: string; group?: SettingsNa
 
 /** Groups of the shipped pages; fixture rows may name their own. */
 const SHIPPED_GROUPS: Record<string, SettingsNavGroup> = {
-  account: 'general', general: 'general', models: 'ai', 'agent-presets': 'ai', skills: 'ai', plugins: 'extensions', usage: 'data',
+  account: 'general', general: 'general', models: 'ai', 'agent-presets': 'ai', skills: 'ai', plugins: 'extensions', connectors: 'extensions', usage: 'data',
 }
 const grouped = (rows: readonly Row[]): SettingsSectionRow[] =>
   rows.map(row => ({ ...row, group: row.group ?? SHIPPED_GROUPS[row.id] ?? 'extensions' }))

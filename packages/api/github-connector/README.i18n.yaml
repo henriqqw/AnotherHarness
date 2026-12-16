@@ -1,0 +1,40 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/api/github-connector/README.md
+/:
+  en: 1d6cc34625646cf4
+  zh: 62a371321e4fc2fd
+/github-connector:
+  en: d073dffb0967f9a9
+  zh: eaac1d13233b12e0
+/github-connector/summary:
+  en: 74d811f3a9bf8b24
+  zh: ce4258d0b6381ce2
+/github-connector/table-of-contents:
+  en: dcb583a860af8206
+  zh: 58ae13ce4e35d959
+/github-connector/use-this-package:
+  en: 2882ad72b3ae4a57
+  zh: cc428fa7c0c9f8a9
+/github-connector/configuration:
+  en: 7702eba56ff42fa3
+  zh: fa37ab0f5ab53e3d
+/github-connector/understand-the-implementation:
+  en: acc295a539be8645
+  zh: 52b922df06c3bc51
+/github-connector/further-exploration:
+  en: 456ce78bed2354ed
+  zh: 190d03a36a9362fc
+/github-connector/model-experience:
+  en: 431bbd43524223ff
+  zh: f1f8b88242597c1a
+/github-connector/model-experience/kv-cache-effect:
+  en: 6c7d00e99e827d1b
+  zh: 906497e626dfea75
+/github-connector/known-limitations-and-deferred-work:
+  en: d62fab649f17728b
+  zh: f67ac6b787ea7dc1
+/github-connector/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 8ec3e73528ddb1a6

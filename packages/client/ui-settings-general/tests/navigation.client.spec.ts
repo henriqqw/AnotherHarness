@@ -56,7 +56,7 @@ describe('shell ledgers', () => {
     const c = await start()
     const rows = shellOf(c).injected.hooks.sections.getSnapshot()
     expect(Object.fromEntries(rows.map(row => [row.id, row.group]))).toEqual({
-      general: 'general', models: 'ai', plugins: 'extensions', 'agent-presets': 'ai', skills: 'ai', usage: 'data',
+      general: 'general', models: 'ai', plugins: 'extensions', connectors: 'extensions', 'agent-presets': 'ai', skills: 'ai', usage: 'data',
     })
   }, COLD_BOOT_TIMEOUT_MS)
 

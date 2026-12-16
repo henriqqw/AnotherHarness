@@ -1,0 +1,107 @@
+/* The GitHub connector card body. Secondary text uses the settings alias,
+   which meets 4.5:1 on the card fill in both themes (client/0004 AC-11);
+   interface text is mono and corners stay square (client/0005). */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--ds-font-family-code);
+  font-size: var(--dsw-settings-description-size);
+  color: var(--dsw-alias-label-primary);
+}
+
+.version {
+  color: var(--dsw-alias-settings-label-secondary);
+}
+
+.hint,
+.waiting {
+  margin: 0;
+  font-size: var(--dsw-settings-description-size);
+  color: var(--dsw-alias-settings-label-secondary);
+}
+
+.waiting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ds-font-family-code);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--dsw-settings-description-size);
+  color: var(--dsw-alias-state-error-primary);
+  overflow-wrap: anywhere;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.link {
+  font-family: var(--ds-font-family-code);
+  font-size: var(--dsw-settings-description-size);
+  color: var(--dsw-alias-label-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.label {
+  margin: 0;
+  font-family: var(--ds-font-family-code);
+  font-size: 11px;
+  line-height: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dsw-alias-settings-label-secondary);
+}
+
+.capabilities,
+.device,
+.token,
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: var(--dsw-settings-description-size);
+  color: var(--dsw-alias-label-primary);
+}
+
+.codeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* The one-time code: a large mono block on a hairline frame, so the user can
+   read it across to the GitHub page. */
+.code {
+  padding: 6px 14px;
+  border: 0.5px solid var(--dsw-alias-settings-card-stroke);
+  border-radius: var(--dsw-radius-xs);
+  font-family: var(--ds-font-family-code);
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: 0.16em;
+  color: var(--dsw-alias-label-primary);
+  user-select: all;
+}

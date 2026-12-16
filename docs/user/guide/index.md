@@ -28,6 +28,7 @@ The agent can read and edit workspace files, run commands, delegate work, and ma
 - [Manage conversations](./conversations.md)
 - [Use terminals](./terminal.md)
 - [Read local usage](./usage.md)
+- [Connect GitHub](./connect-github.md)
 - [Edit code](./edit-code.md)
 - [Install skills from sources](./skills.md)
 - [Use the Python SDK](./python-sdk.md)

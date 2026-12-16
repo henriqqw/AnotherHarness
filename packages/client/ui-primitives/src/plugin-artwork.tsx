@@ -1,9 +1,11 @@
 /**
  * Fixed-palette plugin artwork for the plugin management surfaces. Unlike the
  * ic_ds_* set these glyphs carry their own brand colors and gradients instead
- * of riding currentColor; all draw on a 36×36 viewBox and take {size, className}.
+ * of riding currentColor (the GitHub mark excepted, which brand rules keep
+ * monochrome); all draw on a 36×36 viewBox and take {size, className}.
  */
 import { useId } from 'react'
+import { siGithub } from 'simple-icons'
 import type { IconProps } from './icons/props.ts'
 
 /**
@@ -108,3 +110,14 @@ export const PluginArtworkDefault = ({ size = 36, className }: IconProps) => {
     </svg>
   )
 }
+
+/**
+ * GitHub connector artwork: the GitHub mark (`simple-icons`, CC0-1.0) centred
+ * on the 36 grid. GitHub's brand rules allow the mark only in one solid
+ * colour, so it paints `currentColor` and reads in both themes.
+ */
+export const PluginArtworkGitHub = ({ size = 36, className }: IconProps) => (
+  <svg width={size} height={size} className={className} viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path transform="translate(7 7) scale(0.9166667)" d={siGithub.path} fill="currentColor" />
+  </svg>
+)

@@ -1,0 +1,7 @@
+/* The Connectors page stacks one connector card per row. */
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

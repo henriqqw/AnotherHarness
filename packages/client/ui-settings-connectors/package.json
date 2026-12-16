@@ -1,0 +1,70 @@
+{
+  "name": "@squidharness/squid-client-ui-settings-connectors",
+  "description": "Connectors section of the squid web client's Settings: connects GitHub through the GitHub CLI so the agent can commit, push, and open pull requests from chat",
+  "version": "0.2.1-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/henriqqw/AnotherHarness.git",
+    "directory": "packages/client/ui-settings-connectors"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "squid": {
+    "client": {
+      "inject": [
+        "@squidharness/squid-api-remotes",
+        "@squidharness/squid-client-connection",
+        "@squidharness/squid-client-locale",
+        "@squidharness/squid-client-ui-plugin-manager",
+        "@squidharness/squid-client-ui-settings"
+      ],
+      "platform": "web"
+    },
+    "category": "interface"
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@squidharness/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-api-github-connector": "workspace:*",
+    "@squidharness/squid-api-remotes": "workspace:*",
+    "@squidharness/squid-client-connection": "workspace:*",
+    "@squidharness/squid-client-locale": "workspace:*",
+    "@squidharness/squid-client-store": "workspace:*",
+    "@squidharness/squid-client-test-runtime": "workspace:*",
+    "@squidharness/squid-client-ui-plugin-manager": "workspace:*",
+    "@squidharness/squid-client-ui-primitives": "workspace:*",
+    "@squidharness/squid-client-ui-renderer": "workspace:*",
+    "@squidharness/squid-client-ui-settings": "workspace:*",
+    "@squidharness/squid-client-ui-slots": "workspace:*",
+    "@types/react": "~18.3.1",
+    "react": "^18.2.0"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts"
+  ]
+}

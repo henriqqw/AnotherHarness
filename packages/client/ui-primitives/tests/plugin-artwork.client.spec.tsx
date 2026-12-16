@@ -3,7 +3,7 @@ import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
   GuideArtworkBrowser, GuideArtworkFiles,
-  PluginArtworkDefault, PluginArtworkLoop, PluginArtworkSearch, PluginArtworkSubagent, PluginArtworkTerminal,
+  PluginArtworkDefault, PluginArtworkGitHub, PluginArtworkLoop, PluginArtworkSearch, PluginArtworkSubagent, PluginArtworkTerminal,
 } from '@squidharness/squid-client-ui-primitives'
 
 afterEach(cleanup)
@@ -16,6 +16,7 @@ const artworks = {
   PluginArtworkSubagent,
   PluginArtworkSearch,
   PluginArtworkDefault,
+  PluginArtworkGitHub,
 } as const
 
 describe('plugin artwork', () => {
@@ -41,6 +42,14 @@ describe('plugin artwork', () => {
     const ring = container.querySelector<HTMLElement>('foreignObject div')
     expect(ring?.style.background).toBe('conic-gradient(from 90deg, rgb(65, 225, 172) 0deg, rgb(101, 142, 255) 62.0619deg, rgb(65, 225, 172) 360deg)')
     expect(container.querySelector('path[stroke]')?.getAttribute('stroke')).toBe('#658EFF')
+  })
+
+  it('paints the GitHub mark in one solid currentColor path', () => {
+    const { container } = render(<PluginArtworkGitHub />)
+    const paths = [...container.querySelectorAll('path')]
+    expect(paths).toHaveLength(1)
+    expect(paths[0]!.getAttribute('fill')).toBe('currentColor')
+    expect(paths[0]!.getAttribute('d')?.length).toBeGreaterThan(100)
   })
 
   it('uses light blue for both terminal strokes', () => {

@@ -195,6 +195,35 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@squidharness/squid-api-gateway -->
 
+<!-- BEGIN GENERATED config-catalog:@squidharness/squid-api-github-connector -->
+<a id="squidharnesssquid-api-github-connector"></a>
+
+## `@squidharness/squid-api-github-connector`
+
+- `inject`: `subprocess`
+- `source`: [`packages/api/github-connector/src/index.ts:31`](../packages/api/github-connector/src/index.ts)
+
+```ts config-catalog
+/** Plugin config. */
+export interface Config {
+  /** GitHub CLI executable: a bare name looked up on PATH, or an absolute path. */
+  command: string
+  /** Deadline of one status, token sign-in, or sign-out command. */
+  timeoutMs: number
+  /** Longest a browser sign-in waits for the user to authorize the device code. */
+  loginTimeoutMs: number
+  /** OAuth scopes a browser sign-in requests and a pasted token needs. */
+  loginScopes: string[]
+  /**
+   * Absolute file recording that the connector saw a signed-in account; the
+   * bundled `github` skill is offered while it exists. Without it the skill is
+   * never offered.
+   */
+  stateFile?: string
+}
+```
+<!-- END GENERATED config-catalog:@squidharness/squid-api-github-connector -->
+
 <!-- BEGIN GENERATED config-catalog:@squidharness/squid-api-job-controller -->
 <a id="squidharnesssquid-api-job-controller"></a>
 
@@ -327,7 +356,7 @@ export type TerminalProfileIcon = 'bash' | 'zsh' | 'fish' | 'pwsh' | 'cmd' | 'ws
 ## `@squidharness/squid-api-workspace-controller`
 
 - `inject`: `typert` · `workspaceRegistry`
-- `source`: [`packages/api/workspace-controller/src/index.ts:33`](../packages/api/workspace-controller/src/index.ts)
+- `source`: [`packages/api/workspace-controller/src/index.ts:38`](../packages/api/workspace-controller/src/index.ts)
 
 ```ts config-catalog
 /** First-use directory policy for the Host account. */
@@ -1876,7 +1905,7 @@ export type LimitResumeMode = 'off' | 'ask' | 'auto'
 
 - `inject`: `llm`
 - `refs`: `Api` (`@earendil-works/pi-ai`) · `CacheRetention` (`@earendil-works/pi-ai`) · `Model` (`@earendil-works/pi-ai`) · `ModelThinkingLevel` (`@earendil-works/pi-ai`) · `OpenAICompletionsCompat` (`@earendil-works/pi-ai`) · [`RetryPolicyConfig`](../packages/llm/llm/src/index.ts) · `ThinkingBudgets` (`@earendil-works/pi-ai`) · `Transport` (`@earendil-works/pi-ai`) · `Volatile` (`@squidharness/cordis`)
-- `source`: [`packages/llm/llm-pi-ai/src/config.ts:222`](../packages/llm/llm-pi-ai/src/config.ts)
+- `source`: [`packages/llm/llm-pi-ai/src/config.ts:229`](../packages/llm/llm-pi-ai/src/config.ts)
 
 ```ts config-catalog
 /** Plugin configuration: the provider routes this instance owns. */
@@ -1893,8 +1922,14 @@ export interface Config {
 export interface PiAiProviderProfile {
   /** Credential reference (environment-variable name) resolved per request through `ctx.credentials`. */
   apiKeyEnv?: string
-  /** Name shown by configuration surfaces; defaults to the route key. */
+  /** Name shown by configuration surfaces; defaults to the installed catalog's name, else the route key. */
   displayName?: string
+  /**
+   * Icon configuration surfaces show for this route: a base64
+   * `data:image/png`, `data:image/x-icon`, or `data:image/svg+xml` URI of at
+   * most 64 KB decoded. Surfaces render it only as an image, never as markup.
+   */
+  icon?: string
   /**
    * Wire protocol every model on this route speaks. Omission keeps each
    * installed catalog model's own protocol, which is why a catalog route needs
@@ -4831,6 +4866,7 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@squidharness/squid-client-ui-session` | — | [`packages/client/ui-session/src/index.ts`](../packages/client/ui-session/src/index.ts) |
 | `@squidharness/squid-client-ui-settings` | — | [`packages/client/ui-settings/src/index.ts`](../packages/client/ui-settings/src/index.ts) |
 | `@squidharness/squid-client-ui-settings-agent-loop` | — | [`packages/client/ui-settings-agent-loop/src/index.ts`](../packages/client/ui-settings-agent-loop/src/index.ts) |
+| `@squidharness/squid-client-ui-settings-connectors` | — | [`packages/client/ui-settings-connectors/src/index.ts`](../packages/client/ui-settings-connectors/src/index.ts) |
 | `@squidharness/squid-client-ui-settings-general` | — | [`packages/client/ui-settings-general/src/index.ts`](../packages/client/ui-settings-general/src/index.ts) |
 | `@squidharness/squid-client-ui-settings-plugin-inventory` | — | [`packages/client/ui-settings-plugin-inventory/src/index.ts`](../packages/client/ui-settings-plugin-inventory/src/index.ts) |
 | `@squidharness/squid-client-ui-settings-plugins` | — | [`packages/client/ui-settings-plugins/src/index.ts`](../packages/client/ui-settings-plugins/src/index.ts) |

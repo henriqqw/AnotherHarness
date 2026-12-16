@@ -3,6 +3,7 @@
  * rendered size remains a prop instead of part of the component name.
  */
 import { useId } from 'react'
+import { siGithub } from 'simple-icons'
 import type { IconProps } from './props.ts'
 import {
   BrowseOutlineArtwork, ChatLinesOutlineArtwork, CodeBracketsArtwork, FolderCloseArtwork,
@@ -1655,4 +1656,20 @@ export const IconMicrophoneOutlineRegular = (props: IconProps) => (
 /** Microphone with uniform 1.3px strokes. */
 export const IconMicrophoneOutlineMedium = (props: IconProps) => (
   <IconMicrophoneOutlineArtwork {...props} strokeWidth={ICON_MEDIUM_STROKE} />
+)
+
+const IconGitHubArtwork = ({ size = 16, className, strokeWidth }: WeightedIconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true" strokeWidth={strokeWidth}>
+    <path d={siGithub.path} fill="currentColor" />
+  </svg>
+)
+
+/** The GitHub mark (`simple-icons`, CC0-1.0) as a filled 16px glyph; the stroke weight has no visible effect on the solid mark. */
+export const IconGitHubRegular = (props: IconProps) => (
+  <IconGitHubArtwork {...props} strokeWidth={ICON_REGULAR_STROKE} />
+)
+
+/** The GitHub mark as a filled 16px glyph, paired with the medium icon weight. */
+export const IconGitHubMedium = (props: IconProps) => (
+  <IconGitHubArtwork {...props} strokeWidth={ICON_MEDIUM_STROKE} />
 )

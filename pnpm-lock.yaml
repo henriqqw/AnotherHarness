@@ -1243,6 +1243,31 @@ importers:
         specifier: ^4.4.3
         version: 4.4.3
 
+  packages/api/github-connector:
+    dependencies:
+      '@squidharness/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@squidharness/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@squidharness/cordis-plugin-include':
+        specifier: workspace:~
+        version: link:../../../vendor/include
+      '@squidharness/cordis-plugin-loader':
+        specifier: workspace:~
+        version: link:../../../vendor/loader
+      '@squidharness/squid-skill':
+        specifier: workspace:*
+        version: link:../../skill/skill
+      '@squidharness/squid-subprocess':
+        specifier: workspace:*
+        version: link:../../subprocess/subprocess
+      '@squidharness/squid-typert-protocol':
+        specifier: workspace:*
+        version: link:../../typert/protocol
+
   packages/api/job-controller:
     dependencies:
       '@squidharness/schemastery':
@@ -1307,6 +1332,9 @@ importers:
       '@squidharness/squid-api-gateway':
         specifier: workspace:*
         version: link:../gateway
+      '@squidharness/squid-api-github-connector':
+        specifier: workspace:*
+        version: link:../github-connector
       '@squidharness/squid-api-job-controller':
         specifier: workspace:*
         version: link:../job-controller
@@ -2546,6 +2574,9 @@ importers:
       '@squidharness/squid-api-account-controller':
         specifier: workspace:*
         version: link:../../api/account-controller
+      '@squidharness/squid-api-github-connector':
+        specifier: workspace:*
+        version: link:../../api/github-connector
       '@squidharness/squid-api-job-controller':
         specifier: workspace:*
         version: link:../../api/job-controller
@@ -2681,6 +2712,9 @@ importers:
       '@squidharness/squid-client-ui-settings-agent-loop':
         specifier: workspace:*
         version: link:../../client/ui-settings-agent-loop
+      '@squidharness/squid-client-ui-settings-connectors':
+        specifier: workspace:*
+        version: link:../../client/ui-settings-connectors
       '@squidharness/squid-client-ui-settings-general':
         specifier: workspace:*
         version: link:../../client/ui-settings-general
@@ -5214,6 +5248,51 @@ importers:
       '@squidharness/squid-api-remotes':
         specifier: workspace:*
         version: link:../../api/remotes
+      '@squidharness/squid-client-locale':
+        specifier: workspace:*
+        version: link:../locale
+      '@squidharness/squid-client-store':
+        specifier: workspace:*
+        version: link:../store
+      '@squidharness/squid-client-test-runtime':
+        specifier: workspace:*
+        version: link:../../test-support/client-runtime
+      '@squidharness/squid-client-ui-plugin-manager':
+        specifier: workspace:*
+        version: link:../ui-plugin-manager
+      '@squidharness/squid-client-ui-primitives':
+        specifier: workspace:*
+        version: link:../ui-primitives
+      '@squidharness/squid-client-ui-renderer':
+        specifier: workspace:*
+        version: link:../ui-renderer
+      '@squidharness/squid-client-ui-settings':
+        specifier: workspace:*
+        version: link:../ui-settings
+      '@squidharness/squid-client-ui-slots':
+        specifier: workspace:*
+        version: link:../ui-slots
+      '@types/react':
+        specifier: ~18.3.1
+        version: 18.3.31
+      react:
+        specifier: ^18.2.0
+        version: 18.3.1
+
+  packages/client/ui-settings-connectors:
+    devDependencies:
+      '@squidharness/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@squidharness/squid-api-github-connector':
+        specifier: workspace:*
+        version: link:../../api/github-connector
+      '@squidharness/squid-api-remotes':
+        specifier: workspace:*
+        version: link:../../api/remotes
+      '@squidharness/squid-client-connection':
+        specifier: workspace:*
+        version: link:../connection
       '@squidharness/squid-client-locale':
         specifier: workspace:*
         version: link:../locale

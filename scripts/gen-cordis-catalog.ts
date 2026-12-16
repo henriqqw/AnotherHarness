@@ -1002,6 +1002,8 @@ export const TYPE_LINK_EXEMPTIONS: Readonly<Record<string, string>> = {
   TerminalFrame: 'Browser terminal stream frames are owned by packages/api/terminal-controller/README.md',
   TerminalRetentionFrame: 'Browser terminal window holds are owned by packages/api/terminal-controller/README.md',
   WebTerminalId: 'Browser terminal identity is owned by packages/api/terminal-controller/README.md',
+  GitHubConnectorStatus: 'GitHub connector status is owned by packages/api/github-connector/README.md and src/types.ts',
+  GitHubBrowserLoginEvent: 'GitHub browser sign-in events are owned by packages/api/github-connector/README.md and src/types.ts',
 }
 
 /** Repository data policy consumed by the Cordis catalog projector. */

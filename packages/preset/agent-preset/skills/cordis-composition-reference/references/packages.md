@@ -16,6 +16,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 |---|---|---|
 | `@squidharness/squid-api-account-controller` | no | Expose safe account operations over authenticated Remote |
 | `@squidharness/squid-api-gateway` | yes | Typert Remote Host dispatcher and Client API endpoint |
+| `@squidharness/squid-api-github-connector` | yes | Host owner of the GitHub connector: signs the GitHub CLI in from Settings so the agent can commit, push, and open pull requests from chat |
 | `@squidharness/squid-api-job-controller` | yes | Job Remote observation stream and the reference-counted client job-output service |
 | `@squidharness/squid-api-remotes` | no | Remote BFF assembly for application-selected Host capabilities |
 | `@squidharness/squid-api-session-controller` | yes | Session Remote commands, cold reads, and live control transport |
@@ -94,6 +95,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@squidharness/squid-client-ui-settings` | no | Settings domain base plugin: shared configuration forms and the canonical settings slot-type contract |
 | `@squidharness/squid-client-ui-settings-account` | yes | Manage DeepSeek login and open Platform billing pages |
 | `@squidharness/squid-client-ui-settings-agent-loop` | no | Settings page of the agent loop on the squid web client's Plugins page: the parallel tool-call cap of the agent-loop namespace |
+| `@squidharness/squid-client-ui-settings-connectors` | no | Connectors section of the squid web client's Settings: connects GitHub through the GitHub CLI so the agent can commit, push, and open pull requests from chat |
 | `@squidharness/squid-client-ui-settings-general` | no | Settings ownerless-copy and product onboarding plugin: the General section, shell trigger/header chrome content, settings dictionaries, and the versioned welcome notice |
 | `@squidharness/squid-client-ui-settings-models` | yes | Models settings and shared product-onboarding dialogs over existing settings and credential joins |
 | `@squidharness/squid-client-ui-settings-plugin-inventory` | no | Read-only Cordis Loader inventory tab in Web Plugins settings |

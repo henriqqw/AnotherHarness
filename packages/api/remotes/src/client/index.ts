@@ -8,6 +8,7 @@ import userQuestionsRemote from '@squidharness/squid-user-questions/remote'
 import commandsRemote from '@squidharness/squid-commands/remote'
 import accountRemote from '@squidharness/squid-api-account-controller/remote'
 import settingsControllerRemote from '@squidharness/squid-api-settings-controller/remote'
+import githubConnectorRemote from '@squidharness/squid-api-github-connector/remote'
 import officeToPdfRemote from '@squidharness/squid-office-to-pdf/remote'
 import goalsRemote from '@squidharness/squid-goal/remote'
 import scheduleRemote from '@squidharness/squid-schedule/remote'
@@ -47,6 +48,7 @@ export type {} from '@squidharness/squid-agent-preset-registry/remote'
 export type {} from '@squidharness/squid-user-questions/remote'
 export type {} from '@squidharness/squid-commands/remote'
 export type {} from '@squidharness/squid-api-settings-controller/remote'
+export type {} from '@squidharness/squid-api-github-connector/remote'
 export type {} from '@squidharness/squid-api-account-controller/remote'
 export type {} from '@squidharness/squid-goal/remote'
 export type {} from '@squidharness/squid-schedule/remote'
@@ -92,6 +94,7 @@ export type {} from '@squidharness/squid-user-approval/types'
 export type {} from '@squidharness/squid-user-questions/types'
 export type {} from '@squidharness/squid-api-session-controller/types'
 export type {} from '@squidharness/squid-session-usage/client'
+export type {} from '@squidharness/squid-api-github-connector/types'
 
 /**
  * The carrier's Client-facing types, re-exported so a business package names one
@@ -191,7 +194,7 @@ export async function apply(ctx: Context): Promise<() => Promise<void>> {
     for (const contribution of [
       productAnalyticsRemote, agentPresetsRemote, commandsRemote, settingsControllerRemote, accountRemote,
       goalsRemote, llmRemote, dynamicRemote, scheduleRemote, skillCatalogRemote, llmLimitResumeRemote, providerHealthRemote,
-      usageRemote,
+      usageRemote, githubConnectorRemote,
       pluginInventoryRemote, pluginManagerRemote, pluginRegistryProbeRemote, messageFeedbackRemote, sessionFeedbackRemote,
       fileUploadsRemote, sessionReferencesRemote,
       permissionPresetsRemote, subagentsRemote, sessionRemote, jobRemote, workspaceRemote, workspaceFilesRemote, terminalRemote,

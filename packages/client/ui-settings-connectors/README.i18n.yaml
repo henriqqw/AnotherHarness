@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-settings-connectors/README.md
+/:
+  en: eb25d5ce9ff54b59
+  zh: 67a61eac0952d9b0
+/squidharness-squid-client-ui-settings-connectors:
+  en: 473167d341a241bd
+  zh: 2e6a3b0a8ded1292
+/squidharness-squid-client-ui-settings-connectors/summary:
+  en: f5774e35b2e24b24
+  zh: 7adba09e71fb3bf6
+/squidharness-squid-client-ui-settings-connectors/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/squidharness-squid-client-ui-settings-connectors/use-this-package:
+  en: 8c6ae18fa5ec5fb4
+  zh: 7435a37a6f79c700
+/squidharness-squid-client-ui-settings-connectors/understand-the-implementation:
+  en: 5e55f37004275fda
+  zh: c147ca7f202990b8
+/squidharness-squid-client-ui-settings-connectors/further-exploration:
+  en: 093fb34feae50487
+  zh: e75dd338607a46e3
+/squidharness-squid-client-ui-settings-connectors/model-experience:
+  en: 6b7c6f82ab6c8435
+  zh: 6476cc93513ccc6b
+/squidharness-squid-client-ui-settings-connectors/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: 6e1c9a8fdde89577
+/squidharness-squid-client-ui-settings-connectors/known-limitations-and-deferred-work:
+  en: ac5b4e34153c45c8
+  zh: 6a20ef40e259962a
+/squidharness-squid-client-ui-settings-connectors/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 8ec3e73528ddb1a6

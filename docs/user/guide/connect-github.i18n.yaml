@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for connect-github.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/user/guide/connect-github.md
+/connect-github:
+  en: eabd8b318f2a871b
+  zh: da928e2cee029a5c
+/connect-github/before-you-start:
+  en: 771c8fc9e937aaab
+  zh: 003d724eb7519e43
+/connect-github/connect-with-a-code:
+  en: 77c1e9f7e7011892
+  zh: 0eab17cc78cf3dee
+/connect-github/connect-with-a-token:
+  en: c66cb337a75b07cc
+  zh: 7960a366bcf6eaae
+/connect-github/work-with-github-from-chat:
+  en: de48c3a1b1f81fd2
+  zh: 709ad91ff275b589
+/connect-github/disconnect:
+  en: bec31911da4dab89
+  zh: ec9e0ff97f687551
+/connect-github/privacy:
+  en: 1ef3fcf4797f3cc4
+  zh: 510c9c4e34974c09
+/connect-github/configuration:
+  en: f3e33c8ffb678fbf
+  zh: 3d4a3e06ea685ec1

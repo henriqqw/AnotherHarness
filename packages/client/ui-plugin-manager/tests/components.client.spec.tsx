@@ -967,6 +967,13 @@ describe('PluginManagerPage', () => {
       expect(stops).toEqual(['#54ECE7', '#658EFF'])
     })
 
+    it('gives the GitHub connector its GitHub mark (specs/client/0015 AC-7)', () => {
+      renderTab({ packages: [] }, { items: [{ id: 'github', label: 'GitHub' }] })
+      const card = document.querySelector('[data-plugin-item="github"]') as HTMLElement
+      expect(card.querySelector('stop')).toBeNull()
+      expect(card.querySelector('path')?.getAttribute('fill')).toBe('currentColor')
+    })
+
     it('renders a bundle\'s own configuration on its page, and no configure control on a row without one', () => {
       renderTab({ packages: [pkg({ rows: [row()] })] }, { bundles: new Set(['squid-better-sidebar']) }, bodies)
       fireEvent.click(screen.getByRole('button', { name: en.openDetail.replace('{name}', 'squid-better-sidebar') }))
