@@ -248,7 +248,7 @@ describe('ComposerAttachments file drafts', () => {
     })} />)
     const group = view.getByRole('group', { name: '待发送附件' })
     expect(group.textContent).toContain('上传中…')
-    expect(view.container.querySelector('[style="width: 25%;"]')).toBeTruthy()
+    expect(group.textContent).toContain('■■□□□□□□')
     expect(group.textContent).toContain('ok.pdf')
     expect(group.textContent).toContain('PDF 3B')
     expect(group.textContent).toContain('上传失败，点击重试')

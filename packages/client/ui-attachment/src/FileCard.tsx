@@ -1,5 +1,8 @@
-import { fileExtension, FileTypeIcon, fileSizeText, IconCloseFillRegular } from '@squidharness/squid-client-ui-primitives'
+import { blockCells, fileExtension, FileTypeIcon, fileSizeText, IconCloseFillRegular, PixelSpinner } from '@squidharness/squid-client-ui-primitives'
 import css from './FileCard.module.css'
+
+/** Cells of the upload block meter (specs/client/0006). */
+const PROGRESS_CELLS = 8
 
 /** Localized strings consumed by one pending-file card. */
 export interface FileCardLabels {
@@ -37,6 +40,7 @@ export function FileCard({
       ? labels.failed
       : [extension, fileSizeText(bytes)].filter(part => part !== '').join(' ')
   const retryable = state === 'error'
+  const meter = state === 'uploading' && progress !== undefined ? blockCells(progress, PROGRESS_CELLS) : undefined
   return (
     <div
       className={`${css.card}${retryable ? ` ${css.failed}` : ''}`}
@@ -44,7 +48,7 @@ export function FileCard({
     >
       <span className={css.icon} aria-hidden>
         {state === 'uploading'
-          ? <span className={css.spinner} />
+          ? <PixelSpinner className={css.spinner} />
           : <FileTypeIcon path={name} />}
       </span>
       {retryable
@@ -68,12 +72,9 @@ export function FileCard({
       >
         <IconCloseFillRegular size={12} />
       </button>
-      {state === 'uploading' && (
-        <span className={css.progressTrack} aria-hidden>
-          <span
-            className={css.progressBar}
-            style={progress === undefined ? undefined : { width: `${String(Math.min(1, Math.max(0, progress)) * 100)}%` }}
-          />
+      {meter !== undefined && (
+        <span className={css.progressCells} aria-hidden>
+          <span className={css.progressFilled}>{meter.filled}</span>{meter.empty}
         </span>
       )}
     </div>
