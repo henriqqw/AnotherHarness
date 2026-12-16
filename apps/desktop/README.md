@@ -46,6 +46,10 @@ The confirmation is skipped when the installer restart already confirmed task in
 
 The tray renderer enlarges the jellyfish by 20% around the tile center while preserving the background and aspect ratio; application and installer icons retain their original proportions.
 
+## Completion notifications and badge
+
+The product window can show a native notification when a Session finishes or waits (specs/client/0009). The preload exposes `squidDesktop.notifications` with `show`, `setBadge`, and `onActivate`; the main process accepts them only from the product window's main frame, shows an Electron `Notification` whose text is the Session title and its state, and on click restores and focuses the window before telling the renderer which Session to open. `setBadge` maps to `app.setBadgeCount`, which macOS and Linux display and Windows ignores. Nothing leaves the machine.
+
 ## Key technical decisions
 
 `pnpm run render:brand-assets` generates every brand asset from the owner's mascot render `resources/brand/mascot-on-black.webp` and the Pixelify Sans Bold face: the transparent mascot `resources/brand/mascot.png`, the master `resources/icon.*`, the platform tiles `resources/icon-windows.*` and `resources/icon-macos.*` (the jellyfish on an Obsidian tile with a lime glow, as SVG and 1024×1024 PNG), the tray icon, the installer art, the welcome wordmark, the Web favicons and manifest icons, and `packages/client/ui-primitives/src/brand-artwork.ts`. Rerun it after changing the render or the palette. Electron-builder generates the multi-size ICO for the Windows application, installer, and uninstaller ([Windows icon requirements](https://learn.microsoft.com/en-us/windows/apps/design/iconography/app-icon-construction)). The installation pages use matching artwork in both themes; the uninstaller's welcome and finish pages share `installer/assets/uninstaller-sidebar.png`, converted to a 164×314 BMP during preparation.

@@ -31,7 +31,40 @@ export const DESKTOP_IPC = {
   windowFullscreen: 'squid-desktop:window-fullscreen',
   windowsAppearance: 'squid-desktop:windows-appearance',
   windowsMenu: 'squid-desktop:windows-menu',
+  notificationShow: 'squid-desktop:notification-show',
+  notificationActivate: 'squid-desktop:notification-activate',
+  badgeSet: 'squid-desktop:badge-set',
 } as const
+
+/** One local completion notification (specs/client/0009); text is the Session title and its state only. */
+export interface DesktopCompletionNotification {
+  readonly title: string
+  readonly body: string
+  /** Session opened when the user clicks the notification. */
+  readonly sessionId: string
+  /** Whether the system notification plays its sound. */
+  readonly sound: boolean
+}
+
+/** Native completion notifications and the app icon badge (specs/client/0009). */
+export interface DesktopNotificationsApi {
+  /**
+   * Show one system notification; nothing leaves the machine.
+   * @param notification - title, state text, the Session it opens and the sound choice.
+   */
+  show(notification: DesktopCompletionNotification): Promise<void>
+  /**
+   * Set the app icon badge.
+   * @param count - finished-unseen Sessions; 0 clears the badge.
+   */
+  setBadge(count: number): Promise<void>
+  /**
+   * Observe notification clicks after the main process focused the window.
+   * @param listener - receives the clicked notification's Session id.
+   * @returns disposer.
+   */
+  onActivate(listener: (sessionId: string) => void): () => void
+}
 
 /** Desktop release update state rendered by desktop-owned UI. */
 export type DesktopUpdatePreparationFailureKind = 'stop-failed' | 'tasks-changed' | 'tasks-unavailable'
@@ -79,6 +112,7 @@ export interface SquidDesktopProductApi {
    * @returns `name=value` fields separated by `; `, with no hostname, user name, or serial number.
    */
   deviceInfo(): Promise<string>
+  readonly notifications: DesktopNotificationsApi
   readonly updates: {
     status(): Promise<DesktopUpdatePresentation>
     open(): Promise<void>

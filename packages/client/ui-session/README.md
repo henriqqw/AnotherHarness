@@ -12,6 +12,8 @@ Use this package to expose Session catalog, retain information, and unified UI s
 
 Running status comes from Host list baselines or status events. Subagent catalog rows and retained subagent fallback rows do not establish running status; main view references still acknowledge completions.
 
+`uiSession.watchCompletions` turns the same live status into completion notifications: one per running → idle or running → waiting transition while the window is unfocused, coalesced within two seconds, plus the finished-unseen count for an app badge (specs/client/0009). A Session retained with the `splitView` source counts as on screen like the main view, so finishing there does not leave it unseen; only `mainView` decides the current binding.
+
 ## Table of Contents
 
 - [Model Experience](#model-experience)

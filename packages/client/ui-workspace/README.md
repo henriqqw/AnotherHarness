@@ -87,6 +87,10 @@ Once both Workspace and Session startup baselines are ready, an empty installati
 
 The first-use directory name and its stored title are fixed, so neither follows the reader's language: `workspaces.initializeDefault` carries no names, and one installation keeps one on-disk path and one stored title across language switches. A Workspace still carrying that automatic title is labeled with the localized default name wherever this package shows it — sidebar rows and their hover card, search result meta, the hero picker menu, and the rename and delete dialogs — through the controller's `workspaceDisplayTitle`. The rename dialog is seeded with the label on screen while the stored title decides whether confirming saves, so confirming the untouched prefill on such a Workspace pins that name and the row stops following the language; the duplicate-title check excludes the target by Workspace identity rather than by title.
 
+### Completion notifications
+
+Settings → General → Sessions holds **Notify when a Session finishes** and **Play a sound**; both are off by default and kept in browser storage (`squid.notifications.v1`). While the window is not focused, a Session that goes from running to idle or to waiting raises one system notification with its title and **Finished** or **Waiting for you**; transitions within two seconds share one notification such as "3 Sessions finished". Clicking it focuses the app and opens the Session. Desktop shows native notifications through the preload bridge and sets the app icon badge to the number of finished-unseen Sessions; Web uses the browser Notification API, asks for permission when the setting is turned on, and keeps the setting off after a denial. The Workspace menu's **Mute notifications for this workspace** silences one Workspace (browser-local `mutedWorkspaces`), and subagent child Sessions never notify. The first finished turn while the setting is off shows a one-time notice offering to turn it on. Nothing is sent off the machine.
+
 <a id="understand-the-implementation"></a>
 ## Understand the implementation
 

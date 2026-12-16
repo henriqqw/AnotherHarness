@@ -28,6 +28,11 @@ import type {
 // Type-only service merge for ctx.slots.
 import type {} from '@squidharness/squid-client-ui-renderer/client'
 import { renderSessionArea } from './session-provider.tsx'
+import { CompletionWatcher, type CompletionWatchOptions } from './completion-notifications.ts'
+
+export type {
+  CompletionLabels, CompletionNotification, CompletionState, CompletionTransition, CompletionWatchOptions,
+} from './completion-notifications.ts'
 
 /** Selector hook over the Session Controller list and current selection. */
 export type UseSessions = SnapshotSelectorHook<SessionListState>
@@ -182,6 +187,8 @@ declare module '@squidharness/squid-client-ui-slots' {
 declare module '@squidharness/squid-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     mainView: unknown
+    /** Second visible main seat of a split view (specs/client/0011); never the current binding. */
+    splitView: unknown
   }
 }
 
@@ -382,6 +389,16 @@ export class UiSession extends Service {
   }
 
   /**
+   * Watch Session status for completion notifications (specs/client/0009).
+   * @param options - caller policy, copy and presenter.
+   * @returns disposer that stops watching and drops pending transitions.
+   */
+  watchCompletions(options: CompletionWatchOptions): () => void {
+    const watcher = new CompletionWatcher(this.sessionStatus, options)
+    return () => { watcher.dispose() }
+  }
+
+  /**
    * Register one pending-interaction domain and return its publication function.
    * Domain teardown first removes its visible values, then delegates and awaits
    * every still-active owner request.
@@ -513,8 +530,10 @@ export class UiSession extends Service {
     this.publishStatus()
   }
 
+  /** Whether a Session is on screen: the main view or the split view's second seat. */
   private isMain(sessionId: SessionId): boolean {
-    return (this.sessions.list.getSnapshot().byId[sessionId]?.retainedBy.mainView ?? 0) > 0
+    const retainedBy = this.sessions.list.getSnapshot().byId[sessionId]?.retainedBy
+    return (retainedBy?.mainView ?? 0) > 0 || (retainedBy?.splitView ?? 0) > 0
   }
 
   private publishStatus(): void {

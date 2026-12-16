@@ -457,6 +457,26 @@ describe('workspace browser rows', () => {
     expect(screen.queryByRole('menu')).toBeNull()
   })
 
+  it('client/0009 AC-2 workspace row menu mutes and unmutes completion notifications', () => {
+    const setMuted = vi.fn()
+    const group: GroupNode = {
+      key: 'project', workspaceId: wid('project'), cwd: '/projects/project', createdAt: 0, label: 'Project',
+      sessionCount: 0, expanded: false, containsCurrent: false, sessions: [],
+    }
+    const { rerender } = render(<ProjectRowItem
+      group={group} onToggle={vi.fn()} onCreate={vi.fn()} actions={{ setMuted }} t={t}
+    />)
+    fireEvent.click(screen.getByRole('button', { name: '工作区“Project”的操作' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: '静音此工作区的通知' }))
+    expect(setMuted).toHaveBeenLastCalledWith(true)
+    rerender(<ProjectRowItem
+      group={group} onToggle={vi.fn()} onCreate={vi.fn()} actions={{ setMuted }} muted t={t}
+    />)
+    fireEvent.click(screen.getByRole('button', { name: '工作区“Project”的操作' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: '取消静音此工作区的通知' }))
+    expect(setMuted).toHaveBeenLastCalledWith(false)
+  })
+
   it('workspace hover card shows its details and copies the full directory path', async () => {
     vi.useFakeTimers()
     const writeText = vi.fn(async () => {})

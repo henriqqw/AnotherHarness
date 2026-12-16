@@ -36,6 +36,8 @@ type WorkspaceViewState = {
   workspaceColors?: Record<string, WorkspaceColor>
   /** Browser-local pinned Workspace ids; pinned Workspaces lead the list in this order. */
   pinnedWorkspaces?: string[]
+  /** Browser-local Workspace ids whose Sessions never raise a completion notification (specs/client/0009). */
+  mutedWorkspaces?: string[]
 }
 
 type SessionOrderSource = {
@@ -76,6 +78,7 @@ type WorkspaceViewActions = {
   setArchivedFilter: (draft: WorkspaceViewState, filter: ArchivedFilter) => void
   setWorkspaceColor: (draft: WorkspaceViewState, workspaceKey: string, color: WorkspaceColor | null) => void
   setWorkspacePinned: (draft: WorkspaceViewState, workspaceKey: string, pinned: boolean) => void
+  setWorkspaceMuted: (draft: WorkspaceViewState, workspaceKey: string, muted: boolean) => void
 }
 
 /** Copy read-only projections into the persisted mutable store representation. */
@@ -121,6 +124,7 @@ export function createWorkspaceViewStore(): EngineStoreHandle<WorkspaceViewState
           )
         }
         if (d.pinnedWorkspaces !== undefined) d.pinnedWorkspaces = d.pinnedWorkspaces.filter(key => retained.has(key))
+        if (d.mutedWorkspaces !== undefined) d.mutedWorkspaces = d.mutedWorkspaces.filter(key => retained.has(key))
         delete (d as WorkspaceViewState & { sessionUpdatedAtByAccount?: unknown }).sessionUpdatedAtByAccount
       },
       syncSessionOrders: (d, orders) => {
@@ -150,6 +154,10 @@ export function createWorkspaceViewStore(): EngineStoreHandle<WorkspaceViewState
       setWorkspacePinned: (d, workspaceKey: string, pinned: boolean) => {
         const rest = (d.pinnedWorkspaces ?? []).filter(key => key !== workspaceKey)
         d.pinnedWorkspaces = pinned ? [...rest, workspaceKey] : rest
+      },
+      setWorkspaceMuted: (d, workspaceKey: string, muted: boolean) => {
+        const rest = (d.mutedWorkspaces ?? []).filter(key => key !== workspaceKey)
+        d.mutedWorkspaces = muted ? [...rest, workspaceKey] : rest
       },
     },
   })

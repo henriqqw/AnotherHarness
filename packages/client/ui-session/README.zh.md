@@ -12,6 +12,8 @@ kind: "package-reference"
 
 运行状态来自 Host 列表基线或状态事件。Subagent 目录行和已保留子会话的 fallback 行不会建立运行状态；主视图引用仍会确认完成提醒。
 
+`uiSession.watchCompletions` 把同一实时状态转成完成通知：窗口不在前台时，每次 running → idle 或 running → waiting 转换对应一条通知，两秒内的转换合并，并提供应用角标所需的已完成未查看数量（specs/client/0009）。以 `splitView` 来源保留的 Session 与主视图一样算作在屏幕上，在那里完成不会留下未查看标记；只有 `mainView` 决定当前 binding。
+
 ## 目录
 
 - [模型体验](#model-experience)

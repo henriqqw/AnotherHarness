@@ -305,6 +305,8 @@ export type RowToast =
    * a report can be searched by it — and any other failure's own message.
    */
   | { kind: 'createFailed'; message: string }
+  /** One-time offer to turn on completion notifications after a first finished turn (specs/client/0009). */
+  | { kind: 'notificationsHint' }
 
 /** The notice on display; `seq` keys remounts so a repeated notice restarts its hold. */
 export type RowToastState = RowToast & { seq: number }
@@ -460,6 +462,8 @@ export interface RowToastInjected {
   showArchived: () => void
   /** Open the fork source without retrying the fork. */
   openForkSource: (sessionId: SessionId) => void
+  /** Turn completion notifications on from their one-time hint. */
+  enableNotifications: () => void
 }
 
 /** Props of the rename dialog entry in `shell.overlay`. */

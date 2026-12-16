@@ -220,13 +220,15 @@ function rowHalf(e: { clientY: number; currentTarget: HTMLElement }): 'before' |
  * @returns the row element.
  */
 export function ProjectRowItem({
-  group, containsCurrentDescendant = false, onToggle, onCreate, actions, drag, home, newShortcut, color, pinned = false, t,
+  group, containsCurrentDescendant = false, onToggle, onCreate, actions, drag, home, newShortcut, color, pinned = false, muted = false, t,
 }: {
   group: GroupNode
   /** Browser-local glyph accent (specs/workspace/0003). */
   color?: WorkspaceColor | undefined
   /** Browser-local pin: the Workspace leads the list. */
   pinned?: boolean
+  /** Browser-local completion-notification mute (specs/client/0009). */
+  muted?: boolean
   newShortcut?: ShortcutCatalogEntry | undefined
   containsCurrentDescendant?: boolean
   onToggle: () => void
@@ -237,6 +239,7 @@ export function ProjectRowItem({
     delete: () => void
     setColor?: ((color: WorkspaceColor | null) => void) | undefined
     setPinned?: ((pinned: boolean) => void) | undefined
+    setMuted?: ((muted: boolean) => void) | undefined
   } | undefined
   /** Present only for real Workspace rows in the grouped view. */
   drag?: WorkspaceRowDragProps | undefined
@@ -254,6 +257,9 @@ export function ProjectRowItem({
     ...actions?.setPinned === undefined ? [] : [{
       id: 'pin', label: pinned ? t('workspace.unpin') : t('workspace.pin'),
       icon: pinned ? <IconPinFillRegular /> : <IconPinOutlineRegular />,
+    }],
+    ...actions?.setMuted === undefined ? [] : [{
+      id: 'mute', label: muted ? t('workspace.unmute') : t('workspace.mute'),
     }],
     ...actions?.setColor === undefined ? [] : [{
       id: 'color',
@@ -317,6 +323,7 @@ export function ProjectRowItem({
               // Unknown ids leave before the dispatch: a future menu row must
               // not inherit the destructive branch as an else fallback.
               if (id === 'pin') { actions.setPinned?.(!pinned); return }
+              if (id === 'mute') { actions.setMuted?.(!muted); return }
               if (id.startsWith('color:')) {
                 const option = id.slice('color:'.length)
                 actions.setColor?.(WORKSPACE_COLORS.find(candidate => candidate === option) ?? null)

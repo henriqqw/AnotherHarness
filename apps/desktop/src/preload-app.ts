@@ -46,6 +46,17 @@ function createProductApi(): SquidDesktopProductApi {
         return () => { ipcRenderer.off(DESKTOP_IPC.shortcutsChanged, handle) }
       },
     },
+    notifications: {
+      show: notification => ipcRenderer.invoke(DESKTOP_IPC.notificationShow, notification) as Promise<void>,
+      setBadge: count => ipcRenderer.invoke(DESKTOP_IPC.badgeSet, count) as Promise<void>,
+      onActivate(listener) {
+        const handle = (_event: Electron.IpcRendererEvent, sessionId: unknown): void => {
+          if (typeof sessionId === 'string') listener(sessionId)
+        }
+        ipcRenderer.on(DESKTOP_IPC.notificationActivate, handle)
+        return () => { ipcRenderer.off(DESKTOP_IPC.notificationActivate, handle) }
+      },
+    },
     updates: {
       status: () => ipcRenderer.invoke(DESKTOP_IPC.updatesStatus) as Promise<DesktopUpdatePresentation>,
       open: () => ipcRenderer.invoke(DESKTOP_IPC.updatesOpen) as Promise<void>,

@@ -28,6 +28,8 @@ import { RenameSessionMenuItem, SessionRenameDialog } from '../src/client/sessio
 import { RowActionToast } from '../src/client/session-actions/RowActionToast.tsx'
 import { CommandPalette } from '../src/client/palette/CommandPalette.tsx'
 import { WorkspacePicker } from '../src/client/WorkspacePicker.tsx'
+import { NotificationSettingsRow, type NotificationSettingsRowInjected } from '../src/client/NotificationSettingsRow.tsx'
+import type { CompletionWatchOptions } from '@squidharness/squid-client-ui-session/client'
 import { FLAT_SESSION_ORDER_KEY } from '../src/client/stores.ts'
 import { UNGROUPED_KEY } from '../src/client/tree.ts'
 import { apply as hostApply } from '../src/index.ts'
@@ -219,6 +221,42 @@ describe('ui-workspace apply', () => {
     })
     face.dismissToast()
     expect(face.hooks.toast.getSnapshot()).toBeNull()
+  })
+
+  it('client/0009 registers the notification rows, the one-time hint and the watcher wiring', async () => {
+    const b = await bench()
+    onTestFinished(() => b.ctx.fiber.dispose())
+    let options: CompletionWatchOptions | undefined
+    b.ctx.provide('uiSession', { watchCompletions: (next: CompletionWatchOptions) => { options = next; return () => {} } } as never)
+    b.slots.register({ name: 'root', children: {
+      'shell.overlay': { kind: 'list', scope: 'root' },
+      'settings.general.item': { kind: 'list', scope: 'root' },
+    } } as never, () => null)
+    await b.ctx.plugin({ inject: [...inject], apply }).await()
+    const row = b.slots.entries('settings.general.item').find(candidate => candidate.options.id === 'completion-notifications')
+    expect(row?.component).toBe(NotificationSettingsRow)
+    expect(row?.slotOptions).toMatchObject({ section: 'sessions' })
+    expect(row?.locale).toBe('workspace')
+    const search = row?.slotOptions?.search as () => readonly { label: string }[]
+    expect(search().map(item => item.label)).toEqual(['会话完成时通知', '播放提示音'])
+    const face = faceOf(row!) as NotificationSettingsRowInjected
+    // No browser Notification API in this lane: turning on is refused and stays off.
+    expect(await face.setNotificationsEnabled(true)).toBe(false)
+    expect(await face.setNotificationsEnabled(false)).toBe(false)
+    face.setNotificationSound(true)
+    expect(face.hooks.notificationSettings.getSnapshot()).toMatchObject({ enabled: false, sound: true })
+
+    await vi.waitFor(() => { expect(options).toBeDefined() })
+    expect(options!.windowFocused()).toBe(false)
+    expect(options!.silenced(sid('missing'))).toBe(false)
+    options!.observed?.({ sessionId: sid('s'), state: 'finished' })
+    const toast = faceOf(entry(b.slots, 'shell.overlay', 'workspace.row-toast')) as RowToastInjected
+    expect(toast.hooks.toast.getSnapshot()).toMatchObject({ kind: 'notificationsHint' })
+    toast.enableNotifications()
+    await settled()
+    expect(face.hooks.notificationSettings.getSnapshot().enabled).toBe(false)
+    options!.activate(sid('target'))
+    expect(b.retain).toHaveBeenCalledWith('target', expect.anything())
   })
 
   it('registers browser and pickers for declarations arriving before or after apply', async () => {

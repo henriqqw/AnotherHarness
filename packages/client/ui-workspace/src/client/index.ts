@@ -57,6 +57,10 @@ import { RowActionToast } from './session-actions/RowActionToast.tsx'
 import { WorkspacePicker } from './WorkspacePicker.tsx'
 import { SessionTabBar } from './tabs/SessionTabBar.tsx'
 import { CommandPalette } from './palette/CommandPalette.tsx'
+import { NotificationSettingsRow, type NotificationSettingsRowInjected } from './NotificationSettingsRow.tsx'
+import {
+  createNotificationSettings, installCompletionNotifications, notificationEnvironment, requestNotificationPermission,
+} from './notifications.ts'
 import { fileAddressFor } from '@squidharness/squid-util-workspace-path'
 import { writeClipboard } from '@squidharness/squid-client-ui-primitives'
 import { en, zh, type WorkspaceKey } from './locales.ts'
@@ -277,7 +281,43 @@ export function apply(ctx: Context): void {
     settleSessionRename: shortcutControls.closeRename,
     renameSession,
   })
+  // Completion notifications (specs/client/0009): off by default, local only.
+  const notificationSettings = createNotificationSettings()
+  const notificationEnv = notificationEnvironment(globalThis)
+  const setNotificationsEnabled = async (enabled: boolean): Promise<boolean> => {
+    const accepted = enabled && await requestNotificationPermission(notificationEnv)
+    notificationSettings.set({ ...notificationSettings.getSnapshot(), enabled: accepted })
+    return accepted
+  }
+  const tNotifications = ctx.locale.bind(NS)
+  installCompletionNotifications(ctx, {
+    sessions,
+    workspaces,
+    settings: notificationSettings,
+    environment: notificationEnv,
+    muted: () => viewInstance.getSnapshot().mutedWorkspaces ?? [],
+    open: (sessionId) => { uiWorkspace.openSession(sessionId) },
+    hint: () => { notify({ kind: 'notificationsHint' }) },
+    t: tNotifications,
+  })
+  ctx.slots.inject('settings.general.item', () => ctx.slots.register({
+    name: 'settings.general.item',
+    id: 'completion-notifications',
+    order: 20,
+    section: 'sessions',
+    locale: NS,
+    search: () => [
+      { anchor: 'completion-notifications', label: tNotifications('notifications.enabled') },
+      { anchor: 'completion-notifications', label: tNotifications('notifications.sound') },
+    ],
+    inject: (): NotificationSettingsRowInjected => ({
+      hooks: { notificationSettings },
+      setNotificationsEnabled,
+      setNotificationSound: (sound) => { notificationSettings.set({ ...notificationSettings.getSnapshot(), sound }) },
+    }),
+  }, NotificationSettingsRow))
   const rowToastInjected = (): RowToastInjected => ({
+    enableNotifications: () => { void setNotificationsEnabled(true) },
     hooks: { toast: rowToast },
     dismissToast: () => { rowToast.set(null) },
     undoArchive: unarchiveSession,
