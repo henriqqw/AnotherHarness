@@ -27,6 +27,11 @@
   background: var(--dsw-static-blue-600);
 }
 
+/* Letters come from the attribute, so a row or card that holds the glyph gains no text. */
+.monogram::before {
+  content: attr(data-letters);
+}
+
 .monogram[data-tone='1'] { background: var(--dsw-static-azure-800); }
 .monogram[data-tone='2'] { background: var(--dsw-static-red-600); }
 .monogram[data-tone='3'] { background: var(--dsw-static-green-900); }

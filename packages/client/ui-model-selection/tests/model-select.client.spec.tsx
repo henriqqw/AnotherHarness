@@ -934,3 +934,38 @@ it.each([en, zh])('AC-14 lists the localized Combos group first with each combo 
   expect(combos.compareDocumentPosition(official) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   expect(screen.getAllByRole('menuitemradio').map(row => row.textContent)).toEqual(['WorkPro → Flash', 'Flash'])
 })
+
+describe('ModelSelect Manage models (client/0004 AC-5)', () => {
+  it('AC-5: offers Manage models… as the last root item, closes the menu, and opens Models', () => {
+    const manageModels = vi.fn()
+    render(<ModelSelect
+      locked={false}
+      available
+      directory={createSnapshotStore<ModelDirectoryState>(state())}
+      load={vi.fn()}
+      select={vi.fn()}
+      manageModels={manageModels}
+      t={t}
+    />)
+    fireEvent.click(screen.getByRole('button', { name: /选择模型/ }))
+    const items = screen.getAllByRole('menuitem')
+    expect(items.at(-1)?.textContent).toBe('管理模型…')
+    fireEvent.click(items.at(-1)!)
+    expect(manageModels).toHaveBeenCalledOnce()
+    expect(screen.queryByRole('menuitem')).toBeNull()
+  })
+
+  it('AC-5: leaves the entry out when no Settings shell is mounted', () => {
+    render(<ModelSelect
+      locked={false}
+      available
+      directory={createSnapshotStore<ModelDirectoryState>(state())}
+      load={vi.fn()}
+      select={vi.fn()}
+      t={t}
+    />)
+    fireEvent.click(screen.getByRole('button', { name: /选择模型/ }))
+    expect(screen.queryByRole('menuitem', { name: '管理模型…' })).toBeNull()
+    expect(en['menu.manage']).toBe('Manage models…')
+  })
+})

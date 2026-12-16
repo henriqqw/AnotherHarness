@@ -437,6 +437,7 @@ export const CLIENT_SLOT_API: readonly ClientSlotEntry[] = [
     declaredBy: 'an entry in \'conversation.chat.node\' (client-ui-chat), so it exists while that entry is mounted',
     occupants: [
       'client-ui-llm-limits ResumeAction',
+      'client-ui-settings-models OpenProviderAction id \'open-provider-settings\'',
     ],
     replaceRisk: 'none',
     example: 'return {\n  inject: [\'slots\'],\n  apply(ctx) {\n    ctx.slots.inject(\'conversation.chat.turn-error-actions\', () => ctx.slots.register(\n      { name: \'conversation.chat.turn-error-actions\', id: \'my-entry\', order: 100, label: \'My entry\' },\n      () => React.createElement(\'div\', null, \'hello\'),\n    ))\n  },\n}',
@@ -2645,8 +2646,8 @@ export const CLIENT_SLOT_API: readonly ClientSlotEntry[] = [
     key: 'settings.models.footer',
     kind: 'list',
     scope: 'root',
-    summary: 'Ordered extension area after the provider rows and the add controls.',
-    doc: 'Ordered extension area after the provider rows and the add controls.\nWithout a registrant the area renders nothing.',
+    summary: 'Ordered extension area after the providers, such as the "Fallback for other models" card.',
+    doc: 'Ordered extension area after the providers, such as the "Fallback for\nother models" card. Without a registrant the area renders nothing.',
     registerOptions: [
       {
         name: 'id',
@@ -2668,9 +2669,11 @@ export const CLIENT_SLOT_API: readonly ClientSlotEntry[] = [
       },
     ],
     ownerProps: [
-      '/** Owner share of the footer area (the section supplies nothing). */\nexport interface ModelsFooterOwnerProps {\n  /** Marker field: footer owner props are intentionally empty. */\n  children?: never\n}',
+      '/** Owner share of the Models areas above and below the providers. */\nexport interface ModelsFooterOwnerProps {\n  /**\n   * The dot each provider route shows, for every route the user checked this\n   * session; a route absent here has not been checked.\n   */\n  health: Readonly<Record<string, ProviderHealthDot>>\n  /** Show the Settings "Saved" confirmation after an instant write; absent outside Settings. */\n  saved?: (() => void) | undefined\n  /**\n   * Report whether an area holds unsaved edits, so Settings marks the page and\n   * asks before leaving it; absent outside Settings.\n   * @param unsaved - whether the area\'s form differs from the stored values.\n   */\n  setUnsaved?: ((unsaved: boolean) => void) | undefined\n}',
     ],
-    ownerPropsReferences: [],
+    ownerPropsReferences: [
+      'ProviderHealthDot',
+    ],
     standardProps: [
       'useResource: UseResource',
       'useWorkspaces: SnapshotSelectorHook<WorkspaceSnapshot>',
@@ -2686,11 +2689,11 @@ export const CLIENT_SLOT_API: readonly ClientSlotEntry[] = [
     declaredBy: 'an entry in \'settings.section\' (client-ui-settings-models), so it exists while that entry is mounted',
     occupants: [
       'client-ui-llm-limits ModeCard',
-      'client-ui-llm-limits ChainEditor',
+      'client-ui-llm-limits FallbackCard',
     ],
     replaceRisk: 'none',
     example: 'return {\n  inject: [\'slots\'],\n  apply(ctx) {\n    ctx.slots.inject(\'settings.models.footer\', () => ctx.slots.register(\n      { name: \'settings.models.footer\', id: \'my-entry\', order: 100, label: \'My entry\' },\n      () => React.createElement(\'div\', null, \'hello\'),\n    ))\n  },\n}',
-    source: 'packages/client/ui-settings-models/src/client/slot-contract.ts:40',
+    source: 'packages/client/ui-settings-models/src/client/slot-contract.ts:47',
   },
   {
     key: 'settings.models.provider-card',
@@ -2728,7 +2731,7 @@ export const CLIENT_SLOT_API: readonly ClientSlotEntry[] = [
     occupants: [],
     replaceRisk: 'none',
     example: 'return {\n  inject: [\'slots\'],\n  apply(ctx) {\n    ctx.slots.inject(\'settings.models.provider-card\', () => ctx.slots.register(\n      { name: \'settings.models.provider-card\', key: \'<one key the owner dispatches>\' },\n      () => React.createElement(\'div\', null, \'hello\'),\n    ))\n  },\n}',
-    source: 'packages/client/ui-settings-models/src/client/slot-contract.ts:33',
+    source: 'packages/client/ui-settings-models/src/client/slot-contract.ts:34',
   },
   {
     key: 'settings.models.sign-in',
@@ -2757,7 +2760,59 @@ export const CLIENT_SLOT_API: readonly ClientSlotEntry[] = [
     ],
     replaceRisk: 'shadows-shipped-ui',
     example: 'return {\n  inject: [\'slots\'],\n  apply(ctx) {\n    ctx.slots.inject(\'settings.models.sign-in\', () => ctx.slots.register(\n      { name: \'settings.models.sign-in\' },\n      () => React.createElement(\'div\', null, \'hello\'),\n    ))\n  },\n}',
-    source: 'packages/client/ui-settings-models/src/client/slot-contract.ts:35',
+    source: 'packages/client/ui-settings-models/src/client/slot-contract.ts:36',
+  },
+  {
+    key: 'settings.models.top',
+    kind: 'list',
+    scope: 'root',
+    summary: 'Ordered extension area above the providers, such as the Combos section.',
+    doc: 'Ordered extension area above the providers, such as the Combos section.\nIt takes the footer\'s owner props. Without a registrant the area\nrenders nothing.',
+    registerOptions: [
+      {
+        name: 'id',
+        requirement: 'required',
+        type: 'string',
+        doc: 'Your cell key. Use an id of your own: a fresh id is added beside the shipped entries, while reusing a shipped id puts you in THAT cell and replaces it. Owners that filter by id address you by it.',
+      },
+      {
+        name: 'order',
+        requirement: 'optional',
+        type: 'number',
+        doc: 'Position among the entries, ascending (default 0).',
+      },
+      {
+        name: 'label',
+        requirement: 'optional',
+        type: 'string | (() => string)',
+        doc: 'Display text where the owner projects one (nav rows, tabs). A thunk is re-read on every projection, so localized text follows the active locale without re-registering.',
+      },
+    ],
+    ownerProps: [
+      '/** Owner share of the Models areas above and below the providers. */\nexport interface ModelsFooterOwnerProps {\n  /**\n   * The dot each provider route shows, for every route the user checked this\n   * session; a route absent here has not been checked.\n   */\n  health: Readonly<Record<string, ProviderHealthDot>>\n  /** Show the Settings "Saved" confirmation after an instant write; absent outside Settings. */\n  saved?: (() => void) | undefined\n  /**\n   * Report whether an area holds unsaved edits, so Settings marks the page and\n   * asks before leaving it; absent outside Settings.\n   * @param unsaved - whether the area\'s form differs from the stored values.\n   */\n  setUnsaved?: ((unsaved: boolean) => void) | undefined\n}',
+    ],
+    ownerPropsReferences: [
+      'ProviderHealthDot',
+    ],
+    standardProps: [
+      'useResource: UseResource',
+      'useWorkspaces: SnapshotSelectorHook<WorkspaceSnapshot>',
+      'usePanelInfo: UsePanelInfo',
+      'useSessions: UseSessions',
+      'useSessionStatus: UseSessionStatus',
+      'useSessionRetainInfo: UseSessionRetainInfo',
+      'useWorkspaces: SnapshotSelectorHook<WorkspaceSnapshot>',
+    ],
+    keyDomain: '',
+    hookContext: '',
+    slotInject: '',
+    declaredBy: 'an entry in \'settings.section\' (client-ui-settings-models), so it exists while that entry is mounted',
+    occupants: [
+      'client-ui-llm-limits CombosSection',
+    ],
+    replaceRisk: 'none',
+    example: 'return {\n  inject: [\'slots\'],\n  apply(ctx) {\n    ctx.slots.inject(\'settings.models.top\', () => ctx.slots.register(\n      { name: \'settings.models.top\', id: \'my-entry\', order: 100, label: \'My entry\' },\n      () => React.createElement(\'div\', null, \'hello\'),\n    ))\n  },\n}',
+    source: 'packages/client/ui-settings-models/src/client/slot-contract.ts:42',
   },
   {
     key: 'settings.onboarding',

@@ -31,7 +31,8 @@
         "@squidharness/squid-api-session-controller",
         "@squidharness/squid-client-locale",
         "@squidharness/squid-client-ui-commands",
-        "@squidharness/squid-api-remotes"
+        "@squidharness/squid-api-remotes",
+        "@squidharness/squid-client-ui-settings"
       ],
       "platform": "web"
     },
@@ -54,6 +55,7 @@
     "@squidharness/squid-client-ui-conversation": "workspace:*",
     "@squidharness/squid-client-ui-input-trigger": "workspace:*",
     "@squidharness/squid-client-ui-primitives": "workspace:*",
+    "@squidharness/squid-client-ui-settings": "workspace:*",
     "@squidharness/squid-client-ui-slots": "workspace:*",
     "@squidharness/squid-typert-protocol": "workspace:*",
     "@types/react": "~18.3.1",

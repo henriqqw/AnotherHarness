@@ -183,8 +183,7 @@ export function ProviderGlyph({ provider, baseURL, icon, size = 24 }: ProviderGl
       aria-hidden
       data-provider-glyph="monogram"
       data-tone={tone}
-    >
-      {letters}
-    </span>
+      data-letters={letters}
+    />
   )
 }

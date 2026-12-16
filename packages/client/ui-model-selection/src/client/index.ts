@@ -19,6 +19,7 @@ import type { CommandUiContract, SelectOption } from '@squidharness/squid-client
 import type {} from '@squidharness/squid-client-ui-conversation/client'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
 import type {} from '@squidharness/squid-client-locale/client'
+import type {} from '@squidharness/squid-client-ui-settings/client'
 import type {} from '@squidharness/squid-client-ui-renderer/client'
 import type {} from '@squidharness/squid-client-ui-session/client'
 import type { TranslateNS } from '@squidharness/squid-client-ui-slots'
@@ -186,6 +187,9 @@ export function apply(ctx: ClientContext): void {
           select: (selection: ModelSelection) => available
             ? directory.select(selection)
             : Promise.resolve(undefined),
+          manageModels: scope.get('settingsNavigation') === undefined
+            ? undefined
+            : () => { scope.get('settingsNavigation')?.open({ section: 'models' }) },
         }
       },
     }, ModelSelect))

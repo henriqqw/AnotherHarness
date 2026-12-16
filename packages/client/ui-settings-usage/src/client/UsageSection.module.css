@@ -184,25 +184,6 @@
   gap: 6px;
 }
 
-/* A monogram drawn from the attribute, so the row's name carries no extra text. */
-.glyph {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: var(--dsw-radius-xs);
-  background: var(--dsw-alias-fill-tsp-secondary);
-  color: var(--dsw-alias-label-secondary);
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.glyph::before {
-  content: attr(data-monogram);
-}
-
 .modelLink {
   border: 0;
   padding: 0;

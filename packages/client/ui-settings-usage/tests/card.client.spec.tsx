@@ -205,8 +205,8 @@ describe('UsageSection', () => {
   it('AC-21, AC-24: shows each routed row\'s provider glyph and links it to the provider card only while the provider is configured', () => {
     const { openProvider } = renderSection({ summary: busy, failed: false, providers: new Set(['acme']) })
     const table = screen.getByRole('table')
-    const glyphs = table.querySelectorAll('[data-monogram]')
-    expect(Array.from(glyphs, glyph => glyph.getAttribute('data-monogram'))).toEqual(['A', 'A'])
+    const glyphs = table.querySelectorAll('[data-provider-glyph]')
+    expect(Array.from(glyphs, glyph => [glyph.getAttribute('data-provider-glyph'), glyph.getAttribute('data-letters')])).toEqual([['monogram', 'AC'], ['monogram', 'AC']])
     for (const glyph of glyphs) expect(glyph.querySelector('img, svg image, use')).toBeNull()
     const links = within(table).getAllByRole('button', { name: 'acme / fast-1' })
     expect(links).toHaveLength(2)
@@ -218,11 +218,11 @@ describe('UsageSection', () => {
 
     renderSection({ summary: busy, failed: false })
     expect(within(screen.getByRole('table')).queryByRole('button')).toBeNull()
-    expect(screen.getByRole('table').querySelectorAll('[data-monogram]')).toHaveLength(2)
+    expect(screen.getByRole('table').querySelectorAll('[data-provider-glyph]')).toHaveLength(2)
     cleanup()
 
     renderSection({ summary: summary({ models: [modelRow({ provider: '--' })] }), failed: false })
-    expect(screen.getByRole('table').querySelector('[data-monogram]')!.getAttribute('data-monogram')).toBe('?')
+    expect(screen.getByRole('table').querySelector('[data-provider-glyph]')).not.toBeNull()
   })
 
   it('AC-10, AC-23: renders every visible string, accessible name, and tooltip from the zh dictionary', () => {

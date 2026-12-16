@@ -31,7 +31,8 @@ describe('ProviderGlyph (AC-16)', () => {
     cleanup()
     const second = render(<ProviderGlyph provider="acme-gateway" />).container
     expect(second.innerHTML).toBe(first)
-    expect(second.textContent).toBe('AG')
+    expect(second.querySelector('[data-provider-glyph="monogram"]')?.getAttribute('data-letters')).toBe('AG')
+    expect(second.textContent).toBe('')
     expect(providerMonogram('openai')).toEqual({ letters: 'OP', tone: providerMonogram('openai').tone })
     expect(providerMonogram('xai').letters).toBe('XA')
     expect(providerMonogram('openai').tone).toBeGreaterThanOrEqual(0)
@@ -48,7 +49,7 @@ describe('ProviderGlyph (AC-16)', () => {
     cleanup()
     const remote = render(<ProviderGlyph provider="acme-gateway" icon="https://acme.example/favicon.ico" />).container
     expect(remote.querySelector('img')).toBeNull()
-    expect(remote.textContent).toBe('AG')
+    expect(remote.querySelector('[data-provider-glyph="monogram"]')?.getAttribute('data-letters')).toBe('AG')
   })
 
   it('AC-16 sends no network request while rendering', () => {

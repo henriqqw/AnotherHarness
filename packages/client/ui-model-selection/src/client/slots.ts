@@ -23,4 +23,6 @@ export interface ModelSelectInjected {
    * @returns the Host outcome, or undefined when this Session cannot select a model.
    */
   select: (selection: ModelSelection) => Promise<RemoteResult<void> | undefined>
+  /** Open Settings on Models; absent while no Settings shell is mounted. */
+  manageModels?: (() => void) | undefined
 }

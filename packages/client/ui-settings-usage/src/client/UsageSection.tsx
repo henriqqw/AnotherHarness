@@ -2,7 +2,7 @@
 
 import { useEffect, useId, type CSSProperties, type ReactNode } from 'react'
 import {
-  Button, compactTokenCount, EmptyState, SegmentedControl, SettingsCard, SettingsPage, SettingsSection,
+  Button, compactTokenCount, EmptyState, ProviderGlyph, SegmentedControl, SettingsCard, SettingsPage, SettingsSection,
   tokenDigitGroups, tokensPerSecondText, Tooltip,
 } from '@squidharness/squid-client-ui-primitives'
 import type { InjectFace, PropsLocale, PropsRuntime, TranslateNS } from '@squidharness/squid-client-ui-slots'
@@ -216,17 +216,6 @@ function rowKey(row: UsageModelRow): string {
   return JSON.stringify([row.kind, row.provider ?? null, row.model ?? null])
 }
 
-/**
- * A provider's monogram: the first letter or digit of its route, drawn by CSS
- * so it adds no text to the row's name. It is bundled markup and loads nothing.
- * @param props.provider - the provider route.
- * @returns the glyph.
- */
-function ProviderMonogram({ provider }: { provider: string }) {
-  const letter = /[a-z0-9]/i.exec(provider)?.[0]?.toUpperCase() ?? '?'
-  return <span className={css.glyph} data-monogram={letter} aria-hidden="true" />
-}
-
 /** The model cell: the provider's glyph, then the route, linked to the provider's card while the provider is configured. */
 function ModelName({ t, row, linked, openProvider }: {
   t: T
@@ -239,7 +228,7 @@ function ModelName({ t, row, linked, openProvider }: {
   const name = `${provider} / ${row.model}`
   return (
     <span className={css.modelCell}>
-      <ProviderMonogram provider={provider} />
+      <ProviderGlyph provider={provider} size={18} />
       {linked
         ? (
           <Tooltip label={t('openProvider', { provider })} side="top">
