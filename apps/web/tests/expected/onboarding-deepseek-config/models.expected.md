@@ -1,12 +1,21 @@
 - dialog "设置":
   - navigation:
     - text: 设置
-    - button "通用设置"
-    - button "模型"
-    - button "内置插件"
-    - button "Agent 预设"
-    - button "技能"
-    - button "用量"
+    - searchbox "搜索设置"
+    - group "通用":
+      - text: 通用
+      - button "通用设置"
+    - group "AI":
+      - text: AI
+      - button "模型"
+      - button "Agent 预设"
+      - button "技能"
+    - group "扩展":
+      - text: 扩展
+      - button "内置插件"
+    - group "数据":
+      - text: 数据
+      - button "用量"
   - button "打开配置文件"
   - button "关闭"
   - heading "模型" [level=2]

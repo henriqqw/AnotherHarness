@@ -1,12 +1,21 @@
 - dialog "设置":
   - navigation:
     - text: 设置
-    - button "通用设置"
-    - button "模型"
-    - button "内置插件"
-    - button "Agent 预设"
-    - button "技能"
-    - button "用量"
+    - searchbox "搜索设置"
+    - group "通用":
+      - text: 通用
+      - button "通用设置"
+    - group "AI":
+      - text: AI
+      - button "模型"
+      - button "Agent 预设"
+      - button "技能"
+    - group "扩展":
+      - text: 扩展
+      - button "内置插件"
+    - group "数据":
+      - text: 数据
+      - button "用量"
   - button "打开配置文件"
   - button "关闭"
   - text: 权限 选择新会话的默认权限模式
@@ -35,6 +44,4 @@
   - button "排队发送"
   - text: 性能与用量 选择性能与用量信息展示的详细程度
   - button "详细"
-  - text: 在使用官方模型 API 时上传 Session Log 帮助改进 DeepSeek 模型与产品
-  - switch "在使用官方模型 API 时上传 Session Log"
   - text: 当前版本：{{version}}

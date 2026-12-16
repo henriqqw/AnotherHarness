@@ -32,7 +32,7 @@
         - text: Archive session Ctrl + Alt + A
       - listitem:
         - button "Edit shortcut for Open settings"
-        - text: Open settings Ctrl + Alt + ,
+        - text: Open settings Ctrl + ,
       - listitem:
         - button "Edit shortcut for Toggle right sidebar"
         - text: Toggle right sidebar Ctrl + Shift + B

@@ -1,5 +1,7 @@
 - text: {{cwd}}/keyboard-project
 - button "Reload"
+- button "New File"
+- button "New Folder"
 - button "Open in Finder"
 - button "More ways to open"
 - list:
