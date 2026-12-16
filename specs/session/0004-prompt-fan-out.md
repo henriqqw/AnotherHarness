@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | draft |
+| Status | approved (owner, 2026-12-16) |
 | Area | session |
 | Owner | henriqqw |
 | Created | 2026-12-15 |
@@ -37,9 +37,13 @@ To compare how different models handle the same task, a user copies the prompt i
 
 - Uses `session.fork` and Session creation with a model override; a fan-out group id recorded in each Session's metadata event.
 
+Implemented contract (2026-12-16): each member is created (`session.create` in the source's Workspace) or forked (`session.fork` without `atSeq`, so the Host cuts at the latest completed turn), then `session.selectModel` installs its model, which the Host logs as `model/selection`, then the prompt goes through the ordinary `session.prompt`. The group record (`{ id, sourceId, prompt, createdAt, forked, members }`) is kept in browser storage under `squid.fanout.groups.v1` (the 20 latest groups) instead of a Session metadata event: no Session has a metadata event that carries client fields, and adding one would be a new persisted type and Host operation for data the model never sees. The compare view therefore finds its members after a reload in the same browser, not from another browser or device. No Host, Session-log or wire change.
+
 ## Design
 
 The fan-out is a client orchestration over existing Host operations; the group id lets the compare view find its members after a reload.
+
+The composer has no send menu, so the entry is a `⇶` control in the composer tool row ("Send to several models…") that opens the picker; it needs a plain, non-command draft without attachments. Members are set up concurrently and independently and open as tabs in picker order. Every Session of a group, the source included, shows a `⇶ fan-out n/N · compare` strip under its composer that opens the compare view. The compare view keeps the members open while it shows and reads each member's fan-out turn from its loaded events: the turn whose user message is the prompt, its last text reply, the time from `turn/start` to `turn/end`, and input and output tokens summed over the turn's `assistant/message` usage. A member whose setup failed, or whose turn ended without completing, is marked failed with its reason.
 
 ## Risks and mitigations
 
@@ -59,7 +63,7 @@ Ships as the default after approval.
 
 | Criterion | Test | Verified |
 | --- | --- | --- |
-| AC-1 | `packages/client/ui-conversation/tests/fan-out.client.spec.tsx` | ☐ |
-| AC-2 | `packages/client/ui-conversation/tests/fan-out.client.spec.tsx` | ☐ |
-| AC-3 | `packages/client/ui-conversation/tests/fan-out.client.spec.tsx` | ☐ |
-| AC-4 | `packages/client/ui-conversation/tests/fan-out.client.spec.tsx` | ☐ |
+| AC-1 | `packages/client/ui-conversation/tests/fan-out.client.spec.tsx` (orchestration, `selectModel` call, picker) | ☑ |
+| AC-2 | `packages/client/ui-conversation/tests/fan-out.client.spec.tsx` (fork without boundary) | ☑ |
+| AC-3 | `packages/client/ui-conversation/tests/fan-out.client.spec.tsx` (result reading, compare view) | ☑ |
+| AC-4 | `packages/client/ui-conversation/tests/fan-out.client.spec.tsx` (isolated failures, failed turn, compare marking) | ☑ |
