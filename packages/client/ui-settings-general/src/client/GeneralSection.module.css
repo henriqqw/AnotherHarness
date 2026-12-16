@@ -1,5 +1,11 @@
-/* Feature-contributed rows own their chrome and separators; the section
- * strips the trailing separator wherever the column ends. */
+/* Feature-contributed rows own their chrome and separators; each section's
+ * card strips the trailing separator wherever its column ends. */
+
+/* The card keeps its material but lets the rows supply the vertical padding. */
+.rows.rows {
+  gap: 0;
+  padding: 0 16px;
+}
 
 .section {
   display: flex;

@@ -26,6 +26,9 @@ const COPY: Record<string, string> = {
   'fontSize.text.decrease': 'Decrease font size',
   'fontSize.terminal.increase': 'Increase terminal font size',
   'fontSize.terminal.decrease': 'Decrease terminal font size',
+  'fontSize.terminal.title': 'Terminal font size',
+  'fontSize.preview': 'Preview text',
+  'reset': 'Reset',
 }
 
 /** Empty global standard-kit hooks (the row reads neither). */
@@ -45,7 +48,7 @@ type AttentionSnapshot = Parameters<Parameters<FontSizeRowComponentProps['useSes
 const noAttention: AttentionSnapshot = new Map()
 const useSessionStatus: FontSizeRowComponentProps['useSessionStatus'] = selector => selector(noAttention)
 
-function mount(fontSize = 14, role: FontRole = 'text') {
+function mount(fontSize = 14, role: FontRole = 'text', saved?: () => void) {
   // Real store instance — the sanctioned zero-machinery path for tests.
   const store = createFontRowStore().create()
   store.actions.sync({ text: 14, code: 11, terminal: 13, [role]: fontSize }, { text: '', code: '', terminal: '' }, 0)
@@ -57,9 +60,10 @@ function mount(fontSize = 14, role: FontRole = 'text') {
     useWorkspaces: emptyWorkspaces(),
     useStore: bindSnapshotSelector(store),
     actions: store.actions,
-    t: (key: string) => COPY[key] ?? key,
+    t: (key: string, params?: Record<string, unknown>) => (key === 'reset.label' ? `Reset ${String(params?.row)}` : COPY[key] ?? key),
     role,
     setFontSize,
+    ...saved === undefined ? {} : { saved },
   }
   render(<FontSizeRow {...props} />)
   return { store, setFontSize }
@@ -114,5 +118,37 @@ describe('FontSizeRow', () => {
     expect(arrow('Increase terminal font size').disabled).toBe(true)
     fireEvent.click(arrow('Decrease terminal font size'))
     expect(b.setFontSize).toHaveBeenCalledWith(19)
+  })
+
+  it('AC-18 previews conversation text at the chosen size, live', () => {
+    const b = mount(14)
+    const preview = screen.getByText('Preview text')
+    expect(preview.style.fontSize).toBe('14px')
+    act(() => { b.store.actions.sync({ text: 18, code: 11, terminal: 13 }, { text: '', code: '', terminal: '' }, 1) })
+    expect(screen.getByText('Preview text').style.fontSize).toBe('18px')
+    cleanup()
+    mount(13, 'terminal')
+    expect(screen.queryByText('Preview text')).toBeNull()
+  })
+
+  it('AC-18 shows Reset only off the role default, and Reset writes the default', () => {
+    const saved = vi.fn()
+    const b = mount(17, 'text', saved)
+    fireEvent.click(screen.getByRole('button', { name: 'Reset Font size' }))
+    expect(b.setFontSize).toHaveBeenCalledWith(14)
+    expect(saved).toHaveBeenCalledOnce()
+    act(() => { b.store.actions.sync({ text: 14, code: 11, terminal: 13 }, { text: '', code: '', terminal: '' }, 1) })
+    expect(screen.queryByRole('button', { name: 'Reset Font size' })).toBeNull()
+    cleanup()
+    const c = mount(15, 'terminal')
+    fireEvent.click(screen.getByRole('button', { name: 'Reset Terminal font size' }))
+    expect(c.setFontSize).toHaveBeenCalledWith(13)
+  })
+
+  it('AC-8 confirms each step with the Saved toast', () => {
+    const saved = vi.fn()
+    mount(14, 'text', saved)
+    fireEvent.click(arrow('Increase font size'))
+    expect(saved).toHaveBeenCalledTimes(1)
   })
 })

@@ -23,8 +23,8 @@ export interface PermissionRowInjected {
   }
   /** Load the descriptor when the row first renders. */
   load: () => Promise<void>
-  /** Persist one advertised preset. */
-  select: (preset: string) => Promise<void>
+  /** Persist one advertised preset; resolves whether the Host accepted it. */
+  select: (preset: string) => Promise<boolean>
 }
 
 /** Full component props. */
@@ -34,11 +34,16 @@ export type PermissionRowProps =
   & InjectFace<PermissionRowInjected>
 
 /**
- * Render the new-session Permission default selector.
+ * Render the new-session Permission default selector. An accepted change
+ * confirms with the shell's Saved toast.
  * @param props - composed slot props.
  * @returns the row, or null when the host does not expose permission settings.
  */
-export function PermissionRow({ load, select, usePermission, t }: PermissionRowProps) {
+export function PermissionRow({ load, select, usePermission, saved, t }: PermissionRowProps) {
+  // Instant apply: one write, then the shell's Saved confirmation once accepted.
+  const write = (preset: string): void => {
+    void select(preset).then((accepted) => { if (accepted) saved?.() })
+  }
   const state = usePermission(snapshot => snapshot)
   const [open, setOpen] = useState(false)
   const [confirmingFullAccess, setConfirmingFullAccess] = useState(false)
@@ -83,7 +88,7 @@ export function PermissionRow({ load, select, usePermission, t }: PermissionRowP
               setConfirmingFullAccess(true)
               return
             }
-            void select(id)
+            write(id)
           }}
           align="end"
           portal
@@ -120,7 +125,7 @@ export function PermissionRow({ load, select, usePermission, t }: PermissionRowP
         onConfirm={() => {
           setAcknowledged(false)
           setConfirmingFullAccess(false)
-          void select(FULL_ACCESS_PRESET)
+          write(FULL_ACCESS_PRESET)
         }}
       />
     </>

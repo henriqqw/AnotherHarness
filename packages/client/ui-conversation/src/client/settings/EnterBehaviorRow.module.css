@@ -22,13 +22,15 @@
   font-weight: 400;
   line-height: 22px;
   color: var(--dsw-alias-label-primary);
+  overflow-wrap: anywhere;
 }
 
 .desc {
-  font-size: 12px;
+  font-size: var(--dsw-settings-description-size);
   font-weight: 400;
-  line-height: 18px;
-  color: var(--dsw-alias-label-tertiary);
+  line-height: 20px;
+  color: var(--dsw-alias-settings-label-secondary);
+  overflow-wrap: anywhere;
 }
 
 .selector {

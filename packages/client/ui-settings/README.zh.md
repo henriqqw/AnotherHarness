@@ -43,7 +43,7 @@ kind: "package-reference"
 
 ### 注册页面
 
-`settings.section` 注册时指定导航分组 `group`（`general`、`ai`、`extensions` 或 `data`）；未知分组归入「扩展」。另有两个可选成员供外壳使用。`attention` 是一个可观察的布尔值，为真时导航项显示带标签的圆点；外壳实时读取它，页面无需重新注册即可显示或清除圆点。`search` 以 `{ anchor, label, keywords? }` 列出页面的行，也可以是 thunk，使标签跟随语言切换；外壳的搜索框匹配标签和关键词，不区分大小写和重音。行用 `data-settings-row="<anchor>"` 标记自身元素，搜索结果或深链接据此滚动到该行。`settings.general.item` 接受同样的 `search` 成员，供「通用」页使用。
+`settings.section` 注册时指定导航分组 `group`（`general`、`ai`、`extensions` 或 `data`）；未知分组归入「扩展」。另有两个可选成员供外壳使用。`attention` 是一个可观察的布尔值，为真时导航项显示带标签的圆点；外壳实时读取它，页面无需重新注册即可显示或清除圆点。`search` 以 `{ anchor, label, keywords? }` 列出页面的行，也可以是 thunk，使标签跟随语言切换；外壳的搜索框匹配标签和关键词，不区分大小写和重音。行用 `data-settings-row="<anchor>"` 标记自身元素，搜索结果或深链接据此滚动到该行。`settings.general.item` 接受同样的 `search` 成员，供「通用」页使用，另可指定所在分区 `section`：`appearance`、`sessions`、`language`、`shortcuts` 或 `about`。未指定分区的行显示在「会话」末尾。
 
 页面组件收到 `close`，以及两个可选的保存模型回调。即时写入落地后，`saved()` 显示「已保存」提示。`setUnsaved(true)` 告诉外壳多字段表单或凭据表单有未保存的修改：导航项显示圆点，离开页面前先询问。ui-primitives 中的 UnsavedChangesFooter 原语会替页面上报此状态。
 

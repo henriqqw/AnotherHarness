@@ -3,7 +3,7 @@ import type { GlobalStandardProps } from '@squidharness/squid-client-ui-slots'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { bindSnapshotSelector, RemoteError } from '@squidharness/squid-client-test-runtime'
-import type { GeneralSectionComponentProps } from '../src/client/GeneralSection.tsx'
+import type { GeneralRow, GeneralSectionComponentProps } from '../src/client/GeneralSection.tsx'
 import { GeneralSection } from '../src/client/GeneralSection.tsx'
 import { CloseLabel, HeaderContent, TriggerContent } from '../src/client/chrome.tsx'
 import type { TriggerContentProps } from '../src/client/chrome.tsx'
@@ -134,25 +134,61 @@ describe('chrome content', () => {
 })
 
 describe('GeneralSection', () => {
-  function mount(saved?: () => void) {
+  const ROWS: GeneralRow[] = [
+    { id: 'permission', section: 'sessions' },
+    { id: 'language', section: 'language' },
+    { id: 'appearance', section: 'appearance' },
+    { id: 'developer-tools', section: 'about' },
+    { id: 'shortcuts', section: 'shortcuts' },
+    { id: 'probe', section: undefined },
+    { id: 'composer-enter', section: 'sessions' },
+    { id: 'current-version', section: 'about' },
+  ]
+
+  function mount(saved?: () => void, rows: readonly GeneralRow[] = ROWS) {
     const renderSlot = vi.fn(
       ((key: string, _owner: unknown, opts?: { only?: string }) => <div data-testid={`slot-${opts?.only ?? key}`} />) as GeneralSectionComponentProps['renderSlot'],
     )
     const props: GeneralSectionComponentProps = {
-      ...kit, renderSlot, close: vi.fn(), useItems: select => select(['language', 'developer-tools']),
+      ...kit, t, renderSlot, close: vi.fn(), useItems: select => select(rows),
       ...saved === undefined ? {} : { saved },
     }
     const view = render(<GeneralSection {...props} />)
     return { view, renderSlot }
   }
 
+  it('AC-7 AC-18 lays out the General page in Appearance, Sessions, Language, Shortcuts, and About & advanced', () => {
+    const { view } = mount()
+    expect(screen.getByRole('heading', { level: 2, name: 'General' })).toBeTruthy()
+    expect(view.container.textContent).toContain(en['general.description'])
+    expect(screen.getAllByRole('heading', { level: 3 }).map(node => node.textContent))
+      .toEqual(['Appearance', 'Sessions', 'Language', 'Shortcuts', 'About & advanced'])
+    const sections = [...view.container.querySelectorAll('[data-general-section]')].map(node => [
+      node.getAttribute('data-general-section'),
+      [...node.querySelectorAll('[data-settings-row]')].map(row => row.getAttribute('data-settings-row')),
+    ])
+    expect(sections).toEqual([
+      ['appearance', ['appearance']],
+      ['sessions', ['permission', 'composer-enter', 'probe']],
+      ['language', ['language']],
+      ['shortcuts', ['shortcuts']],
+      ['about', ['developer-tools', 'current-version']],
+    ])
+  })
+
+  it('AC-18 renders a row with an unknown section at the end of Sessions and leaves out empty sections', () => {
+    // A dynamic package's untyped registration may name a section the page does not know.
+    const unknown = JSON.parse('{"id":"legacy","section":"elsewhere"}') as GeneralRow
+    const { view } = mount(undefined, [unknown, { id: 'language', section: 'language' }])
+    expect(screen.getAllByRole('heading', { level: 3 }).map(node => node.textContent)).toEqual(['Sessions', 'Language'])
+    expect(view.container.querySelector('[data-general-section="sessions"] [data-settings-row="legacy"]')).not.toBeNull()
+  })
+
   it('renders each row inside its search anchor and hands it the Saved confirmation', () => {
     const saved = vi.fn()
-    const { view, renderSlot } = mount(saved)
+    const { renderSlot } = mount(saved)
     expect(renderSlot).toHaveBeenCalledWith('settings.general.item', { saved }, { only: 'language' })
     expect(renderSlot).toHaveBeenCalledWith('settings.general.item', { saved }, { only: 'developer-tools' })
-    const anchors = [...view.container.querySelectorAll('[data-settings-row]')].map(node => node.getAttribute('data-settings-row'))
-    expect(anchors).toEqual(['language', 'developer-tools'])
     expect(screen.getByTestId('slot-language').parentElement?.getAttribute('data-settings-row')).toBe('language')
   })
 

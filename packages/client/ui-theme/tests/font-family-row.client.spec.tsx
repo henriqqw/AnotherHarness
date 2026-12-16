@@ -24,6 +24,7 @@ const COPY: Record<string, string> = {
   'fontFamily.code.title': 'Code font',
   'fontFamily.code.description': 'Used for code',
   'fontFamily.placeholder': 'Default',
+  'reset': 'Reset',
 }
 
 /** Empty global standard-kit hooks (the row reads neither). */
@@ -43,7 +44,7 @@ type AttentionSnapshot = Parameters<Parameters<FontFamilyRowComponentProps['useS
 const noAttention: AttentionSnapshot = new Map()
 const useSessionStatus: FontFamilyRowComponentProps['useSessionStatus'] = selector => selector(noAttention)
 
-function mount(kind: FontRole = 'code', code = '') {
+function mount(kind: FontRole = 'code', code = '', saved?: () => void) {
   const store = createFontRowStore().create()
   store.actions.sync({ text: 14, code: 11, terminal: 13 }, { text: '', code, terminal: '' }, 0)
   const setFontFamily = vi.fn()
@@ -54,9 +55,10 @@ function mount(kind: FontRole = 'code', code = '') {
     useWorkspaces: emptyWorkspaces(),
     useStore: bindSnapshotSelector(store),
     actions: store.actions,
-    t: (key: string) => COPY[key] ?? key,
+    t: (key: string, params?: Record<string, unknown>) => (key === 'reset.label' ? `Reset ${String(params?.row)}` : COPY[key] ?? key),
     role: kind,
     setFontFamily,
+    ...saved === undefined ? {} : { saved },
   }
   render(<FontFamilyRow {...props} />)
   return { store, setFontFamily, field: screen.getByRole<HTMLInputElement>('textbox', { name: 'Code font' }) }
@@ -112,5 +114,28 @@ describe('FontFamilyRow', () => {
     expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Code font' }).value).toBe('"Hack"')
     act(() => { b.store.actions.sync({ text: 14, code: 11, terminal: 13 }, { text: '', code: '"Stale"', terminal: '' }, 1) })
     expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Code font' }).value).toBe('"Hack"')
+  })
+
+  it('AC-18 shows Reset only for a custom list, and Reset restores the built-in stack', () => {
+    const saved = vi.fn()
+    const b = mount('code', '"Iosevka"', saved)
+    fireEvent.click(screen.getByRole('button', { name: 'Reset Code font' }))
+    expect(b.setFontFamily).toHaveBeenCalledWith('')
+    expect(saved).toHaveBeenCalledOnce()
+    act(() => { b.store.actions.sync({ text: 14, code: 11, terminal: 13 }, { text: '', code: '', terminal: '' }, 1) })
+    expect(screen.queryByRole('button', { name: 'Reset Code font' })).toBeNull()
+  })
+
+  it('AC-8 writes a changed list once with the Saved toast, and an unchanged list writes nothing', () => {
+    const saved = vi.fn()
+    const b = mount('code', '"Iosevka"', saved)
+    fireEvent.change(b.field, { target: { value: 'Iosevka' } })
+    fireEvent.blur(b.field)
+    expect(b.setFontFamily).not.toHaveBeenCalled()
+    expect(saved).not.toHaveBeenCalled()
+    fireEvent.change(b.field, { target: { value: 'Hack' } })
+    fireEvent.blur(b.field)
+    expect(b.setFontFamily).toHaveBeenCalledOnce()
+    expect(saved).toHaveBeenCalledOnce()
   })
 })

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { EmptyState, SettingsCard, SettingsPage, SettingsRow, SettingsSection } from '../src/index.ts'
+import { EmptyState, ResetButton, SettingsCard, SettingsPage, SettingsRow, SettingsSection } from '../src/index.ts'
 
 afterEach(cleanup)
 
@@ -102,5 +102,15 @@ describe('SettingsCard and SettingsRow', () => {
     expect(onReset).toHaveBeenCalledTimes(1)
     rerender(<SettingsRow label="Font size" control={<input aria-label="size" />} />)
     expect(screen.queryByRole('button', { name: 'Reset' })).toBeNull()
+  })
+
+  it('AC-18 names a Reset button after its row', () => {
+    const onReset = vi.fn()
+    render(<ResetButton label="Reset" ariaLabel="Reset Appearance" onReset={onReset} />)
+    const button = screen.getByRole('button', { name: 'Reset Appearance' })
+    expect(button.textContent).toBe('Reset')
+    expect(button.hasAttribute('data-settings-reset')).toBe(true)
+    fireEvent.click(button)
+    expect(onReset).toHaveBeenCalledTimes(1)
   })
 })

@@ -65,7 +65,7 @@ const runtime = {
   useWorkspaces: (() => { throw new Error('unused') }) as never,
 }
 
-function mount(controller: PermissionPresetSettingsController) {
+function mount(controller: PermissionPresetSettingsController, saved?: () => void) {
   return render(
     <PermissionRow
       {...runtime}
@@ -73,6 +73,7 @@ function mount(controller: PermissionPresetSettingsController) {
       select={preset => controller.select(preset)}
       usePermission={bindSnapshotSelector(controller.store)}
       t={t}
+      {...saved === undefined ? {} : { saved }}
     />,
   )
 }
@@ -174,5 +175,30 @@ describe('PermissionRow', () => {
     fireEvent.click(button)
     fireEvent.click(screen.getByRole('menuitem', { name: '工作区内修改' }))
     expect((await screen.findByRole('alert')).textContent).toBe('changed elsewhere')
+  })
+
+  it('AC-8 confirms an accepted default with one Saved and none for a refused write', async () => {
+    const saved = vi.fn()
+    const mutate = vi.fn()
+      .mockResolvedValueOnce({
+        ok: false as const,
+        error: new RemoteError('settings/conflict', 'changed elsewhere', { ns: 'permission', expected: 1, actual: 2 }),
+      })
+      .mockResolvedValueOnce(ok(view('workspace-write', 1)))
+    const controller = derivedController({
+      settings: {
+        describe: () => Promise.resolve(ok({ writable: true, hasDocument: false, namespaces: [view('read-only')] })),
+        mutate,
+      },
+    })
+    mount(controller, saved)
+    fireEvent.click(await screen.findByRole('button', { name: '仅可查看' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: '工作区内修改' }))
+    await screen.findByRole('alert')
+    expect(saved).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: '仅可查看' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: '工作区内修改' }))
+    await screen.findByRole('button', { name: '工作区内修改' })
+    await waitFor(() => { expect(saved).toHaveBeenCalledOnce() })
   })
 })

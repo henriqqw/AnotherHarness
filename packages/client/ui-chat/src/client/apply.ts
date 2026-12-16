@@ -154,6 +154,7 @@ export function apply(ctx: Context): void {
       name: 'settings.general.item',
       id: 'link-opening',
       order: 17,
+      section: 'sessions',
       locale: NS,
       inject: (): LinkOpeningRowInjected => ({
         hooks: { linkOpening, browserAvailable },
@@ -177,6 +178,7 @@ export function apply(ctx: Context): void {
     name: 'settings.general.item',
     id: 'performance-usage',
     order: 30,
+    section: 'sessions',
     locale: NS,
     inject: (): PerformanceUsageRowInjected => ({
       hooks: { performanceUsage },
@@ -188,9 +190,11 @@ export function apply(ctx: Context): void {
     name: 'settings.general.item',
     id: 'transcript-view',
     order: 12,
+    section: 'sessions',
     locale: NS,
     inject: (): TranscriptViewRowInjected => ({
       hooks: { transcriptView: transcriptView.mode, collapseTiming: transcriptView.collapseTiming },
+      transcriptDefault: transcriptView.defaultMode,
       setTranscriptView: (mode) => { transcriptView.setMode(mode) },
       setCollapseTiming: (timing) => { transcriptView.setCollapseTiming(timing) },
     }),

@@ -10,11 +10,13 @@
 .title {
   font-size: 14px;
   line-height: 20px;
+  overflow-wrap: anywhere;
 }
 
 .description {
   margin-top: 4px;
-  color: var(--dsw-alias-label-secondary);
-  font-size: 12px;
-  line-height: 18px;
+  color: var(--dsw-alias-settings-label-secondary);
+  font-size: var(--dsw-settings-description-size);
+  line-height: 20px;
+  overflow-wrap: anywhere;
 }
