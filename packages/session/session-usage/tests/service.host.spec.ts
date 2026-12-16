@@ -307,6 +307,33 @@ describe('UsageService ledgers', () => {
 })
 
 describe('UsageService requests', () => {
+  it('AC-21: answers the requested period, 84 days when absent, and memoizes each period apart', async () => {
+    const h = await harness()
+    const old = Math.floor((AS_OF - 100 * 24 * HOUR) / HOUR)
+    h.cached.set(headerOf('old').id, {
+      cut: 0,
+      route: null,
+      last: null,
+      openStep: null,
+      rows: {
+        a: {
+          hour: old, kind: 'chat',
+          requests: 1, unmeasured: 0, inputTokens: 3, outputTokens: 0, totalTokens: 3,
+          cacheReadTokens: 0, cacheWriteTokens: 0, reasoningTokens: 0, reasoningRequests: 0,
+          ttftMs: 0, ttftSteps: 0, decodeMs: 0, decodeTokens: 0,
+        },
+      },
+    })
+    listed(h, headerOf('old'))
+    const recent = await h.usage.summary(REQUEST, signal())
+    expect(recent.periodTotals.totalTokens).toBe(0)
+    expect(recent.models).toEqual([])
+    const all = await h.usage.summary({ ...REQUEST, period: 'all' }, signal())
+    expect(all.periodTotals.totalTokens).toBe(3)
+    expect(all.models).toHaveLength(1)
+    expect((await h.usage.summary({ ...REQUEST, period: '84d' }, signal())).models).toEqual([])
+  })
+
   it('rejects an unknown zone or an invalid instant with gateway/bad-request', async () => {
     const h = await harness()
     for (const request of [
@@ -314,6 +341,7 @@ describe('UsageService requests', () => {
       { timeZone: 'UTC', asOf: -1 },
       { timeZone: 'UTC', asOf: 1.5 },
       { timeZone: 42 as never, asOf: AS_OF },
+      { timeZone: 'UTC', asOf: AS_OF, period: '1y' as never },
     ]) {
       await expect(h.usage.summary(request, signal())).rejects.toMatchObject({ code: 'gateway/bad-request' })
     }

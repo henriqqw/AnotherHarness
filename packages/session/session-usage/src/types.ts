@@ -75,12 +75,17 @@ export interface UsageIndexState {
   failed: number
 }
 
+/** Window of the period totals and model rows: the last 7, 30, or 84 local days ending today, or every day. */
+export type UsagePeriod = '7d' | '30d' | '84d' | 'all'
+
 /** The `usage.summary` request. */
 export interface UsageSummaryRequest {
   /** IANA time zone that `Intl.DateTimeFormat` accepts; days are local to it. */
   timeZone: string
   /** The client's current epoch milliseconds; "today" is its local date. */
   asOf: number
+  /** Window of `periodTotals` and `models`; `'84d'` when absent. */
+  period?: UsagePeriod
 }
 
 /** Usage aggregated across every local Session. */
@@ -89,7 +94,9 @@ export interface UsageSummary {
   /** Monday 00:00 local through today. */
   week: UsageTotals
   allTime: UsageTotals
-  /** Ordered by total tokens, descending. */
+  /** Totals of the requested period. */
+  periodTotals: UsageTotals
+  /** Rows of the requested period, ordered by total tokens, descending. */
   models: UsageModelRow[]
   /** Consecutive local days ending today, oldest first. */
   heatmap: UsageHeatmapDay[]

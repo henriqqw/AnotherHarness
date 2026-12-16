@@ -1,9 +1,11 @@
 /**
  * The Usage settings section, browser half: local token totals, the daily
  * heatmap, streaks, and per-model efficiency read from the Host `usage`
- * Remote namespace. The plugin injects `remote.usage`, so it activates only
- * while the Host serves that namespace, and a composition without
- * `@squidharness/squid-session-usage` shows no Usage section.
+ * Remote namespace for a chosen period. The plugin injects `remote.usage`, so
+ * it activates only while the Host serves that namespace, and a composition
+ * without `@squidharness/squid-session-usage` shows no Usage section. Model
+ * rows link to their provider's card on the Models page through
+ * `settingsNavigation` while `llm.listProviders` lists the route.
  */
 
 import type { Context as ClientContext } from '@squidharness/cordis'
@@ -21,7 +23,9 @@ import { UsageController } from './usage-controller.ts'
 import { en, zh, type UsageSettingsLocaleKey } from './locales.ts'
 
 export type { UsageSectionProps } from './UsageSection.tsx'
-export type { UsageEfficiency, UsageSectionFace, UsageSectionState, UsageSource } from './usage-controller.ts'
+export type {
+  UsageEfficiency, UsageProviderRoute, UsageSectionFace, UsageSectionState, UsageSource,
+} from './usage-controller.ts'
 export type { UsageSettingsLocaleKey } from './locales.ts'
 
 declare module '@squidharness/squid-client-ui-slots' {
@@ -35,7 +39,7 @@ declare module '@squidharness/squid-client-ui-slots' {
 export const NS = 'settings.usage'
 
 /** Required services (cordis fiber inject). */
-export const inject = ['slots', 'locale', 'remote', 'remote.usage']
+export const inject = ['slots', 'locale', 'remote', 'remote.usage', 'remote.llm']
 
 /**
  * Register the Usage section after Agent presets and refetch on pushed invalidations.
@@ -46,12 +50,20 @@ export function apply(ctx: ClientContext): void {
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'ui-settings-usage: dictionaries')
   const controller = new UsageController({
     summary: request => ctx.remote.usage.summary(request),
+    providers: () => ctx.remote.llm.listProviders(),
     timeZone: () => Intl.DateTimeFormat().resolvedOptions().timeZone,
     now: () => Date.now(),
+  }, (provider) => {
+    // The Settings shell provides the service; without a shell there is no page to open.
+    ctx.get('settingsNavigation')?.open({ section: 'models', anchor: `provider:${provider}` })
   })
   ctx.effect(() => {
     const invalidate = (): void => { controller.invalidate() }
-    const disposers = [ctx.remote.$on('usage/updated', invalidate), ctx.on('connection/reset', invalidate)]
+    const disposers = [
+      ctx.remote.$on('usage/updated', invalidate),
+      ctx.remote.$on('llm/adapters-updated', invalidate),
+      ctx.on('connection/reset', invalidate),
+    ]
     return () => {
       controller.dispose()
       for (const dispose of disposers) dispose()
@@ -63,6 +75,10 @@ export function apply(ctx: ClientContext): void {
     id: 'usage',
     order: 30,
     label: () => t('nav'),
+    search: () => [
+      { anchor: 'activity', label: t('activity') },
+      { anchor: 'models', label: t('models') },
+    ],
     locale: NS,
     inject: () => controller.inject(),
   }, UsageSection))

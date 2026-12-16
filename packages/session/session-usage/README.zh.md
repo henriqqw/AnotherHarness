@@ -43,9 +43,9 @@ kind: "package-reference"
 
 ### 汇总
 
-`usage.summary({ timeZone, asOf })` 接收一个 IANA 时区和客户端当前的纪元毫秒数。它返回今日、本周（本地周一 00:00 至今日）和全部时间的合计；每种类型（`chat` 或 `compaction`）、提供方和模型各一行；`heatmapDays` 个本地日及其 0–4 级；活跃日的当前与最佳连续天数；以及索引覆盖情况（`sessions`、`pending`、`failed`）。Host 只返回计数器，客户端据此推导缓存命中率、输出速度和首 token 时间。
+`usage.summary({ timeZone, asOf, period })` 接收一个 IANA 时区、客户端当前的纪元毫秒数，以及可选的 `period`：`7d`、`30d`、`84d`（默认）或 `all`。它返回今日、本周（本地周一 00:00 至今日）和全部时间的合计；截至今日的最近 7、30 或 84 个本地日（或全部日期）的 `periodTotals`；该时段内每种类型（`chat` 或 `compaction`）、提供方和模型各一行；`heatmapDays` 个本地日及其 0–4 级；活跃日的当前与最佳连续天数；以及索引覆盖情况（`sessions`、`pending`、`failed`）。Host 只返回计数器，客户端据此推导缓存命中率、输出速度和首 token 时间。
 
-未知时区或无效时刻会以 `gateway/bad-request` 拒绝，被中止的调用以 `gateway/cancelled` 拒绝。在线会话的一轮或独立压缩改变其账本后、每个会话索引完成后以及删除会话后，Host 都会发出 `usage/updated`；客户端随之重新获取。
+未知时区、未知时段或无效时刻会以 `gateway/bad-request` 拒绝，被中止的调用以 `gateway/cancelled` 拒绝。在线会话的一轮或独立压缩改变其账本后、每个会话索引完成后以及删除会话后，Host 都会发出 `usage/updated`；客户端随之重新获取。
 
 ### 失败与恢复
 
@@ -69,7 +69,7 @@ kind: "package-reference"
 |---|---|
 | [`src/index.ts`](src/index.ts) | `UsageService`：单元注册、`usage.summary` 方法、后台索引和 `usage/updated` |
 | [`src/ledger.ts`](src/ledger.ts) | `usageLedger` 折叠：尝试结算与替换、路由、计时、压缩行 |
-| [`src/summary.ts`](src/summary.ts) | 本地日、周一起始的周、四分位热力图等级、连续天数和模型行 |
+| [`src/summary.ts`](src/summary.ts) | 本地日、周一起始的周、时段、四分位热力图等级、连续天数和模型行 |
 | [`src/types.ts`](src/types.ts) | 请求与汇总字段以及 `usage/updated` 事件 |
 
 ### 读取顺序
