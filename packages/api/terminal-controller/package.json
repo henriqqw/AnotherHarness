@@ -46,7 +46,8 @@
         "@anotherharness/ah-api-gateway/client"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",

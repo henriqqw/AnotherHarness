@@ -34,7 +34,8 @@
         "@anotherharness/ah-client-ui-conversation"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",

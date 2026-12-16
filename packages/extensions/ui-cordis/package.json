@@ -38,7 +38,8 @@
         "@anotherharness/ah-client-ui-sidebar"
       ],
       "platform": "web"
-    }
+    },
+    "category": "integrations"
   },
   "scripts": {
     "bundle": "tsdown",

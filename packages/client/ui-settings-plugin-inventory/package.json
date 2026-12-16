@@ -35,7 +35,8 @@
         "@anotherharness/ah-client-modules"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",

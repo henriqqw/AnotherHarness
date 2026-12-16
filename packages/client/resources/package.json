@@ -31,7 +31,8 @@
         "@anotherharness/ah-client-ui-renderer"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",

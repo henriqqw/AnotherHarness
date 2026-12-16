@@ -47,7 +47,8 @@
         "@anotherharness/ah-client-connection"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",

@@ -37,6 +37,9 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
+  "ah": {
+    "category": "agents"
+  },
   "files": [
     "lib/index.js",
     "lib/types/**/*.js",

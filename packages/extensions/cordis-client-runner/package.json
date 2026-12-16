@@ -34,7 +34,8 @@
         "@anotherharness/ah-client-ui-theme"
       ],
       "platform": "web"
-    }
+    },
+    "category": "integrations"
   },
   "scripts": {
     "bundle": "tsdown",

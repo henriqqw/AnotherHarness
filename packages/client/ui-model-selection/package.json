@@ -34,7 +34,8 @@
         "@anotherharness/ah-api-remotes"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",

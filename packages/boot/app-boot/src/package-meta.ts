@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'n
 import { dirname, extname, isAbsolute, join, relative, resolve, sep, win32 } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ModuleLoader } from '@anotherharness/cordis-plugin-loader'
-import type { LocalizedText, PluginLocalizedMeta } from '@anotherharness/ah-package-manifest'
+import type { LocalizedText, PluginCategory, PluginLocalizedMeta } from '@anotherharness/ah-package-manifest'
 import { barePackageName } from './profile-resolution/resolver.ts'
 import { realModuleFile } from './profile-resolution/legacy-links.ts'
 
@@ -18,6 +18,26 @@ const ICON_MEDIA_TYPES = new Map([
   ['.svg', 'image/svg+xml'], ['.png', 'image/png'], ['.jpg', 'image/jpeg'],
   ['.jpeg', 'image/jpeg'], ['.webp', 'image/webp'],
 ])
+
+/** Every category a package may declare under `ah.category`. */
+const PLUGIN_CATEGORIES: ReadonlySet<unknown> = new Set(Object.keys({
+  models: true, tools: true, context: true, sessions: true, agents: true, interface: true, integrations: true,
+} satisfies Record<PluginCategory, true>))
+
+function isPluginCategory(value: unknown): value is PluginCategory {
+  return PLUGIN_CATEGORIES.has(value)
+}
+
+/** Read a package-root manifest's `ah.category`, refusing anything outside the category list. */
+function categoryOf(manifestPath: string, manifest: Record<string, unknown>): PluginCategory | undefined {
+  if (manifest.ah === undefined) return undefined
+  const category = objectOf(manifest.ah, `${manifestPath}: ah`).category
+  if (category === undefined) return undefined
+  if (!isPluginCategory(category)) {
+    throw new Error(`${manifestPath}: ah.category must be one of ${[...PLUGIN_CATEGORIES].join(', ')}`)
+  }
+  return category
+}
 
 function iconOf(
   specifier: string, packageName: string, parentURL: string, manifestPath: string | undefined, value: unknown,
@@ -158,7 +178,8 @@ function localizedText(
 /**
  * Read plugin locale JSON display text and icon without evaluating JavaScript entries.
  * Only a package-root specifier reads its exported package.json: `name`/`description` fill missing
- * locale fields, and a declared `icon` takes priority over the `<specifier>/icon` resource.
+ * locale fields, `ah.category` supplies the Settings category, and a declared `icon` takes priority
+ * over the `<specifier>/icon` resource.
  * A subpath specifier never reads package.json; its icon comes only from `<specifier>/icon`.
  * Manifest icons remain inside their declaring directory; exported icons remain inside their
  * owning package after realpath resolution. Both accept SVG, PNG, JPEG, or WebP up to 256 KiB.
@@ -179,12 +200,15 @@ export function readPluginMeta(specifier: string, parentURL: string): PluginLoca
     const englishPath = optionalResourcePath(`${specifier}/locale/en.json`, parentURL)
     const dictionaries = englishPath === undefined ? new Map<string, DisplayFields>() : dictionariesOf(englishPath, specifier, parentURL)
     const manifestPath = packageName === specifier ? optionalResourcePath(`${specifier}/package.json`, parentURL) : undefined
-    const manifest = manifestPath === undefined ? undefined : readObject(manifestPath)
+    const manifestFile = manifestPath === undefined ? undefined : { path: manifestPath, fields: readObject(manifestPath) }
+    const manifest = manifestFile?.fields
     const title = localizedText('title', dictionaries, fallbackText(manifest?.name), specifier)
     const description = localizedText('description', dictionaries, fallbackText(manifest?.description), '')
+    const category = manifestFile === undefined ? undefined : categoryOf(manifestFile.path, manifestFile.fields)
     const text = {
       ...title === undefined ? {} : { title },
       ...description === undefined ? {} : { description },
+      ...category === undefined ? {} : { category },
     }
     let icon: string | undefined
     try {

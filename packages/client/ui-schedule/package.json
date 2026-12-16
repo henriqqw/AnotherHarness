@@ -35,7 +35,8 @@
         "@anotherharness/ah-client-ui-primitives"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",

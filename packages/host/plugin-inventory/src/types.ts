@@ -22,7 +22,11 @@ export interface PluginInventoryEntry {
   readonly meta?: PluginLocalizedMeta
   /** Effective Loader enablement, including disabled ancestor groups. */
   readonly enabled: boolean
+  /** The entry's own `!!js` disabled expression, when it carries one. */
+  readonly condition?: string
   readonly fiberPhase: PluginFiberPhase
+  /** Why the root Fiber failed to load, present only while `fiberPhase` is `'failed'`. */
+  readonly loadError?: string
 }
 
 /** Effective enablement of one preset composition row. */
@@ -46,6 +50,8 @@ export interface AgentPresetPluginRow {
   readonly condition?: string
   /** Root-fiber phase when the composition is live; null otherwise. */
   readonly fiberPhase: PluginFiberPhase
+  /** Why the root Fiber failed to load, present only while `fiberPhase` is `'failed'`. */
+  readonly loadError?: string
 }
 
 /** One agent preset's identity and flattened composition in the inventory. */

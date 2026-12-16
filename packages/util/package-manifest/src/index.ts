@@ -11,5 +11,6 @@ export type {
   AhPackageManifest,
   AhProfileManifest,
   LocalizedText,
+  PluginCategory,
   PluginLocalizedMeta,
 } from './types.ts'
