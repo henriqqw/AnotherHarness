@@ -1,0 +1,33 @@
+/* Provider glyph. A bundled mark and a stored icon sit in the glyph box as
+   they are; a monogram fills the box with one of eight fixed swatches, each
+   dark enough that its white letters keep at least 4.5:1 contrast in both
+   themes. */
+
+.glyph {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.image {
+  object-fit: contain;
+}
+
+.monogram {
+  border-radius: 25%;
+  color: #ffffff;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  user-select: none;
+}
+
+.swatch0 { background: #1d4ed8; }
+.swatch1 { background: #047857; }
+.swatch2 { background: #b91c1c; }
+.swatch3 { background: #7e22ce; }
+.swatch4 { background: #c2410c; }
+.swatch5 { background: #0e7490; }
+.swatch6 { background: #be185d; }
+.swatch7 { background: #4338ca; }
