@@ -1,8 +1,8 @@
 /** General Settings row for Chat HTTP(S) link destinations. */
 import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type { LinkOpening } from '../../chat-settings.ts'
-import { PreferenceRow } from './PreferenceRow.tsx'
+import { DEFAULT_LINK_OPENING, type LinkOpening } from '../../chat-settings.ts'
+import { chatReset, PreferenceRow } from './PreferenceRow.tsx'
 
 /** Registration-side link-opening preference. */
 export interface LinkOpeningRowInjected {
@@ -23,17 +23,19 @@ export type LinkOpeningRowProps =
   & InjectFace<LinkOpeningRowInjected>
 
 /**
- * Render the link-opening destination selector.
+ * Render the link-opening destination selector. A change or Reset writes at
+ * once and confirms with the shell's Saved toast.
  * @param props - Composed Settings slot props.
  * @returns The preference row.
  */
-export function LinkOpeningRow({ useLinkOpening, useBrowserAvailable, setLinkOpening, t }: LinkOpeningRowProps) {
+export function LinkOpeningRow({ useLinkOpening, useBrowserAvailable, setLinkOpening, saved, t }: LinkOpeningRowProps) {
   const destination = useLinkOpening(value => value)
   const browserAvailable = useBrowserAvailable(value => value)
   if (!browserAvailable) return null
+  const title = t('settings.links.title')
   return (
     <PreferenceRow
-      title={t('settings.links.title')}
+      title={title}
       description={t('settings.links.description')}
       value={destination}
       selectedLabel={t(destination === 'sidebar' ? 'settings.links.sidebar' : 'settings.links.newTab')}
@@ -41,7 +43,11 @@ export function LinkOpeningRow({ useLinkOpening, useBrowserAvailable, setLinkOpe
         { id: 'sidebar', label: t('settings.links.sidebar') },
         { id: 'new-tab', label: t('settings.links.newTab') },
       ]}
-      onSelect={(value) => { setLinkOpening(value as LinkOpening) }}
+      reset={chatReset(t, title, DEFAULT_LINK_OPENING)}
+      onSelect={(value) => {
+        setLinkOpening(value as LinkOpening)
+        saved?.()
+      }}
     />
   )
 }

@@ -10,7 +10,7 @@ import { createSnapshotStore } from '@anotherharness/ah-client-store'
 import { EnterBehaviorRow } from '../src/client/settings/EnterBehaviorRow.tsx'
 import type { EnterBehaviorRowProps } from '../src/client/settings/EnterBehaviorRow.tsx'
 import { ComposerSubmissionPolicy } from '../src/client/input/submission-policy.ts'
-import { en } from '../src/client/locales.ts'
+import { en, zh } from '../src/client/locales.ts'
 
 // Every fixture carries the resource hook the resources plugin merges into GlobalStandardProps.
 const useResource = (() => ({ status: 'none' as const, value: undefined, failure: undefined })) as GlobalStandardProps['useResource']
@@ -36,7 +36,7 @@ function noPendingInteraction() {
   return bindSnapshotSelector(createSnapshotStore<SessionStatusSnapshot>(new Map()))
 }
 
-function mount() {
+function mount(saved?: () => void, dictionary: typeof en | typeof zh = en) {
   const policy = new ComposerSubmissionPolicy()
   const setBusyEnter = vi.fn((behavior: 'queue' | 'steer') => { policy.setBusyEnter(behavior) })
   const props: EnterBehaviorRowProps = {
@@ -48,7 +48,8 @@ function mount() {
     useWorkspaces: emptyWorkspaces(),
     useBusyEnter: bindSnapshotSelector(policy.busyEnter),
     setBusyEnter,
-    t: makeTranslate(en),
+    t: makeTranslate(dictionary),
+    ...saved === undefined ? {} : { saved },
   }
   render(<EnterBehaviorRow {...props} />)
   return { policy, setBusyEnter }
@@ -76,5 +77,38 @@ describe('EnterBehaviorRow', () => {
     expect(screen.getByRole('menuitem', { name: 'Steer' })).toBeDefined()
     fireEvent.pointerDown(document.body)
     expect(screen.queryByRole('menuitem', { name: 'Steer' })).toBeNull()
+  })
+})
+
+describe('EnterBehaviorRow Reset and Saved (client/0004)', () => {
+  it('AC-18 shows Reset only while the behavior differs from Queue, and Reset restores Queue', () => {
+    const b = mount()
+    expect(document.querySelector('[data-settings-reset]')).toBeNull()
+    act(() => { b.policy.setBusyEnter('steer') })
+    const reset = screen.getByRole('button', { name: 'Reset Send behavior while busy' })
+    expect(reset.textContent).toBe('Reset')
+    fireEvent.click(reset)
+    expect(b.setBusyEnter).toHaveBeenLastCalledWith('queue')
+    expect(document.querySelector('[data-settings-reset]')).toBeNull()
+  })
+
+  it('AC-8 confirms each write once with Saved and writes nothing for the current value', () => {
+    const saved = vi.fn()
+    const b = mount(saved)
+    fireEvent.click(screen.getByRole('button', { name: /Queue/ }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Queue' }))
+    expect(b.setBusyEnter).not.toHaveBeenCalled()
+    expect(saved).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: /Queue/ }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Steer' }))
+    expect(saved).toHaveBeenCalledTimes(1)
+    fireEvent.click(screen.getByRole('button', { name: 'Reset Send behavior while busy' }))
+    expect(saved).toHaveBeenCalledTimes(2)
+  })
+
+  it('AC-23 names the Reset in Chinese', () => {
+    const b = mount(undefined, zh)
+    act(() => { b.policy.setBusyEnter('steer') })
+    expect(screen.getByRole('button', { name: '重置繁忙时的发送行为' }).textContent).toBe('重置')
   })
 })

@@ -9,6 +9,9 @@ export const COLLAPSE_TIMINGS = ['completion', 'next-input'] as const
 /** When a completed Turn returns to its historical presentation. */
 export type CollapseTiming = typeof COLLAPSE_TIMINGS[number]
 
+/** Collapse timing each Client starts with. */
+export const DEFAULT_COLLAPSE_TIMING: CollapseTiming = 'completion'
+
 /** Presentation capabilities that one work-details mode enables. */
 export interface ChatPresentationPolicy {
   /** Preference identity for layout resets and diagnostics; renderers select the capabilities below. */
@@ -78,7 +81,7 @@ const TIMING_POLICIES = {
  */
 export function presentationPolicyFor(
   mode: TranscriptViewMode,
-  collapseTiming: CollapseTiming = 'completion',
+  collapseTiming: CollapseTiming = DEFAULT_COLLAPSE_TIMING,
 ): ChatPresentationPolicy {
   return TIMING_POLICIES[collapseTiming][mode]
 }

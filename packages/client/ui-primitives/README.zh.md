@@ -65,6 +65,7 @@ kind: "package-library"
 | `SettingsPage`、`SettingsSection` | 单个设置页的布局：吸顶页头含标题、一行描述和右上角操作，其下是内容和可选页脚。页面自身从不滚动，设置对话框因此只有一个滚动区域。`SettingsSection` 添加分区标题。 |
 | `SettingsCard`、`SettingsRow` | 设置页上的卡片，含图标、标题、描述、一个徽标位和操作；以及带控件和可选「重置」的带标签行。标题换行而不截断。`anchor` 把元素标记为 `data-settings-row`，供搜索和深链接定位。 |
 | `EmptyState` | 页面或列表暂无内容时显示的居中提示，可附一个操作。 |
+| `ResetButton` | 行的「重置」控件，在值不同于默认值时显示。其无障碍名称包含行名。 |
 | `UnsavedChangesFooter` | 多字段表单或凭据表单的吸底「放弃」与「保存」页脚。只在有未保存修改时出现，并通过 `onUnsavedChange` 上报，设置外壳据此在离开前确认。 |
 | `OverflowMenu` | 卡片的 ⋯ 菜单。带 `confirm` 的条目在选中前先打开确认对话框。 |
 | `useDeferredRemoval`、`UndoToast`、`UNDO_HOLD_MS` | 由撤销提示暂缓的删除。条目立即隐藏；「撤销」恢复条目且不写入；八秒窗口（七秒停留加淡出）结束、下一次删除开始或页面卸载时，写入执行一次。 |

@@ -2,6 +2,7 @@
 import { Context } from '@anotherharness/cordis'
 import { expect, it, vi } from 'vitest'
 import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
+import { slotOptionsOf } from '@anotherharness/ah-client-ui-slots'
 import { TestRemote } from '@anotherharness/ah-client-test-runtime'
 import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
 import { apply as settingsApply, inject as settingsInject } from '@anotherharness/ah-client-ui-settings/client'
@@ -36,6 +37,7 @@ it('adds the last General row only while served and removes all contributions on
     remote.emit('settings/document-updated', ['session-log-deepseek', 1])
     await vi.waitFor(() => { expect(slots.entries('settings.general.item')).toHaveLength(1) })
     expect(slots.entries('settings.general.item')[0]!.options).toMatchObject({ id: 'session-log-deepseek', order: 90 })
+    expect(slotOptionsOf('settings.general.item', slots.entries('settings.general.item')[0]!).section).toBe('about')
     expect(slots.entries('shell.overlay')).toHaveLength(1)
     const row = slots.entries('settings.general.item')[0]!
     const face = row.inject!() as UploadInjected & Record<string, unknown>

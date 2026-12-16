@@ -27,6 +27,9 @@ export const zh = {
   'fontFamily.terminal.description': '用于侧栏终端。多个字体用逗号分隔，留空使用默认字体',
   'fontFamily.placeholder': '默认',
   'fontSize.more': '更多字体设置',
+  'fontSize.preview': '预览：会话内容以此字号显示',
+  'reset': '重置',
+  'reset.label': '重置{row}',
 } satisfies Record<string, string>
 
 /** The settings.theme namespace key union. */
@@ -59,4 +62,7 @@ export const en = {
   'fontFamily.terminal.description': 'Used for the sidebar terminal. Separate fonts with commas; leave empty for the default',
   'fontFamily.placeholder': 'Default',
   'fontSize.more': 'More font settings',
+  'fontSize.preview': 'Preview: conversation text at this size',
+  'reset': 'Reset',
+  'reset.label': 'Reset {row}',
 } satisfies Record<ThemeKey, string>

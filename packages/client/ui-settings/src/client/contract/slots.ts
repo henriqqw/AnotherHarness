@@ -82,8 +82,9 @@ declare module '@anotherharness/ah-client-ui-slots' {
      * `settings.section`), contributed by the feature plugin that owns the
      * preference (locale → Language, ui-theme → Appearance, ui-conversation →
      * Composer Enter). Options: `id` (row key and the row's search anchor),
-     * `order` (row position), and the {@link SettingsGeneralItemOptions}
-     * `search` rows. The section column only stacks rows, so a row draws its
+     * `order` (row position inside its section), and the
+     * {@link SettingsGeneralItemOptions}: the page `section` and the `search`
+     * rows. The section column only stacks rows, so a row draws its
      * own internals, including its label: nothing projects a `label` here.
      * The owner passes only the shell's `saved` callback; copy, current value,
      * and the write path are all yours, through your own inject face and
@@ -138,8 +139,16 @@ export interface SettingsSectionOptions {
   search?: SettingsSearchRows
 }
 
+/** Section of the General page, in display order. */
+export type SettingsGeneralSection = 'appearance' | 'sessions' | 'language' | 'shortcuts' | 'about'
+
 /** Slot-specific registration options of a General preference row. */
 export interface SettingsGeneralItemOptions {
+  /**
+   * Section the row renders in. A row without one, or with a section the
+   * page does not know, renders at the end of Sessions.
+   */
+  section?: SettingsGeneralSection
   /** Rows the Settings search finds; their anchors name the row's `id`, which the General page renders as the row's anchor. */
   search?: SettingsSearchRows
 }

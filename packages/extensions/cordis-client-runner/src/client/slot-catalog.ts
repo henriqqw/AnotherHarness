@@ -2511,7 +2511,7 @@ export const CLIENT_SLOT_API: readonly ClientSlotEntry[] = [
     kind: 'list',
     scope: 'root',
     summary: 'One preference row inside the General section — the additive seat for a single setting that needs no page of its own (a whole page is `settings.section`), contributed by the feature plugin that owns the preference (locale → Language, ui-theme → Appearance, ui-conversation → Composer Enter).',
-    doc: 'One preference row inside the General section — the additive seat for a\nsingle setting that needs no page of its own (a whole page is\n`settings.section`), contributed by the feature plugin that owns the\npreference (locale → Language, ui-theme → Appearance, ui-conversation →\nComposer Enter). Options: `id` (row key and the row\'s search anchor),\n`order` (row position), and the SettingsGeneralItemOptions\n`search` rows. The section column only stacks rows, so a row draws its\nown internals, including its label: nothing projects a `label` here.\nThe owner passes only the shell\'s `saved` callback; copy, current value,\nand the write path are all yours, through your own inject face and\n`host.call`. Declared at runtime by ui-settings-general\'s General entry;\nthe type lives here with every other settings slot type, because this\npackage is the settings domain\'s base layer and every registrant already\ndepends on it for `ctx.configForms`.',
+    doc: 'One preference row inside the General section — the additive seat for a\nsingle setting that needs no page of its own (a whole page is\n`settings.section`), contributed by the feature plugin that owns the\npreference (locale → Language, ui-theme → Appearance, ui-conversation →\nComposer Enter). Options: `id` (row key and the row\'s search anchor),\n`order` (row position inside its section), and the\nSettingsGeneralItemOptions: the page `section` and the `search`\nrows. The section column only stacks rows, so a row draws its\nown internals, including its label: nothing projects a `label` here.\nThe owner passes only the shell\'s `saved` callback; copy, current value,\nand the write path are all yours, through your own inject face and\n`host.call`. Declared at runtime by ui-settings-general\'s General entry;\nthe type lives here with every other settings slot type, because this\npackage is the settings domain\'s base layer and every registrant already\ndepends on it for `ctx.configForms`.',
     registerOptions: [
       {
         name: 'id',
@@ -2530,6 +2530,12 @@ export const CLIENT_SLOT_API: readonly ClientSlotEntry[] = [
         requirement: 'optional',
         type: 'string | (() => string)',
         doc: 'Display text where the owner projects one (nav rows, tabs). A thunk is re-read on every projection, so localized text follows the active locale without re-registering.',
+      },
+      {
+        name: 'section',
+        requirement: 'optional',
+        type: 'SettingsGeneralSection',
+        doc: 'Section the row renders in. A row without one, or with a section the\npage does not know, renders at the end of Sessions.',
       },
       {
         name: 'search',
@@ -2571,7 +2577,7 @@ export const CLIENT_SLOT_API: readonly ClientSlotEntry[] = [
     ],
     replaceRisk: 'none',
     example: 'return {\n  inject: [\'slots\'],\n  apply(ctx) {\n    ctx.slots.inject(\'settings.general.item\', () => ctx.slots.register(\n      { name: \'settings.general.item\', id: \'my-entry\', order: 100, label: \'My entry\' },\n      () => React.createElement(\'div\', null, \'hello\'),\n    ))\n  },\n}',
-    source: 'packages/client/ui-settings/src/client/contract/slots.ts:95',
+    source: 'packages/client/ui-settings/src/client/contract/slots.ts:96',
   },
   {
     key: 'settings.header',

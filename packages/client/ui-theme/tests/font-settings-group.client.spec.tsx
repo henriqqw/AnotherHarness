@@ -45,7 +45,7 @@ type AttentionSnapshot = Parameters<Parameters<FontSettingsGroupProps['useSessio
 const noAttention: AttentionSnapshot = new Map()
 const useSessionStatus: FontSettingsGroupProps['useSessionStatus'] = selector => selector(noAttention)
 
-function mount() {
+function mount(saved?: () => void) {
   const store = createFontRowStore().create()
   store.actions.sync({ text: 14, code: 11, terminal: 13 }, { text: '', code: '"Iosevka"', terminal: '' }, 0)
   const setFontFamily = vi.fn()
@@ -60,6 +60,7 @@ function mount() {
     t: (key: string) => COPY[key] ?? key,
     setFontFamily,
     setFontSize,
+    ...saved === undefined ? {} : { saved },
   }
   render(<FontSettingsGroup {...props} />)
   return { setFontFamily, setFontSize, header: screen.getByRole('button', { name: 'More font settings' }) }
@@ -91,5 +92,16 @@ describe('FontSettingsGroup', () => {
     expect(g.setFontSize).toHaveBeenCalledWith('code', 12)
     fireEvent.click(screen.getByRole('button', { name: 'Decrease terminal font size' }))
     expect(g.setFontSize).toHaveBeenCalledWith('terminal', 12)
+  })
+
+  it('AC-8 hands the Saved confirmation to every inner row', () => {
+    const saved = vi.fn()
+    const g = mount(saved)
+    fireEvent.click(g.header)
+    fireEvent.click(screen.getByRole('button', { name: 'Increase code font size' }))
+    const code = screen.getByRole('textbox', { name: 'Code font' })
+    fireEvent.change(code, { target: { value: 'Hack' } })
+    fireEvent.blur(code)
+    expect(saved).toHaveBeenCalledTimes(2)
   })
 })
