@@ -1,6 +1,6 @@
 /**
  * Quick comprehensive documentation-standard tests: the reference example
- * stays valid, the consolidated `ah-doc` skill carries no stale copied
+ * stays valid, the consolidated `squid-doc` skill carries no stale copied
  * website values or prototype-era language, and the kind system maps each
  * label to exactly one skill template. Session release records match the
  * writer bound, bilingual counterpart, and evidence links. These run in `pnpm run test` and
@@ -32,26 +32,26 @@ function packageReadmes(): string[] {
 }
 
 /**
- * The kind system: each label maps to exactly one template in the ah-doc
+ * The kind system: each label maps to exactly one template in the squid-doc
  * skill. The check derives the expected kind from the same mechanical facts
  * the skill documents; a kind without a template, a template without a kind,
  * or a document whose kind does not match its position fails here.
  */
 const KIND_TEMPLATES: Readonly<Record<string, string>> = {
-  'package-group': '.agents/skills/ah-doc/templates/package-group.md',
-  'package-reference': '.agents/skills/ah-doc/templates/package-reference.md',
-  'package-library': '.agents/skills/ah-doc/templates/package-library.md',
-  'package-bundle': '.agents/skills/ah-doc/templates/package-bundle.md',
-  'persistence-change': '.agents/skills/ah-doc/templates/persistence-change.md',
-  'persistence-release': '.agents/skills/ah-doc/templates/persistence-release.md',
-  'persistence-format': '.agents/skills/ah-doc/templates/persistence-format.md',
-  'upgrade-guide': '.agents/skills/ah-doc/templates/upgrade-guide.md',
+  'package-group': '.agents/skills/squid-doc/templates/package-group.md',
+  'package-reference': '.agents/skills/squid-doc/templates/package-reference.md',
+  'package-library': '.agents/skills/squid-doc/templates/package-library.md',
+  'package-bundle': '.agents/skills/squid-doc/templates/package-bundle.md',
+  'persistence-change': '.agents/skills/squid-doc/templates/persistence-change.md',
+  'persistence-release': '.agents/skills/squid-doc/templates/persistence-release.md',
+  'persistence-format': '.agents/skills/squid-doc/templates/persistence-format.md',
+  'upgrade-guide': '.agents/skills/squid-doc/templates/upgrade-guide.md',
 }
 
 /**
  * Audited packages whose entry is a plain module API rather than a Cordis
  * plugin (`apply` export or a default service export) or an installable
- * bundle (`ah.bundle.patch`). Each entry names why the package is a
+ * bundle (`squid.bundle.patch`). Each entry names why the package is a
  * library; the check re-derives the entry shape so a stale entry fails loud.
  */
 const PACKAGE_LIBRARIES: Readonly<Record<string, string>> = {
@@ -119,12 +119,12 @@ function packageDir(file: string): string {
   return file.replaceAll('\\', '/').replace(/\/README\.zh\.md$/, '').replace(/\/README\.md$/, '')
 }
 
-/** Whether the package manifest declares `ah.bundle.patch`. */
+/** Whether the package manifest declares `squid.bundle.patch`. */
 function declaresBundle(dir: string): boolean {
   const manifest = resolve(root, dir, 'package.json')
   if (!existsSync(manifest)) return false
-  const metadata = JSON.parse(readFileSync(manifest, 'utf8')) as { ah?: { bundle?: { patch?: string } } }
-  return metadata.ah?.bundle?.patch !== undefined
+  const metadata = JSON.parse(readFileSync(manifest, 'utf8')) as { squid?: { bundle?: { patch?: string } } }
+  return metadata.squid?.bundle?.patch !== undefined
 }
 
 /** The expected kind for one package README, from the facts the skill documents. */
@@ -186,8 +186,8 @@ function validateSessionFormatRelease(source: string, currentWriterVersion: numb
     throw new Error('latestReleasedVersion must not exceed the current writer version')
   }
   if (typeof evidenceTag !== 'string'
-    || !/^ah-v\d+\.\d+\.\d+(?:-[\dA-Za-z]+(?:[.-][\dA-Za-z]+)*)?(?:\+[\dA-Za-z]+(?:[.-][\dA-Za-z]+)*)?$/u.test(evidenceTag)) {
-    throw new Error('evidenceTag must be a non-empty ah-v version tag without URL delimiters')
+    || !/^squid-v\d+\.\d+\.\d+(?:-[\dA-Za-z]+(?:[.-][\dA-Za-z]+)*)?(?:\+[\dA-Za-z]+(?:[.-][\dA-Za-z]+)*)?$/u.test(evidenceTag)) {
+    throw new Error('evidenceTag must be a non-empty squid-v version tag without URL delimiters')
   }
   const hasEvidence = normalized.split('\n').some(line =>
     line.includes(`\`${evidenceTag}\``) && line.includes('`packages/core/session/src/types.ts`'))
@@ -271,12 +271,12 @@ describe('Session format release authority', () => {
   it('rejects empty, malformed, and URL-injecting evidence tags', () => {
     const { record, evidence } = sessionFormatReleaseFixture()
     for (const tag of [
-      null, true, 1, '', ' ', 'ah-v', record.evidenceTag.replace('ah-v', 'v'),
+      null, true, 1, '', ' ', 'squid-v', record.evidenceTag.replace('squid-v', 'v'),
       `${record.evidenceTag}/other`, `${record.evidenceTag}?query`, `${record.evidenceTag}#fragment`,
       `${record.evidenceTag}%2Fother`, `${record.evidenceTag})`, `${record.evidenceTag}\n`,
     ]) {
       const source = releaseDocument(`latestReleasedVersion: ${record.latestReleasedVersion}\nevidenceTag: ${JSON.stringify(tag)}`, evidence)
-      expect(() => validateSessionFormatRelease(source, record.latestReleasedVersion), String(tag)).toThrow('ah-v version tag')
+      expect(() => validateSessionFormatRelease(source, record.latestReleasedVersion), String(tag)).toThrow('squid-v version tag')
     }
   })
 
@@ -297,15 +297,15 @@ describe('Session format release authority', () => {
   })
 })
 
-describe('ah-doc skill consolidation', () => {
+describe('squid-doc skill consolidation', () => {
   it('carries no prototype-era language', () => {
     const files = [
-      '.agents/skills/ah-doc/SKILL.md',
-      '.agents/skills/ah-doc/references/metadata-links-i18n.md',
-      '.agents/skills/ah-doc/references/structure-hierarchy.md',
-      '.agents/skills/ah-doc/references/style.md',
-      '.agents/skills/ah-doc/references/review.md',
-      '.agents/skills/ah-doc/references/website-sync.md',
+      '.agents/skills/squid-doc/SKILL.md',
+      '.agents/skills/squid-doc/references/metadata-links-i18n.md',
+      '.agents/skills/squid-doc/references/structure-hierarchy.md',
+      '.agents/skills/squid-doc/references/style.md',
+      '.agents/skills/squid-doc/references/review.md',
+      '.agents/skills/squid-doc/references/website-sync.md',
     ]
     for (const file of files) {
       const source = readFileSync(resolve(root, file), 'utf8')
@@ -314,20 +314,20 @@ describe('ah-doc skill consolidation', () => {
   })
 
   it('copies no stale website sidebar or section-owner values', () => {
-    const source = readFileSync(resolve(root, '.agents/skills/ah-doc/references/website-sync.md'), 'utf8')
+    const source = readFileSync(resolve(root, '.agents/skills/squid-doc/references/website-sync.md'), 'utf8')
     expect(source).not.toContain('en-docs')
     expect(source).not.toContain('sectionOrder')
   })
 
   it('keeps the reference example linked from the skill', () => {
-    const skill = readFileSync(resolve(root, '.agents/skills/ah-doc/SKILL.md'), 'utf8')
+    const skill = readFileSync(resolve(root, '.agents/skills/squid-doc/SKILL.md'), 'utf8')
     expect(skill).toContain('session-persistence-jsonl/README.md')
     expect(skill).toContain('session-persistence-jsonl/README.zh.md')
   })
 
   it('defines controlled English as a precision-preserving review discipline', () => {
-    const skill = readFileSync(resolve(root, '.agents/skills/ah-doc/SKILL.md'), 'utf8')
-    const style = readFileSync(resolve(root, '.agents/skills/ah-doc/references/style.md'), 'utf8')
+    const skill = readFileSync(resolve(root, '.agents/skills/squid-doc/SKILL.md'), 'utf8')
+    const style = readFileSync(resolve(root, '.agents/skills/squid-doc/references/style.md'), 'utf8')
     expect(skill).toContain('references/style.md#controlled-technical-english')
     expect(style).toContain('not certified ASD-STE100 compliance')
     expect(style).toContain('review prompts, not mechanical gates')
@@ -335,7 +335,7 @@ describe('ah-doc skill consolidation', () => {
   })
 
   it('maps every kind label to exactly one skill template that exists', () => {
-    const templateFiles = globSync('.agents/skills/ah-doc/templates/*.md', { cwd: root }).map(path => path.split(sep).join('/')).sort()
+    const templateFiles = globSync('.agents/skills/squid-doc/templates/*.md', { cwd: root }).map(path => path.split(sep).join('/')).sort()
     const registered = Object.values(KIND_TEMPLATES).sort()
     expect(templateFiles).toEqual(registered)
     for (const [kind, template] of Object.entries(KIND_TEMPLATES)) {
@@ -365,7 +365,7 @@ describe('ah-doc skill consolidation', () => {
   })
 
   it('maps retrospective release comparisons to their dedicated document kind', () => {
-    const files = globSync('docs/persistence-changes/releases/ah-*.md', { cwd: root })
+    const files = globSync('docs/persistence-changes/releases/{ah,squid}-*.md', { cwd: root })
     expect(files.length).toBeGreaterThan(0)
     for (const file of files) {
       const metadata = readFrontmatter(file)

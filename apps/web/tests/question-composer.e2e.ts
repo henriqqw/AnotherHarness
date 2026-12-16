@@ -13,9 +13,9 @@ import { join } from 'node:path'
 import type { Browser, Locator, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { TIMED_WAIT_PARAMETER } from '@anotherharness/ah-user-questions'
+import type { SessionEvent } from '@squidharness/squid-session'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { TIMED_WAIT_PARAMETER } from '@squidharness/squid-user-questions'
 import {
   assertFixtureInventory, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts,
   launchWebScaffold, recordFixture, seedSession, watchConsole, webSnapshotMode, type WebScaffold,

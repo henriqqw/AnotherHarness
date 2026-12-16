@@ -1,6 +1,6 @@
 /** Browser-safe formatting and recognition of persisted spill-policy notices. */
-import { describeOmitted, type Omitted } from '@anotherharness/ah-output-retention'
-import type { SpillRef } from '@anotherharness/ah-spill'
+import { describeOmitted, type Omitted } from '@squidharness/squid-output-retention'
+import type { SpillRef } from '@squidharness/squid-spill'
 
 const OPEN = '('
 const CLOSE = ')'

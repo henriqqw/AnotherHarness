@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import type { SessionListState } from '@anotherharness/ah-api-session-controller/client'
-import type { WorkspaceSnapshot } from '@anotherharness/ah-api-workspace-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { SessionListState } from '@squidharness/squid-api-session-controller/client'
+import type { WorkspaceSnapshot } from '@squidharness/squid-api-workspace-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { sessionLinkState } from '../src/client/session-link.ts'
 
 const id = 'session-original' as SessionId

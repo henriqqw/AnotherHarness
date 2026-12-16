@@ -1,30 +1,30 @@
 # Keyless Python PTC composition through the real headless Loader.
 - id: llm-deepseek
-  name: '@anotherharness/ah-llm-deepseek-api-key'
+  name: '@squidharness/squid-llm-deepseek-api-key'
   disabled: true
 
 - id: plugin-package-inventory-deepseek
   disabled: true
 
 - id: agent-default-model
-  name: '@anotherharness/ah-agent-default-model'
+  name: '@squidharness/squid-agent-default-model'
   config:
     provider: deepseek-official
     model: deepseek-v4-flash
 
 - id: session-persistence-jsonl
-  name: '@anotherharness/ah-session-persistence-jsonl'
+  name: '@squidharness/squid-session-persistence-jsonl'
   config:
-    root: !!js ahHomePath('sessions')
+    root: !!js squidHomePath('sessions')
     compression: none
 
 - id: agent-instructions
-  name: '@anotherharness/ah-agent-instructions'
+  name: '@squidharness/squid-agent-instructions'
   config:
     maxBytes: 65536
 
 - id: tools
-  name: '@anotherharness/ah-tools'
+  name: '@squidharness/squid-tools'
   config:
     mode: ptc
 
@@ -39,10 +39,10 @@
 
 - insert:
     - id: ptc-runtime-python
-      name: '@anotherharness/ah-experimental-ptc-runtime-python'
+      name: '@squidharness/squid-experimental-ptc-runtime-python'
 
 - id: system-prompt
-  name: '@anotherharness/ah-system-prompt'
+  name: '@squidharness/squid-system-prompt'
   config:
     personaPrefix: |
       You are a coding assistant powered by the {{model}} model.
@@ -51,7 +51,7 @@
 
 - insert:
     - id: llm-replay
-      name: '@anotherharness/ah-llm-replay'
+      name: '@squidharness/squid-llm-replay'
       config:
         providers:
           - id: deepseek-official

@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-subagent-spawn-in-process",
+  "name": "@squidharness/squid-subagent-spawn-in-process",
   "description": "In-process spawn subagent backend: runs a fresh child agent on ctx.agents",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -27,28 +27,28 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-subagent": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-subagent": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-agent-loop": "workspace:*",
-    "@anotherharness/ah-agent-loop-testkit": "workspace:*",
-    "@anotherharness/ah-bash-local": "workspace:*",
-    "@anotherharness/ah-subprocess-local": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-llm-deepseek": "workspace:*",
-    "@anotherharness/ah-llm-deepseek-api-key": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-subagent": "workspace:*",
-    "@anotherharness/ah-tool-bash": "workspace:*",
-    "@anotherharness/ah-tool-subagent": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-session-persistence-jsonl": "workspace:*"
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-agent-loop": "workspace:*",
+    "@squidharness/squid-agent-loop-testkit": "workspace:*",
+    "@squidharness/squid-bash-local": "workspace:*",
+    "@squidharness/squid-subprocess-local": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-llm-deepseek": "workspace:*",
+    "@squidharness/squid-llm-deepseek-api-key": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-subagent": "workspace:*",
+    "@squidharness/squid-tool-bash": "workspace:*",
+    "@squidharness/squid-tool-subagent": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-session-persistence-jsonl": "workspace:*"
   }
 }

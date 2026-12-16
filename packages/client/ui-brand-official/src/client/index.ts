@@ -1,7 +1,7 @@
-/** Official AnotherHarness occupants for the generic browser-brand slots. */
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-sidebar/client'
+/** Official SQUID occupants for the generic browser-brand slots. */
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-sidebar/client'
 import { OfficialBrandMark, OfficialBrandName } from './Brand.tsx'
 
 /** Required service: the UI slot registry. */
@@ -14,7 +14,7 @@ export const inject = ['slots']
  * @param ctx - Client root context.
  */
 export function apply(ctx: ClientContext): void {
-  if (process.env.AH_CLIENT_BUILD_PROFILE !== 'official') return
+  if (process.env.SQUID_CLIENT_BUILD_PROFILE !== 'official') return
   ctx.slots.inject('sidebar.brand.mark', () =>
     ctx.slots.inject('sidebar.brand.name', function* () {
       yield ctx.slots.register({ name: 'sidebar.brand.mark' }, OfficialBrandMark)

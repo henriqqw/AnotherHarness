@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { SettingsPathOpView } from '@anotherharness/ah-api-remotes/client'
-import { RemoteError, stubConfigForm, type StubConfigForm } from '@anotherharness/ah-client-test-runtime'
+import type { SettingsPathOpView } from '@squidharness/squid-api-remotes/client'
+import { RemoteError, stubConfigForm, type StubConfigForm } from '@squidharness/squid-client-test-runtime'
 import { SubagentLimitsCardController, type SubagentLimitsSettings } from '../src/client/subagent-limits-card-controller.ts'
 import { subagentCardFace, subagentCardShell } from '../src/client/subagent-card-controller.ts'
 import {

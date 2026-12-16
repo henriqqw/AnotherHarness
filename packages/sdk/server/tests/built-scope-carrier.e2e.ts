@@ -1,7 +1,7 @@
 /**
- * Built-artifact guard for the scope carrier shared by `ah-subagent` and
- * `ah-sdk-jsonrpc-server`. The carrier registry is module-local, so both bundles must
- * externalize `ah-scope`; source-mode tests cannot expose an accidentally
+ * Built-artifact guard for the scope carrier shared by `squid-subagent` and
+ * `squid-sdk-jsonrpc-server`. The carrier registry is module-local, so both bundles must
+ * externalize `squid-scope`; source-mode tests cannot expose an accidentally
  * inlined second registry. This test runs the real `lib/index.js` bundles in a
  * plain Node subprocess, settles a child with an unavailable model, and requires the
  * SDK completion notification to retain the delegating parent.
@@ -89,7 +89,7 @@ try {
 }
 `
 
-describe.skipIf(!existsSync(jsonrpcBundle))('ah-sdk-jsonrpc-server BUILT scope carrier', () => {
+describe.skipIf(!existsSync(jsonrpcBundle))('squid-sdk-jsonrpc-server BUILT scope carrier', () => {
   it('preserves parent-scoped completion after child disposal', async () => {
     const { stdout, stderr } = await execFileAsync(process.execPath, ['--input-type=module', '-e', builtRuntimeProbe], {
       cwd: repoRoot,

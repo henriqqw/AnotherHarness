@@ -2,7 +2,7 @@
  * Show a file in the operating system's file manager (Explorer, Finder) on
  * the Host, through the Session Remote's reveal, which selects the file.
  */
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
 
 /** The slice of the Session Remote the reveal calls. */
 export interface WorkspaceRevealRemote {

@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/node-addon-system-darwin-arm64",
+  "name": "@squidharness/node-addon-system-darwin-arm64",
   "version": "0.1.2",
   "description": "Prebuilt POSIX flock Node-API binding for macOS arm64",
   "repository": {

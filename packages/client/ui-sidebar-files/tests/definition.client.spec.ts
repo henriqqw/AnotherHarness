@@ -7,10 +7,10 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { createElement } from 'react'
 import { cleanup, render } from '@testing-library/react'
-import { Context } from '@anotherharness/cordis'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { SidebarRightTabRegistry } from '@anotherharness/ah-client-ui-sidebar-right/src/client/tab-registry.ts'
-import { sessionFileAddress } from '@anotherharness/ah-util-workspace-path'
+import { Context } from '@squidharness/cordis'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { SidebarRightTabRegistry } from '@squidharness/squid-client-ui-sidebar-right/src/client/tab-registry.ts'
+import { sessionFileAddress } from '@squidharness/squid-util-workspace-path'
 import {
   FILES_ID, FILES_KIND, filesDefinition,
 } from '../src/client/definition.tsx'

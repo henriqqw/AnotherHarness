@@ -11,4 +11,4 @@ const api: UpdateDialogApi = {
     return () => { ipcRenderer.removeListener(UPDATE_DIALOG_IPC.changed, receive) }
   },
 }
-if (location.href === 'ah-app://shell/update-dialog.html') contextBridge.exposeInMainWorld('ahUpdateDialog', api)
+if (location.href === 'squid-app://shell/update-dialog.html') contextBridge.exposeInMainWorld('squidUpdateDialog', api)

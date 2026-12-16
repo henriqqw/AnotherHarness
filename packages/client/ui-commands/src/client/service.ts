@@ -12,22 +12,22 @@
  * Catalog RPCs retain an existing Client Session through completion and
  * wait for its initial history open to succeed before contacting the Host.
  */
-import { Service } from '@anotherharness/cordis'
-import type { Context } from '@anotherharness/cordis'
+import { Service } from '@squidharness/cordis'
+import type { Context } from '@squidharness/cordis'
 // Type-only: pulls the ctx.remote merge and the forwarded-event key face
 // (`commands/change` rides the allowlist) into this program.
-import type {} from '@anotherharness/ah-api-remotes/client'
-import type { CommandResult } from '@anotherharness/ah-commands/types'
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type { ISessions, SessionBinding } from '@anotherharness/ah-api-session-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { WeakMapWithValues } from '@anotherharness/ah-util-values'
-import type { TranslateNS } from '@anotherharness/ah-client-locale/client'
-import { rankByName } from '@anotherharness/ah-client-ui-primitives'
+import type {} from '@squidharness/squid-api-remotes/client'
+import type { CommandResult } from '@squidharness/squid-commands/types'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type { ISessions, SessionBinding } from '@squidharness/squid-api-session-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { WeakMapWithValues } from '@squidharness/squid-util-values'
+import type { TranslateNS } from '@squidharness/squid-client-locale/client'
+import { rankByName } from '@squidharness/squid-client-ui-primitives'
 import type {
   CandidateRequest, ClientSessionContext, CommandClaim, PickOutcome, InputTriggerCandidate, InputTriggerPick,
   SubmitAttachment, SubmitEnvelope, SubmitOutcome,
-} from '@anotherharness/ah-client-ui-input-trigger/client'
+} from '@squidharness/squid-client-ui-input-trigger/client'
 import type { CommandContribution, CommandDecoration, CommandUiContract } from './contract.ts'
 import type { CommandDescriptor } from './directory.ts'
 import { CommandDirectory } from './directory.ts'
@@ -36,14 +36,14 @@ import { builtinRowFace, sectionRows } from './presentation.ts'
 import { claimToken } from './resolution.ts'
 import type { TokenSegment } from './popup.ts'
 
-declare module '@anotherharness/ah-api-session-controller/client' {
+declare module '@squidharness/squid-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     /** A command-catalog fetch waiting for initial history and its RPC result. */
     commandCatalog: unknown
   }
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /**
      * This browser client completed one admitted Host command execution.

@@ -1,7 +1,7 @@
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type {
   ConversationMatch, ConversationNodeContext, ConversationNodeDefinition, TurnErrorNode,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 import { chatNode } from './common.ts'
 import { displayFailure, limitResetAt } from './event-projection.ts'
 

@@ -2,9 +2,9 @@
 
 import { cp, lstat, mkdir, mkdtemp, readFile, rename, rm, stat } from 'node:fs/promises'
 import { dirname, isAbsolute, join } from 'node:path'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { defineTool } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { defineTool } from '@squidharness/squid-tools'
 
 /** Cordis plugin identity. */
 export const name = 'tool-workspace-dependencies'

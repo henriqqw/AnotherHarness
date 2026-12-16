@@ -1,21 +1,21 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry, { agentEvents } from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import { createUserMessage, HarnessError } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import SessionStore, { Session, SessionId, type UserMessage } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry, { agentEvents } from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import { createUserMessage, HarnessError } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import SessionStore, { Session, SessionId, type UserMessage } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 import GoalService, {
   GoalError,
   GoalId,
   decodeGoalChange,
   foldGoal,
-} from '@anotherharness/ah-goal'
-import type { GoalChangeMeta, GoalRef, GoalSnapshotChangeMeta } from '@anotherharness/ah-goal'
-import { createInboxStub } from '@anotherharness/ah-agent-loop-testkit'
+} from '@squidharness/squid-goal'
+import type { GoalChangeMeta, GoalRef, GoalSnapshotChangeMeta } from '@squidharness/squid-goal'
+import { createInboxStub } from '@squidharness/squid-agent-loop-testkit'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
     'ordinary-user-message': { kind: 'ordinary-user-message' } & ContextFormed
@@ -79,7 +79,7 @@ function stubAgentForSession(session: Session, suppliedCtx?: Context): StubAgent
 /** Build a registry-compatible agent around a fresh session. */
 function stubAgent(
   rawId: string,
-  seed?: readonly import('@anotherharness/ah-session').SessionEvent[],
+  seed?: readonly import('@squidharness/squid-session').SessionEvent[],
   ctx?: Context,
 ): StubAgent {
   const session = ctx === undefined

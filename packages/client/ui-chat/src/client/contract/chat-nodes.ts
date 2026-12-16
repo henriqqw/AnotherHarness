@@ -2,8 +2,8 @@ import type {
   AssistantBlock, AssistantMessageNode, CommandNode, CompactionSummaryNode,
   ConversationLocation, ConversationViewNode, ModelRetryNode, RunningToolCall,
   ToolCallBlock,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type { LlmComboEventData, LlmFallbackEventData } from '@anotherharness/ah-llm-fallback/types'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type { LlmComboEventData, LlmFallbackEventData } from '@squidharness/squid-llm-fallback/types'
 
 /** Final Chat render unit produced by a Chat business Definition. */
 export interface ChatConversationViewNode extends ConversationViewNode {

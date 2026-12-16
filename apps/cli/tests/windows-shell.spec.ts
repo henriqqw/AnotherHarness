@@ -3,7 +3,7 @@
  * platform on its own rows (`disabled: !!js process.platform`), so exactly
  * one shell stack mounts per host and no separate platform layer exists —
  * the launcher applies nothing beyond the bundle layers. The spec composes
- * the REAL shipped bundle layers (ah-base + ah-web-app resolved from the
+ * the REAL shipped bundle layers (squid-base + squid-web-app resolved from the
  * app installation anchor) through the boot's patch algorithm and pins the
  * effective per-platform roster, the preset-level gates that keep tool-bash
  * out of win32 sessions and tool-pwsh out of POSIX sessions, and the
@@ -16,9 +16,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import yaml from 'js-yaml'
-import { entryListSchema } from '@anotherharness/cordis-plugin-include'
-import { evaluate } from '@anotherharness/cordis-plugin-loader'
-import { bundlePatchPaths, composeEntries, initProfile, loadProfile, PROFILES_DIR } from '@anotherharness/ah-app-boot'
+import { entryListSchema } from '@squidharness/cordis-plugin-include'
+import { evaluate } from '@squidharness/cordis-plugin-loader'
+import { bundlePatchPaths, composeEntries, initProfile, loadProfile, PROFILES_DIR } from '@squidharness/squid-app-boot'
 
 /**
  * The effective disabled state of one row on one platform: a `!!js` expression
@@ -36,14 +36,14 @@ describe('the shipped shell composition (real bundle layers)', () => {
   let home: string
   afterEach(() => { if (home !== undefined) rmSync(home, { recursive: true, force: true }) })
   // The app installation anchor, mirroring profile-boot.ts: the bundle layers
-  // resolve from the REAL ah-base/ah-web-app packages through it, so this
+  // resolve from the REAL squid-base/squid-web-app packages through it, so this
   // suite composes the shipped patch files, not test fixtures.
   const anchor = fileURLToPath(new URL('../package.json', import.meta.url))
 
   it('composes the confined pwsh roster on win32 and the bash roster on POSIX from the same rows', () => {
-    home = mkdtempSync(join(tmpdir(), 'ah-windows-home-'))
-    initProfile(join(home, PROFILES_DIR, 'web'), ['@anotherharness/ah-base', '@anotherharness/ah-web-app'])
-    const profile = loadProfile('ah', 'web', anchor, home)
+    home = mkdtempSync(join(tmpdir(), 'squid-windows-home-'))
+    initProfile(join(home, PROFILES_DIR, 'web'), ['@squidharness/squid-base', '@squidharness/squid-web-app'])
+    const profile = loadProfile('squid', 'web', anchor, home)
     const warnings: string[] = []
     const rows = composeEntries(
       profile.layers.map(layer => layer.patches),
@@ -72,16 +72,16 @@ describe('the shipped shell composition (real bundle layers)', () => {
     // dependency closure into the profile's node_modules, so every bare
     // plugin name in the base patch must resolve from there.
     const cliManifest = JSON.parse(readFileSync(anchor, 'utf8')) as { dependencies?: Record<string, string> }
-    for (const name of ['@anotherharness/ah-pwsh-sandbox', '@anotherharness/ah-tool-pwsh']) {
+    for (const name of ['@squidharness/squid-pwsh-sandbox', '@squidharness/squid-tool-pwsh']) {
       expect(cliManifest.dependencies?.[name], `cold-start closure must reach ${name}`).toBeDefined()
     }
     expect(warnings).toEqual([])
   })
 
   it('base-only profiles carry both stacks with the same platform gating', () => {
-    home = mkdtempSync(join(tmpdir(), 'ah-windows-home-'))
-    initProfile(join(home, PROFILES_DIR, 'base-only'), ['@anotherharness/ah-base'])
-    const profile = loadProfile('ah', 'base-only', anchor, home)
+    home = mkdtempSync(join(tmpdir(), 'squid-windows-home-'))
+    initProfile(join(home, PROFILES_DIR, 'base-only'), ['@squidharness/squid-base'])
+    const profile = loadProfile('squid', 'base-only', anchor, home)
     const warnings: string[] = []
     const rows = composeEntries(
       profile.layers.map(layer => layer.patches),
@@ -102,11 +102,11 @@ describe('the shipped shell composition (real bundle layers)', () => {
 
 describe('shipped agent presets gate both shell tools by platform', () => {
   const webBundle = fileURLToPath(new URL('../../../packages/bundle/web-app/', import.meta.url))
-  const webManifest = JSON.parse(readFileSync(join(webBundle, 'package.json'), 'utf8')) as { ah: { bundle: { patch: string[] } } }
-  const presetRows = composeEntries([bundlePatchPaths(webBundle, webManifest.ah.bundle).flatMap(file =>
-    yaml.load(readFileSync(file, 'utf8'), { schema: entryListSchema }) as import('@anotherharness/cordis-plugin-include').PatchOptions[])])
+  const webManifest = JSON.parse(readFileSync(join(webBundle, 'package.json'), 'utf8')) as { squid: { bundle: { patch: string[] } } }
+  const presetRows = composeEntries([bundlePatchPaths(webBundle, webManifest.squid.bundle).flatMap(file =>
+    yaml.load(readFileSync(file, 'utf8'), { schema: entryListSchema }) as import('@squidharness/cordis-plugin-include').PatchOptions[])])
 
-  const definitions = presetRows.filter(row => row.name === '@anotherharness/ah-agent-preset').map(row => row.config as import('@anotherharness/ah-agent-preset-registry').PresetDefinition)
+  const definitions = presetRows.filter(row => row.name === '@squidharness/squid-agent-preset').map(row => row.config as import('@squidharness/squid-agent-preset-registry').PresetDefinition)
 
   it.each(['standard', 'ptc', 'cordis'])('preset %s gates its shell tool rows by platform', (preset) => {
     const entries: unknown = definitions.find(row => row.id === preset)!.plugins

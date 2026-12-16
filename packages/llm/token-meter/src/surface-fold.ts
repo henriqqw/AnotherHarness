@@ -11,12 +11,12 @@
  * Nodes also carry durable attachment occurrences and their structural prices,
  * so `measure()` can price the request representation sent to the model.
  *
- * @module @anotherharness/ah-token-meter/surface-fold
+ * @module @squidharness/squid-token-meter/surface-fold
  */
 
-import { deriveEventMessage } from '@anotherharness/ah-session'
-import type { SessionSeq, SurfaceEvent } from '@anotherharness/ah-session'
-import type { ContentBlock, ImageBlock, Message } from '@anotherharness/ah-llm'
+import { deriveEventMessage } from '@squidharness/squid-session'
+import type { SessionSeq, SurfaceEvent } from '@squidharness/squid-session'
+import type { ContentBlock, ImageBlock, Message } from '@squidharness/squid-llm'
 import { estimateMessage, estimateStructuralBlock } from './estimate.ts'
 
 type FileAttachmentRef = Extract<ContentBlock, { type: 'file' }>['attachment']

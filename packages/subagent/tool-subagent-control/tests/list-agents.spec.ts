@@ -3,17 +3,17 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import { SessionId } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import SubagentRuntime from '@anotherharness/ah-subagent'
-import type { SubagentCatalogEntry } from '@anotherharness/ah-subagent'
-import * as SubagentSpawn from '@anotherharness/ah-subagent-spawn-in-process'
-import type { GenerateOptions, StreamChunk } from '@anotherharness/ah-llm'
-import { LlmAdapter } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import { ToolCallId } from '@squidharness/squid-llm'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import { SessionId } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import SubagentRuntime from '@squidharness/squid-subagent'
+import type { SubagentCatalogEntry } from '@squidharness/squid-subagent'
+import * as SubagentSpawn from '@squidharness/squid-subagent-spawn-in-process'
+import type { GenerateOptions, StreamChunk } from '@squidharness/squid-llm'
+import { LlmAdapter } from '@squidharness/squid-llm'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import * as tool from '../src/list-agents.ts'
 import { parkParent } from './park-parent.ts'
@@ -60,7 +60,7 @@ async function setupWith(adapter: MockAdapter | GatedAdapter) {
   const ctx = new Context()
   contexts.add(ctx)
   await mountAgentLoopTestDependencies(ctx)
-  const root = mkdtempSync(join(tmpdir(), 'ah-tool-list-agents-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid-tool-list-agents-'))
   roots.push(root)
   await ctx.plugin(JsonlSessionPersistence, { root })
   await ctx.plugin(TestSessionQuery)
@@ -107,7 +107,7 @@ async function waitNoActivation(ctx: Context, childId: SessionId): Promise<void>
   }, { timeout: 5_000 })
 }
 
-describe('ah-tool-subagent-control/list-agents', () => {
+describe('squid-tool-subagent-control/list-agents', () => {
   it('lists a settled caller-delivery local child in both scopes', async () => {
     const { ctx, parent } = await setup([textResponse('private result')])
     const started = await ctx.subagents.startActivation({

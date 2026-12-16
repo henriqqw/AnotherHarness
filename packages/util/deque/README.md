@@ -3,13 +3,13 @@ description: "Circular deque for Host and browser packages that need amortized c
 kind: "package-library"
 ---
 
-# @anotherharness/ah-deque
+# @squidharness/squid-deque
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-`ah-deque` lets Host and browser packages drain long-lived in-process queues without moving every remaining entry after each removal. Callers append or prepend entries and remove them from the front with amortized constant-time operations. The deque owns entry order and backing-storage release; each consumer still owns wake-up, failure, cancellation, capacity, and overload behavior.
+`squid-deque` lets Host and browser packages drain long-lived in-process queues without moving every remaining entry after each removal. Callers append or prepend entries and remove them from the front with amortized constant-time operations. The deque owns entry order and backing-storage release; each consumer still owns wake-up, failure, cancellation, capacity, and overload behavior.
 
 ## Table of Contents
 
@@ -34,7 +34,7 @@ Use `Deque<T>` when entries can accumulate across asynchronous work and the cons
 Import the deque, append entries at the tail, and check `size` before removing an entry whose type may include `undefined`:
 
 ```ts
-import { Deque } from '@anotherharness/ah-deque'
+import { Deque } from '@squidharness/squid-deque'
 
 const frames = new Deque<string>()
 frames.pushBack('first')

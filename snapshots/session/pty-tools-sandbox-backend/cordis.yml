@@ -2,9 +2,9 @@
 # deployment already owns the shared sandbox provider and policy.
 - insert:
     - id: pty
-      name: '@anotherharness/ah-terminal'
+      name: '@squidharness/squid-terminal'
     - id: terminal-bash
-      name: '@anotherharness/ah-terminal-bash'
+      name: '@squidharness/squid-terminal-bash'
       config:
         pollIntervalMs: 10
         exactProbeAfterMs: 20
@@ -13,4 +13,4 @@
         timeoutMs: 2000
         disposeGraceMs: 500
     - id: tool-terminal
-      name: '@anotherharness/ah-tool-terminal'
+      name: '@squidharness/squid-tool-terminal'

@@ -2,7 +2,7 @@
  * Pure aggregation of ledger rows into a usage summary for one time zone and
  * instant. Each UTC hour belongs to the local date of its first minute.
  *
- * @module @anotherharness/ah-session-usage/summary
+ * @module @squidharness/squid-session-usage/summary
  */
 
 import { addTotals, emptyTotals } from './ledger.ts'

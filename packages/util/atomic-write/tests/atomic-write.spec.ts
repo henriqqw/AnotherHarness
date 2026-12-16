@@ -81,7 +81,7 @@ afterEach(async () => {
 })
 
 async function scratch(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'ah-atomic-write-'))
+  const dir = await mkdtemp(join(tmpdir(), 'squid-atomic-write-'))
   scratchDirs.push(dir)
   return dir
 }

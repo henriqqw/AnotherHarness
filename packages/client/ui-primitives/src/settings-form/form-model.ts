@@ -13,7 +13,7 @@
  * override equal to the composition default is still an override.
  */
 
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
 
 /** What the model reads of one Host entry's form. */
 export interface SettingsFormScopeSnapshot<T> {

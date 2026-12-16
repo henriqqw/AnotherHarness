@@ -7,10 +7,10 @@ export interface DesktopTargetBuildPaths {
   readonly unsignedArtifacts: string
   readonly runtime: string
   readonly packageSet: string
-  readonly ah: string
-  readonly ahPnpm: string
+  readonly squid: string
+  readonly squidPnpm: string
   readonly electron: string
-  readonly packedAh: string
+  readonly packedSquid: string
   readonly packedVendor: string
   readonly packedLandlock: string
   readonly downloads: string

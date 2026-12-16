@@ -1,8 +1,8 @@
 /** Controlled conversion completions pin shared cancellation, freshness, and bounded binary reuse. */
-import type { OfficeToPdfGeneration } from '@anotherharness/ah-office-to-pdf/types'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
+import type { OfficeToPdfGeneration } from '@squidharness/squid-office-to-pdf/types'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
 import { expect, it, vi } from 'vitest'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type { SessionFile } from '../src/client/rpc.ts'
 import type { ReadOfficeDocument } from '../src/client/office/cache.ts'
 import { OfficePreviewCache } from '../src/client/office/cache.ts'

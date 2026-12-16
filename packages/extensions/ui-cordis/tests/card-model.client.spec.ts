@@ -2,8 +2,8 @@
 // call/result slice.
 
 import { describe, expect, it } from 'vitest'
-import type { StartedToolCall, ToolResultNode } from '@anotherharness/ah-client-ui-chat/client'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+import type { StartedToolCall, ToolResultNode } from '@squidharness/squid-client-ui-chat/client'
+import { PartialArguments } from '@squidharness/squid-util-values'
 import { cordisActionCard, cordisDefineCard } from '../src/client/card-model.ts'
 
 const ARGS = '{"name":"clock","purpose":"顶栏时钟","code":{"client":"return {}","host":"harness.handle(\'now\', () => Date.now())"}}'

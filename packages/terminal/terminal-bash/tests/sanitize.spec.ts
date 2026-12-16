@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { normalizeTerminalText, TerminalSanitizer } from '@anotherharness/ah-terminal-bash/src/sanitize.ts'
+import { normalizeTerminalText, TerminalSanitizer } from '@squidharness/squid-terminal-bash/src/sanitize.ts'
 
 describe('TerminalSanitizer', () => {
   it('removes split CSI and owned OSC prompt markers', () => {
@@ -7,7 +7,7 @@ describe('TerminalSanitizer', () => {
     expect(sanitizer.push('red\x1b[3')).toEqual({ text: 'red', prompt: false })
     expect(sanitizer.push('1m text\x1b[0m\r\n')).toEqual({ text: ' text\n', prompt: false })
     expect(sanitizer.push('\x1b]133;')).toEqual({ text: '', prompt: false })
-    expect(sanitizer.push('D;0\x07ah> ')).toEqual({ text: 'ah> ', prompt: true, promptTail: 'ah> ' })
+    expect(sanitizer.push('D;0\x07squid> ')).toEqual({ text: 'squid> ', prompt: true, promptTail: 'squid> ' })
   })
 
   it('drops unrelated OSC, short escapes, BEL, and incomplete trailing escape', () => {
@@ -36,7 +36,7 @@ describe('TerminalSanitizer', () => {
   it('reports printable prompt text that follows a marker in a later chunk', () => {
     const sanitizer = new TerminalSanitizer(64)
     expect(sanitizer.push('\x1b]133;D;0\x07')).toEqual({ text: '', prompt: true, promptTail: '' })
-    expect(sanitizer.push('ah> ')).toEqual({ text: 'ah> ', prompt: false, promptTail: 'ah> ' })
+    expect(sanitizer.push('squid> ')).toEqual({ text: 'squid> ', prompt: false, promptTail: 'squid> ' })
   })
 
   it('bounds and discards unterminated control sequences through their terminators', () => {

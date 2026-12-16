@@ -2,12 +2,12 @@
  * Public type vocabulary of the workspace entity: the `WorkspaceId` brand and
  * the `Workspace` consumer interface. Types only — the `WorkspaceId` factory
  * lives in `index.ts` (this file carries no runtime code).
- * @module @anotherharness/ah-workspace/src/types
+ * @module @squidharness/squid-workspace/src/types
  */
 
-import type { Branded } from '@anotherharness/ah-brand'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type {} from '@anotherharness/ah-typert-protocol'
+import type { Branded } from '@squidharness/squid-brand'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type {} from '@squidharness/squid-typert-protocol'
 
 /**
  * Identifies one workspace record. A generated uuid, never the path: path
@@ -15,7 +15,7 @@ import type {} from '@anotherharness/ah-typert-protocol'
  */
 export type WorkspaceId = Branded<'WorkspaceId'>
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** No registration carries that Workspace identity. */
     'workspace/not-found': { readonly workspaceId: WorkspaceId }

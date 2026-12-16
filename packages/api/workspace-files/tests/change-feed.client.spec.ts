@@ -1,5 +1,5 @@
 /** Target-scoped Host streams, canonical-path delivery, and follower disposal. */
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { ChangeFeed } from '../src/client/change-feed.ts'
 import type { WorkspaceFileWatchFrame } from '../src/types.ts'

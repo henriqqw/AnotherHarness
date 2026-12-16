@@ -1,4 +1,4 @@
-import { defineProperty } from '@anotherharness/cosmokit'
+import { defineProperty } from '@squidharness/cosmokit'
 import { Context } from './context.ts'
 import { createCallable, joinPrototype, symbols, type Tracker } from './utils.ts'
 

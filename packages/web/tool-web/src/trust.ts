@@ -1,6 +1,6 @@
 /**
  * Model-visible labeling shared by web tools.
- * @module @anotherharness/ah-tool-web/trust
+ * @module @squidharness/squid-tool-web/trust
  */
 
 /** Prefix that keeps provider-controlled text visibly outside agent instructions. */

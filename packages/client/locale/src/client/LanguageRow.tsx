@@ -5,9 +5,9 @@
  * settings surface.
  */
 import { useState } from 'react'
-import type { PropsLocale, PropsRuntime, PropsStore } from '@anotherharness/ah-client-ui-slots'
-import { IconChevronDownOutlineRegular, Menu } from '@anotherharness/ah-client-ui-primitives'
-import type {} from '@anotherharness/ah-client-ui-settings/client'
+import type { PropsLocale, PropsRuntime, PropsStore } from '@squidharness/squid-client-ui-slots'
+import { IconChevronDownOutlineRegular, Menu } from '@squidharness/squid-client-ui-primitives'
+import type {} from '@squidharness/squid-client-ui-settings/client'
 import type { createLanguageRowStore } from './settings-store.ts'
 import css from './LanguageRow.module.css'
 

@@ -2,26 +2,26 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import { credentialRef } from '@anotherharness/ah-credentials'
-import LocalCredentialProvider from '@anotherharness/ah-credentials-local'
-import type { DeepSeekAccount } from '@anotherharness/ah-deepseek-account'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import { userAgent } from '@anotherharness/ah-llm'
-import WebRuntime, { WebError } from '@anotherharness/ah-web'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import { credentialRef } from '@squidharness/squid-credentials'
+import LocalCredentialProvider from '@squidharness/squid-credentials-local'
+import type { DeepSeekAccount } from '@squidharness/squid-deepseek-account'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import { userAgent } from '@squidharness/squid-llm'
+import WebRuntime, { WebError } from '@squidharness/squid-web'
 import {
   DeepSeekSearchProvider,
   DEEPSEEK_PROVIDER_ID,
-} from '@anotherharness/ah-web-search-deepseek'
-import * as deepseekPlugin from '@anotherharness/ah-web-search-deepseek'
+} from '@squidharness/squid-web-search-deepseek'
+import * as deepseekPlugin from '@squidharness/squid-web-search-deepseek'
 import { citationSnippets, mapAnthropicResponse } from '../src/provider.ts'
-import type { AnthropicResponse } from '@anotherharness/ah-web-search-deepseek/src/types.ts'
+import type { AnthropicResponse } from '@squidharness/squid-web-search-deepseek/src/types.ts'
 
 /** Construct the provider over a fixed options value; production passes a live thunk. */
-import type { DeepSeekSearchProviderOptions } from '@anotherharness/ah-web-search-deepseek'
+import type { DeepSeekSearchProviderOptions } from '@squidharness/squid-web-search-deepseek'
 
 const searchProvider = (options: DeepSeekSearchProviderOptions): DeepSeekSearchProvider =>
   new DeepSeekSearchProvider(() => options)
@@ -224,7 +224,7 @@ describe('DeepSeekSearchProvider request mapping', () => {
     expect(init.signal).toBe(controller.signal)
   })
 
-  it('AC-5: sends the shared ah-llm attribution user-agent', async () => {
+  it('AC-5: sends the shared squid-llm attribution user-agent', async () => {
     const fetchMock = vi.fn(async () => jsonResponse(searchResponse()))
     vi.stubGlobal('fetch', fetchMock)
     await searchProvider(options).search({ query: 'q' })
@@ -256,7 +256,7 @@ describe('DeepSeekSearchProvider account authentication', () => {
     const { url, headers } = first()
     expect(resolveAccountToken).toHaveBeenCalledWith(url)
     expect(resolveApiKey).not.toHaveBeenCalled()
-    expect(headers['x-ah-auth-token']).toBe('account-token')
+    expect(headers['x-squid-auth-token']).toBe('account-token')
     expect(headers).not.toHaveProperty('x-api-key')
     expect(headers).not.toHaveProperty('authorization')
   })
@@ -266,7 +266,7 @@ describe('DeepSeekSearchProvider account authentication', () => {
     await searchProvider({ ...options, resolveAccountToken: async () => token }).search({ query: 'q' })
     const { headers } = first()
     expect(headers['x-api-key']).toBe('ds-key')
-    expect(headers).not.toHaveProperty('x-ah-auth-token')
+    expect(headers).not.toHaveProperty('x-squid-auth-token')
   })
 
   it('maps an account resolver rejection to WEB_PROVIDER_ERROR without dispatching', async () => {
@@ -648,7 +648,7 @@ describe('web-search-deepseek plugin registration', () => {
   it('resolves the credential for each search so a stored or rotated key needs no restart', async () => {
     const previous = process.env.DEEPSEEK_API_KEY
     delete process.env.DEEPSEEK_API_KEY
-    const dir = await mkdtemp(join(tmpdir(), 'ah-web-search-credentials-'))
+    const dir = await mkdtemp(join(tmpdir(), 'squid-web-search-credentials-'))
     const fetchMock = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => jsonResponse(searchResponse()))
     vi.stubGlobal('fetch', fetchMock)
     const ctx = new Context()
@@ -735,7 +735,7 @@ describe('web-search-deepseek account route selection', () => {
   it('authenticates with the account token when the initiating Session uses the account route', async () => {
     const { headers, asked } = await searchAs('deepseek-account')
     expect(asked).toEqual(['https://api.deepseek.com/anthropic/v1/messages'])
-    expect(headers['x-ah-auth-token']).toBe('account-token')
+    expect(headers['x-squid-auth-token']).toBe('account-token')
     expect(headers).not.toHaveProperty('x-api-key')
   })
 
@@ -743,6 +743,6 @@ describe('web-search-deepseek account route selection', () => {
     const { headers, asked } = await searchAs(provider)
     expect(asked).toEqual([])
     expect(headers['x-api-key']).toBe('ds-key')
-    expect(headers).not.toHaveProperty('x-ah-auth-token')
+    expect(headers).not.toHaveProperty('x-squid-auth-token')
   })
 })

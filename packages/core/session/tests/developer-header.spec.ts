@@ -1,10 +1,10 @@
 /** Tool additions bind to one historical request header across Session lifecycle paths. */
 import { describe, expect, it } from 'vitest'
-import { createDeveloperMessage } from '@anotherharness/ah-llm'
-import type { ToolSchema } from '@anotherharness/ah-llm'
-import { Session, SessionId, SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import { buildForkSeed } from '@anotherharness/ah-session/fork'
+import { createDeveloperMessage } from '@squidharness/squid-llm'
+import type { ToolSchema } from '@squidharness/squid-llm'
+import { Session, SessionId, SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
+import { buildForkSeed } from '@squidharness/squid-session/fork'
 import { foldSurface } from '../src/surface.ts'
 
 const first: ToolSchema = { name: 'search', description: 'First', parameters: { type: 'object' } }

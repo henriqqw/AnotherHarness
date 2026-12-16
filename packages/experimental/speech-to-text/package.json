@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-experimental-speech-to-text",
+  "name": "@squidharness/squid-experimental-speech-to-text",
   "description": "Experimental speech recognition with independently selectable providers",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -38,23 +38,23 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-settings": "workspace:*",
-    "@anotherharness/cordis-plugin-loader": "workspace:~"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-settings": "workspace:*",
+    "@squidharness/cordis-plugin-loader": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-app-boot": "workspace:*",
-    "@anotherharness/ah-config-editor": "workspace:*",
-    "@anotherharness/ah-settings": "workspace:*",
-    "@anotherharness/cordis-plugin-loader": "workspace:~"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-app-boot": "workspace:*",
+    "@squidharness/squid-config-editor": "workspace:*",
+    "@squidharness/squid-settings": "workspace:*",
+    "@squidharness/cordis-plugin-loader": "workspace:~"
   },
   "peerDependenciesMeta": {
-    "@anotherharness/cordis-plugin-loader": {
+    "@squidharness/cordis-plugin-loader": {
       "optional": true
     }
   }

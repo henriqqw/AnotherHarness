@@ -1,7 +1,7 @@
 /** Sign-out impact follows the latest logged provider of running tasks. */
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { expect, it } from 'vitest'
-import type { Agent } from '@anotherharness/ah-agent'
+import type { Agent } from '@squidharness/squid-agent'
 import { AccountController } from '../src/index.ts'
 
 it('reports running account requests and excludes idle or unbound tasks', async () => {

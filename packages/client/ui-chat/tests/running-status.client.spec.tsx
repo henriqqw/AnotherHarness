@@ -2,8 +2,8 @@
 
 import { act, cleanup, render } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { zh as commonZh } from '@anotherharness/ah-client-locale/src/locales/zh.ts'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { zh as commonZh } from '@squidharness/squid-client-locale/src/locales/zh.ts'
 import { RunningStatus } from '../src/client/chat/RunningStatus.tsx'
 import { zh } from '../src/client/locale.ts'
 

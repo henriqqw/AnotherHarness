@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AttachmentId } from '@anotherharness/ah-attachment'
+import { AttachmentId } from '@squidharness/squid-attachment'
 import { retainContent, type RetainableBlock } from '../src/retention.ts'
 
 const text = (value: string): RetainableBlock => ({ type: 'text', text: value })

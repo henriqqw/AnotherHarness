@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-user-approval",
-  "description": "User-approval seam (ctx.approval) for the AnotherHarness: one-shot permission decisions dispatched to composed answerers over the approval/request waterfall, fail-closed by default",
+  "name": "@squidharness/squid-user-approval",
+  "description": "User-approval seam (ctx.approval) for the SQUID: one-shot permission decisions dispatched to composed answerers over the approval/request waterfall, fail-closed by default",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -32,24 +32,24 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-scope": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-scope": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-scope": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-scope": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

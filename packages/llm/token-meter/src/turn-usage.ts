@@ -1,7 +1,7 @@
-import { lastAssistantStreamChunk } from '@anotherharness/ah-llm/assistant-stream'
-import type { AssistantMessage, TokenUsage } from '@anotherharness/ah-llm/types'
-import type {} from '@anotherharness/ah-llm-retry/types'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
+import { lastAssistantStreamChunk } from '@squidharness/squid-llm/assistant-stream'
+import type { AssistantMessage, TokenUsage } from '@squidharness/squid-llm/types'
+import type {} from '@squidharness/squid-llm-retry/types'
+import type { SessionEvent } from '@squidharness/squid-session/types'
 
 /** One provider/model route that contributed a billed request attempt. */
 export interface TurnTokenUsageRoute {

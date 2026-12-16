@@ -9,8 +9,8 @@
   en: 70a969dce3283824
   zh: 18c61bf840a6518a
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/problem/current-state:
-  en: c05ad182374a8f73
-  zh: 2b062ad47747ce98
+  en: f9e9b8c50f1792a3
+  zh: 993631d2781b758a
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/problem/three-unrelated-uplink-mechanisms:
   en: 386be7b691ab63e7
   zh: 935e0db22ae1cf5d
@@ -42,8 +42,8 @@
   en: a7180d3c194cf9d9
   zh: 0dd7833e0e5d0a71
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/decision/peerscope:
-  en: df42a56397f00b1a
-  zh: 246240eb7a87f7bb
+  en: 3c92c1a2d9f817f3
+  zh: 5a2fdb076d966f50
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/decision/client-face:
   en: 9f10347a73402b8b
   zh: b939c7a254a8e579
@@ -87,11 +87,11 @@
   en: e1b2ae30d8a8a62d
   zh: 8790a068aa3a10e9
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/type-and-wire-definitions/typert-generator-packages-typert-generator-src:
-  en: d707b1a5b1cc5761
-  zh: 2f2aaf42441513e0
+  en: 80d07675c87b7f40
+  zh: ae3a2e06c4aa64bb
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/type-and-wire-definitions/two-names-one-entry-point:
-  en: 018843c36b03c0b8
-  zh: b32cbd9b701836d7
+  en: d57d59dad085af0d
+  zh: 4ee08a5eb43f39f0
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/type-and-wire-definitions/gateway-host-packages-api-gateway-src:
   en: 9c8122ce6048a432
   zh: 58f28ebe6d484a9d
@@ -102,8 +102,8 @@
   en: 26dcd8bebdc8d974
   zh: e74bcef7c549e70c
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/placement:
-  en: 701dcde6e7675a37
-  zh: 0748bf3d00bb0854
+  en: 8a5a5c1f9f01287a
+  zh: 57802c993f62ead5
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/key-sequences:
   en: 130e4f9ec7296a10
   zh: 2a5aa1302a8db61a
@@ -129,8 +129,8 @@
   en: 04e72789417d6e3a
   zh: b57c5cc68dff45a5
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/consequences:
-  en: 1f60863b1ea52d6d
-  zh: 9ac0a620138efb6c
+  en: d83d4a628c348b94
+  zh: 72930b751f796625
 /agent-note-remote-duplex-stream-one-kind-of-stream-an-uplink-channel-and-an-invocation-context/testing:
   en: 5c8188930b9d4fdb
   zh: 1d94e6563cedde13

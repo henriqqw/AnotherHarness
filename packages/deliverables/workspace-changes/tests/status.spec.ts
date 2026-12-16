@@ -2,10 +2,10 @@
 import { mkdir, realpath, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import SessionStore from '@anotherharness/ah-session'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
+import { Context } from '@squidharness/cordis'
+import SessionStore from '@squidharness/squid-session'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import LocalFileSystem from '@squidharness/squid-fs-local'
 import * as WorkspaceChanges from '../src/index.ts'
 import type { GitRunner, GitRunResult } from '../src/git.ts'
 import { parsePorcelain, readGitStatus, stateOf } from '../src/status.ts'
@@ -63,7 +63,7 @@ describe('git status parsing', () => {
 
 describe('workspaceChanges.status', () => {
   it('reports modified, added, deleted, and untracked files of the enclosing repository, from a subdirectory too', async () => {
-    const cwd = await realpath(await scratchDir('ah-workspace-status-', cleanups))
+    const cwd = await realpath(await scratchDir('squid-workspace-status-', cleanups))
     git(cwd, 'init', '-q', '-b', 'main')
     await mkdir(join(cwd, 'src'))
     await writeFile(join(cwd, 'src', 'a.ts'), 'a\n')
@@ -90,7 +90,7 @@ describe('workspaceChanges.status', () => {
   })
 
   it('reports no repository outside one or without git, and throws other git failures', async () => {
-    const outside = await scratchDir('ah-workspace-status-none-', cleanups)
+    const outside = await scratchDir('squid-workspace-status-none-', cleanups)
     const ctx = await boot()
     expect(await ctx.workspaceChanges.status(outside, signal)).toEqual({ repository: false, entries: [], truncated: false })
     await expect(ctx.workspaceChanges.status(join(outside, 'missing'), signal)).rejects.toThrow()

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import type { SessionFormatEvent, SessionFormatHeader, SessionFormatJsonObject } from '@anotherharness/ah-session-format'
-import { SessionFormatEventCollector, SessionFormatUnsupportedMigrationError } from '@anotherharness/ah-session-format'
-import { createToolResultMessage, ToolCallId } from '@anotherharness/ah-llm'
+import type { SessionFormatEvent, SessionFormatHeader, SessionFormatJsonObject } from '@squidharness/squid-session-format'
+import { SessionFormatEventCollector, SessionFormatUnsupportedMigrationError } from '@squidharness/squid-session-format'
+import { createToolResultMessage, ToolCallId } from '@squidharness/squid-llm'
 import { createSessionFormatV3ToV4, releasedV4SessionFormatCodec, restoreReleasedV4Artifact, sessionFormatV3ToV4 } from '../src/index.ts'
 import { assertV4ToolResultMessage, liftToolResult } from '../src/tool-role.ts'
 

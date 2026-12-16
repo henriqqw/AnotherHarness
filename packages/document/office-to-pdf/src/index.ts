@@ -3,13 +3,13 @@ import { randomUUID } from 'node:crypto'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { extname, isAbsolute, join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { createConverter, type Converter, type ConverterOptions } from '@deepseek-ai/libreoffice-kit'
-import z from '@anotherharness/schemastery'
-import type { WorkspaceFileScope, WorkspaceFileStat } from '@anotherharness/ah-api-workspace-files'
-import type {} from '@anotherharness/ah-fs'
-import { brandString } from '@anotherharness/ah-brand'
-import { Remote, RemoteError, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
+import z from '@squidharness/schemastery'
+import type { WorkspaceFileScope, WorkspaceFileStat } from '@squidharness/squid-api-workspace-files'
+import type {} from '@squidharness/squid-fs'
+import { brandString } from '@squidharness/squid-brand'
+import { Remote, RemoteError, TypertRemoteService } from '@squidharness/squid-typert-protocol'
 import { OfficeToPdfError } from './errors.ts'
 import { OfficeToPdfGeneration, type OfficeSourceKey } from './identity.ts'
 import type { OfficeExtension, OfficeToPdfRequest, OfficeToPdfResult, OfficeToPdfPriority, RenderedDocumentBytes } from './types.ts'
@@ -20,7 +20,7 @@ export * from './errors.ts'
 export * from './identity.ts'
 export * from './types.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Shared Office conversion and authorized workspace-file rendering. */
     officeToPdf: OfficeToPdf
@@ -45,7 +45,7 @@ export interface Config {
   maxCachedBytes: number
   /** Maximum retained source-version aliases to cached content. */
   maxSourceEntries: number
-  /** Conversion deadline in milliseconds; excludes the AH queue. */
+  /** Conversion deadline in milliseconds; excludes the SQUID queue. */
   timeoutMs: number
   /** Maximum authorized source bytes. */
   maxInputBytes: number
@@ -245,7 +245,7 @@ export class OfficeToPdf extends TypertRemoteService {
       }
       const converter = await slot.converter
       signal.throwIfAborted()
-      directory = await mkdtemp(join(tmpdir(), 'ah-office-to-pdf-'))
+      directory = await mkdtemp(join(tmpdir(), 'squid-office-to-pdf-'))
       const inputPath = join(directory, `source.${extension}`)
       const outputPath = join(directory, 'converted.pdf')
       await writeFile(inputPath, bytes, { flag: 'wx', mode: 0o600, signal })

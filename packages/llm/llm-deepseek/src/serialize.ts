@@ -1,8 +1,8 @@
 /** Map system snapshots, tool changes, and conversation turns to Messages using the configured route capability. */
 
-import { LlmError, requestImageHandleText } from '@anotherharness/ah-llm'
-import type { ContentBlock, GenerateOptions, ImageAttachmentAccessResolver, Message, RequestMessage } from '@anotherharness/ah-llm'
-import type { ImageAttachmentRef, RequestImageAttachment } from '@anotherharness/ah-attachment'
+import { LlmError, requestImageHandleText } from '@squidharness/squid-llm'
+import type { ContentBlock, GenerateOptions, ImageAttachmentAccessResolver, Message, RequestMessage } from '@squidharness/squid-llm'
+import type { ImageAttachmentRef, RequestImageAttachment } from '@squidharness/squid-attachment'
 import type { DeepSeekConnectionOptions as Connection } from './types.ts'
 import type { DeepSeekFileId } from './file-id.ts'
 import { readReplay } from './replay.ts'

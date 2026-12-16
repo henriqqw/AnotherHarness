@@ -1,30 +1,30 @@
 /**
  * Single replay-aware token-meter service for request and surface pressure.
  *
- * @module @anotherharness/ah-token-meter
+ * @module @squidharness/squid-token-meter
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-compaction-image-offload/projection'
-import z from '@anotherharness/schemastery'
-import { assembleAssistantStream } from '@anotherharness/ah-llm'
-import type { LlmImageRequestPricing, LlmRuntime, Message, TokenUsage } from '@anotherharness/ah-llm'
-import { deepFreeze } from '@anotherharness/ah-util-values'
+import { Context, Service } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-compaction-image-offload/projection'
+import z from '@squidharness/schemastery'
+import { assembleAssistantStream } from '@squidharness/squid-llm'
+import type { LlmImageRequestPricing, LlmRuntime, Message, TokenUsage } from '@squidharness/squid-llm'
+import { deepFreeze } from '@squidharness/squid-util-values'
 import type {
   EpochHeader,
   Session,
   SessionEvent,
   SessionLogOffset as SessionLogOffsetType,
-} from '@anotherharness/ah-session'
+} from '@squidharness/squid-session'
 import {
   canonicalHeader,
   headerEquals,
   isSurfaceEvent,
   SessionLogOffset,
   SessionSeq,
-} from '@anotherharness/ah-session'
+} from '@squidharness/squid-session'
 // Type-only: activates the `ctx.sessionProjections` Context declaration.
-import type {} from '@anotherharness/ah-session-projection'
+import type {} from '@squidharness/squid-session-projection'
 import type {
   TokenMeasurement,
   TokenMeasurementBaseline,
@@ -93,7 +93,7 @@ function validateConfigKeys(config: TokenMeterConfig): void {
   }
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     tokenMeter: TokenMeter
   }

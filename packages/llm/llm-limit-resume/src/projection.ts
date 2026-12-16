@@ -2,15 +2,15 @@
  * The `llmLimitResume` Session projection: a pure fold over `turn/start`,
  * `turn/end`, user messages, and the two resume events. The Host reads its
  * state; the Client reads its view.
- * @module @anotherharness/ah-llm-limit-resume/projection
+ * @module @squidharness/squid-llm-limit-resume/projection
  */
 import { z as zod } from 'zod'
 import type { ZodType } from 'zod'
-import { ProviderRequestId } from '@anotherharness/ah-llm'
-import type { LlmFailure } from '@anotherharness/ah-llm'
-import { ScheduleId } from '@anotherharness/ah-schedule'
-import type { SessionEvent, SessionHeader } from '@anotherharness/ah-session'
-import type { ProjectionDefinition } from '@anotherharness/ah-session-projection'
+import { ProviderRequestId } from '@squidharness/squid-llm'
+import type { LlmFailure } from '@squidharness/squid-llm'
+import { ScheduleId } from '@squidharness/squid-schedule'
+import type { SessionEvent, SessionHeader } from '@squidharness/squid-session'
+import type { ProjectionDefinition } from '@squidharness/squid-session-projection'
 import { LimitResumeId } from './brand.ts'
 import type {
   LimitResumeFailureView,

@@ -7,18 +7,18 @@ import sys
 from collections.abc import Callable
 from pathlib import Path
 
-import another_harness_runtime
+import squidharness_runtime
 import pytest
 
-from another_harness.errors import SdkProtocolError
-from another_harness.office import ConversionResult, OfficeError, OfficeOptions, convert, recalculate, render_images
+from squidharness.errors import SdkProtocolError
+from squidharness.office import ConversionResult, OfficeError, OfficeOptions, convert, recalculate, render_images
 
 
 @pytest.fixture
 def office_cli(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     receipt = tmp_path / "arguments.json"
     script = Path(__file__).parent / "fixtures" / "office_cli.py"
-    monkeypatch.setattr(another_harness_runtime, "resolve_office_launch_args",
+    monkeypatch.setattr(squidharness_runtime, "resolve_office_launch_args",
                         lambda: (sys.executable, str(script), str(receipt)))
     return receipt
 

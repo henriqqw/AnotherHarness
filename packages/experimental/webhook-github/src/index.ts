@@ -1,9 +1,9 @@
 /** Signed GitHub HTTP adapter for the provider-neutral webhook runtime. */
 
-import type { Context } from '@anotherharness/cordis'
-import { credentialRef } from '@anotherharness/ah-credentials'
-import type {} from '@anotherharness/ah-host-webserver'
-import z from '@anotherharness/schemastery'
+import type { Context } from '@squidharness/cordis'
+import { credentialRef } from '@squidharness/squid-credentials'
+import type {} from '@squidharness/squid-host-webserver'
+import z from '@squidharness/schemastery'
 import { createGitHubWebhookHandler } from './handler.ts'
 
 export type * from './types.ts'

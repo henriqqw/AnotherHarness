@@ -1,17 +1,17 @@
 /** Session-owned MCP browser processes and provider catalog activation. @module */
 
-import type { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import Schema from '@anotherharness/schemastery'
-import { BrowserUseProviderName } from '@anotherharness/ah-browser-use/brand'
-import * as McpClient from '@anotherharness/ah-mcp-client'
-import { createScope } from '@anotherharness/ah-scope'
-import type { Scope } from '@anotherharness/ah-scope'
+import type { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import Schema from '@squidharness/schemastery'
+import { BrowserUseProviderName } from '@squidharness/squid-browser-use/brand'
+import * as McpClient from '@squidharness/squid-mcp-client'
+import { createScope } from '@squidharness/squid-scope'
+import type { Scope } from '@squidharness/squid-scope'
 import { SessionResources } from './index.ts'
-import type {} from '@anotherharness/ah-browser-use'
-import type {} from '@anotherharness/ah-tools'
-import type {} from '@anotherharness/ah-system-prompt'
-import type {} from '@anotherharness/ah-working-directory'
+import type {} from '@squidharness/squid-browser-use'
+import type {} from '@squidharness/squid-tools'
+import type {} from '@squidharness/squid-system-prompt'
+import type {} from '@squidharness/squid-working-directory'
 
 /** Browser launch settings shared by the MCP integrations. */
 export interface BrowserMcpLaunchConfig {

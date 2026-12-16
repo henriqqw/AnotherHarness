@@ -2,13 +2,13 @@
 
 import { Buffer } from 'node:buffer'
 import type { IDisposable, Terminal as HeadlessTerminalType } from '@xterm/headless'
-import { createLazyRequire } from '@anotherharness/ah-lazy-require'
+import { createLazyRequire } from '@squidharness/squid-lazy-require'
 import type {
   SubprocessOutcome,
   SubprocessTerminalForeground,
   SubprocessTerminalHandle,
-} from '@anotherharness/ah-subprocess'
-import { TerminalError } from '@anotherharness/ah-terminal'
+} from '@squidharness/squid-subprocess'
+import { TerminalError } from '@squidharness/squid-terminal'
 import type {
   TerminalBackendSession,
   TerminalReadRequest,
@@ -22,7 +22,7 @@ import type {
   TerminalSignalResult,
   TerminalWaitReason,
   TerminalAttachment,
-} from '@anotherharness/ah-terminal'
+} from '@squidharness/squid-terminal'
 import type { ResolvedConfig } from './config.ts'
 import { CONTROLLED_PROMPT, TerminalSanitizer } from './sanitize.ts'
 

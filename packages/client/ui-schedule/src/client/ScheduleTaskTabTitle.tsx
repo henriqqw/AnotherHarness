@@ -8,8 +8,8 @@
  * same provider-owned binding its body does and keeps naming the shown task.
  */
 import type { ReactNode } from 'react'
-import { IconClockOutlineRegular } from '@anotherharness/ah-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import { IconClockOutlineRegular } from '@squidharness/squid-client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import { taskName } from './schedule-format.ts'
 import type { ScheduleTaskBindingInjected, ScheduleTaskCatalogInjected } from './ScheduleTaskTab.tsx'
 import { useTaskTabTarget } from './task-tab-target.ts'

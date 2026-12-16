@@ -8,18 +8,18 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import SessionStore from '@anotherharness/ah-session'
-import type { Session } from '@anotherharness/ah-session'
-import type { TodoItem } from '@anotherharness/ah-tool-todo'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import UserQuestionService from '@anotherharness/ah-user-questions'
-import * as ToolTodo from '@anotherharness/ah-tool-todo'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import { createUserMessage } from '@squidharness/squid-llm'
+import SessionStore from '@squidharness/squid-session'
+import type { Session } from '@squidharness/squid-session'
+import type { TodoItem } from '@squidharness/squid-tool-todo'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import UserQuestionService from '@squidharness/squid-user-questions'
+import * as ToolTodo from '@squidharness/squid-tool-todo'
 
 interface Bench {
   ctx: Context

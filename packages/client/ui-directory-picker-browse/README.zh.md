@@ -3,7 +3,7 @@ description: "应用内目录浏览表面：填充工作区目录流程的 资�
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-directory-picker-browse
+# @squidharness/squid-client-ui-directory-picker-browse
 
 [English](README.md) | 中文
 
@@ -25,7 +25,7 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用本包
 
-与 `ui-workspace` 及宿主后端 [`ah-host-directory-picker-browse`](../../host/directory-picker-browse/README.zh.md) 一起挂载本插件；一行 cordis.yml 随即组合出完整的浏览拾取交互。当工作区流程发起目录请求时，用户看到按桌面文件资源管理器布局的应用内对话框：工具栏上有后退、前进、上一级、路径栏和筛选框；侧栏列出位置（主目录下的常用文件夹、盘符和卷、WSL 发行版，以及最近更新的五个工作区）；右侧是一个文件夹列表。
+与 `ui-workspace` 及宿主后端 [`squid-host-directory-picker-browse`](../../host/directory-picker-browse/README.zh.md) 一起挂载本插件；一行 cordis.yml 随即组合出完整的浏览拾取交互。当工作区流程发起目录请求时，用户看到按桌面文件资源管理器布局的应用内对话框：工具栏上有后退、前进、上一级、路径栏和筛选框；侧栏列出位置（主目录下的常用文件夹、盘符和卷、WSL 发行版，以及最近更新的五个工作区）；右侧是一个文件夹列表。
 
 ### 导航与创建
 
@@ -50,7 +50,7 @@ kind: "package-reference"
 
 当拾取面不够用时阅读以下页面。它们从浏览器半部进入宿主后端与它所填充的槽位。
 
-- [ah-host-directory-picker-browse](../../host/directory-picker-browse/README.zh.md)——本表面驱动的目录列出后端。
+- [squid-host-directory-picker-browse](../../host/directory-picker-browse/README.zh.md)——本表面驱动的目录列出后端。
 - [ui-workspace](../ui-workspace/README.zh.md)——声明目录流程槽位并拥有拾取对话。
 - [ui-directory-picker-native](../ui-directory-picker-native/README.zh.md)——面向本地部署的原生操作系统选择器替代方案。
 - [Web 客户端架构](../../../docs/subsystems/web-client.zh.md)——浏览器插件行如何加载并注册槽位。

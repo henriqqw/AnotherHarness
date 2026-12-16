@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-experimental-browser-use-chrome-devtools-mcp",
+  "name": "@squidharness/squid-experimental-browser-use-chrome-devtools-mcp",
   "description": "Experimental per-Session Chromium browser tools through chrome-devtools-mcp",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -29,29 +29,29 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-experimental-browser-use-runtime": "workspace:*",
+    "@squidharness/squid-experimental-browser-use-runtime": "workspace:*",
     "chrome-devtools-mcp": "1.9.0"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-browser-use": "workspace:*",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-working-directory": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-browser-use": "workspace:*",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-working-directory": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/ah-browser-use": "workspace:*",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-agent-loop": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-working-directory": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/squid-browser-use": "workspace:*",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-agent-loop": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-working-directory": "workspace:*"
   }
 }

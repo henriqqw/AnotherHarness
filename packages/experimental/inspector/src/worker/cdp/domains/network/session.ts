@@ -84,16 +84,16 @@ export class NetworkDomain {
         return {
           body: Buffer.from(body.bytes).toString('base64'),
           base64Encoded: true,
-          ahInspectorTruncated: body.truncated,
-          ...(body.captureError === undefined ? {} : { ahInspectorCaptureError: body.captureError }),
+          squidInspectorTruncated: body.truncated,
+          ...(body.captureError === undefined ? {} : { squidInspectorCaptureError: body.captureError }),
         }
       }
       case 'Network.getRequestPostData': {
         const body = this.store.requestBody(params.requestId)
         return {
           postData: Buffer.from(body.bytes).toString('utf8'),
-          ahInspectorTruncated: body.truncated,
-          ...(body.captureError === undefined ? {} : { ahInspectorCaptureError: body.captureError }),
+          squidInspectorTruncated: body.truncated,
+          ...(body.captureError === undefined ? {} : { squidInspectorCaptureError: body.captureError }),
         }
       }
       case 'Network.streamResourceContent': {
@@ -141,8 +141,8 @@ export class NetworkDomain {
         this.sendRequestStart(session, event.requestKey, resourceType)
         session.sendEvent('Network.responseReceived', {
           requestId: event.requestId,
-          loaderId: 'ah-inspector-loader',
-          frameId: 'ah-inspector-host-frame',
+          loaderId: 'squid-inspector-loader',
+          frameId: 'squid-inspector-host-frame',
           timestamp,
           type: resourceType,
           response: {
@@ -183,7 +183,7 @@ export class NetworkDomain {
           requestId: event.requestId,
           timestamp,
           encodedDataLength: event.encodedDataLength,
-          ahInspectorTruncated: event.truncated,
+          squidInspectorTruncated: event.truncated,
         })
         this.stopRequest(session, event.requestKey)
         return
@@ -213,8 +213,8 @@ export class NetworkDomain {
     this.requestTypes.get(session)?.set(requestKey, resourceType)
     session.sendEvent('Network.requestWillBeSent', {
       requestId: event.requestId,
-      loaderId: 'ah-inspector-loader',
-      documentURL: 'ah://host',
+      loaderId: 'squid-inspector-loader',
+      documentURL: 'squid://host',
       request: {
         url: event.url,
         method: event.method,

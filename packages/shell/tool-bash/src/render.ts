@@ -1,12 +1,12 @@
 /**
  * Model-facing result rendering for the bash tool.
  *
- * @module @anotherharness/ah-tool-bash/render
+ * @module @squidharness/squid-tool-bash/render
  */
 
-import type { ShellRunResult, ShellSandboxInfo, CollectedOutput } from '@anotherharness/ah-shell'
-import type { SandboxMode } from '@anotherharness/ah-sandbox'
-import { escalationHintMarker, sandboxDenialMarker } from '@anotherharness/ah-sandbox'
+import type { ShellRunResult, ShellSandboxInfo, CollectedOutput } from '@squidharness/squid-shell'
+import type { SandboxMode } from '@squidharness/squid-sandbox'
+import { escalationHintMarker, sandboxDenialMarker } from '@squidharness/squid-sandbox'
 
 /** Append the truncation notice (with the full-output spill path) to a stream's text. */
 function streamText(output: CollectedOutput): string {
@@ -121,8 +121,8 @@ export function renderJobRead(
 
 /**
  * The exit-status parse is the shared marker-contract half of the shell-tool
- * rendering story, owned by `@anotherharness/ah-shell` so `ah-tool-pwsh` reuses
+ * rendering story, owned by `@squidharness/squid-shell` so `squid-tool-pwsh` reuses
  * it (its renderer emits the same markers). Re-exported here to keep
  * `../src/render.ts` a single import root for bash-tool consumers.
  */
-export { parseExitStatus, type ParsedExitStatus } from '@anotherharness/ah-shell'
+export { parseExitStatus, type ParsedExitStatus } from '@squidharness/squid-shell'

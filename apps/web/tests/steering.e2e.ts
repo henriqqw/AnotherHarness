@@ -8,10 +8,10 @@ import { join } from 'node:path'
 import type { Browser, Page, WebSocketRoute } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed, type MockInstance } from 'vitest'
-import { parseSessionLog } from '@anotherharness/ah-llm-replay'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import { expandAssistantStream } from '@anotherharness/ah-llm'
-import { parseRemoteStreamServerMessage } from '@anotherharness/ah-api-gateway/stream-protocol'
+import { parseSessionLog } from '@squidharness/squid-llm-replay'
+import type { SessionEvent } from '@squidharness/squid-session'
+import { expandAssistantStream } from '@squidharness/squid-llm'
+import { parseRemoteStreamServerMessage } from '@squidharness/squid-api-gateway/stream-protocol'
 import {
   acknowledgeReloadConnectionLoss, assertFixtureInventory, captureExpandedTurnProcessAria, captureStableAria,
   compareOrRefreshGolden, fixtureUserPrompts,

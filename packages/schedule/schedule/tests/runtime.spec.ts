@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { Agent } from '@anotherharness/ah-agent'
-import { SessionId } from '@anotherharness/ah-session'
-import { MessageId } from '@anotherharness/ah-llm/brand'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
+import type { Agent } from '@squidharness/squid-agent'
+import { SessionId } from '@squidharness/squid-session'
+import { MessageId } from '@squidharness/squid-llm/brand'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
 import { ScheduleRuntime, MAX_TIMER_DELAY_MS } from '../src/runtime.ts'
 import {
   createAfterScheduleRecord, createAtScheduleRecord, createDailyScheduleRecord, createEveryScheduleRecord, ScheduleId,

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import type { ConnectionHandle } from '@anotherharness/ah-api-remotes/client'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import type { ConnectionHandle } from '@squidharness/squid-api-remotes/client'
 import {
   RemoteStreamCarrierError,
   RemoteStream,

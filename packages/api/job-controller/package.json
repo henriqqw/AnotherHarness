@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-api-job-controller",
+  "name": "@squidharness/squid-api-job-controller",
   "description": "Job Remote observation stream and the reference-counted client job-output service",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -37,14 +37,14 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
-  "ah": {
+  "squid": {
     "client": {
       "external": [
-        "@anotherharness/ah-api-gateway/client"
+        "@squidharness/squid-api-gateway/client"
       ],
       "inject": [
-        "@anotherharness/ah-api-gateway",
-        "@anotherharness/ah-client-connection"
+        "@squidharness/squid-api-gateway",
+        "@squidharness/squid-client-connection"
       ],
       "platform": "web"
     }
@@ -65,22 +65,22 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-typert-protocol": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/squid-typert-protocol": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
     "zod": "^4.4.3"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-api-gateway": "workspace:*",
-    "@anotherharness/ah-client-connection": "workspace:*",
-    "@anotherharness/ah-client-store": "workspace:*",
-    "@anotherharness/ah-jobs": "workspace:*",
-    "@anotherharness/ah-jobs-local": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-typert-registry": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-api-gateway": "workspace:*",
+    "@squidharness/squid-client-connection": "workspace:*",
+    "@squidharness/squid-client-store": "workspace:*",
+    "@squidharness/squid-jobs": "workspace:*",
+    "@squidharness/squid-jobs-local": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-typert-registry": "workspace:*"
   }
 }

@@ -3,7 +3,7 @@ description: "Complete V3-to-V4 Session conversion and native admission: tool-ro
 kind: "package-library"
 ---
 
-# @anotherharness/ah-session-format-v3-to-v4
+# @squidharness/squid-session-format-v3-to-v4
 
 English | [中文](README.zh.md)
 
@@ -123,9 +123,9 @@ A plugin source requires a string `plugin`, including the empty string. Conversi
 |---|---|
 | `compact` | `compact-checkpoint` |
 | `tools-code-mode`, `tools-ptc` | `ptc-mode` |
-| `ah-compaction-basic`, `dsh-compaction-basic` | `compact-basic` |
-| `@anotherharness/ah-system-prompt` or `@deepseek-ai/dsh-system-prompt`, on a system-role message | `system-prompt` |
-| `@anotherharness/ah-system-prompt` or `@deepseek-ai/dsh-system-prompt`, on another role | `runtime-context` |
+| `squid-compaction-basic`, `dsh-compaction-basic` | `compact-basic` |
+| `@squidharness/squid-system-prompt` or `@deepseek-ai/dsh-system-prompt`, on a system-role message | `system-prompt` |
+| `@squidharness/squid-system-prompt` or `@deepseek-ai/dsh-system-prompt`, on another role | `runtime-context` |
 | Same-name first-party producers listed below | The exact plugin string |
 | Any other plugin name | `plugin:` followed by the complete original name |
 

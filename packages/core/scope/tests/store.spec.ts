@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import {
   AnonymousEntries,
   createScope,
@@ -8,7 +8,7 @@ import {
   type Scope,
   type ScopeKey,
   type ScopeLayer,
-} from '@anotherharness/ah-scope'
+} from '@squidharness/squid-scope'
 
 class TestLayer implements ScopeLayer {
   readonly named: NamedEntries<number>

@@ -2,11 +2,11 @@
  * Generic-job adaptation for background terminal sends: the registry pull
  * source over the backend's consuming send reader.
  *
- * @module @anotherharness/ah-tool-terminal/background
+ * @module @squidharness/squid-tool-terminal/background
  */
 
-import type { JobOutputSource } from '@anotherharness/ah-jobs'
-import type { TerminalSendOperation } from '@anotherharness/ah-terminal'
+import type { JobOutputSource } from '@squidharness/squid-jobs'
+import type { TerminalSendOperation } from '@squidharness/squid-terminal'
 import { renderSendRead } from './render.ts'
 
 /**

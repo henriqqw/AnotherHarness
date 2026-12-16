@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-hmr",
+  "name": "@squidharness/squid-hmr",
   "description": "Coordinated module and profile configuration hot reload",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -28,30 +28,30 @@
   "author": "Shigma <shigma10826@gmail.com>",
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis-plugin-timer": "workspace:~",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/ah-app-boot": "workspace:*",
-    "@anotherharness/ah-cmdline": "workspace:*"
+    "@squidharness/cordis-plugin-timer": "workspace:~",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/squid-app-boot": "workspace:*",
+    "@squidharness/squid-cmdline": "workspace:*"
   },
   "dependencies": {
     "@babel/code-frame": "^7.29.0",
     "chokidar": "^4.0.3",
     "node-addon-require-builtin": "^0.1.9",
     "picomatch": "^4.0.7",
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "devDependencies": {
     "@types/babel__code-frame": "^7.27.0",
     "@types/picomatch": "^4.0.3",
     "esbuild": "^0.28.2",
-    "@anotherharness/cordis-plugin-timer": "workspace:~",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/ah-app-boot": "workspace:*",
-    "@anotherharness/ah-cmdline": "workspace:*",
-    "@anotherharness/ah-atomic-write": "workspace:*"
+    "@squidharness/cordis-plugin-timer": "workspace:~",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/squid-app-boot": "workspace:*",
+    "@squidharness/squid-cmdline": "workspace:*",
+    "@squidharness/squid-atomic-write": "workspace:*"
   }
 }

@@ -1,6 +1,6 @@
 /** Pure read-card derivation from raw result content and metadata. @module */
-import type { ReadBlockLine, ReadBlockProps } from '@anotherharness/ah-client-ui-primitives'
-import { abbreviateHomePath, relativizeToCwd } from '@anotherharness/ah-util-workspace-path'
+import type { ReadBlockLine, ReadBlockProps } from '@squidharness/squid-client-ui-primitives'
+import { abbreviateHomePath, relativizeToCwd } from '@squidharness/squid-util-workspace-path'
 import type { ToolCallBlock } from './tool-call-model.ts'
 import { parsedToolCall, singleResultText } from './raw-tool-call.ts'
 

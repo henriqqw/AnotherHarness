@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Switch } from '@anotherharness/ah-client-ui-primitives'
+import { Switch } from '@squidharness/squid-client-ui-primitives'
 
 afterEach(cleanup)
 

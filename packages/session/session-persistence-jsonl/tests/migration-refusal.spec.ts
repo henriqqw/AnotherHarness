@@ -1,12 +1,12 @@
 /** Durable EOF refusals preserve historical generations and never fall back from the selected generation. */
 
-import { Context } from '@anotherharness/cordis'
-import { SESSION_FORMAT_VERSION, SessionId } from '@anotherharness/ah-session'
-import { createSessionFormatCatalogWithChildren } from '@anotherharness/ah-session-format-catalog'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import type { SessionFormatJsonObject } from '@anotherharness/ah-session-format'
-import { SessionFormatUnsupportedError, SessionPersistenceCorruptionError } from '@anotherharness/ah-session-persistence'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
+import { Context } from '@squidharness/cordis'
+import { SESSION_FORMAT_VERSION, SessionId } from '@squidharness/squid-session'
+import { createSessionFormatCatalogWithChildren } from '@squidharness/squid-session-format-catalog'
+import type { SessionEvent } from '@squidharness/squid-session'
+import type { SessionFormatJsonObject } from '@squidharness/squid-session-format'
+import { SessionFormatUnsupportedError, SessionPersistenceCorruptionError } from '@squidharness/squid-session-persistence'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
 import { createHash } from 'node:crypto'
 import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -36,7 +36,7 @@ const releasedPrefix: readonly SessionFormatJsonObject[] = [
   ...prefix.slice(0, 2),
   { type: 'system/message', surfaceOp: 'append', data: {
     turn: 1, step: 1, message: {
-      id: 'native-system', role: 'system', source: { kind: 'plugin', plugin: '@anotherharness/ah-system-prompt' },
+      id: 'native-system', role: 'system', source: { kind: 'plugin', plugin: '@squidharness/squid-system-prompt' },
       content: [{ type: 'text', text: 'Inspect the durable audit.' }],
     },
   } },
@@ -124,7 +124,7 @@ const migrationRefusals = [
     tail: { type: 'session-log-deepseek/delivery-accepted', data: {
       sessionId: id, throughSeq: prefix.length - 1, sessionFormatVersion: 3,
     } },
-    diagnostic: '@anotherharness/ah-session-format-v2-to-v3 refuses this format v2 Session: format v2 delivery marker claims target format v3',
+    diagnostic: '@squidharness/squid-session-format-v2-to-v3 refuses this format v2 Session: format v2 delivery marker claims target format v3',
   },
   {
     name: 'source message colliding with the generated system ID',
@@ -170,7 +170,7 @@ let root: string
 const contexts: Context[] = []
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'ah-migration-refusal-'))
+  root = await mkdtemp(join(tmpdir(), 'squid-migration-refusal-'))
 })
 
 afterEach(async () => {

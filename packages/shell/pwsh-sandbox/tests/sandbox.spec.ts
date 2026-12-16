@@ -11,16 +11,16 @@ import { chmodSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it, vi } from 'vitest'
-import { Context, Service } from '@anotherharness/cordis'
-import { SandboxProvider, SandboxUnavailableError } from '@anotherharness/ah-sandbox'
-import type { ConfinedArgv, RunnerFailureRule, SandboxExecutionPolicy, SandboxPolicy } from '@anotherharness/ah-sandbox'
-import { resolvePwshPath } from '@anotherharness/ah-pwsh-local'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import { SandboxPolicyService } from '@anotherharness/ah-sandbox-policy'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
+import { Context, Service } from '@squidharness/cordis'
+import { SandboxProvider, SandboxUnavailableError } from '@squidharness/squid-sandbox'
+import type { ConfinedArgv, RunnerFailureRule, SandboxExecutionPolicy, SandboxPolicy } from '@squidharness/squid-sandbox'
+import { resolvePwshPath } from '@squidharness/squid-pwsh-local'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import { SandboxPolicyService } from '@squidharness/squid-sandbox-policy'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
 import { SandboxPwshExecutor } from '../src/index.ts'
 import { classifyRunnerFailure, isRunnerSpawnFailure, matchesSignature } from '../src/helpers.ts'
-import type { ShellExecSpec, ShellExecution, ShellRunResult } from '@anotherharness/ah-shell'
+import type { ShellExecSpec, ShellExecution, ShellRunResult } from '@squidharness/squid-shell'
 
 /** Historical foreground shorthand over the unified execute() seam. */
 async function run(x: { execute(spec: ShellExecSpec): Promise<ShellExecution> }, spec: ShellExecSpec): Promise<ShellRunResult> {
@@ -40,7 +40,7 @@ function pwshAvailable(): boolean {
   return spawnSync(resolvePwshPath(), ['-NoLogo', '-NoProfile', '-NonInteractive', '-Command', '$true'], { encoding: 'utf8' }).status === 0
 }
 
-const spillDir = mkdtempSync(join(tmpdir(), 'ah-pwsh-sandbox-spec-'))
+const spillDir = mkdtempSync(join(tmpdir(), 'squid-pwsh-sandbox-spec-'))
 
 /** One recorded provider call: the argv handed over and the policy it rode with. */
 interface ConfineCall {
@@ -89,7 +89,7 @@ async function setup(
 }
 
 describe('helpers (pure)', () => {
-  const workdir = mkdtempSync(join(tmpdir(), 'ah-pwsh-sandbox-helpers-'))
+  const workdir = mkdtempSync(join(tmpdir(), 'squid-pwsh-sandbox-helpers-'))
   afterAll(() => {
     rmSync(workdir, { recursive: true, force: true })
   })
@@ -255,7 +255,7 @@ describe.skipIf(!pwshAvailable())('SandboxPwshExecutor', () => {
   // unit tests never attempt writes outside the system temp directory. On
   // win32 there is no POSIX mode denial; the real-sandbox denial coverage
   // lives in tests/acl.e2e.ts, where the ACL runner denies scratch paths.
-  const readOnlyDir = mkdtempSync(join(tmpdir(), 'ah-pwsh-sandbox-ro-'))
+  const readOnlyDir = mkdtempSync(join(tmpdir(), 'squid-pwsh-sandbox-ro-'))
   if (process.platform !== 'win32') chmodSync(readOnlyDir, 0o555)
   const deniedWriteCommand = `[IO.File]::WriteAllText('${join(readOnlyDir, 'probe.txt')}', 'x')`
 

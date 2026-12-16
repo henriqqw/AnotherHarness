@@ -1,9 +1,9 @@
 /** Resumable desktop onboarding and preference application over Host settings. */
-import type { TranscriptViewMode } from '@anotherharness/ah-client-ui-chat/client'
-import { createSnapshotStore, shallowEqual } from '@anotherharness/ah-client-store'
+import type { TranscriptViewMode } from '@squidharness/squid-client-ui-chat/client'
+import { createSnapshotStore, shallowEqual } from '@squidharness/squid-client-store'
 import { hasOnboardingCredit } from './onboarding-balance.ts'
-import type { HostObservable } from '@anotherharness/ah-client-ui-slots'
-import type { SettingsDescribeFace, ConfigForm } from '@anotherharness/ah-client-ui-settings/client'
+import type { HostObservable } from '@squidharness/squid-client-ui-slots'
+import type { SettingsDescribeFace, ConfigForm } from '@squidharness/squid-client-ui-settings/client'
 import type { OnboardingProgress, OnboardingSettings } from '../onboarding-settings.ts'
 import type { AccountSnapshot } from './AccountSection.tsx'
 import type { DesktopOnboardingState, OnboardingChange } from './onboarding-contract.ts'

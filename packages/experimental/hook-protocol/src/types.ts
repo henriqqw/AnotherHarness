@@ -2,10 +2,10 @@
  * Dialect-neutral vocabulary and log-only events shared by the Claude Code and
  * Codex hook bridges. Payload construction, matching differences, environment,
  * and extension-point-specific decision mapping remain owned by each bridge.
- * @module @anotherharness/ah-hook-protocol/types
+ * @module @squidharness/squid-hook-protocol/types
  */
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /**
      * A hook command was invoked at a hook point — a log-only record (like

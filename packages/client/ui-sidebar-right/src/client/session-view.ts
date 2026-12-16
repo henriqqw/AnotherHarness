@@ -1,9 +1,9 @@
 /** One Sidebar view's Session reference, retained bodies and committed mount lifetime. */
-import type { ISessions, SessionReference } from '@anotherharness/ah-api-session-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
+import type { ISessions, SessionReference } from '@squidharness/squid-api-session-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
 
-declare module '@anotherharness/ah-api-session-controller/client' {
+declare module '@squidharness/squid-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     sidebarView: unknown
   }

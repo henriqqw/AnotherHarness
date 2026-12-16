@@ -3,7 +3,7 @@ description: "Virtualized raw Session log and Chat group/node tables with stream
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-experimental-session-inspector
+# @squidharness/squid-experimental-session-inspector
 
 English | [中文](README.zh.md)
 

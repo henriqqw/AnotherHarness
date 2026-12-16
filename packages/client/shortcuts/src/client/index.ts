@@ -1,7 +1,7 @@
 /** Browser command service, with one keyboard adapter per plugin lifetime. */
-import { Service } from '@anotherharness/cordis'
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-client-locale/client'
+import { Service } from '@squidharness/cordis'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-client-locale/client'
 import { ShortcutRegistry } from './registry.ts'
 import { detectEnvironment, installKeyboard } from './dom.ts'
 import { bindingIssue, initialShortcutConfig, normalizeBinding, overlappingBindings, presentBinding } from '../protocol.ts'
@@ -16,7 +16,7 @@ export type { ShortcutCatalogEntry, ShortcutCommand, ShortcutContext, ShortcutGe
 export type { ShortcutFixedInput, ShortcutFixedCommand, ShortcutFixedCatalogEntry } from './types.ts'
 export type { ShortcutBinding, ShortcutCommandId, ShortcutPlatform, ShortcutRuntime } from '../protocol.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Window-local application commands and effective keycap catalog. */
     shortcuts: Shortcuts
@@ -42,13 +42,13 @@ export default class ShortcutsService extends Service implements Shortcuts {
   constructor(ctx: Context) {
     const environment = detectEnvironment(document, navigator)
     const keyboard = environment.runtime === 'desktop'
-      ? (window as Window & { ahDesktop?: { keyboard?: DesktopKeyboardApi } }).ahDesktop?.keyboard : undefined
+      ? (window as Window & { squidDesktop?: { keyboard?: DesktopKeyboardApi } }).squidDesktop?.keyboard : undefined
     if (environment.runtime === 'desktop' && keyboard === undefined) throw new Error('Desktop keyboard bridge unavailable')
     super(ctx, 'shortcuts')
     this.keyboard = keyboard
     this.runtime = environment.runtime
     this.platform = environment.platform
-    const config = Config((globalThis as { __AH_SHORTCUTS_CONFIG__?: unknown }).__AH_SHORTCUTS_CONFIG__ ?? {})
+    const config = Config((globalThis as { __SQUID_SHORTCUTS_CONFIG__?: unknown }).__SQUID_SHORTCUTS_CONFIG__ ?? {})
     this.stopSequenceMs = config.stopSequenceMs
     this.registry = new ShortcutRegistry(this.runtime, this.platform, initialShortcutConfig())
     this.catalog = this.registry.catalog

@@ -1,8 +1,8 @@
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import { Context, Service, symbols } from '@anotherharness/cordis'
-import { Session, SessionId } from '@anotherharness/ah-session'
-import AgentRegistry, { agentEvents } from '@anotherharness/ah-agent'
-import TypertRegistry from '@anotherharness/ah-typert-registry'
+import { Context, Service, symbols } from '@squidharness/cordis'
+import { Session, SessionId } from '@squidharness/squid-session'
+import AgentRegistry, { agentEvents } from '@squidharness/squid-agent'
+import TypertRegistry from '@squidharness/squid-typert-registry'
 
 import type {
   Agent,
@@ -11,7 +11,7 @@ import type {
   AgentStatus,
   CreateAgentOptions,
   ResumeAgentOptions,
-} from '@anotherharness/ah-agent'
+} from '@squidharness/squid-agent'
 
 function stubAgent(rawId: string, overrides: Partial<Agent> = {}): Agent {
   const id = SessionId(rawId)
@@ -51,8 +51,8 @@ describe('AgentRegistry', () => {
     expect(lookup).toMatchObject({
       parameter: 'agent',
       wire: 'agentId',
-      hostTypeSymbol: '@anotherharness/ah-agent#Agent',
-      wireTypeSymbol: '@anotherharness/ah-session/types#SessionId',
+      hostTypeSymbol: '@squidharness/squid-agent#Agent',
+      wireTypeSymbol: '@squidharness/squid-session/types#SessionId',
     })
     expect(lookup?.resolve(agent.id)).toBe(agent)
     const context = ctx.typert.contexts.getHost('agent')

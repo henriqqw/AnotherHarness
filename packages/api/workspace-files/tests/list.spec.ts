@@ -9,7 +9,7 @@ let workspace: string
 let outside: string
 
 beforeEach(async () => {
-  harness = await openWorkspace('ah-workspace-files-list-')
+  harness = await openWorkspace('squid-workspace-files-list-')
   workspace = harness.workspace
   outside = harness.outside
 })

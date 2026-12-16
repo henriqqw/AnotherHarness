@@ -1,26 +1,26 @@
-# TypeScript SDK snapshot-record patch over `ah --profile sdk`.
+# TypeScript SDK snapshot-record patch over `squid --profile sdk`.
 
 # The fixture corpus must not depend on the developer's personal skill roots.
 # Ordinary product launches retain the sdk profile's default skill discovery.
 - id: skill-filesystem
-  name: '@anotherharness/ah-skill-filesystem'
+  name: '@squidharness/squid-skill-filesystem'
   config:
     includeDefaultRoots: false
 
 - id: llm-deepseek-account
-  name: '@anotherharness/ah-llm-deepseek-account'
+  name: '@squidharness/squid-llm-deepseek-account'
   config:
     thinking: enabled
     reasoningEffort: max
 
 - id: session-persistence-jsonl
-  name: '@anotherharness/ah-session-persistence-jsonl'
+  name: '@squidharness/squid-session-persistence-jsonl'
   config:
-    root: !!js ahHomePath('sessions')
-    compression: !!js "process.env.AH_SNAPSHOT === undefined ? 'zstd' : 'none'"
+    root: !!js squidHomePath('sessions')
+    compression: !!js "process.env.SQUID_SNAPSHOT === undefined ? 'zstd' : 'none'"
 
 - id: tool-subagent
-  name: '@anotherharness/ah-tool-subagent'
+  name: '@squidharness/squid-tool-subagent'
   config:
     provider: spawn
     toolName: subagent

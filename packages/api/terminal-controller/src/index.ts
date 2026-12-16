@@ -1,16 +1,16 @@
 /** Session-owned user terminals with the execution environment's system-user permissions. */
-import type { Context, Volatile } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { SessionId } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-sandbox-policy'
-import type {} from '@anotherharness/ah-working-directory'
-import { Remote, RemoteError, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
+import type { Context, Volatile } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { Agent } from '@squidharness/squid-agent'
+import type { SessionId } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-sandbox-policy'
+import type {} from '@squidharness/squid-working-directory'
+import { Remote, RemoteError, TypertRemoteService } from '@squidharness/squid-typert-protocol'
 import { discoverShells, resolveShell } from './shells.ts'
 import { detectProfiles, mergeProfiles, verifyConfiguredProfile } from './profiles.ts'
 import { AgentTerminals } from './agent-terminals.ts'
 // Type-only: the optional ctx.terminals Context merge (the agent's own PTY sessions).
-import type {} from '@anotherharness/ah-terminal'
+import type {} from '@squidharness/squid-terminal'
 import type { TerminalProfileConfig } from './profiles.ts'
 import { BrowserTerminal } from './terminal.ts'
 import { TerminalRetention } from './retention.ts'
@@ -23,7 +23,7 @@ import type {
 export type * from './types.ts'
 export type { TerminalProfileConfig } from './profiles.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Interactive user terminals, separate from the Agent terminal tool registry. */
     terminalController: TerminalController
@@ -493,7 +493,7 @@ export class TerminalController extends TypertRemoteService {
     const { env: profileEnv, ...shell } = await this.selectShell(agent, request, signal)
     const handle = await subprocess.spawnTerminal({
       argv: [shell.path, ...shell.args], cwd, cols: request.cols, rows: request.rows,
-      terminalType: 'xterm-256color', env: { ...profileEnv, AH_SESSION_ID: agent.id },
+      terminalType: 'xterm-256color', env: { ...profileEnv, SQUID_SESSION_ID: agent.id },
       shellActivity: true,
       graceMs: this.config.disposeGraceMs, signal,
     })

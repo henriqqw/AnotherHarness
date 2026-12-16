@@ -1,4 +1,4 @@
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import type {
   AgentContext,
   ISessions,
@@ -7,11 +7,11 @@ import type {
   SessionReference,
   SessionRetainInfo,
   SessionSnapshot,
-} from '@anotherharness/ah-api-session-controller/client'
-import { MutableSessionEventSource } from '@anotherharness/ah-api-session-controller/client'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { HostObservable, RootStandardSourceContribution } from '@anotherharness/ah-client-ui-slots'
-import type { SessionId } from '@anotherharness/ah-session/types'
+} from '@squidharness/squid-api-session-controller/client'
+import { MutableSessionEventSource } from '@squidharness/squid-api-session-controller/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { HostObservable, RootStandardSourceContribution } from '@squidharness/squid-client-ui-slots'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   apply,

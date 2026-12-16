@@ -3,10 +3,10 @@
  * process-group cancellation, and timeout machinery. The bridge supplies the
  * trusted stdin payload and dialect environment, then this module decodes the
  * captured outcome.
- * @module @anotherharness/ah-hook-protocol/runner
+ * @module @squidharness/squid-hook-protocol/runner
  */
 
-import type { ShellExecutor } from '@anotherharness/ah-shell'
+import type { ShellExecutor } from '@squidharness/squid-shell'
 import { parseHookOutput } from './codec.ts'
 import type { CommandHook, HookOutput } from './types.ts'
 

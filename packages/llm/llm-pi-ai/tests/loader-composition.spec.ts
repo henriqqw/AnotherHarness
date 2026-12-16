@@ -5,14 +5,14 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader, { type ModuleLoaderV2 } from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import LlmRuntime, { createMessage, createUserMessage, userAgent } from '@anotherharness/ah-llm'
-import AuthorizationService from '@anotherharness/ah-authorization'
-import LocalCredentialProvider from '@anotherharness/ah-credentials-local'
+import { Context } from '@squidharness/cordis'
+import Loader, { type ModuleLoaderV2 } from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import LlmRuntime, { createMessage, createUserMessage, userAgent } from '@squidharness/squid-llm'
+import AuthorizationService from '@squidharness/squid-authorization'
+import LocalCredentialProvider from '@squidharness/squid-credentials-local'
 import { profileComposition } from '../../../settings/settings/tests/profile-composition.ts'
-import * as LlmPiAi from '@anotherharness/ah-llm-pi-ai'
+import * as LlmPiAi from '@squidharness/squid-llm-pi-ai'
 import { assemble } from './assemble.ts'
 import { closeMockServers, mockServer, textEvents } from './mock-server.ts'
 
@@ -39,7 +39,7 @@ afterEach(async () => {
 
 /** Boot the dormant composition: a bare `llm-pi-ai` row with no config at all. */
 async function loadComposition(): Promise<{ ctx: Context; settingsPath: string }> {
-  root = await mkdtemp(join(tmpdir(), 'ah-pi-composition-'))
+  root = await mkdtemp(join(tmpdir(), 'squid-pi-composition-'))
   await writeFile(join(root, '.credentials.yaml'), 'version: 1\nrefs:\n  PI_COMPOSITION_KEY: key-from-store\n', { mode: 0o600 })
 
   const configPath = join(root, 'cordis.yml')
@@ -47,14 +47,14 @@ async function loadComposition(): Promise<{ ctx: Context; settingsPath: string }
     '- id: llm',
     "  name: 'test-llm-service'",
     '- id: credentials',
-    "  name: '@anotherharness/ah-credentials-local'",
+    "  name: '@squidharness/squid-credentials-local'",
     '  config:',
     `    path: ${JSON.stringify(join(root, '.credentials.yaml'))}`,
     '    debounceMs: 10',
     '- id: authorization',
-    "  name: '@anotherharness/ah-authorization'",
+    "  name: '@squidharness/squid-authorization'",
     '- id: llm-pi-ai',
-    "  name: '@anotherharness/ah-llm-pi-ai'",
+    "  name: '@squidharness/squid-llm-pi-ai'",
     '',
   ].join('\n'))
 
@@ -65,9 +65,9 @@ async function loadComposition(): Promise<{ ctx: Context; settingsPath: string }
   ctx.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
     ['test-llm-service', LlmRuntime],
-    ['@anotherharness/ah-credentials-local', LocalCredentialProvider],
-    ['@anotherharness/ah-authorization', AuthorizationService],
-    ['@anotherharness/ah-llm-pi-ai', LlmPiAi],
+    ['@squidharness/squid-credentials-local', LocalCredentialProvider],
+    ['@squidharness/squid-authorization', AuthorizationService],
+    ['@squidharness/squid-llm-pi-ai', LlmPiAi],
   ])
   const internal: ModuleLoaderV2 = {
     version: 'v2',

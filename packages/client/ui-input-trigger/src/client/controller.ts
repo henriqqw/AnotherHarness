@@ -7,12 +7,12 @@
  * only the source roster. One controller per session scope; the service
  * disposes it with the scope fiber.
  */
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
 import type {
   ArbitrateKey, ArbitrateOutcome, PickOutcome, ReferenceInsert,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { detectTrigger } from '../core/detect.ts'
 import { MENU_CLOSED, menuReduce, seedGroups } from '../core/menu.ts'
 import type { MenuEvent, MenuState, TriggerHit } from '../core/contract.ts'

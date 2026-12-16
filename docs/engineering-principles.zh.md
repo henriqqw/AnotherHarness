@@ -2,7 +2,7 @@
 
 [English](engineering-principles.md) | 中文
 
-本参考文档列出每个 AnotherHarness 变更都遵循的设计原则。[架构](architecture.zh.md)定义这些原则所保护的结构，[defensive-patterns.zh.md](defensive-patterns.zh.md) 涵盖故障处理。现有代码违反某项原则时，应在覆盖该领域的[规格](spec-driven-development.zh.md)中改进；无关的工作不夹带顺手重构。
+本参考文档列出每个 SQUID 变更都遵循的设计原则。[架构](architecture.zh.md)定义这些原则所保护的结构，[defensive-patterns.zh.md](defensive-patterns.zh.md) 涵盖故障处理。现有代码违反某项原则时，应在覆盖该领域的[规格](spec-driven-development.zh.md)中改进；无关的工作不夹带顺手重构。
 
 ## 插件架构中的 SOLID
 

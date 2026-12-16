@@ -6,7 +6,7 @@
  * signed-in lifecycle; nothing about a notice survives sign-out or unload.
  */
 import { afterEach, expect, it, vi } from 'vitest'
-import type { AccountBonusBatch, AccountBonusOrderId, AccountUserId } from '@anotherharness/ah-deepseek-account/types'
+import type { AccountBonusBatch, AccountBonusOrderId, AccountUserId } from '@squidharness/squid-deepseek-account/types'
 import { createBonusNoticeController, type BonusNotice } from '../src/client/bonus-notices.ts'
 
 const TIMING = { ackRetryDelayMs: 1_000, ackRetryMaxDelayMs: 60_000 }
@@ -22,7 +22,7 @@ function batch(accountId: string, orderId: string, expiresAt = '2099-01-01T00:00
     accountId: accountId as AccountUserId,
     bonuses: [{
       orderId: orderId as AccountBonusOrderId,
-      campaign: 'ah_login_bonus',
+      campaign: 'squid_login_bonus',
       amount: '5.00',
       currency: 'CNY',
       grantedAt: '2026-09-21T12:00:00Z',

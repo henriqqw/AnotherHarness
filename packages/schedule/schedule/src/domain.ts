@@ -1,11 +1,11 @@
 /**
  * Strict Schedule decoding, replay, time validation, and framing.
- * @module @anotherharness/ah-schedule
+ * @module @squidharness/squid-schedule
  */
 
 import { Temporal } from '@js-temporal/polyfill'
-import { SessionLogOffset } from '@anotherharness/ah-session'
-import type { SessionEvent, SessionLogOffset as SessionLogOffsetType } from '@anotherharness/ah-session'
+import { SessionLogOffset } from '@squidharness/squid-session'
+import type { SessionEvent, SessionLogOffset as SessionLogOffsetType } from '@squidharness/squid-session'
 import type {
   AfterScheduleRecord,
   AtInput,

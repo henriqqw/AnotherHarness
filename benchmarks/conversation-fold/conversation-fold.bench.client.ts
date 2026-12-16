@@ -57,7 +57,7 @@ const PREPARING_CASES = [
 const WORKER = join(
   import.meta.dirname,
   '..',
-  '.ah-build',
+  '.squid-build',
   'conversation-fold',
   'conversation-fold.worker.js',
 )

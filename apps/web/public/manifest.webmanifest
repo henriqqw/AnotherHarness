@@ -1,6 +1,6 @@
 {
-  "name": "AnotherHarness",
-  "short_name": "AH",
+  "name": "SQUID",
+  "short_name": "SQUID",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

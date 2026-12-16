@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-api-gateway",
+  "name": "@squidharness/squid-api-gateway",
   "description": "Typert Remote Host dispatcher and Client API endpoint",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -33,11 +33,11 @@
       "default": "./lib/types/stream-protocol.js"
     }
   },
-  "ah": {
+  "squid": {
     "client": {
       "inject": [
-        "@anotherharness/ah-typert-registry",
-        "@anotherharness/ah-client-connection"
+        "@squidharness/squid-typert-registry",
+        "@squidharness/squid-client-connection"
       ],
       "platform": "web",
       "immediately": true
@@ -55,26 +55,26 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-deque": "workspace:*",
-    "@anotherharness/ah-timeout": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/squid-deque": "workspace:*",
+    "@squidharness/squid-timeout": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
     "ws": "^8.21.3",
-    "@anotherharness/ah-typert-protocol": "workspace:*"
+    "@squidharness/squid-typert-protocol": "workspace:*"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-client-connection": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-client-connection": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-cmdline": "workspace:*",
-    "@anotherharness/ah-client-connection": "workspace:*",
-    "@anotherharness/ah-host-webserver": "workspace:*",
-    "@anotherharness/ah-remote-mock": "workspace:*",
-    "@anotherharness/ah-typert-registry": "workspace:*",
-    "@anotherharness/ah-util-crypto": "workspace:*",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-cmdline": "workspace:*",
+    "@squidharness/squid-client-connection": "workspace:*",
+    "@squidharness/squid-host-webserver": "workspace:*",
+    "@squidharness/squid-remote-mock": "workspace:*",
+    "@squidharness/squid-typert-registry": "workspace:*",
+    "@squidharness/squid-util-crypto": "workspace:*",
     "@types/ws": "^8.18.1",
-    "@anotherharness/cordis": "workspace:~",
+    "@squidharness/cordis": "workspace:~",
     "zod": "^4.4.3"
   }
 }

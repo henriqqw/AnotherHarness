@@ -1,4 +1,4 @@
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it } from 'vitest'
 import ComputerUseRegistry from '../src/index.ts'
 import { ComputerUseProviderName } from '../src/brand.ts'

@@ -1,7 +1,7 @@
 /** Pure replay fold and strict decoder for durable goal changes. */
 
-import type { MessageSource } from '@anotherharness/ah-llm'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import type { MessageSource } from '@squidharness/squid-llm'
+import type { SessionEvent } from '@squidharness/squid-session'
 import { GOAL_CHANGE_VERSION, GoalId } from './runtime.ts'
 import type { GoalBlockReason, GoalPhase, GoalRef, GoalSnapshot } from './types.ts'
 import type {

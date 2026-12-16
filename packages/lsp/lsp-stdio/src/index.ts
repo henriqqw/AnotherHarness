@@ -8,18 +8,18 @@
  *
  * Namespace plugin (named exports, no default export). Lifecycle is effect-scoped: disposal
  * unregisters from `ctx.lsp` and tears down every live server.
- * @module @anotherharness/ah-lsp-stdio
+ * @module @squidharness/squid-lsp-stdio
  */
 
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { LspError, LspProviderId } from '@anotherharness/ah-lsp'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { LspError, LspProviderId } from '@squidharness/squid-lsp'
 import type {
   LspProvider,
   LspProviderQuery,
   LspQueryResult,
-} from '@anotherharness/ah-lsp'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
+} from '@squidharness/squid-lsp'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
 import { abortable, abortError } from './abort.ts'
 import { canonicalizeWorkspace, readHostSource } from './host.ts'
 import type { HostWorkspace } from './host.ts'

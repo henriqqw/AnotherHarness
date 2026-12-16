@@ -1,6 +1,6 @@
 /** Target-scoped watch streams with explicit delivery and asynchronous release barriers. */
 import { vi } from 'vitest'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type { WatchWorkspaceDirectory } from '../src/client/face.ts'
 
 type Event = 'ready' | 'change'

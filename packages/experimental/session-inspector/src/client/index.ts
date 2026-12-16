@@ -1,8 +1,8 @@
 /** Browser plugin contributing the Session Inspector Log sidebar tab. */
 
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-client-locale/client'
-import type {} from '@anotherharness/ah-client-ui-sidebar-right/client'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-client-locale/client'
+import type {} from '@squidharness/squid-client-ui-sidebar-right/client'
 import { en, NS, zh } from './locales.ts'
 import { registerInspectorTab } from './views/index.ts'
 

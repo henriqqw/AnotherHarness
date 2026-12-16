@@ -3,17 +3,17 @@
  * every backend uses for its replacement user message, plus the predicate that
  * recognizes persisted checkpoints.
  *
- * The seam itself lives in `@anotherharness/ah-compaction`, which re-exports these
+ * The seam itself lives in `@squidharness/squid-compaction`, which re-exports these
  * contracts; this module is a pure type/value/predicate outlet (no cordis
  * imports, no module augmentation) so client and wire programs can name the
  * checkpoint source without loading the host plugin's Context merges — the
- * `ah-commands/brand` shape.
+ * `squid-commands/brand` shape.
  *
- * @module @anotherharness/ah-compaction/checkpoint
+ * @module @squidharness/squid-compaction/checkpoint
  */
 
-import type { MessageSource } from '@anotherharness/ah-llm/message'
-import type { CommandId } from '@anotherharness/ah-commands/brand'
+import type { MessageSource } from '@squidharness/squid-llm/message'
+import type { CommandId } from '@squidharness/squid-commands/brand'
 import type { CompactionId } from './brand.ts'
 
 const COMPACT_CHECKPOINT_MARKER = Object.freeze({ kind: 'compact-checkpoint' } as const)

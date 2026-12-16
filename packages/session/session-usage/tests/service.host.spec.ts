@@ -6,15 +6,15 @@
  */
 
 import { afterEach, describe, expect, it, vi, type Mock } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import type { AssistantStreamRecord, TokenUsage } from '@anotherharness/ah-llm'
-import SessionStore, { SESSION_FORMAT_VERSION, SessionId, SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
-import type { Session, SessionEvent, SessionHeader } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import type { SessionObservation, SessionRecord } from '@anotherharness/ah-session-query'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import UsageService from '@anotherharness/ah-session-usage'
-import type { UsageLedgerState } from '@anotherharness/ah-session-usage/src/ledger.ts'
+import { Context } from '@squidharness/cordis'
+import type { AssistantStreamRecord, TokenUsage } from '@squidharness/squid-llm'
+import SessionStore, { SESSION_FORMAT_VERSION, SessionId, SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
+import type { Session, SessionEvent, SessionHeader } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import type { SessionObservation, SessionRecord } from '@squidharness/squid-session-query'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import UsageService from '@squidharness/squid-session-usage'
+import type { UsageLedgerState } from '@squidharness/squid-session-usage/src/ledger.ts'
 
 const HOUR = 3_600_000
 const AS_OF = Date.parse('2026-12-16T12:00:00Z')

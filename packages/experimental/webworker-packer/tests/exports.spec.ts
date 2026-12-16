@@ -5,10 +5,10 @@ import { join } from 'node:path'
 import { expect, it, type TestContext } from 'vitest'
 import { packVfsImage, type PackOptions } from '../src/pack.ts'
 
-const SUBJECT = '@anotherharness/ah-image-export-fixture'
+const SUBJECT = '@squidharness/squid-image-export-fixture'
 
 function fixture(test: TestContext, face: unknown, source = 'export const value = 1'): PackOptions {
-  const root = mkdtempSync(join(tmpdir(), 'ah-image-exports-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid-image-exports-'))
   test.onTestFinished(() => { rmSync(root, { recursive: true, force: true }) })
   mkdirSync(join(root, 'lib'))
   writeFileSync(join(root, 'package.json'), JSON.stringify({

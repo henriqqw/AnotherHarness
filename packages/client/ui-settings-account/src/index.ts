@@ -1,9 +1,9 @@
 /** Host configuration for the account settings client. */
-import type { Context, Volatile } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-host-webserver'
-import type {} from '@anotherharness/ah-settings'
+import type { Context, Volatile } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-host-webserver'
+import type {} from '@squidharness/squid-settings'
 import { type ContactConfig, ContactConfigFields, CONTACT_CONFIG_GLOBAL } from './contact-config.ts'
-import z from '@anotherharness/schemastery'
+import z from '@squidharness/schemastery'
 import { OnboardingSettingsFields, type OnboardingStep, type OnboardingPurpose, type OnboardingProcess } from './onboarding-settings.ts'
 /** Public contact options and live device-local onboarding progress. */
 export interface Config extends ContactConfig {

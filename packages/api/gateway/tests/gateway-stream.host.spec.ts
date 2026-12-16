@@ -3,11 +3,11 @@ import { once } from 'node:events'
 import { queryObjects } from 'node:v8'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import WebSocket, { type RawData } from 'ws'
-import { Context, symbols } from '@anotherharness/cordis'
-import { apply as applyConnection, inject as connectionInject } from '@anotherharness/ah-client-connection'
-import WebServer from '@anotherharness/ah-host-webserver'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
-import type { AppReady } from '@anotherharness/ah-cmdline'
+import { Context, symbols } from '@squidharness/cordis'
+import { apply as applyConnection, inject as connectionInject } from '@squidharness/squid-client-connection'
+import WebServer from '@squidharness/squid-host-webserver'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
+import type { AppReady } from '@squidharness/squid-cmdline'
 import {
   Remote,
   remoteErrorOf,
@@ -19,10 +19,10 @@ import {
   type TypertContextMap,
   type TypertContextWire,
   RemoteError,
-} from '@anotherharness/ah-typert-protocol'
-import TypertRegistry from '@anotherharness/ah-typert-registry'
+} from '@squidharness/squid-typert-protocol'
+import TypertRegistry from '@squidharness/squid-typert-registry'
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     'fixture/rejected': { readonly retryable: boolean }
     'fixture/broken': { readonly count: bigint }
@@ -35,7 +35,7 @@ import TypertGatewayService, {
   type TypertRemoteEventDispatch,
   type TypertRemoteEventInvocation,
   type TypertRemoteEventOutcome,
-} from '@anotherharness/ah-api-gateway'
+} from '@squidharness/squid-api-gateway'
 import { z } from 'zod'
 import type {
   RemoteEventClientId,

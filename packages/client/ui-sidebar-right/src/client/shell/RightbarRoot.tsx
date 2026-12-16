@@ -1,7 +1,7 @@
 /** Root-scoped controller for the right Sidebar's Session content. */
 import { useLayoutEffect } from 'react'
-import type { HostObservable, InjectFace, PropsRenderSlots, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type { SessionReference } from '@anotherharness/ah-api-session-controller/client'
+import type { HostObservable, InjectFace, PropsRenderSlots, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type { SessionReference } from '@squidharness/squid-api-session-controller/client'
 import type { SidebarSessionViewSnapshot } from '../session-views.ts'
 import type {} from '../contract/slots.ts'
 import css from './SidebarRight.module.css'

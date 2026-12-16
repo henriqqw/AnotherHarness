@@ -2,21 +2,21 @@
  * JSON-RPC methods and notifications for out-of-process harness SDKs.
  * The surrounding context owns plugins, persistence, and configured adapters.
  *
- * @module @anotherharness/ah-sdk-jsonrpc-server/server
+ * @module @squidharness/squid-sdk-jsonrpc-server/server
  */
 
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import { resolve } from 'node:path'
-import { brandString } from '@anotherharness/ah-brand'
-import type { Agent, AgentHandle } from '@anotherharness/ah-agent'
-import { admitEncodedImages, type EncodedImageAttachment, type ImageAttachmentRef } from '@anotherharness/ah-attachment'
-import { createUserMessage, ReasoningEffortId, type ContentBlock, type LlmRuntime } from '@anotherharness/ah-llm'
-import { carrierKeyOf, type Scoped } from '@anotherharness/ah-scope'
-import type { SessionId, SessionLogOffset } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-working-directory'
-import type SubagentRuntime from '@anotherharness/ah-subagent'
-import type { SubagentRunEndInfo } from '@anotherharness/ah-subagent'
-import * as LlmDeepSeek from '@anotherharness/ah-llm-deepseek-api-key'
+import { brandString } from '@squidharness/squid-brand'
+import type { Agent, AgentHandle } from '@squidharness/squid-agent'
+import { admitEncodedImages, type EncodedImageAttachment, type ImageAttachmentRef } from '@squidharness/squid-attachment'
+import { createUserMessage, ReasoningEffortId, type ContentBlock, type LlmRuntime } from '@squidharness/squid-llm'
+import { carrierKeyOf, type Scoped } from '@squidharness/squid-scope'
+import type { SessionId, SessionLogOffset } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-working-directory'
+import type SubagentRuntime from '@squidharness/squid-subagent'
+import type { SubagentRunEndInfo } from '@squidharness/squid-subagent'
+import * as LlmDeepSeek from '@squidharness/squid-llm-deepseek-api-key'
 import type {
   InitializeParams,
   InitializeResult,
@@ -31,7 +31,7 @@ import type {
   SdkEncodedImageBlock,
   SubagentFinishedNotification,
   SubagentStartedNotification,
-} from '@anotherharness/ah-sdk-protocol'
+} from '@squidharness/squid-sdk-protocol'
 
 interface SessionRecord {
   handle: AgentHandle
@@ -184,7 +184,7 @@ export class HarnessSdkJsonRpcServer {
     this.reasoningEffort = reasoningEffort
     this.maxTokens = params.maxTokens
     this.initialized = true
-    return { serverInfo: { name: 'another-harness-sdk-runtime', version: '0.0.1' } }
+    return { serverInfo: { name: 'squidharness-sdk-runtime', version: '0.0.1' } }
   }
 
   /**
@@ -346,7 +346,7 @@ export class HarnessSdkJsonRpcServer {
       case 'shutdown':
         return this.shutdown()
       default:
-        throw new Error(`unknown AnotherHarness SDK runtime method: ${method}`)
+        throw new Error(`unknown SQUID SDK runtime method: ${method}`)
     }
   }
 
@@ -369,7 +369,7 @@ export class HarnessSdkJsonRpcServer {
     // No preset composition: this server's compositions keep the model-facing
     // rows in the host plane, so this agent reads them from the global layer. A
     // deployment that configures a roster has to join one here first
-    // (@anotherharness/ah-agent-preset-registry README, "Composing a child agent").
+    // (@squidharness/squid-agent-preset-registry README, "Composing a child agent").
     const handle = await this.ctx.agents.create({
       sessionId: brandString<SessionId>(sessionId),
       meta: { cwd: this.cwd },

@@ -5,17 +5,17 @@
 import { randomUUID } from 'node:crypto'
 import { chmod, lstat, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { dirname, isAbsolute, join } from 'node:path'
-import z from '@anotherharness/schemastery'
-import { Context, Service, type Volatile } from '@anotherharness/cordis'
-import type {} from '@anotherharness/cordis-plugin-loader'
-import type {} from '@anotherharness/ah-settings'
-import type {} from '@anotherharness/ah-agent-preset-registry'
-import type {} from '@anotherharness/ah-subprocess'
-import type { Domain } from '@anotherharness/ah-storage-domain'
-import { Remote, RemoteError, remoteErrorOf, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
+import z from '@squidharness/schemastery'
+import { Context, Service, type Volatile } from '@squidharness/cordis'
+import type {} from '@squidharness/cordis-plugin-loader'
+import type {} from '@squidharness/squid-settings'
+import type {} from '@squidharness/squid-agent-preset-registry'
+import type {} from '@squidharness/squid-subprocess'
+import type { Domain } from '@squidharness/squid-storage-domain'
+import { Remote, RemoteError, remoteErrorOf, TypertRemoteService } from '@squidharness/squid-typert-protocol'
 import {
   isSkillName, parseSkillMarkdown, type SkillCandidate, type SkillDefinition, type SkillProviderControl, type SkillSummary,
-} from '@anotherharness/ah-skill'
+} from '@squidharness/squid-skill'
 import {
   byCodePoint, hashFile, readBundle, scanSource, walkTree, type BundleLimits, type SourceListing, type TreeSpecials,
 } from './bundle.ts'
@@ -40,7 +40,7 @@ export { treeHashOf } from './bundle.ts'
 export { publishDirectory } from './publish.ts'
 import { publishDirectory } from './publish.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Skill sources, reviewed installs, and the installed-skill ledger. */
     skillCatalog: SkillCatalogService
@@ -73,7 +73,7 @@ export interface Config {
 export const CATALOG_PROVIDER = 'catalog'
 
 /** Sidecar inside a clone's `.git` recording its link and submodule entries for scans without Git. */
-const SPECIALS_FILE = 'ah-skill-catalog.json'
+const SPECIALS_FILE = 'squid-skill-catalog.json'
 
 const NO_SPECIALS: TreeSpecials = { links: [], submodules: [] }
 

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { StopSequence, type StopTarget } from '../src/client/stop-sequence.ts'
 
 const id = (value: string): SessionId => value as SessionId

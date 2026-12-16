@@ -1,4 +1,4 @@
-/** Exercise the wheel's external Office package from a shipped ah profile. */
+/** Exercise the wheel's external Office package from a shipped squid profile. */
 import { readFile, writeFile } from 'node:fs/promises'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'

@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-typert-protocol",
+  "name": "@squidharness/squid-typert-protocol",
   "description": "Compiler-independent Remote metadata and Typert provider protocols",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -32,12 +32,12 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-brand": "workspace:*"
+    "@squidharness/squid-brand": "workspace:*"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   }
 }

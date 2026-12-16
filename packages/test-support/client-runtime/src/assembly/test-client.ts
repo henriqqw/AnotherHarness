@@ -2,18 +2,18 @@
  * Whole-client test carrier: boots an {@link AssemblyPlan} through the
  * production `bootClient` over an in-process module table, with a
  * `RemoteMock` bound to that client's Connection plugin instance.
- * @module @anotherharness/ah-client-test-runtime/src/assembly/test-client
+ * @module @squidharness/squid-client-test-runtime/src/assembly/test-client
  */
-import { Context, type Plugin } from '@anotherharness/cordis'
-import type { Entry } from '@anotherharness/cordis-plugin-loader'
-import { tearDownEntryFiber } from '@anotherharness/ah-client-modules/client'
+import { Context, type Plugin } from '@squidharness/cordis'
+import type { Entry } from '@squidharness/cordis-plugin-loader'
+import { tearDownEntryFiber } from '@squidharness/squid-client-modules/client'
 import {
   installConnection,
   type ConnectionHandle,
-} from '@anotherharness/ah-client-connection/client'
-import { bootClient } from '@anotherharness/ah-client-web/src/boot-client.ts'
-import { mountClient } from '@anotherharness/ah-client-web/src/mount.ts'
-import type { RemoteMock } from '@anotherharness/ah-remote-mock'
+} from '@squidharness/squid-client-connection/client'
+import { bootClient } from '@squidharness/squid-client-web/src/boot-client.ts'
+import { mountClient } from '@squidharness/squid-client-web/src/mount.ts'
+import type { RemoteMock } from '@squidharness/squid-remote-mock'
 import { act } from '@testing-library/react'
 import { createInProcessModules, loadPluginModules } from './modules.ts'
 import { assertPlan, graphFromRoster, type AssemblyPlan } from './roster.ts'
@@ -60,7 +60,7 @@ class SharedJsdomShims {
 
 const sharedJsdomShims = new SharedJsdomShims()
 
-const CONNECTION_PACKAGE = '@anotherharness/ah-client-connection'
+const CONNECTION_PACKAGE = '@squidharness/squid-client-connection'
 
 /** Default readiness budget; the mock answers `$events` immediately, so a miss means a boot-time fixture is absent. */
 const DEFAULT_CONNECT_TIMEOUT_MS = 5_000
@@ -177,7 +177,7 @@ export class TestClient {
    * `installConnection`, while this path supplies the mock carrier, uses
    * default recovery timings, and captures the current page hostname once for
    * later reloads. A caller-provided Connection row remains unchanged and owns
-   * its readiness behavior. The `@anotherharness/ah-api-remotes` row is
+   * its readiness behavior. The `@squidharness/squid-api-remotes` row is
    * dropped from the roster: its generated Remote clients exist only in built
    * `lib/`, and the `remote.<ns>` services the roster injects (plus the
    * namespaces the mock has rules for at this point) are provided as

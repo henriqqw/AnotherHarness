@@ -1,11 +1,11 @@
 /** Code preview metadata and body registered through the public document extension points. */
-import type { Context } from '@anotherharness/cordis'
-import { CODE_HIGHLIGHT_EXTENSIONS } from '@anotherharness/ah-client-ui-primitives'
+import type { Context } from '@squidharness/cordis'
+import { CODE_HIGHLIGHT_EXTENSIONS } from '@squidharness/squid-client-ui-primitives'
 import type {} from '../index.ts'
 import { CodeBody } from './CodeBody.tsx'
 import { en, zh } from './locales.ts'
 
-const ID = '@anotherharness/ah-client-ui-sidebar-documentpreview/code'
+const ID = '@squidharness/squid-client-ui-sidebar-documentpreview/code'
 const NS = 'sidebarCodePreview'
 
 /** @param ctx - owning plugin context. Register localized metadata and the matching keyed document body. */

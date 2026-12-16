@@ -1,6 +1,6 @@
 /** Chat-owned approval detail resolving a correlated Tool call's command. */
-import type { PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type {} from '@anotherharness/ah-client-ui-approval/client'
+import type { PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-approval/client'
 import type { ChatNode } from '../contract/chat-nodes.ts'
 
 interface ApprovalToolCall {

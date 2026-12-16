@@ -1,6 +1,6 @@
 /** Deployment configuration for the managed local SenseVoice recognizer. */
-import z from '@anotherharness/schemastery'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
+import z from '@squidharness/schemastery'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
 
 /** Local runtime, inference, and retention settings. */
 export interface Config {

@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-repeat-tool-reminder",
+  "name": "@squidharness/squid-repeat-tool-reminder",
   "description": "Repeat-tool-call guard plugin: advisory reminders when an agent loops on identical tool calls",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -27,21 +27,21 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-agent-loop": "workspace:*",
-    "@anotherharness/ah-agent-loop-testkit": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-session-projection": "workspace:*"
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-agent-loop": "workspace:*",
+    "@squidharness/squid-agent-loop-testkit": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-session-projection": "workspace:*"
   }
 }

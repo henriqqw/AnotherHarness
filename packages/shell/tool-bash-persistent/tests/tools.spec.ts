@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { isUserControlError } from '../src/index.ts'
-import { provideWorkingDirectoryFixture, unsupportedInbox } from '@anotherharness/ah-agent-loop-testkit'
-import { Context } from '@anotherharness/cordis'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import { SESSION_FORMAT_VERSION, Session, SessionId } from '@anotherharness/ah-session'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import TerminalSessionService from '@anotherharness/ah-terminal'
+import { provideWorkingDirectoryFixture, unsupportedInbox } from '@squidharness/squid-agent-loop-testkit'
+import { Context } from '@squidharness/cordis'
+import { ToolCallId } from '@squidharness/squid-llm'
+import { SESSION_FORMAT_VERSION, Session, SessionId } from '@squidharness/squid-session'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import TerminalSessionService from '@squidharness/squid-terminal'
 import type {
   TerminalBackend,
   TerminalBackendSession,
@@ -16,10 +16,10 @@ import type {
   TerminalSessionStatus,
   TerminalSignal,
   TerminalWaitReason,
-} from '@anotherharness/ah-terminal'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import * as ToolBashPersistent from '@anotherharness/ah-tool-bash-persistent'
+} from '@squidharness/squid-terminal'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import * as ToolBashPersistent from '@squidharness/squid-tool-bash-persistent'
 
 const contexts: Context[] = []
 let callNumber = 0
@@ -139,8 +139,8 @@ class StubPtySession implements TerminalBackendSession {
     if (this.mode === 'wait-for-abort' || this.mode === 'end-on-abort') {
       const done = new Promise<ReturnType<StubPtySession['result']>>((resolve) => {
         request.signal?.addEventListener('abort', () => {
-          const start = /__AH_PERSISTENT_BASH_START_[^_]+(?:-[^_]+)*__/.exec(request.text)?.[0]
-          const end = /__AH_PERSISTENT_BASH_END_[^:]+:/.exec(request.text)?.[0]
+          const start = /__SQUID_PERSISTENT_BASH_START_[^_]+(?:-[^_]+)*__/.exec(request.text)?.[0]
+          const end = /__SQUID_PERSISTENT_BASH_END_[^:]+:/.exec(request.text)?.[0]
           const output = this.mode === 'end-on-abort'
             ? `${start ?? ''}\ninterrupted\n${end ?? ''}130\n${this.motd}`
             : 'partial output'
@@ -157,7 +157,7 @@ class StubPtySession implements TerminalBackendSession {
     }
     if (this.mode === 'prompt-after-idle') {
       if (request.text.length > 0) {
-        const start = /__AH_PERSISTENT_BASH_START_[^_]+(?:-[^_]+)*__/.exec(request.text)?.[0]
+        const start = /__SQUID_PERSISTENT_BASH_START_[^_]+(?:-[^_]+)*__/.exec(request.text)?.[0]
         const output = `${start ?? ''}\npartial syntax output\n`
         this.scrollback += output
         return this.operation(Promise.resolve(this.result(output, 'inferred_idle')))
@@ -174,8 +174,8 @@ class StubPtySession implements TerminalBackendSession {
     }
     const sent = request.text.length > 0 ? request.text : this.pendingText
     this.pendingText = ''
-    const start = /__AH_PERSISTENT_BASH_START_[^_]+(?:-[^_]+)*__/.exec(sent)?.[0]
-    const end = /__AH_PERSISTENT_BASH_END_[^:]+:/.exec(sent)?.[0]
+    const start = /__SQUID_PERSISTENT_BASH_START_[^_]+(?:-[^_]+)*__/.exec(sent)?.[0]
+    const end = /__SQUID_PERSISTENT_BASH_END_[^:]+:/.exec(sent)?.[0]
     if (this.mode === 'incremental-fallback') {
       const incremental = `${start ?? ''}\nincrement\n${this.motd}`
       return this.operation(Promise.resolve(this.result(this.motd, 'stdin_read')), incremental)
@@ -495,7 +495,7 @@ describe('tool-bash-persistent', () => {
     expect(result).toContain('bash: syntax error')
     // The backend owns the prompt text, so the fallback retains it verbatim.
     expect(result.endsWith('stub> ')).toBe(true)
-    expect(result).not.toContain('AH_PERSISTENT_BASH_START')
+    expect(result).not.toContain('SQUID_PERSISTENT_BASH_START')
   })
 
   it('does not attribute old scrollback truncation to a complete current command', async () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { LocaleRuntime } from '../src/client/index.ts'
 
 function make() {

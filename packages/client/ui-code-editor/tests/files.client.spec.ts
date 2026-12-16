@@ -1,10 +1,10 @@
 /** Spec workspace/0001 AC-1, AC-2, AC-6: the editor's read and save face over the Remote. */
 import { describe, expect, it, vi } from 'vitest'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
 import { DraftStore } from '../src/client/drafts.ts'
 import { createEditorFiles, MAX_EDITABLE_BYTES, sessionFileOf, type EditorRemote } from '../src/client/files.ts'
 
-const A = 'ah-resource://file/session/s-1/src/a.ts'
+const A = 'squid-resource://file/session/s-1/src/a.ts'
 const signal = new AbortController().signal
 const bytes = (data: Uint8Array) => ({ absolutePath: '/w/src/a.ts', version: 'v1', offset: 0, data, eof: true })
 
@@ -18,7 +18,7 @@ function remote() {
 describe('editor files', () => {
   it('names the Session and path of a session address and rejects others', () => {
     expect(sessionFileOf(A)).toEqual({ sessionId: 's-1', path: 'src/a.ts' })
-    expect(() => sessionFileOf('ah-resource://file/absolute/etc/hosts')).toThrow('not a session file address')
+    expect(() => sessionFileOf('squid-resource://file/absolute/etc/hosts')).toThrow('not a session file address')
   })
 
   it('reads text, refuses binary, and reports failures', async () => {

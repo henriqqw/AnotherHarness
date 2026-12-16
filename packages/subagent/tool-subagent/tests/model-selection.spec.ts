@@ -1,14 +1,14 @@
 import { mountWorkingDirectoryFixture } from '../../subagent/tests/working-directory-fixture.ts'
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { ReasoningEffortId } from '@anotherharness/ah-llm'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import type { Agent } from '@anotherharness/ah-agent'
-import SubagentRuntime from '@anotherharness/ah-subagent'
-import type { SubagentStartRequest } from '@anotherharness/ah-subagent'
-import { Session, SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+import { Context } from '@squidharness/cordis'
+import { ReasoningEffortId } from '@squidharness/squid-llm'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import type { Agent } from '@squidharness/squid-agent'
+import SubagentRuntime from '@squidharness/squid-subagent'
+import type { SubagentStartRequest } from '@squidharness/squid-subagent'
+import { Session, SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 import { MockAdapter } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import * as mock from './scripted-provider.ts'
 import * as tool from '../src/index.ts'
@@ -38,7 +38,7 @@ function parentWithRoute(
   return { id, options, session: Session.create(id) } as unknown as Agent
 }
 
-describe('ah-tool-subagent model selection', () => {
+describe('squid-tool-subagent model selection', () => {
   it('rejects empty route ids at the configuration boundary', () => {
     expect(() => { assertAllowedModelRoutes([{ provider: '', model: 'model' }]) })
       .toThrow('requires non-empty provider and model ids')

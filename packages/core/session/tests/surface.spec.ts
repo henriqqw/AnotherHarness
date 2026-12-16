@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { SessionEvent, SurfaceEvent, SurfaceEventType } from '@anotherharness/ah-session'
+import type { SessionEvent, SurfaceEvent, SurfaceEventType } from '@squidharness/squid-session'
 import {
   Session,
   SessionId,
@@ -11,8 +11,8 @@ import {
   isReplacementSurfaceEvent,
   isSurfaceEligibleType,
   isSurfaceEvent,
-} from '@anotherharness/ah-session'
-import { SurfaceManager } from '@anotherharness/ah-session/surface'
+} from '@squidharness/squid-session'
+import { SurfaceManager } from '@squidharness/squid-session/surface'
 import {
   MessageId,
   ToolCallId,
@@ -22,10 +22,10 @@ import {
   createToolResultMessage,
   createUserMessage,
   freezeMessage,
-} from '@anotherharness/ah-llm'
-import type { ContextFormed, MessageSource } from '@anotherharness/ah-llm'
+} from '@squidharness/squid-llm'
+import type { ContextFormed, MessageSource } from '@squidharness/squid-llm'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
     'watcher': { kind: 'watcher' } & ContextFormed

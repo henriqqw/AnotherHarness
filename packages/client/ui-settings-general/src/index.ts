@@ -1,9 +1,9 @@
 /** Welcome acknowledgement stored in the plugin configuration. */
-import type {} from '@anotherharness/ah-settings'
+import type {} from '@squidharness/squid-settings'
 
-import type { Volatile, Context } from '@anotherharness/cordis'
+import type { Volatile, Context } from '@squidharness/cordis'
 
-import z from '@anotherharness/schemastery'
+import z from '@squidharness/schemastery'
 
 /** Runtime preferences projected to the browser. */
 export interface Config {

@@ -1,9 +1,9 @@
 /** Live/persisted logical-corpus resolution for session-query. */
 
-import type { Context, Fiber } from '@anotherharness/cordis'
-import type { Session, SessionEvent, SessionHeader, SessionId , SessionLogOffset } from '@anotherharness/ah-session'
-import type SessionPersistence from '@anotherharness/ah-session-persistence'
-import type { SessionPersistenceSnapshot } from '@anotherharness/ah-session-persistence'
+import type { Context, Fiber } from '@squidharness/cordis'
+import type { Session, SessionEvent, SessionHeader, SessionId , SessionLogOffset } from '@squidharness/squid-session'
+import type SessionPersistence from '@squidharness/squid-session-persistence'
+import type { SessionPersistenceSnapshot } from '@squidharness/squid-session-persistence'
 import type { SessionRecord } from './types.ts'
 import { SessionQueryError } from './config.ts'
 import { readColdSessionLog, type ColdSessionLog } from './cold-read.ts'

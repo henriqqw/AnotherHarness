@@ -13,7 +13,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import WebSocket from 'ws'
-import { initProfile, PROFILE_TEMPLATES } from '@anotherharness/ah-app-boot'
+import { initProfile, PROFILE_TEMPLATES } from '@squidharness/squid-app-boot'
 
 const REPO_ROOT = fileURLToPath(new URL('../../..', import.meta.url))
 const BUILT_BIN = join(REPO_ROOT, 'apps/cli/lib/bin.js')
@@ -23,7 +23,7 @@ const OVERLAY = fileURLToPath(new URL(
 ))
 const SECRET = 'github-webhook-real-e2e-secret'
 const DELIVERY = 'github-webhook-real-e2e-delivery'
-const MARKER = 'AH_GITHUB_WEBHOOK_REAL_E2E_OK'
+const MARKER = 'SQUID_GITHUB_WEBHOOK_REAL_E2E_OK'
 const TITLE = 'GitHub webhook real e2e'
 const authenticatedCookies = new Map<string, Promise<{ origin: string; cookie: string }>>()
 
@@ -35,7 +35,7 @@ function authenticatedWeb(launchUrl: string): Promise<{ origin: string; cookie: 
     const response = await fetch(launchUrl, { redirect: 'manual' })
     const setCookie = response.headers.get('set-cookie')
     if (response.status !== 303 || setCookie === null) {
-      throw new Error(`ah web authentication returned HTTP ${String(response.status)}`)
+      throw new Error(`squid web authentication returned HTTP ${String(response.status)}`)
     }
     return { origin: new URL(launchUrl).origin, cookie: setCookie.split(';', 1)[0]! }
   })()
@@ -89,12 +89,12 @@ function observeProcess(child: ChildProcess): ProcessObservation {
     rejectReady = reject
   })
   const timer = setTimeout(() => {
-    if (!settled) rejectReady(new Error(`ah web did not become ready within 90s:\n${output}`))
+    if (!settled) rejectReady(new Error(`squid web did not become ready within 90s:\n${output}`))
   }, 90_000)
   timer.unref()
   const append = (chunk: Buffer | string): void => {
     output = `${output}${String(chunk)}`.slice(-100_000)
-    const match = /ah web: (http:\/\/[^\s]+)/u.exec(output)
+    const match = /squid web: (http:\/\/[^\s]+)/u.exec(output)
     if (settled || match?.[1] === undefined) return
     settled = true
     clearTimeout(timer)
@@ -106,7 +106,7 @@ function observeProcess(child: ChildProcess): ProcessObservation {
     if (!settled) rejectReady(error)
   })
   child.once('exit', (code) => {
-    if (!settled) rejectReady(new Error(`ah web exited before readiness (code ${String(code)}):\n${output}`))
+    if (!settled) rejectReady(new Error(`squid web exited before readiness (code ${String(code)}):\n${output}`))
   })
   return { ready, text: () => output }
 }
@@ -276,7 +276,7 @@ async function eventually<T>(
   let lastError: unknown
   while (Date.now() < deadline) {
     if (child.exitCode !== null) {
-      throw new Error(`ah web exited while waiting for ${label} (code ${String(child.exitCode)}):\n${processOutput()}`)
+      throw new Error(`squid web exited while waiting for ${label} (code ${String(child.exitCode)}):\n${processOutput()}`)
     }
     try {
       lastValue = await probe()
@@ -351,18 +351,18 @@ async function sendGitHubDelivery(origin: string): Promise<Response> {
   })
 }
 
-describe.skipIf(!process.env.DEEPSEEK_API_KEY)('GitHub webhook through the real ah CLI and model', () => {
+describe.skipIf(!process.env.DEEPSEEK_API_KEY)('GitHub webhook through the real squid CLI and model', () => {
   it('creates, attaches, prompts, and completes a Workspace Session', async () => {
     expect(existsSync(BUILT_BIN), `missing built CLI ${BUILT_BIN}; run pnpm run build:official`).toBe(true)
-    const root = await mkdtemp(join(tmpdir(), 'ah-github-webhook-real-'))
+    const root = await mkdtemp(join(tmpdir(), 'squid-github-webhook-real-'))
     const workspacePath = join(root, 'workspace')
     await mkdir(workspacePath)
     const canonicalWorkspacePath = await realpath(workspacePath)
-    const profile = join(root, '.ah/profiles/web')
+    const profile = join(root, '.squid/profiles/web')
     initProfile(profile, PROFILE_TEMPLATES.web!.bundles)
     const manifestPath = join(profile, 'package.json')
     const manifest = JSON.parse(await readFile(manifestPath, 'utf8')) as { dependencies: Record<string, string> }
-    for (const name of ['@anotherharness/ah-webhook', '@anotherharness/ah-webhook-github']) {
+    for (const name of ['@squidharness/squid-webhook', '@squidharness/squid-webhook-github']) {
       const directory = dirname(fileURLToPath(import.meta.resolve(`${name}/package.json`)))
       const link = join(profile, 'node_modules', name)
       await mkdir(dirname(link), { recursive: true })
@@ -382,13 +382,13 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('GitHub webhook through the real 
       cwd: root,
       env: {
         ...process.env,
-        AH_AGENTS_HOME: join(root, '.agents'),
-        AH_GITHUB_E2E_MARKER: MARKER,
-        AH_GITHUB_E2E_WORKSPACE: workspacePath,
-        AH_GITHUB_WEBHOOK_PORT: String(webhookPort),
-        AH_GITHUB_WEBHOOK_SECRET: SECRET,
-        AH_HOME: join(root, '.ah'),
-        AH_TELEMETRY_DISABLED: '1',
+        SQUID_AGENTS_HOME: join(root, '.agents'),
+        SQUID_GITHUB_E2E_MARKER: MARKER,
+        SQUID_GITHUB_E2E_WORKSPACE: workspacePath,
+        SQUID_GITHUB_WEBHOOK_PORT: String(webhookPort),
+        SQUID_GITHUB_WEBHOOK_SECRET: SECRET,
+        SQUID_HOME: join(root, '.squid'),
+        SQUID_TELEMETRY_DISABLED: '1',
       },
       stdio: ['ignore', 'pipe', 'pipe'],
     })

@@ -3,7 +3,7 @@ description: "Configure explicit product usage events, OTLP/HTTP routing, batchi
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-host-product-telemetry-otel
+# @squidharness/squid-host-product-telemetry-otel
 
 English | [中文](README.zh.md)
 
@@ -25,24 +25,24 @@ Send selected product usage events to an OTLP/HTTP collector. Events carry a nam
 <a id="use-this-package"></a>
 ## Use this package
 
-Mount the plugin in a Cordis composition with the application identity; override the collector endpoint when needed. The Desktop composition mounts it when [product analytics](../../client/product-analytics/README.md) is enabled; ordinary Web does not. The standalone example below reads `AH_APP_VERSION`; Desktop supplies `AH_CLIENT_VERSION` through its native launcher. Both must name the running release; the schema rejects an absent version.
+Mount the plugin in a Cordis composition with the application identity; override the collector endpoint when needed. The Desktop composition mounts it when [product analytics](../../client/product-analytics/README.md) is enabled; ordinary Web does not. The standalone example below reads `SQUID_APP_VERSION`; Desktop supplies `SQUID_CLIENT_VERSION` through its native launcher. Both must name the running release; the schema rejects an absent version.
 
 ```yaml
-- name: '@anotherharness/ah-otel'
-- name: '@anotherharness/ah-host-product-telemetry-otel'
+- name: '@squidharness/squid-otel'
+- name: '@squidharness/squid-host-product-telemetry-otel'
   config:
-    endpoint: https://ah-otel-collector.deepseeksvc.com/v1/logs
-    serviceName: another-harness
-    serviceVersion: !!js process.env.AH_APP_VERSION
+    endpoint: https://squid-otel-collector.deepseeksvc.com/v1/logs
+    serviceName: squidharness
+    serviceVersion: !!js process.env.SQUID_APP_VERSION
     compression: gzip
     scheduledDelayMillis: 30000
 ```
 
 | Field | Default | Meaning |
 |---|---|---|
-| `endpoint` | `https://ah-otel-collector.deepseeksvc.com/v1/logs` | Full HTTP(S) logs URL |
+| `endpoint` | `https://squid-otel-collector.deepseeksvc.com/v1/logs` | Full HTTP(S) logs URL |
 | `serviceName`, `serviceVersion` | required | Application identity on the OTel resource |
-| `channel` | `ah_otel_report` | Collector `x-channel` header |
+| `channel` | `squid_otel_report` | Collector `x-channel` header |
 | `compression` | SDK environment | `gzip` or `none`; omission honors OTel compression environment variables |
 | `maxExportBatchSize`, `maxQueueSize` | `512`, `2048` | Record-count limits; batch size cannot exceed queue size |
 | `scheduledDelayMillis` | `30000` | Partial-batch export interval |

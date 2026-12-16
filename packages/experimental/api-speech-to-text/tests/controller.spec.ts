@@ -1,8 +1,8 @@
 /** Authenticated speech domain methods validate audio before selecting a recognizer. */
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { afterEach, expect, it, vi } from 'vitest'
-import SpeechToText from '@anotherharness/ah-experimental-speech-to-text'
-import type { SpeechProviderId } from '@anotherharness/ah-experimental-speech-to-text/types'
+import SpeechToText from '@squidharness/squid-experimental-speech-to-text'
+import type { SpeechProviderId } from '@squidharness/squid-experimental-speech-to-text/types'
 import SpeechController from '../src/index.ts'
 
 const roots: Context[] = []

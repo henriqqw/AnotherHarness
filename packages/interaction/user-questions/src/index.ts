@@ -1,25 +1,25 @@
 /**
  * Service Definition for the user-questions capability seam (`ctx.userQuestions`): a UI-backed service for
  * pausing an agent tool call until the human answers a question. The model-
- * facing tool lives in `@anotherharness/ah-tool-ask-user`; UI packages compose
+ * facing tool lives in `@squidharness/squid-tool-ask-user`; UI packages compose
  * answerers on the Agent-scoped Cordis waterfall.
  *
- * @module @anotherharness/ah-user-questions
+ * @module @squidharness/squid-user-questions
  */
 
-import { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-agent'
-import { createUserMessage, HarnessError, type MessageId, type ToolCallId, type UserMessage } from '@anotherharness/ah-llm'
-import type { Session } from '@anotherharness/ah-session'
-import { scopeTarget } from '@anotherharness/ah-scope'
-import { Remote, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
-import type { Agent } from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-session-projection'
-import z from '@anotherharness/schemastery'
+import { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-agent'
+import { createUserMessage, HarnessError, type MessageId, type ToolCallId, type UserMessage } from '@squidharness/squid-llm'
+import type { Session } from '@squidharness/squid-session'
+import { scopeTarget } from '@squidharness/squid-scope'
+import { Remote, TypertRemoteService } from '@squidharness/squid-typert-protocol'
+import type { Agent } from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-session-projection'
+import z from '@squidharness/schemastery'
 import { userQuestionProjectionDefinition } from './projection.ts'
 import { TimedQuestionWait } from './timed-wait.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     userQuestions: UserQuestionService
   }

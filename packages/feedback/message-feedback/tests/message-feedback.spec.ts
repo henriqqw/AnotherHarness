@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import type { MessageId } from '@anotherharness/ah-llm/brand'
-import { Session, SessionId, SessionLogOffset, SessionSeq, type SessionEvent } from '@anotherharness/ah-session'
-import { remoteMethods } from '@anotherharness/ah-typert-protocol'
+import { Context } from '@squidharness/cordis'
+import type { MessageId } from '@squidharness/squid-llm/brand'
+import { Session, SessionId, SessionLogOffset, SessionSeq, type SessionEvent } from '@squidharness/squid-session'
+import { remoteMethods } from '@squidharness/squid-typert-protocol'
 import MessageFeedbackService from '../src/index.ts'
 import type {
   MessageFeedbackItem,

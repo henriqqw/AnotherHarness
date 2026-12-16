@@ -1,4 +1,4 @@
-/** Verify npm's physical package placement for two incompatible AH releases. */
+/** Verify npm's physical package placement for two incompatible SQUID releases. */
 
 import { readFileSync } from 'node:fs'
 import { posix, resolve } from 'node:path'
@@ -10,15 +10,15 @@ import {
   type RegistryIndex,
 } from './benchmark-npm-resolution.ts'
 
-const AH_PACKAGE = '@anotherharness/ah'
-const CORDIS_PACKAGE = '@anotherharness/cordis'
-const NESTED_AH_ALIAS = 'ah-previous'
-const NESTED_AH_PATH = `node_modules/${NESTED_AH_ALIAS}`
+const SQUID_PACKAGE = '@squidharness/squid'
+const CORDIS_PACKAGE = '@squidharness/cordis'
+const NESTED_SQUID_ALIAS = 'squid-previous'
+const NESTED_SQUID_PATH = `node_modules/${NESTED_SQUID_ALIAS}`
 const DEPENDENCY_FIELDS = ['dependencies', 'optionalDependencies', 'peerDependencies'] as const
 
 /**
  * Resolution work accepted from the dual-release graph, in
- * `ahPackagesPerVersion * checkedAhEdges` units.
+ * `squidPackagesPerVersion * checkedSquidEdges` units.
  *
  * npm's hoisted placement re-checks every internal edge against the incoming
  * edges of its peer target (`canPlacePeers` calls `checkCanPlaceNoCurrent`,
@@ -50,7 +50,7 @@ const NPM_HANG_GUARD_MS = Math.round(
 )
 
 /** Synthetic incompatible versions used to expose cross-release placement errors. */
-export const SYNTHETIC_AH_VERSIONS = ['0.1.0', '0.2.0'] as const
+export const SYNTHETIC_SQUID_VERSIONS = ['0.1.0', '0.2.0'] as const
 
 interface MutableRegistryManifest {
   name: string
@@ -62,13 +62,13 @@ interface MutableRegistryManifest {
 }
 
 /** Summary of a verified two-release npm layout. */
-export interface AhInstallLayoutSummary {
-  readonly ahPackagesPerVersion: number
-  readonly checkedAhEdges: number
+export interface SquidInstallLayoutSummary {
+  readonly squidPackagesPerVersion: number
+  readonly checkedSquidEdges: number
 }
 
-function isAhPackage(name: string): boolean {
-  return name === AH_PACKAGE || name.startsWith(`${AH_PACKAGE}-`)
+function isSquidPackage(name: string): boolean {
+  return name === SQUID_PACKAGE || name.startsWith(`${SQUID_PACKAGE}-`)
 }
 
 function cloneForVersion(manifest: object, version: string): MutableRegistryManifest {
@@ -78,35 +78,35 @@ function cloneForVersion(manifest: object, version: string): MutableRegistryMani
     const dependencies = cloned[field]
     if (dependencies === undefined) continue
     for (const name of Object.keys(dependencies)) {
-      if (isAhPackage(name)) dependencies[name] = `^${version}`
+      if (isSquidPackage(name)) dependencies[name] = `^${version}`
     }
   }
   return cloned
 }
 
 /**
- * Replace the working release with two incompatible, internally consistent AH releases.
+ * Replace the working release with two incompatible, internally consistent SQUID releases.
  * @param index - Registry metadata containing the working release.
  * @param sourceVersion - Workspace version copied into each synthetic release.
- * @returns Registry metadata containing both synthetic AH releases and unchanged external packages.
+ * @returns Registry metadata containing both synthetic SQUID releases and unchanged external packages.
  */
-export function buildDualAhRegistry(index: RegistryIndex, sourceVersion: string): RegistryIndex {
+export function buildDualSquidRegistry(index: RegistryIndex, sourceVersion: string): RegistryIndex {
   const output = new Map(index)
-  let ahPackages = 0
+  let squidPackages = 0
   for (const [name, versions] of index) {
-    if (!isAhPackage(name)) {
+    if (!isSquidPackage(name)) {
       output.set(name, versions)
       continue
     }
     const source = versions.get(sourceVersion)
     if (source === undefined) throw new Error(`${name} has no workspace version ${sourceVersion}`)
-    ahPackages++
-    output.set(name, new Map(SYNTHETIC_AH_VERSIONS.map(version => [
+    squidPackages++
+    output.set(name, new Map(SYNTHETIC_SQUID_VERSIONS.map(version => [
       version,
       cloneForVersion(source, version),
     ])))
   }
-  if (ahPackages === 0) throw new Error('registry contains no AH packages')
+  if (squidPackages === 0) throw new Error('registry contains no SQUID packages')
   return output
 }
 
@@ -142,44 +142,44 @@ function setDifference(left: ReadonlySet<string>, right: ReadonlySet<string>): s
 }
 
 /**
- * Assert that npm isolates both AH releases while sharing the Cordis runtime.
+ * Assert that npm isolates both SQUID releases while sharing the Cordis runtime.
  * @param packageLock - Metadata-only package lock produced by npm.
- * @returns Counts for the verified AH packages and dependency edges.
+ * @returns Counts for the verified SQUID packages and dependency edges.
  */
-export function assertDualAhInstallLayout(packageLock: NpmPackageLock): AhInstallLayoutSummary {
-  const [nestedVersion, rootVersion] = SYNTHETIC_AH_VERSIONS
+export function assertDualSquidInstallLayout(packageLock: NpmPackageLock): SquidInstallLayoutSummary {
+  const [nestedVersion, rootVersion] = SYNTHETIC_SQUID_VERSIONS
   const errors: string[] = []
   const namesByVersion = new Map<string, Set<string>>([
     [nestedVersion, new Set()],
     [rootVersion, new Set()],
   ])
   const installed = Object.entries(packageLock.packages)
-  let checkedAhEdges = 0
+  let checkedSquidEdges = 0
 
   for (const [path, manifest] of installed) {
     const name = packageNameAtPath(path, manifest)
     if (name === 'react' || name === 'react-dom') {
-      errors.push(`${path}: ${name} is a browser build input, not a dependency of the synthetic AH-only consumer`)
+      errors.push(`${path}: ${name} is a browser build input, not a dependency of the synthetic SQUID-only consumer`)
     }
-    if (name === undefined || !isAhPackage(name)) continue
+    if (name === undefined || !isSquidPackage(name)) continue
     const version = manifest.version
     if (version !== nestedVersion && version !== rootVersion) {
-      errors.push(`${path}: expected AH version ${nestedVersion} or ${rootVersion}, got ${String(version)}`)
+      errors.push(`${path}: expected SQUID version ${nestedVersion} or ${rootVersion}, got ${String(version)}`)
       continue
     }
     namesByVersion.get(version)?.add(name)
     const expectedPath = version === rootVersion
       ? `node_modules/${name}`
-      : name === AH_PACKAGE
-        ? NESTED_AH_PATH
-        : `${NESTED_AH_PATH}/node_modules/${name}`
+      : name === SQUID_PACKAGE
+        ? NESTED_SQUID_PATH
+        : `${NESTED_SQUID_PATH}/node_modules/${name}`
     if (path !== expectedPath) {
       errors.push(`${path}: expected ${name}@${version} at ${expectedPath}`)
     }
 
     for (const field of DEPENDENCY_FIELDS) {
       for (const dependency of Object.keys(manifest[field] ?? {})) {
-        if (!isAhPackage(dependency)) continue
+        if (!isSquidPackage(dependency)) continue
         const targetPath = resolvePackagePath(packageLock.packages, path, dependency)
         const optionalPeer = field === 'peerDependencies'
           && manifest.peerDependenciesMeta?.[dependency]?.optional === true
@@ -188,7 +188,7 @@ export function assertDualAhInstallLayout(packageLock: NpmPackageLock): AhInstal
           errors.push(`${path}: ${field} ${dependency} does not resolve`)
           continue
         }
-        checkedAhEdges++
+        checkedSquidEdges++
         const targetVersion = packageLock.packages[targetPath]?.version
         if (targetVersion !== version) {
           errors.push(
@@ -201,8 +201,8 @@ export function assertDualAhInstallLayout(packageLock: NpmPackageLock): AhInstal
 
   const nestedNames = namesByVersion.get(nestedVersion) ?? new Set<string>()
   const rootNames = namesByVersion.get(rootVersion) ?? new Set<string>()
-  if (!nestedNames.has(AH_PACKAGE)) errors.push(`${NESTED_AH_PATH}: missing ${AH_PACKAGE}@${nestedVersion}`)
-  if (!rootNames.has(AH_PACKAGE)) errors.push(`node_modules/${AH_PACKAGE}: missing ${AH_PACKAGE}@${rootVersion}`)
+  if (!nestedNames.has(SQUID_PACKAGE)) errors.push(`${NESTED_SQUID_PATH}: missing ${SQUID_PACKAGE}@${nestedVersion}`)
+  if (!rootNames.has(SQUID_PACKAGE)) errors.push(`node_modules/${SQUID_PACKAGE}: missing ${SQUID_PACKAGE}@${rootVersion}`)
   const onlyNested = setDifference(nestedNames, rootNames)
   const onlyRoot = setDifference(rootNames, nestedNames)
   if (onlyNested.length > 0) errors.push(`only ${nestedVersion} contains: ${onlyNested.join(', ')}`)
@@ -215,21 +215,21 @@ export function assertDualAhInstallLayout(packageLock: NpmPackageLock): AhInstal
   }
 
   if (errors.length > 0) throw new Error(`invalid npm install layout:\n${errors.map(error => `  - ${error}`).join('\n')}`)
-  return { ahPackagesPerVersion: rootNames.size, checkedAhEdges }
+  return { squidPackagesPerVersion: rootNames.size, checkedSquidEdges }
 }
 
 /**
  * Reject a verified dual-release graph that exceeds the resolution work budget.
- * @param summary - Counts returned by {@link assertDualAhInstallLayout}.
+ * @param summary - Counts returned by {@link assertDualSquidInstallLayout}.
  * @returns The verified resolution work units.
  */
-export function assertResolutionWorkBudget(summary: AhInstallLayoutSummary): number {
-  const units = summary.ahPackagesPerVersion * summary.checkedAhEdges
+export function assertResolutionWorkBudget(summary: SquidInstallLayoutSummary): number {
+  const units = summary.squidPackagesPerVersion * summary.checkedSquidEdges
   if (units > MAX_RESOLUTION_WORK_UNITS) {
     throw new Error(
       'dual-release graph exceeds the resolution work budget: '
-      + `${String(summary.ahPackagesPerVersion)} package(s) per release x `
-      + `${String(summary.checkedAhEdges)} internal edge(s) = ${String(units)} unit(s), `
+      + `${String(summary.squidPackagesPerVersion)} package(s) per release x `
+      + `${String(summary.checkedSquidEdges)} internal edge(s) = ${String(units)} unit(s), `
       + `budget ${String(MAX_RESOLUTION_WORK_UNITS)} unit(s)\n`
       + '  npm re-checks every internal edge against the incoming edges of its peer target, so the resolution\n'
       + '  cost grows with this product. Measure the new cost and raise MAX_RESOLUTION_WORK_UNITS in\n'
@@ -247,18 +247,18 @@ function workspaceVersion(root: string): string {
 
 async function main(): Promise<void> {
   const root = resolve(import.meta.dirname, '..')
-  const index = buildDualAhRegistry(buildRegistryIndex(root), workspaceVersion(root))
-  const [nestedVersion, rootVersion] = SYNTHETIC_AH_VERSIONS
+  const index = buildDualSquidRegistry(buildRegistryIndex(root), workspaceVersion(root))
+  const [nestedVersion, rootVersion] = SYNTHETIC_SQUID_VERSIONS
   const result = await resolveNpmPackageLock(index, {
-    [AH_PACKAGE]: rootVersion,
-    [NESTED_AH_ALIAS]: `npm:${AH_PACKAGE}@${nestedVersion}`,
+    [SQUID_PACKAGE]: rootVersion,
+    [NESTED_SQUID_ALIAS]: `npm:${SQUID_PACKAGE}@${nestedVersion}`,
   }, NPM_HANG_GUARD_MS, 'npm resolution hang guard')
   if (result.archiveRequests !== 0) throw new Error(`npm requested ${String(result.archiveRequests)} package archive(s)`)
-  const summary = assertDualAhInstallLayout(result.packageLock)
+  const summary = assertDualSquidInstallLayout(result.packageLock)
   const units = assertResolutionWorkBudget(summary)
   console.log(
-    `verify-npm-install-layout: ${String(summary.ahPackagesPerVersion)} AH package(s) per release and `
-    + `${String(summary.checkedAhEdges)} internal edge(s) verified in ${(result.durationMs / 1000).toFixed(2)} s; `
+    `verify-npm-install-layout: ${String(summary.squidPackagesPerVersion)} SQUID package(s) per release and `
+    + `${String(summary.checkedSquidEdges)} internal edge(s) verified in ${(result.durationMs / 1000).toFixed(2)} s; `
     + `${String(units)} of ${String(MAX_RESOLUTION_WORK_UNITS)} budgeted resolution work unit(s); `
     + `both releases share one Cordis installation; ${String(result.unknownPackages.length)} unavailable optional `
     + 'package name(s) ignored by npm.',

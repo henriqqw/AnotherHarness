@@ -1,7 +1,7 @@
 /** Generic unary RPC contracts shared by the Host and Client Connection halves. */
 
-import type { Branded } from '@anotherharness/ah-brand'
-import type { PeerScope } from '@anotherharness/ah-typert-protocol'
+import type { Branded } from '@squidharness/squid-brand'
+import type { PeerScope } from '@squidharness/squid-typert-protocol'
 
 /** Correlation id minted by a caller and echoed by the Connection response. */
 export type RpcId = Branded<'rpc-id'>

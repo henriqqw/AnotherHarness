@@ -1,17 +1,17 @@
 /**
  * Pure types of the goal domain: the ONE home of the `goal` projection-key
  * declaration plus the durable payload vocabulary it carries, free of this
- * package's host-side imports (cordis events, ah-agent, ah-llm, the
+ * package's host-side imports (cordis events, squid-agent, squid-llm, the
  * service). Two namespace projections serve it — `./types` for host
  * consumers, `./client` (the browser half-entry's re-export) for client
  * aggregates — with zero content duplication. Host-coupled domain
  * vocabulary (message sources, events, fold shapes) lives in ./domain.ts.
  *
- * @module @anotherharness/ah-goal/types
+ * @module @squidharness/squid-goal/types
  */
 
-import type { Branded } from '@anotherharness/ah-brand'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { Branded } from '@squidharness/squid-brand'
+import type { SessionId } from '@squidharness/squid-session/types'
 
 /** Identifies one goal across its durable revisions. */
 export type GoalId = Branded<'GoalId'>
@@ -125,7 +125,7 @@ export interface GoalProjectionState {
   readonly failure: string | null
 }
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     goal: GoalProjectionState
   }
@@ -140,7 +140,7 @@ declare module '@anotherharness/ah-session-projection/types' {
   }
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /**
      * Process-local goal activation changed for one session.

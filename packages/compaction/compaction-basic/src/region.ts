@@ -2,7 +2,7 @@
  * Surface retention selection and the shared log-recorded compaction
  * transaction for automatic open-turn and manual idle-session compaction.
  *
- * @module @anotherharness/ah-compaction-basic/region
+ * @module @squidharness/squid-compaction-basic/region
  */
 
 import { randomUUID } from 'node:crypto'
@@ -13,14 +13,14 @@ import {
   compactCheckpointSource,
   toolPairingBalancedAfter,
   toolPairingBalancedBefore,
-} from '@anotherharness/ah-compaction'
-import type { CompactionResult } from '@anotherharness/ah-compaction'
-import type { CommandId } from '@anotherharness/ah-commands/brand'
-import { createUserMessage, errorChain } from '@anotherharness/ah-llm'
-import type { Message, UserMessage } from '@anotherharness/ah-llm'
-import type { TokenMeasurement, TokenMeter } from '@anotherharness/ah-token-meter'
-import { SessionSeq, type Session, type SessionEvent } from '@anotherharness/ah-session'
-import type { Agent } from '@anotherharness/ah-agent'
+} from '@squidharness/squid-compaction'
+import type { CompactionResult } from '@squidharness/squid-compaction'
+import type { CommandId } from '@squidharness/squid-commands/brand'
+import { createUserMessage, errorChain } from '@squidharness/squid-llm'
+import type { Message, UserMessage } from '@squidharness/squid-llm'
+import type { TokenMeasurement, TokenMeter } from '@squidharness/squid-token-meter'
+import { SessionSeq, type Session, type SessionEvent } from '@squidharness/squid-session'
+import type { Agent } from '@squidharness/squid-agent'
 import { frameSummary } from './summarizer.ts'
 import type { SummarizationInput, SummaryResult } from './summarizer.ts'
 interface RegionDependencies {

@@ -3,24 +3,24 @@
  * Provider lifecycle controls tool registration and context-sensitive schema
  * wording. Every delegation starts a managed activation and returns its child
  * id; the subagent runtime owns result delivery and resource cleanup.
- * @module @anotherharness/ah-tool-subagent
+ * @module @squidharness/squid-tool-subagent
  */
 
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { scopeChainOf, scopeOf } from '@anotherharness/ah-scope'
-import { defineTool } from '@anotherharness/ah-tools'
-import type { ToolDefinition } from '@anotherharness/ah-tools'
-import type { Agent, AgentOptions } from '@anotherharness/ah-agent'
-import { ReasoningEffortId } from '@anotherharness/ah-llm'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import { SessionSeq } from '@anotherharness/ah-session'
-import type { Session } from '@anotherharness/ah-session'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { scopeChainOf, scopeOf } from '@squidharness/squid-scope'
+import { defineTool } from '@squidharness/squid-tools'
+import type { ToolDefinition } from '@squidharness/squid-tools'
+import type { Agent, AgentOptions } from '@squidharness/squid-agent'
+import { ReasoningEffortId } from '@squidharness/squid-llm'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import { SessionSeq } from '@squidharness/squid-session'
+import type { Session } from '@squidharness/squid-session'
 import {
   assertSubagentMaxDepth,
   parentAgentOptionsForDelegation,
-} from '@anotherharness/ah-subagent'
-import type { SubagentProvider } from '@anotherharness/ah-subagent'
+} from '@squidharness/squid-subagent'
+import type { SubagentProvider } from '@squidharness/squid-subagent'
 import {
   assertAllowedModelSelection,
   hasConfiguredLlmSelection,
@@ -394,7 +394,7 @@ export function apply(ctx: Context, config: Config, session?: Session): void {
   if (settings === undefined) {
     throw new Error(
       'tool-subagent: `modelSelectionSettings` requires '
-      + '@anotherharness/ah-tool-subagent/model-selection-settings in the Host scope',
+      + '@squidharness/squid-tool-subagent/model-selection-settings in the Host scope',
     )
   }
   const selectForSession = (target: Session): ModelSelectionPolicy | undefined => {

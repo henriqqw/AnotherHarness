@@ -68,8 +68,8 @@ export class ImageViewer {
     if (image === this.#active) this.#closeActive()
     entry.events.abort()
     entry.button.remove()
-    entry.container.classList.remove('ah-image-container')
-    image.classList.remove('ah-image-zoomable')
+    entry.container.classList.remove('squid-image-container')
+    image.classList.remove('squid-image-zoomable')
     this.#entries.delete(image)
   }
 
@@ -98,7 +98,7 @@ export class ImageViewer {
       const container = image.parentElement
       if (!container) continue
       const button = viewerButton(this.doc, label, 'open')
-      button.className = 'ah-image-open'
+      button.className = 'squid-image-open'
       button.setAttribute('aria-haspopup', 'dialog')
       const events = new AbortController()
       const open = (): void => {
@@ -118,8 +118,8 @@ export class ImageViewer {
       }
       button.addEventListener('click', open, { signal: events.signal })
       image.addEventListener('click', open, { signal: events.signal })
-      container.classList.add('ah-image-container')
-      image.classList.add('ah-image-zoomable')
+      container.classList.add('squid-image-container')
+      image.classList.add('squid-image-zoomable')
       container.append(button)
       this.#entries.set(image, { container, button, events, source: image.currentSrc || image.src })
     }

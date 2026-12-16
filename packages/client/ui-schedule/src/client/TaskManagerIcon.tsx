@@ -1,7 +1,7 @@
 /** Decorative occupant for the task-manager sidebar entry. */
-import { IconClockOutlineRegular } from '@anotherharness/ah-client-ui-primitives'
-import type { PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type {} from '@anotherharness/ah-client-ui-sidebar/client'
+import { IconClockOutlineRegular } from '@squidharness/squid-client-ui-primitives'
+import type { PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-sidebar/client'
 
 /**
  * Render the clock glyph at the size the sidebar asks for; the sidebar owns

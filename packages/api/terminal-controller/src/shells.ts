@@ -1,5 +1,5 @@
 /** Shell selection and executable verification use the target execution provider. */
-import type { SubprocessRuntime } from '@anotherharness/ah-subprocess'
+import type { SubprocessRuntime } from '@squidharness/squid-subprocess'
 import type { TerminalShell } from './types.ts'
 
 /**

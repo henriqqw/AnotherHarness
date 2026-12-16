@@ -1,9 +1,9 @@
-import type { SessionEvent } from '@anotherharness/ah-session/types'
-import type { CommandId } from '@anotherharness/ah-commands/brand'
-import type {} from '@anotherharness/ah-commands/types'
+import type { SessionEvent } from '@squidharness/squid-session/types'
+import type { CommandId } from '@squidharness/squid-commands/brand'
+import type {} from '@squidharness/squid-commands/types'
 import type {
   ConversationNodeDefinition,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 
 /** The command name whose runs this projection owns. */
 export const GOAL_COMMAND = 'goal'
@@ -15,7 +15,7 @@ export interface GoalCommandInputData {
   readonly time: number
 }
 
-declare module '@anotherharness/ah-client-ui-chat/client' {
+declare module '@squidharness/squid-client-ui-chat/client' {
   interface ChatNodeDataMap {
     /** Human-entered `/goal` command input. */
     'command-input': GoalCommandInputData

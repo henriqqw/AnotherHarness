@@ -1,5 +1,5 @@
 /** Late input insertions preserve references, subsequent edits, and undo ownership. */
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { UNDO_COMMAND } from 'lexical'
 import { expect, it, vi } from 'vitest'
 import { SessionInputShell } from '../src/client/input/facade.ts'

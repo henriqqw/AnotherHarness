@@ -5,30 +5,30 @@
 /:
   en: 385fffb5f6f81222
   zh: ea1d23fccd3b2b84
-/anotherharness-ah-client-product-analytics:
-  en: e8a257f3a5af5a2a
-  zh: 8d0acce8ab5cbd77
-/anotherharness-ah-client-product-analytics/summary:
+/squidharness-squid-client-product-analytics:
+  en: 63a4cde5eb667774
+  zh: e79af29260e6709d
+/squidharness-squid-client-product-analytics/summary:
   en: 4b48b9e5de3a0e97
   zh: cc06154eef4c4f6a
-/anotherharness-ah-client-product-analytics/table-of-contents:
+/squidharness-squid-client-product-analytics/table-of-contents:
   en: 2fee9973f19f9401
   zh: 8ab4b55413cb8408
-/anotherharness-ah-client-product-analytics/use-this-package:
-  en: 36595b7b8f85b07e
-  zh: 0186393fe9b5c0da
-/anotherharness-ah-client-product-analytics/understand-the-implementation:
+/squidharness-squid-client-product-analytics/use-this-package:
+  en: 9387c7e2fa4f70e3
+  zh: d58d2a76b2d2d0c0
+/squidharness-squid-client-product-analytics/understand-the-implementation:
   en: aa37aaf70a94e620
   zh: 23b9a01ed88cb772
-/anotherharness-ah-client-product-analytics/model-experience:
+/squidharness-squid-client-product-analytics/model-experience:
   en: 291751b16b8a37e7
   zh: 3b38008f4364ec41
-/anotherharness-ah-client-product-analytics/model-experience/kv-cache-effect:
+/squidharness-squid-client-product-analytics/model-experience/kv-cache-effect:
   en: 1f5125831808e7a9
   zh: 97566fdde332df39
-/anotherharness-ah-client-product-analytics/known-limitations-and-deferred-work:
+/squidharness-squid-client-product-analytics/known-limitations-and-deferred-work:
   en: a33ad31745fd5240
   zh: 8b579cfc4c9b8155
-/anotherharness-ah-client-product-analytics/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-client-product-analytics/known-limitations-and-deferred-work/dev-note:
   en: 0a1253c6f7b5e8b9
   zh: 9f56528562c7c914

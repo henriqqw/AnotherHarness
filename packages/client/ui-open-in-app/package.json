@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-client-ui-open-in-app",
+  "name": "@squidharness/squid-client-ui-open-in-app",
   "description": "Web \"Open In...\" controls: the Session-header split button opening the workspace directory in an installed application, and the document preview's default-application controls for one file",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -35,48 +35,48 @@
     "watch": "tsdown --watch"
   },
   "license": "MIT",
-  "ah": {
+  "squid": {
     "client": {
       "inject": [
-        "@anotherharness/ah-api-gateway",
-        "@anotherharness/ah-api-remotes",
-        "@anotherharness/ah-api-session-controller",
-        "@anotherharness/ah-client-locale",
-        "@anotherharness/ah-client-shortcuts",
-        "@anotherharness/ah-client-ui-conversation",
-        "@anotherharness/ah-client-ui-layout",
-        "@anotherharness/ah-client-ui-renderer",
-        "@anotherharness/ah-client-ui-session",
-        "@anotherharness/ah-client-ui-sidebar-documentpreview"
+        "@squidharness/squid-api-gateway",
+        "@squidharness/squid-api-remotes",
+        "@squidharness/squid-api-session-controller",
+        "@squidharness/squid-client-locale",
+        "@squidharness/squid-client-shortcuts",
+        "@squidharness/squid-client-ui-conversation",
+        "@squidharness/squid-client-ui-layout",
+        "@squidharness/squid-client-ui-renderer",
+        "@squidharness/squid-client-ui-session",
+        "@squidharness/squid-client-ui-sidebar-documentpreview"
       ],
       "platform": "web"
     }
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-api-gateway": "workspace:*",
-    "@anotherharness/ah-api-remotes": "workspace:*",
-    "@anotherharness/ah-api-session-controller": "workspace:*",
-    "@anotherharness/ah-client-locale": "workspace:*",
-    "@anotherharness/ah-client-store": "workspace:*",
-    "@anotherharness/ah-client-test-runtime": "workspace:*",
-    "@anotherharness/ah-client-ui-conversation": "workspace:*",
-    "@anotherharness/ah-client-ui-layout": "workspace:*",
-    "@anotherharness/ah-client-ui-primitives": "workspace:*",
-    "@anotherharness/ah-client-ui-renderer": "workspace:*",
-    "@anotherharness/ah-client-ui-session": "workspace:*",
-    "@anotherharness/ah-client-ui-sidebar-documentpreview": "workspace:*",
-    "@anotherharness/ah-client-ui-sidebar-files": "workspace:*",
-    "@anotherharness/ah-client-ui-slots": "workspace:*",
-    "@anotherharness/ah-host-open-in-app": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-api-gateway": "workspace:*",
+    "@squidharness/squid-api-remotes": "workspace:*",
+    "@squidharness/squid-api-session-controller": "workspace:*",
+    "@squidharness/squid-client-locale": "workspace:*",
+    "@squidharness/squid-client-store": "workspace:*",
+    "@squidharness/squid-client-test-runtime": "workspace:*",
+    "@squidharness/squid-client-ui-conversation": "workspace:*",
+    "@squidharness/squid-client-ui-layout": "workspace:*",
+    "@squidharness/squid-client-ui-primitives": "workspace:*",
+    "@squidharness/squid-client-ui-renderer": "workspace:*",
+    "@squidharness/squid-client-ui-session": "workspace:*",
+    "@squidharness/squid-client-ui-sidebar-documentpreview": "workspace:*",
+    "@squidharness/squid-client-ui-sidebar-files": "workspace:*",
+    "@squidharness/squid-client-ui-slots": "workspace:*",
+    "@squidharness/squid-host-open-in-app": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
     "@types/react": "~18.3.1",
     "react": "^18.2.0",
-    "@anotherharness/ah-client-ui-deliverables": "workspace:*",
-    "@anotherharness/ah-native-command": "workspace:*",
-    "@anotherharness/ah-client-shortcuts": "workspace:*"
+    "@squidharness/squid-client-ui-deliverables": "workspace:*",
+    "@squidharness/squid-native-command": "workspace:*",
+    "@squidharness/squid-client-shortcuts": "workspace:*"
   }
 }

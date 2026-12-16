@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/subprocess.md
 /subprocess:
-  en: 45880c8ca9c29ce5
-  zh: b3d92e48e3fbbe0c
+  en: 8421375abb4cb44d
+  zh: 9aa73da1b4f20d23
 /subprocess/executable-lookup:
   en: be4ddc71906d893d
   zh: 49823ef13713dea0
 /subprocess/managed-environment-namespace-and-captured-output:
-  en: bb5b197a6f511a98
-  zh: bce7be2176c30b72
+  en: f4de406a177e5ea3
+  zh: 2bb297d43e8abdea
 /subprocess/node-shaped-stdio-dispositions:
   en: f591b05b1c765670
   zh: e39f8bf1a6d02438
@@ -27,5 +27,5 @@
   en: 45b24520d6e64ea4
   zh: ec7ebbb67f2c4182
 /subprocess/service-behavior:
-  en: ef5b2ec37be92699
-  zh: d432a6ddc343ac62
+  en: 82e1bd634875bbf5
+  zh: e4a4c0114fa37394

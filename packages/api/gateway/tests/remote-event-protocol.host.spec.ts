@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isRemoteJsonValue } from '@anotherharness/ah-typert-protocol'
+import { isRemoteJsonValue } from '@squidharness/squid-typert-protocol'
 import {
   parseRemoteEventResult,
   parseRemoteStreamClientMessage,

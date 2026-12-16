@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-session-format-v2-to-v3",
+  "name": "@squidharness/squid-session-format-v2-to-v3",
   "description": "Streaming system-prompt, canonical-envelope and PTC migration into V3",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -26,7 +26,7 @@
     "lib/types/**/*.d.ts"
   ],
   "license": "MIT",
-  "ah": {
+  "squid": {
     "sessionFormatMigration": {
       "from": 2,
       "to": 3,
@@ -39,14 +39,14 @@
     }
   },
   "dependencies": {
-    "@anotherharness/ah-session-format": "workspace:*",
-    "@anotherharness/ah-session-format-v0-to-v1": "workspace:*",
-    "@anotherharness/ah-session-format-v1-to-v2": "workspace:*"
+    "@squidharness/squid-session-format": "workspace:*",
+    "@squidharness/squid-session-format-v0-to-v1": "workspace:*",
+    "@squidharness/squid-session-format-v1-to-v2": "workspace:*"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   }
 }

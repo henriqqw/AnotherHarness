@@ -1,13 +1,13 @@
 /** Turn-node Locations and Assistant timing across partial windows and transient retirement. */
 import { describe, expect, it } from 'vitest'
-import { createAssistantMessage, createToolResultMessage, LlmAttemptId, ToolCallId } from '@anotherharness/ah-llm'
-import { AssistantStreamAccumulator } from '@anotherharness/ah-llm/assistant-stream'
-import { SessionSeq, type SessionEvent } from '@anotherharness/ah-session/types'
+import { createAssistantMessage, createToolResultMessage, LlmAttemptId, ToolCallId } from '@squidharness/squid-llm'
+import { AssistantStreamAccumulator } from '@squidharness/squid-llm/assistant-stream'
+import { SessionSeq, type SessionEvent } from '@squidharness/squid-session/types'
 import type {
   SessionAssistantSettlementEntry, SessionEventLikeEntry, SessionLiveEventEntry, SessionTransientEventEntry,
-} from '@anotherharness/ah-api-session-controller/client'
-import { ConversationNodeAssembler } from '@anotherharness/ah-client-ui-conversation/client'
-import type { ChatSnapshot } from '@anotherharness/ah-client-ui-chat/client'
+} from '@squidharness/squid-api-session-controller/client'
+import { ConversationNodeAssembler } from '@squidharness/squid-client-ui-conversation/client'
+import type { ChatSnapshot } from '@squidharness/squid-client-ui-chat/client'
 import { assistantDefinition } from '../src/client/conversation-nodes/assistant.ts'
 import { chatViewDefinition } from '../src/client/conversation-nodes/chat-snapshot-builder.ts'
 import { turnProcessDefinition } from '../src/client/conversation-nodes/turn-process.ts'

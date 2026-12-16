@@ -10,7 +10,7 @@ import { guidFields, windowsDrives, windowsKnownFolder } from '../src/win32-plac
 let root: string
 
 beforeAll(async () => {
-  root = await mkdtemp(join(tmpdir(), 'ah-discovery-'))
+  root = await mkdtemp(join(tmpdir(), 'squid-discovery-'))
   await mkdir(join(root, 'sub'))
   await writeFile(join(root, 'file.txt'), 'text')
 })

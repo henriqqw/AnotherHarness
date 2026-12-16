@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createScope, scopeOf } from '@anotherharness/ah-scope'
-import type { Scope, ScopeKey } from '@anotherharness/ah-scope'
-import SessionStore from '@anotherharness/ah-session'
-import type { Session } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import { createScope, scopeOf } from '@squidharness/squid-scope'
+import type { Scope, ScopeKey } from '@squidharness/squid-scope'
+import SessionStore from '@squidharness/squid-session'
+import type { Session } from '@squidharness/squid-session'
 
 async function mount(): Promise<Context> {
   const ctx = new Context()

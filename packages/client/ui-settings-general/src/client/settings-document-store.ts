@@ -1,10 +1,10 @@
 /** State owner for the optional local settings-document action. */
 
-import type { Context as ClientContext } from '@anotherharness/cordis'
+import type { Context as ClientContext } from '@squidharness/cordis'
 // Type-only: pulls the ctx.remote merge into this program.
-import type {} from '@anotherharness/ah-api-remotes/client'
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
-import type { SettingsDescribeFace } from '@anotherharness/ah-client-ui-settings/client'
+import type {} from '@squidharness/squid-api-remotes/client'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
+import type { SettingsDescribeFace } from '@squidharness/squid-client-ui-settings/client'
 
 /** Browser state of the Host-owned settings document. */
 export interface SettingsDocumentState {

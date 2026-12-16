@@ -1,20 +1,20 @@
 /**
  * Driver-owned durable agent inbox projection and command facade.
  *
- * @module @anotherharness/ah-agent-loop/inbox
+ * @module @squidharness/squid-agent-loop/inbox
  */
 
-import type { MessageId } from '@anotherharness/ah-llm'
-import type { ProjectionDefinition } from '@anotherharness/ah-session-projection'
-import type SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import type { Session, SessionEventMap, UserMessage } from '@anotherharness/ah-session'
+import type { MessageId } from '@squidharness/squid-llm'
+import type { ProjectionDefinition } from '@squidharness/squid-session-projection'
+import type SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import type { Session, SessionEventMap, UserMessage } from '@squidharness/squid-session'
 import type {
   AgentEventDispatch,
   Inbox as InboxContract,
   InboxState,
   InboxTarget,
   InboxWireState,
-} from '@anotherharness/ah-agent'
+} from '@squidharness/squid-agent'
 import { z } from 'zod'
 
 /** Wire validation for pending agent input reconstructed from durable inbox splices. */

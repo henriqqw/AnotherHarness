@@ -2,18 +2,18 @@
  * Browser trajectory plugin contributing one entry to the conversation view
  * slot without defining a service.
  */
-import type { Context } from '@anotherharness/cordis'
-import type { ImageAttachmentRef } from '@anotherharness/ah-attachment'
-import type { SessionBinding } from '@anotherharness/ah-api-session-controller/client'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { Context } from '@squidharness/cordis'
+import type { ImageAttachmentRef } from '@squidharness/squid-attachment'
+import type { SessionBinding } from '@squidharness/squid-api-session-controller/client'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
+import type { SessionId } from '@squidharness/squid-session/types'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@anotherharness/ah-client-locale/client'
+import type {} from '@squidharness/squid-client-locale/client'
 // Type-only: the 'conversation.view' SlotMap row (declared by the slot's
 // owning package) must be in the program for the register calls to type.
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-session/client'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-session/client'
 import { createTrajectoryDurationStore } from './duration-store.ts'
 import { createTrajectoryStringWrappingStore } from './string-wrapping-store.ts'
 import { en, NS, zh } from './locales.ts'

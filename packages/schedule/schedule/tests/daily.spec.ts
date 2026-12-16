@@ -6,8 +6,8 @@ import {
   ScheduleId, ScheduleInputError, ScheduleLogError, scheduleView,
 } from '../src/domain.ts'
 import type { DailyInput, DailyScheduleRecord } from '../src/types.ts'
-import { SessionSeq } from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import { SessionSeq } from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
 
 function daily(now: string, time = '23:00:00', timeZone = 'Asia/Shanghai'): DailyScheduleRecord {
   return createDailyScheduleRecord(

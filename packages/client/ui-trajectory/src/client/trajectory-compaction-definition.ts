@@ -1,8 +1,8 @@
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type {
   ConversationMatch, ConversationNodeDefinition, RequestView,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type {} from '@anotherharness/ah-compaction/types'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type {} from '@squidharness/squid-compaction/types'
 import { trajectoryNode } from './trajectory-definition-common.ts'
 
 interface CompactionState {

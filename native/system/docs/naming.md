@@ -2,11 +2,11 @@
 
 ## npm packages
 
-The public package family belongs to the `@anotherharness` scope and uses the `node-addon-system` package prefix; platform packages append platform information only:
+The public package family belongs to the `@squidharness` scope and uses the `node-addon-system` package prefix; platform packages append platform information only:
 
 ```text
-@anotherharness/node-addon-system
-@anotherharness/node-addon-system-<platform>
+@squidharness/node-addon-system
+@squidharness/node-addon-system-<platform>
 ```
 
 Platform suffixes carry OS and CPU. Linux libc variants live inside the same platform package and are declared in `prebuilds.json`.

@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-plugin-package-inventory-deepseek",
+  "name": "@squidharness/squid-plugin-package-inventory-deepseek",
   "description": "Active Loader-backed plugin package inventory for official DeepSeek LLM API requests",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -32,32 +32,32 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-agent-preset-registry": "workspace:*",
-    "@anotherharness/ah-deepseek-llm-api-extensions": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-agent-preset-registry": "workspace:*",
+    "@squidharness/squid-deepseek-llm-api-extensions": "workspace:*",
+    "@squidharness/squid-session": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@anotherharness/ah-agent-preset-registry": {
+    "@squidharness/squid-agent-preset-registry": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@anotherharness/ah-app-boot": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-agent-preset-registry": "workspace:*",
-    "@anotherharness/ah-deepseek-llm-api-extensions": "workspace:*",
-    "@anotherharness/ah-scope": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*"
+    "@squidharness/squid-app-boot": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-agent-preset-registry": "workspace:*",
+    "@squidharness/squid-deepseek-llm-api-extensions": "workspace:*",
+    "@squidharness/squid-scope": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*"
   }
 }

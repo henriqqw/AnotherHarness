@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-experimental-webworker-packer",
+  "name": "@squidharness/squid-experimental-webworker-packer",
   "description": "Build-time packer for the browser runtime's base VFS image and ordered data-overlay archives",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -14,7 +14,7 @@
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
   "bin": {
-    "ah-pack-vfs-image": "./bin.js"
+    "squid-pack-vfs-image": "./bin.js"
   },
   "exports": {
     ".": {
@@ -33,21 +33,21 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/ah-experimental-webworker-runtime": "workspace:*",
-    "@anotherharness/ah-home-paths": "workspace:*",
-    "@anotherharness/ah-session-format": "workspace:*",
-    "@anotherharness/ah-session-format-catalog": "workspace:*",
-    "@anotherharness/ah-session-format-v3-to-v4": "workspace:*",
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/squid-experimental-webworker-runtime": "workspace:*",
+    "@squidharness/squid-home-paths": "workspace:*",
+    "@squidharness/squid-session-format": "workspace:*",
+    "@squidharness/squid-session-format-catalog": "workspace:*",
+    "@squidharness/squid-session-format-v3-to-v4": "workspace:*",
     "js-yaml": "^4.3.2",
     "picomatch": "^4.0.7"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
+    "@squidharness/cordis": "workspace:~",
     "@types/js-yaml": "^4.0.9",
     "@types/picomatch": "^4.0.3"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   }
 }

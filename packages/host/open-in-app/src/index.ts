@@ -2,7 +2,7 @@
  * Host half of open-in-app: three routes on the composition's `webServer`
  * serving the resolved application catalog, per-application icons, and the
  * launch endpoint the browser split button
- * (`@anotherharness/ah-client-ui-open-in-app`) posts to.
+ * (`@squidharness/squid-client-ui-open-in-app`) posts to.
  *
  * Security has one home, here. Every route asks the composition's
  * `connection` service for a rejection first (`requestRejection`): its
@@ -23,11 +23,11 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { isAbsolute } from 'node:path'
 import { stat } from 'node:fs/promises'
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-host-webserver'
-import type {} from '@anotherharness/ah-subprocess'
-import { launchedThroughSsh, launchEnvironmentOf } from '@anotherharness/ah-launch-environment'
-import z from '@anotherharness/schemastery'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-host-webserver'
+import type {} from '@squidharness/squid-subprocess'
+import { launchedThroughSsh, launchEnvironmentOf } from '@squidharness/squid-launch-environment'
+import z from '@squidharness/schemastery'
 import { OPEN_IN_APP_CATALOG, type OpenInAppApp } from './catalog.ts'
 import {
   launchResolved, resolveLaunch, resolveOpenInAppApps,

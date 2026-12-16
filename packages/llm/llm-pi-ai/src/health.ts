@@ -9,12 +9,12 @@
  * neither does a URL that still holds a `{…}` template pi-ai fills from the
  * environment at request time.
  *
- * @module ah-llm-pi-ai/health
+ * @module squid-llm-pi-ai/health
  */
 
 import type { Api, Model } from '@earendil-works/pi-ai'
-import { attributionHeaders, isModelListingProtocol, modelListingRequest } from '@anotherharness/ah-llm'
-import type { LlmHealthRequest } from '@anotherharness/ah-llm'
+import { attributionHeaders, isModelListingProtocol, modelListingRequest } from '@squidharness/squid-llm'
+import type { LlmHealthRequest } from '@squidharness/squid-llm'
 import { catalogProvider } from './catalog.ts'
 import type { ResolvedPiAiProviderProfile } from './config.ts'
 

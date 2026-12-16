@@ -2,8 +2,8 @@
 /** Spec workspace/0001 AC-11: New File, New Folder, Rename, and Delete from the Files tree. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent } from '@testing-library/react'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
-import { fileAddressFor } from '@anotherharness/ah-util-workspace-path'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
+import { fileAddressFor } from '@squidharness/squid-util-workspace-path'
 import type { DirLevel } from '../src/client/store.ts'
 import { zh } from '../src/client/locales.ts'
 import {

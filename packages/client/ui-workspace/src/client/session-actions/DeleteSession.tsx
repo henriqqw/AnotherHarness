@@ -5,12 +5,12 @@
  * Archive stays the reversible alternative.
  */
 import { useState } from 'react'
-import { Button, IconTrashOutlineRegular, MenuItemButton, Modal } from '@anotherharness/ah-client-ui-primitives'
+import { Button, IconTrashOutlineRegular, MenuItemButton, Modal } from '@squidharness/squid-client-ui-primitives'
 import type {
   DeleteSessionInjected, SessionDeleteConfirmInjected, SessionDeleteConfirmProps, SessionDeleteConfirmRequest,
   SessionMenuItemProps,
 } from '../contract/slots.ts'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { SessionId } from '@squidharness/squid-session/types'
 import browserCss from '../rows/WorkspaceBrowser.module.css'
 
 /**

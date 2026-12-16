@@ -1,11 +1,11 @@
-import OTel from '@anotherharness/ah-otel'
-import { Context } from '@anotherharness/cordis'
+import OTel from '@squidharness/squid-otel'
+import { Context } from '@squidharness/cordis'
 import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { afterEach, expect, it, vi } from 'vitest'
-import ProductTelemetry, { Config as TelemetryConfig, type ProductTelemetryRecord } from '@anotherharness/ah-host-product-telemetry-otel'
-import { Session, SessionId, SessionSeq } from '@anotherharness/ah-session'
-import { CompactionId } from '@anotherharness/ah-compaction'
+import ProductTelemetry, { Config as TelemetryConfig, type ProductTelemetryRecord } from '@squidharness/squid-host-product-telemetry-otel'
+import { Session, SessionId, SessionSeq } from '@squidharness/squid-session'
+import { CompactionId } from '@squidharness/squid-compaction'
 import Analytics from '../src/index.ts'
 
 const cleanup: (() => Promise<void>)[] = []

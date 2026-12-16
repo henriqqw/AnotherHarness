@@ -1,8 +1,8 @@
-import { Context } from '@anotherharness/cordis'
-import { LocalSpillStore } from '@anotherharness/ah-spill-local'
-import { LocalFileSystem } from '@anotherharness/ah-fs-local'
-import { SessionId } from '@anotherharness/ah-session'
-import { ToolCallId } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import { LocalSpillStore } from '@squidharness/squid-spill-local'
+import { LocalFileSystem } from '@squidharness/squid-fs-local'
+import { SessionId } from '@squidharness/squid-session'
+import { ToolCallId } from '@squidharness/squid-llm'
 import { mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -28,7 +28,7 @@ it.each([false, true])('keeps concurrent physical spill files private while reta
       await fsFiber
 
 
-      const locatorRoot = resolve('/tmp/ah-acp-snap-123456789')
+      const locatorRoot = resolve('/tmp/squid-acp-snap-123456789')
       const fork = ctx.plugin(locators, { root, locatorRoot })
       disposers.push(() => fork.dispose())
       await fork

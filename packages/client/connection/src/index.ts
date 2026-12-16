@@ -1,11 +1,11 @@
 /** Host HTTP bridge for browser-client RPC. */
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import z from '@anotherharness/schemastery'
-import type {} from '@anotherharness/ah-attachment'
-import type {} from '@anotherharness/ah-credentials'
+import z from '@squidharness/schemastery'
+import type {} from '@squidharness/squid-attachment'
+import type {} from '@squidharness/squid-credentials'
 // Activates the webServer Context merge used below.
-import type { WebRoute } from '@anotherharness/ah-host-webserver'
+import type { WebRoute } from '@squidharness/squid-host-webserver'
 import { API_PATH } from './api-path.ts'
 import { bridge, DEFAULT_MAX_REQUEST_BODY_BYTES } from './http-bridge.ts'
 import { assertTrustedAuthority } from './api-request-trust.ts'
@@ -36,7 +36,7 @@ export type {
   RpcMessage,
   ServerResponse,
 } from './rpc.ts'
-export type { PeerId, PeerScope, RemoteInvocation } from '@anotherharness/ah-typert-protocol'
+export type { PeerId, PeerScope, RemoteInvocation } from '@squidharness/squid-typert-protocol'
 export { RpcId, transportError } from './rpc.ts'
 export { OperatorPeer } from './operator-peer.ts'
 export {
@@ -54,7 +54,7 @@ export { API_PATH } from './api-path.ts'
 /** Stable Cordis plugin name. */
 export const name = 'client-connection'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /**
      * Admit or wrap an authenticated shared API request, including body transfer.
@@ -137,7 +137,7 @@ export async function apply(ctx: Context, config?: ConnectionConfig): Promise<vo
   ctx.inject(['webServer'], (webCtx) => {
     assertImageBodyCapacity(webCtx, maxRequestBodyBytes)
     webCtx.on('webserver/index-inject', (table) => {
-      table.push({ kind: 'global', name: '__AH_CONNECTION_RECOVERY__', value: recovery })
+      table.push({ kind: 'global', name: '__SQUID_CONNECTION_RECOVERY__', value: recovery })
     })
     const fetchHandler = connection.createSharedFetchHandler(API_PATH)
     const route: WebRoute = {

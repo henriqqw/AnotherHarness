@@ -40,7 +40,7 @@ function evaluate(expression: string, context: Record<string, unknown>): unknown
 
 function route(options: { mode?: string; author?: string; repository?: string; fork?: boolean; actor?: string } = {}): unknown {
   return evaluate(job['runs-on'], {
-    vars: { AH_CI_FAILOVER_LINUX: options.mode ?? 'selfhosted' },
+    vars: { SQUID_CI_FAILOVER_LINUX: options.mode ?? 'selfhosted' },
     github: {
       repository: 'henriqqw/AnotherHarness',
       actor: options.actor ?? 'maintainer',
@@ -75,7 +75,7 @@ describe('Node compatibility self-hosted routing', () => {
       { node: '24.9', name: 'node 24.9', runner: 'ubuntu-latest', gate_concurrency: '1' },
       { node: 26, name: 'node 26', runner: 'ubuntu-latest', gate_concurrency: '1' },
     ])
-    expect(job.env.AH_GATE_CONCURRENCY).toBe('${{ matrix.gate_concurrency }}')
+    expect(job.env.SQUID_GATE_CONCURRENCY).toBe('${{ matrix.gate_concurrency }}')
     expect(job.steps.map(step => step.run)).toContain('pnpm run check:node-compat')
     expect(job.steps.map(step => step.run)).toContain('pnpm exec vitest run packages/boot/app-boot/tests/loader-shape.compat.spec.ts')
     expect(workflow.jobs['python-sdk']['runs-on']).toBe('ubuntu-latest')

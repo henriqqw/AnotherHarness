@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 /** Dynamic ui-theme entry owns the global styles in dependency order. */
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
 import { installThemeStyles } from '../src/client/styles.ts'
 
-const PLUGIN_ID = '@anotherharness/ah-client-ui-theme'
+const PLUGIN_ID = '@squidharness/squid-client-ui-theme'
 
 afterEach(() => {
   document.head.querySelectorAll(`style[data-plugin="${PLUGIN_ID}"]`).forEach((node) => { node.remove() })

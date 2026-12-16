@@ -1,12 +1,12 @@
 /** Read immutable plan arguments from a Session snapshot and earlier history pages. */
-import type { Context } from '@anotherharness/cordis'
-import type { SessionFollowFrame } from '@anotherharness/ah-api-session-controller/types'
-import type { ResourceProvider } from '@anotherharness/ah-client-resources/client'
-import { RemoteError, remoteErrorOf } from '@anotherharness/ah-typert-protocol'
-import type { RemoteResult } from '@anotherharness/ah-typert-protocol'
+import type { Context } from '@squidharness/cordis'
+import type { SessionFollowFrame } from '@squidharness/squid-api-session-controller/types'
+import type { ResourceProvider } from '@squidharness/squid-client-resources/client'
+import { RemoteError, remoteErrorOf } from '@squidharness/squid-typert-protocol'
+import type { RemoteResult } from '@squidharness/squid-typert-protocol'
 import { parsePlanAddress, submittedPlan, type SubmittedPlan } from './plan.ts'
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** The resource URL does not identify a plan invocation. */
     'plan/invalid-address': Record<string, never>
@@ -19,7 +19,7 @@ declare module '@anotherharness/ah-typert-protocol' {
   }
 }
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface ResourceProtocolMap {
     /** Immutable Markdown from a logged exit_plan_mode invocation. */
     plan: SubmittedPlan

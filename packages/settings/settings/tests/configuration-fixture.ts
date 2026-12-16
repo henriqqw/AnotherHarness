@@ -3,13 +3,13 @@ import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'nod
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { onTestFinished } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import Timer from '@anotherharness/cordis-plugin-timer'
-import { boot, initProfile, readProfilePatches, type ProfileContext } from '@anotherharness/ah-app-boot'
-import ConfigEditor from '@anotherharness/ah-config-editor'
-import Hmr from '@anotherharness/ah-hmr'
-import DefaultModel from '@anotherharness/ah-agent-default-model'
+import { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import Timer from '@squidharness/cordis-plugin-timer'
+import { boot, initProfile, readProfilePatches, type ProfileContext } from '@squidharness/squid-app-boot'
+import ConfigEditor from '@squidharness/squid-config-editor'
+import Hmr from '@squidharness/squid-hmr'
+import DefaultModel from '@squidharness/squid-agent-default-model'
 import Settings from '../src/index.ts'
 
 export async function configurationFixture(options: { schema?: z; apply?: (ctx: Context, config: unknown) => void; hmr?: boolean } = {}) {
@@ -20,7 +20,7 @@ export async function configurationFixture(options: { schema?: z; apply?: (ctx: 
   const bundle = join(dir, 'node_modules', 'test-bundle')
   mkdirSync(bundle, { recursive: true })
   writeFileSync(join(home, 'package.json'), '{"name":"test-installation"}\n')
-  writeFileSync(join(bundle, 'package.json'), JSON.stringify({ name: 'test-bundle', version: '1.0.0', ah: { bundle: { patch: 'cordis.patch.yml' } } }))
+  writeFileSync(join(bundle, 'package.json'), JSON.stringify({ name: 'test-bundle', version: '1.0.0', squid: { bundle: { patch: 'cordis.patch.yml' } } }))
   writeFileSync(join(bundle, 'cordis.patch.yml'), JSON.stringify([{ insert: [
     { id: 'config-editor', name: 'cordis:editor' },
     { id: 'settings', name: 'cordis:settings' },

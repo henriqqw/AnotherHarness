@@ -1,7 +1,7 @@
 /** File opening action in an unpreviewable document's empty state. */
 import type { ReactNode } from 'react'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type {} from '@anotherharness/ah-client-ui-sidebar-documentpreview/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-sidebar-documentpreview/client'
 import type { NS } from './locales.ts'
 import { FileOpenTarget, type OpenPathInjected } from './OpenPathAction.tsx'
 

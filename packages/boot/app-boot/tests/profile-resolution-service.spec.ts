@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { getEnvironmentData } from 'node:worker_threads'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
 import { PluginPackages } from '../src/profile-resolution/service.ts'
 import { createRuntimeResolution, initProfile, loadProfileDirectory, type RuntimeResolution } from '../src/profile.ts'
@@ -54,23 +54,23 @@ function resolution(
 
 describe('profile package metadata service', () => {
   it('refreshes the installed resolution from its own profile and installation', async () => {
-    const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'ah-package-service-refresh-')))
+    const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'squid-package-service-refresh-')))
     roots.push(root)
     const installAnchor = join(root, 'install', 'package.json')
-    file(installAnchor, JSON.stringify({ name: '@anotherharness/ah', version: '0.0.0' }))
+    file(installAnchor, JSON.stringify({ name: '@squidharness/squid', version: '0.0.0' }))
     const profileDir = join(root, 'profiles', 'test')
     initProfile(profileDir, ['extra'])
     const bundleDir = join(profileDir, 'node_modules', 'extra')
     const privateDir = join(bundleDir, 'node_modules', 'metadata-lib')
     file(join(bundleDir, 'package.json'), JSON.stringify({
-      name: 'extra', version: '1.0.0', dependencies: { 'metadata-lib': '1.0.0' }, ah: { bundle: { patch: './cordis.patch.yml' } },
+      name: 'extra', version: '1.0.0', dependencies: { 'metadata-lib': '1.0.0' }, squid: { bundle: { patch: './cordis.patch.yml' } },
     }))
     file(join(bundleDir, 'cordis.patch.yml'), '[]\n')
     const parentURL = pathToFileURL(join(profileDir, 'caller.mjs')).href
     const ctx = new Context()
     contexts.push(ctx)
     await ctx.plugin(PluginPackages, {
-      resolution: await createRuntimeResolution({ installAnchor, home: root, profile: loadProfileDirectory('ah', profileDir, installAnchor) }),
+      resolution: await createRuntimeResolution({ installAnchor, home: root, profile: loadProfileDirectory('squid', profileDir, installAnchor) }),
     })
     expect(ctx.pluginPackages.packageOf('metadata-lib', parentURL)).toBeUndefined()
 
@@ -84,7 +84,7 @@ describe('profile package metadata service', () => {
   })
 
   it('refreshes a computed resolution without a profile', async () => {
-    const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'ah-package-service-installation-')))
+    const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'squid-package-service-installation-')))
     roots.push(root)
     const installAnchor = join(root, 'install', 'package.json')
     file(installAnchor, JSON.stringify({ name: 'installation', version: '1.0.0', dependencies: { 'metadata-lib': '*' } }))
@@ -103,7 +103,7 @@ describe('profile package metadata service', () => {
   })
 
   it('rejects refreshing a plain-data or absent resolution', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-package-service-plain-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-package-service-plain-'))
     roots.push(root)
     const packageDir = join(root, 'lib')
     const ctx = new Context()
@@ -119,7 +119,7 @@ describe('profile package metadata service', () => {
   })
 
   it('reads translated metadata from the selected local package without importing its entry', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-localized-package-service-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-localized-package-service-'))
     roots.push(root)
     const packageDir = join(root, 'node_modules', 'localized')
     file(join(packageDir, 'package.json'), JSON.stringify({
@@ -140,7 +140,7 @@ describe('profile package metadata service', () => {
   })
 
   it('resolves module URLs and package metadata through the current resolution', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-profile-package-service-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-profile-package-service-'))
     roots.push(root)
     const profilesDir = join(root, 'profiles')
     const profileDir = join(profilesDir, 'test')
@@ -174,7 +174,7 @@ describe('profile package metadata service', () => {
   })
 
   it('uses native package lookup without a registration and caches parsed metadata', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-native-package-service-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-native-package-service-'))
     roots.push(root)
     const packageDir = join(root, 'node_modules', '@scope', 'metadata')
     file(join(packageDir, 'package.json'), JSON.stringify({ name: '@scope/metadata' }))
@@ -194,7 +194,7 @@ describe('profile package metadata service', () => {
   })
 
   it('rejects malformed package metadata selected by the resolver', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-invalid-package-service-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-invalid-package-service-'))
     roots.push(root)
     const anonymous = join(root, 'node_modules', 'anonymous')
     file(join(anonymous, 'package.json'), '{}')
@@ -211,7 +211,7 @@ describe('profile package metadata service', () => {
   })
 
   it('returns undefined when a selected package directory has no manifest', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-missing-package-service-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-missing-package-service-'))
     roots.push(root)
     const profilesDir = join(root, 'profiles')
     const profileDir = join(profilesDir, 'test')
@@ -227,7 +227,7 @@ describe('profile package metadata service', () => {
   })
 
   it('removes and restores linked roots while rejecting changes to their historical targets', async () => {
-    const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'ah-linked-package-service-')))
+    const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'squid-linked-package-service-')))
     roots.push(root)
     const profilesDir = join(root, 'profiles')
     const profileDir = join(profilesDir, 'test')
@@ -253,7 +253,7 @@ describe('profile package metadata service', () => {
     }
     const removed: RuntimeResolution = { ...initial, linkedRoots: [] }
     const relinked: RuntimeResolution = { ...initial, linkedRoots: [{ ...linked, realPath: linkedB }] }
-    const key = '@anotherharness/ah-app-boot/profile-resolution'
+    const key = '@squidharness/squid-app-boot/profile-resolution'
     const previous = getEnvironmentData(key)
     const ctx = new Context()
     contexts.push(ctx)
@@ -292,14 +292,14 @@ describe('profile package metadata service', () => {
   })
 
   it('publishes additive generations to the process and future Workers', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-package-service-resolution-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-package-service-resolution-'))
     roots.push(root)
     const profilesDir = join(root, 'profiles')
     const profileDir = join(profilesDir, 'test')
     const first = join(root, 'first')
     const firstAnchor = pkg(first, '1.0.0')
     const initial = resolution(profilesDir, profileDir, first, firstAnchor, '1.0.0')
-    const key = '@anotherharness/ah-app-boot/profile-resolution'
+    const key = '@squidharness/squid-app-boot/profile-resolution'
     const previous = getEnvironmentData(key)
     const ctx = new Context()
     contexts.push(ctx)

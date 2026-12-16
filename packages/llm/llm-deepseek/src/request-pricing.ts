@@ -6,13 +6,13 @@
  * token meter through `LlmAdapter.imageRequestPricing`; provider usage
  * remains the authoritative anchor for completed requests.
  *
- * @module ah-llm-deepseek/request-pricing
+ * @module squid-llm-deepseek/request-pricing
  */
 
-import { offloadedImageText, requestImageHandleText, textOnlyImageText } from '@anotherharness/ah-llm'
-import type { ImageAttachmentAccessResolver, ImageBlock, LlmImageRequestPrice, LlmImageRequestPricing } from '@anotherharness/ah-llm'
-import { longEdgeDimensions, requestImageDimensions } from '@anotherharness/ah-attachment'
-import type { ImageAttachmentRef, ImageRequestTarget } from '@anotherharness/ah-attachment'
+import { offloadedImageText, requestImageHandleText, textOnlyImageText } from '@squidharness/squid-llm'
+import type { ImageAttachmentAccessResolver, ImageBlock, LlmImageRequestPrice, LlmImageRequestPricing } from '@squidharness/squid-llm'
+import { longEdgeDimensions, requestImageDimensions } from '@squidharness/squid-attachment'
+import type { ImageAttachmentRef, ImageRequestTarget } from '@squidharness/squid-attachment'
 import { deepSeekImageTokens, deepSeekRequestImageDimensions } from './image-tokens.ts'
 import type { DeepSeekCatalogModel, DeepSeekConnectionOptions } from './types.ts'
 

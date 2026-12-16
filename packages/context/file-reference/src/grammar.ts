@@ -1,7 +1,7 @@
 /**
  * Browser-safe `@file` token grammar shared by terminal and web clients.
  *
- * @module @anotherharness/ah-file-reference/grammar
+ * @module @squidharness/squid-file-reference/grammar
  */
 
 import type { FileReferenceCandidate } from './types.ts'

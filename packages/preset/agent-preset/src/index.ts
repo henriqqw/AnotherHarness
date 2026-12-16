@@ -1,9 +1,9 @@
 /** A declarative preset row in an ordinary Cordis composition. */
-import { Context, Service } from '@anotherharness/cordis'
-import { EntryGroup } from '@anotherharness/cordis-plugin-loader'
-import z from '@anotherharness/schemastery'
-import type { PresetDefinition } from '@anotherharness/ah-agent-preset-registry'
-import type {} from '@anotherharness/ah-agent-preset-registry'
+import { Context, Service } from '@squidharness/cordis'
+import { EntryGroup } from '@squidharness/cordis-plugin-loader'
+import z from '@squidharness/schemastery'
+import type { PresetDefinition } from '@squidharness/squid-agent-preset-registry'
+import type {} from '@squidharness/squid-agent-preset-registry'
 
 /** Definition submitted to the preset registry. */
 export type Config = PresetDefinition

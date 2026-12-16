@@ -1,19 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import { createUserMessage, ToolCallId, LlmAdapter } from '@anotherharness/ah-llm'
-import type { GenerateOptions, StreamChunk } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import { Session, SessionId, type SessionEvent } from '@anotherharness/ah-session'
-import AgentRegistry, { agentEvents, type Agent } from '@anotherharness/ah-agent'
-import { defineContentToolFixture } from '@anotherharness/ah-tools'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import { unsupportedInbox, mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import * as timeContext from '@anotherharness/ah-time-context'
-import type { Config } from '@anotherharness/ah-time-context'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import { createUserMessage, ToolCallId, LlmAdapter } from '@squidharness/squid-llm'
+import type { GenerateOptions, StreamChunk } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import { Session, SessionId, type SessionEvent } from '@squidharness/squid-session'
+import AgentRegistry, { agentEvents, type Agent } from '@squidharness/squid-agent'
+import { defineContentToolFixture } from '@squidharness/squid-tools'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import { unsupportedInbox, mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import * as timeContext from '@squidharness/squid-time-context'
+import type { Config } from '@squidharness/squid-time-context'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'compaction-basic': { kind: 'compaction-basic' } & ContextFormed
     'time-context-test': { kind: 'time-context-test' } & ContextFormed

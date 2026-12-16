@@ -6,20 +6,20 @@
   en: ebfcd4b922d73c05
   zh: 81c3ee6d9c9cb73c
 /agent-note-honest-rate-limit-awareness-and-resume-at-reset/problem:
-  en: f03b671291b2b8b6
-  zh: c2f6eb7e80dc590c
+  en: fb22691a89c92fc5
+  zh: b511f63b5a5eb796
 /agent-note-honest-rate-limit-awareness-and-resume-at-reset/decision:
   en: a5c58e60669da26f
   zh: 6e4735f808ff880b
 /agent-note-honest-rate-limit-awareness-and-resume-at-reset/decision/provider-facts:
-  en: 88d93286c487d16b
-  zh: acecfb96468257c5
+  en: 877a279178b6a28e
+  zh: 9c498dc4c57ef3d9
 /agent-note-honest-rate-limit-awareness-and-resume-at-reset/decision/display:
   en: b8d6ee2b255ce1af
   zh: b959351f97b2c639
 /agent-note-honest-rate-limit-awareness-and-resume-at-reset/decision/resume-at-reset:
-  en: 7d9c671e445402cc
-  zh: f7f7d93d3667efda
+  en: 1845283c1c23ba42
+  zh: a5364c62d1542204
 /agent-note-honest-rate-limit-awareness-and-resume-at-reset/alternatives-considered:
   en: f6ee6c4d7c4f821c
   zh: 1613cadafbadebbc
@@ -27,5 +27,5 @@
   en: d415f892d290a016
   zh: 9499d4ff80145c25
 /agent-note-honest-rate-limit-awareness-and-resume-at-reset/testing:
-  en: d4aca2589cfe95cc
-  zh: fdfee2ba66353853
+  en: 787bb9d00758ab3d
+  zh: aa54e6e8ca04e62e

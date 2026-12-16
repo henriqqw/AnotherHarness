@@ -5,8 +5,8 @@
  * collapsed on every mount.
  */
 import { useId, useState } from 'react'
-import type { PropsLocale, PropsRuntime, PropsStore } from '@anotherharness/ah-client-ui-slots'
-import type {} from '@anotherharness/ah-client-ui-settings/client'
+import type { PropsLocale, PropsRuntime, PropsStore } from '@squidharness/squid-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-settings/client'
 import type { FontRole } from '../theme-settings.ts'
 import type { createFontRowStore } from './settings-store.ts'
 import { FontFamilyRow } from './FontFamilyRow.tsx'

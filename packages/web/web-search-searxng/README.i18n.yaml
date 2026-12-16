@@ -5,54 +5,54 @@
 /:
   en: 63d544ff79564224
   zh: d09dbe83dd33e38a
-/anotherharness-ah-web-search-searxng:
-  en: 47f17e94a8dc6b14
-  zh: 23fcb8185ea8b2e4
-/anotherharness-ah-web-search-searxng/summary:
-  en: ca02502b265abe0a
-  zh: fe0134360168469c
-/anotherharness-ah-web-search-searxng/table-of-contents:
+/squidharness-squid-web-search-searxng:
+  en: 9f579a99abe36e7f
+  zh: fa0920c91fa010d8
+/squidharness-squid-web-search-searxng/summary:
+  en: 7d766f8b4cb22db6
+  zh: b158b4eceaf0530a
+/squidharness-squid-web-search-searxng/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-web-search-searxng/use-this-package:
+/squidharness-squid-web-search-searxng/use-this-package:
   en: c0837e1ef1387de6
   zh: 9504d8cd629263ca
-/anotherharness-ah-web-search-searxng/use-this-package/when-to-choose-it:
-  en: a9af3c85cffcb259
-  zh: ec70dea9c0ef34f1
-/anotherharness-ah-web-search-searxng/use-this-package/minimal-configuration:
+/squidharness-squid-web-search-searxng/use-this-package/when-to-choose-it:
+  en: 5d978ba3e1c7adfe
+  zh: 6547a870047709fe
+/squidharness-squid-web-search-searxng/use-this-package/minimal-configuration:
   en: d87f8007902154f1
   zh: 18e2c655e84a0313
-/anotherharness-ah-web-search-searxng/use-this-package/what-a-search-returns:
+/squidharness-squid-web-search-searxng/use-this-package/what-a-search-returns:
   en: ff2c96cd6e3fc921
   zh: 45975680b58dad92
-/anotherharness-ah-web-search-searxng/use-this-package/failures-and-recovery:
-  en: 6aabfa356a82bfe5
-  zh: 40951a78f51c9add
-/anotherharness-ah-web-search-searxng/understand-the-implementation:
+/squidharness-squid-web-search-searxng/use-this-package/failures-and-recovery:
+  en: 7d26db4d413b462a
+  zh: 85bebdf3ae326bc6
+/squidharness-squid-web-search-searxng/understand-the-implementation:
   en: 9842c69ad3636bb3
   zh: 3cdc3f816cbdd0cb
-/anotherharness-ah-web-search-searxng/understand-the-implementation/design-philosophy:
+/squidharness-squid-web-search-searxng/understand-the-implementation/design-philosophy:
   en: 50f1d09cb2b59c2c
   zh: f91f0dd21c2e8d54
-/anotherharness-ah-web-search-searxng/understand-the-implementation/source-map:
+/squidharness-squid-web-search-searxng/understand-the-implementation/source-map:
   en: c97685bf52ac0f17
   zh: 2d5ea9ce572cca7a
-/anotherharness-ah-web-search-searxng/understand-the-implementation/request-and-mapping-flow:
+/squidharness-squid-web-search-searxng/understand-the-implementation/request-and-mapping-flow:
   en: dbf288dab8fd7aec
   zh: db948a2a9f0b96af
-/anotherharness-ah-web-search-searxng/further-exploration:
-  en: e33e89357093f134
-  zh: a5c72fad9a7d35db
-/anotherharness-ah-web-search-searxng/model-experience:
-  en: 6529656ac420d1f7
-  zh: 375a4cf503e33037
-/anotherharness-ah-web-search-searxng/model-experience/kv-cache-effect:
+/squidharness-squid-web-search-searxng/further-exploration:
+  en: e8287a9aa43e1972
+  zh: e51a29f7eed9f9f8
+/squidharness-squid-web-search-searxng/model-experience:
+  en: c82c966cff193a4b
+  zh: 4879e80ca1aba068
+/squidharness-squid-web-search-searxng/model-experience/kv-cache-effect:
   en: 40294c1c31b74824
   zh: d75d48f485447a74
-/anotherharness-ah-web-search-searxng/known-limitations-and-deferred-work:
+/squidharness-squid-web-search-searxng/known-limitations-and-deferred-work:
   en: bdd2da63f2ab906b
   zh: b040b3c440c63238
-/anotherharness-ah-web-search-searxng/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-web-search-searxng/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

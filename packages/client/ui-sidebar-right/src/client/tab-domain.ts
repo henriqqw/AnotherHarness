@@ -16,12 +16,12 @@
  * aborted on that commit. The slot framework binds the navigation sources for
  * each record's `useTabInfo` reader.
  */
-import type { Branded } from '@anotherharness/ah-brand'
-import { randomUUID } from '@anotherharness/ah-util-crypto'
-import type { LayoutState, PaneId, TabId, TabRecord } from '@anotherharness/ah-client-ui-dockkit'
-import { findTabPane } from '@anotherharness/ah-client-ui-dockkit'
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { Branded } from '@squidharness/squid-brand'
+import { randomUUID } from '@squidharness/squid-util-crypto'
+import type { LayoutState, PaneId, TabId, TabRecord } from '@squidharness/squid-client-ui-dockkit'
+import { findTabPane } from '@squidharness/squid-client-ui-dockkit'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type { SidebarRightNavigationParams } from './contract/params.ts'
 import type { SidebarRightTabActions, SidebarRightTabCommands, SidebarRightTabNavigation, SidebarRightTabPlacement } from './contract/slots.ts'
 import type { SidebarRightOpenResourceOptions, SidebarRightOpenTabOptions, SidebarRightPlacement } from './service.ts'

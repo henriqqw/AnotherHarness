@@ -1,6 +1,6 @@
 /**
  * Path canonicalization for workspace identity.
- * @module @anotherharness/ah-workspace/src/paths
+ * @module @squidharness/squid-workspace/src/paths
  */
 
 import { realpath } from 'node:fs/promises'

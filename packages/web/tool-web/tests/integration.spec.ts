@@ -1,7 +1,7 @@
 /**
- * Integration: the real fetch backend (`ah-web-fetch-http`) + a real search provider
- * (`ah-web-search-exa`) + the real seam (`ah-web`) + the model tool (`ah-tool-web`) + the
- * tool-call timeout policy (`ah-tool-call-timeout-policy`), exercised through `ctx.tools.execute()` —
+ * Integration: the real fetch backend (`squid-web-fetch-http`) + a real search provider
+ * (`squid-web-search-exa`) + the real seam (`squid-web`) + the model tool (`squid-tool-web`) + the
+ * tool-call timeout policy (`squid-tool-call-timeout-policy`), exercised through `ctx.tools.execute()` —
  * nothing bypasses the tool registry. Fetch verifies world effects against loopback HTTP with
  * public-address resolution replaced by the fixture address; search uses the real Exa provider
  * with only its network boundary stubbed.
@@ -10,15 +10,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import { AddressInfo } from 'node:net'
-import { Context } from '@anotherharness/cordis'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { type ToolExecutionResult } from '@anotherharness/ah-tools'
-import WebRuntime from '@anotherharness/ah-web'
-import * as WebFetchLocal from '@anotherharness/ah-web-fetch-http'
-import * as WebSearchExa from '@anotherharness/ah-web-search-exa'
-import * as ToolWeb from '@anotherharness/ah-tool-web'
-import * as TimeoutPolicy from '@anotherharness/ah-tool-call-timeout-policy'
+import { Context } from '@squidharness/cordis'
+import { ToolCallId } from '@squidharness/squid-llm'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { type ToolExecutionResult } from '@squidharness/squid-tools'
+import WebRuntime from '@squidharness/squid-web'
+import * as WebFetchLocal from '@squidharness/squid-web-fetch-http'
+import * as WebSearchExa from '@squidharness/squid-web-search-exa'
+import * as ToolWeb from '@squidharness/squid-tool-web'
+import * as TimeoutPolicy from '@squidharness/squid-tool-call-timeout-policy'
 import { publicHttpNetwork } from '../../web-fetch-http/src/network.ts'
 
 const testToolSignal = new AbortController().signal
@@ -155,7 +155,7 @@ describe('tool-call timeout returns TOOL_TIMEOUT (deadline wins over a slow fetc
   it('returns a structured TOOL_TIMEOUT (not the provider WEB_FETCH_TIMEOUT) when the tool-call budget wins', async () => {
     const out = await tctx.tools.execute({ signal: testToolSignal, callId: ToolCallId('slow-1'), name: 'web_fetch', arguments: { url: slowBase } })
     expect(out.isError).toBe(true)
-    // The outer tool-call deadline won: TOOL_TIMEOUT, owned by ah-tool-call-timeout-policy,
+    // The outer tool-call deadline won: TOOL_TIMEOUT, owned by squid-tool-call-timeout-policy,
     // NOT the provider's own WEB_FETCH_TIMEOUT (its 30s backstop never fired).
     expect(out.error?.info?.code).toBe('TOOL_TIMEOUT')
     const text = out.content.map(b => (b.type === 'text' ? b.text : '')).join('')

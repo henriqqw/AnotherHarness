@@ -1,5 +1,5 @@
-import { BrandMark, BrandWordmark } from '@anotherharness/ah-client-ui-primitives'
-import type { SidebarBrandMarkOwnerProps } from '@anotherharness/ah-client-ui-sidebar/client'
+import { BrandMark, BrandWordmark } from '@squidharness/squid-client-ui-primitives'
+import type { SidebarBrandMarkOwnerProps } from '@squidharness/squid-client-ui-sidebar/client'
 
 /**
  * Render the official mark with the presentation requested by its host surface.
@@ -12,7 +12,7 @@ export function OfficialBrandMark({ size }: SidebarBrandMarkOwnerProps) {
 
 /**
  * Render the official name artwork without its independently slotted mark.
- * @returns the official "AnotherHarness" wordmark.
+ * @returns the official "SQUID" wordmark.
  */
 export function OfficialBrandName() {
   return <BrandWordmark includeMark={false} size={18} />

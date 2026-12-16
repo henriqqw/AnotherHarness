@@ -10,14 +10,14 @@
  * it until asked again.
  */
 
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type {
   ApprovalRequestId, CordisDynamicPluginId, DynamicCordisInvokeResult,
   DynamicCordisInventoryRow,
-} from '@anotherharness/ah-api-remotes/client'
-import type { ClientModuleSystem } from '@anotherharness/ah-client-modules/client'
-import type { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-api-remotes/client'
+import type { ClientModuleSystem } from '@squidharness/squid-client-modules/client'
+import type { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import type { JsonValue } from '@squidharness/squid-util-values'
 // The Client Remote assembly is the one place the two planes meet: it mounts the
 // `dynamicCordisRunner` namespace and re-exports its payload vocabulary, so this
 // package names what it sends without importing a Host package.
@@ -55,7 +55,7 @@ export { ClientTimerService } from './timer.ts'
 export type {
   ApprovalRequestId, CordisDynamicPackageId, CordisDynamicPluginId, CordisDynamicPluginRunId,
   DynamicCordisPackage,
-} from '@anotherharness/ah-api-remotes/client'
+} from '@squidharness/squid-api-remotes/client'
 
 
 /**
@@ -123,7 +123,7 @@ export interface CordisRunnerFace {
   isLoaded(pluginId: CordisDynamicPluginId): boolean
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Run orchestration and page-local load state: what run surfaces read and call. */
     dynamicCordisRunner: CordisRunnerFace

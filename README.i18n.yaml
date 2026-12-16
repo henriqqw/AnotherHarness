@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write README.md
 /squidharness:
-  en: 32b10dbb92bf8d1d
-  zh: ac63a14fd2419c79
+  en: 2117ba84c07551f6
+  zh: 4832c8e69f7a2788
 /squidharness/developer-preview:
   en: 514d0bce7fed9c5c
   zh: 36dc56583c9da949
@@ -12,8 +12,8 @@
   en: 4e0248e4c6474fc6
   zh: 5491f0aa70750247
 /squidharness/run/run-from-source:
-  en: 67c500f569f71e44
-  zh: c9af6b197114af8a
+  en: 44fb6b44cf67b793
+  zh: 73fea7f8e88344d0
 /squidharness/run/model-credentials:
   en: fec33d2e6d841110
   zh: 84731f2b5d1440b4

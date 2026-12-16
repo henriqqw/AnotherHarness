@@ -2,11 +2,11 @@
 
 import { delimiter, join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
-import { runCli } from '@anotherharness/ah/lib/bin.js'
+import { runCli } from '@squidharness/squid/lib/bin.js'
 import { runDesktopCli } from '../../desktop-host/src/cli.ts'
 import { installOfficeEngineResolution } from '../../desktop-host/src/office-engine.ts'
 
-vi.mock('@anotherharness/ah/lib/bin.js', () => ({ runCli: vi.fn() }))
+vi.mock('@squidharness/squid/lib/bin.js', () => ({ runCli: vi.fn() }))
 vi.mock('../../desktop-host/src/office-engine.ts', () => ({ installOfficeEngineResolution: vi.fn() }))
 
 afterEach(() => {
@@ -16,7 +16,7 @@ afterEach(() => {
 
 it.each(['system-bin', undefined])('dispatches with bundled pnpm when PATH is %s', async (path) => {
   vi.stubEnv('PATH', path)
-  const runtime = join('Application 中文 with spaces', 'resources', 'app.asar', 'ah')
+  const runtime = join('Application 中文 with spaces', 'resources', 'app.asar', 'squid')
   const support = join('Application 中文 with spaces', 'resources', 'runtime')
 
   await runDesktopCli(runtime, support)
@@ -29,7 +29,7 @@ it.each(['system-bin', undefined])('dispatches with bundled pnpm when PATH is %s
       args: ['--expose-internals', join(support, 'primary-runtime', 'dependencies', 'pnpm', 'bin', 'pnpm.mjs')],
       env: {
         ELECTRON_RUN_AS_NODE: '1',
-        AH_DESKTOP_NODE_EXECUTABLE: process.execPath,
+        SQUID_DESKTOP_NODE_EXECUTABLE: process.execPath,
         PATH: `${join(support, 'bin')}${delimiter}${path ?? ''}`,
       },
     },

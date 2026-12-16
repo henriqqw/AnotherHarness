@@ -8,14 +8,14 @@ import {
   createSystemMessage,
   createToolResultMessage,
   createUserMessage,
-} from '@anotherharness/ah-llm'
+} from '@squidharness/squid-llm'
 import {
   SESSION_FORMAT_VERSION,
   Session,
   SessionId,
-} from '@anotherharness/ah-session'
+} from '@squidharness/squid-session'
 // Carries the session/title event declaration into this fixture builder.
-import type {} from '@anotherharness/ah-session-title'
+import type {} from '@squidharness/squid-session-title'
 
 /** Options for one deterministic long-chat fixture. */
 export interface ChatScrollFixtureOptions {

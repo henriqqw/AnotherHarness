@@ -5,16 +5,16 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { CompactionId } from '@anotherharness/ah-compaction'
-import { createMessage } from '@anotherharness/ah-llm'
-import type { AssistantStreamRecord, TokenUsage } from '@anotherharness/ah-llm'
-import { RetryId } from '@anotherharness/ah-llm-retry'
-import { SESSION_FORMAT_VERSION, SessionId, SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
-import type { SessionEvent, SessionEventMap, SessionEventType, SessionHeader } from '@anotherharness/ah-session'
+import { CompactionId } from '@squidharness/squid-compaction'
+import { createMessage } from '@squidharness/squid-llm'
+import type { AssistantStreamRecord, TokenUsage } from '@squidharness/squid-llm'
+import { RetryId } from '@squidharness/squid-llm-retry'
+import { SESSION_FORMAT_VERSION, SessionId, SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
+import type { SessionEvent, SessionEventMap, SessionEventType, SessionHeader } from '@squidharness/squid-session'
 import {
   applyUsageLedger, TOTAL_FIELDS, usageLedgerProjectionDefinition,
-} from '@anotherharness/ah-session-usage/src/ledger.ts'
-import type { UsageLedgerRow, UsageLedgerState } from '@anotherharness/ah-session-usage/src/ledger.ts'
+} from '@squidharness/squid-session-usage/src/ledger.ts'
+import type { UsageLedgerRow, UsageLedgerState } from '@squidharness/squid-session-usage/src/ledger.ts'
 
 const HOUR = 3_600_000
 const BASE = 1_800_000_000_000 - (1_800_000_000_000 % HOUR)

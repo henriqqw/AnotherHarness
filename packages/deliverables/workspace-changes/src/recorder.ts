@@ -2,7 +2,7 @@
 import { mkdtemp, readFile, realpath, rm } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join, relative, resolve } from 'node:path'
-import type { Session, SessionEvent } from '@anotherharness/ah-session'
+import type { Session, SessionEvent } from '@squidharness/squid-session'
 import { captureFile, sameCapture, type Capture } from './capture.ts'
 import { compareText } from './compare.ts'
 import {
@@ -267,7 +267,7 @@ export class TurnRecorder {
 
   /** This Session's temporary directory, created on first use. */
   private scratchDir(): Promise<string> {
-    this.scratch ??= mkdtemp(join(this.env.tempRoot, 'ah-workspace-changes-'))
+    this.scratch ??= mkdtemp(join(this.env.tempRoot, 'squid-workspace-changes-'))
     return this.scratch
   }
 

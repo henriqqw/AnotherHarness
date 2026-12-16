@@ -1,20 +1,20 @@
-import { BlockAssembler, expandAssistantStream } from '@anotherharness/ah-llm'
-import { deepEqualJson } from '@anotherharness/ah-util-values'
+import { BlockAssembler, expandAssistantStream } from '@squidharness/squid-llm'
+import { deepEqualJson } from '@squidharness/squid-util-values'
 import {
   SessionFormatError,
   SessionFormatUnsupportedMigrationError,
   sessionFormatCount,
   snapshotSessionFormatJson,
-} from '@anotherharness/ah-session-format'
+} from '@squidharness/squid-session-format'
 import type {
   SessionFormatArtifact,
   SessionFormatEvent,
   SessionFormatJsonValue,
-} from '@anotherharness/ah-session-format'
+} from '@squidharness/squid-session-format'
 import {
   assertReleasedPayloadSemantics,
   assertReleasedSurfaceMetadata,
-} from '@anotherharness/ah-session-format-v0-to-v1'
+} from '@squidharness/squid-session-format-v0-to-v1'
 import { RELEASED_V2_EVENT_DISPOSITIONS, RELEASED_V2_EVENT_TYPES } from '../dispositions.ts'
 import {
   assertReleasedV2Keys,

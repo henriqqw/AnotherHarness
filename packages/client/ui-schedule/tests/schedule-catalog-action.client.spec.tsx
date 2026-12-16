@@ -3,11 +3,11 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import type { SessionSnapshot } from '@anotherharness/ah-api-session-controller/client'
-import type { ScheduleRecord } from '@anotherharness/ah-schedule/client'
-import { ScheduleId } from '@anotherharness/ah-schedule'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import type { SessionSnapshot } from '@squidharness/squid-api-session-controller/client'
+import type { ScheduleRecord } from '@squidharness/squid-schedule/client'
+import { ScheduleId } from '@squidharness/squid-schedule'
+import type { SessionId } from '@squidharness/squid-session/types'
 import {
   formatScheduleAbsolute,
   formatScheduleFrequency,

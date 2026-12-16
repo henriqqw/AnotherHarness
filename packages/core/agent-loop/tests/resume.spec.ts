@@ -1,24 +1,24 @@
-import { ToolCallId, createMessage, createUserMessage } from '@anotherharness/ah-llm'
+import { ToolCallId, createMessage, createUserMessage } from '@squidharness/squid-llm'
 import { afterEach, describe, expect, it, vi, type MockInstance } from 'vitest'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { appendFile, mkdtemp, readdir, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import LlmRuntime from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import SessionStore, { SessionLogOffset, SessionSeq, Session, SessionId, TOOL_NOT_STARTED, TOOL_OUTCOME_UNKNOWN } from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { defineContentToolFixture, TOOL_RUNTIME_SCHEDULER } from '@anotherharness/ah-tools'
-import AgentRegistry, { type Agent } from '@anotherharness/ah-agent'
-import type { SessionHandle } from '@anotherharness/ah-session-persistence'
+import LlmRuntime from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import SessionStore, { SessionLogOffset, SessionSeq, Session, SessionId, TOOL_NOT_STARTED, TOOL_OUTCOME_UNKNOWN } from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { defineContentToolFixture, TOOL_RUNTIME_SCHEDULER } from '@squidharness/squid-tools'
+import AgentRegistry, { type Agent } from '@squidharness/squid-agent'
+import type { SessionHandle } from '@squidharness/squid-session-persistence'
 
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 import { MockAdapter, textResponse } from './mock-adapter.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'tool-bash': { kind: 'tool-bash' } & ContextFormed
   }
@@ -28,7 +28,7 @@ const dirs: string[] = []
 afterEach(async () => { for (const d of dirs.splice(0)) await rm(d, { recursive: true, force: true }) })
 
 async function persistentHarness(adapter: MockAdapter): Promise<{ ctx: Context; root: string }> {
-  const root = await mkdtemp(join(tmpdir(), 'ah-resume-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-resume-'))
   dirs.push(root)
   return { ctx: await mountPersistentHarness(root, adapter), root }
 }
@@ -542,7 +542,7 @@ describe('the session-persistence Agent Note: AgentLoop factory create/resume', 
 
   it('resume over a torn physical tail continues from the committed prefix', async () => {
     const sessionId = SessionId('torn-tail-resume')
-    const root = await mkdtemp(join(tmpdir(), 'ah-resume-torn-'))
+    const root = await mkdtemp(join(tmpdir(), 'squid-resume-torn-'))
     dirs.push(root)
     const ctx1 = await mountPersistentHarness(root, new MockAdapter([]), 'none')
     await seedStoredSession(ctx1, sessionId, [

@@ -5,12 +5,12 @@
  */
 
 import { afterEach, describe, expect, vi } from 'vitest'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@anotherharness/ah-attachment'
-import { SessionSeq, type SessionEvent } from '@anotherharness/ah-session/types'
-import type { SessionId } from '@anotherharness/ah-api-remotes/client'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import { createClientTest, webApp } from '@anotherharness/ah-client-test-runtime/src/assembly/index.ts'
+import { createUserMessage } from '@squidharness/squid-llm'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@squidharness/squid-attachment'
+import { SessionSeq, type SessionEvent } from '@squidharness/squid-session/types'
+import type { SessionId } from '@squidharness/squid-api-remotes/client'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import { createClientTest, webApp } from '@squidharness/squid-client-test-runtime/src/assembly/index.ts'
 import type { PendingSubmissionRetirement } from '../src/client/contract/session.ts'
 import type { SessionRequestId } from '../src/types.ts'
 import { ev, historyValue } from './event-script.client.ts'
@@ -20,7 +20,7 @@ import {
 } from './remote/session.client.ts'
 
 /** A Session talks through the Gateway client; its dependency cone is the Typert registry and the Connection. */
-const API_ROSTER = webApp.closure(['@anotherharness/ah-api-gateway'])
+const API_ROSTER = webApp.closure(['@squidharness/squid-api-gateway'])
 const it = createClientTest({ roster: API_ROSTER })
 const SID = 'fk-s1' as SessionId
 /** The first client boot pays the cold module transform of the api cone. */

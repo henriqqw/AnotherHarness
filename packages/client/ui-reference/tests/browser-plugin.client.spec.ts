@@ -3,17 +3,17 @@
  * deterministic ordering and labels, quoted-path suppression, pick projections, codec
  * round-trip, and registration lifecycle.
  */
-import { Context, Service } from '@anotherharness/cordis'
+import { Context, Service } from '@squidharness/cordis'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { RemoteError, TestSessions } from '@anotherharness/ah-client-test-runtime'
-import type { SessionFixture } from '@anotherharness/ah-client-test-runtime'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { RemoteError, TestSessions } from '@squidharness/squid-client-test-runtime'
+import type { SessionFixture } from '@squidharness/squid-client-test-runtime'
 import type {
   CandidateRequest, ClientSessionContext, InputTriggerCandidate, InputTriggerSource,
-} from '@anotherharness/ah-client-ui-input-trigger/client'
-import type { FileReferenceCandidate } from '@anotherharness/ah-file-reference/types'
-import type { SessionReferenceMentionCandidate } from '@anotherharness/ah-session-reference/types'
+} from '@squidharness/squid-client-ui-input-trigger/client'
+import type { FileReferenceCandidate } from '@squidharness/squid-file-reference/types'
+import type { SessionReferenceMentionCandidate } from '@squidharness/squid-session-reference/types'
 import { apply, inject } from '../src/client/index.ts'
 import { apply as nodeApply } from '../src/index.ts'
 
@@ -72,7 +72,7 @@ async function bench(
       cwd: `${HOME}/project`,
       sameWorkspace: false,
       createdAt: CREATED_AT,
-      mention: '@[Research](ah-session:InNvdXJjZSI)',
+      mention: '@[Research](squid-session:InNvdXJjZSI)',
     }],
   })),
   listed: Record<string, {
@@ -262,7 +262,7 @@ describe('candidates', () => {
             cwd: `${HOME}/project`,
             sameWorkspace: false,
             createdAt: CREATED_AT,
-            mention: '@[Research](ah-session:InNvdXJjZSI)',
+            mention: '@[Research](squid-session:InNvdXJjZSI)',
           }],
         })
       }
@@ -314,7 +314,7 @@ describe('candidates', () => {
         cwd: `${HOME}/project`,
         sameWorkspace: false,
         createdAt: CREATED_AT,
-        mention: '@[Research](ah-session:InNvdXJjZSI)',
+        mention: '@[Research](squid-session:InNvdXJjZSI)',
       }],
     }))
     const { source } = await bench(files, sessions)
@@ -382,7 +382,7 @@ describe('candidates', () => {
         label: 'same',
         sameWorkspace: false,
         createdAt: CREATED_AT,
-        mention: '@[same](ah-session:InNhbWUi)',
+        mention: '@[same](squid-session:InNhbWUi)',
       }],
     }))
     const { source } = await bench(files, sessions)
@@ -404,7 +404,7 @@ describe('candidates', () => {
         cwd: `${HOME}/project`,
         sameWorkspace: true,
         createdAt: CREATED_AT,
-        mention: '@[Unlisted run](ah-session:InVubGlzdGVkIg)',
+        mention: '@[Unlisted run](squid-session:InVubGlzdGVkIg)',
       }],
     }))
     // A row absent from the list has no durable activity time to read.
@@ -426,7 +426,7 @@ describe('candidates', () => {
           cwd: `${HOME}/project`,
           sameWorkspace: true,
           createdAt: CREATED_AT,
-          mention: '@[Ordinary title](ah-session:Im9yZGluYXJ5Ig)',
+          mention: '@[Ordinary title](squid-session:Im9yZGluYXJ5Ig)',
         },
         {
           sessionId: sid('worker'),
@@ -435,7 +435,7 @@ describe('candidates', () => {
           cwd: `${HOME}/project`,
           sameWorkspace: true,
           createdAt: CREATED_AT,
-          mention: '@[researcher](ah-session:IndvcmtlciI)',
+          mention: '@[researcher](squid-session:IndvcmtlciI)',
         },
       ],
     }))
@@ -463,10 +463,10 @@ describe('candidates', () => {
     })).toEqual({
       insert: {
         source: 'reference',
-        ref: '@[researcher](ah-session:IndvcmtlciI)',
+        ref: '@[researcher](squid-session:IndvcmtlciI)',
         label: 'researcher',
         appearance: 'session',
-        clipboardText: '@[researcher](ah-session:IndvcmtlciI)',
+        clipboardText: '@[researcher](squid-session:IndvcmtlciI)',
       },
     })
   })
@@ -481,7 +481,7 @@ describe('candidates', () => {
         cwd: `${HOME}/project`,
         sameWorkspace: true,
         createdAt: NOW - 1_000,
-        mention: '@[Just now](ah-session:Imp1c3Qtbm93Ig)',
+        mention: '@[Just now](squid-session:Imp1c3Qtbm93Ig)',
       }],
     }))
     const { source } = await bench(files, sessions, { 'just-now': { updatedAt: NOW - 1_000 } })
@@ -500,7 +500,7 @@ describe('candidates', () => {
         cwd: `${HOME}/project`,
         sameWorkspace: true,
         createdAt: CREATED_AT,
-        mention: '@[Sibling run](ah-session:InNpYmxpbmdyIg)',
+        mention: '@[Sibling run](squid-session:InNpYmxpbmdyIg)',
       }],
     }))
     const { source } = await bench(files, sessions)
@@ -627,7 +627,7 @@ describe('pick and codec', () => {
     const { source } = await bench()
     const candidates = await source.candidates(session, request(''))
     const candidate = candidates.find(item => item.name === 'Research')!
-    const mention = '@[Research](ah-session:InNvdXJjZSI)'
+    const mention = '@[Research](squid-session:InNvdXJjZSI)'
     expect(pick(source, candidate)).toEqual({
       insert: {
         source: 'reference',
@@ -653,10 +653,10 @@ describe('reference preview', () => {
     const openResource = vi.spyOn(ctx.sidebarRight, 'openResource')
     expect(source.openReference?.(session, { ref: '@notes/readme.md', appearance: 'file' })).toBe(true)
     expect(source.openReference?.(session, { ref: '@"docs/a b.md"', appearance: 'file' })).toBe(true)
-    expect(openResource).toHaveBeenNthCalledWith(1, 'ah-resource://file/session/target/notes/readme.md')
-    expect(openResource).toHaveBeenNthCalledWith(2, 'ah-resource://file/session/target/docs/a%20b.md')
+    expect(openResource).toHaveBeenNthCalledWith(1, 'squid-resource://file/session/target/notes/readme.md')
+    expect(openResource).toHaveBeenNthCalledWith(2, 'squid-resource://file/session/target/docs/a%20b.md')
     expect(source.openReference?.(session, { ref: '@docs/', appearance: 'folder' })).toBe(false)
-    expect(source.openReference?.(session, { ref: '@[Research](ah-session:abc)', appearance: 'session' })).toBe(false)
+    expect(source.openReference?.(session, { ref: '@[Research](squid-session:abc)', appearance: 'session' })).toBe(false)
     expect(openResource).toHaveBeenCalledTimes(2)
     await fiber.dispose()
   })

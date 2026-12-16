@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { StreamChunk } from '@anotherharness/ah-llm'
+import type { StreamChunk } from '@squidharness/squid-llm'
 import type { Api, AssistantMessageEventStream, Model, SimpleStreamOptions } from '@earendil-works/pi-ai'
 import { AssistantMessageEventStream as EventStream } from '@earendil-works/pi-ai/utils/event-stream'
 import { getBuiltinModels } from '@earendil-works/pi-ai/providers/all'

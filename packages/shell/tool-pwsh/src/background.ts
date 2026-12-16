@@ -1,17 +1,17 @@
 /**
  * Generic-job adaptation for pwsh process handles — the shell-agnostic twin
- * of `ah-tool-bash`'s background adaptation: the terminal
+ * of `squid-tool-bash`'s background adaptation: the terminal
  * outcome the registry records and the pull sources it pumps.
  *
- * @module @anotherharness/ah-tool-pwsh/background
+ * @module @squidharness/squid-tool-pwsh/background
  */
 
-import type { SandboxMode } from '@anotherharness/ah-sandbox'
-import { escalationHintMarker, sandboxDenialMarker } from '@anotherharness/ah-sandbox'
-import type { ShellProcess, ShellSandboxInfo } from '@anotherharness/ah-shell'
-import type { JobChunk, JobHooks, JobOutcome, JobOutputSource } from '@anotherharness/ah-jobs'
+import type { SandboxMode } from '@squidharness/squid-sandbox'
+import { escalationHintMarker, sandboxDenialMarker } from '@squidharness/squid-sandbox'
+import type { ShellProcess, ShellSandboxInfo } from '@squidharness/squid-shell'
+import type { JobChunk, JobHooks, JobOutcome, JobOutputSource } from '@squidharness/squid-jobs'
 
-/* jscpd:ignore-start -- deliberate twin of ah-tool-bash/background.ts (Agent Note). */
+/* jscpd:ignore-start -- deliberate twin of squid-tool-bash/background.ts (Agent Note). */
 
 /**
  * Sandbox facts worth the terminal detail: a runner that never ran the

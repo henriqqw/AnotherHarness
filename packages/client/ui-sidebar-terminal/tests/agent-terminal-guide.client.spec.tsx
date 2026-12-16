@@ -2,8 +2,8 @@
 /** Spec terminal/0001 AC-2: listing the agent's terminals and opening one as a tab. */
 import { afterEach, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render } from '@testing-library/react'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import type { AgentTerminalInfo } from '@anotherharness/ah-api-terminal-controller/types'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import type { AgentTerminalInfo } from '@squidharness/squid-api-terminal-controller/types'
 import { AgentTerminalGuide, type AgentTerminalGuideProps } from '../src/client/AgentTerminalGuide.tsx'
 import { en } from '../src/client/locales.ts'
 

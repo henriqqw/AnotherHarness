@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { evaluate } from '@anotherharness/cordis-plugin-loader'
+import { evaluate } from '@squidharness/cordis-plugin-loader'
 import { definitionComposition } from '../src/composition-inventory.ts'
 
 it('reports evaluated and unresolved conditions with ancestor enablement', () => {

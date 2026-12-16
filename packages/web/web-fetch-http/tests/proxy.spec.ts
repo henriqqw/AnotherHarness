@@ -1,9 +1,9 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { installProxyFromEnvironment } from '@anotherharness/ah-http-proxy'
-import { HttpFetchProvider } from '@anotherharness/ah-web-fetch-http'
-import type { HttpFetchLimits } from '@anotherharness/ah-web-fetch-http'
+import { installProxyFromEnvironment } from '@squidharness/squid-http-proxy'
+import { HttpFetchProvider } from '@squidharness/squid-web-fetch-http'
+import type { HttpFetchLimits } from '@squidharness/squid-web-fetch-http'
 import { isNonPublicIpLiteral, publicHttpNetwork } from '../src/network.ts'
 
 const limits: HttpFetchLimits = {

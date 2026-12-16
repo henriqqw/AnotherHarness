@@ -1,15 +1,15 @@
 /** What the browser half registers, when, and that it all leaves with the fiber (session/0002 AC-9, AC-10). */
 
-import type {} from '@anotherharness/ah-client-connection/client'
-import { Context } from '@anotherharness/cordis'
+import type {} from '@squidharness/squid-client-connection/client'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import { resolveSlotLabel } from '@anotherharness/ah-client-ui-slots'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import { TestRemote } from '@anotherharness/ah-client-test-runtime'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
+import { resolveSlotLabel } from '@squidharness/squid-client-ui-slots'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import { TestRemote } from '@squidharness/squid-client-test-runtime'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
 import { apply, inject, NS, type UsageSectionFace } from '../src/client/index.ts'
 import { apply as hostApply } from '../src/index.ts'
-import type { UsageSummaryRequest } from '@anotherharness/ah-session-usage/client'
+import type { UsageSummaryRequest } from '@squidharness/squid-session-usage/client'
 import { summary } from './summary-fixture.client.ts'
 
 /** @param served - whether the Host serves the `usage` namespace. */

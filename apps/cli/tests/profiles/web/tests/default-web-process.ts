@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { request as httpRequest } from 'node:http'
 import type { IncomingHttpHeaders } from 'node:http'
-import { resolveExampleLaunch } from '@anotherharness/ah-loader-smoke'
+import { resolveExampleLaunch } from '@squidharness/squid-loader-smoke'
 import ts from 'typescript'
 import { expect } from 'vitest'
 import type { TestContext } from 'vitest'
@@ -34,7 +34,7 @@ export async function withDefaultWeb(
   inspect: (app: DefaultWeb) => Promise<void>,
   options: { patches?: readonly string[]; prepare?: (root: string) => Promise<void> } = {},
 ): Promise<void> {
-  const root = await mkdtemp(join(tmpdir(), 'ah-web-default-isolation-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-web-default-isolation-'))
   let removal: Promise<void> | undefined
   const removeRoot = (): Promise<void> => removal ??= rm(root, { recursive: true, force: true })
   test.onTestFinished(removeRoot)
@@ -68,9 +68,9 @@ export async function withDefaultWeb(
         NODE_OPTIONS: undefined,
         NODE_PATH: undefined,
         TSX_TSCONFIG_PATH: undefined,
-        AH_HOME: join(root, 'home'),
-        AH_AGENTS_HOME: join(root, '.agents'),
-        AH_TELEMETRY_DISABLED: '1',
+        SQUID_HOME: join(root, 'home'),
+        SQUID_AGENTS_HOME: join(root, '.agents'),
+        SQUID_TELEMETRY_DISABLED: '1',
         DEEPSEEK_API_KEY: 'keyless-default-web-no-call',
         NODE_NO_WARNINGS: '1',
       },
@@ -152,9 +152,9 @@ export async function withDefaultWeb(
       await expect.poll(() => {
         test.signal.throwIfAborted()
         if (exited) throw new Error(`Web exited before readiness\n${stdout}\n${stderr}`)
-        return /ah web: (http:\/\/[^\s]+)/u.exec(stdout)?.[1]
+        return /squid web: (http:\/\/[^\s]+)/u.exec(stdout)?.[1]
       }, { timeout: test.task.timeout }).toBeDefined()
-      const url = /ah web: (http:\/\/[^\s]+)/u.exec(stdout)![1]!
+      const url = /squid web: (http:\/\/[^\s]+)/u.exec(stdout)![1]!
       await inspect({ root, url, request })
     } finally {
       const result = await close()

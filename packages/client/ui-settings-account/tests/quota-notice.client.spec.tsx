@@ -2,9 +2,9 @@
 /** Account take-over of the frame-wide quota notice, and its generic fallback. */
 import { act, cleanup, render, fireEvent, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi, type Mock } from 'vitest'
-import type { GlobalStandardProps } from '@anotherharness/ah-client-ui-slots'
-import type { QuotaNoticeOwnerProps } from '@anotherharness/ah-client-ui-chat/client'
-import type { AccountView } from '@anotherharness/ah-deepseek-account/types'
+import type { GlobalStandardProps } from '@squidharness/squid-client-ui-slots'
+import type { QuotaNoticeOwnerProps } from '@squidharness/squid-client-ui-chat/client'
+import type { AccountView } from '@squidharness/squid-deepseek-account/types'
 import type { AccountSnapshot } from '../src/client/AccountSection.tsx'
 import type {} from '../src/client/index.ts'
 import { AccountQuotaNotice } from '../src/client/AccountQuotaNotice.tsx'

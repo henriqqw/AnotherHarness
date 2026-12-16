@@ -5,7 +5,7 @@
  * per-project/session directory layout, header-line (de)serialization, and the
  * truncation-repair offset computation.
  *
- * @module ah-session-persistence-jsonl/format
+ * @module squid-session-persistence-jsonl/format
  */
 
 import { isAbsolute, join } from 'node:path'
@@ -13,23 +13,23 @@ import {
   SESSION_FORMAT_VERSION,
   KNOWN_SESSION_EVENT_TYPES,
   SessionLogOffset,
-} from '@anotherharness/ah-session'
+} from '@squidharness/squid-session'
 import type {
   SessionEvent,
   SessionHeader,
   SessionId,
   SessionLogOffset as SessionLogOffsetType,
-} from '@anotherharness/ah-session'
-import { parseSessionFormatLogFilename, sessionFormatLogFilename, SessionFormatUnsupportedMigrationError } from '@anotherharness/ah-session-format'
-import type { SessionFormatEvent } from '@anotherharness/ah-session-format'
-import type { SessionFormatRecovery, SessionFormatRestore } from '@anotherharness/ah-session-format'
-import { sessionFormatCatalog } from '@anotherharness/ah-session-format-catalog'
-import { assertV4RowAdmission, assertReleasedV4Relationships } from '@anotherharness/ah-session-format-v3-to-v4'
+} from '@squidharness/squid-session'
+import { parseSessionFormatLogFilename, sessionFormatLogFilename, SessionFormatUnsupportedMigrationError } from '@squidharness/squid-session-format'
+import type { SessionFormatEvent } from '@squidharness/squid-session-format'
+import type { SessionFormatRecovery, SessionFormatRestore } from '@squidharness/squid-session-format'
+import { sessionFormatCatalog } from '@squidharness/squid-session-format-catalog'
+import { assertV4RowAdmission, assertReleasedV4Relationships } from '@squidharness/squid-session-format-v3-to-v4'
 import {
   SessionFormatUnsupportedError,
   sessionFormatVersionRefusal,
   type SessionStorageMetadata,
-} from '@anotherharness/ah-session-persistence'
+} from '@squidharness/squid-session-persistence'
 
 /** Physical encoding selected for JSONL session artifacts. */
 export type JsonlCompression = 'zstd' | 'none'

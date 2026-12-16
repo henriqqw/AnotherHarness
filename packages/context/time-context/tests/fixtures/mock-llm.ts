@@ -1,5 +1,5 @@
-import type { Context } from '@anotherharness/cordis'
-import { LlmAdapter, type StreamChunk } from '@anotherharness/ah-llm'
+import type { Context } from '@squidharness/cordis'
+import { LlmAdapter, type StreamChunk } from '@squidharness/squid-llm'
 
 /** Deterministic one-step adapter for the time-context Loader fixture. */
 class TimeContextMockAdapter extends LlmAdapter {

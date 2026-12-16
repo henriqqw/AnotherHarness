@@ -2,33 +2,33 @@
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import { provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { ImageAttachmentRef } from '@anotherharness/ah-attachment'
-import LocalAttachments from '@anotherharness/ah-attachment-local'
-import FileSystem from '@anotherharness/ah-fs-local'
-import * as ToolFs from '@anotherharness/ah-tool-fs'
+import { Context } from '@squidharness/cordis'
+import { provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
+import type { Agent } from '@squidharness/squid-agent'
+import type { ImageAttachmentRef } from '@squidharness/squid-attachment'
+import LocalAttachments from '@squidharness/squid-attachment-local'
+import FileSystem from '@squidharness/squid-fs-local'
+import * as ToolFs from '@squidharness/squid-tool-fs'
 import {
   createAssistantMessage, createToolResultMessage, createUserMessage, LlmAdapter, LlmRuntime,
   resolveImageAttachmentAccess, ToolCallId,
-} from '@anotherharness/ah-llm'
-import type { ContentBlock, GenerateOptions, ImageBlock, StreamChunk, UserMessage } from '@anotherharness/ah-llm'
-import { deepSeekImageRequestPricing, resolveAdapterOptions } from '@anotherharness/ah-llm-deepseek'
-import { prepareImages } from '@anotherharness/ah-llm-deepseek/src/images.ts'
-import { serialize } from '@anotherharness/ah-llm-deepseek/src/serialize.ts'
-import { createMcpToolDefinition } from '@anotherharness/ah-mcp-client'
-import NodeRuntime from '@anotherharness/ah-ptc-runtime-node'
-import Sandbox from '@anotherharness/ah-sandbox-local'
-import SandboxPolicy from '@anotherharness/ah-sandbox-policy'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import SessionProjections from '@anotherharness/ah-session-projection'
-import LocalSpillStore from '@anotherharness/ah-spill-local'
-import Subprocess from '@anotherharness/ah-subprocess-local'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import { estimateContent } from '@anotherharness/ah-token-meter/estimate'
-import ToolRuntime from '@anotherharness/ah-tools'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-llm'
+import type { ContentBlock, GenerateOptions, ImageBlock, StreamChunk, UserMessage } from '@squidharness/squid-llm'
+import { deepSeekImageRequestPricing, resolveAdapterOptions } from '@squidharness/squid-llm-deepseek'
+import { prepareImages } from '@squidharness/squid-llm-deepseek/src/images.ts'
+import { serialize } from '@squidharness/squid-llm-deepseek/src/serialize.ts'
+import { createMcpToolDefinition } from '@squidharness/squid-mcp-client'
+import NodeRuntime from '@squidharness/squid-ptc-runtime-node'
+import Sandbox from '@squidharness/squid-sandbox-local'
+import SandboxPolicy from '@squidharness/squid-sandbox-policy'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import SessionProjections from '@squidharness/squid-session-projection'
+import LocalSpillStore from '@squidharness/squid-spill-local'
+import Subprocess from '@squidharness/squid-subprocess-local'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import { estimateContent } from '@squidharness/squid-token-meter/estimate'
+import ToolRuntime from '@squidharness/squid-tools'
+import type { JsonValue } from '@squidharness/squid-util-values'
 import sharp from 'sharp'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import * as SpillPolicy from '../src/index.ts'
@@ -43,7 +43,7 @@ const textOf = (content: readonly ContentBlock[]): string => content.filter(bloc
 const imagesOf = (content: readonly ContentBlock[]): ImageBlock[] => content.filter((block): block is ImageBlock => block.type === 'image')
 
 async function setup(mode: 'native' | 'ptc' = 'native') {
-  const root = await mkdtemp(join(tmpdir(), 'ah-image-recovery-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-image-recovery-'))
   const ctx = new Context()
   provideWorkingDirectoryFixture(ctx, root)
   onTestFinished(async () => {
@@ -52,7 +52,7 @@ async function setup(mode: 'native' | 'ptc' = 'native') {
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime, { mode })
   await ctx.plugin(FileSystem, { cwd: root })
-  await ctx.plugin(LocalAttachments, { ahHome: join(root, 'home') })
+  await ctx.plugin(LocalAttachments, { squidHome: join(root, 'home') })
   await ctx.plugin(ToolFs)
   await ctx.plugin(LocalSpillStore, { root: join(root, 'spill'), cleanupPeriodDays: 0 })
   await ctx.plugin(SessionProjections)

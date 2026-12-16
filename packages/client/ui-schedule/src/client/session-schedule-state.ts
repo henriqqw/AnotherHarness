@@ -10,10 +10,10 @@
  * open Session's tasks.
  */
 
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type { HostObservable, SnapshotSelectorHook } from '@anotherharness/ah-client-ui-slots'
-import type { ScheduleCatalogEntry } from '@anotherharness/ah-schedule/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type { HostObservable, SnapshotSelectorHook } from '@squidharness/squid-client-ui-slots'
+import type { ScheduleCatalogEntry } from '@squidharness/squid-schedule/client'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { createCatalogSource, type CatalogInjected, type CatalogSnapshot } from './catalog-source.ts'
 
 /** Per-Session source factory handed to the Session-header catalog occupant. */

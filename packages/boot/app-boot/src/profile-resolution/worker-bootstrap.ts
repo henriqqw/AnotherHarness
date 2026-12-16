@@ -5,7 +5,7 @@ import { installRuntimeInterception } from './resolver.ts'
 import type { RuntimeResolution } from '../profile.ts'
 
 const registration = getEnvironmentData(
-  '@anotherharness/ah-app-boot/profile-resolution',
+  '@squidharness/squid-app-boot/profile-resolution',
 ) as {
   resolution: RuntimeResolution
 } | undefined

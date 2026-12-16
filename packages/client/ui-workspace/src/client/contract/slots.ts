@@ -40,17 +40,17 @@
  */
 import type {
   HostObservable, InjectFace, PropsHooks, PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore, SlotHookFactory,
-} from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-slots'
 // Type-only: pull the owner SlotMap merges into programs that resolve the
 // runtime shares below.
-import type {} from '@anotherharness/ah-client-ui-sidebar/client'
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
-import type {} from '@anotherharness/ah-client-ui-layout/client'
-import type { SessionSearchResultItem } from '@anotherharness/ah-api-session-controller/client'
-import type { RemoteHostFacts } from '@anotherharness/ah-api-remotes/client'
-import type { SessionActivity, WorkspaceId, WorkspaceView } from '@anotherharness/ah-api-workspace-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { ShortcutCatalogEntry } from '@anotherharness/ah-client-shortcuts/client'
+import type {} from '@squidharness/squid-client-ui-sidebar/client'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
+import type {} from '@squidharness/squid-client-ui-layout/client'
+import type { SessionSearchResultItem } from '@squidharness/squid-api-session-controller/client'
+import type { RemoteHostFacts } from '@squidharness/squid-api-remotes/client'
+import type { SessionActivity, WorkspaceId, WorkspaceView } from '@squidharness/squid-api-workspace-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { ShortcutCatalogEntry } from '@squidharness/squid-client-shortcuts/client'
 import type { WorkspaceShortcutState } from '../shortcuts.ts'
 import type { StartSessionOptions } from '../navigation.ts'
 import type { createWorkspaceViewStore } from '../stores.ts'
@@ -112,7 +112,7 @@ export interface SessionRowScheduleOwnerProps {
   readonly sessionId: SessionId
 }
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface SlotMap {
     /** Directory-flow hole under the conversation empty-state picker (declared by the WorkspacePicker entry). */
     'conversation.hero.workspace.directoryFlow': { kind: 'single'; scope: 'root'; owner: DirectoryFlowOwnerProps }

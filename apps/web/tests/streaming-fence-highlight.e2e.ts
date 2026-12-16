@@ -4,9 +4,9 @@ import { fileURLToPath } from 'node:url'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import type { GenerateOptions, StreamChunk } from '@anotherharness/ah-llm'
-import { LlmAdapter } from '@anotherharness/ah-llm'
-import type {} from '@anotherharness/ah-agent-default-model'
+import type { GenerateOptions, StreamChunk } from '@squidharness/squid-llm'
+import { LlmAdapter } from '@squidharness/squid-llm'
+import type {} from '@squidharness/squid-agent-default-model'
 import {
   assertFixtureInventory,
   captureStableAria,

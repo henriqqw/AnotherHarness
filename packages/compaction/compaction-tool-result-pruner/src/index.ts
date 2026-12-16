@@ -1,18 +1,18 @@
 /**
  * Replay-safe, model-free tool-result pruning service.
  *
- * @module @anotherharness/ah-compaction-tool-result-pruner
+ * @module @squidharness/squid-compaction-tool-result-pruner
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { freezeMessage } from '@anotherharness/ah-llm'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import type { Session, SessionEvent, SessionSeq, ToolResultMessage } from '@anotherharness/ah-session'
+import { Context, Service } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { freezeMessage } from '@squidharness/squid-llm'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import type { Session, SessionEvent, SessionSeq, ToolResultMessage } from '@squidharness/squid-session'
 // Type-only: the `compaction/*` SessionEventMap merges (the shadow-price event).
-import type {} from '@anotherharness/ah-compaction'
+import type {} from '@squidharness/squid-compaction'
 // Type-only: the `ctx.tokenMeter` Context merge for the declared injection.
-import type {} from '@anotherharness/ah-token-meter'
+import type {} from '@squidharness/squid-token-meter'
 import { codePointLength, DEFAULTS, PRUNE_MARKER, resolveConfig } from './config.ts'
 import type {
   PrunedEntry,
@@ -29,7 +29,7 @@ export type {
   ToolResultPruneConfig,
 } from './types.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     toolResultPruner: ToolResultPruner
   }

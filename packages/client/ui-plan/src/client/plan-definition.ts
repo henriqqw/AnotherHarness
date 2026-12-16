@@ -1,10 +1,10 @@
 /** Per-invocation plans use resolved Conversation locations for final Turn artifacts. */
-import type {} from '@anotherharness/ah-tools/types'
-import type { ChatNode } from '@anotherharness/ah-client-ui-chat/client'
-import type { ConversationNodeDefinition } from '@anotherharness/ah-client-ui-conversation/client'
+import type {} from '@squidharness/squid-tools/types'
+import type { ChatNode } from '@squidharness/squid-client-ui-chat/client'
+import type { ConversationNodeDefinition } from '@squidharness/squid-client-ui-conversation/client'
 import { submittedPlan, type SubmittedPlan } from './plan.ts'
 
-declare module '@anotherharness/ah-client-ui-chat/client' {
+declare module '@squidharness/squid-client-ui-chat/client' {
   interface ChatNodeDataMap {
     /** Complete plan submitted through exit_plan_mode, including rejected or dismissed reviews. */
     'submitted-plan': SubmittedPlan

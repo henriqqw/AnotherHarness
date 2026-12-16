@@ -3,12 +3,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import TokenMeter from '@anotherharness/ah-token-meter'
-import ToolResultPruner from '@anotherharness/ah-compaction-tool-result-pruner'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import TokenMeter from '@squidharness/squid-token-meter'
+import ToolResultPruner from '@squidharness/squid-compaction-tool-result-pruner'
 
 let root: string | undefined
 let context: Context | undefined
@@ -22,12 +22,12 @@ afterEach(async () => {
 
 describe('compaction-tool-result-pruner real Loader composition', () => {
   it('loads and resolves the flat YAML plugin shape', async () => {
-    root = await mkdtemp(join(tmpdir(), 'ah-compact-tool-result-prune-loader-'))
+    root = await mkdtemp(join(tmpdir(), 'squid-compact-tool-result-prune-loader-'))
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
-      "- name: '@anotherharness/ah-session-projection'",
-      "- name: '@anotherharness/ah-token-meter'",
-      "- name: '@anotherharness/ah-compaction-tool-result-pruner'",
+      "- name: '@squidharness/squid-session-projection'",
+      "- name: '@squidharness/squid-token-meter'",
+      "- name: '@squidharness/squid-compaction-tool-result-pruner'",
       '  config:',
       '    thresholdChars: 100',
       '    headChars: 20',
@@ -42,9 +42,9 @@ describe('compaction-tool-result-pruner real Loader composition', () => {
     context.loader.internal = {
       version: 'v2',
       async import(specifier: string) {
-        if (specifier === '@anotherharness/ah-session-projection') return SessionProjectionRegistry
-        if (specifier === '@anotherharness/ah-token-meter') return TokenMeter
-        if (specifier === '@anotherharness/ah-compaction-tool-result-pruner') return ToolResultPruner
+        if (specifier === '@squidharness/squid-session-projection') return SessionProjectionRegistry
+        if (specifier === '@squidharness/squid-token-meter') return TokenMeter
+        if (specifier === '@squidharness/squid-compaction-tool-result-pruner') return ToolResultPruner
         throw new Error(`unexpected Loader import: ${specifier}`)
       },
     } as unknown as NonNullable<typeof context.loader.internal>

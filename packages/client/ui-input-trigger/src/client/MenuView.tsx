@@ -12,11 +12,11 @@
  * (a localized title), then the description right-aligned. A source publishing crumbs gets a breadcrumb
  * header pinned above the scrolling list.
  */
-import { MenuSurface } from '@anotherharness/ah-client-ui-primitives'
+import { MenuSurface } from '@squidharness/squid-client-ui-primitives'
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import clsx from 'clsx'
-import { IconChevronRightOutlineRegular, ReferenceIconRegular, useAnchoredMaxHeight } from '@anotherharness/ah-client-ui-primitives'
-import type { PropsLocale } from '@anotherharness/ah-client-ui-slots'
+import { IconChevronRightOutlineRegular, ReferenceIconRegular, useAnchoredMaxHeight } from '@squidharness/squid-client-ui-primitives'
+import type { PropsLocale } from '@squidharness/squid-client-ui-slots'
 import css from './MenuView.module.css'
 import type { MenuViewInjected } from './slots.ts'
 import type { MenuKey } from './locales.ts'
@@ -36,7 +36,7 @@ const TOP_MARGIN = 84
 
 /** DOM id of one option row (the aria-activedescendant target). */
 function optionId(source: string, index: number): string {
-  return `ah-slash-option-${source}-${index}`
+  return `squid-slash-option-${source}-${index}`
 }
 
 /**

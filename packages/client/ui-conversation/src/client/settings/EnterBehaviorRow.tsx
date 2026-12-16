@@ -1,8 +1,8 @@
 /** General Settings row for the Composer's busy-state Enter preference. */
 import { useState } from 'react'
-import type { SnapshotStore } from '@anotherharness/ah-client-store'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import { IconChevronDownOutlineRegular, Menu } from '@anotherharness/ah-client-ui-primitives'
+import type { SnapshotStore } from '@squidharness/squid-client-store'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import { IconChevronDownOutlineRegular, Menu } from '@squidharness/squid-client-ui-primitives'
 import type { BusyEnterBehavior } from '../contract/composer-submission.ts'
 import type { ConversationKey } from '../locales.ts'
 import css from './EnterBehaviorRow.module.css'

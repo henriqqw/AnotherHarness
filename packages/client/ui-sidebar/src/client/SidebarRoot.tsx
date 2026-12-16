@@ -20,8 +20,8 @@ import { useEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
 import {
   BrandMark, IconNewChatOutlineMedium, IconNewChatOutlineRegular, IconPanelLeftOutlineRegular, isDarwinDesktop, ShortcutKeys, Tooltip,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { InjectFace, PropsRenderSlots, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-primitives'
+import type { InjectFace, PropsRenderSlots, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import type {
   SidebarPanelMetadata, SidebarRootComponentProps, SidebarRootInjected, SidebarSectionOwnerProps,
 } from './contract/slots.ts'
@@ -40,12 +40,12 @@ const SCROLLBAR_LINGER_MS = 2000
 
 /** Format complete-build metadata for the local brand badge. */
 function localBuildVersion(): string | undefined {
-  const version = process.env.AH_CLIENT_VERSION
+  const version = process.env.SQUID_CLIENT_VERSION
   if (version === undefined) return undefined
-  const commit = process.env.AH_CLIENT_COMMIT_HASH
+  const commit = process.env.SQUID_CLIENT_COMMIT_HASH
   return version
     + (commit === undefined ? '' : `-${commit}`)
-    + (process.env.AH_CLIENT_GIT_DIRTY === 'true' ? '-dirty' : '')
+    + (process.env.SQUID_CLIENT_GIT_DIRTY === 'true' ? '-dirty' : '')
 }
 
 type PanelRowProps =
@@ -112,7 +112,7 @@ export function SidebarRoot({
   const windowsTitlebar = document.documentElement.hasAttribute('data-windows-titlebar')
   const wide = windowsTitlebar ? !collapsed : !collapsed || !settled
   // The Windows caption menus occupy the strip to the right of these controls
-  // (that is what --ah-windows-menu-start reserves), so a right-side bubble
+  // (that is what --squid-windows-menu-start reserves), so a right-side bubble
   // lands under their text. Below the caption is the only clear side.
   const captionTooltipSide = windowsTitlebar ? 'bottom' : 'right'
   // Freeze the content at its expanded width while it fades out (collapsed

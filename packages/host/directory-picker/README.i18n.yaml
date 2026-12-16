@@ -5,54 +5,54 @@
 /:
   en: 12d81f579b3578c5
   zh: 31ceb9bec2a62864
-/anotherharness-ah-host-directory-picker:
-  en: 7ec6d3a114a719ba
-  zh: 261b789d9f39f065
-/anotherharness-ah-host-directory-picker/summary:
+/squidharness-squid-host-directory-picker:
+  en: 27caccd1492ad2dd
+  zh: a077877633ef3c56
+/squidharness-squid-host-directory-picker/summary:
   en: eccb4c3b89bf1072
   zh: 97f245651d77ec7c
-/anotherharness-ah-host-directory-picker/table-of-contents:
+/squidharness-squid-host-directory-picker/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-host-directory-picker/use-this-package:
+/squidharness-squid-host-directory-picker/use-this-package:
   en: 05f272a3dc5484cb
   zh: 0cc21b2d26fc0ff0
-/anotherharness-ah-host-directory-picker/use-this-package/choosing-a-backend:
+/squidharness-squid-host-directory-picker/use-this-package/choosing-a-backend:
   en: 14793633c298a70c
   zh: 2e55e402ce6fa546
-/anotherharness-ah-host-directory-picker/use-this-package/the-capability-contract:
+/squidharness-squid-host-directory-picker/use-this-package/the-capability-contract:
   en: 608e87012dd62134
   zh: e7c1c3f39c0c974b
-/anotherharness-ah-host-directory-picker/use-this-package/what-rows-carry:
+/squidharness-squid-host-directory-picker/use-this-package/what-rows-carry:
   en: 9842d42847a8240f
   zh: e3bba4ee8075e6bc
-/anotherharness-ah-host-directory-picker/understand-the-implementation:
+/squidharness-squid-host-directory-picker/understand-the-implementation:
   en: 42b15ac6321706aa
   zh: 4ed0861911abaf5d
-/anotherharness-ah-host-directory-picker/understand-the-implementation/design-concept:
+/squidharness-squid-host-directory-picker/understand-the-implementation/design-concept:
   en: 83c5f6025b89178a
   zh: 8e7c011376abef02
-/anotherharness-ah-host-directory-picker/understand-the-implementation/the-merge-extensible-vocabulary:
+/squidharness-squid-host-directory-picker/understand-the-implementation/the-merge-extensible-vocabulary:
   en: 3a5018ce8b2b8a6f
   zh: 6d27549330773627
-/anotherharness-ah-host-directory-picker/understand-the-implementation/source-map:
+/squidharness-squid-host-directory-picker/understand-the-implementation/source-map:
   en: 742ee37fe9c70d93
   zh: 93f0371cc6ec6dae
-/anotherharness-ah-host-directory-picker/understand-the-implementation/failure-vocabulary:
+/squidharness-squid-host-directory-picker/understand-the-implementation/failure-vocabulary:
   en: 410862f3762b441a
   zh: f15318e549388618
-/anotherharness-ah-host-directory-picker/further-exploration:
+/squidharness-squid-host-directory-picker/further-exploration:
   en: 2244e64c78336c32
   zh: 77fa6afad0109cd7
-/anotherharness-ah-host-directory-picker/model-experience:
+/squidharness-squid-host-directory-picker/model-experience:
   en: 90a8149ae911c396
   zh: 887d434607099162
-/anotherharness-ah-host-directory-picker/model-experience/kv-cache-effect:
+/squidharness-squid-host-directory-picker/model-experience/kv-cache-effect:
   en: ca75c51c89c2c9b0
   zh: de54f3467ef3b9be
-/anotherharness-ah-host-directory-picker/known-limitations-and-deferred-work:
+/squidharness-squid-host-directory-picker/known-limitations-and-deferred-work:
   en: e34fdc6cd0477809
   zh: 7ae6d8be43305f47
-/anotherharness-ah-host-directory-picker/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-host-directory-picker/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

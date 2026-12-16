@@ -1,8 +1,8 @@
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import { unsupportedInbox } from '@anotherharness/ah-agent-loop-testkit'
-import { Session, SessionId } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import { unsupportedInbox } from '@squidharness/squid-agent-loop-testkit'
+import { Session, SessionId } from '@squidharness/squid-session'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { SessionResources } from '../src/index.ts'
 

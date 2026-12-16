@@ -5,8 +5,8 @@
  * each physical generation of that stream to its own script. The stream's
  * boot-time opening baseline lives in `remoteDefaultResponses`.
  */
-import { ok, type RemoteTable, type StreamScript } from '@anotherharness/ah-remote-mock'
-import type { RemoteFailure, RemoteResult } from '@anotherharness/ah-typert-protocol'
+import { ok, type RemoteTable, type StreamScript } from '@squidharness/squid-remote-mock'
+import type { RemoteFailure, RemoteResult } from '@squidharness/squid-typert-protocol'
 import type {
   WorkspaceArchiveSessionRequest,
   WorkspaceArchiveValue,

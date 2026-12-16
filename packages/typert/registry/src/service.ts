@@ -2,10 +2,10 @@
  * Runtime registry for generated Typert reflection, Remote invocations, and
  * dependency-inverted lookup/Context providers. It performs no TypeScript
  * analysis or schema generation.
- * @module @anotherharness/ah-typert-registry
+ * @module @squidharness/squid-typert-registry
  */
 
-import { Context, Service } from '@anotherharness/cordis'
+import { Context, Service } from '@squidharness/cordis'
 import { z } from 'zod'
 import type {
   InvocationDescriptor,
@@ -29,7 +29,7 @@ import type {
   TypertRegistryChange,
   TypertRegistryListener,
   TypertRegistryContract,
-} from '@anotherharness/ah-typert-protocol'
+} from '@squidharness/squid-typert-protocol'
 import type {
   TypertContribution,
   TypertFace,

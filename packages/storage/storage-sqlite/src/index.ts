@@ -2,14 +2,14 @@
  * SQLite storage backend for the storage hub: one database file hosts every
  * routed unit, document-per-row (`key TEXT` / `value TEXT` JSON). Registers
  * as backend `sqlite`; the disposer unregisters first, then closes the medium.
- * @module @anotherharness/ah-storage-sqlite
+ * @module @squidharness/squid-storage-sqlite
  */
 
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
 import type { DatabaseSync } from 'node:sqlite'
-import { StorageError, UNIT_NAME_RE, storageBackendServiceKey } from '@anotherharness/ah-storage'
-import type { KvFacet, KvUnit, KvUnitDescriptor, StorageBackend } from '@anotherharness/ah-storage'
+import { StorageError, UNIT_NAME_RE, storageBackendServiceKey } from '@squidharness/squid-storage'
+import type { KvFacet, KvUnit, KvUnitDescriptor, StorageBackend } from '@squidharness/squid-storage'
 import { openDatabase, recordTableName, type JournalMode } from './schema.ts'
 import { SqliteKvUnit } from './unit.ts'
 

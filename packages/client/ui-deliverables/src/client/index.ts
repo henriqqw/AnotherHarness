@@ -9,15 +9,15 @@
  * surface; the owning view renders an empty list and inert prose at zero cost.
  */
 import './file-actions.ts'
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-api-remotes/client'
-import type {} from '@anotherharness/ah-client-connection/client'
-import type { ChatFileMentions } from '@anotherharness/ah-client-ui-chat/client'
-import type {} from '@anotherharness/ah-client-locale/client'
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-sidebar-right/client'
-import type {} from '@anotherharness/ah-client-ui-settings/client'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-api-remotes/client'
+import type {} from '@squidharness/squid-client-connection/client'
+import type { ChatFileMentions } from '@squidharness/squid-client-ui-chat/client'
+import type {} from '@squidharness/squid-client-locale/client'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-sidebar-right/client'
+import type {} from '@squidharness/squid-client-ui-settings/client'
 import { changesReviewAddress } from '../changes.ts'
 import { ChangesDiffStore } from './changes-diff.ts'
 import { ChangesSummaryStore } from './changes-summary.ts'
@@ -32,7 +32,7 @@ import {
   deliverablesDefinition, presentedForClosing, producedFileMentions, selectProducedFiles,
 } from './turn-deliverables.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Changed-files card, review tab, delivery card, and file-mention copy. */
     'deliverables': DeliverablesKey
@@ -62,7 +62,7 @@ export function apply(ctx: ClientContext): void {
     'conversation.chat.turnTail',
     () => ctx.slots.register({
       name: 'conversation.chat.turnTail',
-      id: '@anotherharness/ah-client-ui-deliverables',
+      id: '@squidharness/squid-client-ui-deliverables',
       locale: NS,
       children: { 'deliverables.file.actions': { kind: 'list', scope: 'session' } },
       inject: (): DeliverablesInjected => ({

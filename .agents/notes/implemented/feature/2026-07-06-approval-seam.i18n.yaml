@@ -9,20 +9,20 @@
   en: 43925ed2fc03109d
   zh: 3bcf729122a63904
 /agent-note-the-approval-seam-one-shot-permission-decisions-over-a-waterfall-of-answerers/decision:
-  en: 530cfc2c9223abef
-  zh: 508498c91babe510
+  en: d93f65adce66e1a6
+  zh: b351d5d7e6afc2d3
 /agent-note-the-approval-seam-one-shot-permission-decisions-over-a-waterfall-of-answerers/decision/how-a-deployment-uses-it:
-  en: 69d3cd1c85b41de2
-  zh: f68415c135003368
+  en: 18098420c4a612d7
+  zh: a0ead83a168eeb09
 /agent-note-the-approval-seam-one-shot-permission-decisions-over-a-waterfall-of-answerers/decision/design-detail:
   en: a6d7884e4359af3a
   zh: e72588705942000a
 /agent-note-the-approval-seam-one-shot-permission-decisions-over-a-waterfall-of-answerers/decision/design-detail/the-seam-mechanism-and-policy-split:
-  en: f665f0c2fe481442
-  zh: 64a13c8daad40a92
-/agent-note-the-approval-seam-one-shot-permission-decisions-over-a-waterfall-of-answerers/decision/design-detail/ask-routing-in-ah-tools:
-  en: 803676c3bc089e1a
-  zh: 3a90734b9e20a834
+  en: d1a119d75a6a6ea3
+  zh: 4feb1bc6cfb5309a
+/agent-note-the-approval-seam-one-shot-permission-decisions-over-a-waterfall-of-answerers/decision/design-detail/ask-routing-in-squid-tools:
+  en: 23d0f376f0ee3d0c
+  zh: ad3645803a5b628e
 /agent-note-the-approval-seam-one-shot-permission-decisions-over-a-waterfall-of-answerers/decision/design-detail/the-per-session-policy-tier:
   en: 0fed8ae19a0379b9
   zh: fdc50576fb05b1f0
@@ -33,8 +33,8 @@
   en: d9f129e893e76bec
   zh: 92929dbc54c65a5b
 /agent-note-the-approval-seam-one-shot-permission-decisions-over-a-waterfall-of-answerers/decision/design-detail/entities-and-dependencies:
-  en: 50cac88f71dbecd3
-  zh: fb5d47ec2759e25d
+  en: a7fe4d3c4afe9d53
+  zh: 1ca7eee05f39f234
 /agent-note-the-approval-seam-one-shot-permission-decisions-over-a-waterfall-of-answerers/decision/testing:
   en: 01356985c175fcda
   zh: b1bb3b68f619e698
@@ -42,8 +42,8 @@
   en: c6246315353b3e19
   zh: 3931b829e2288ac1
 /agent-note-the-approval-seam-one-shot-permission-decisions-over-a-waterfall-of-answerers/alternatives-considered:
-  en: 99f987ea5c24bb92
-  zh: 4544309391360b7f
+  en: 87e4ba0c9f2550ae
+  zh: 441ae34ca1b6ff48
 /agent-note-the-approval-seam-one-shot-permission-decisions-over-a-waterfall-of-answerers/consequences:
   en: 9d2097d7b796dd63
   zh: 4f1a0493dc109b12
@@ -51,5 +51,5 @@
   en: fabee77c28348656
   zh: 9172f6cba2b6a663
 /agent-note-the-approval-seam-one-shot-permission-decisions-over-a-waterfall-of-answerers/prior-art:
-  en: f757203f78b9a8e5
-  zh: 883ba78a1220c43a
+  en: 02682f457b01b341
+  zh: 1a92542f56d9ba98

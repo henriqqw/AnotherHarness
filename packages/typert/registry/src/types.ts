@@ -1,11 +1,11 @@
 /**
  * Pure generated-artifact and runtime-registry types. The registry stores Zod
  * schemas separately from generated package reflection metadata.
- * @module @anotherharness/ah-typert-registry/types
+ * @module @squidharness/squid-typert-registry/types
  */
 
 import type { z } from 'zod'
-import type { InvocationDescriptor } from '@anotherharness/ah-typert-protocol'
+import type { InvocationDescriptor } from '@squidharness/squid-typert-protocol'
 
 /** Independently compiled side that produced a contribution. */
 export type TypertFace = 'host' | 'client'

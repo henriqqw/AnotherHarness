@@ -3,15 +3,15 @@
 
 - insert:
     - id: webhook-runtime
-      name: '@anotherharness/ah-webhook'
+      name: '@squidharness/squid-webhook'
 
     - id: github-webhook-real-e2e-rule
       name: './github-webhook-rule.mjs'
       config:
         source: github-real-e2e
         repository: henriqqw/AnotherHarness
-        workspacePath: !!js process.env.AH_GITHUB_E2E_WORKSPACE
-        marker: !!js process.env.AH_GITHUB_E2E_MARKER
+        workspacePath: !!js process.env.SQUID_GITHUB_E2E_WORKSPACE
+        marker: !!js process.env.SQUID_GITHUB_E2E_MARKER
         agentPreset: minimal
         permissionPreset: read-only
 
@@ -22,15 +22,15 @@
         webServer: true
       config:
         - id: github-webhook-real-e2e-server
-          name: '@anotherharness/ah-host-webserver'
+          name: '@squidharness/squid-host-webserver'
           config:
             host: '127.0.0.1'
-            port: !!js Number(process.env.AH_GITHUB_WEBHOOK_PORT)
+            port: !!js Number(process.env.SQUID_GITHUB_WEBHOOK_PORT)
 
         - id: github-webhook-real-e2e-adapter
-          name: '@anotherharness/ah-webhook-github'
+          name: '@squidharness/squid-webhook-github'
           config:
             source: github-real-e2e
             path: /github
-            secretEnv: AH_GITHUB_WEBHOOK_SECRET
+            secretEnv: SQUID_GITHUB_WEBHOOK_SECRET
             maxBodyBytes: 1048576

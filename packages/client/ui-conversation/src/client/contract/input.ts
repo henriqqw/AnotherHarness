@@ -6,11 +6,11 @@
  * and its reference chips live in the shell's Lexical editor; the machine
  * here is the submit plane (phase, claim, attempt) alone.
  */
-import type { Context } from '@anotherharness/cordis'
-import type { SessionBinding } from '@anotherharness/ah-api-session-controller/client'
-import type { InboxState } from '@anotherharness/ah-agent/types'
-import type { ObservableSnapshot, SnapshotStore } from '@anotherharness/ah-client-store'
-import type { Branded } from '@anotherharness/ah-brand'
+import type { Context } from '@squidharness/cordis'
+import type { SessionBinding } from '@squidharness/squid-api-session-controller/client'
+import type { InboxState } from '@squidharness/squid-agent/types'
+import type { ObservableSnapshot, SnapshotStore } from '@squidharness/squid-client-store'
+import type { Branded } from '@squidharness/squid-brand'
 import type { ArbitrateKey, ArbitrateOutcome, Occurrence, ReferenceInsert, TokenSpan } from './draft-editor.ts'
 import type { InputSubmitMode, MessageSubmission } from './composer-submission.ts'
 
@@ -129,7 +129,7 @@ export interface InputTriggerController {
   toggleSource(source: string, hit: InputTriggerHit): void
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /**
      * Claim a command token for the scoped input machine.

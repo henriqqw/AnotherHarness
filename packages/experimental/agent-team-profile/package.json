@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-experimental-agent-team-profile",
+  "name": "@squidharness/squid-experimental-agent-team-profile",
   "description": "Agent Teams collaboration, tools, and Web UI in one experimental bundle",
   "version": "0.2.1-alpha.2",
   "icon": "./icon.svg",
@@ -32,22 +32,22 @@
     "lib/types/**/*.d.ts"
   ],
   "license": "MIT",
-  "ah": {
+  "squid": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
   },
   "dependencies": {
-    "@anotherharness/ah-experimental-agent-team": "workspace:*",
-    "@anotherharness/ah-experimental-client-ui-agent-team": "workspace:*",
-    "@anotherharness/ah-experimental-tool-agent-team": "workspace:*"
+    "@squidharness/squid-experimental-agent-team": "workspace:*",
+    "@squidharness/squid-experimental-client-ui-agent-team": "workspace:*",
+    "@squidharness/squid-experimental-tool-agent-team": "workspace:*"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/cordis": "workspace:~",
     "js-yaml": "^4.3.2"
   }
 }

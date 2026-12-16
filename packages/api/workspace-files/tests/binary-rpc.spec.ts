@@ -2,12 +2,12 @@
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { beforeEach, afterEach, expect, it, vi } from 'vitest'
-import SessionStore from '@anotherharness/ah-session'
-import TypertRegistry from '@anotherharness/ah-typert-registry'
-import TypertGateway from '@anotherharness/ah-api-gateway'
-import { HostConnectionService } from '@anotherharness/ah-client-connection/src/rpc-host.ts'
-import type { BrowserAuth } from '@anotherharness/ah-client-connection/src/browser-auth.ts'
-import { createWebConnectionRpc } from '@anotherharness/ah-client-connection/src/client/rpc.ts'
+import SessionStore from '@squidharness/squid-session'
+import TypertRegistry from '@squidharness/squid-typert-registry'
+import TypertGateway from '@squidharness/squid-api-gateway'
+import { HostConnectionService } from '@squidharness/squid-client-connection/src/rpc-host.ts'
+import type { BrowserAuth } from '@squidharness/squid-client-connection/src/browser-auth.ts'
+import { createWebConnectionRpc } from '@squidharness/squid-client-connection/src/client/rpc.ts'
 import WorkspaceFiles, { type WorkspaceByteReadOptions } from '../src/index.ts'
 import { openWorkspace, type Harness } from './harness.ts'
 
@@ -15,7 +15,7 @@ let harness: Harness
 let rpc: ReturnType<typeof createWebConnectionRpc>
 
 beforeEach(async () => {
-  harness = await openWorkspace('ah-workspace-binary-rpc-')
+  harness = await openWorkspace('squid-workspace-binary-rpc-')
   const ctx = harness.ctx
   await ctx.plugin(SessionStore)
   await ctx.plugin(TypertRegistry)

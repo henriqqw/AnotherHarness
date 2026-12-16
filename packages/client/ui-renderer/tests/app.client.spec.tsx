@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
-import { Context } from '@anotherharness/cordis'
-import { SlotTestRuntime } from '@anotherharness/ah-client-test-runtime'
+import { Context } from '@squidharness/cordis'
+import { SlotTestRuntime } from '@squidharness/squid-client-test-runtime'
 import { buildRenderApp } from '../src/client/app.tsx'
 
 let runtime: SlotTestRuntime | undefined

@@ -5,60 +5,60 @@
 /:
   en: d2aaa955e01c2679
   zh: 9d264cf8be1536cf
-/anotherharness-ah-client-locale:
-  en: d17d5cc80cac57d5
-  zh: 4cbf0f5e9510f016
-/anotherharness-ah-client-locale/summary:
-  en: d2174292d4421b58
-  zh: dd2c25c070cc2bbe
-/anotherharness-ah-client-locale/table-of-contents:
+/squidharness-squid-client-locale:
+  en: d4c46dc78d8588b1
+  zh: 373172f6215497a5
+/squidharness-squid-client-locale/summary:
+  en: d6cb5389ca203d07
+  zh: 9f095f787e5321f4
+/squidharness-squid-client-locale/table-of-contents:
   en: d152484eb41ac6b4
   zh: bda879a892f240f0
-/anotherharness-ah-client-locale/use-this-package:
+/squidharness-squid-client-locale/use-this-package:
   en: 7fedfbcbc3ad8cea
   zh: e29ba5230e0b9ecb
-/anotherharness-ah-client-locale/use-this-package/choosing-a-language:
-  en: 4da2de7e8103a305
-  zh: 0b35de095812876d
-/anotherharness-ah-client-locale/use-this-package/registering-a-dictionary:
+/squidharness-squid-client-locale/use-this-package/choosing-a-language:
+  en: 4653d65fe5b860f0
+  zh: 1435990669eec06d
+/squidharness-squid-client-locale/use-this-package/registering-a-dictionary:
   en: 9b2fcfa8cae8dc4b
   zh: 293012a4d364ef59
-/anotherharness-ah-client-locale/use-this-package/resolving-package-text:
+/squidharness-squid-client-locale/use-this-package/resolving-package-text:
   en: becb6cd5a86a9066
   zh: 2d6edc4ceaf25836
-/anotherharness-ah-client-locale/use-this-package/registering-a-language-pack:
+/squidharness-squid-client-locale/use-this-package/registering-a-language-pack:
   en: aa4e9c70523339cc
   zh: 3359eddc4e9ef15e
-/anotherharness-ah-client-locale/use-this-package/what-the-host-half-does:
+/squidharness-squid-client-locale/use-this-package/what-the-host-half-does:
   en: 8fa91333f7fc3387
   zh: 789a9cbb3eace3b0
-/anotherharness-ah-client-locale/understand-the-implementation:
+/squidharness-squid-client-locale/understand-the-implementation:
   en: 288d8db39f9acfc5
   zh: d65cf2ffae8ad35c
-/anotherharness-ah-client-locale/understand-the-implementation/design-concept:
+/squidharness-squid-client-locale/understand-the-implementation/design-concept:
   en: 2fb26379ebb5a065
   zh: c8676c7d9cc4d363
-/anotherharness-ah-client-locale/understand-the-implementation/preference-resolution:
+/squidharness-squid-client-locale/understand-the-implementation/preference-resolution:
   en: 4bc9dffa4629f537
   zh: f51633c658b8d25b
-/anotherharness-ah-client-locale/understand-the-implementation/dictionary-lookup:
+/squidharness-squid-client-locale/understand-the-implementation/dictionary-lookup:
   en: f8dcc4035830e738
   zh: 8452ac63ee148c61
-/anotherharness-ah-client-locale/understand-the-implementation/source-map:
+/squidharness-squid-client-locale/understand-the-implementation/source-map:
   en: a382e032c06ced3f
   zh: 419cb5f60b075388
-/anotherharness-ah-client-locale/further-exploration:
+/squidharness-squid-client-locale/further-exploration:
   en: e92884d6aaa1011f
   zh: c89c9b24cdf1cc61
-/anotherharness-ah-client-locale/model-experience:
+/squidharness-squid-client-locale/model-experience:
   en: 209321ba2d2e6710
   zh: 21deb6c973f69b66
-/anotherharness-ah-client-locale/model-experience/kv-cache-effect:
+/squidharness-squid-client-locale/model-experience/kv-cache-effect:
   en: ca75c51c89c2c9b0
   zh: de54f3467ef3b9be
-/anotherharness-ah-client-locale/known-limitations-and-deferred-work:
+/squidharness-squid-client-locale/known-limitations-and-deferred-work:
   en: 500ede048ef44c6a
   zh: f741fae55b29a627
-/anotherharness-ah-client-locale/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-client-locale/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

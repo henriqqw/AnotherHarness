@@ -1,6 +1,6 @@
 /**
  * Build-time packer for the browser runtime's VFS image.
- * @module @anotherharness/ah-experimental-webworker-packer
+ * @module @squidharness/squid-experimental-webworker-packer
  */
 export {
   WRAPPER_CONTRACT,

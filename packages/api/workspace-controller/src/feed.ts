@@ -1,14 +1,14 @@
 /** Reconnect-safe Workspace baseline and increment producer. */
 
-import type { Context } from '@anotherharness/cordis'
-import { Deque } from '@anotherharness/ah-deque'
-import type { DomainChanged } from '@anotherharness/ah-storage-domain'
-import type { Workspace, WorkspaceRecord } from '@anotherharness/ah-workspace'
+import type { Context } from '@squidharness/cordis'
+import { Deque } from '@squidharness/squid-deque'
+import type { DomainChanged } from '@squidharness/squid-storage-domain'
+import type { Workspace, WorkspaceRecord } from '@squidharness/squid-workspace'
 import {
   workspaceDomainState,
   workspaceRecord,
   WorkspaceId,
-} from '@anotherharness/ah-workspace'
+} from '@squidharness/squid-workspace'
 import type {
   WorkspaceBaseline,
   WorkspaceFollowFrame,

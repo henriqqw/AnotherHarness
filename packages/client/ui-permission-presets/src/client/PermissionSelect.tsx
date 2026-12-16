@@ -4,15 +4,15 @@ import clsx from 'clsx'
 import {
   IconChevronDownOutlineRegular, Menu, PermissionIconAutoReviewRegular, PermissionIconFullAccessRegular,
   PermissionIconReadOnlyRegular, PermissionIconWorkspaceWriteRegular, RiskConfirmation,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { MenuEntry } from '@anotherharness/ah-client-ui-primitives'
+} from '@squidharness/squid-client-ui-primitives'
+import type { MenuEntry } from '@squidharness/squid-client-ui-primitives'
 import type {
   HostObservable, InjectFace, PropsLocale, PropsRuntime,
-} from '@anotherharness/ah-client-ui-slots'
-import type { PresetOption } from '@anotherharness/ah-permission-presets/client'
+} from '@squidharness/squid-client-ui-slots'
+import type { PresetOption } from '@squidharness/squid-permission-presets/client'
 // Type-only: pulls the conversation-owned permission slot declaration and
 // the standard session projection hook into this package's Client face.
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
 import type { PermissionCatalogState } from './catalog.ts'
 import { PERMISSION_ACCESS_NS } from './locales.ts'
 import {

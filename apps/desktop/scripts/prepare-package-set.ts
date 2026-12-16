@@ -1,4 +1,4 @@
-/** Select and copy the local npm tarball closures that supply Desktop ah and its private Host. */
+/** Select and copy the local npm tarball closures that supply Desktop squid and its private Host. */
 
 import { createHash } from 'node:crypto'
 import {
@@ -27,8 +27,8 @@ import { capture } from '../../../scripts/release/process.ts'
 import { tarballFiles } from '../../../scripts/release/tarball.ts'
 import { resolveDesktopTargetBuildPaths } from './desktop-build-paths.mjs'
 
-const AH_PACKAGE = '@anotherharness/ah'
-const ROOT_PACKAGES = [AH_PACKAGE, DESKTOP_HOST_PACKAGE] as const
+const SQUID_PACKAGE = '@squidharness/squid'
+const ROOT_PACKAGES = [SQUID_PACKAGE, DESKTOP_HOST_PACKAGE] as const
 const APP_ROOT = resolve(import.meta.dirname, '..')
 const REPOSITORY_ROOT = resolve(APP_ROOT, '..', '..')
 
@@ -51,7 +51,7 @@ function dependencyNames(manifest: Readonly<Record<string, unknown>>, section: s
 }
 
 /**
- * Select workspace dependencies rooted at ah and its private Host; npm resolves external packages.
+ * Select workspace dependencies rooted at squid and its private Host; npm resolves external packages.
  * Reads the repository workspace manifest and package manifests to distinguish required local packages from npm-resolved externals.
  * @param available - Packed packages indexed by package name.
  * @returns Selected packages sorted by name.
@@ -161,7 +161,7 @@ export function prepareDesktopPackageSet(inputs: readonly string[], output: stri
 function main(): void {
   const buildPaths = resolveDesktopTargetBuildPaths()
   const defaultInputs = [
-    buildPaths.packedAh,
+    buildPaths.packedSquid,
     buildPaths.packedVendor,
     buildPaths.packedLandlock,
   ]

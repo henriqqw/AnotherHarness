@@ -1,6 +1,6 @@
-AnotherHarness
-AnotherHarness
-Welcome to AnotherHarness
+SQUID
+SQUID
+Welcome to SQUID
 Modular Intelligence for AI Agents
 Sign in
 Add API Key

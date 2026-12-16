@@ -1,10 +1,10 @@
-import { freezeMessage, MessageId } from '@anotherharness/ah-llm'
-import { Context } from '@anotherharness/cordis'
-import { SESSION_FORMAT_VERSION, Session, SessionId, SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import { SessionFormatUnsupportedError } from '@anotherharness/ah-session-persistence'
-import type { SessionHandle } from '@anotherharness/ah-session-persistence'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
+import { freezeMessage, MessageId } from '@squidharness/squid-llm'
+import { Context } from '@squidharness/cordis'
+import { SESSION_FORMAT_VERSION, Session, SessionId, SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
+import { SessionFormatUnsupportedError } from '@squidharness/squid-session-persistence'
+import type { SessionHandle } from '@squidharness/squid-session-persistence'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
 import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -17,7 +17,7 @@ let root: string
 const contexts: Context[] = []
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'ah-v2-system-migration-'))
+  root = await mkdtemp(join(tmpdir(), 'squid-v2-system-migration-'))
 })
 
 afterEach(async () => {

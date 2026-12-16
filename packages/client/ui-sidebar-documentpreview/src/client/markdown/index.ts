@@ -1,12 +1,12 @@
 /** Builtin Markdown metadata and keyed document-body registration. */
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type {} from '../index.ts'
 import type { DocumentPreviewDefinition } from '../document/registry.ts'
 import { MarkdownBody } from './MarkdownBody.tsx'
 import { en, zh } from './locales.ts'
 
 /** Implementation identity shared by metadata and the document slot. */
-export const MARKDOWN_BODY_ID = '@anotherharness/ah-client-ui-sidebar-documentpreview/markdown'
+export const MARKDOWN_BODY_ID = '@squidharness/squid-client-ui-sidebar-documentpreview/markdown'
 
 /**
  * Describe the Markdown implementation without taking ownership of loading.

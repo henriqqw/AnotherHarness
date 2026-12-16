@@ -2,16 +2,16 @@
  * Backend-shared storage validation: the version gate, the fail-closed event
  * vocabulary, append-batch materialization, and contiguity — one place so
  * every backend refuses the same inputs identically.
- * @module @anotherharness/ah-session-persistence/storage-contract
+ * @module @squidharness/squid-session-persistence/storage-contract
  */
 
 import {
   adoptSessionEvent,
   KNOWN_SESSION_EVENT_TYPES,
   SESSION_FORMAT_VERSION,
-} from '@anotherharness/ah-session'
-import { snapshotJsonValue } from '@anotherharness/ah-util-values'
-import type { SessionEvent, SessionHeader, SessionId } from '@anotherharness/ah-session'
+} from '@squidharness/squid-session'
+import { snapshotJsonValue } from '@squidharness/squid-util-values'
+import type { SessionEvent, SessionHeader, SessionId } from '@squidharness/squid-session'
 import {
   SessionFormatUnsupportedError,
   SessionPersistenceCorruptionError,

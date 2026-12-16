@@ -2,7 +2,7 @@
 
 English | [中文](privacy.zh.md)
 
-This reference states what AnotherHarness sends off your machine. The shipped composition is anonymous and private by default: nothing leaves the machine unless you directly cause it, and no request carries a persistent identity for your installation. [Spec 0002](../specs/privacy/0002-user-data-privacy-by-default.md) records the requirements and their tests.
+This reference states what SQUID sends off your machine. The shipped composition is anonymous and private by default: nothing leaves the machine unless you directly cause it, and no request carries a persistent identity for your installation. [Spec 0002](../specs/privacy/0002-user-data-privacy-by-default.md) records the requirements and their tests.
 
 ## What leaves the machine
 
@@ -29,4 +29,4 @@ The packages behind the removed behavior remain in the repository as `optional` 
 
 ## Data at rest
 
-Sessions, attachments, credentials, and settings live under the Harness home (`~/.ah`). Credentials are stored with owner-only permissions. Nothing in the Harness home is uploaded by the shipped composition.
+Sessions, attachments, credentials, and settings live under the Harness home (`~/.squid`). Credentials are stored with owner-only permissions. Nothing in the Harness home is uploaded by the shipped composition.

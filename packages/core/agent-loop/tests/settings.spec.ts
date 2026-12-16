@@ -1,15 +1,15 @@
 /** The `agent-loop` settings section layered over the composition entry. */
 
 import { expect, it, onTestFinished } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import LlmRuntime from '@anotherharness/ah-llm'
-import SessionStore from '@anotherharness/ah-session'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import AgentRegistry from '@anotherharness/ah-agent'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+import { Context } from '@squidharness/cordis'
+import LlmRuntime from '@squidharness/squid-llm'
+import SessionStore from '@squidharness/squid-session'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import AgentRegistry from '@squidharness/squid-agent'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
-import AgentLoop from '@anotherharness/ah-agent-loop'
+import AgentLoop from '@squidharness/squid-agent-loop'
 
 async function boot() {
   const ctx = new Context()

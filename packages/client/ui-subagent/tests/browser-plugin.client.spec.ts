@@ -1,16 +1,16 @@
 /** ui-subagent browser half: catalog actions and read-only composer routing. */
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { Context } from '@anotherharness/cordis'
-import { stubConfigForm } from '@anotherharness/ah-client-test-runtime'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { Context } from '@squidharness/cordis'
+import { stubConfigForm } from '@squidharness/squid-client-test-runtime'
 import { describe, expect, it } from 'vitest'
 import type {
   SessionListState, SessionSnapshot, SessionSummary,
-} from '@anotherharness/ah-api-session-controller/client'
-import type { SubagentAddress } from '@anotherharness/ah-subagent/client'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { ComposerChainProps } from '@anotherharness/ah-client-ui-conversation/client'
-import { apply as applyLocale, inject as localeInject } from '@anotherharness/ah-client-locale/client'
+} from '@squidharness/squid-api-session-controller/client'
+import type { SubagentAddress } from '@squidharness/squid-subagent/client'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { ComposerChainProps } from '@squidharness/squid-client-ui-conversation/client'
+import { apply as applyLocale, inject as localeInject } from '@squidharness/squid-client-locale/client'
 import {
   SubagentHeaderLineage, type SubagentCatalogInjected,
 } from '../src/client/SubagentHeaderLineage.tsx'
@@ -126,7 +126,7 @@ describe('apply', () => {
       {
         method: 'openResource',
         args: [
-          'ah-resource://subagentchat/session/c1?parent=parent&mode=continuable',
+          'squid-resource://subagentchat/session/c1?parent=parent&mode=continuable',
           { kind: 'subagentchat', preferNewPane: true },
         ],
       },

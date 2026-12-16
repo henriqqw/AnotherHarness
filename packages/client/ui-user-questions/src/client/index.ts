@@ -10,21 +10,21 @@
  * `plan-review` intent as the plan decision card and every other request as
  * the generic question flow. Both use the same carrier and composer seat.
  */
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type { InboxWireState } from '@anotherharness/ah-agent/types'
-import type {} from '@anotherharness/ah-api-remotes/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type {} from '@anotherharness/ah-client-ui-chat/client'
-import type { ComposerChainProps } from '@anotherharness/ah-client-ui-conversation/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type { PendingInteractionPublisher } from '@anotherharness/ah-client-ui-session/client'
-import type { TypertClientEventListener } from '@anotherharness/ah-typert-protocol'
-import type { AskUserQuestionItem, PendingUserQuestion, UserQuestionProjectionView } from '@anotherharness/ah-user-questions/types'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type { InboxWireState } from '@squidharness/squid-agent/types'
+import type {} from '@squidharness/squid-api-remotes/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type {} from '@squidharness/squid-client-ui-chat/client'
+import type { ComposerChainProps } from '@squidharness/squid-client-ui-conversation/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type { PendingInteractionPublisher } from '@squidharness/squid-client-ui-session/client'
+import type { TypertClientEventListener } from '@squidharness/squid-typert-protocol'
+import type { AskUserQuestionItem, PendingUserQuestion, UserQuestionProjectionView } from '@squidharness/squid-user-questions/types'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@anotherharness/ah-client-locale/client'
-import type { UserQuestionPanels, UserQuestionRecord } from '@anotherharness/ah-client-ui-tool/client'
-import type { ToolCallId } from '@anotherharness/ah-llm'
-import { brandString } from '@anotherharness/ah-brand'
+import type {} from '@squidharness/squid-client-locale/client'
+import type { UserQuestionPanels, UserQuestionRecord } from '@squidharness/squid-client-ui-tool/client'
+import type { ToolCallId } from '@squidharness/squid-llm'
+import { brandString } from '@squidharness/squid-brand'
 import { createWaterfallRequest, PendingQuestion, type QuestionRpcChannel } from './contract/slots.ts'
 import { createQuestionDraftStore } from './draft-store.ts'
 import { QuestionComposer } from './QuestionComposer.tsx'
@@ -37,7 +37,7 @@ export type {
 } from './contract/slots.ts'
 export type { QuestionKey } from './locales.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** The question composer's copy. */
     question: QuestionKey

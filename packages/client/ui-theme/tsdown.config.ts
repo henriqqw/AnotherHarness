@@ -1,7 +1,7 @@
 import { clientBundle } from '../tsdown.client.ts'
 
 export default clientBundle(
-  '@anotherharness/ah-client-ui-theme',
+  '@squidharness/squid-client-ui-theme',
   ['lib/types/index.js'],
   {
     lib: {

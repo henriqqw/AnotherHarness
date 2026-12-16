@@ -76,7 +76,7 @@ function main(): void {
     options: { family: { type: 'string' } },
     allowPositionals: false,
   })
-  if (values.family === undefined) throw new Error('usage: verify.ts --family <ah|vendor>')
+  if (values.family === undefined) throw new Error('usage: verify.ts --family <squid|vendor>')
 
   const family = releaseFamily(values.family)
   const members = family.members(process.cwd())

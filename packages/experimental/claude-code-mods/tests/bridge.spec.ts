@@ -5,26 +5,26 @@ import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
 import { join, resolve } from 'node:path'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context, type Fiber } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import type { Agent } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import CommandRuntime from '@anotherharness/ah-commands'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import WorkingDirectory from '@anotherharness/ah-working-directory'
-import { createAssistantMessage, createUserMessage, ToolCallId as ToolCallIdOf } from '@anotherharness/ah-llm'
-import type { LlmResolvedModelInfo } from '@anotherharness/ah-llm'
-import TokenMeter from '@anotherharness/ah-token-meter'
-import type { ImageAttachmentRef } from '@anotherharness/ah-attachment/types'
-import { scopeOf } from '@anotherharness/ah-scope'
-import { SessionId, type SessionEvent } from '@anotherharness/ah-session'
-import Storage from '@anotherharness/ah-storage'
-import * as StorageDomain from '@anotherharness/ah-storage-domain'
-import * as StorageJson from '@anotherharness/ah-storage-json'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import { defineContentToolFixture } from '@anotherharness/ah-tools'
-import UserQuestionService from '@anotherharness/ah-user-questions'
+import { Context, type Fiber } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import type { Agent } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import CommandRuntime from '@squidharness/squid-commands'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import WorkingDirectory from '@squidharness/squid-working-directory'
+import { createAssistantMessage, createUserMessage, ToolCallId as ToolCallIdOf } from '@squidharness/squid-llm'
+import type { LlmResolvedModelInfo } from '@squidharness/squid-llm'
+import TokenMeter from '@squidharness/squid-token-meter'
+import type { ImageAttachmentRef } from '@squidharness/squid-attachment/types'
+import { scopeOf } from '@squidharness/squid-scope'
+import { SessionId, type SessionEvent } from '@squidharness/squid-session'
+import Storage from '@squidharness/squid-storage'
+import * as StorageDomain from '@squidharness/squid-storage-domain'
+import * as StorageJson from '@squidharness/squid-storage-json'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import { defineContentToolFixture } from '@squidharness/squid-tools'
+import UserQuestionService from '@squidharness/squid-user-questions'
 import ClaudeCodeMods, { defineMod, MODS_API_VERSION, type Config, type ModPlugin, type ModRegister } from '../src/index.ts'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
@@ -44,7 +44,7 @@ afterEach(async () => {
   for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true })
 })
 
-function scratch(prefix = 'ah-cc-mods-'): string {
+function scratch(prefix = 'squid-cc-mods-'): string {
   const dir = mkdtempSync(join(tmpdir(), prefix))
   dirs.push(dir)
   return dir
@@ -107,7 +107,7 @@ async function harness(
   await mountAgentLoopTestDependencies(ctx, { tools: options.tools ?? {} })
   await ctx.plugin(AgentLoop, { agents: [] })
   await ctx.plugin(CommandRuntime)
-  const workspace = scratch('ah-cc-mods-ws-')
+  const workspace = scratch('squid-cc-mods-ws-')
   await options.services?.(ctx, workspace)
   if (ctx.get('fs') === undefined) await ctx.plugin(LocalFileSystem, { cwd: workspace })
   await ctx.plugin(WorkingDirectory, { defaultDirectory: workspace })

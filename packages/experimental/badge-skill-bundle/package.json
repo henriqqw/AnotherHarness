@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-experimental-badge-skill-bundle",
-  "description": "Offer the powered-by-AH badge as a discoverable skill.",
+  "name": "@squidharness/squid-experimental-badge-skill-bundle",
+  "description": "Offer the powered-by-SQUID badge as a discoverable skill.",
   "version": "0.2.1-alpha.2",
   "icon": "./icon.svg",
   "publishConfig": {
@@ -32,18 +32,18 @@
     "lib/types/**/*.d.ts"
   ],
   "license": "MIT",
-  "ah": {
+  "squid": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
   },
   "dependencies": {
-    "@anotherharness/ah-skill-badge": "workspace:*"
+    "@squidharness/squid-skill-badge": "workspace:*"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   }
 }

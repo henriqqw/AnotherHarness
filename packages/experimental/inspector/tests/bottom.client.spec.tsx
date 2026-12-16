@@ -2,10 +2,10 @@
 /** Bottom Inspector lifetime and shortcuts through the production slot renderer. */
 import { afterEach, expect, it } from 'vitest'
 import { act } from '@testing-library/react'
-import { SlotTestRuntime } from '@anotherharness/ah-client-test-runtime'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import ShortcutsService from '@anotherharness/ah-client-shortcuts/client'
-import type { ShortcutCommandId } from '@anotherharness/ah-client-shortcuts/client'
+import { SlotTestRuntime } from '@squidharness/squid-client-test-runtime'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import ShortcutsService from '@squidharness/squid-client-shortcuts/client'
+import type { ShortcutCommandId } from '@squidharness/squid-client-shortcuts/client'
 import { registerInspectorPage } from '../src/client/bottom/page.tsx'
 import { inspectorId } from '../src/shared/identity.ts'
 
@@ -53,7 +53,7 @@ it('opens on Mod+Shift+Period without a Session or Sidebar and retains the ifram
   const frame = body.view.getByTitle('NodeJS Inspector')
   expect(frame.getAttribute('src')).toBe('inspector/devtools/devtools_app.html?disableLocaleInfoBar=true&clientSourceId=client-page')
   expect(frame.getAttribute('referrerpolicy')).toBe('no-referrer')
-  expect(frame.getAttribute('name')).toBe('ah-nodejs-inspector')
+  expect(frame.getAttribute('name')).toBe('squid-nodejs-inspector')
   const close = body.view.getByRole('button', { name: 'Collapse' })
   expect(close.textContent).toBe('')
   expect(close.querySelector('svg')).not.toBeNull()

@@ -3,13 +3,13 @@ description: "Automation-only ACP stdio application profile for users and mainta
 kind: "package-bundle"
 ---
 
-# `@anotherharness/ah-acp-app`
+# `@squidharness/squid-acp-app`
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-The automation-only ACP stdio application as a `ah` profile bundle over [`ah-base`](../base/README.md). It inherits the base's disabled module-HMR policy; its patch sets the coding-agent persona and default model route, mounts an app-owned zero-option command provider, and starts [`ah-acp`](../../acp/acp/README.md) only after that provider accepts the invocation. `ah --profile acp --help` therefore writes help and exits without claiming stdin or stdout.
+The automation-only ACP stdio application as a `squid` profile bundle over [`squid-base`](../base/README.md). It inherits the base's disabled module-HMR policy; its patch sets the coding-agent persona and default model route, mounts an app-owned zero-option command provider, and starts [`squid-acp`](../../acp/acp/README.md) only after that provider accepts the invocation. `squid --profile acp --help` therefore writes help and exits without claiming stdin or stdout.
 
 ## Table of Contents
 
@@ -33,9 +33,9 @@ The shipped row creates sessions with `deepseek-official` and `deepseek-v4-flash
 <a id="standard-automation-workflow"></a>
 ## Standard automation workflow
 
-An ACP v1 SDK client initializes `ah --profile acp`, creates a session with an absolute `cwd` and optional standard stdio/HTTP MCP declarations, chooses an advertised `model` or `reasoning_effort`, prompts while observing standard semantic updates, then calls `session/close`. Another process can use `session/list` and `session/resume` against the same profile persistence root; resume reconnects the MCP declarations supplied by that request and does not replay history.
+An ACP v1 SDK client initializes `squid --profile acp`, creates a session with an absolute `cwd` and optional standard stdio/HTTP MCP declarations, chooses an advertised `model` or `reasoning_effort`, prompts while observing standard semantic updates, then calls `session/close`. Another process can use `session/list` and `session/resume` against the same profile persistence root; resume reconnects the MCP declarations supplied by that request and does not replay history.
 
-The complete supported method matrix, MCP trust model, update mapping, and stop reasons live in the [`ah-acp` protocol contract](../../acp/acp/README.md#standard-acp-v1-surface). This profile adds no private method, capability, `_meta`, environment variable, or transport field. The keyless control-surface conformance test drives the real profile through the public ACP SDK.
+The complete supported method matrix, MCP trust model, update mapping, and stop reasons live in the [`squid-acp` protocol contract](../../acp/acp/README.md#standard-acp-v1-surface). This profile adds no private method, capability, `_meta`, environment variable, or transport field. The keyless control-surface conformance test drives the real profile through the public ACP SDK.
 
 <a id="model-experience"></a>
 ## Model Experience
@@ -44,7 +44,7 @@ The complete supported method matrix, MCP trust model, update mapping, and stop 
 
 #### What the model sees
 
-The profile supplies `You are a coding agent powered by the {{model}} model.` before first-party guidance; the ACP route resolves `{{model}}`. Each Session receives its current directory in required user-role context from [`ah-working-directory`](../../session/working-directory/README.md).
+The profile supplies `You are a coding agent powered by the {{model}} model.` before first-party guidance; the ACP route resolves `{{model}}`. Each Session receives its current directory in required user-role context from [`squid-working-directory`](../../session/working-directory/README.md).
 
 #### Token effect
 
@@ -58,7 +58,7 @@ Stable for a fixed profile, provider, model, and tool roster. Profile changes ta
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- **A profile can omit the ACP bridge** — a custom ACP launch profile must retain this bundle or another `ah-acp` row; otherwise no peer answers the client.
+- **A profile can omit the ACP bridge** — a custom ACP launch profile must retain this bundle or another `squid-acp` row; otherwise no peer answers the client.
 - **User plugins can violate stdout purity** — profile and per-launch patches are trusted application composition. The shipped bundle writes no non-protocol stdout, but it cannot contain an arbitrary inserted plugin.
 - **Configuration changes require restart** — the `acp-app` bundle disables HMR in YAML so one stdio connection never observes a replacement bridge or Agent dependency.
 

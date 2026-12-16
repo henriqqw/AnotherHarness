@@ -1,8 +1,8 @@
 /** Durable provider-independent translations through an existing Session writer. */
-import type { Context } from '@anotherharness/cordis'
-import { appendPluginRecord, pluginRecordOf, SessionSeq, type SessionId } from '@anotherharness/ah-session'
-import { SessionPersistenceNotFoundError, type SessionPersistence } from '@anotherharness/ah-session-persistence'
-import { deepEqualJson, deepFreeze } from '@anotherharness/ah-util-values'
+import type { Context } from '@squidharness/cordis'
+import { appendPluginRecord, pluginRecordOf, SessionSeq, type SessionId } from '@squidharness/squid-session'
+import { SessionPersistenceNotFoundError, type SessionPersistence } from '@squidharness/squid-session-persistence'
+import { deepEqualJson, deepFreeze } from '@squidharness/squid-util-values'
 import type { TranslationIdentity, TranslationRequestRecord } from './types.ts'
 import { TranslationError } from './error.ts'
 
@@ -100,7 +100,7 @@ export class TranslationStorage {
           if (this.ctx.get('sessions')?.get(id) !== session) throw required()
         }
         const append = <K extends 'plugin:translator/request' | 'plugin:translator/result'>(type: K,
-          data: import('@anotherharness/ah-session/types').PluginRecordMap[K]): Promise<SessionSeq> => {
+          data: import('@squidharness/squid-session/types').PluginRecordMap[K]): Promise<SessionSeq> => {
           const writing = (async () => {
             try {
               live()

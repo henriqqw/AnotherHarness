@@ -1,8 +1,8 @@
 /** Native V4 metadata and generation-owned relationship validation. */
 
 import { isAbsolute } from 'node:path'
-import { SessionFormatError, SessionFormatUnsupportedMigrationError, isSessionFormatJsonObject, sessionFormatCount } from '@anotherharness/ah-session-format'
-import type { SessionFormatArtifact, SessionFormatEvent } from '@anotherharness/ah-session-format'
+import { SessionFormatError, SessionFormatUnsupportedMigrationError, isSessionFormatJsonObject, sessionFormatCount } from '@squidharness/squid-session-format'
+import type { SessionFormatArtifact, SessionFormatEvent } from '@squidharness/squid-session-format'
 import { assertV4DeveloperData } from './developer.ts'
 import { assertV4LifecycleRelationships } from './relationships.ts'
 import { assertV4MessageSources } from './message-sources.ts'

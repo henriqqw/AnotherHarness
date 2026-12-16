@@ -1,19 +1,19 @@
 /** Explicit deliveries commit only after a successful final tool result. */
-import { provideWorkingDirectoryFixture, unsupportedInbox } from '@anotherharness/ah-agent-loop-testkit'
+import { provideWorkingDirectoryFixture, unsupportedInbox } from '@squidharness/squid-agent-loop-testkit'
 import { mkdtemp, rm, writeFile, symlink, realpath } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry, { type Agent } from '@anotherharness/ah-agent'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import { createScope, type Scope } from '@anotherharness/ah-scope'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import { SESSION_FORMAT_VERSION, Session, SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import { turnBoundaryProjectionDefinition } from '@anotherharness/ah-agent-loop'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { defineTool } from '@anotherharness/ah-tools'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry, { type Agent } from '@squidharness/squid-agent'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import { createScope, type Scope } from '@squidharness/squid-scope'
+import { ToolCallId } from '@squidharness/squid-llm'
+import { SESSION_FORMAT_VERSION, Session, SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import { turnBoundaryProjectionDefinition } from '@squidharness/squid-agent-loop'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { defineTool } from '@squidharness/squid-tools'
 import type { PresentedFile } from '../src/types.ts'
 import * as Present from '../src/index.ts'
 
@@ -52,7 +52,7 @@ async function agent(ctx: Context, cwd: string | undefined): Promise<Agent> {
 
 
 async function setup() {
-  const root = await mkdtemp(join(tmpdir(), 'ah-present-minimal-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-present-minimal-'))
   cleanups.push(() => rm(root, { recursive: true, force: true }))
   const ctx = new Context()
   provideWorkingDirectoryFixture(ctx)
@@ -170,7 +170,7 @@ it('requires an agent, an open turn, and a workspace', async () => {
 
 it('declares readable files outside the Session directory using absolute and relative paths', async () => {
   const { root, execute, owner } = await setup()
-  const outside = await mkdtemp(join(tmpdir(), 'ah-present-external-'))
+  const outside = await mkdtemp(join(tmpdir(), 'squid-present-external-'))
   cleanups.push(() => rm(outside, { recursive: true, force: true }))
   const file = join(outside, 'report.txt')
   await writeFile(file, 'external report')

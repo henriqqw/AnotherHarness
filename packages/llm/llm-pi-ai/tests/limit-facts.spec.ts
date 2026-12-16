@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import LlmRuntime, { ProviderRequestId } from '@anotherharness/ah-llm'
-import { startMockLlmServer } from '@anotherharness/ah-llm-mock-server'
-import type { MockLlmBehavior, MockLlmServer } from '@anotherharness/ah-llm-mock-server'
+import { Context } from '@squidharness/cordis'
+import LlmRuntime, { ProviderRequestId } from '@squidharness/squid-llm'
+import { startMockLlmServer } from '@squidharness/squid-llm-mock-server'
+import type { MockLlmBehavior, MockLlmServer } from '@squidharness/squid-llm-mock-server'
 import * as LlmPiAi from '../src/index.ts'
 import { assemble } from './assemble.ts'
 

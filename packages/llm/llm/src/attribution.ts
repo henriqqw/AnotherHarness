@@ -4,7 +4,7 @@
  * `docs/subsystems/llm-streaming.md#appidentity--app-attribution`.
  *
  * App-attribution vocabulary for provider requests.
- * @module @anotherharness/ah-llm/attribution
+ * @module @squidharness/squid-llm/attribution
  */
 
 import { createRequire } from 'node:module'
@@ -38,7 +38,7 @@ export interface AppIdentity {
  * can suppress attribution entirely.
  */
 export const APP_IDENTITY: AppIdentity = {
-  product: 'another-harness',
+  product: 'squidharness',
   version,
   url: 'https://github.com/henriqqw/AnotherHarness',
 }

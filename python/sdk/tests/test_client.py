@@ -9,8 +9,8 @@ from pathlib import Path
 
 import pytest
 
-from another_harness import AnotherHarness, HarnessClient, HarnessConfig, Notification, RunResult, SdkProtocolError
-from another_harness.errors import JsonRpcError
+from squidharness import SQUID, HarnessClient, HarnessConfig, Notification, RunResult, SdkProtocolError
+from squidharness.errors import JsonRpcError
 
 
 def test_high_level_sdk_runs_turn_and_preserves_auto_review_errors(tmp_path: Path) -> None:
@@ -27,9 +27,9 @@ env_dump = os.environ["ENV_DUMP"]
 json.dump({
     "DEEPSEEK_API_KEY": os.environ.get("DEEPSEEK_API_KEY"),
     "DEEPSEEK_BASE_URL": os.environ.get("DEEPSEEK_BASE_URL"),
-    "AH_CWD": os.environ.get("AH_CWD"),
-    "AH_SESSION_ROOT": os.environ.get("AH_SESSION_ROOT"),
-    "AH_CORDIS_CONFIG": os.environ.get("AH_CORDIS_CONFIG"),
+    "SQUID_CWD": os.environ.get("SQUID_CWD"),
+    "SQUID_SESSION_ROOT": os.environ.get("SQUID_SESSION_ROOT"),
+    "SQUID_CORDIS_CONFIG": os.environ.get("SQUID_CORDIS_CONFIG"),
 }, open(env_dump, "w"))
 
 for line in sys.stdin:
@@ -164,7 +164,7 @@ for line in sys.stdin:
 """.strip()
     )
 
-    with AnotherHarness(
+    with SQUID(
         model="deepseek-v4-flash",
         reasoning_effort="max",
         max_tokens=4096,
@@ -207,9 +207,9 @@ for line in sys.stdin:
     dumped_env = json.loads(env_dump.read_text())
     assert dumped_env["DEEPSEEK_API_KEY"] == "env-key"
     assert dumped_env["DEEPSEEK_BASE_URL"] == "http://127.0.0.1:4321"
-    assert dumped_env["AH_CWD"] is None
-    assert dumped_env["AH_SESSION_ROOT"] is None
-    assert dumped_env["AH_CORDIS_CONFIG"] is None
+    assert dumped_env["SQUID_CWD"] is None
+    assert dumped_env["SQUID_SESSION_ROOT"] is None
+    assert dumped_env["SQUID_CORDIS_CONFIG"] is None
     assert json.loads(init_dump.read_text()) == {
         "cwd": str(tmp_path),
         "provider": "deepseek-official",
@@ -244,7 +244,7 @@ for line in sys.stdin:
     )
 
     seen: list[str] = []
-    with AnotherHarness(
+    with SQUID(
         _launch_args=(sys.executable, str(script)),
         cwd=str(tmp_path),
     ) as harness:
@@ -282,7 +282,7 @@ for line in sys.stdin:
 """.strip()
     )
 
-    with AnotherHarness(
+    with SQUID(
         _launch_args=(sys.executable, str(script)),
         cwd=str(tmp_path),
     ) as harness:
@@ -307,7 +307,7 @@ import sys
 for line in sys.stdin:
     msg = json.loads(line)
     if msg.get("method") == "initialize":
-        json.dump({"process": os.getcwd(), "environment": os.environ.get("AH_CWD"), "wire": msg["params"]["cwd"]}, open(os.environ["CAPTURE"], "w"))
+        json.dump({"process": os.getcwd(), "environment": os.environ.get("SQUID_CWD"), "wire": msg["params"]["cwd"]}, open(os.environ["CAPTURE"], "w"))
         print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {"serverInfo": {"name": "fake-runtime"}}}), flush=True)
     elif msg.get("method") == "shutdown":
         print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {}}), flush=True)
@@ -316,7 +316,7 @@ for line in sys.stdin:
     )
     monkeypatch.chdir(tmp_path)
 
-    with AnotherHarness(
+    with SQUID(
         cwd=".",
         runtime_cwd=".",
         _launch_args=(sys.executable, str(script)),
@@ -357,7 +357,7 @@ for line in sys.stdin:
 """.strip()
     )
 
-    with AnotherHarness(
+    with SQUID(
         _launch_args=(sys.executable, str(script)),
         cwd=str(tmp_path),
     ) as harness:
@@ -406,7 +406,7 @@ for line in sys.stdin:
     )
 
     seen: list[str] = []
-    with AnotherHarness(
+    with SQUID(
         _launch_args=(sys.executable, str(script)),
         cwd=str(tmp_path),
     ) as harness:
@@ -461,7 +461,7 @@ for line in sys.stdin:
 """.strip()
     )
 
-    with AnotherHarness(
+    with SQUID(
         _launch_args=(sys.executable, str(script)),
         cwd=str(tmp_path),
     ) as harness:
@@ -496,7 +496,7 @@ for line in sys.stdin:
 """.strip()
     )
 
-    with AnotherHarness(_launch_args=(sys.executable, str(script)), cwd=str(tmp_path)) as harness:
+    with SQUID(_launch_args=(sys.executable, str(script)), cwd=str(tmp_path)) as harness:
         result = harness.run("one turn", session_id="main")
         assert harness.client._notifications.qsize() == 0
 
@@ -536,7 +536,7 @@ for line in sys.stdin:
 """.strip()
     )
 
-    with AnotherHarness(_launch_args=(sys.executable, str(script)), cwd=str(tmp_path)) as harness:
+    with SQUID(_launch_args=(sys.executable, str(script)), cwd=str(tmp_path)) as harness:
         first = harness.run("first turn", session_id="main")
         second = harness.run("second turn", session_id="main")
 
@@ -556,7 +556,7 @@ for line in sys.stdin:
     msg = json.loads(line)
     method = msg.get("method")
     if method == "initialize":
-        print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {"serverInfo": {"name": "fake-ah"}}}), flush=True)
+        print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {"serverInfo": {"name": "fake-squid"}}}), flush=True)
     elif method == "session/prompt":
         params = msg.get("params") or {}
         print(json.dumps({"jsonrpc": "2.0", "method": "llm/request", "params": {"requestId": "req-1", "sessionId": params["sessionId"], "model": "dsagent", "messages": []}}), flush=True)
@@ -569,7 +569,7 @@ for line in sys.stdin:
 
     with HarnessClient(_launch_args=(sys.executable, str(script))) as client:
         init = client.initialize(provider="deepseek-official", cwd="/workspace", model="dsagent")
-        assert init.serverInfo.name == "fake-ah"
+        assert init.serverInfo.name == "fake-squid"
 
         client.session_prompt("main", [{"type": "text", "text": "fix it"}])
         notification = client.next_notification()
@@ -700,7 +700,7 @@ for line in sys.stdin:
     msg = json.loads(line)
     method = msg.get("method")
     if method == "initialize":
-        print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {"serverInfo": {"name": "fake-ah"}}}), flush=True)
+        print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {"serverInfo": {"name": "fake-squid"}}}), flush=True)
     elif method in {"emit-first", "emit-second"}:
         print(json.dumps({"jsonrpc": "2.0", "method": "tick", "params": {"source": method}}), flush=True)
     elif method == "session/prompt":
@@ -742,7 +742,7 @@ for line in sys.stdin:
     msg = json.loads(line)
     method = msg.get("method")
     if method == "initialize":
-        print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {"serverInfo": {"name": "fake-ah"}}}), flush=True)
+        print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {"serverInfo": {"name": "fake-squid"}}}), flush=True)
     elif method == "session/prompt":
         print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {"accepted": False}}), flush=True)
     elif method == "shutdown":
@@ -768,7 +768,7 @@ for line in sys.stdin:
     msg = json.loads(line)
     method = msg.get("method")
     if method == "initialize":
-        print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {"serverInfo": {"name": "fake-ah"}}}), flush=True)
+        print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {"serverInfo": {"name": "fake-squid"}}}), flush=True)
         print(json.dumps({"jsonrpc": "2.0", "id": "bridge-req-1", "method": "llm.request", "params": {"requestId": "req-1", "sessionId": "main", "model": "dsagent", "messages": []}}), flush=True)
     elif "id" in msg and "method" not in msg:
         print(json.dumps({"jsonrpc": "2.0", "method": "response/seen", "params": {"result": msg.get("result")}}), flush=True)
@@ -803,7 +803,7 @@ print("node warning: experimental loader", flush=True)
 for line in sys.stdin:
     msg = json.loads(line)
     if msg.get("method") == "initialize":
-        print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {"serverInfo": {"name": "fake-ah"}}}), flush=True)
+        print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {"serverInfo": {"name": "fake-squid"}}}), flush=True)
     elif msg.get("method") == "shutdown":
         print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {}}), flush=True)
         break
@@ -812,7 +812,7 @@ for line in sys.stdin:
 
     with HarnessClient(_launch_args=(sys.executable, str(script))) as client:
         init = client.initialize(provider="deepseek-official", cwd="/workspace", model="dsagent")
-        assert init.serverInfo.name == "fake-ah"
+        assert init.serverInfo.name == "fake-squid"
 
 
 def test_client_request_times_out_when_bridge_does_not_respond(tmp_path: Path) -> None:
@@ -859,7 +859,7 @@ signal.signal(signal.SIGTERM, signal.SIG_IGN)
 for line in sys.stdin:
     msg = json.loads(line)
     if msg.get("method") == "initialize":
-        print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {"serverInfo": {"name": "fake-ah"}}}), flush=True)
+        print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {"serverInfo": {"name": "fake-squid"}}}), flush=True)
     elif msg.get("method") == "shutdown":
         time.sleep(60)
 """.strip()
@@ -896,7 +896,7 @@ import time
 for line in sys.stdin:
     msg = json.loads(line)
     if msg.get("method") == "initialize":
-        print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {"serverInfo": {"name": "fake-ah"}}}), flush=True)
+        print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {"serverInfo": {"name": "fake-squid"}}}), flush=True)
     elif msg.get("method") == "shutdown":
         print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {}}), flush=True)
 
@@ -952,32 +952,32 @@ for line in sys.stdin:
 
 
 def test_public_signatures_omit_unsupported_wire_parameters() -> None:
-    from another_harness import AnotherHarnessConfig, Session
+    from squidharness import SQUIDConfig, Session
 
     assert "session_root" not in inspect.signature(HarnessClient.initialize).parameters
     assert "system_prompt" not in inspect.signature(HarnessClient.initialize).parameters
     assert "profile" not in inspect.signature(HarnessClient.session_prompt).parameters
-    assert "profile" not in inspect.signature(AnotherHarness.run).parameters
+    assert "profile" not in inspect.signature(SQUID.run).parameters
     assert "profile" not in inspect.signature(Session.run).parameters
-    assert "system_prompt" not in AnotherHarnessConfig.__dataclass_fields__
-    assert "max_tokens" in AnotherHarnessConfig.__dataclass_fields__
-    assert "reasoning_effort" in AnotherHarnessConfig.__dataclass_fields__
+    assert "system_prompt" not in SQUIDConfig.__dataclass_fields__
+    assert "max_tokens" in SQUIDConfig.__dataclass_fields__
+    assert "reasoning_effort" in SQUIDConfig.__dataclass_fields__
     assert "max_tokens" in inspect.signature(HarnessClient.initialize).parameters
     assert "reasoning_effort" in inspect.signature(HarnessClient.initialize).parameters
     assert "client_name" not in HarnessConfig.__dataclass_fields__
     assert "client_version" not in HarnessConfig.__dataclass_fields__
-    assert {"ah_bin", "profile", "patches", "ah_home"} <= set(
-        AnotherHarnessConfig.__dataclass_fields__
+    assert {"squid_bin", "profile", "patches", "squid_home"} <= set(
+        SQUIDConfig.__dataclass_fields__
     )
-    assert {"ah_bin", "profile", "patches", "ah_home"} <= set(
+    assert {"squid_bin", "profile", "patches", "squid_home"} <= set(
         HarnessConfig.__dataclass_fields__
     )
-    assert "initialize_timeout_seconds" in AnotherHarnessConfig.__dataclass_fields__
+    assert "initialize_timeout_seconds" in SQUIDConfig.__dataclass_fields__
     assert "initialize_timeout_seconds" in HarnessConfig.__dataclass_fields__
-    assert AnotherHarnessConfig().initialize_timeout_seconds == 30.0
+    assert SQUIDConfig().initialize_timeout_seconds == 30.0
     assert HarnessConfig().initialize_timeout_seconds == 30.0
     for removed in ("cordis", "session_root", "runtime_bin", "bridge_bin", "launch_args_override"):
-        assert removed not in AnotherHarnessConfig.__dataclass_fields__
+        assert removed not in SQUIDConfig.__dataclass_fields__
         assert removed not in HarnessConfig.__dataclass_fields__
     assert "_launch_args" not in HarnessConfig.__dataclass_fields__
     assert "session_root" not in RunResult.__dataclass_fields__
@@ -995,7 +995,7 @@ import sys
 for line in sys.stdin:
     msg = json.loads(line)
     if msg.get("method") == "initialize":
-        print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {"serverInfo": {"name": "fake-ah"}}}), flush=True)
+        print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {"serverInfo": {"name": "fake-squid"}}}), flush=True)
     elif msg.get("method") == "shutdown":
         print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {}}), flush=True)
         break
@@ -1045,7 +1045,7 @@ with open(os.environ["SEEN"], "w") as seen:
         seen.flush()
         msg = json.loads(line)
         if "id" in msg and msg.get("method") == "initialize":
-            print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {"serverInfo": {"name": "fake-ah"}}}), flush=True)
+            print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {"serverInfo": {"name": "fake-squid"}}}), flush=True)
         elif "id" in msg and msg.get("method") == "shutdown":
             print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {}}), flush=True)
             break
@@ -1072,11 +1072,11 @@ with open(os.environ["SEEN"], "w") as seen:
         json.loads(line)
 
 
-def _install_fake_bundled_ah(
+def _install_fake_bundled_squid(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Install a fake runtime package that records ah argv and serves lifecycle calls."""
-    runtime = tmp_path / "ah.py"
+    """Install a fake runtime package that records squid argv and serves lifecycle calls."""
+    runtime = tmp_path / "squid.py"
     runtime.write_text(
         """
 import json
@@ -1085,8 +1085,8 @@ import sys
 
 json.dump({
     "argv": sys.argv[1:],
-    "AH_HOME": os.environ.get("AH_HOME"),
-    "AH_CORDIS_CONFIG": os.environ.get("AH_CORDIS_CONFIG"),
+    "SQUID_HOME": os.environ.get("SQUID_HOME"),
+    "SQUID_CORDIS_CONFIG": os.environ.get("SQUID_CORDIS_CONFIG"),
 }, open(os.environ["ENV_DUMP"], "w"))
 for line in sys.stdin:
     msg = json.loads(line)
@@ -1098,7 +1098,7 @@ for line in sys.stdin:
 """.strip()
     )
 
-    module_dir = tmp_path / "another_harness_runtime"
+    module_dir = tmp_path / "squidharness_runtime"
     module_dir.mkdir()
     (module_dir / "__init__.py").write_text(
         f"""
@@ -1108,69 +1108,69 @@ def resolve_bundled_launch_args(mode=None):
     )
 
     monkeypatch.syspath_prepend(str(tmp_path))
-    monkeypatch.delitem(sys.modules, "another_harness_runtime", raising=False)
+    monkeypatch.delitem(sys.modules, "squidharness_runtime", raising=False)
 
 
-def test_client_default_launch_uses_bundled_ah_sdk_profile_and_explicit_home(
+def test_client_default_launch_uses_bundled_squid_sdk_profile_and_explicit_home(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     env_dump = tmp_path / "env.json"
     home = tmp_path / "home"
     patch = tmp_path / "sdk.patch.yml"
     patch.write_text("[]\n")
-    _install_fake_bundled_ah(tmp_path, monkeypatch)
+    _install_fake_bundled_squid(tmp_path, monkeypatch)
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setenv("AH_HOME", str(tmp_path / "ambient-home"))
-    monkeypatch.delenv("AH_CORDIS_CONFIG", raising=False)
+    monkeypatch.setenv("SQUID_HOME", str(tmp_path / "ambient-home"))
+    monkeypatch.delenv("SQUID_CORDIS_CONFIG", raising=False)
 
     with HarnessClient(HarnessConfig(
         profile="sdk",
         patches=("sdk.patch.yml",),
-        ah_home=str(home),
-        env={"ENV_DUMP": str(env_dump), "AH_HOME": str(tmp_path / "env-home")},
+        squid_home=str(home),
+        env={"ENV_DUMP": str(env_dump), "SQUID_HOME": str(tmp_path / "env-home")},
     )) as client:
         init = client.initialize(provider="deepseek-official", cwd="/workspace", model="deepseek-v4-pro")
 
     assert init.serverInfo.name == "bundled-runtime"
     assert json.loads(env_dump.read_text()) == {
         "argv": ["--profile", "sdk", "--patch", str(patch)],
-        "AH_HOME": str(home),
-        "AH_CORDIS_CONFIG": None,
+        "SQUID_HOME": str(home),
+        "SQUID_CORDIS_CONFIG": None,
     }
 
 
-def test_client_accepts_explicit_environment_ah_home(
+def test_client_accepts_explicit_environment_squid_home(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     env_dump = tmp_path / "env.json"
     home = tmp_path / "environment-home"
-    _install_fake_bundled_ah(tmp_path, monkeypatch)
+    _install_fake_bundled_squid(tmp_path, monkeypatch)
 
     with HarnessClient(
-        HarnessConfig(profile="custom", env={"ENV_DUMP": str(env_dump), "AH_HOME": str(home)})
+        HarnessConfig(profile="custom", env={"ENV_DUMP": str(env_dump), "SQUID_HOME": str(home)})
     ) as client:
         client.initialize(provider="deepseek-official", cwd="/workspace", model="deepseek-v4-pro")
 
     assert json.loads(env_dump.read_text()) == {
         "argv": ["--profile", "custom"],
-        "AH_HOME": str(home),
-        "AH_CORDIS_CONFIG": None,
+        "SQUID_HOME": str(home),
+        "SQUID_CORDIS_CONFIG": None,
     }
 
 
-def test_client_rejects_an_implicit_default_ah_home(
+def test_client_rejects_an_implicit_default_squid_home(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    _install_fake_bundled_ah(tmp_path, monkeypatch)
-    monkeypatch.delenv("AH_HOME", raising=False)
+    _install_fake_bundled_squid(tmp_path, monkeypatch)
+    monkeypatch.delenv("SQUID_HOME", raising=False)
 
-    with pytest.raises(ValueError, match="explicit ah_home or non-empty AH_HOME"):
+    with pytest.raises(ValueError, match="explicit squid_home or non-empty SQUID_HOME"):
         HarnessClient(HarnessConfig(env={})).start()
 
 
 def test_client_reports_missing_bundled_runtime_dependency(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delitem(sys.modules, "another_harness_runtime", raising=False)
+    monkeypatch.delitem(sys.modules, "squidharness_runtime", raising=False)
     monkeypatch.setattr(sys, "path", [])
 
-    with pytest.raises(FileNotFoundError, match="Install another-harness-runtime-bin"):
-        HarnessClient(HarnessConfig(ah_home="/explicit/home")).start()
+    with pytest.raises(FileNotFoundError, match="Install squidharness-runtime-bin"):
+        HarnessClient(HarnessConfig(squid_home="/explicit/home")).start()

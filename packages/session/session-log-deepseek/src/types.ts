@@ -1,7 +1,7 @@
 /** Wire types for lossless incremental DeepSeek session-log upload. */
 
-import type { SessionEvent, SurfaceEventType } from '@anotherharness/ah-session'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+import type { SessionEvent, SurfaceEventType } from '@squidharness/squid-session'
+import type { JsonValue } from '@squidharness/squid-util-values'
 
 /** Session header fields serialized as raw JSON primitives on the external request wire. */
 export interface DeepSeekSessionLogWireHeader {
@@ -69,22 +69,22 @@ export interface DeepSeekSessionLogExtension {
   readonly events: readonly DeepSeekSessionLogWireEvent[]
 }
 
-declare module '@anotherharness/ah-deepseek-llm-api-extensions/types' {
+declare module '@squidharness/squid-deepseek-llm-api-extensions/types' {
   interface DeepSeekLlmApiExtensionMap {
-    ah_session_log: DeepSeekSessionLogExtension
+    squid_session_log: DeepSeekSessionLogExtension
   }
 }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /** Records that the configured endpoint accepted one delivery through `throughSeq`. */
     'session-log-deepseek/delivery-accepted': {
       /** Session identity the accepted delivery carried; inherited fork markers retain the parent's id. */
-      sessionId: import('@anotherharness/ah-session/types').SessionId
+      sessionId: import('@squidharness/squid-session/types').SessionId
       /** Accepted Session format generation; absence identifies version 0. */
       sessionFormatVersion?: number
       /** Last canonical event included in the accepted request. */
-      throughSeq: import('@anotherharness/ah-session/types').SessionSeq
+      throughSeq: import('@squidharness/squid-session/types').SessionSeq
     }
   }
 }

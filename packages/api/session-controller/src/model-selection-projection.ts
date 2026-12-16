@@ -1,8 +1,8 @@
 /** Durable model-selection intent and request-use projection. */
 
-import type { Context } from '@anotherharness/cordis'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import type { ProjectionDefinition } from '@anotherharness/ah-session-projection'
+import type { Context } from '@squidharness/cordis'
+import type { SessionEvent } from '@squidharness/squid-session'
+import type { ProjectionDefinition } from '@squidharness/squid-session-projection'
 import { z } from 'zod'
 import type {
   ModelSelection,

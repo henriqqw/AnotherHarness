@@ -1,21 +1,21 @@
 /**
  * Basic replay-aware compaction backend.
  *
- * @module @anotherharness/ah-compaction-basic
+ * @module @squidharness/squid-compaction-basic
  */
 
-import { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { CompactionEngine, ManualCompactionError } from '@anotherharness/ah-compaction'
-import type { CompactionResult, CompactionTrigger } from '@anotherharness/ah-compaction'
-import type { Session, SessionSeq } from '@anotherharness/ah-session'
-import { CONTEXT_WINDOW_EXCEEDED_CODE } from '@anotherharness/ah-llm'
-import type { LlmCallConfig } from '@anotherharness/ah-llm'
-import { assertNever } from '@anotherharness/ah-util-values'
-import type { Agent, PreStepDecision } from '@anotherharness/ah-agent'
-import type { CommandId } from '@anotherharness/ah-commands/brand'
+import { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { CompactionEngine, ManualCompactionError } from '@squidharness/squid-compaction'
+import type { CompactionResult, CompactionTrigger } from '@squidharness/squid-compaction'
+import type { Session, SessionSeq } from '@squidharness/squid-session'
+import { CONTEXT_WINDOW_EXCEEDED_CODE } from '@squidharness/squid-llm'
+import type { LlmCallConfig } from '@squidharness/squid-llm'
+import { assertNever } from '@squidharness/squid-util-values'
+import type { Agent, PreStepDecision } from '@squidharness/squid-agent'
+import type { CommandId } from '@squidharness/squid-commands/brand'
 // Type-only: makes the optional sibling service available to `ctx.get()`.
-import type {} from '@anotherharness/ah-compaction-tool-result-pruner'
+import type {} from '@squidharness/squid-compaction-tool-result-pruner'
 import {
   resolveCompactSpec,
   resolveConfig,

@@ -3,9 +3,9 @@
 
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { bindSnapshotSelector } from '@anotherharness/ah-client-test-runtime'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { SettingsFieldState, SettingsFormShell } from '@anotherharness/ah-client-ui-primitives'
+import { bindSnapshotSelector } from '@squidharness/squid-client-test-runtime'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { SettingsFieldState, SettingsFormShell } from '@squidharness/squid-client-ui-primitives'
 import { AgentLoopCard, type AgentLoopCardProps } from '../src/client/AgentLoopCard.tsx'
 import type { AgentLoopCardState } from '../src/client/agent-loop-card-controller.ts'
 import { en } from '../src/client/locales.ts'

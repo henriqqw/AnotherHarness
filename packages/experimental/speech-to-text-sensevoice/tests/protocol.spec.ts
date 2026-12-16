@@ -1,6 +1,6 @@
 /** Private worker readiness and response parsing stop on invalid process/wire output. */
 import { PassThrough } from 'node:stream'
-import type { SubprocessHandle } from '@anotherharness/ah-subprocess'
+import type { SubprocessHandle } from '@squidharness/squid-subprocess'
 import { expect, it } from 'vitest'
 import { SpeechInputError } from '../src/input.ts'
 import { readReady, readTranscript } from '../src/recognizer.ts'

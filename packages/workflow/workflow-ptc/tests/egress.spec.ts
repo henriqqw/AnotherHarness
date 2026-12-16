@@ -1,8 +1,8 @@
-import { provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
+import { provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { installProxyFromEnvironment } from '@anotherharness/ah-http-proxy'
-import SubagentRuntime from '@anotherharness/ah-subagent'
+import { Context } from '@squidharness/cordis'
+import { installProxyFromEnvironment } from '@squidharness/squid-http-proxy'
+import SubagentRuntime from '@squidharness/squid-subagent'
 import PtcWorkflowEngine from '../src/index.ts'
 import { fakeParent, mountPtcRuntime } from './setup.ts'
 

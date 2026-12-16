@@ -1,9 +1,9 @@
 /** Read-only Host and Client runtime API discovery for plugin development. */
-import type { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { JsonValue } from '@anotherharness/ah-util-values'
-import { defineTool } from '@anotherharness/ah-tools'
-import type { ToolExecution } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import type { JsonValue } from '@squidharness/squid-util-values'
+import { defineTool } from '@squidharness/squid-tools'
+import type { ToolExecution } from '@squidharness/squid-tools'
 import { presentInspectListCall, presentInspectQueryCall } from './present.ts'
 
 export const name = 'tool-cordis'
@@ -15,7 +15,7 @@ function requireAgent(exec: ToolExecution): Agent {
 }
 
 /** Register read-only runtime inspection tools over the Host providers that
- * `@anotherharness/ah-tool-cordis/host` registers once per process.
+ * `@squidharness/squid-tool-cordis/host` registers once per process.
  * @param ctx Agent-scoped registration context.
  */
 export function apply(ctx: Context): void {

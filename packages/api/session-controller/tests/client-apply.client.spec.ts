@@ -3,17 +3,17 @@
  * arriving as emit frames on the `$events` stream, the control stream over
  * the real Connection, and Agent Context identity through the Typert registry.
  */
-import { RemoteStreamCarrierError } from '@anotherharness/ah-api-gateway/client'
-import { ok, type RemoteMock } from '@anotherharness/ah-remote-mock'
-import { createClientTest, type TestClient, webApp } from '@anotherharness/ah-client-test-runtime/src/assembly/index.ts'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { RemoteResult } from '@anotherharness/ah-typert-protocol'
-import { isTypertOwnedValue } from '@anotherharness/ah-typert-protocol'
+import { RemoteStreamCarrierError } from '@squidharness/squid-api-gateway/client'
+import { ok, type RemoteMock } from '@squidharness/squid-remote-mock'
+import { createClientTest, type TestClient, webApp } from '@squidharness/squid-client-test-runtime/src/assembly/index.ts'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { RemoteResult } from '@squidharness/squid-typert-protocol'
+import { isTypertOwnedValue } from '@squidharness/squid-typert-protocol'
 import { afterEach, describe, expect, vi, type MockInstance } from 'vitest'
 import { ClientSessions } from '../src/client/sessions/service.ts'
 import type { SessionListValue } from '../src/types.ts'
 
-const SELF = '@anotherharness/ah-api-session-controller'
+const SELF = '@squidharness/squid-api-session-controller'
 const ROSTER = webApp.closure([SELF])
 const it = createClientTest({ roster: ROSTER })
 const EVENTS = '$events'

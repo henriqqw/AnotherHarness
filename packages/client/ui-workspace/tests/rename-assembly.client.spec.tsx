@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 /**
  * The session-rename assembly chain on SlotTestRuntime (real apply, real
  * WorkspaceBrowser occupying the sidebar hole, the shipped row actions and
@@ -16,14 +16,14 @@ import { createSnapshotStore } from '@anotherharness/ah-client-store'
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, waitFor, within } from '@testing-library/react'
-import type { ISession } from '@anotherharness/ah-api-session-controller/client'
-import type { WorkspaceId } from '@anotherharness/ah-api-workspace-controller/client'
-import { SessionSeq, type SessionId } from '@anotherharness/ah-session/types'
-import type { PropsRenderSlots, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import { RemoteError, SlotTestRuntime, usePinnedBrowserLanguages } from '@anotherharness/ah-client-test-runtime'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { MenuItemButton } from '@anotherharness/ah-client-ui-primitives'
-import { apply, inject } from '@anotherharness/ah-client-ui-workspace/client'
+import type { ISession } from '@squidharness/squid-api-session-controller/client'
+import type { WorkspaceId } from '@squidharness/squid-api-workspace-controller/client'
+import { SessionSeq, type SessionId } from '@squidharness/squid-session/types'
+import type { PropsRenderSlots, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import { RemoteError, SlotTestRuntime, usePinnedBrowserLanguages } from '@squidharness/squid-client-test-runtime'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { MenuItemButton } from '@squidharness/squid-client-ui-primitives'
+import { apply, inject } from '@squidharness/squid-client-ui-workspace/client'
 
 // The service reads its initial locale from the browser; these specs assert
 // the shipped Chinese copy, so they state the browser they assume.

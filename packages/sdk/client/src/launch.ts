@@ -1,6 +1,6 @@
 /**
- * Resolve the public SDK launch configuration to one ah subprocess.
- * @module @anotherharness/ah-sdk-client/launch
+ * Resolve the public SDK launch configuration to one squid subprocess.
+ * @module @squidharness/squid-sdk-client/launch
  */
 
 import { existsSync, readFileSync } from 'node:fs'
@@ -26,8 +26,8 @@ export interface RuntimeProcessOptions {
   disposeGraceMs?: number
 }
 
-/** Node argv plus internal profile patches required by one resolved ah entry. */
-export interface AhNodeLaunch {
+/** Node argv plus internal profile patches required by one resolved squid entry. */
+export interface SquidNodeLaunch {
   /** Arguments before the profile selector. */
   nodeArgs: string[]
   /** Internal patches applied below caller-supplied patches. */
@@ -47,57 +47,57 @@ function manifest(url: string): PackageManifest {
 }
 
 /**
- * Resolve and version-check a ah executable from package manifests.
- * @param ahManifestUrl - resolved URL of the ah package manifest.
+ * Resolve and version-check a squid executable from package manifests.
+ * @param squidManifestUrl - resolved URL of the squid package manifest.
  * @param clientManifestUrl - resolved URL of the SDK client manifest.
- * @returns the absolute ah executable path.
+ * @returns the absolute squid executable path.
  */
-export function resolveAhBinFromManifests(ahManifestUrl: string, clientManifestUrl: string): string {
-  const ahManifest = manifest(ahManifestUrl)
+export function resolveSquidBinFromManifests(squidManifestUrl: string, clientManifestUrl: string): string {
+  const squidManifest = manifest(squidManifestUrl)
   const clientManifest = manifest(clientManifestUrl)
-  if (typeof ahManifest.version !== 'string' || ahManifest.version !== clientManifest.version) {
-    throw new Error(`ah SDK client ${String(clientManifest.version)} requires the same ah version, got ${String(ahManifest.version)}`)
+  if (typeof squidManifest.version !== 'string' || squidManifest.version !== clientManifest.version) {
+    throw new Error(`squid SDK client ${String(clientManifest.version)} requires the same squid version, got ${String(squidManifest.version)}`)
   }
-  const bin = typeof ahManifest.bin === 'object' && ahManifest.bin !== null
-    ? (ahManifest.bin as Record<string, unknown>).ah
-    : ahManifest.bin
-  if (typeof bin !== 'string' || bin === '') throw new Error('@anotherharness/ah declares no ah executable')
-  return resolve(dirname(fileURLToPath(ahManifestUrl)), bin)
+  const bin = typeof squidManifest.bin === 'object' && squidManifest.bin !== null
+    ? (squidManifest.bin as Record<string, unknown>).squid
+    : squidManifest.bin
+  if (typeof bin !== 'string' || bin === '') throw new Error('@squidharness/squid declares no squid executable')
+  return resolve(dirname(fileURLToPath(squidManifestUrl)), bin)
 }
 
 /**
- * Resolve and version-check the built ah executable installed with this SDK.
+ * Resolve and version-check the built squid executable installed with this SDK.
  * @returns the absolute built executable path, whether or not it exists in a source checkout.
  */
-export function installedAhBin(): string {
-  return resolveAhBinFromManifests(
-    import.meta.resolve('@anotherharness/ah/package.json'),
+export function installedSquidBin(): string {
+  return resolveSquidBinFromManifests(
+    import.meta.resolve('@squidharness/squid/package.json'),
     new URL('../package.json', import.meta.url).href,
   )
 }
 
 /**
- * Resolve the Node launch for one same-version ah package.
- * @param ahManifestUrl - resolved URL of the ah package manifest.
+ * Resolve the Node launch for one same-version squid package.
+ * @param squidManifestUrl - resolved URL of the squid package manifest.
  * @param clientManifestUrl - resolved URL of the SDK client manifest.
  * @param sourceLoaderUrl - optional absolute tsx loader URL for deterministic tests.
  * @returns built output, or the source entry plus its compatibility patch and tsx environment.
  */
-export function resolveAhNodeLaunchFromManifests(
-  ahManifestUrl: string,
+export function resolveSquidNodeLaunchFromManifests(
+  squidManifestUrl: string,
   clientManifestUrl: string,
   sourceLoaderUrl?: string,
-): AhNodeLaunch {
-  const bin = resolveAhBinFromManifests(ahManifestUrl, clientManifestUrl)
+): SquidNodeLaunch {
+  const bin = resolveSquidBinFromManifests(squidManifestUrl, clientManifestUrl)
   if (existsSync(bin)) return { nodeArgs: [bin], patches: [], environment: {} }
 
-  const packageDir = dirname(fileURLToPath(ahManifestUrl))
+  const packageDir = dirname(fileURLToPath(squidManifestUrl))
   const sourceBin = resolve(packageDir, 'src/bin.ts')
   const sourcePatch = resolve(packageDir, 'src/sdk-source.cordis.patch.yml')
   const sourceTsconfig = resolve(packageDir, 'tsconfig.json')
   if (!existsSync(sourceBin) || !existsSync(sourcePatch) || !existsSync(sourceTsconfig)) {
     throw new Error(
-      `@anotherharness/ah is missing its built executable ${bin} and complete source launch files ${sourceBin}, ${sourcePatch}, ${sourceTsconfig}`,
+      `@squidharness/squid is missing its built executable ${bin} and complete source launch files ${sourceBin}, ${sourcePatch}, ${sourceTsconfig}`,
     )
   }
   const loader = sourceLoaderUrl ?? import.meta.resolve('tsx/esm')
@@ -109,45 +109,45 @@ export function resolveAhNodeLaunchFromManifests(
 }
 
 /**
- * Resolve the installed ah package to a built or source Node launch.
+ * Resolve the installed squid package to a built or source Node launch.
  * @returns the launch descriptor for the current checkout or installed package.
  */
-function installedAhNodeLaunch(): AhNodeLaunch {
-  return resolveAhNodeLaunchFromManifests(
-    import.meta.resolve('@anotherharness/ah/package.json'),
+function installedSquidNodeLaunch(): SquidNodeLaunch {
+  return resolveSquidNodeLaunchFromManifests(
+    import.meta.resolve('@squidharness/squid/package.json'),
     new URL('../package.json', import.meta.url).href,
   )
 }
 
 /**
- * Resolve caller-relative filesystem inputs and construct canonical ah argv.
+ * Resolve caller-relative filesystem inputs and construct canonical squid argv.
  * @param options - public SDK launch options.
  * @param callerCwd - parent-process directory used for lexical resolution.
  * @returns one generic subprocess spec for the JSON-RPC transport.
  */
-export function resolveAhLaunch(
+export function resolveSquidLaunch(
   options: HarnessClientOptions = {},
   callerCwd: string = process.cwd(),
 ): RuntimeProcessOptions {
   const profile = options.profile ?? 'sdk'
-  const ahLaunch = options.ahBin === undefined
-    ? installedAhNodeLaunch()
-    : { nodeArgs: [resolve(callerCwd, options.ahBin)], patches: [], environment: {} }
+  const squidLaunch = options.squidBin === undefined
+    ? installedSquidNodeLaunch()
+    : { nodeArgs: [resolve(callerCwd, options.squidBin)], patches: [], environment: {} }
   const patches = [
-    ...ahLaunch.patches,
+    ...squidLaunch.patches,
     ...(options.patches ?? []).map(path => resolve(callerCwd, path)),
   ]
-  const ahHome = options.ahHome === undefined ? undefined : resolve(callerCwd, options.ahHome)
+  const squidHome = options.squidHome === undefined ? undefined : resolve(callerCwd, options.squidHome)
   return {
     command: process.execPath,
-    args: [...ahLaunch.nodeArgs, '--profile', profile, ...patches.flatMap(path => ['--patch', path])],
+    args: [...squidLaunch.nodeArgs, '--profile', profile, ...patches.flatMap(path => ['--patch', path])],
     ...options.processCwd === undefined ? {} : { cwd: resolve(callerCwd, options.processCwd) },
     environment: () => ({
       ...(options.env ?? process.env),
-      ...ahLaunch.environment,
-      ...ahHome === undefined ? {} : { AH_HOME: ahHome },
+      ...squidLaunch.environment,
+      ...squidHome === undefined ? {} : { SQUID_HOME: squidHome },
     }),
-    description: `ah profile ${JSON.stringify(profile)}`,
+    description: `squid profile ${JSON.stringify(profile)}`,
     initializeTimeoutMs: options.initializeTimeoutMs ?? DEFAULT_INITIALIZE_TIMEOUT_MS,
     ...options.requestTimeoutMs === undefined ? {} : { requestTimeoutMs: options.requestTimeoutMs },
     ...options.shutdownTimeoutMs === undefined ? {} : { shutdownTimeoutMs: options.shutdownTimeoutMs },

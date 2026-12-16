@@ -1,17 +1,17 @@
 /** Confined Node programs with host-owned bindings, output limits, and managed process cleanup. */
 import { stripTypeScriptTypes } from 'node:module'
 import { isAbsolute } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { PtcRuntime } from '@anotherharness/ah-ptc-runtime'
-import type { PtcBindingNamespace, PtcJsonValue, PtcRunFailure, PtcRunRequest, PtcRunResult, PtcRunSandbox, PtcRunSpec } from '@anotherharness/ah-ptc-runtime'
-import { MAX_TIMER_DELAY_MS, clampTimeout } from '@anotherharness/ah-timeout'
-import { SandboxUnavailableError, classifyRunnerFailure, isRunnerSpawnFailure } from '@anotherharness/ah-sandbox'
-import type { ConfinedArgv, SandboxExecutionPolicy, SandboxMode } from '@anotherharness/ah-sandbox'
-import type { SubprocessHandle, SubprocessOutcome } from '@anotherharness/ah-subprocess'
-import type {} from '@anotherharness/ah-sandbox-policy'
-import type {} from '@anotherharness/ah-fs'
-import { snapshotJsonValue } from '@anotherharness/ah-util-values'
+import { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { PtcRuntime } from '@squidharness/squid-ptc-runtime'
+import type { PtcBindingNamespace, PtcJsonValue, PtcRunFailure, PtcRunRequest, PtcRunResult, PtcRunSandbox, PtcRunSpec } from '@squidharness/squid-ptc-runtime'
+import { MAX_TIMER_DELAY_MS, clampTimeout } from '@squidharness/squid-timeout'
+import { SandboxUnavailableError, classifyRunnerFailure, isRunnerSpawnFailure } from '@squidharness/squid-sandbox'
+import type { ConfinedArgv, SandboxExecutionPolicy, SandboxMode } from '@squidharness/squid-sandbox'
+import type { SubprocessHandle, SubprocessOutcome } from '@squidharness/squid-subprocess'
+import type {} from '@squidharness/squid-sandbox-policy'
+import type {} from '@squidharness/squid-fs'
+import { snapshotJsonValue } from '@squidharness/squid-util-values'
 import { validateBindings } from './bindings.ts'
 import { JsonChannel } from './channel.ts'
 import { bootstrapArgs, resolveLaunch } from './launch.ts'
@@ -45,7 +45,7 @@ export interface Config {
 
 type ResolvedConfig = Required<Config>
 interface LiveRun { controller: AbortController; finished: Promise<void> }
-const STRIP_PREFIX = 'async function __ah_program__() {\n'
+const STRIP_PREFIX = 'async function __squid_program__() {\n'
 const STRIP_SUFFIX = '\n}'
 
 function messageOf(error: unknown): string { return error instanceof Error ? error.message : String(error) }
@@ -234,7 +234,7 @@ export class NodePtcRuntime extends PtcRuntime {
         .filter(key => !STARTUP_ENVIRONMENT_NAMES.has(key.toUpperCase()) && key.toUpperCase() !== 'ELECTRON_RUN_AS_NODE')
         .map(key => [key, undefined]))
       if (packaged) {
-        env.AH_PTC_RUNTIME_NODE = '1'
+        env.SQUID_PTC_RUNTIME_NODE = '1'
         env.NODE_OPTIONS = heapFlag
       }
       handle = this.ctx.subprocess.spawn({ argv: confined?.argv ?? argv, cwd: spec.cwd, env, stdio: { stdin: 'ignore', stdout: 'pipe', stderr: 'pipe', control: 'pipe' }, graceMs: this.config.graceMs, signal })

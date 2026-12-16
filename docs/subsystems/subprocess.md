@@ -2,7 +2,7 @@
 
 English | [中文](subprocess.zh.md)
 
-The subprocess seam is split across a Service Definition ([ah-subprocess](../../packages/subprocess/subprocess), `ctx.subprocess`) and Service Provider ([ah-subprocess-local](../../packages/subprocess/subprocess-local)); its Consumers are other capability seams and out-of-process backends: the [bash executor family](shell.md) uses collected batch output, LSP uses raw protocol pipes, the PTY backend uses the terminal primitive, and the ACP subagent backend uses piped ndjson plus inherited stderr. This seam owns the managed `AH_*` environment namespace, the shared credential scrub (`scrubbedParentEnv`), and the `CollectedOutput` shape; [ah-shell](../../packages/shell/shell) re-exports the vocabulary so bash consumers keep one import root.
+The subprocess seam is split across a Service Definition ([squid-subprocess](../../packages/subprocess/subprocess), `ctx.subprocess`) and Service Provider ([squid-subprocess-local](../../packages/subprocess/subprocess-local)); its Consumers are other capability seams and out-of-process backends: the [bash executor family](shell.md) uses collected batch output, LSP uses raw protocol pipes, the PTY backend uses the terminal primitive, and the ACP subagent backend uses piped ndjson plus inherited stderr. This seam owns the managed `SQUID_*` environment namespace, the shared credential scrub (`scrubbedParentEnv`), and the `CollectedOutput` shape; [squid-shell](../../packages/shell/shell) re-exports the vocabulary so bash consumers keep one import root.
 
 Source: [`packages/subprocess/subprocess/src/types.ts`](../../packages/subprocess/subprocess/src/types.ts) and [`packages/subprocess/subprocess/src/index.ts`](../../packages/subprocess/subprocess/src/index.ts)
 
@@ -12,16 +12,16 @@ One provider's spawn working directories, executable paths, ordinary processes, 
 
 ## Managed environment namespace and captured output
 
-`AH_*` variables are Harness-owned child-process facts; implementations discard ambient `AH_*` names before the caller's explicit `env` merges, so a current fact arrives only as a deliberate string entry, while an explicit `undefined` tombstone removes an ordinary ambient value. Each collected stream reports its truncation and spill-recovery state through `CollectedOutput`.
+`SQUID_*` variables are Harness-owned child-process facts; implementations discard ambient `SQUID_*` names before the caller's explicit `env` merges, so a current fact arrives only as a deliberate string entry, while an explicit `undefined` tombstone removes an ordinary ambient value. Each collected stream reports its truncation and spill-recovery state through `CollectedOutput`.
 
 ```ts type-equiv
-/** One environment key inside the managed {@link AH_ENV_PREFIX} namespace. */
-type AhEnvironmentKey = `${typeof AH_ENV_PREFIX}${string}`
+/** One environment key inside the managed {@link SQUID_ENV_PREFIX} namespace. */
+type SquidEnvironmentKey = `${typeof SQUID_ENV_PREFIX}${string}`
 ```
 
 ```ts type-equiv
-/** Trusted AnotherHarness variables for one child-process execution. */
-type AhEnvironment = Readonly<Record<AhEnvironmentKey, string>>
+/** Trusted SQUID variables for one child-process execution. */
+type SquidEnvironment = Readonly<Record<SquidEnvironmentKey, string>>
 ```
 
 ```ts type-equiv
@@ -96,7 +96,7 @@ The seam applies no defaults: every disposition, limit, and directory is explici
 /**
  * A fully-specified spawn request. This seam applies no defaults: every
  * disposition, limit, and directory is explicit, so the caller's own config —
- * not a hidden subprocess-service default — decides them (the `ah-shell`
+ * not a hidden subprocess-service default — decides them (the `squid-shell`
  * request/spec split is the owning template).
  */
 interface SubprocessSpawnSpec {
@@ -125,7 +125,7 @@ interface SubprocessSpawnSpec {
    * Explicit environment entries merged onto the implementation's scrubbed
    * parent base (see `scrubbedParentEnv`), with no namespace validation. A
    * string is a deliberate caller opt-in, so a forwarded credential-shaped
-   * entry or current `AH_*` fact survives the scrub; `undefined` is a
+   * entry or current `SQUID_*` fact survives the scrub; `undefined` is a
    * tombstone that removes an ordinary ambient entry from the child.
    */
   env?: NodeJS.ProcessEnv | undefined
@@ -252,7 +252,7 @@ The terminal spec fully specifies argv, cwd, environment overrides, terminal typ
 
 ## Service behavior
 
-The abstract [`SubprocessRuntime`](../../packages/subprocess/subprocess/src/index.ts) Service Definition specifies execution-world coordinates, executable lookup, ordinary `spawn`, and `spawnTerminal`. [`LocalSubprocessRuntime`](../../packages/subprocess/subprocess-local/src/index.ts) provides them with platform-selected managed ranges, per-disposition wiring, credential scrubbing, `node-pty`, platform process inspection, and terminate-and-join disposal. See [`ah-subprocess`](../../packages/subprocess/subprocess/README.md) for the Service Definition contract and [`ah-subprocess-local`](../../packages/subprocess/subprocess-local/README.md) for local mechanics.
+The abstract [`SubprocessRuntime`](../../packages/subprocess/subprocess/src/index.ts) Service Definition specifies execution-world coordinates, executable lookup, ordinary `spawn`, and `spawnTerminal`. [`LocalSubprocessRuntime`](../../packages/subprocess/subprocess-local/src/index.ts) provides them with platform-selected managed ranges, per-disposition wiring, credential scrubbing, `node-pty`, platform process inspection, and terminate-and-join disposal. See [`squid-subprocess`](../../packages/subprocess/subprocess/README.md) for the Service Definition contract and [`squid-subprocess-local`](../../packages/subprocess/subprocess-local/README.md) for local mechanics.
 
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 

@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-experimental-inspector-profile",
+  "name": "@squidharness/squid-experimental-inspector-profile",
   "description": "Optional Web bundle for raw Session logs and Chat node inspection",
   "version": "0.2.1-alpha.2",
   "icon": "./icon.svg",
@@ -32,21 +32,21 @@
     "lib/types/**/*.d.ts"
   ],
   "license": "MIT",
-  "ah": {
+  "squid": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
   },
   "dependencies": {
-    "@anotherharness/ah-experimental-inspector": "workspace:*",
-    "@anotherharness/ah-experimental-session-inspector": "workspace:*"
+    "@squidharness/squid-experimental-inspector": "workspace:*",
+    "@squidharness/squid-experimental-session-inspector": "workspace:*"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-include": "workspace:~",
     "js-yaml": "^4.3.2"
   }
 }

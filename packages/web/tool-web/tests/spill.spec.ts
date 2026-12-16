@@ -1,6 +1,6 @@
 /**
  * Showcase integration: the real `web_fetch` tool + the real spill stack
- * (`ah-spill-local` backend + `ah-spill-policy`), exercised through
+ * (`squid-spill-local` backend + `squid-spill-policy`), exercised through
  * `ctx.tools.execute()`. Proves the Agent Note's default local-backend path — a large
  * formatted fetch result is automatically retained and spilled with NO
  * tool-specific spill code, and the model-facing text changes ONLY by the
@@ -13,20 +13,20 @@ import { AddressInfo } from 'node:net'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import { estimateContent } from '@anotherharness/ah-token-meter/estimate'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import type { ToolExecution } from '@anotherharness/ah-tools'
+import { Context } from '@squidharness/cordis'
+import { estimateContent } from '@squidharness/squid-token-meter/estimate'
+import { ToolCallId } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import type { ToolExecution } from '@squidharness/squid-tools'
 
 const testToolSignal = new AbortController().signal
-import WebRuntime from '@anotherharness/ah-web'
-import * as WebFetchLocal from '@anotherharness/ah-web-fetch-http'
-import LocalSpillStore from '@anotherharness/ah-spill-local'
-import * as SpillPolicy from '@anotherharness/ah-spill-policy'
-import * as ToolWeb from '@anotherharness/ah-tool-web'
+import WebRuntime from '@squidharness/squid-web'
+import * as WebFetchLocal from '@squidharness/squid-web-fetch-http'
+import LocalSpillStore from '@squidharness/squid-spill-local'
+import * as SpillPolicy from '@squidharness/squid-spill-policy'
+import * as ToolWeb from '@squidharness/squid-tool-web'
 import { publicHttpNetwork } from '../../web-fetch-http/src/network.ts'
 
 type Handler = (req: IncomingMessage, res: ServerResponse) => void
@@ -46,7 +46,7 @@ beforeEach(async () => {
   server = createServer((req, res) => { handler(req, res) })
   await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
-  spillRoot = mkdtempSync(join(tmpdir(), 'ah-spill-web-'))
+  spillRoot = mkdtempSync(join(tmpdir(), 'squid-spill-web-'))
 
   ctx = new Context()
   await ctx.plugin(SystemPrompt)

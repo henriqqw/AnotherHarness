@@ -2,12 +2,12 @@
  * Service Definition for the same-world process-confinement capability seam: wrap exact subprocess argv under a
  * host-path file policy. Containers, microVMs, and remote execution replace the
  * surrounding capability seam instead; this service shares the host kernel and filesystem.
- * @module @anotherharness/ah-sandbox
+ * @module @squidharness/squid-sandbox
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import { HarnessError } from '@anotherharness/ah-llm'
-import type { SessionId } from '@anotherharness/ah-session'
+import { Context, Service } from '@squidharness/cordis'
+import { HarnessError } from '@squidharness/squid-llm'
+import type { SessionId } from '@squidharness/squid-session'
 
 export {
   ESCALATION_TARGETS,
@@ -43,7 +43,7 @@ export interface SandboxExecutionPolicy {
   /** Absolute root directory `workspace-write` may write under. */
   workspaceRoot: string
   /**
-   * Opaque identity of the calling session (the branded `ah-session`
+   * Opaque identity of the calling session (the branded `squid-session`
    * SessionId). Backends key per-session state off it (e.g. windows-acl gives
    * each live session/workspace pair a random private temp directory and SID,
    * while the workspace SID and standing grant remain per-workspace); absent
@@ -144,7 +144,7 @@ export class SandboxUnavailableError extends HarnessError {
   }
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     sandbox: SandboxProvider
   }

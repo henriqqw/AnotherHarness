@@ -1,6 +1,6 @@
 /** Cursor, page, and live-tail coordination over a reconnecting Remote stream. */
 
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
 import { RemoteStreamCarrierError } from './stream-client.ts'
 import type {
   RemoteStream,

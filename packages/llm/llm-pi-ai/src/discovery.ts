@@ -14,7 +14,7 @@
  * thing that decides what a route serves.
  *
  * OpenAI-compatible and Anthropic Messages protocols are interrogated through
- * their native model-listing endpoints, built and read by the `ah-llm` listing
+ * their native model-listing endpoints, built and read by the `squid-llm` listing
  * helpers the provider health check shares. Discovery accepts the standard
  * `data` array and the enriched `models` map some compatible gateways expose.
  * Every other protocol reports that it cannot be interrogated so the surface
@@ -25,7 +25,7 @@
  * listing falls to a curated vision-family match, so an image-capable gateway
  * model reaches the Models page with image input already offered.
  *
- * @module ah-llm-pi-ai/discovery
+ * @module squid-llm-pi-ai/discovery
  */
 
 import {
@@ -34,14 +34,14 @@ import {
   modelListingRequest,
   normalizeApiKey,
   readModelListing,
-} from '@anotherharness/ah-llm'
+} from '@squidharness/squid-llm'
 import type {
   LlmDiscoveredModel,
   LlmModelDiscoveryOperation,
   ModelListing,
   ModelListingEntry,
   ModelListingProtocol,
-} from '@anotherharness/ah-llm'
+} from '@squidharness/squid-llm'
 import { catalogModels } from './catalog.ts'
 import { listedInputModalities } from './vision.ts'
 

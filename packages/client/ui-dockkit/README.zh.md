@@ -1,9 +1,9 @@
 ---
-description: "ah Web 客户端的停靠布局套件：带可逆操作的标签格分裂树、planner、线性历史，以及渲染并驱动它的组件。"
+description: "squid Web 客户端的停靠布局套件：带可逆操作的标签格分裂树、planner、线性历史，以及渲染并驱动它的组件。"
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-dockkit
+# @squidharness/squid-client-ui-dockkit
 
 [English](README.md) | 中文
 

@@ -3,16 +3,16 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent, AgentStatus } from '@anotherharness/ah-agent'
-import CommandRuntime from '@anotherharness/ah-commands'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import * as CommandFeedback from '@anotherharness/ah-command-feedback'
-import { getOrCreateAnonymousUserId } from '@anotherharness/ah-anonymous-user-id'
-import { unsupportedInbox } from '@anotherharness/ah-agent-loop-testkit'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent, AgentStatus } from '@squidharness/squid-agent'
+import CommandRuntime from '@squidharness/squid-commands'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import * as CommandFeedback from '@squidharness/squid-command-feedback'
+import { getOrCreateAnonymousUserId } from '@squidharness/squid-anonymous-user-id'
+import { unsupportedInbox } from '@squidharness/squid-agent-loop-testkit'
 
 let root: string | undefined
 let context: Context | undefined
@@ -52,14 +52,14 @@ async function agent(ctx: Context): Promise<Agent> {
 
 describe('/feedback real Loader composition through cordis.yml', () => {
   it('boots cordis.yml and records feedback without model-visible output', async () => {
-    root = await mkdtemp(join(tmpdir(), 'ah-command-feedback-loader-'))
-    vi.stubEnv('AH_HOME', root)
+    root = await mkdtemp(join(tmpdir(), 'squid-command-feedback-loader-'))
+    vi.stubEnv('SQUID_HOME', root)
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
-      "- name: '@anotherharness/ah-agent'",
-      "- name: '@anotherharness/ah-session'",
-      "- name: '@anotherharness/ah-commands'",
-      "- name: '@anotherharness/ah-command-feedback'",
+      "- name: '@squidharness/squid-agent'",
+      "- name: '@squidharness/squid-session'",
+      "- name: '@squidharness/squid-commands'",
+      "- name: '@squidharness/squid-command-feedback'",
       '',
     ].join('\n'))
 
@@ -68,10 +68,10 @@ describe('/feedback real Loader composition through cordis.yml', () => {
     await context.plugin(Loader)
     context.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@anotherharness/ah-agent', AgentRegistry],
-      ['@anotherharness/ah-session', SessionStore],
-      ['@anotherharness/ah-commands', CommandRuntime],
-      ['@anotherharness/ah-command-feedback', CommandFeedback],
+      ['@squidharness/squid-agent', AgentRegistry],
+      ['@squidharness/squid-session', SessionStore],
+      ['@squidharness/squid-commands', CommandRuntime],
+      ['@squidharness/squid-command-feedback', CommandFeedback],
     ])
     context.loader.internal = {
       version: 'v2',
@@ -90,7 +90,7 @@ describe('/feedback real Loader composition through cordis.yml', () => {
     expect(context.commands.list(owner).map(command => command.name)).toContain('feedback')
 
     const accepted = await context.commands.execute(owner, '/feedback the diff view is unreadable', [], signal)
-    const userId = getOrCreateAnonymousUserId({ env: { AH_HOME: root } })
+    const userId = getOrCreateAnonymousUserId({ env: { SQUID_HOME: root } })
     expect(accepted?.result).toEqual({
       kind: 'success',
       text: `Feedback recorded for session feedback-loader-agent\nAnonymous user: ${userId}.`,

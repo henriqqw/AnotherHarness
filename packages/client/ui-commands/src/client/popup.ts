@@ -9,11 +9,11 @@
  * Input side owns the span/bare-token CAS guard) and focuses the composer;
  * the controller never touches the input machine.
  */
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { SnapshotStore } from '@anotherharness/ah-client-store'
-import type { TokenSpan } from '@anotherharness/ah-client-ui-input-trigger/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { SnapshotStore } from '@squidharness/squid-client-store'
+import type { TokenSpan } from '@squidharness/squid-client-ui-input-trigger/client'
 import type { PopupSearchLabels, PopupSearchMode, PopupSelectSpec, SelectOption } from './contract.ts'
-import { rankByName } from '@anotherharness/ah-client-ui-primitives'
+import { rankByName } from '@squidharness/squid-client-ui-primitives'
 import { groupOptions } from './option-groups.ts'
 
 /**

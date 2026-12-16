@@ -47,10 +47,10 @@ export async function createInstalledUpdateRun(
   const id = randomBytes(12).toString('hex')
   const run: InstalledUpdateRun = {
     schemaVersion: 1, id, root, createdAt: new Date().toISOString(), source, versions,
-    appId: `com.deepseek.ah.qualification.q${id}`, productName: `AH Update Test ${id}`,
+    appId: `com.deepseek.squid.qualification.q${id}`, productName: `SQUID Update Test ${id}`,
     environment: 'test', origin: 'https://download-test.deepseek.com', bucket: 'bj-toc-download-test-1320056602',
-    feedKey: `ah-desk/feeds/qualification/${id}/win-x64/nightly.yml`,
-    binPrefix: `ah-desk/bin/qualification/${id}/win-x64`,
+    feedKey: `squid-desk/feeds/qualification/${id}/win-x64/nightly.yml`,
+    binPrefix: `squid-desk/bin/qualification/${id}/win-x64`,
   }
   await writeFile(join(root, 'run.json'), `${JSON.stringify(run, null, 2)}\n`, { flag: 'wx', mode: 0o600, flush: true })
   return run
@@ -76,9 +76,9 @@ export async function readInstalledUpdateRun(path: string): Promise<InstalledUpd
   if (row.schemaVersion !== 1 || typeof row.id !== 'string' || !/^[a-f0-9]{24}$/u.test(row.id)
     || row.root !== resolve(dirname(path)) || row.environment !== 'test'
     || row.origin !== 'https://download-test.deepseek.com' || row.bucket !== 'bj-toc-download-test-1320056602'
-    || row.appId !== `com.deepseek.ah.qualification.q${row.id}` || row.productName !== `AH Update Test ${row.id}`
-    || row.feedKey !== `ah-desk/feeds/qualification/${row.id}/win-x64/nightly.yml`
-    || row.binPrefix !== `ah-desk/bin/qualification/${row.id}/win-x64`
+    || row.appId !== `com.deepseek.squid.qualification.q${row.id}` || row.productName !== `SQUID Update Test ${row.id}`
+    || row.feedKey !== `squid-desk/feeds/qualification/${row.id}/win-x64/nightly.yml`
+    || row.binPrefix !== `squid-desk/bin/qualification/${row.id}/win-x64`
     || !Array.isArray(row.versions) || row.versions.length !== 2 || row.versions.some(version => typeof version !== 'string')) {
     throw new Error('installed update: manifest identity, location, versions, or test destination changed')
   }
@@ -250,7 +250,7 @@ function inspectJournalRuns(runs: readonly JournalRun[], versions: readonly [str
  */
 export async function collectInstalledUpdateJournals(manifest: string, directory: string): Promise<string> {
   const run = await readInstalledUpdateRun(manifest)
-  if (!resolve(directory).replaceAll('\\', '/').endsWith(`/ah-update-qualification/${run.id}/journals`)) {
+  if (!resolve(directory).replaceAll('\\', '/').endsWith(`/squid-update-qualification/${run.id}/journals`)) {
     throw new Error('installed update: matching installed-app journal directory is required')
   }
   const snapshots = await readJournalRuns(directory, run.versions)

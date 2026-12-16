@@ -1,6 +1,6 @@
 /** Form projection preserves live containers and removes secret defaults. */
 import { expect, it } from 'vitest'
-import z from '@anotherharness/schemastery'
+import z from '@squidharness/schemastery'
 import { isVolatilePath, plainConfig, projectForm, volatileForm } from '../src/schema.ts'
 
 it('exposes nested live fields while omitting ordinary fields', () => {

@@ -3,13 +3,13 @@ description: "The web access service (ctx.web): how deployments and plugin autho
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-web
+# @squidharness/squid-web
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-Use `ah-web` to search the web or fetch a URL without tying callers to a specific vendor. It selects a usable backend for each operation and gives callers consistent cancellation, errors, and result limits. Choose it for plugins or tools that call `ctx.web.search()` or `ctx.web.fetch()`; the shipped `ah-tool-web` tools load it for you. A search or fetch requires a configured, usable provider because this package does not make network requests on its own.
+Use `squid-web` to search the web or fetch a URL without tying callers to a specific vendor. It selects a usable backend for each operation and gives callers consistent cancellation, errors, and result limits. Choose it for plugins or tools that call `ctx.web.search()` or `ctx.web.fetch()`; the shipped `squid-tool-web` tools load it for you. A search or fetch requires a configured, usable provider because this package does not make network requests on its own.
 
 ## Table of Contents
 
@@ -25,20 +25,20 @@ Use `ah-web` to search the web or fetch a URL without tying callers to a specifi
 <a id="use-this-package"></a>
 ## Use this package
 
-A composition that needs web access loads the `ah-web` service and mounts at least one backend — a search provider and/or a fetch provider — and plugin or tool authors then call `ctx.web.search()` and `ctx.web.fetch()` directly. The service resolves the backend for each call, so callers never see provider ids unless they configured one.
+A composition that needs web access loads the `squid-web` service and mounts at least one backend — a search provider and/or a fetch provider — and plugin or tool authors then call `ctx.web.search()` and `ctx.web.fetch()` directly. The service resolves the backend for each call, so callers never see provider ids unless they configured one.
 
 ### When to choose it
 
-Choose the service when a plugin or tool must search or fetch without hard-coding a vendor; a deployment that only uses the shipped `web_search`/`web_fetch` tools gets it for free through `ah-tool-web`. You do not need it when the composition never reaches the web. The service adds no network access of its own: without at least one usable provider, every call fails with a structured `WebError`.
+Choose the service when a plugin or tool must search or fetch without hard-coding a vendor; a deployment that only uses the shipped `web_search`/`web_fetch` tools gets it for free through `squid-tool-web`. You do not need it when the composition never reaches the web. The service adds no network access of its own: without at least one usable provider, every call fails with a structured `WebError`.
 
 ### Minimal configuration
 
-Load the service and let a single mounted backend auto-select, or pin a provider id with `searchProvider`/`fetchProvider`. When a field is unset, the service reads `$AH_WEB_SEARCH_PROVIDER` or `$AH_WEB_FETCH_PROVIDER` in its place; a configured value wins. The [base bundle](../../bundle/base/README.md#web-search-provider) sets `searchProvider` from `$AH_WEB_SEARCH_PROVIDER` itself, so the variable selects the search provider in every base-backed profile.
+Load the service and let a single mounted backend auto-select, or pin a provider id with `searchProvider`/`fetchProvider`. When a field is unset, the service reads `$SQUID_WEB_SEARCH_PROVIDER` or `$SQUID_WEB_FETCH_PROVIDER` in its place; a configured value wins. The [base bundle](../../bundle/base/README.md#web-search-provider) sets `searchProvider` from `$SQUID_WEB_SEARCH_PROVIDER` itself, so the variable selects the search provider in every base-backed profile.
 
 ```yaml
-- name: '@anotherharness/ah-web'
-- name: '@anotherharness/ah-web-search-exa'
-- name: '@anotherharness/ah-web-fetch-http'
+- name: '@squidharness/squid-web'
+- name: '@squidharness/squid-web-search-exa'
+- name: '@squidharness/squid-web-fetch-http'
 ```
 
 | Field | Default | Meaning |
@@ -46,7 +46,7 @@ Load the service and let a single mounted backend auto-select, or pin a provider
 | `searchProvider` | (unset) | Pinned search provider id; unset auto-selects when exactly one is usable |
 | `fetchProvider` | (unset) | Pinned fetch provider id; unset auto-selects when exactly one is usable |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#anotherharnessah-web) is the exhaustive source for every accepted field and its JSDoc.
+The generated [configuration catalog](../../../docs/config-catalog.md#squidharnesssquid-web) is the exhaustive source for every accepted field and its JSDoc.
 
 ### Searching and fetching
 
@@ -54,7 +54,7 @@ The generated [configuration catalog](../../../docs/config-catalog.md#anotherhar
 
 ```text
 // Search the web; sources[] is capped to maxResults:
-const result = await ctx.web.search({ query: 'AnotherHarness', maxResults: 8 })
+const result = await ctx.web.search({ query: 'SQUID', maxResults: 8 })
 
 // Fetch one URL; a non-2xx response is a result, not an error:
 const page = await ctx.web.fetch({ url: 'https://example.com' })
@@ -125,9 +125,9 @@ Read these pages when the package-level contract is not enough. They move from t
 
 - [Web subsystem](../../../docs/subsystems/web.md) — the exhaustive search/fetch requests and results, provider availability, and error codes.
 - [Web package map](../README.md) — the six-package family and each role.
-- [ah-tool-web](../tool-web/README.md) — the model-facing `web_search` and `web_fetch` tools over this service.
-- [ah-web-fetch-http](../web-fetch-http/README.md) — the shipped anonymous HTTP(S) fetch backend.
-- [Generated configuration catalog](../../../docs/config-catalog.md#anotherharnessah-web) — every accepted config field and its source declaration.
+- [squid-tool-web](../tool-web/README.md) — the model-facing `web_search` and `web_fetch` tools over this service.
+- [squid-web-fetch-http](../web-fetch-http/README.md) — the shipped anonymous HTTP(S) fetch backend.
+- [Generated configuration catalog](../../../docs/config-catalog.md#squidharnesssquid-web) — every accepted config field and its source declaration.
 - [Web capability seam decision](../../../.agents/notes/implemented/architecture/2026-06-24-web-capability-seam.md) — why search and fetch share one provider-selection service.
 
 -----
@@ -135,7 +135,7 @@ Read these pages when the package-level contract is not enough. They move from t
 <a id="model-experience"></a>
 ## Model Experience
 
-Indirectly, through `ah-tool-web`, which renders the seam's normalized search results and fetch bodies to the model while this service contributes no prompt or schema.
+Indirectly, through `squid-tool-web`, which renders the seam's normalized search results and fetch bodies to the model while this service contributes no prompt or schema.
 
 #### KV Cache effect
 

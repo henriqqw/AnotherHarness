@@ -1,7 +1,7 @@
 import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { installProxyFromEnvironment } from '@anotherharness/ah-http-proxy'
+import { installProxyFromEnvironment } from '@squidharness/squid-http-proxy'
 
 let seen: string[] = []
 let proxy: Server
@@ -35,15 +35,15 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import LlmRuntime from '@anotherharness/ah-llm'
-import DeepSeekLlmApiExtensionRegistry from '@anotherharness/ah-deepseek-llm-api-extensions'
-import * as LlmDeepSeek from '@anotherharness/ah-llm-deepseek-api-key'
+import { Context } from '@squidharness/cordis'
+import LlmRuntime from '@squidharness/squid-llm'
+import DeepSeekLlmApiExtensionRegistry from '@squidharness/squid-deepseek-llm-api-extensions'
+import * as LlmDeepSeek from '@squidharness/squid-llm-deepseek-api-key'
 
 let home: string
 beforeAll(() => {
-  home = mkdtempSync(join(tmpdir(), 'ah-deepseek-egress-'))
-  vi.stubEnv('AH_HOME', home)
+  home = mkdtempSync(join(tmpdir(), 'squid-deepseek-egress-'))
+  vi.stubEnv('SQUID_HOME', home)
   vi.stubEnv('DEEPSEEK_API_KEY', 'probe-key')
 })
 afterAll(() => {

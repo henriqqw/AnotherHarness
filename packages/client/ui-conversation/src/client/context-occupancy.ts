@@ -1,4 +1,4 @@
-import type { ContextPressureProjection } from '@anotherharness/ah-token-meter/client'
+import type { ContextPressureProjection } from '@squidharness/squid-token-meter/client'
 
 /** Context usage rendered by conversation and Chat status surfaces. */
 export interface ContextOccupancy {

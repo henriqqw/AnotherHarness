@@ -1,6 +1,6 @@
 import {
   createSnapshotStore, type SnapshotStore,
-} from '@anotherharness/ah-client-store'
+} from '@squidharness/squid-client-store'
 
 /**
  * Create the browser-wide trajectory duration preference source.
@@ -8,6 +8,6 @@ import {
  */
 export function createTrajectoryDurationStore(): SnapshotStore<boolean> {
   return createSnapshotStore(false, {
-    persist: { name: 'ah.trajectory.duration' },
+    persist: { name: 'squid.trajectory.duration' },
   })
 }

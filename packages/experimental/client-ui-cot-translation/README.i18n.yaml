@@ -5,33 +5,33 @@
 /:
   en: c2a264438157aa27
   zh: b52d9d387759a1b6
-/anotherharness-ah-experimental-client-ui-cot-translation:
-  en: efa4c8e76440823f
-  zh: 65203ded8a76b6d6
-/anotherharness-ah-experimental-client-ui-cot-translation/summary:
+/squidharness-squid-experimental-client-ui-cot-translation:
+  en: 4892613bdaa86ac8
+  zh: d649869fa6bb0032
+/squidharness-squid-experimental-client-ui-cot-translation/summary:
   en: 8d78ff49b12e8101
   zh: f04c7111dceef20f
-/anotherharness-ah-experimental-client-ui-cot-translation/table-of-contents:
+/squidharness-squid-experimental-client-ui-cot-translation/table-of-contents:
   en: d152484eb41ac6b4
   zh: ce40cab8e7534137
-/anotherharness-ah-experimental-client-ui-cot-translation/use-this-package:
+/squidharness-squid-experimental-client-ui-cot-translation/use-this-package:
   en: ef01177f1f978414
   zh: 2a8399853fc1bec2
-/anotherharness-ah-experimental-client-ui-cot-translation/understand-the-implementation:
+/squidharness-squid-experimental-client-ui-cot-translation/understand-the-implementation:
   en: e38f4caa4efcdeee
   zh: bfd3fe1a78fd2c7f
-/anotherharness-ah-experimental-client-ui-cot-translation/further-exploration:
+/squidharness-squid-experimental-client-ui-cot-translation/further-exploration:
   en: 18b17ca2f4b630c6
   zh: 55d48fe6ffb61891
-/anotherharness-ah-experimental-client-ui-cot-translation/model-experience:
+/squidharness-squid-experimental-client-ui-cot-translation/model-experience:
   en: 3abb215d69a83fa6
   zh: 5000ed802a0db760
-/anotherharness-ah-experimental-client-ui-cot-translation/model-experience/kv-cache-effect:
+/squidharness-squid-experimental-client-ui-cot-translation/model-experience/kv-cache-effect:
   en: 7506d0bcfbb01733
   zh: 807608d51afd6488
-/anotherharness-ah-experimental-client-ui-cot-translation/known-limitations-and-deferred-work:
+/squidharness-squid-experimental-client-ui-cot-translation/known-limitations-and-deferred-work:
   en: 280e59a910068659
   zh: 8230bebfd7b18cf6
-/anotherharness-ah-experimental-client-ui-cot-translation/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-experimental-client-ui-cot-translation/known-limitations-and-deferred-work/dev-note:
   en: 0225ba087c5266f3
   zh: 0400e21a2683a23c

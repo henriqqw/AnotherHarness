@@ -3,9 +3,9 @@ import type { ReactNode } from 'react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   Button, IconBrowseOutlineRegular, IconPlusOutlineRegular, Modal, Tag, Tooltip,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { ObservableSnapshot, SnapshotStore } from '@anotherharness/ah-client-store'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-primitives'
+import type { ObservableSnapshot, SnapshotStore } from '@squidharness/squid-client-store'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import type { AgentPresetSectionState } from './section-store.ts'
 import { isBuiltInPreset, presetDisplayText } from './locales.ts'
 import { requiresCodingTools } from './settings-store.ts'

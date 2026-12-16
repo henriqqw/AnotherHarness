@@ -1,20 +1,20 @@
 // @vitest-environment jsdom
 /** Conversation assembly acceptance independent of Tool presentation. */
 import './control-row-dom.ts'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, waitFor, within } from '@testing-library/react'
 import { useState } from 'react'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import type { ISession } from '@anotherharness/ah-api-session-controller/client'
-import type { PropsRenderSlots } from '@anotherharness/ah-client-ui-slots'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import type { ISession } from '@squidharness/squid-api-session-controller/client'
+import type { PropsRenderSlots } from '@squidharness/squid-client-ui-slots'
 import {
   RemoteError, SlotTestRuntime, usePinnedBrowserLanguages, stubConfigForm,
-} from '@anotherharness/ah-client-test-runtime'
+} from '@squidharness/squid-client-test-runtime'
 import { InputHub } from '../src/client/input/hub.ts'
-import { apply, inject, type EmptyWorkspaceOwnerProps } from '@anotherharness/ah-client-ui-conversation/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { WorkspaceId } from '@anotherharness/ah-workspace/types'
+import { apply, inject, type EmptyWorkspaceOwnerProps } from '@squidharness/squid-client-ui-conversation/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { WorkspaceId } from '@squidharness/squid-workspace/types'
 
 // jsdom implements no Range geometry (Lexical's scroll-into-view measures the
 // caret with one once the surface is genuinely contenteditable).

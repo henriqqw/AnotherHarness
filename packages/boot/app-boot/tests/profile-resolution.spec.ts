@@ -134,24 +134,24 @@ function thrownError(callback: () => unknown): Error & {
   throw new Error('expected callback to throw')
 }
 
-function fixture(name = '@anotherharness/ah-core'): {
+function fixture(name = '@squidharness/squid-core'): {
   root: string
   installAnchor: string
   installed: string
   profile: Profile
 } {
-  // root plays $AH_HOME; the running ah lives in a global install outside the profiles tree.
+  // root plays $SQUID_HOME; the running squid lives in a global install outside the profiles tree.
   // Node reports resolved module paths through the native realpath: /private/var for a macOS tmpdir under /var,
   // and the long directory name for a Windows tmpdir spelled with an 8.3 short name.
-  const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'ah-profile-resolution-')))
+  const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'squid-profile-resolution-')))
   roots.push(root)
-  const installDir = join(root, 'global', 'node_modules', '@anotherharness', 'ah')
+  const installDir = join(root, 'global', 'node_modules', '@squidharness', 'squid')
   const installed = join(installDir, 'node_modules', name)
-  const installAnchor = pkg(installDir, '@anotherharness/ah', 0, { [name]: '*' })
+  const installAnchor = pkg(installDir, '@squidharness/squid', 0, { [name]: '*' })
   pkg(installed, name, 1)
   const profileDir = join(root, 'profiles', 'web')
   file(join(profileDir, 'package.json'), JSON.stringify({
-    name: 'ah-profile-web', private: true, dependencies: { 'missing-local': '*' },
+    name: 'squid-profile-web', private: true, dependencies: { 'missing-local': '*' },
   }))
   return {
     root,
@@ -229,7 +229,7 @@ describe('runtime resolution', { concurrent: false }, () => {
   it('computes an immutable runtime resolution without writing profile packages', async () => {
     const f = fixture()
     const resolution = await resolutionOf(f)
-    expect(resolution.entries.find(entry => entry.name === '@anotherharness/ah-core')).toMatchObject({
+    expect(resolution.entries.find(entry => entry.name === '@squidharness/squid-core')).toMatchObject({
       packageDir: f.installed,
       version: '1.0.0',
       declarer: f.installAnchor,
@@ -249,7 +249,7 @@ describe('runtime resolution', { concurrent: false }, () => {
     expect(installationOnly.localPackageNames).toEqual([])
     const registration = installRuntimeInterception(installationOnly)
     registrations.push(registration)
-    expect(createRequire(join(installationOnly.profilesDir, 'entry.cjs'))('@anotherharness/ah-core'))
+    expect(createRequire(join(installationOnly.profilesDir, 'entry.cjs'))('@squidharness/squid-core'))
       .toEqual({ marker: 1 })
   })
 
@@ -285,7 +285,7 @@ describe('runtime resolution', { concurrent: false }, () => {
       symlinkSync(dirname(f.installAnchor), dirname(installAnchor), 'junction')
     }
     if (origin === 'bundle') {
-      pkg(dirname(f.installAnchor), '@anotherharness/ah', 0)
+      pkg(dirname(f.installAnchor), '@squidharness/squid', 0)
       f.profile.layers.push({
         packageName: 'bridge', packageDir: f.installed,
         patchPaths: [join(f.installed, 'cordis.patch.yml')], patches: [],
@@ -295,7 +295,7 @@ describe('runtime resolution', { concurrent: false }, () => {
     const resolution = await createRuntimeResolution({
       installAnchor, profile: f.profile, home: f.root,
     })
-    expect(resolution.entries.find(entry => entry.name === '@anotherharness/ah')?.declarer).toBe(f.installAnchor)
+    expect(resolution.entries.find(entry => entry.name === '@squidharness/squid')?.declarer).toBe(f.installAnchor)
     expect(resolution.entries.find(entry => entry.name === 'middle')?.declarer)
       .toBe(join(bridge, 'package.json'))
     expect(resolution.entries.find(entry => entry.name === 'leaf')).toMatchObject({
@@ -355,15 +355,15 @@ describe('runtime resolution', { concurrent: false }, () => {
     const registration = installRuntimeInterception(await resolutionOf(f))
     registrations.push(registration)
     const require = createRequire(join(f.profile.dir, 'entry.cjs'))
-    expect(require('@anotherharness/ah-core')).toEqual({ marker: 1 })
-    expect(require.resolve('@anotherharness/ah-core')).toBe(join(f.installed, 'index.cjs'))
+    expect(require('@squidharness/squid-core')).toEqual({ marker: 1 })
+    expect(require.resolve('@squidharness/squid-core')).toBe(join(f.installed, 'index.cjs'))
     const parent = pathToFileURL(join(f.profile.dir, 'entry.mjs')).href
-    expect(resolveFrom('@anotherharness/ah-core', parent)).toBe(pathToFileURL(join(f.installed, 'index.js')).href)
-    expect(resolveFrom('@anotherharness/ah-core', parent, { type: 'javascript' }))
+    expect(resolveFrom('@squidharness/squid-core', parent)).toBe(pathToFileURL(join(f.installed, 'index.js')).href)
+    expect(resolveFrom('@squidharness/squid-core', parent, { type: 'javascript' }))
       .toBe(pathToFileURL(join(f.installed, 'index.js')).href)
-    expect(resolveFrom('@anotherharness/ah-core', parent)).toBe(pathToFileURL(join(f.installed, 'index.js')).href)
-    expect(import.meta.resolve('@anotherharness/ah-core', parent)).toBe(pathToFileURL(join(f.installed, 'index.js')).href)
-    expect(await importFrom('@anotherharness/ah-core', parent)).toMatchObject({ marker: 1 })
+    expect(resolveFrom('@squidharness/squid-core', parent)).toBe(pathToFileURL(join(f.installed, 'index.js')).href)
+    expect(import.meta.resolve('@squidharness/squid-core', parent)).toBe(pathToFileURL(join(f.installed, 'index.js')).href)
+    expect(await importFrom('@squidharness/squid-core', parent)).toMatchObject({ marker: 1 })
   })
 
   it('routes a scoped CommonJS package through its containing node_modules directory', async () => {
@@ -393,7 +393,7 @@ describe('runtime resolution', { concurrent: false }, () => {
     const profileDir = join(f.root, 'application-profile')
     file(join(profileDir, 'package.json'), JSON.stringify({ name: 'application-profile', private: true }))
     // The first ancestor node_modules above the profile directory is the interception layer.
-    pkg(join(f.root, 'node_modules', '@anotherharness/ah-core'), '@anotherharness/ah-core', 2)
+    pkg(join(f.root, 'node_modules', '@squidharness/squid-core'), '@squidharness/squid-core', 2)
     const profile = {
       ...f.profile,
       dir: profileDir,
@@ -407,39 +407,39 @@ describe('runtime resolution', { concurrent: false }, () => {
     const registration = installRuntimeInterception(resolution)
     registrations.push(registration)
     const require = createRequire(join(profileDir, 'entry.cjs'))
-    expect(require('@anotherharness/ah-core')).toEqual({ marker: 1 })
-    expect(require.resolve('@anotherharness/ah-core', { paths: [profileDir] }))
-      .toBe(join(f.root, 'node_modules', '@anotherharness/ah-core', 'index.cjs'))
+    expect(require('@squidharness/squid-core')).toEqual({ marker: 1 })
+    expect(require.resolve('@squidharness/squid-core', { paths: [profileDir] }))
+      .toBe(join(f.root, 'node_modules', '@squidharness/squid-core', 'index.cjs'))
     const parent = pathToFileURL(join(profileDir, 'entry.mjs')).href
-    expect(resolveFrom('@anotherharness/ah-core', parent)).toBe(pathToFileURL(join(f.installed, 'index.js')).href)
-    expect(await importFrom('@anotherharness/ah-core', parent)).toMatchObject({ marker: 1 })
-    expect(registration.packageDir('@anotherharness/ah-core', parent)).toBe(f.installed)
-    expect(createRequire(join(f.root, 'outside.cjs'))('@anotherharness/ah-core')).toEqual({ marker: 2 })
+    expect(resolveFrom('@squidharness/squid-core', parent)).toBe(pathToFileURL(join(f.installed, 'index.js')).href)
+    expect(await importFrom('@squidharness/squid-core', parent)).toMatchObject({ marker: 1 })
+    expect(registration.packageDir('@squidharness/squid-core', parent)).toBe(f.installed)
+    expect(createRequire(join(f.root, 'outside.cjs'))('@squidharness/squid-core')).toEqual({ marker: 2 })
   })
 
   it('does not reuse a default route for explicit CommonJS paths', async () => {
     const f = fixture()
     const alternative = join(f.root, 'alternative')
-    const alternativePackage = join(alternative, 'node_modules', '@anotherharness/ah-core')
-    pkg(alternativePackage, '@anotherharness/ah-core', 2)
+    const alternativePackage = join(alternative, 'node_modules', '@squidharness/squid-core')
+    pkg(alternativePackage, '@squidharness/squid-core', 2)
     const registration = installRuntimeInterception(await resolutionOf(f))
     registrations.push(registration)
     const require = createRequire(join(f.profile.dir, 'entry.cjs'))
-    expect(require.resolve('@anotherharness/ah-core')).toBe(join(f.installed, 'index.cjs'))
-    expect(require.resolve('@anotherharness/ah-core', { paths: [alternative] })).toBe(join(alternativePackage, 'index.cjs'))
-    expect(thrownError(() => require.resolve('@anotherharness/ah-core', { paths: [f.profile.dir] })))
+    expect(require.resolve('@squidharness/squid-core')).toBe(join(f.installed, 'index.cjs'))
+    expect(require.resolve('@squidharness/squid-core', { paths: [alternative] })).toBe(join(alternativePackage, 'index.cjs'))
+    expect(thrownError(() => require.resolve('@squidharness/squid-core', { paths: [f.profile.dir] })))
       .toMatchObject({ code: 'MODULE_NOT_FOUND' })
-    expect(thrownError(() => require.resolve('@anotherharness/ah-core', {
+    expect(thrownError(() => require.resolve('@squidharness/squid-core', {
       paths: [join(f.root, 'missing'), f.profile.dir],
     }))).toMatchObject({ code: 'MODULE_NOT_FOUND' })
     const relative = join(f.profile.dir, 'relative.cjs')
     file(relative, '')
     expect(require.resolve('./relative.cjs', { paths: [f.profile.dir] })).toBe(relative)
     const invalid = join(f.root, 'invalid')
-    file(join(invalid, 'node_modules', '@anotherharness/ah-core', 'package.json'), '{')
-    expect(() => { require.resolve('@anotherharness/ah-core', { paths: [invalid, f.profile.dir] }) })
+    file(join(invalid, 'node_modules', '@squidharness/squid-core', 'package.json'), '{')
+    expect(() => { require.resolve('@squidharness/squid-core', { paths: [invalid, f.profile.dir] }) })
       .toThrow(/Invalid package config/u)
-    expect(require.resolve('@anotherharness/ah-core')).toBe(join(f.installed, 'index.cjs'))
+    expect(require.resolve('@squidharness/squid-core')).toBe(join(f.installed, 'index.cjs'))
   })
 
   it('keeps earlier explicit CommonJS paths ahead of a profile-local failure', async () => {
@@ -449,33 +449,33 @@ describe('runtime resolution', { concurrent: false }, () => {
       profile: f.profile,
       home: f.root,
     })
-    const local = join(f.profile.dir, 'node_modules', '@anotherharness/ah-core')
+    const local = join(f.profile.dir, 'node_modules', '@squidharness/squid-core')
     file(join(local, 'package.json'), JSON.stringify({
-      name: '@anotherharness/ah-core', version: '2.0.0', exports: './missing.cjs',
+      name: '@squidharness/squid-core', version: '2.0.0', exports: './missing.cjs',
     }))
     const alternative = join(f.root, 'alternative')
-    const selected = join(alternative, 'node_modules', '@anotherharness/ah-core', 'index.cjs')
-    pkg(dirname(selected), '@anotherharness/ah-core', 3)
+    const selected = join(alternative, 'node_modules', '@squidharness/squid-core', 'index.cjs')
+    pkg(dirname(selected), '@squidharness/squid-core', 3)
     const require = createRequire(join(f.profile.dir, 'entry.cjs'))
     const paths = [alternative, f.profile.dir]
-    expect(require.resolve('@anotherharness/ah-core', { paths })).toBe(selected)
+    expect(require.resolve('@squidharness/squid-core', { paths })).toBe(selected)
 
     const registration = installRuntimeInterception(resolution)
     registrations.push(registration)
-    expect(require.resolve('@anotherharness/ah-core', { paths })).toBe(selected)
+    expect(require.resolve('@squidharness/squid-core', { paths })).toBe(selected)
   })
 
   it('preserves a missing legacy main error before an explicit profile path', async () => {
     const f = fixture()
     const invalid = join(f.root, 'invalid')
-    const selected = join(invalid, 'node_modules', '@anotherharness/ah-core')
-    file(join(selected, 'package.json'), JSON.stringify({ name: '@anotherharness/ah-core', main: './missing.cjs' }))
+    const selected = join(invalid, 'node_modules', '@squidharness/squid-core')
+    file(join(selected, 'package.json'), JSON.stringify({ name: '@squidharness/squid-core', main: './missing.cjs' }))
     const require = createRequire(join(f.profile.dir, 'entry.cjs'))
     const paths = [invalid, f.profile.dir]
-    const nativeError = thrownError(() => require.resolve('@anotherharness/ah-core', { paths }))
+    const nativeError = thrownError(() => require.resolve('@squidharness/squid-core', { paths }))
     const registration = installRuntimeInterception(await resolutionOf(f))
     registrations.push(registration)
-    const runtimeError = thrownError(() => require.resolve('@anotherharness/ah-core', { paths }))
+    const runtimeError = thrownError(() => require.resolve('@squidharness/squid-core', { paths }))
 
     expect(runtimeError).toMatchObject({
       code: nativeError.code,
@@ -509,18 +509,18 @@ describe('runtime resolution', { concurrent: false }, () => {
 
   it('preserves a missing legacy main error for explicit paths when a runtime entry is unavailable', async () => {
     const f = fixture()
-    const selected = join(f.root, 'node_modules', '@anotherharness/ah-core')
-    file(join(selected, 'package.json'), JSON.stringify({ name: '@anotherharness/ah-core', main: './missing.cjs' }))
+    const selected = join(f.root, 'node_modules', '@squidharness/squid-core')
+    file(join(selected, 'package.json'), JSON.stringify({ name: '@squidharness/squid-core', main: './missing.cjs' }))
     const alternative = join(f.root, 'alternative')
-    pkg(join(alternative, 'node_modules', '@anotherharness/ah-core'), '@anotherharness/ah-core', 2)
+    pkg(join(alternative, 'node_modules', '@squidharness/squid-core'), '@squidharness/squid-core', 2)
     const resolution = await resolutionOf(f)
     rmSync(f.installed, { recursive: true })
     const require = createRequire(join(f.profile.dir, 'entry.cjs'))
     const paths = [f.profile.dir, alternative]
-    const nativeError = thrownError(() => require.resolve('@anotherharness/ah-core', { paths }))
+    const nativeError = thrownError(() => require.resolve('@squidharness/squid-core', { paths }))
     const registration = installRuntimeInterception(resolution)
     registrations.push(registration)
-    const runtimeError = thrownError(() => require.resolve('@anotherharness/ah-core', { paths }))
+    const runtimeError = thrownError(() => require.resolve('@squidharness/squid-core', { paths }))
 
     expect(runtimeError).toMatchObject({
       code: nativeError.code,
@@ -533,12 +533,12 @@ describe('runtime resolution', { concurrent: false }, () => {
   it('keeps a profile-local package ahead of the resolution', async () => {
     const f = fixture()
     file(join(f.profile.dir, 'package.json'), JSON.stringify({
-      name: 'ah-profile-web',
+      name: 'squid-profile-web',
       private: true,
-      dependencies: { '@anotherharness/ah-core': '*', 'linked-local': '*' },
+      dependencies: { '@squidharness/squid-core': '*', 'linked-local': '*' },
     }))
-    const localResolution = join(f.profile.dir, 'node_modules', '@anotherharness/ah-core')
-    pkg(localResolution, '@anotherharness/ah-core', 2)
+    const localResolution = join(f.profile.dir, 'node_modules', '@squidharness/squid-core')
+    pkg(localResolution, '@squidharness/squid-core', 2)
     const linkedLocal = join(f.root, 'linked-local')
     pkg(linkedLocal, 'linked-local', 3)
     symlinkSync(
@@ -547,32 +547,32 @@ describe('runtime resolution', { concurrent: false }, () => {
       process.platform === 'win32' ? 'junction' : 'dir',
     )
     const resolution = await resolutionOf(f)
-    expect(resolution.localPackageNames).toEqual(['@anotherharness/ah-core', 'linked-local'])
+    expect(resolution.localPackageNames).toEqual(['@squidharness/squid-core', 'linked-local'])
     const registration = installRuntimeInterception(resolution)
     registrations.push(registration)
     const require = createRequire(join(f.profile.dir, 'entry.cjs'))
-    expect(require('@anotherharness/ah-core')).toEqual({ marker: 2 })
-    expect(require.resolve('@anotherharness/ah-core', { paths: [f.profile.dir] }))
+    expect(require('@squidharness/squid-core')).toEqual({ marker: 2 })
+    expect(require.resolve('@squidharness/squid-core', { paths: [f.profile.dir] }))
       .toBe(join(localResolution, 'index.cjs'))
     const parent = pathToFileURL(join(f.profile.dir, 'entry.mjs')).href
-    expect(resolveFrom('@anotherharness/ah-core', parent)).toBe(
-      pathToFileURL(join(f.profile.dir, 'node_modules', '@anotherharness/ah-core', 'index.js')).href,
+    expect(resolveFrom('@squidharness/squid-core', parent)).toBe(
+      pathToFileURL(join(f.profile.dir, 'node_modules', '@squidharness/squid-core', 'index.js')).href,
     )
   })
 
   it('preserves an npm alias package self-reference', async () => {
     const f = fixture()
     file(f.installAnchor, JSON.stringify({
-      name: '@anotherharness/ah',
+      name: '@squidharness/squid',
       version: '0.0.0',
       type: 'module',
       exports: { import: './index.js', require: './index.cjs' },
-      dependencies: { '@anotherharness/ah-core': '*', 'real-name': '*' },
+      dependencies: { '@squidharness/squid-core': '*', 'real-name': '*' },
     }))
     const installedRealName = join(dirname(f.installAnchor), 'node_modules', 'real-name')
     pkg(installedRealName, 'real-name', 7)
     file(join(f.profile.dir, 'package.json'), JSON.stringify({
-      name: 'ah-profile-web',
+      name: 'squid-profile-web',
       private: true,
       dependencies: { alias: 'npm:real-name' },
     }))
@@ -592,9 +592,9 @@ describe('runtime resolution', { concurrent: false }, () => {
     )
     const invalidScope = join(f.profile.dir, 'node_modules', 'invalid-scope')
     file(join(invalidScope, 'package.json'), '{')
-    expect(() => createRequire(join(invalidScope, 'inside.cjs')).resolve('@anotherharness/ah-core'))
+    expect(() => createRequire(join(invalidScope, 'inside.cjs')).resolve('@squidharness/squid-core'))
       .toThrow(/Invalid package config/u)
-    expect(() => resolveFrom('@anotherharness/ah-core', pathToFileURL(join(invalidScope, 'inside.mjs')).href))
+    expect(() => resolveFrom('@squidharness/squid-core', pathToFileURL(join(invalidScope, 'inside.mjs')).href))
       .toThrow(/Invalid package config/u)
 
     const registration = installRuntimeInterception(resolution)
@@ -604,18 +604,18 @@ describe('runtime resolution', { concurrent: false }, () => {
     expect(resolveFrom('real-name', pathToFileURL(join(alias, 'inside-runtime.mjs')).href)).toBe(
       pathToFileURL(join(alias, 'index.js')).href,
     )
-    expect(() => createRequire(join(invalidScope, 'inside.cjs')).resolve('@anotherharness/ah-core'))
+    expect(() => createRequire(join(invalidScope, 'inside.cjs')).resolve('@squidharness/squid-core'))
       .toThrow(/Invalid package config/u)
-    expect(() => resolveFrom('@anotherharness/ah-core', pathToFileURL(join(invalidScope, 'inside.mjs')).href))
+    expect(() => resolveFrom('@squidharness/squid-core', pathToFileURL(join(invalidScope, 'inside.mjs')).href))
       .toThrow(/Invalid package config/u)
   })
 
   it('keeps package imports aliases on the resolution route', async () => {
     const f = fixture()
     file(join(f.profile.dir, 'package.json'), JSON.stringify({
-      name: 'ah-profile-web',
+      name: 'squid-profile-web',
       private: true,
-      imports: { '#@anotherharness/ah-core': '@anotherharness/ah-core' },
+      imports: { '#@squidharness/squid-core': '@squidharness/squid-core' },
     }))
     const resolution = await createRuntimeResolution({
       installAnchor: f.installAnchor,
@@ -625,22 +625,22 @@ describe('runtime resolution', { concurrent: false }, () => {
     const nested = join(f.profile.dir, 'nested')
     const require = createRequire(join(nested, 'entry.cjs'))
     const nativeParent = pathToFileURL(join(nested, 'entry-native.mjs')).href
-    expect(() => require.resolve('#@anotherharness/ah-core')).toThrow(/Cannot find module/u)
-    expect(() => resolveFrom('#@anotherharness/ah-core', nativeParent)).toThrow(/Cannot find package/u)
+    expect(() => require.resolve('#@squidharness/squid-core')).toThrow(/Cannot find module/u)
+    expect(() => resolveFrom('#@squidharness/squid-core', nativeParent)).toThrow(/Cannot find package/u)
 
     const registration = installRuntimeInterception(resolution)
     registrations.push(registration)
     const runtimeParent = pathToFileURL(join(nested, 'entry-runtime.mjs')).href
-    expect(require.resolve('#@anotherharness/ah-core')).toBe(join(f.installed, 'index.cjs'))
-    expect(resolveFrom('#@anotherharness/ah-core', runtimeParent)).toBe(pathToFileURL(join(f.installed, 'index.js')).href)
+    expect(require.resolve('#@squidharness/squid-core')).toBe(join(f.installed, 'index.cjs'))
+    expect(resolveFrom('#@squidharness/squid-core', runtimeParent)).toBe(pathToFileURL(join(f.installed, 'index.js')).href)
   })
 
   it('imports package aliases through the resolution and reports the original importer', async () => {
     const f = fixture()
     file(join(f.profile.dir, 'package.json'), JSON.stringify({
-      name: 'ah-profile-web',
+      name: 'squid-profile-web',
       private: true,
-      imports: { '#library': '@anotherharness/ah-core', '#missing': '@anotherharness/ah-core/missing' },
+      imports: { '#library': '@squidharness/squid-core', '#missing': '@squidharness/squid-core/missing' },
     }))
     const registration = installRuntimeInterception(await resolutionOf(f))
     registrations.push(registration)
@@ -655,7 +655,7 @@ describe('runtime resolution', { concurrent: false }, () => {
   it('leaves relative package imports targets and their diagnostics to Node', async () => {
     const f = fixture()
     file(join(f.profile.dir, 'package.json'), JSON.stringify({
-      name: 'ah-profile-web',
+      name: 'squid-profile-web',
       private: true,
       imports: { '#missing-relative': './missing.cjs' },
     }))
@@ -678,7 +678,7 @@ describe('runtime resolution', { concurrent: false }, () => {
   it('keeps local and native-after-resolution package imports targets in native order', async () => {
     const f = fixture()
     file(join(f.profile.dir, 'package.json'), JSON.stringify({
-      name: 'ah-profile-web',
+      name: 'squid-profile-web',
       private: true,
       imports: { '#local': 'local-import', '#ancestor': 'ancestor-import' },
     }))
@@ -713,62 +713,62 @@ describe('runtime resolution', { concurrent: false }, () => {
   it('does not inherit package imports across node_modules', async () => {
     const f = fixture()
     file(join(f.profile.dir, 'package.json'), JSON.stringify({
-      name: 'ah-profile-web', private: true, imports: { '#@anotherharness/ah-core': '@anotherharness/ah-core' },
+      name: 'squid-profile-web', private: true, imports: { '#@squidharness/squid-core': '@squidharness/squid-core' },
     }))
     const nested = join(f.profile.dir, 'node_modules', 'manifestless', 'entry.cjs')
     file(nested, '')
     const require = createRequire(nested)
-    const nativeMessage = thrownMessage(() => require.resolve('#@anotherharness/ah-core'))
+    const nativeMessage = thrownMessage(() => require.resolve('#@squidharness/squid-core'))
     const registration = installRuntimeInterception(await resolutionOf(f))
     registrations.push(registration)
 
-    expect(thrownMessage(() => require.resolve('#@anotherharness/ah-core'))).toBe(nativeMessage)
+    expect(thrownMessage(() => require.resolve('#@squidharness/squid-core'))).toBe(nativeMessage)
   })
 
   it('falls through a missing local CommonJS subpath to the resolution', async () => {
     const f = fixture()
     file(join(f.profile.dir, 'package.json'), JSON.stringify({
-      name: 'ah-profile-web',
+      name: 'squid-profile-web',
       private: true,
-      dependencies: { '@anotherharness/ah-core': '*' },
+      dependencies: { '@squidharness/squid-core': '*' },
     }))
     file(join(f.installed, 'package.json'), JSON.stringify({
-      name: '@anotherharness/ah-core', version: '1.0.0', type: 'module', main: './index.cjs',
+      name: '@squidharness/squid-core', version: '1.0.0', type: 'module', main: './index.cjs',
     }))
     file(join(f.installed, 'only-install.cjs'), 'module.exports = { marker: 8 }\n')
     file(join(f.installed, 'legacy-install.cjs'), 'module.exports = { marker: 9 }\n')
-    const local = join(f.profile.dir, 'node_modules', '@anotherharness/ah-core')
+    const local = join(f.profile.dir, 'node_modules', '@squidharness/squid-core')
     file(join(local, 'package.json'), JSON.stringify({
-      name: '@anotherharness/ah-core', version: '2.0.0', type: 'module', main: './index.cjs',
+      name: '@squidharness/squid-core', version: '2.0.0', type: 'module', main: './index.cjs',
     }))
     file(join(local, 'index.cjs'), 'module.exports = { marker: 2 }\n')
     const resolution = await resolutionOf(f)
-    expect(resolution.localPackageNames).toEqual(['@anotherharness/ah-core'])
+    expect(resolution.localPackageNames).toEqual(['@squidharness/squid-core'])
     const registration = installRuntimeInterception(resolution)
     registrations.push(registration)
 
-    expect(createRequire(join(f.profile.dir, 'entry.cjs')).resolve('@anotherharness/ah-core/only-install.cjs'))
+    expect(createRequire(join(f.profile.dir, 'entry.cjs')).resolve('@squidharness/squid-core/only-install.cjs'))
       .toBe(join(f.installed, 'only-install.cjs'))
     rmSync(join(local, 'package.json'))
-    expect(createRequire(join(f.profile.dir, 'entry.cjs')).resolve('@anotherharness/ah-core/legacy-install.cjs'))
+    expect(createRequire(join(f.profile.dir, 'entry.cjs')).resolve('@squidharness/squid-core/legacy-install.cjs'))
       .toBe(join(f.installed, 'legacy-install.cjs'))
   })
 
   it('treats null exports as legacy CommonJS package resolution', async () => {
     const f = fixture()
     file(join(f.profile.dir, 'package.json'), JSON.stringify({
-      name: 'ah-profile-web',
+      name: 'squid-profile-web',
       private: true,
-      dependencies: { '@anotherharness/ah-core': '*' },
+      dependencies: { '@squidharness/squid-core': '*' },
     }))
     file(join(f.installed, 'package.json'), JSON.stringify({
-      name: '@anotherharness/ah-core', version: '1.0.0', type: 'module', exports: null,
+      name: '@squidharness/squid-core', version: '1.0.0', type: 'module', exports: null,
     }))
     const installedSubpath = join(f.installed, 'only-install.cjs')
     file(installedSubpath, 'module.exports = { marker: 8 }\n')
-    const local = join(f.profile.dir, 'node_modules', '@anotherharness/ah-core')
+    const local = join(f.profile.dir, 'node_modules', '@squidharness/squid-core')
     file(join(local, 'package.json'), JSON.stringify({
-      name: '@anotherharness/ah-core', version: '2.0.0', type: 'module', exports: null,
+      name: '@squidharness/squid-core', version: '2.0.0', type: 'module', exports: null,
     }))
     const resolution = await createRuntimeResolution({
       installAnchor: f.installAnchor,
@@ -776,17 +776,17 @@ describe('runtime resolution', { concurrent: false }, () => {
       home: f.root,
     })
     const require = createRequire(join(local, 'entry.cjs'))
-    expect(() => require.resolve('@anotherharness/ah-core/only-install.cjs')).toThrow(/Cannot find module/u)
+    expect(() => require.resolve('@squidharness/squid-core/only-install.cjs')).toThrow(/Cannot find module/u)
 
     const registration = installRuntimeInterception(resolution)
     registrations.push(registration)
-    expect(require.resolve('@anotherharness/ah-core/only-install.cjs')).toBe(installedSubpath)
+    expect(require.resolve('@squidharness/squid-core/only-install.cjs')).toBe(installedSubpath)
   })
 
   it('stops a local CommonJS probe before the resolution fallback position', async () => {
     const f = fixture()
     file(join(f.installed, 'package.json'), JSON.stringify({
-      name: '@anotherharness/ah-core', version: '1.0.0', type: 'module', main: './index.cjs',
+      name: '@squidharness/squid-core', version: '1.0.0', type: 'module', main: './index.cjs',
     }))
     const installedSubpath = join(f.installed, 'only-install.cjs')
     file(installedSubpath, 'module.exports = { marker: 8 }\n')
@@ -795,21 +795,21 @@ describe('runtime resolution', { concurrent: false }, () => {
       profile: f.profile,
       home: f.root,
     })
-    file(join(f.profile.dir, 'node_modules', '@anotherharness/ah-core', 'package.json'), JSON.stringify({
-      name: '@anotherharness/ah-core', version: '2.0.0', main: './index.cjs',
+    file(join(f.profile.dir, 'node_modules', '@squidharness/squid-core', 'package.json'), JSON.stringify({
+      name: '@squidharness/squid-core', version: '2.0.0', main: './index.cjs',
     }))
-    file(join(f.profile.dir, 'node_modules', '@anotherharness/ah-core', 'index.cjs'), 'module.exports = {}\n')
-    file(join(f.root, 'node_modules', '@anotherharness/ah-core', 'package.json'), JSON.stringify({
-      name: '@anotherharness/ah-core', version: '3.0.0', exports: './index.cjs',
+    file(join(f.profile.dir, 'node_modules', '@squidharness/squid-core', 'index.cjs'), 'module.exports = {}\n')
+    file(join(f.root, 'node_modules', '@squidharness/squid-core', 'package.json'), JSON.stringify({
+      name: '@squidharness/squid-core', version: '3.0.0', exports: './index.cjs',
     }))
-    file(join(f.root, 'node_modules', '@anotherharness/ah-core', 'index.cjs'), 'module.exports = {}\n')
+    file(join(f.root, 'node_modules', '@squidharness/squid-core', 'index.cjs'), 'module.exports = {}\n')
     const require = createRequire(join(f.profile.dir, 'entry.cjs'))
-    expect(thrownError(() => require.resolve('@anotherharness/ah-core/only-install.cjs')))
+    expect(thrownError(() => require.resolve('@squidharness/squid-core/only-install.cjs')))
       .toMatchObject({ code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' })
 
     const registration = installRuntimeInterception(resolution)
     registrations.push(registration)
-    expect(require.resolve('@anotherharness/ah-core/only-install.cjs')).toBe(installedSubpath)
+    expect(require.resolve('@squidharness/squid-core/only-install.cjs')).toBe(installedSubpath)
   })
 
   it('observes a profile-local package installed after an earlier miss', async () => {
@@ -866,59 +866,59 @@ describe('runtime resolution', { concurrent: false }, () => {
 
   it('keeps a legacy CommonJS package without a manifest ahead of the resolution', async () => {
     const f = fixture()
-    file(join(f.profile.dir, 'node_modules', '@anotherharness/ah-core', 'index.js'), 'module.exports = { marker: 2 }\n')
+    file(join(f.profile.dir, 'node_modules', '@squidharness/squid-core', 'index.js'), 'module.exports = { marker: 2 }\n')
     const registration = installRuntimeInterception(await resolutionOf(f))
     registrations.push(registration)
-    expect(createRequire(join(f.profile.dir, 'entry.cjs'))('@anotherharness/ah-core')).toEqual({ marker: 2 })
+    expect(createRequire(join(f.profile.dir, 'entry.cjs'))('@squidharness/squid-core')).toEqual({ marker: 2 })
   })
 
   it('keeps a manifestless local CommonJS subpath ahead of the resolution', async () => {
     const f = fixture()
-    const localSubpath = join(f.profile.dir, 'node_modules', '@anotherharness/ah-core', 'sub.cjs')
+    const localSubpath = join(f.profile.dir, 'node_modules', '@squidharness/squid-core', 'sub.cjs')
     file(localSubpath, 'module.exports = { marker: 2 }\n')
     const require = createRequire(join(f.profile.dir, 'entry.cjs'))
-    expect(require.resolve('@anotherharness/ah-core/sub.cjs')).toBe(localSubpath)
+    expect(require.resolve('@squidharness/squid-core/sub.cjs')).toBe(localSubpath)
 
     const registration = installRuntimeInterception(await resolutionOf(f))
     registrations.push(registration)
-    expect(require.resolve('@anotherharness/ah-core/sub.cjs')).toBe(localSubpath)
+    expect(require.resolve('@squidharness/squid-core/sub.cjs')).toBe(localSubpath)
   })
 
   it('keeps a local extensionless CommonJS package ahead of the resolution', async () => {
     const f = fixture()
-    const local = join(f.profile.dir, 'node_modules', '@anotherharness/ah-core')
+    const local = join(f.profile.dir, 'node_modules', '@squidharness/squid-core')
     file(local, 'module.exports = { marker: 2 }\n')
     const require = createRequire(join(f.profile.dir, 'entry.cjs'))
-    expect(require.resolve('@anotherharness/ah-core')).toBe(local)
+    expect(require.resolve('@squidharness/squid-core')).toBe(local)
 
     const registration = installRuntimeInterception(await resolutionOf(f))
     registrations.push(registration)
-    expect(require.resolve('@anotherharness/ah-core')).toBe(local)
+    expect(require.resolve('@squidharness/squid-core')).toBe(local)
   })
 
   it('keeps a local legacy main outside its package directory ahead of the resolution', async () => {
     const f = fixture()
-    const local = join(f.profile.dir, 'node_modules', '@anotherharness/ah-core')
-    const outside = join(f.profile.dir, 'node_modules', '@anotherharness', 'outside.cjs')
-    file(join(local, 'package.json'), JSON.stringify({ name: '@anotherharness/ah-core', main: '../outside.cjs' }))
+    const local = join(f.profile.dir, 'node_modules', '@squidharness/squid-core')
+    const outside = join(f.profile.dir, 'node_modules', '@squidharness', 'outside.cjs')
+    file(join(local, 'package.json'), JSON.stringify({ name: '@squidharness/squid-core', main: '../outside.cjs' }))
     file(outside, 'module.exports = { marker: 2 }\n')
     const require = createRequire(join(f.profile.dir, 'entry.cjs'))
-    expect(require.resolve('@anotherharness/ah-core')).toBe(outside)
+    expect(require.resolve('@squidharness/squid-core')).toBe(outside)
 
     const registration = installRuntimeInterception(await resolutionOf(f))
     registrations.push(registration)
-    expect(require.resolve('@anotherharness/ah-core')).toBe(outside)
+    expect(require.resolve('@squidharness/squid-core')).toBe(outside)
   })
 
   it('keeps a missing local legacy main error ahead of the resolution', async () => {
     const f = fixture()
-    const local = join(f.profile.dir, 'node_modules', '@anotherharness/ah-core')
-    file(join(local, 'package.json'), JSON.stringify({ name: '@anotherharness/ah-core', main: './missing.cjs' }))
+    const local = join(f.profile.dir, 'node_modules', '@squidharness/squid-core')
+    file(join(local, 'package.json'), JSON.stringify({ name: '@squidharness/squid-core', main: './missing.cjs' }))
     const require = createRequire(join(f.profile.dir, 'entry.cjs'))
-    const nativeError = thrownError(() => require.resolve('@anotherharness/ah-core'))
+    const nativeError = thrownError(() => require.resolve('@squidharness/squid-core'))
     const registration = installRuntimeInterception(await resolutionOf(f))
     registrations.push(registration)
-    const runtimeError = thrownError(() => require.resolve('@anotherharness/ah-core'))
+    const runtimeError = thrownError(() => require.resolve('@squidharness/squid-core'))
 
     expect(runtimeError).toMatchObject({
       code: nativeError.code,
@@ -930,23 +930,23 @@ describe('runtime resolution', { concurrent: false }, () => {
 
   it('keeps a profile-local CommonJS package file ahead of the resolution', async () => {
     const f = fixture()
-    file(join(f.profile.dir, 'node_modules', '@anotherharness/ah-core.js'), 'module.exports = { marker: 2 }\n')
+    file(join(f.profile.dir, 'node_modules', '@squidharness/squid-core.js'), 'module.exports = { marker: 2 }\n')
     const registration = installRuntimeInterception(await resolutionOf(f))
     registrations.push(registration)
-    expect(createRequire(join(f.profile.dir, 'entry.cjs'))('@anotherharness/ah-core')).toEqual({ marker: 2 })
-    expect(resolveFrom('@anotherharness/ah-core', pathToFileURL(join(f.profile.dir, 'entry.mjs')).href)).toBe(
+    expect(createRequire(join(f.profile.dir, 'entry.cjs'))('@squidharness/squid-core')).toEqual({ marker: 2 })
+    expect(resolveFrom('@squidharness/squid-core', pathToFileURL(join(f.profile.dir, 'entry.mjs')).href)).toBe(
       pathToFileURL(join(f.installed, 'index.js')).href,
     )
   })
 
   it('preserves the ESM and CommonJS behavior of an empty local package directory', async () => {
     const f = fixture()
-    mkdirSync(join(f.profile.dir, 'node_modules', '@anotherharness/ah-core'), { recursive: true })
+    mkdirSync(join(f.profile.dir, 'node_modules', '@squidharness/squid-core'), { recursive: true })
     const registration = installRuntimeInterception(await resolutionOf(f))
     registrations.push(registration)
-    expect(createRequire(join(f.profile.dir, 'entry.cjs'))('@anotherharness/ah-core')).toEqual({ marker: 1 })
+    expect(createRequire(join(f.profile.dir, 'entry.cjs'))('@squidharness/squid-core')).toEqual({ marker: 1 })
     expect(() => resolveFrom(
-      '@anotherharness/ah-core', pathToFileURL(join(f.profile.dir, 'entry.mjs')).href,
+      '@squidharness/squid-core', pathToFileURL(join(f.profile.dir, 'entry.mjs')).href,
     )).toThrow(/Cannot find/u)
   })
 
@@ -986,12 +986,12 @@ describe('runtime resolution', { concurrent: false }, () => {
 
   it('keeps the resolution ahead of packages above the shared fallback position', async () => {
     const f = fixture()
-    pkg(join(f.root, 'node_modules', '@anotherharness/ah-core'), '@anotherharness/ah-core', 2)
+    pkg(join(f.root, 'node_modules', '@squidharness/squid-core'), '@squidharness/squid-core', 2)
     const registration = installRuntimeInterception(await resolutionOf(f))
     registrations.push(registration)
     const require = createRequire(join(f.profile.dir, 'entry.cjs'))
-    expect(require('@anotherharness/ah-core')).toEqual({ marker: 1 })
-    expect(await importFrom('@anotherharness/ah-core', pathToFileURL(join(f.profile.dir, 'entry.mjs')).href))
+    expect(require('@squidharness/squid-core')).toEqual({ marker: 1 })
+    expect(await importFrom('@squidharness/squid-core', pathToFileURL(join(f.profile.dir, 'entry.mjs')).href))
       .toMatchObject({ marker: 1 })
   })
 
@@ -1004,14 +1004,14 @@ describe('runtime resolution', { concurrent: false }, () => {
       dir: profileDir,
       patchPath: join(profileDir, 'cordis.patch.yml'),
     }
-    file(join(profileDir, 'package.json'), JSON.stringify({ name: 'ah-profile-web', private: true }))
-    file(join(profileDir, 'node_modules', '@anotherharness/ah-core', 'package.json'), JSON.stringify({
-      name: '@anotherharness/ah-core', version: '2.0.0',
+    file(join(profileDir, 'package.json'), JSON.stringify({ name: 'squid-profile-web', private: true }))
+    file(join(profileDir, 'node_modules', '@squidharness/squid-core', 'package.json'), JSON.stringify({
+      name: '@squidharness/squid-core', version: '2.0.0',
     }))
     file(join(f.installed, 'package.json'), JSON.stringify({
-      name: '@anotherharness/ah-core', version: '1.0.0', type: 'module', main: './index.cjs',
+      name: '@squidharness/squid-core', version: '1.0.0', type: 'module', main: './index.cjs',
     }))
-    const ancestorSubpath = join(home, 'node_modules', '@anotherharness/ah-core', 'sub.cjs')
+    const ancestorSubpath = join(home, 'node_modules', '@squidharness/squid-core', 'sub.cjs')
     file(ancestorSubpath, 'module.exports = { marker: 3 }\n')
     const resolution = await createRuntimeResolution({
       installAnchor: f.installAnchor,
@@ -1019,27 +1019,27 @@ describe('runtime resolution', { concurrent: false }, () => {
       home,
     })
     const require = createRequire(join(profileDir, 'entry.cjs'))
-    expect(() => require.resolve('@anotherharness/ah-core')).toThrow(/Cannot find module/u)
-    expect(require.resolve('@anotherharness/ah-core/sub.cjs')).toBe(ancestorSubpath)
+    expect(() => require.resolve('@squidharness/squid-core')).toThrow(/Cannot find module/u)
+    expect(require.resolve('@squidharness/squid-core/sub.cjs')).toBe(ancestorSubpath)
 
     const registration = installRuntimeInterception(resolution)
     registrations.push(registration)
-    expect(require.resolve('@anotherharness/ah-core')).toBe(join(f.installed, 'index.cjs'))
-    expect(require.resolve('@anotherharness/ah-core/sub.cjs')).toBe(ancestorSubpath)
+    expect(require.resolve('@squidharness/squid-core')).toBe(join(f.installed, 'index.cjs'))
+    expect(require.resolve('@squidharness/squid-core/sub.cjs')).toBe(ancestorSubpath)
   })
 
   it('uses later explicit CommonJS paths when the profile has no matching package', async () => {
     const f = fixture()
     file(join(f.installed, 'package.json'), JSON.stringify({
-      name: '@anotherharness/ah-core', version: '1.0.0', type: 'module', main: './index.cjs',
+      name: '@squidharness/squid-core', version: '1.0.0', type: 'module', main: './index.cjs',
     }))
     const alternative = join(f.root, 'alternative')
-    const alternativeSubpath = join(alternative, 'node_modules', '@anotherharness/ah-core', 'sub.cjs')
+    const alternativeSubpath = join(alternative, 'node_modules', '@squidharness/squid-core', 'sub.cjs')
     file(alternativeSubpath, 'module.exports = { marker: 4 }\n')
     const registration = installRuntimeInterception(await resolutionOf(f))
     registrations.push(registration)
 
-    expect(createRequire(join(f.profile.dir, 'entry.cjs')).resolve('@anotherharness/ah-core/sub.cjs', {
+    expect(createRequire(join(f.profile.dir, 'entry.cjs')).resolve('@squidharness/squid-core/sub.cjs', {
       paths: [f.profile.dir, alternative],
     })).toBe(alternativeSubpath)
   })
@@ -1047,15 +1047,15 @@ describe('runtime resolution', { concurrent: false }, () => {
   it('occupies the interception layer package directory for a resolution hit and continues above it on a CommonJS subpath miss', async () => {
     const f = fixture()
     file(join(f.installed, 'package.json'), JSON.stringify({
-      name: '@anotherharness/ah-core', version: '1.0.0', main: './index.cjs',
+      name: '@squidharness/squid-core', version: '1.0.0', main: './index.cjs',
     }))
     // Ordinary profile lookup replaces the shared copy with the runtime entry; explicit paths still read the shared copy.
-    const shared = join(f.root, 'profiles', 'node_modules', '@anotherharness/ah-core')
-    file(join(shared, 'package.json'), JSON.stringify({ name: '@anotherharness/ah-core', version: '9.0.0' }))
+    const shared = join(f.root, 'profiles', 'node_modules', '@squidharness/squid-core')
+    file(join(shared, 'package.json'), JSON.stringify({ name: '@squidharness/squid-core', version: '9.0.0' }))
     file(join(shared, 'sub.cjs'), 'module.exports = { marker: 9 }\n')
     file(join(shared, 'sub.js'), 'module.exports = { marker: 9 }\n')
-    const home = join(f.root, 'node_modules', '@anotherharness/ah-core')
-    file(join(home, 'package.json'), JSON.stringify({ name: '@anotherharness/ah-core', version: '3.0.0' }))
+    const home = join(f.root, 'node_modules', '@squidharness/squid-core')
+    file(join(home, 'package.json'), JSON.stringify({ name: '@squidharness/squid-core', version: '3.0.0' }))
     file(join(home, 'sub.cjs'), 'module.exports = { marker: 3 }\n')
     // A name without an entry sees the physical directory at the same layer.
     pkg(join(f.root, 'profiles', 'node_modules', 'left-pad'), 'left-pad', 9)
@@ -1063,23 +1063,23 @@ describe('runtime resolution', { concurrent: false }, () => {
     const registration = installRuntimeInterception(await resolutionOf(f))
     registrations.push(registration)
     const require = createRequire(join(f.profile.dir, 'entry.cjs'))
-    expect(require.resolve('@anotherharness/ah-core')).toBe(join(f.installed, 'index.cjs'))
-    expect(require.resolve('@anotherharness/ah-core/sub.cjs')).toBe(join(home, 'sub.cjs'))
-    expect(require('@anotherharness/ah-core/sub.cjs')).toEqual({ marker: 3 })
-    expect(require.resolve('@anotherharness/ah-core/sub.cjs', { paths: [f.profile.dir] })).toBe(join(shared, 'sub.cjs'))
+    expect(require.resolve('@squidharness/squid-core')).toBe(join(f.installed, 'index.cjs'))
+    expect(require.resolve('@squidharness/squid-core/sub.cjs')).toBe(join(home, 'sub.cjs'))
+    expect(require('@squidharness/squid-core/sub.cjs')).toEqual({ marker: 3 })
+    expect(require.resolve('@squidharness/squid-core/sub.cjs', { paths: [f.profile.dir] })).toBe(join(shared, 'sub.cjs'))
     expect(require('left-pad')).toEqual({ marker: 9 })
     // ESM resolves the subpath inside the selected package and never consults another copy.
     const parent = pathToFileURL(join(f.profile.dir, 'entry.mjs')).href
-    expect(resolveFrom('@anotherharness/ah-core', parent)).toBe(pathToFileURL(join(f.installed, 'index.cjs')).href)
-    await expect(importFrom('@anotherharness/ah-core/sub.js', parent)).rejects.toMatchObject({ code: 'ERR_MODULE_NOT_FOUND' })
+    expect(resolveFrom('@squidharness/squid-core', parent)).toBe(pathToFileURL(join(f.installed, 'index.cjs')).href)
+    await expect(importFrom('@squidharness/squid-core/sub.js', parent)).rejects.toMatchObject({ code: 'ERR_MODULE_NOT_FOUND' })
     expect(await importFrom('left-pad', parent)).toMatchObject({ marker: 9 })
   })
 
-  it.each(['profile', 'plugin'] as const)('uses the installation AH package from a %s while a stale shared link remains', async (importer) => {
-    const name = '@anotherharness/ah-core'
+  it.each(['profile', 'plugin'] as const)('uses the installation SQUID package from a %s while a stale shared link remains', async (importer) => {
+    const name = '@squidharness/squid-core'
     const f = fixture(name)
     file(join(f.profile.dir, 'package.json'), JSON.stringify({
-      name: 'ah-profile-web', private: true, dependencies: { [name]: '*' },
+      name: 'squid-profile-web', private: true, dependencies: { [name]: '*' },
       imports: { '#library': name },
     }))
     const parentDir = importer === 'profile' ? f.profile.dir : join(f.profile.dir, 'node_modules', 'my-plugin')
@@ -1089,7 +1089,7 @@ describe('runtime resolution', { concurrent: false }, () => {
         name: 'my-plugin', type: 'module', dependencies: { [name]: '*' }, imports: { '#library': name },
       }))
     }
-    const target = join(f.root, 'old-ah', 'node_modules', name)
+    const target = join(f.root, 'old-squid', 'node_modules', name)
     pkg(target, name, 9)
     const shared = join(f.root, 'profiles', 'node_modules', name)
     mkdirSync(dirname(shared), { recursive: true })
@@ -1111,30 +1111,30 @@ describe('runtime resolution', { concurrent: false }, () => {
     expect(realpathSync(shared)).toBe(target)
   })
 
-  it('treats a profile symlink into .ah-module-fallback as an ordinary local package', async () => {
+  it('treats a profile symlink into .squid-module-fallback as an ordinary local package', async () => {
     const f = fixture()
     file(join(f.profile.dir, 'package.json'), JSON.stringify({
-      name: 'ah-profile-web', private: true, dependencies: { '@anotherharness/ah-core': '*' },
+      name: 'squid-profile-web', private: true, dependencies: { '@squidharness/squid-core': '*' },
     }))
-    const target = join(f.root, 'old-ah', 'node_modules', '@anotherharness', 'ah-core')
-    pkg(target, '@anotherharness/ah-core', 9)
-    const owned = join(f.profile.dir, '.ah-module-fallback', 'node_modules', '@anotherharness/ah-core')
-    const projected = join(f.profile.dir, 'node_modules', '@anotherharness/ah-core')
+    const target = join(f.root, 'old-squid', 'node_modules', '@squidharness', 'squid-core')
+    pkg(target, '@squidharness/squid-core', 9)
+    const owned = join(f.profile.dir, '.squid-module-fallback', 'node_modules', '@squidharness/squid-core')
+    const projected = join(f.profile.dir, 'node_modules', '@squidharness/squid-core')
     mkdirSync(dirname(owned), { recursive: true })
     mkdirSync(dirname(projected), { recursive: true })
     symlinkSync(target, owned, process.platform === 'win32' ? 'junction' : 'dir')
     symlinkSync(owned, projected, process.platform === 'win32' ? 'junction' : 'dir')
     const resolution = await resolutionOf(f)
-    expect(resolution.localPackageNames).toEqual(['@anotherharness/ah-core'])
+    expect(resolution.localPackageNames).toEqual(['@squidharness/squid-core'])
     const registration = installRuntimeInterception(resolution)
     registrations.push(registration)
     const require = createRequire(join(f.profile.dir, 'entry.cjs'))
     const parent = pathToFileURL(join(f.profile.dir, 'entry.mjs')).href
-    expect(require('@anotherharness/ah-core')).toEqual({ marker: 9 })
-    expect(require.resolve('@anotherharness/ah-core')).toBe(join(target, 'index.cjs'))
-    expect(resolveFrom('@anotherharness/ah-core', parent)).toBe(pathToFileURL(join(target, 'index.js')).href)
-    expect(await importFrom('@anotherharness/ah-core', parent)).toMatchObject({ marker: 9 })
-    expect(registration.packageDir('@anotherharness/ah-core', parent)).toBe(projected)
+    expect(require('@squidharness/squid-core')).toEqual({ marker: 9 })
+    expect(require.resolve('@squidharness/squid-core')).toBe(join(target, 'index.cjs'))
+    expect(resolveFrom('@squidharness/squid-core', parent)).toBe(pathToFileURL(join(target, 'index.js')).href)
+    expect(await importFrom('@squidharness/squid-core', parent)).toMatchObject({ marker: 9 })
+    expect(registration.packageDir('@squidharness/squid-core', parent)).toBe(projected)
     expect(realpathSync(projected)).toBe(target)
   })
 
@@ -1150,7 +1150,7 @@ describe('runtime resolution', { concurrent: false }, () => {
     const middleDir = join(selected, 'node_modules', middle)
     const leafDir = join(middleDir, 'node_modules', leaf)
     file(join(f.profile.dir, 'package.json'), JSON.stringify({
-      name: 'ah-profile-web', private: true, dependencies: { [plugin]: '*' },
+      name: 'squid-profile-web', private: true, dependencies: { [plugin]: '*' },
     }))
     pkg(pluginDir, plugin, 1, { [dependency]: '*' })
     pkg(selected, dependency, 2, { [middle]: '*' })
@@ -1201,25 +1201,25 @@ describe('runtime resolution', { concurrent: false }, () => {
     const plugin = 'shared-plugin'
     for (const [bundle, marker] of [['bundle-a', 1], ['bundle-b', 2]] as const) {
       file(join(modules, bundle, 'package.json'), JSON.stringify({
-        name: bundle, version: '1.0.0', dependencies: { [plugin]: '*' }, ah: { bundle: { patch: './cordis.patch.yml' } },
+        name: bundle, version: '1.0.0', dependencies: { [plugin]: '*' }, squid: { bundle: { patch: './cordis.patch.yml' } },
       }))
       file(join(modules, bundle, 'cordis.patch.yml'), '[]\n')
       pkg(join(modules, bundle, 'node_modules', plugin), plugin, marker)
     }
     // A link-backend launch projected bundle-a's plugin while bundle-a was selected.
-    const owned = join(profileDir, '.ah-module-fallback', 'node_modules', plugin)
+    const owned = join(profileDir, '.squid-module-fallback', 'node_modules', plugin)
     mkdirSync(dirname(owned), { recursive: true })
     symlinkSync(join(modules, 'bundle-a', 'node_modules', plugin), owned, process.platform === 'win32' ? 'junction' : 'dir')
     symlinkSync(owned, join(modules, plugin), process.platform === 'win32' ? 'junction' : 'dir')
     file(join(profileDir, 'package.json'), JSON.stringify({
-      name: 'ah-profile-web', private: true,
+      name: 'squid-profile-web', private: true,
       dependencies: { 'bundle-a': '*', 'bundle-b': '*' },
-      ah: { profile: { bundles: ['bundle-b'] } },
+      squid: { profile: { bundles: ['bundle-b'] } },
     }))
 
-    const profile = loadProfile('ah', 'web', f.installAnchor, f.root)
+    const profile = loadProfile('squid', 'web', f.installAnchor, f.root)
     expect(profile.layers.map(layer => layer.packageName)).toEqual(['bundle-b'])
-    expect(existsSync(join(profileDir, '.ah-module-fallback'))).toBe(false)
+    expect(existsSync(join(profileDir, '.squid-module-fallback'))).toBe(false)
     expect(existsSync(join(modules, plugin))).toBe(false)
     const resolution = await createRuntimeResolution({ installAnchor: f.installAnchor, profile, home: f.root })
     expect(resolution.entries.find(entry => entry.name === plugin)).toMatchObject({
@@ -1240,8 +1240,8 @@ describe('runtime resolution', { concurrent: false }, () => {
       packageName: 'my-bundle', packageDir: bundle,
       patchPaths: [join(bundle, 'cordis.patch.yml')], patches: [],
     })
-    const target = join(f.root, 'old-ah', 'node_modules', 'bridge')
-    const owned = join(f.profile.dir, '.ah-module-fallback', 'node_modules', 'bridge')
+    const target = join(f.root, 'old-squid', 'node_modules', 'bridge')
+    const owned = join(f.profile.dir, '.squid-module-fallback', 'node_modules', 'bridge')
     const projected = join(f.profile.dir, 'node_modules', 'bridge')
     pkg(target, 'bridge', 9)
     mkdirSync(dirname(owned), { recursive: true })
@@ -1257,7 +1257,7 @@ describe('runtime resolution', { concurrent: false }, () => {
 
   it.each(lookupMatrix())('$title', async (matrixCase) => {
     const { importer, kind, layers, form } = matrixCase
-    const name = { installation: '@anotherharness/ah-core', bundle: 'bridge', unlisted: 'left-pad' }[kind]
+    const name = { installation: '@squidharness/squid-core', bundle: 'bridge', unlisted: 'left-pad' }[kind]
     const f = fixture()
     const pluginDir = join(f.profile.dir, 'node_modules', 'my-plugin')
     pkg(pluginDir, 'my-plugin', 0)
@@ -1270,7 +1270,7 @@ describe('runtime resolution', { concurrent: false }, () => {
       patchPaths: [join(bundleDir, 'cordis.patch.yml')], patches: [],
     })
     file(join(f.profile.dir, 'package.json'), JSON.stringify({
-      name: 'ah-profile-web', private: true, dependencies: { 'my-plugin': '*', 'my-bundle': '*' },
+      name: 'squid-profile-web', private: true, dependencies: { 'my-plugin': '*', 'my-bundle': '*' },
     }))
     const logical: Record<LookupLayer, string> = {
       private: join(pluginDir, 'node_modules', name),
@@ -1326,7 +1326,7 @@ describe('runtime resolution', { concurrent: false }, () => {
   })
 
   it('uses shared packages in the canonicalized profiles tree before its ancestors', async () => {
-    const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'ah-profile-resolution-symlink-')))
+    const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'squid-profile-resolution-symlink-')))
     roots.push(root)
     const carrier = join(root, 'carrier')
     const profilesDir = join(root, 'home', 'profiles')
@@ -1438,14 +1438,14 @@ describe('runtime resolution', { concurrent: false }, () => {
     parent.paths = internal.Module._nodeModulePaths(f.profile.dir)
     const originalChildren = [...parent.children]
 
-    expect(internal.Module._resolveFilename('@anotherharness/ah-core', parent, false)).toBe(join(f.installed, 'index.cjs'))
+    expect(internal.Module._resolveFilename('@squidharness/squid-core', parent, false)).toBe(join(f.installed, 'index.cjs'))
     expect(parent.children).toEqual(originalChildren)
   })
 
   it('reports routed CommonJS failures with the native require stack', async () => {
     const f = fixture()
     file(join(f.installed, 'package.json'), JSON.stringify({
-      name: '@anotherharness/ah-core', version: '1.0.0', type: 'module', main: './index.cjs',
+      name: '@squidharness/squid-core', version: '1.0.0', type: 'module', main: './index.cjs',
     }))
     const resolution = await createRuntimeResolution({
       installAnchor: f.installAnchor,
@@ -1453,11 +1453,11 @@ describe('runtime resolution', { concurrent: false }, () => {
       home: f.root,
     })
     const nativeRequire = createRequire(join(f.profile.dir, 'entry-native.cjs'))
-    const nativeError = thrownError(() => nativeRequire.resolve('@anotherharness/ah-core/missing.cjs'))
+    const nativeError = thrownError(() => nativeRequire.resolve('@squidharness/squid-core/missing.cjs'))
     const registration = installRuntimeInterception(resolution)
     registrations.push(registration)
     const runtimeRequire = createRequire(join(f.profile.dir, 'entry-runtime.cjs'))
-    const runtimeError = thrownError(() => runtimeRequire.resolve('@anotherharness/ah-core/missing.cjs'))
+    const runtimeError = thrownError(() => runtimeRequire.resolve('@squidharness/squid-core/missing.cjs'))
 
     expect(runtimeError.requireStack).toEqual([
       join(f.profile.dir, 'entry-runtime.cjs'),
@@ -1479,7 +1479,7 @@ describe('runtime resolution', { concurrent: false }, () => {
     registrations.push(registration)
 
     expect(thrownMessage(() => resolveFrom('unavailable-lib', parent))).toBe(nativeMessage)
-    expect(thrownMessage(() => resolveFrom('@anotherharness/ah-core/private', parent)))
+    expect(thrownMessage(() => resolveFrom('@squidharness/squid-core/private', parent)))
       .toContain(` imported from ${fileURLToPath(parent)}`)
   })
 
@@ -1494,11 +1494,11 @@ describe('runtime resolution', { concurrent: false }, () => {
       const missing = thrownError(() => resolveFrom('unavailable-lib', parent))
       expect(missing).toMatchObject({ code: 'ERR_MODULE_NOT_FOUND', message: nativeMessage })
       expect(missing.stack).toContain(nativeMessage)
-      const unexported = thrownError(() => resolveFrom('@anotherharness/ah-core/private', parent))
+      const unexported = thrownError(() => resolveFrom('@squidharness/squid-core/private', parent))
       expect(unexported.code).toBe('ERR_PACKAGE_PATH_NOT_EXPORTED')
       expect(unexported.message).toContain(` imported from ${fileURLToPath(parent)}`)
       expect(unexported.stack).toContain(unexported.message)
-      const imported = importFrom('@anotherharness/ah-core/private', parent)
+      const imported = importFrom('@squidharness/squid-core/private', parent)
       await expect(imported).rejects.toMatchObject({ code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' })
       await expect(imported).rejects.toThrow(` imported from ${fileURLToPath(parent)}`)
     } finally {
@@ -1515,12 +1515,12 @@ describe('runtime resolution', { concurrent: false }, () => {
     })
     file(join(f.installed, 'package.json'), '{')
     const parent = pathToFileURL(join(f.profile.dir, 'entry.mjs')).href
-    expect(() => resolveFrom('@anotherharness/ah-core', pathToFileURL(f.installAnchor).href))
+    expect(() => resolveFrom('@squidharness/squid-core', pathToFileURL(f.installAnchor).href))
       .toThrow(/Invalid package config/u)
     const registration = installRuntimeInterception(resolution)
     registrations.push(registration)
 
-    expect(() => resolveFrom('@anotherharness/ah-core', parent)).toThrow(/Invalid package config/u)
+    expect(() => resolveFrom('@squidharness/squid-core', parent)).toThrow(/Invalid package config/u)
   })
 
   it('does not fall back after Node selects a broken profile-local package', async () => {
@@ -1541,28 +1541,28 @@ describe('runtime resolution', { concurrent: false }, () => {
   it('does not fall back after the resolution selects a missing exports target', async () => {
     const f = fixture()
     file(join(f.installed, 'package.json'), JSON.stringify({
-      name: '@anotherharness/ah-core', version: '1.0.0', type: 'module', exports: './missing.cjs',
+      name: '@squidharness/squid-core', version: '1.0.0', type: 'module', exports: './missing.cjs',
     }))
-    pkg(join(f.root, 'node_modules', '@anotherharness/ah-core'), '@anotherharness/ah-core', 2)
+    pkg(join(f.root, 'node_modules', '@squidharness/squid-core'), '@squidharness/squid-core', 2)
     const registration = installRuntimeInterception(await resolutionOf(f))
     registrations.push(registration)
 
-    expect(() => createRequire(join(f.profile.dir, 'entry.cjs')).resolve('@anotherharness/ah-core'))
+    expect(() => createRequire(join(f.profile.dir, 'entry.cjs')).resolve('@squidharness/squid-core'))
       .toThrow(/Cannot find module/u)
   })
 
   it('does not fall back after the resolution selects a missing legacy main', async () => {
     const f = fixture()
     file(join(f.installed, 'package.json'), JSON.stringify({
-      name: '@anotherharness/ah-core', version: '1.0.0', type: 'module', main: './missing.cjs',
+      name: '@squidharness/squid-core', version: '1.0.0', type: 'module', main: './missing.cjs',
     }))
     unlinkSync(join(f.installed, 'index.cjs'))
     unlinkSync(join(f.installed, 'index.js'))
-    pkg(join(f.root, 'node_modules', '@anotherharness/ah-core'), '@anotherharness/ah-core', 2)
+    pkg(join(f.root, 'node_modules', '@squidharness/squid-core'), '@squidharness/squid-core', 2)
     const registration = installRuntimeInterception(await resolutionOf(f))
     registrations.push(registration)
 
-    expect(() => createRequire(join(f.profile.dir, 'entry.cjs')).resolve('@anotherharness/ah-core'))
+    expect(() => createRequire(join(f.profile.dir, 'entry.cjs')).resolve('@squidharness/squid-core'))
       .toThrow(/valid "main" entry/u)
   })
 
@@ -1591,21 +1591,21 @@ describe('runtime resolution', { concurrent: false }, () => {
   it('rejects changing an existing package mapping without publishing it', async () => {
     const f = fixture()
     const second = join(f.root, 'second')
-    pkg(second, '@anotherharness/ah-core', 2)
+    pkg(second, '@squidharness/squid-core', 2)
     const first = await resolutionOf(f)
     const registration = installRuntimeInterception(first)
     registrations.push(registration)
-    const alias = join(f.root, 'ah-core-alias')
+    const alias = join(f.root, 'squid-core-alias')
     symlinkSync(f.installed, alias, process.platform === 'win32' ? 'junction' : 'dir')
     registration.replace({
       ...first,
-      entries: first.entries.map(entry => entry.name === '@anotherharness/ah-core'
+      entries: first.entries.map(entry => entry.name === '@squidharness/squid-core'
         ? { ...entry, packageDir: alias }
         : entry),
     })
     const changed = {
       ...first,
-      entries: first.entries.map(entry => entry.name === '@anotherharness/ah-core'
+      entries: first.entries.map(entry => entry.name === '@squidharness/squid-core'
         ? { ...entry, packageDir: second, version: '2.0.0', declarer: join(second, 'package.json') }
         : entry),
     }
@@ -1613,7 +1613,7 @@ describe('runtime resolution', { concurrent: false }, () => {
     expect(() => {
       registration.replace({
         ...first,
-        entries: first.entries.map(entry => entry.name === '@anotherharness/ah-core'
+        entries: first.entries.map(entry => entry.name === '@squidharness/squid-core'
           ? { ...entry, version: '9.0.0' }
           : entry),
       })
@@ -1621,16 +1621,16 @@ describe('runtime resolution', { concurrent: false }, () => {
     expect(() => {
       registration.replace({
         ...first,
-        entries: first.entries.map(entry => entry.name === '@anotherharness/ah-core'
+        entries: first.entries.map(entry => entry.name === '@squidharness/squid-core'
           ? { ...entry, declarer: join(f.root, 'another-bundle', 'package.json') }
           : entry),
       })
     }).toThrow(/requires a process restart/u)
     expect(() => {
-      registration.replace({ ...first, localPackageNames: ['@anotherharness/ah-core'] })
+      registration.replace({ ...first, localPackageNames: ['@squidharness/squid-core'] })
     }).toThrow(/requires a process restart/u)
     expect(() => {
-      registration.replace({ ...first, entries: first.entries.filter(entry => entry.name !== '@anotherharness/ah-core') })
+      registration.replace({ ...first, entries: first.entries.filter(entry => entry.name !== '@squidharness/squid-core') })
     }).toThrow(/requires a process restart/u)
     expect(() => {
       registration.replace({ ...first, profilesDir: join(f.root, 'other-profiles') })
@@ -1646,7 +1646,7 @@ describe('runtime resolution', { concurrent: false }, () => {
       registration.replace({ ...withLocal, linkedRoots: [{ ...linked, realPath: join(f.root, 'work', 'b') }] })
     }).toThrow(/relinking "linked-plugin" requires a process restart/u)
     expect(registration.packageDir(
-      '@anotherharness/ah-core', pathToFileURL(join(f.profile.dir, 'entry.mjs')).href,
+      '@squidharness/squid-core', pathToFileURL(join(f.profile.dir, 'entry.mjs')).href,
     )).toBe(f.installed)
   })
 
@@ -1768,7 +1768,7 @@ describe('runtime resolution', { concurrent: false }, () => {
     expect(registration.packageDir('#internal', profileParent)).toBeUndefined()
     expect(registration.packageDir('@scope', profileParent)).toBeUndefined()
     expect(registration.packageDir('node:fs', profileParent)).toBeUndefined()
-    expect(registration.packageDir('@anotherharness/ah-core/private', profileParent)).toBe(f.installed)
+    expect(registration.packageDir('@squidharness/squid-core/private', profileParent)).toBe(f.installed)
     expect(registration.packageDir('outside-lib', outsideParent)).toBe(outsidePackage)
     expect(registration.packageDir('outside-lib', outsideParent)).toBe(outsidePackage)
     expect(registration.packageDir('@scope/outside', outsideParent)).toBe(scopedPackage)
@@ -1791,14 +1791,14 @@ describe('runtime resolution', { concurrent: false }, () => {
       home: f.root,
     })).rejects.toThrow()
     expect(registration.packageDir(
-      '@anotherharness/ah-core', pathToFileURL(join(f.profile.dir, 'entry.mjs')).href,
+      '@squidharness/squid-core', pathToFileURL(join(f.profile.dir, 'entry.mjs')).href,
     )).toBe(f.installed)
   })
 
   it('publishes and restores the resolution inherited by owned Workers', async () => {
     const f = fixture()
     const resolution = await resolutionOf(f)
-    const key = '@anotherharness/ah-app-boot/profile-resolution'
+    const key = '@squidharness/squid-app-boot/profile-resolution'
     const previous = getEnvironmentData(key)
     const dispose = registerWorkerResolution(resolution)
     try {
@@ -1958,7 +1958,7 @@ describe('runtime resolution', { concurrent: false }, () => {
   )
 
   /** A plugin repository linked into the profile, with the manifest a plugin developer keeps for type checking. */
-  function linkedPluginFixture(peerDependencies: Record<string, string> | undefined = { '@anotherharness/ah-core': '*' }): {
+  function linkedPluginFixture(peerDependencies: Record<string, string> | undefined = { '@squidharness/squid-core': '*' }): {
     f: ReturnType<typeof fixture>
     linkedRoot: string
     helper: string
@@ -1966,8 +1966,8 @@ describe('runtime resolution', { concurrent: false }, () => {
   } {
     const f = fixture()
     const installDir = dirname(f.installAnchor)
-    pkg(installDir, '@anotherharness/ah', 0, { '@anotherharness/ah-core': '*', '@anotherharness/ah-util': '*' })
-    pkg(join(installDir, 'node_modules', '@anotherharness', 'ah-util'), '@anotherharness/ah-util', 2)
+    pkg(installDir, '@squidharness/squid', 0, { '@squidharness/squid-core': '*', '@squidharness/squid-util': '*' })
+    pkg(join(installDir, 'node_modules', '@squidharness', 'squid-util'), '@squidharness/squid-util', 2)
     const linkedRoot = join(f.root, 'work', 'my-plugin')
     const writeManifest = (peers: Record<string, string> | undefined): void => {
       file(join(linkedRoot, 'package.json'), JSON.stringify({
@@ -1975,24 +1975,24 @@ describe('runtime resolution', { concurrent: false }, () => {
         version: '30.0.0',
         type: 'module',
         exports: { import: './index.js', require: './index.cjs' },
-        imports: { '#core': '@anotherharness/ah-core' },
-        dependencies: { 'zod': '*', '@anotherharness/ah-util': '*', 'helper': '*' },
+        imports: { '#core': '@squidharness/squid-core' },
+        dependencies: { 'zod': '*', '@squidharness/squid-util': '*', 'helper': '*' },
         ...(peers === undefined ? {} : { peerDependencies: peers }),
-        devDependencies: { '@anotherharness/ah-core': '*' },
+        devDependencies: { '@squidharness/squid-core': '*' },
       }))
     }
     writeManifest(peerDependencies)
     file(join(linkedRoot, 'index.js'), 'export const marker = 30\n')
     file(join(linkedRoot, 'index.cjs'), 'module.exports = { marker: 30 }\n')
-    // The devDependency copy a type checker needs, the plugin's own third-party version, and a ah package
+    // The devDependency copy a type checker needs, the plugin's own third-party version, and a squid package
     // declared as a plain dependency.
-    pkg(join(linkedRoot, 'node_modules', '@anotherharness', 'ah-core'), '@anotherharness/ah-core', 21)
+    pkg(join(linkedRoot, 'node_modules', '@squidharness', 'squid-core'), '@squidharness/squid-core', 21)
     pkg(join(linkedRoot, 'node_modules', 'zod'), 'zod', 22)
-    pkg(join(linkedRoot, 'node_modules', '@anotherharness', 'ah-util'), '@anotherharness/ah-util', 23)
+    pkg(join(linkedRoot, 'node_modules', '@squidharness', 'squid-util'), '@squidharness/squid-util', 23)
     pkg(join(f.root, 'work', 'node_modules', 'left-pad'), 'left-pad', 24)
     // A transitive dependency in pnpm's isolated layout, with a sibling of its own.
     const helper = join(linkedRoot, 'node_modules', '.pnpm', 'helper@1.0.0', 'node_modules', 'helper')
-    pkg(helper, 'helper', 25, { sibling: '*' }, { '@anotherharness/ah-core': '*' })
+    pkg(helper, 'helper', 25, { sibling: '*' }, { '@squidharness/squid-core': '*' })
     pkg(join(dirname(helper), 'sibling'), 'sibling', 26)
     const linkType = process.platform === 'win32' ? 'junction' : 'dir'
     symlinkSync(helper, join(linkedRoot, 'node_modules', 'helper'), linkType)
@@ -2000,18 +2000,18 @@ describe('runtime resolution', { concurrent: false }, () => {
     mkdirSync(modules, { recursive: true })
     symlinkSync(linkedRoot, join(modules, 'my-plugin'), linkType)
     file(join(f.profile.dir, 'package.json'), JSON.stringify({
-      name: 'ah-profile-web', private: true, dependencies: { 'my-plugin': '*' },
+      name: 'squid-profile-web', private: true, dependencies: { 'my-plugin': '*' },
     }))
     return { f, linkedRoot, helper, writeManifest }
   }
 
   describe('linked root generations', () => {
-    const peer = '@anotherharness/ah-core'
+    const peer = '@squidharness/squid-core'
 
     function unsavedFixture(): ReturnType<typeof linkedPluginFixture> {
       const result = linkedPluginFixture()
       file(join(result.f.profile.dir, 'package.json'), JSON.stringify({
-        name: 'ah-profile-web', private: true, dependencies: {},
+        name: 'squid-profile-web', private: true, dependencies: {},
       }))
       return result
     }
@@ -2314,8 +2314,8 @@ describe('runtime resolution', { concurrent: false }, () => {
       const { f, linkedRoot } = linkedPluginFixture()
       const intermediate = join(linkedRoot, directory)
       const queries = [
-        ['@anotherharness/ah-core', 41],
-        ['@anotherharness/ah-util', 42],
+        ['@squidharness/squid-core', 41],
+        ['@squidharness/squid-util', 42],
         ['left-pad', 43],
       ] as const
       for (const [name, marker] of queries) pkg(join(intermediate, 'node_modules', name), name, marker)
@@ -2365,7 +2365,7 @@ describe('runtime resolution', { concurrent: false }, () => {
         selected: join(installDir, 'node_modules', 'outer-peer'), marker: 3,
       },
     ]
-    pkg(installDir, '@anotherharness/ah', 0, Object.fromEntries(queries.map(({ name }) => [name, '*'])))
+    pkg(installDir, '@squidharness/squid', 0, Object.fromEntries(queries.map(({ name }) => [name, '*'])))
     for (const [index, query] of queries.entries()) {
       pkg(join(installDir, 'node_modules', query.name), query.name, index + 1)
       pkg(query.nativeDir, query.name, query.nativeMarker)
@@ -2410,10 +2410,10 @@ describe('runtime resolution', { concurrent: false }, () => {
 
   it.each(['host', 'dependency', 'workspace-logical', 'workspace-real'] as const)(
     'keeps %s importers native inside a wide linked root', async (importer) => {
-      const name = '@anotherharness/ah-core'
+      const name = '@squidharness/squid-core'
       const f = fixture(name)
       const installDir = dirname(f.installAnchor)
-      pkg(installDir, '@anotherharness/ah', 0, {
+      pkg(installDir, '@squidharness/squid', 0, {
         [name]: '*', 'host-consumer': '*', 'workspace-consumer': '*',
       })
       const hostSource = join(installDir, 'src')
@@ -2501,13 +2501,13 @@ describe('runtime resolution', { concurrent: false }, () => {
       expect(registration.packageDir(name, from.parent), name).toBe(dir)
     }
     // The peer comes from the running installation; its devDependency copy is never read.
-    await expectResolution('@anotherharness/ah-core', f.installed, 1)
+    await expectResolution('@squidharness/squid-core', f.installed, 1)
     // A cache-busting query on the importer, as hot module replacement re-imports it, changes nothing.
-    expect(resolveFrom('@anotherharness/ah-core', `${parent}?t=1`)).toBe(pathToFileURL(join(f.installed, 'index.js')).href)
+    expect(resolveFrom('@squidharness/squid-core', `${parent}?t=1`)).toBe(pathToFileURL(join(f.installed, 'index.js')).href)
     expect(resolveFrom('zod', `${parent}?t=1`)).toBe(pathToFileURL(join(linkedRoot, 'node_modules', 'zod', 'index.js')).href)
-    // Plain dependencies keep the plugin's own copies, including a ah package declared as one.
+    // Plain dependencies keep the plugin's own copies, including a squid package declared as one.
     await expectResolution('zod', join(linkedRoot, 'node_modules', 'zod'), 22)
-    await expectResolution('@anotherharness/ah-util', join(linkedRoot, 'node_modules', '@anotherharness', 'ah-util'), 23)
+    await expectResolution('@squidharness/squid-util', join(linkedRoot, 'node_modules', '@squidharness', 'squid-util'), 23)
     // An undeclared name without an entry follows the real ancestor chain.
     await expectResolution('left-pad', join(f.root, 'work', 'node_modules', 'left-pad'), 24)
     // Package imports and self-references keep their Node semantics inside the linked package.
@@ -2518,7 +2518,7 @@ describe('runtime resolution', { concurrent: false }, () => {
     // A transitive dependency sees its own local layer first and the linked package's peers at the layer above.
     const helperImporter = { require: createRequire(join(helper, 'entry.cjs')), parent: pathToFileURL(join(helper, 'entry.mjs')).href }
     await expectResolution('sibling', join(dirname(helper), 'sibling'), 26, helperImporter)
-    await expectResolution('@anotherharness/ah-core', f.installed, 1, helperImporter)
+    await expectResolution('@squidharness/squid-core', f.installed, 1, helperImporter)
     // The profile still reaches the linked plugin through Node's own symlink handling.
     const profileRequire = createRequire(join(f.profile.dir, 'entry.cjs'))
     expect(profileRequire.resolve('my-plugin')).toBe(join(linkedRoot, 'index.cjs'))
@@ -2528,23 +2528,23 @@ describe('runtime resolution', { concurrent: false }, () => {
 
   it('continues above a linked plugin after a CommonJS subpath miss in an occupied peer', async () => {
     const { f, linkedRoot } = linkedPluginFixture()
-    file(join(f.installed, 'package.json'), JSON.stringify({ name: '@anotherharness/ah-core', version: '1.0.0', main: './index.cjs' }))
-    const above = join(f.root, 'work', 'node_modules', '@anotherharness', 'ah-core')
-    file(join(above, 'package.json'), JSON.stringify({ name: '@anotherharness/ah-core', version: '3.0.0' }))
+    file(join(f.installed, 'package.json'), JSON.stringify({ name: '@squidharness/squid-core', version: '1.0.0', main: './index.cjs' }))
+    const above = join(f.root, 'work', 'node_modules', '@squidharness', 'squid-core')
+    file(join(above, 'package.json'), JSON.stringify({ name: '@squidharness/squid-core', version: '3.0.0' }))
     file(join(above, 'sub.cjs'), 'module.exports = { marker: 3 }\n')
-    file(join(linkedRoot, 'node_modules', '@anotherharness', 'ah-core', 'sub.cjs'), 'module.exports = { marker: 21 }\n')
+    file(join(linkedRoot, 'node_modules', '@squidharness', 'squid-core', 'sub.cjs'), 'module.exports = { marker: 21 }\n')
     const registration = installRuntimeInterception(await resolutionOf(f))
     registrations.push(registration)
     const require = createRequire(join(linkedRoot, 'entry.cjs'))
-    expect(require.resolve('@anotherharness/ah-core')).toBe(join(f.installed, 'index.cjs'))
+    expect(require.resolve('@squidharness/squid-core')).toBe(join(f.installed, 'index.cjs'))
     // The occupied name never falls back to the devDependency copy at the same layer.
-    expect(require.resolve('@anotherharness/ah-core/sub.cjs')).toBe(join(above, 'sub.cjs'))
-    expect(require('@anotherharness/ah-core/sub.cjs')).toEqual({ marker: 3 })
+    expect(require.resolve('@squidharness/squid-core/sub.cjs')).toBe(join(above, 'sub.cjs'))
+    expect(require('@squidharness/squid-core/sub.cjs')).toEqual({ marker: 3 })
   })
 
   it('preserves the native require stack for a missing linked legacy subpath', async () => {
     const { f, linkedRoot } = linkedPluginFixture()
-    const name = '@anotherharness/ah-core'
+    const name = '@squidharness/squid-core'
     file(join(f.installed, 'package.json'), JSON.stringify({
       name, version: '1.0.0', type: 'module', main: './index.cjs',
     }))
@@ -2573,35 +2573,35 @@ describe('runtime resolution', { concurrent: false }, () => {
     const { f, linkedRoot, writeManifest } = linkedPluginFixture({})
     const registration = installRuntimeInterception(await resolutionOf(f))
     registrations.push(registration)
-    const devCopy = join(linkedRoot, 'node_modules', '@anotherharness', 'ah-core')
+    const devCopy = join(linkedRoot, 'node_modules', '@squidharness', 'squid-core')
     const require = createRequire(join(linkedRoot, 'entry.cjs'))
     const parent = pathToFileURL(join(linkedRoot, 'entry.mjs')).href
-    expect(require.resolve('@anotherharness/ah-core')).toBe(join(devCopy, 'index.cjs'))
-    expect(resolveFrom('@anotherharness/ah-core', parent)).toBe(pathToFileURL(join(devCopy, 'index.js')).href)
-    expect(registration.packageDir('@anotherharness/ah-core', parent)).toBe(devCopy)
+    expect(require.resolve('@squidharness/squid-core')).toBe(join(devCopy, 'index.cjs'))
+    expect(resolveFrom('@squidharness/squid-core', parent)).toBe(pathToFileURL(join(devCopy, 'index.js')).href)
+    expect(registration.packageDir('@squidharness/squid-core', parent)).toBe(devCopy)
 
-    writeManifest({ '@anotherharness/ah-core': '*' })
+    writeManifest({ '@squidharness/squid-core': '*' })
     // No memo holds for a linked importer, and the occupied name delegates from the entry's declaring manifest,
     // a parent Node has never resolved this request from.
-    expect(require.resolve('@anotherharness/ah-core')).toBe(join(f.installed, 'index.cjs'))
-    expect(registration.packageDir('@anotherharness/ah-core', parent)).toBe(f.installed)
-    expect(resolveFrom('@anotherharness/ah-core', parent)).toBe(pathToFileURL(join(f.installed, 'index.js')).href)
-    expect(await importFrom('@anotherharness/ah-core', parent)).toMatchObject({ marker: 1 })
+    expect(require.resolve('@squidharness/squid-core')).toBe(join(f.installed, 'index.cjs'))
+    expect(registration.packageDir('@squidharness/squid-core', parent)).toBe(f.installed)
+    expect(resolveFrom('@squidharness/squid-core', parent)).toBe(pathToFileURL(join(f.installed, 'index.js')).href)
+    expect(await importFrom('@squidharness/squid-core', parent)).toMatchObject({ marker: 1 })
 
     writeManifest({})
-    expect(require.resolve('@anotherharness/ah-core')).toBe(join(devCopy, 'index.cjs'))
-    expect(resolveFrom('@anotherharness/ah-core', parent)).toBe(pathToFileURL(join(devCopy, 'index.js')).href)
-    expect(registration.packageDir('@anotherharness/ah-core', parent)).toBe(devCopy)
+    expect(require.resolve('@squidharness/squid-core')).toBe(join(devCopy, 'index.cjs'))
+    expect(resolveFrom('@squidharness/squid-core', parent)).toBe(pathToFileURL(join(devCopy, 'index.js')).href)
+    expect(registration.packageDir('@squidharness/squid-core', parent)).toBe(devCopy)
     writeManifest(undefined)
-    expect(require.resolve('@anotherharness/ah-core')).toBe(join(devCopy, 'index.cjs'))
+    expect(require.resolve('@squidharness/squid-core')).toBe(join(devCopy, 'index.cjs'))
     // Without a manifest the linked package occupies nothing.
     rmSync(join(linkedRoot, 'package.json'))
-    expect(require.resolve('@anotherharness/ah-core')).toBe(join(devCopy, 'index.cjs'))
+    expect(require.resolve('@squidharness/squid-core')).toBe(join(devCopy, 'index.cjs'))
   })
 
   it('reads ancestor peer declarations at every linked resolution', async () => {
     const { f, linkedRoot } = linkedPluginFixture({})
-    const name = '@anotherharness/ah-core'
+    const name = '@squidharness/squid-core'
     rmSync(join(linkedRoot, 'node_modules', name), { recursive: true })
     const ancestor = dirname(linkedRoot)
     const ancestorCopy = join(ancestor, 'node_modules', name)
@@ -2635,9 +2635,9 @@ describe('runtime resolution', { concurrent: false }, () => {
     const registration = installRuntimeInterception(await resolutionOf(f))
     registrations.push(registration)
     const require = createRequire(join(f.profile.dir, 'entry.cjs'))
-    expect(require.resolve('@anotherharness/ah-core')).toBe(join(f.installed, 'index.cjs'))
+    expect(require.resolve('@squidharness/squid-core')).toBe(join(f.installed, 'index.cjs'))
     registration.dispose()
     registrations.pop()
-    expect(() => { require.resolve('@anotherharness/ah-core') }).toThrow(/Cannot find module/u)
+    expect(() => { require.resolve('@squidharness/squid-core') }).toThrow(/Cannot find module/u)
   })
 })

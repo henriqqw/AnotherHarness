@@ -1,5 +1,5 @@
 /** Deterministic MCP screenshot result for real-profile retention replay. */
-import { createMcpToolDefinition } from '@anotherharness/ah-mcp-client'
+import { createMcpToolDefinition } from '@squidharness/squid-mcp-client'
 
 export const inject = ['tools', 'attachments']
 

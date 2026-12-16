@@ -18,7 +18,7 @@ import {
   type ClientPackageFacts,
 } from './verify-client-packages.ts'
 
-const CORDIS = '@anotherharness/cordis'
+const CORDIS = '@squidharness/cordis'
 const roots: string[] = []
 
 afterEach(() => {
@@ -30,7 +30,7 @@ function declaration(
   fields: Partial<Omit<ClientDeclaration, 'name' | 'manifest'>> = {},
 ): ClientDeclaration {
   return {
-    name: short.startsWith('@') ? short : '@anotherharness/ah-client-' + short,
+    name: short.startsWith('@') ? short : '@squidharness/squid-client-' + short,
     manifest: 'packages/client/' + short.replace(/^.*\//, '') + '/package.json',
     dynamic: true,
     external: [],
@@ -96,34 +96,34 @@ describe('source package uses', () => {
 
   it('counts type imports, module augmentations, dynamic imports, and JSX', () => {
     const uses = collectSourcePackageUses('feature.tsx', [
-      "import type { A } from '@anotherharness/ah-a/subpath'",
-      "declare module '@anotherharness/ah-client-ui-slots' {}",
-      "const load = () => import('@anotherharness/ah-b/remote')",
+      "import type { A } from '@squidharness/squid-a/subpath'",
+      "declare module '@squidharness/squid-client-ui-slots' {}",
+      "const load = () => import('@squidharness/squid-b/remote')",
       'export const view = <div />',
       "export type { Local } from './local.ts'",
     ].join('\n'))
 
     expect([...uses].sort()).toEqual([
-      '@anotherharness/ah-a',
-      '@anotherharness/ah-b',
-      '@anotherharness/ah-client-ui-slots',
+      '@squidharness/squid-a',
+      '@squidharness/squid-b',
+      '@squidharness/squid-client-ui-slots',
       'react',
     ])
     expect([...collectRuntimeSourcePackageUses('feature.tsx', [
-      "import type { A } from '@anotherharness/ah-a/subpath'",
-      "declare module '@anotherharness/ah-client-ui-slots' {}",
-      "const load = () => import('@anotherharness/ah-b')",
+      "import type { A } from '@squidharness/squid-a/subpath'",
+      "declare module '@squidharness/squid-client-ui-slots' {}",
+      "const load = () => import('@squidharness/squid-b')",
       'export const view = <div />',
     ].join('\n'))].sort()).toEqual([
-      '@anotherharness/ah-b',
+      '@squidharness/squid-b',
       'react',
     ])
     expect([...collectRuntimeSourceSpecifiers('feature.tsx', [
-      "import type { A } from '@anotherharness/ah-a/subpath'",
-      "const load = () => import('@anotherharness/ah-b/remote')",
+      "import type { A } from '@squidharness/squid-a/subpath'",
+      "const load = () => import('@squidharness/squid-b/remote')",
       'export const view = <div />',
     ].join('\n'))].sort()).toEqual([
-      '@anotherharness/ah-b/remote',
+      '@squidharness/squid-b/remote',
       'react',
     ])
     expect([...collectLocalSourceSpecifiers('feature.ts', [
@@ -132,7 +132,7 @@ describe('source package uses', () => {
       "const load = () => import('./lazy.ts')",
       "const legacy = require('./legacy.ts')",
       "declare module './augmentation.ts' {}",
-      "import '@anotherharness/ah-a'",
+      "import '@squidharness/squid-a'",
     ].join('\n'))].sort()).toEqual([
       './lazy.ts',
       './legacy.ts',
@@ -168,7 +168,7 @@ describe('package modes', () => {
     }))
     expect(found).toHaveLength(2)
     expect(found.join('\n')).toContain('does not use the staticLinked preset')
-    expect(found.join('\n')).toContain('has no dynamic ah.client row')
+    expect(found.join('\n')).toContain('has no dynamic squid.client row')
   })
 
   it('requires every preloaded external to have a parser preload row', () => {
@@ -179,7 +179,7 @@ describe('package modes', () => {
       parserPreloadIds: [],
     }))).toEqual([
       'packages/client/web/src/platform.ts: parser-preloaded external '
-      + '"@anotherharness/ah-client-bootstrap/client" has no matching PARSER_PRELOAD_IDS row in '
+      + '"@squidharness/squid-client-bootstrap/client" has no matching PARSER_PRELOAD_IDS row in '
       + 'packages/client/modules/src/index.ts',
     ])
   })
@@ -188,57 +188,57 @@ describe('package modes', () => {
 describe('module requests', () => {
   it('rejects runtime requests from one client feature package to another dynamic row', () => {
     const ui = declaration('ui', {
-      external: ['@anotherharness/ah-client-slots/client'],
+      external: ['@squidharness/squid-client-slots/client'],
       runtimeSourceUses: {
-        '@anotherharness/ah-client-slots': ['packages/client/ui/src/client/index.ts'],
+        '@squidharness/squid-client-slots': ['packages/client/ui/src/client/index.ts'],
       },
     })
     const slots = declaration('slots')
     expect(collectClientPackageViolations(facts([], { declarations: [ui, slots] }))).toEqual([
       ui.manifest + ': client feature package requests runtime external '
-      + '"@anotherharness/ah-client-slots/client"; import shared types only or call an injected Cordis service',
+      + '"@squidharness/squid-client-slots/client"; import shared types only or call an injected Cordis service',
     ])
   })
 
   it('rejects stale externals and accepts a runtime import outside client feature packages', () => {
     const gateway = {
-      ...declaration('@anotherharness/ah-api-gateway'), manifest: 'packages/api/gateway/package.json',
+      ...declaration('@squidharness/squid-api-gateway'), manifest: 'packages/api/gateway/package.json',
     }
-    const stale = { ...declaration('@anotherharness/ah-api-stale', {
-      external: ['@anotherharness/ah-api-gateway/client'],
+    const stale = { ...declaration('@squidharness/squid-api-stale', {
+      external: ['@squidharness/squid-api-gateway/client'],
     }), manifest: 'packages/api/stale/package.json' }
-    const live = { ...declaration('@anotherharness/ah-api-live', {
-      external: ['@anotherharness/ah-api-gateway/client'],
+    const live = { ...declaration('@squidharness/squid-api-live', {
+      external: ['@squidharness/squid-api-gateway/client'],
       runtimeSourceUses: {
-        '@anotherharness/ah-api-gateway': ['packages/api/live/src/client/index.ts'],
+        '@squidharness/squid-api-gateway': ['packages/api/live/src/client/index.ts'],
       },
       runtimeSourceSpecifiers: {
-        '@anotherharness/ah-api-gateway/client': ['packages/api/live/src/client/index.ts'],
+        '@squidharness/squid-api-gateway/client': ['packages/api/live/src/client/index.ts'],
       },
     }), manifest: 'packages/api/live/package.json' }
     expect(collectClientPackageViolations(facts([], {
       declarations: [gateway, stale, live],
     }))).toEqual([
-      stale.manifest + ': ah.client.external "@anotherharness/ah-api-gateway/client"'
+      stale.manifest + ': squid.client.external "@squidharness/squid-api-gateway/client"'
       + ' has no runtime import or re-export in production source; remove the stale declaration',
     ])
   })
 
   it('requires the exact external subpath to be imported at runtime', () => {
     const gateway = {
-      ...declaration('@anotherharness/ah-api-gateway'), manifest: 'packages/api/gateway/package.json',
+      ...declaration('@squidharness/squid-api-gateway'), manifest: 'packages/api/gateway/package.json',
     }
-    const subject = { ...declaration('@anotherharness/ah-api-session-controller', {
-      external: ['@anotherharness/ah-api-gateway/client'],
+    const subject = { ...declaration('@squidharness/squid-api-session-controller', {
+      external: ['@squidharness/squid-api-gateway/client'],
       runtimeSourceUses: {
-        '@anotherharness/ah-api-gateway': ['packages/api/session-controller/src/client/index.ts'],
+        '@squidharness/squid-api-gateway': ['packages/api/session-controller/src/client/index.ts'],
       },
       runtimeSourceSpecifiers: {
-        '@anotherharness/ah-api-gateway/remote': ['packages/api/session-controller/src/client/index.ts'],
+        '@squidharness/squid-api-gateway/remote': ['packages/api/session-controller/src/client/index.ts'],
       },
     }), manifest: 'packages/api/session-controller/package.json' }
     expect(collectClientPackageViolations(facts([], { declarations: [gateway, subject] }))).toEqual([
-      subject.manifest + ': ah.client.external "@anotherharness/ah-api-gateway/client"'
+      subject.manifest + ': squid.client.external "@squidharness/squid-api-gateway/client"'
       + ' has no runtime import or re-export in production source; remove the stale declaration',
     ])
   })
@@ -249,39 +249,39 @@ describe('module requests', () => {
       declarations: [ui],
       platformModules: ['react'],
     }))).toEqual([
-      ui.manifest + ': ah.client.external repeats baseline module "react"; remove the explicit declaration',
+      ui.manifest + ': squid.client.external repeats baseline module "react"; remove the explicit declaration',
     ])
   })
 
   it('rejects duplicates, empty values, self-requests, and missing suppliers', () => {
     const ui = declaration('ui', {
-      external: ['', '@anotherharness/ah-client-ui', '@anotherharness/ah-missing', '@anotherharness/ah-missing'],
-      inject: ['', '@anotherharness/ah-a', '@anotherharness/ah-a'],
+      external: ['', '@squidharness/squid-client-ui', '@squidharness/squid-missing', '@squidharness/squid-missing'],
+      inject: ['', '@squidharness/squid-a', '@squidharness/squid-a'],
     })
     const found = collectClientPackageViolations(facts([], { declarations: [ui] }))
     expect(found).toHaveLength(6)
-    expect(found.join('\n')).toContain('ah.client.external contains an empty value')
-    expect(found.join('\n')).toContain('ah.client.inject contains an empty value')
+    expect(found.join('\n')).toContain('squid.client.external contains an empty value')
+    expect(found.join('\n')).toContain('squid.client.inject contains an empty value')
     expect(found.join('\n')).toContain('names its own row')
     expect(found.join('\n')).toContain('has no supplier')
   })
 
   it('rejects synchronous module-request cycles but ignores inject cycles', () => {
-    const a = { ...declaration('@anotherharness/ah-api-a', {
-      external: ['@anotherharness/ah-api-b'],
-      inject: ['@anotherharness/ah-api-b'],
-      runtimeSourceUses: { '@anotherharness/ah-api-b': ['packages/api/a/src/client.ts'] },
-      runtimeSourceSpecifiers: { '@anotherharness/ah-api-b': ['packages/api/a/src/client.ts'] },
+    const a = { ...declaration('@squidharness/squid-api-a', {
+      external: ['@squidharness/squid-api-b'],
+      inject: ['@squidharness/squid-api-b'],
+      runtimeSourceUses: { '@squidharness/squid-api-b': ['packages/api/a/src/client.ts'] },
+      runtimeSourceSpecifiers: { '@squidharness/squid-api-b': ['packages/api/a/src/client.ts'] },
     }), manifest: 'packages/api/a/package.json' }
-    const b = { ...declaration('@anotherharness/ah-api-b', {
-      external: ['@anotherharness/ah-api-a'],
-      inject: ['@anotherharness/ah-api-a'],
-      runtimeSourceUses: { '@anotherharness/ah-api-a': ['packages/client/b/src/client.ts'] },
-      runtimeSourceSpecifiers: { '@anotherharness/ah-api-a': ['packages/client/b/src/client.ts'] },
+    const b = { ...declaration('@squidharness/squid-api-b', {
+      external: ['@squidharness/squid-api-a'],
+      inject: ['@squidharness/squid-api-a'],
+      runtimeSourceUses: { '@squidharness/squid-api-a': ['packages/client/b/src/client.ts'] },
+      runtimeSourceSpecifiers: { '@squidharness/squid-api-a': ['packages/client/b/src/client.ts'] },
     }), manifest: 'packages/api/b/package.json' }
     const found = collectClientPackageViolations(facts([], { declarations: [a, b] }))
     expect(found).toHaveLength(1)
-    expect(found[0]).toContain('synchronous ah.client.external cycle')
+    expect(found[0]).toContain('synchronous squid.client.external cycle')
   })
 })
 
@@ -291,9 +291,9 @@ describe('manifest declarations', () => {
     roots.push(root)
     const files: Record<string, unknown> = {
       'packages/g/a/package.json': {
-        name: '@f/a', ah: { client: { external: 'react', inject: ['@f/b', 1] } },
+        name: '@f/a', squid: { client: { external: 'react', inject: ['@f/b', 1] } },
       },
-      'packages/g/b/package.json': { name: '@f/b', ah: { client: {} } },
+      'packages/g/b/package.json': { name: '@f/b', squid: { client: {} } },
     }
     for (const [path, value] of Object.entries(files)) {
       mkdirSync(dirname(join(root, path)), { recursive: true })
@@ -303,8 +303,8 @@ describe('manifest declarations', () => {
     const result = readClientDeclarations(root)
     expect(result.declarations).toHaveLength(2)
     expect(result.malformed).toEqual([
-      'packages/g/a/package.json: @f/a ah.client.external must be a string array',
-      'packages/g/a/package.json: @f/a ah.client.inject must be a string array',
+      'packages/g/a/package.json: @f/a squid.client.external must be a string array',
+      'packages/g/a/package.json: @f/a squid.client.inject must be a string array',
     ])
   })
 
@@ -312,26 +312,26 @@ describe('manifest declarations', () => {
     const root = mkdtempSync(join(tmpdir(), 'client-packages-fix-'))
     roots.push(root)
     const subject = pkg('feature', {
-      external: ['', 'react', '@anotherharness/ah-client-feature', '@anotherharness/ah-missing'],
-      inject: ['', '@anotherharness/ah-agent', '@anotherharness/ah-agent'],
+      external: ['', 'react', '@squidharness/squid-client-feature', '@squidharness/squid-missing'],
+      inject: ['', '@squidharness/squid-agent', '@squidharness/squid-agent'],
       sourceUses: {
-        '@anotherharness/ah-agent': ['packages/client/feature/src/index.ts'],
-        '@anotherharness/ah-client-ui-slots': ['packages/client/feature/src/view.tsx'],
+        '@squidharness/squid-agent': ['packages/client/feature/src/index.ts'],
+        '@squidharness/squid-client-ui-slots': ['packages/client/feature/src/view.tsx'],
       },
       dependencies: {
         [CORDIS]: 'workspace:^',
-        '@anotherharness/ah-agent': 'workspace:*',
+        '@squidharness/squid-agent': 'workspace:*',
       },
       peerDependencies: {
-        '@anotherharness/ah-client-ui-slots': 'workspace:^',
-        '@anotherharness/cordis-plugin-loader': 'workspace:^',
+        '@squidharness/squid-client-ui-slots': 'workspace:^',
+        '@squidharness/cordis-plugin-loader': 'workspace:^',
       },
       devDependencies: {},
     })
     const slots = declaration('ui-slots', { dynamic: false })
     const manifest = {
       name: subject.name,
-      ah: { client: { external: subject.external, inject: subject.inject, platform: 'web' } },
+      squid: { client: { external: subject.external, inject: subject.inject, platform: 'web' } },
       dependencies: subject.dependencies,
       peerDependencies: subject.peerDependencies,
       devDependencies: subject.devDependencies,
@@ -347,14 +347,14 @@ describe('manifest declarations', () => {
     }))).toEqual([subject.manifest])
 
     const fixed = JSON.parse(readFileSync(join(root, subject.manifest), 'utf8')) as {
-      ah: { client: { external: string[]; inject: string[] } }
+      squid: { client: { external: string[]; inject: string[] } }
       dependencies?: Record<string, string>
       peerDependencies: Record<string, string>
       devDependencies: Record<string, string>
     }
-    expect(fixed.ah.client).toMatchObject({
-      external: ['@anotherharness/ah-missing'],
-      inject: ['@anotherharness/ah-agent'],
+    expect(fixed.squid.client).toMatchObject({
+      external: ['@squidharness/squid-missing'],
+      inject: ['@squidharness/squid-agent'],
     })
     expect(fixed.dependencies).toEqual(subject.dependencies)
     expect(fixed.peerDependencies).toEqual(subject.peerDependencies)

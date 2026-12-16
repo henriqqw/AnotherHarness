@@ -17,7 +17,7 @@ The plugin list (Plugins page and Settings → Experimental) shows each plugin's
 - Persistent terminals (`packages/experimental/terminal-bundle/icon.svg`)
 - Session search (`packages/experimental/session-search/icon.svg`)
 - Conversation-following titles (`packages/experimental/session-titles-bundle/icon.svg`)
-- AH badge skill (`packages/experimental/badge-skill-bundle/icon.svg`)
+- SQUID badge skill (`packages/experimental/badge-skill-bundle/icon.svg`)
 
 Five of them draw a 16-unit glyph stretched to 36 px with 1–1.3-unit strokes in one flat blue. The result fills the whole tile with thin lines, so they look larger, lighter and flatter than their neighbours. Persistent terminals keeps the 36-unit grid but is a flat `#679EFE` stroke with no gradient body.
 
@@ -29,7 +29,7 @@ Five of them draw a 16-unit glyph stretched to 36 px with 1–1.3-unit strokes i
   - Persistent terminals: a prompt chevron and cursor.
   - Session search: a magnifier.
   - Conversation-following titles: a chat bubble with a plus.
-  - AH badge skill: a check badge.
+  - SQUID badge skill: a check badge.
 
 ## Non-goals
 

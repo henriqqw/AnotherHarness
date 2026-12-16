@@ -1,6 +1,6 @@
 /** Exact-read Session query used by the descriptor-less child snapshot. */
 
-import SessionQueryEngine from '@anotherharness/ah-session-query'
+import SessionQueryEngine from '@squidharness/squid-session-query'
 
 /** Search is outside this fixture; inherited corpus and observation reads stay real. */
 export default class SubagentDiagnosticQuery extends SessionQueryEngine {

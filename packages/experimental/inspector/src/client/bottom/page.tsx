@@ -1,14 +1,14 @@
 /** Window-local Inspector frontend in the layout's bottom slot. */
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import { useCallback, useId, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { Button, IconCloseOutlineRegular, Tooltip } from '@anotherharness/ah-client-ui-primitives'
-import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type { ShortcutCommandId } from '@anotherharness/ah-client-shortcuts/client'
-import type {} from '@anotherharness/ah-client-ui-layout/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-locale/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { Button, IconCloseOutlineRegular, Tooltip } from '@squidharness/squid-client-ui-primitives'
+import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type { ShortcutCommandId } from '@squidharness/squid-client-shortcuts/client'
+import type {} from '@squidharness/squid-client-ui-layout/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-locale/client'
 import type { InspectorSourceId } from '../../shared/bridge/ids.ts'
 import { bindInspectorKeyboard } from './keyboard.ts'
 import { InspectorResizeHandle } from './resize.tsx'
@@ -46,7 +46,7 @@ function InspectorPage({ t, frontendUrl, close, bindFrame, usePanel }:
       </Tooltip>
     </header>
     {state !== 'unopened' && <iframe ref={frameRef} className={css.page} src={frontendUrl} title={t('frameTitle')}
-      name="ah-nodejs-inspector" referrerPolicy="no-referrer" data-inspector-devtools />}
+      name="squid-nodejs-inspector" referrerPolicy="no-referrer" data-inspector-devtools />}
   </section>
 }
 

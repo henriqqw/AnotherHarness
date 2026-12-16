@@ -6,9 +6,9 @@ import { chromium, type Browser, type Page } from 'playwright'
 import { unzipSync, strFromU8 } from 'fflate'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { tmpdir, release } from 'node:os'
-import { createLaunchEnvironmentSnapshot } from '@anotherharness/ah-launch-environment'
-import type { SessionEvent, SessionId } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-tool-present/types'
+import { createLaunchEnvironmentSnapshot } from '@squidharness/squid-launch-environment'
+import type { SessionEvent, SessionId } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-tool-present/types'
 import {
   acknowledgeReloadConnectionLoss, assertFinalWorkspaceSnapshot, captureExpandedTurnProcessAria,
   compareOrRefreshGolden, fixtureUserPrompts, launchWebScaffold, recordFixture,
@@ -40,7 +40,7 @@ describe.skipIf(process.platform === 'win32' || release().toLowerCase().includes
   const downloads: string[] = []
 
   beforeAll(async () => {
-    nativeRoot = await mkdtemp(join(tmpdir(), 'ah-present-native-'))
+    nativeRoot = await mkdtemp(join(tmpdir(), 'squid-present-native-'))
     openLog = join(nativeRoot, 'opened.jsonl')
     await writeFile(openLog, '')
     // Exercise the built Host through its actual OS command, replacing only the desktop application.
@@ -151,7 +151,7 @@ fs.appendFileSync(${JSON.stringify(openLog)}, JSON.stringify({ path, action, con
         await mention.click()
         const preview = column.locator('[data-document-preview]')
         await expect.poll(() => preview.getAttribute('data-textpreview-url'))
-          .toBe(`ah-resource://file/session/${sessionId}/${encodeURIComponent(name)}`)
+          .toBe(`squid-resource://file/session/${sessionId}/${encodeURIComponent(name)}`)
         await preview.getByText(content, { exact: true }).waitFor()
         await mention.click()
         expect(await column.locator('[data-dockkit-tab]').filter({ hasText: name }).count()).toBe(1)

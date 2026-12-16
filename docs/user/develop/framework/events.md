@@ -85,9 +85,9 @@ A waterfall listener **must call `next()`**. Omitting it short-circuits the pipe
 Harness uses TypeScript declaration merging for type-safe events:
 
 ```ts
-import '@anotherharness/cordis'
+import '@squidharness/cordis'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     'my-plugin/ready': (payload: { id: string }) => void
     'my-plugin/check': (input: string) => boolean | undefined
@@ -121,8 +121,8 @@ export function apply(ctx: Context) {
 This plugin logs tool calls and results:
 
 ```ts
-import type { Context } from '@anotherharness/cordis'
-import '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import '@squidharness/squid-tools'
 
 export const name = 'tool-logger'
 

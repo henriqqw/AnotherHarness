@@ -3,7 +3,7 @@ import {
   EXAMPLE_MODE_ENV,
   resolveExampleLaunch,
   resolveExampleMode,
-} from '@anotherharness/ah-loader-smoke'
+} from '@squidharness/squid-loader-smoke'
 
 const SRC_BIN = '/repo/apps/cli/src/bin.ts'
 const TSCONFIG = '/repo/tsconfig.json'
@@ -73,13 +73,13 @@ describe('resolveExampleLaunch', () => {
       srcBin: SRC_BIN,
       configArgs: ['--config', './cordis.yml'],
       mode: 'lib',
-      env: { AH_HOME: '/tmp/home' },
+      env: { SQUID_HOME: '/tmp/home' },
     })
     expect(args).not.toContain('--import')
     expect(args).toContain('/repo/apps/cli/lib/bin.js')
     expect(args.slice(-2)).toEqual(['--config', './cordis.yml'])
     expect(env.TSX_TSCONFIG_PATH).toBeUndefined()
-    expect(env.AH_HOME).toBe('/tmp/home')
+    expect(env.SQUID_HOME).toBe('/tmp/home')
   })
 
   it('lib mode: uses an explicit plain-Node bin when provided', () => {

@@ -722,8 +722,8 @@ describe('experimental Inspector real Worker', () => {
       && event.params?.requestId === requestId)).toBe(false)
     const body = await cdp.call('Network.getResponseBody', { requestId })
     expect(Buffer.from(String(body.result?.body), 'base64').toString('utf8')).toBe(eventStream)
-    expect(body.result?.ahInspectorTruncated).toBe(true)
-    expect(String(body.result?.ahInspectorCaptureError)).toContain('AbortError')
+    expect(body.result?.squidInspectorTruncated).toBe(true)
+    expect(String(body.result?.squidInspectorCaptureError)).toContain('AbortError')
   })
 })
 

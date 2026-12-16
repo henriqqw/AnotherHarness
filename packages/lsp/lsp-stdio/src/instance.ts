@@ -4,16 +4,16 @@
  * instance owns one `(provider id, canonical workspace)` process. Queries serialize through a single
  * queue so a cancellation that fails to stop the server can terminate it without killing unrelated
  * work; distinct instances run in parallel.
- * @module @anotherharness/ah-lsp-stdio/instance
+ * @module @squidharness/squid-lsp-stdio/instance
  */
 
-import { LspError } from '@anotherharness/ah-lsp'
+import { LspError } from '@squidharness/squid-lsp'
 import type {
   LspOperation,
   LspProviderQuery,
   LspQueryResult,
-} from '@anotherharness/ah-lsp'
-import { deadline } from '@anotherharness/ah-timeout'
+} from '@squidharness/squid-lsp'
+import { deadline } from '@squidharness/squid-timeout'
 import { abortable, abortError } from './abort.ts'
 import { LspConnection } from './connection.ts'
 import type { ConnectionSpawner, ConnectionSpec, ConnectionWriter } from './connection.ts'

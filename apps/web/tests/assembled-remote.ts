@@ -8,8 +8,8 @@
 import { readFileSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import { join } from 'node:path'
-import { ok, RemoteMock } from '@anotherharness/ah-remote-mock'
-import { remoteDefaultResponses } from '@anotherharness/ah-client-test-runtime/src/assembly/remote-default-responses.ts'
+import { ok, RemoteMock } from '@squidharness/squid-remote-mock'
+import { remoteDefaultResponses } from '@squidharness/squid-client-test-runtime/src/assembly/remote-default-responses.ts'
 
 interface SessionSummary {
   readonly sessionId: string

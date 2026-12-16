@@ -1,9 +1,9 @@
 /** Provider, language, and external-service disclosure on the Plugins page. */
-import type {} from '@anotherharness/ah-client-ui-plugin-manager/client'
+import type {} from '@squidharness/squid-client-ui-plugin-manager/client'
 import { useEffect, useId } from 'react'
-import type { TranslationProvider } from '@anotherharness/ah-experimental-translator/types'
-import { Button, SettingsForm, SettingsValueField, Tag } from '@anotherharness/ah-client-ui-primitives'
-import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import type { TranslationProvider } from '@squidharness/squid-experimental-translator/types'
+import { Button, SettingsForm, SettingsValueField, Tag } from '@squidharness/squid-client-ui-primitives'
+import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import { NS, formLabels } from './locales.ts'
 import type { TranslationFormInjected } from './preferences-form.ts'
 import css from './Translation.module.css'

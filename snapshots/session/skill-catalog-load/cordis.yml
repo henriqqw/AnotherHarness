@@ -1,8 +1,8 @@
 # Skill catalog composition: the `skill-catalog` row over a managed root in the
-# scenario's AH home, so the seeded ledger and installed copies feed the skill
+# scenario's SQUID home, so the seeded ledger and installed copies feed the skill
 # registry's global layer. No source is configured, so nothing runs Git.
 - insert:
     - id: skill-catalog
-      name: '@anotherharness/ah-skill-catalog'
+      name: '@squidharness/squid-skill-catalog'
       config:
-        root: !!js ahHomePath('skill-catalog')
+        root: !!js squidHomePath('skill-catalog')

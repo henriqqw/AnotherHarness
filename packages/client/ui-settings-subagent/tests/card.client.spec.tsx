@@ -3,11 +3,11 @@
 
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { bindSnapshotSelector } from '@anotherharness/ah-client-test-runtime'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { bindSnapshotSelector } from '@squidharness/squid-client-test-runtime'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import { SubagentCard, type SubagentCardProps } from '../src/client/SubagentCard.tsx'
 import type { SubagentLimitsCardState } from '../src/client/subagent-limits-card-controller.ts'
-import type { SettingsFieldState, SettingsFormShell } from '@anotherharness/ah-client-ui-primitives'
+import type { SettingsFieldState, SettingsFormShell } from '@squidharness/squid-client-ui-primitives'
 import type { SubagentModelSelectionCardState } from '../src/client/subagent-model-selection-card-controller.ts'
 import { en } from '../src/client/locales.ts'
 

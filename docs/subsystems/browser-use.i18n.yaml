@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/browser-use.md
 /browser-use:
-  en: 9cf4f96c3da7ce43
-  zh: 1a41a2f33b0ae655
+  en: 665e0e41f72db82a
+  zh: cb7f2b47bba272a7
 /browser-use/choose-a-provider:
-  en: 17e03d80d55bb79e
-  zh: f1497e440660e7dc
+  en: 36e38be08de9e889
+  zh: 06642384bc3ea8f5
 /browser-use/session-ownership:
-  en: e43f89ce7d75ae84
-  zh: 7534d4796379752e
+  en: 55fc6bd170bef147
+  zh: 37b1635b664318bf
 /browser-use/mcp-initialization:
   en: 23e1f648710a51a8
   zh: cec7dd4880dcf28a
 /browser-use/tools-and-recorded-results:
-  en: 839a315aeba85752
-  zh: ef198f3c4477e702
+  en: e3004a4e8afb7487
+  zh: afd5479221c86d26

@@ -2,21 +2,21 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { FsVersion } from '@anotherharness/ah-fs'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import { SESSION_FORMAT_VERSION, Session, SessionId } from '@anotherharness/ah-session'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import * as FsPolicy from '@anotherharness/ah-fs-observation-policy'
-import SandboxedFileSystem from '@anotherharness/ah-fs-sandbox'
-import SandboxPolicy from '@anotherharness/ah-sandbox-policy'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import * as ToolStrReplaceEditor from '@anotherharness/ah-tool-str-replace-editor'
-import { unsupportedInbox } from '@anotherharness/ah-agent-loop-testkit'
+import { Context } from '@squidharness/cordis'
+import { FsVersion } from '@squidharness/squid-fs'
+import { ToolCallId } from '@squidharness/squid-llm'
+import { SESSION_FORMAT_VERSION, Session, SessionId } from '@squidharness/squid-session'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import * as FsPolicy from '@squidharness/squid-fs-observation-policy'
+import SandboxedFileSystem from '@squidharness/squid-fs-sandbox'
+import SandboxPolicy from '@squidharness/squid-sandbox-policy'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import * as ToolStrReplaceEditor from '@squidharness/squid-tool-str-replace-editor'
+import { unsupportedInbox } from '@squidharness/squid-agent-loop-testkit'
 
 const contexts: Context[] = []
 const roots: string[] = []
@@ -70,7 +70,7 @@ async function setup(
   config: ToolStrReplaceEditor.Config = {},
   options: { fsPolicy?: boolean; sandboxMode?: 'read-only' | 'workspace-write' | 'danger-full-access'; root?: string } = {},
 ) {
-  const root = options.root ?? await mkdtemp(join(tmpdir(), 'ah-tool-str-replace-editor-'))
+  const root = options.root ?? await mkdtemp(join(tmpdir(), 'squid-tool-str-replace-editor-'))
   if (options.root === undefined) roots.push(root)
   const ctx = new Context()
   contexts.push(ctx)
@@ -610,7 +610,7 @@ describe('tool-str-replace-editor', () => {
   })
 
   it('reports missing sandbox-policy composition during plugin startup', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'ah-tool-str-replace-editor-missing-policy-'))
+    const root = await mkdtemp(join(tmpdir(), 'squid-tool-str-replace-editor-missing-policy-'))
     roots.push(root)
     const ctx = new Context()
     contexts.push(ctx)

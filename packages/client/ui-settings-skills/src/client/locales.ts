@@ -1,6 +1,6 @@
 /** Locale bundles for the Skills settings section. */
 
-import type { SkillBundleReason, SkillSourceRejection } from '@anotherharness/ah-api-remotes/client'
+import type { SkillBundleReason, SkillSourceRejection } from '@squidharness/squid-api-remotes/client'
 
 /** Failure codes the section words itself; any other failure shows the Host's message. */
 export type SkillsErrorKey =

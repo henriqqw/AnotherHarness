@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-session-projection-cache",
+  "name": "@squidharness/squid-session-projection-cache",
   "description": "Persisted projection cache (ctx.sessionProjectionCache): durable per-session checkpoint records on the session_projcache storage domain (per-record layout), throttled write-behind, and the cached listing read",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -27,22 +27,22 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-util-values": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/squid-util-values": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
     "zod": "^4.4.3"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-storage-domain": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-storage-domain": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-storage": "workspace:*",
-    "@anotherharness/ah-storage-domain": "workspace:*",
-    "@anotherharness/ah-storage-json": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-storage": "workspace:*",
+    "@squidharness/squid-storage-domain": "workspace:*",
+    "@squidharness/squid-storage-json": "workspace:*"
   }
 }

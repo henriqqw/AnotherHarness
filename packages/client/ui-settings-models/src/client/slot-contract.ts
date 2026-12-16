@@ -17,10 +17,10 @@
  * the declaration. The types therefore live with their declarer.
  */
 
-import type {} from '@anotherharness/ah-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-slots'
 import type { ProviderDirectoryEntry } from './store.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface SlotMap {
     /**
      * One provider card's adapter extension area, dispatched with

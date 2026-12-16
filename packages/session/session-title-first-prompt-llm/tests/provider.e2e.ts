@@ -1,12 +1,12 @@
-import { createUserMessage } from '@anotherharness/ah-llm'
+import { createUserMessage } from '@squidharness/squid-llm'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import LlmRuntime from '@anotherharness/ah-llm'
-import * as LlmDeepSeek from '@anotherharness/ah-llm-deepseek-api-key'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import SessionTitleService from '@anotherharness/ah-session-title'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import * as FirstMessageTitleProvider from '@anotherharness/ah-session-title-first-prompt-llm'
+import { Context } from '@squidharness/cordis'
+import LlmRuntime from '@squidharness/squid-llm'
+import * as LlmDeepSeek from '@squidharness/squid-llm-deepseek-api-key'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import SessionTitleService from '@squidharness/squid-session-title'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import * as FirstMessageTitleProvider from '@squidharness/squid-session-title-first-prompt-llm'
 
 const contexts: Context[] = []
 

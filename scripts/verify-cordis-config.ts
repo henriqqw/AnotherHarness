@@ -5,7 +5,7 @@
  * activate, against that plugin context) and the entry `disabled` field (at
  * every mount decision, against the loader context). Every other entry
  * metadata field stays static, so an expression there remains truthy data and
- * silently changes composition. Shipped and test-only ah overlays resolve
+ * silently changes composition. Shipped and test-only squid overlays resolve
  * named plugins from the CLI application's owning manifest, except example
  * overlays that name an experimental package, which run from a source
  * checkout and resolve from workspace source; package-owned Loader fixtures
@@ -16,7 +16,7 @@ import { globSync, readFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
 import { Script } from 'node:vm'
 import ts from 'typescript'
-import type { AhBundleManifest } from '../packages/util/package-manifest/src/types.ts'
+import type { SquidBundleManifest } from '../packages/util/package-manifest/src/types.ts'
 import { bundlePatchFiles, bundlePatchPaths } from '../packages/boot/app-boot/src/profile.ts'
 import { cordisConfigFiles } from './cordis-config-files.ts'
 import { isAgentPresetEntry, presetDefinitions, isCordisGroupEntry, isJsExpr, loadCordisYaml } from './cordis-yaml.ts'
@@ -27,7 +27,7 @@ export interface PackageManifest {
   dependencies?: Record<string, string>
   devDependencies?: Record<string, string>
   optionalDependencies?: Record<string, string>
-  ah?: { bundle?: AhBundleManifest }
+  squid?: { bundle?: SquidBundleManifest }
 }
 
 export interface PluginReference {
@@ -45,7 +45,7 @@ const APP_DEPENDENCY_OWNER = 'apps/cli/package.json dependencies or a bundle man
 const metadataFields = ['id', 'name', 'group', 'inject', 'intercept', 'isolate'] as const
 
 /** The adaptive directory-picker chooser package (mounts a backend row at boot). */
-const CHOOSER_PACKAGE = '@anotherharness/ah-host-directory-picker-auto'
+const CHOOSER_PACKAGE = '@squidharness/squid-host-directory-picker-auto'
 
 /**
  * The packages the chooser mounts by runtime string (mirror of its exported
@@ -55,10 +55,10 @@ const CHOOSER_PACKAGE = '@anotherharness/ah-host-directory-picker-auto'
  * until a macOS boot.
  */
 const CHOOSER_BACKEND_PACKAGES = [
-  '@anotherharness/ah-host-directory-picker-native',
-  '@anotherharness/ah-host-directory-picker-browse',
-  '@anotherharness/ah-client-ui-directory-picker-browse',
-  '@anotherharness/ah-client-ui-directory-picker-native',
+  '@squidharness/squid-host-directory-picker-native',
+  '@squidharness/squid-host-directory-picker-browse',
+  '@squidharness/squid-client-ui-directory-picker-browse',
+  '@squidharness/squid-client-ui-directory-picker-native',
 ]
 const errors: string[] = []
 const pluginReferences: PluginReference[] = []
@@ -97,7 +97,7 @@ if (import.meta.main) {
  * A browser plugin must declare the browser half it ships.
  *
  * The browser roster is discovered by scanning composed packages for a
- * `ah.client` block, and the node half of a surface plugin is an empty
+ * `squid.client` block, and the node half of a surface plugin is an empty
  * `apply`. A `packages/client` package that exports `./client` without that
  * block therefore composes, activates, and contributes nothing — its bundle is
  * never served and no error is raised anywhere. The mismatch is invisible in
@@ -105,20 +105,20 @@ if (import.meta.main) {
  * this group is checked: a Host package's `./client` export is the typed wire
  * face its browser consumers import, not a plugin the roster serves.
  * @returns one violation per client package whose `./client` export and
- * `ah.client` declaration disagree.
+ * `squid.client` declaration disagree.
  */
 function validateClientHalvesDeclared(): string[] {
   return globSync('packages/client/*/package.json', { cwd: root }).flatMap((manifestPath) => {
     const manifest = readManifest(manifestPath) as PackageManifest & {
       exports?: Record<string, unknown>
-      ah?: { client?: unknown }
+      squid?: { client?: unknown }
     }
     const shipsClient = manifest.exports !== undefined && Object.hasOwn(manifest.exports, './client')
-    const declaresClient = manifest.ah?.client !== undefined
+    const declaresClient = manifest.squid?.client !== undefined
     if (shipsClient === declaresClient) return []
     return [shipsClient
-      ? `${manifestPath}: exports "./client" but declares no ah.client, so its browser half is never served`
-      : `${manifestPath}: declares ah.client but exports no "./client" entry to serve`]
+      ? `${manifestPath}: exports "./client" but declares no squid.client, so its browser half is never served`
+      : `${manifestPath}: declares squid.client but exports no "./client" entry to serve`]
   })
 }
 
@@ -146,8 +146,8 @@ function validatePresetPlaneSeparation(): string[] {
   // layer is its host patch followed by one patch file per shipped preset.
   const hostFile = 'packages/bundle/base/cordis.patch.yml'
   const overlayDir = 'packages/bundle/web-app'
-  const overlayManifest = JSON.parse(readFileSync(resolve(root, overlayDir, 'package.json'), 'utf8')) as { ah: { bundle: AhBundleManifest } }
-  const overlayFiles = bundlePatchFiles(overlayManifest.ah.bundle).map(file => `${overlayDir}/${file.replace(/^\.\//, '')}`)
+  const overlayManifest = JSON.parse(readFileSync(resolve(root, overlayDir, 'package.json'), 'utf8')) as { squid: { bundle: SquidBundleManifest } }
+  const overlayFiles = bundlePatchFiles(overlayManifest.squid.bundle).map(file => `${overlayDir}/${file.replace(/^\.\//, '')}`)
   const disabled = new Set<string>()
   const overlayRows = new Set<string>()
   for (const file of overlayFiles) {
@@ -221,7 +221,7 @@ function validateEntry(value: unknown, file: string, path: string): void {
       validateEntry(value.insert[index], file, `${path}.insert[${index}]`)
     }
   }
-  if (value.name !== '@anotherharness/cordis-plugin-include') return
+  if (value.name !== '@squidharness/cordis-plugin-include') return
   const config = value.config
   if (!isRecord(config) || !isUnknownArray(config.patches)) return
   for (let index = 0; index < config.patches.length; index++) {
@@ -244,7 +244,7 @@ function recordPlugin(entry: Record<string, unknown>, file: string): void {
 function validateAppResolution(): string[] {
   const violations: string[] = []
   const bundleManifests = bundleManifestPaths()
-  // Configs under apps/cli/config resolve from the ah app's own dependency
+  // Configs under apps/cli/config resolve from the squid app's own dependency
   // surface — the runtime resolution mirrors it — except the example overlays
   // that exampleOverlayDependencyErrors sends to a source checkout.
   const appManifest = readManifest('apps/cli/package.json')
@@ -279,7 +279,7 @@ function validateAppResolution(): string[] {
   for (const manifestPath of bundleManifests) {
     const bundleDir = manifestPath.replace(/\/package\.json$/, '')
     const manifest = readManifest(manifestPath)
-    const bundle = manifest.ah?.bundle
+    const bundle = manifest.squid?.bundle
     if (bundle === undefined) continue
     const patchFiles = new Set(bundlePatchPaths(resolve(root, bundleDir), bundle)
       .map(file => relative(root, file).replaceAll('\\', '/')))
@@ -291,13 +291,13 @@ function validateAppResolution(): string[] {
 
 /**
  * Validate the packages each `apps/cli/config/examples/` overlay names. The
- * installed ah app resolves an overlay from the dependencies of the app and
+ * installed squid app resolves an overlay from the dependencies of the app and
  * its in-box bundles. Default-product isolation keeps every experimental
  * package out of those dependencies, so an overlay that names one runs from a
- * source checkout instead, where `pnpm ah` resolves workspace packages through
+ * source checkout instead, where `pnpm squid` resolves workspace packages through
  * tsconfig `paths`; the source-plane check proves each resolves to source.
  * @param references - named plugin references from example overlays.
- * @param installationDependencies - runtime dependencies of the ah app and its in-box bundles.
+ * @param installationDependencies - runtime dependencies of the squid app and its in-box bundles.
  * @param workspacePackages - workspace package directories by package name.
  * @returns one diagnostic per named package that the overlay's resolution source lacks.
  */
@@ -420,7 +420,7 @@ function packageTestManifestPath(file: string): string | undefined {
  */
 export function bundleManifestPaths(repoRoot: string = root): string[] {
   return globSync('packages/*/*/package.json', { cwd: repoRoot })
-    .filter(path => readManifest(path, repoRoot).ah?.bundle?.patch !== undefined)
+    .filter(path => readManifest(path, repoRoot).squid?.bundle?.patch !== undefined)
     .map(path => path.replaceAll('\\', '/'))
     .sort()
 }
@@ -447,7 +447,7 @@ export function bundlePluginDependencyErrors(
 
 /**
  * Every configured specifier of a local workspace package must resolve through
- * the tsconfig `paths` facade to a `.ts`/`.tsx` source file. The `ah` source
+ * the tsconfig `paths` facade to a `.ts`/`.tsx` source file. The `squid` source
  * launch (tsx) and vitest resolve in the source plane; without a `paths` match
  * they fall back to package `exports`, which reach built `lib/` — present on a
  * built dev tree, absent on a clean one — so a missing mapping boots locally

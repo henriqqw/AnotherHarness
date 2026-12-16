@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-ptc-runtime",
-  "description": "Abstract PTC execution seam (ctx.ptcRuntime) for the AnotherHarness",
+  "name": "@squidharness/squid-ptc-runtime",
+  "description": "Abstract PTC execution seam (ctx.ptcRuntime) for the SQUID",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -27,11 +27,11 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-sandbox": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-sandbox": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-sandbox": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-sandbox": "workspace:*"
   }
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import type { Agent } from '@anotherharness/ah-agent'
-import { ReasoningEffortId } from '@anotherharness/ah-llm'
-import { Session, SessionId } from '@anotherharness/ah-session'
+import type { Agent } from '@squidharness/squid-agent'
+import { ReasoningEffortId } from '@squidharness/squid-llm'
+import { Session, SessionId } from '@squidharness/squid-session'
 import { resolveChildAgentOptions, resolveChildDepth } from '../src/child-agent.ts'
 
 function parentAgent(): Agent {

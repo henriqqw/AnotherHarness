@@ -10,9 +10,9 @@ import {
   type AgentUnderTest,
   type InputScript,
   type NormalizeContext,
-} from '@anotherharness/ah-session-snapshot'
-import { foldGoal } from '@anotherharness/ah-goal'
-import type { SessionEvent } from '@anotherharness/ah-session'
+} from '@squidharness/squid-session-snapshot'
+import { foldGoal } from '@squidharness/squid-goal'
+import type { SessionEvent } from '@squidharness/squid-session'
 import { describe, expect, it } from 'vitest'
 
 // This lifecycle proof has goal-specific timestamp normalization and semantic
@@ -23,7 +23,7 @@ const overrideFile = join(scenarioDir, 'replay.override.json')
 const stdoutExpected = join(scenarioDir, 'stdout.expected.jsonl')
 const sessionExpected = join(scenarioDir, 'session.expected.jsonl')
 const wrapupDir = join(dirname(fileURLToPath(import.meta.url)), 'goal-expected/goal-wrapup')
-const refreshing = process.env.AH_SNAPSHOT === 'refresh'
+const refreshing = process.env.SQUID_SNAPSHOT === 'refresh'
 
 const agent: AgentUnderTest = {
   binScript: fileURLToPath(new URL('../../../../src/bin.ts', import.meta.url)),

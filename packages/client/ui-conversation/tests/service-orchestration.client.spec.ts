@@ -3,15 +3,15 @@
 // TestSessions mints tagged scopes through the production createScope, so the
 // service's scopeOf/binding path runs against production resolution (no local
 // tag probe).
-import type { UserMessage } from '@anotherharness/ah-llm/types'
-import type { MessageId } from '@anotherharness/ah-llm/brand'
-import { Context } from '@anotherharness/cordis'
+import type { UserMessage } from '@squidharness/squid-llm/types'
+import type { MessageId } from '@squidharness/squid-llm/brand'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import { makeTranslate, RemoteError, SlotTestRuntime } from '@anotherharness/ah-client-test-runtime'
+import { makeTranslate, RemoteError, SlotTestRuntime } from '@squidharness/squid-client-test-runtime'
 import type {
   BeginSubmissionInput, PendingSubmissionRetirement,
-} from '@anotherharness/ah-api-session-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
+} from '@squidharness/squid-api-session-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { ComposerBlockRegistry } from '../src/client/input/blocks.ts'
 import { InputHub } from '../src/client/input/hub.ts'
 import { ConversationController } from '../src/client/service.ts'

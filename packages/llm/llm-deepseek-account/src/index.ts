@@ -1,11 +1,11 @@
 /** Account-token authentication and discovery for the DeepSeek account route. */
-import type {} from '@anotherharness/cordis-plugin-loader'
-import type { Context } from '@anotherharness/cordis'
-import { ACCOUNT_QUOTA_EXCEEDED_CODE, LlmError, QUOTA_EXCEEDED_CODE } from '@anotherharness/ah-llm'
-import type {} from '@anotherharness/ah-deepseek-account'
-import { launchEnvironmentOf } from '@anotherharness/ah-launch-environment'
-import { plainOptions, resolveAdapterOptions, registerDeepSeekProvider, catalogModelInfo } from '@anotherharness/ah-llm-deepseek'
-import type { DeepSeekRequestAuth, ResolvedDeepSeekOptions } from '@anotherharness/ah-llm-deepseek'
+import type {} from '@squidharness/cordis-plugin-loader'
+import type { Context } from '@squidharness/cordis'
+import { ACCOUNT_QUOTA_EXCEEDED_CODE, LlmError, QUOTA_EXCEEDED_CODE } from '@squidharness/squid-llm'
+import type {} from '@squidharness/squid-deepseek-account'
+import { launchEnvironmentOf } from '@squidharness/squid-launch-environment'
+import { plainOptions, resolveAdapterOptions, registerDeepSeekProvider, catalogModelInfo } from '@squidharness/squid-llm-deepseek'
+import type { DeepSeekRequestAuth, ResolvedDeepSeekOptions } from '@squidharness/squid-llm-deepseek'
 
 import { Config } from './config.ts'
 export { Config } from './config.ts'
@@ -22,7 +22,7 @@ export function apply(ctx: Context, config: Config): void {
     const token = await account?.resolveToken(connection.baseURL)
     if (token === undefined) throw new LlmError('Sign in to DeepSeek to use the account provider. The request destination must allow account authentication.', 'ACCOUNT_SIGN_IN_REQUIRED')
     return {
-      headers: { 'x-ah-auth-token': token },
+      headers: { 'x-squid-auth-token': token },
       onRequestError: async (error) => {
         if (!(error instanceof LlmError)) return error
         if (error.code === QUOTA_EXCEEDED_CODE) {

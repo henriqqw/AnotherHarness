@@ -3,7 +3,7 @@
  * types (`GetLogicalDrives`, `GetDriveTypeW`, in-memory with no device I/O)
  * and known folders (`SHGetKnownFolderPath`). koffi loads lazily, so
  * non-Windows processes never open Win32 libraries.
- * @module @anotherharness/ah-host-directory-picker-browse/win32-places
+ * @module @squidharness/squid-host-directory-picker-browse/win32-places
  */
 
 import type { KnownFolderKind, WindowsDrive } from './places.ts'
@@ -34,13 +34,13 @@ function bindings(): Promise<Win32PlaceBindings> {
     const shell32 = koffi.load('shell32.dll')
     const ole32 = koffi.load('ole32.dll')
     // Registered by name: the SHGetKnownFolderPath declaration below refers to it.
-    koffi.struct('AH_PLACES_GUID', {
+    koffi.struct('SQUID_PLACES_GUID', {
       Data1: 'uint32_t', Data2: 'uint16_t', Data3: 'uint16_t', Data4: koffi.array('uint8_t', 8),
     })
     return {
       getLogicalDrives: kernel32.func('uint32_t __stdcall GetLogicalDrives()') as Win32PlaceBindings['getLogicalDrives'],
       getDriveType: kernel32.func('uint32_t __stdcall GetDriveTypeW(const char16_t *root)') as Win32PlaceBindings['getDriveType'],
-      getKnownFolderPath: shell32.func('int32_t __stdcall SHGetKnownFolderPath(const AH_PLACES_GUID *id, uint32_t flags, void *token, _Out_ void **path)') as Win32PlaceBindings['getKnownFolderPath'],
+      getKnownFolderPath: shell32.func('int32_t __stdcall SHGetKnownFolderPath(const SQUID_PLACES_GUID *id, uint32_t flags, void *token, _Out_ void **path)') as Win32PlaceBindings['getKnownFolderPath'],
       freeTaskMemory: ole32.func('void __stdcall CoTaskMemFree(void *pointer)') as Win32PlaceBindings['freeTaskMemory'],
       decodeWide: pointer => koffi.decode(pointer, 'char16_t', -1) as string,
     }

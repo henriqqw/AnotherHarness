@@ -6,18 +6,18 @@
  * reference graph closes a cycle through ui-sidebar → ui-layout → ui-theme.
  * The settings SLOT types (what registrants contribute) stay in ui-settings.
  */
-import type { ConnectionState } from '@anotherharness/ah-client-connection/client'
+import type { ConnectionState } from '@squidharness/squid-client-connection/client'
 import type {
   HostObservable, InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime,
-} from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-slots'
 // Type-only: pulls ui-sidebar's SlotMap merge (the 'sidebar.settings' entry)
 // into every program that sees this contract.
-import type {} from '@anotherharness/ah-client-ui-sidebar/client'
+import type {} from '@squidharness/squid-client-ui-sidebar/client'
 // Type-only: pulls the settings slot declarations the shell renders into.
-import type { SettingsNavGroup } from '@anotherharness/ah-client-ui-settings/client'
-import type { PropsStore } from '@anotherharness/ah-client-store'
+import type { SettingsNavGroup } from '@squidharness/squid-client-ui-settings/client'
+import type { PropsStore } from '@squidharness/squid-client-store'
 import type { createSettingsShellStore } from './shell-store.ts'
-import type { ShortcutCatalogEntry } from '@anotherharness/ah-client-shortcuts/client'
+import type { ShortcutCatalogEntry } from '@squidharness/squid-client-shortcuts/client'
 import type { DesktopUpdateView } from '../types.ts'
 import type { SettingsSearchEntry } from './search.ts'
 

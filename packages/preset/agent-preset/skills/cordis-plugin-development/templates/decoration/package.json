@@ -10,12 +10,12 @@
     "./icon": "./icon.svg"
   },
   "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg"],
-  "ah": {
+  "squid": {
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": {
       "platform": "web",
       "immediately": true,
-      "inject": ["@anotherharness/ah-client-ui-conversation"]
+      "inject": ["@squidharness/squid-client-ui-conversation"]
     }
   }
 }

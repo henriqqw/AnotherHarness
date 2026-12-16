@@ -1,9 +1,9 @@
 /** Approval composer and optional correlated-detail contracts. */
-import type { ToolCallId } from '@anotherharness/ah-llm'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { ToolCallId } from '@squidharness/squid-llm'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type {
   PropsLocale, PropsRenderSlots, PropsRuntime,
-} from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-slots'
 import type { ApprovalKey } from '../locales.ts'
 
 /* jscpd:ignore-start -- Approval and Question intentionally own independent pending-settlement lifecycles. */
@@ -19,14 +19,14 @@ function settlePendingComposer(settle: () => void, failureMessage: string): Prom
 }
 /* jscpd:ignore-end */
 
-declare module '@anotherharness/ah-client-ui-session/client' {
+declare module '@squidharness/squid-client-ui-session/client' {
   interface SessionPendingInteractionMap {
     /** Pending approval request. */
     approval: PendingApproval
   }
 }
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Approval prompt copy. */
     approval: ApprovalKey

@@ -1,12 +1,12 @@
 /**
  * Exclusive named registration for the computer-use capability.
- * @module @anotherharness/ah-computer-use
+ * @module @squidharness/squid-computer-use
  */
 
-import { Context, Service } from '@anotherharness/cordis'
+import { Context, Service } from '@squidharness/cordis'
 import type { ComputerUseProviderName } from './brand.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     computerUse: ComputerUseRegistry
   }

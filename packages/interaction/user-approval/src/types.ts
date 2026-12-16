@@ -2,13 +2,13 @@
  * Wire-safe approval identifiers and outcome vocabulary, free of
  * cordis/service imports so browser type chains can
  * consume them without loading this package's Context augmentation.
- * @module @anotherharness/ah-user-approval/types
+ * @module @squidharness/squid-user-approval/types
  */
 
-import type { Branded } from '@anotherharness/ah-brand'
-import type { Scoped } from '@anotherharness/ah-scope'
-import type { Agent } from '@anotherharness/ah-agent/types'
-import type { ToolCallId } from '@anotherharness/ah-llm/brand'
+import type { Branded } from '@squidharness/squid-brand'
+import type { Scoped } from '@squidharness/squid-scope'
+import type { Agent } from '@squidharness/squid-agent/types'
+import type { ToolCallId } from '@squidharness/squid-llm/brand'
 
 /**
  * Pairs one `approval/asked` audit event with its `approval/decided`.
@@ -31,7 +31,7 @@ export function ApprovalRequestId(id: string): ApprovalRequestId {
  */
 export type ApprovalOutcome = 'allowed-once' | 'rejected' | 'cancelled' | 'unavailable'
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /**
      * An approval question was put to the answerer chain — log-only audit
@@ -75,12 +75,12 @@ export interface ApprovalRequestEvent {
   readonly signal?: AbortSignal
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /**
      * Ask composed answerers for one decision. Return an outcome to claim the
      * request or call `next()` to delegate. Scope-filtered dispatch
-     * (`@anotherharness/ah-scope`): agent-scoped listeners receive only that agent.
+     * (`@squidharness/squid-scope`): agent-scoped listeners receive only that agent.
      * @param req - pending approval request.
      * @mode waterfall
      */

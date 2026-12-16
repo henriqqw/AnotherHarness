@@ -1,8 +1,8 @@
 /** Independent content-to-terminal records keep concurrent browser writes disjoint. */
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type { WebTerminalId } from '../types.ts'
 
-const PREFIX = 'ah.terminal.binding.v1.'
+const PREFIX = 'squid.terminal.binding.v1.'
 
 /** Saved recovery targets keyed by Session and globally unique terminal content identity. */
 export class TerminalBindings {

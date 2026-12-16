@@ -5,11 +5,11 @@
  */
 
 import { describe, expect, onTestFinished, vi } from 'vitest'
-import { RemoteStreamCarrierError, type ClientRemote } from '@anotherharness/ah-api-gateway/client'
-import { SessionId } from '@anotherharness/ah-session/types'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import { frames, openStream, type RemoteMock, type StreamScript } from '@anotherharness/ah-remote-mock'
-import { createClientTest, type TestClient, webApp } from '@anotherharness/ah-client-test-runtime/src/assembly/index.ts'
+import { RemoteStreamCarrierError, type ClientRemote } from '@squidharness/squid-api-gateway/client'
+import { SessionId } from '@squidharness/squid-session/types'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import { frames, openStream, type RemoteMock, type StreamScript } from '@squidharness/squid-remote-mock'
+import { createClientTest, type TestClient, webApp } from '@squidharness/squid-client-test-runtime/src/assembly/index.ts'
 import {
   ClientWorkspaceModel,
   createWorkspaceStateStream,
@@ -21,11 +21,11 @@ import {
 import type { WorkspaceFollowFrame, WorkspaceId } from '../src/types.ts'
 import { FOLLOW, baseline, err, followGenerations, workspace, workspaceWorld } from './remote/workspace.client.ts'
 
-const SELF = '@anotherharness/ah-api-workspace-controller'
+const SELF = '@squidharness/squid-api-workspace-controller'
 /** The plugin as the web bundle composes it: itself plus the Gateway client, the Connection, and the Typert registry. */
 const PLUGIN_ROSTER = webApp.closure([SELF])
 /** A stream or model built by hand talks through the Gateway client alone. */
-const API_ROSTER = webApp.closure(['@anotherharness/ah-api-gateway'])
+const API_ROSTER = webApp.closure(['@squidharness/squid-api-gateway'])
 const pluginTest = createClientTest({ roster: PLUGIN_ROSTER })
 const it = createClientTest({ roster: API_ROSTER })
 /** The first client boot pays the cold module transform of the plugin cone. */
@@ -420,7 +420,7 @@ describe('WorkspaceController', () => {
 })
 
 // The wire relays whatever families the Host's providers report; this suite merges its own.
-declare module '@anotherharness/ah-workspace/types' {
+declare module '@squidharness/squid-workspace/types' {
   interface SessionActivityKindMap {
     probe: true
     'probe-items': true

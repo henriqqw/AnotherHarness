@@ -2,14 +2,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { FsVersion } from '@anotherharness/ah-fs'
+import { FsVersion } from '@squidharness/squid-fs'
 import { failureOf, openWorkspace, signal, type Harness } from './harness.ts'
 
 let harness: Harness
 let workspace: string
 
 beforeEach(async () => {
-  harness = await openWorkspace('ah-workspace-files-read-bytes-')
+  harness = await openWorkspace('squid-workspace-files-read-bytes-')
   workspace = harness.workspace
 })
 

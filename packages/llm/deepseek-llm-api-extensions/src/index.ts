@@ -1,10 +1,10 @@
 /**
  * DeepSeek LLM API extension registry: plugins own independent top-level request
  * fields while the official adapter performs one preparation and acceptance transaction.
- * @module @anotherharness/ah-deepseek-llm-api-extensions
+ * @module @squidharness/squid-deepseek-llm-api-extensions
  */
 
-import { Context, Service } from '@anotherharness/cordis'
+import { Context, Service } from '@squidharness/cordis'
 import type {
   DeepSeekLlmApiExtensionMap,
   DeepSeekLlmApiExtensionProvider,
@@ -15,7 +15,7 @@ import type {
 
 export type * from './types.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     deepseekLlmApiExtensions: DeepSeekLlmApiExtensionRegistry
   }

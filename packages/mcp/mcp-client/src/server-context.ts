@@ -1,12 +1,12 @@
 /**
  * Publish connection-owned MCP resources and literal server instructions.
  *
- * @module @anotherharness/ah-mcp-client
+ * @module @squidharness/squid-mcp-client
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type { McpResourceProvider } from '@anotherharness/ah-mcp-resources'
-import type {} from '@anotherharness/ah-system-prompt'
+import type { Context } from '@squidharness/cordis'
+import type { McpResourceProvider } from '@squidharness/squid-mcp-resources'
+import type {} from '@squidharness/squid-system-prompt'
 
 /** Connection-owned values used by the resource and prompt consumers. */
 export interface ServerContext {

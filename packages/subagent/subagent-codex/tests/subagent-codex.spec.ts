@@ -5,21 +5,21 @@ import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { PassThrough } from 'node:stream'
 import { fileURLToPath } from 'node:url'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
 import * as yaml from 'js-yaml'
 import { describe, expect, it, vi } from 'vitest'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import SubagentRuntime from '@anotherharness/ah-subagent'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
+import type { Agent } from '@squidharness/squid-agent'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import SubagentRuntime from '@squidharness/squid-subagent'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
 import type {
   SubprocessHandle,
   SubprocessOutcome,
   SubprocessSpawnSpec,
-} from '@anotherharness/ah-subprocess'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
+} from '@squidharness/squid-subprocess'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
 import * as codex from '../src/index.ts'
 import {
   CODEX_PERMISSION_MODES,
@@ -364,16 +364,16 @@ describe('task admission and package contracts', () => {
     const manifest = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')) as {
       dependencies?: Record<string, string>
       files?: string[]
-      ah?: { bundle?: { patch?: string } }
+      squid?: { bundle?: { patch?: string } }
     }
-    expect(manifest.ah?.bundle?.patch).toBe('./cordis.patch.yml')
+    expect(manifest.squid?.bundle?.patch).toBe('./cordis.patch.yml')
     expect(manifest.files).toContain('cordis.patch.yml')
     expect(manifest.dependencies).toHaveProperty(
-      '@anotherharness/ah-sdk-protocol',
+      '@squidharness/squid-sdk-protocol',
       'workspace:*',
     )
     expect(manifest.dependencies).toHaveProperty('@openai/codex', CODEX_VERSION)
-    expect(manifest.dependencies).not.toHaveProperty('@anotherharness/ah-subagent-claude-code')
+    expect(manifest.dependencies).not.toHaveProperty('@squidharness/squid-subagent-claude-code')
 
     const codexPackageJson = fileURLToPath(import.meta.resolve('@openai/codex/package.json'))
     const codexManifest = JSON.parse(readFileSync(codexPackageJson, 'utf8')) as {
@@ -405,14 +405,14 @@ describe('task admission and package contracts', () => {
       )
     }
 
-    const parsed = yaml.load(readFileSync(resolve(root, manifest.ah!.bundle!.patch!), 'utf8'))
+    const parsed = yaml.load(readFileSync(resolve(root, manifest.squid!.bundle!.patch!), 'utf8'))
     expect(parsed).toEqual([{ insert: [
-      { id: 'subagent-codex', name: '@anotherharness/ah-subagent-codex' },
-      { id: 'tool-subagent-codex', name: '@anotherharness/ah-tool-subagent', config: {
+      { id: 'subagent-codex', name: '@squidharness/squid-subagent-codex' },
+      { id: 'tool-subagent-codex', name: '@squidharness/squid-tool-subagent', config: {
         provider: 'codex', toolName: 'subagent_codex', maxDepth: 'provider-managed',
       } },
     ] }])
-    expect(manifest.dependencies).toHaveProperty('@anotherharness/ah-tool-subagent', 'workspace:*')
+    expect(manifest.dependencies).toHaveProperty('@squidharness/squid-tool-subagent', 'workspace:*')
   })
 
   it('accepts one or more text blocks and rejects empty or non-text tasks', () => {
@@ -469,7 +469,7 @@ describe('task admission and package contracts', () => {
     const spawnSpecs: SubprocessSpawnSpec[] = []
     vi.spyOn(ctx.subprocess, 'spawn').mockImplementation((spec) => {
       spawnSpecs.push(spec)
-      return spec.env?.AH_CODEX_INSTANCE === 'safe'
+      return spec.env?.SQUID_CODEX_INSTANCE === 'safe'
         ? safeChild.handle
         : bypassChild.handle
     })
@@ -484,14 +484,14 @@ describe('task admission and package contracts', () => {
     const safeFiber = await ctx.plugin(codex, {
       providerName: 'codex-safe',
       model: 'codex-safe-model',
-      env: { AH_CODEX_INSTANCE: 'safe' },
+      env: { SQUID_CODEX_INSTANCE: 'safe' },
       permissionMode: 'never',
       disposeGraceMs: 11,
     })
     const bypassFiber = await ctx.plugin(codex, {
       providerName: 'codex-bypass',
       model: 'codex-bypass-model',
-      env: { AH_CODEX_INSTANCE: 'bypass' },
+      env: { SQUID_CODEX_INSTANCE: 'bypass' },
       permissionMode: 'dangerously-bypass-approvals-and-sandbox',
       disposeGraceMs: 29,
     })
@@ -545,7 +545,7 @@ describe('task admission and package contracts', () => {
       stopReason: 'aborted',
     })
     expect(spawnSpecs.map(spec => ({
-      instance: spec.env?.AH_CODEX_INSTANCE,
+      instance: spec.env?.SQUID_CODEX_INSTANCE,
       graceMs: spec.graceMs,
     }))).toEqual([
       { instance: 'safe', graceMs: 11 },
@@ -738,8 +738,8 @@ describe('CodexAppServerWire', () => {
     const initialize = await child.peer.nextMethod('initialize')
     expect(initialize.params).toEqual({
       clientInfo: {
-        name: 'another-harness',
-        title: 'AnotherHarness',
+        name: 'squidharness',
+        title: 'SQUID',
         version: '0.0.1',
       },
       capabilities: {

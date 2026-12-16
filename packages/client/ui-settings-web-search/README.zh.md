@@ -1,9 +1,9 @@
 ---
-description: "ah Web 客户端插件页上的 DeepSeek 网页搜索提供方设置页：API Key、接口地址与单次请求的搜索次数上限。"
+description: "squid Web 客户端插件页上的 DeepSeek 网页搜索提供方设置页：API Key、接口地址与单次请求的搜索次数上限。"
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-settings-web-search
+# @squidharness/squid-client-ui-settings-web-search
 
 [English](README.md) | 中文
 

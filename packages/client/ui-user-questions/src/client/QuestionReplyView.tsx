@@ -1,10 +1,10 @@
 import { memo, useCallback, useState } from 'react'
-import type {} from '@anotherharness/ah-client-ui-chat/client'
-import type { PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-chat/client'
+import type { PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import {
   IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconChevronRightOutlineRegular,
   IconCopyOutlineRegular, Tooltip, writeClipboard,
-} from '@anotherharness/ah-client-ui-primitives'
+} from '@squidharness/squid-client-ui-primitives'
 import type { QuestionReplyData } from './question-reply.ts'
 import { replyAnswerValues, replyClipboardText } from './question-reply.ts'
 import css from './QuestionReplyView.module.css'

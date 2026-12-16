@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/ptc-runtime.md
 /ptc-runtime:
-  en: b20e1b7d378c2f33
-  zh: fce18817304780f1
+  en: 63cbcf66f76dbfe8
+  zh: d555a4dfbd828109
 /ptc-runtime/the-run-request-in-result-out:
   en: b11e176bee0ca6bd
   zh: 843d5d70c58dec42

@@ -1,9 +1,9 @@
 /** Staged editor for the Host-owned subagent model allowlist. */
 
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type { ModelProviderGroup } from '@anotherharness/ah-api-remotes/client'
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
-import type { SettingsFormScope, SettingsFormShell } from '@anotherharness/ah-client-ui-primitives'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type { ModelProviderGroup } from '@squidharness/squid-api-remotes/client'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
+import type { SettingsFormScope, SettingsFormShell } from '@squidharness/squid-client-ui-primitives'
 
 /** Namespace of the Host-owned subagent model-selection preference. */
 export const SUBAGENT_MODEL_SELECTION_NS = 'subagent-model-selection-settings'

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { installModelSelection } from '@anotherharness/ah-agent'
-import { ReasoningEffortId } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
+import { installModelSelection } from '@squidharness/squid-agent'
+import { ReasoningEffortId } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
 import * as fallback from '../src/index.ts'
 import { comboEvents, harness, rateLimit, text, turn, type Harness } from './harness.ts'
 

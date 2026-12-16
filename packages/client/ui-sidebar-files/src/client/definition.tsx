@@ -3,19 +3,19 @@
  *
  * The type is a page, not a viewer: it claims no address. The guide page offers
  * it as an entry box, and the tree opens files through `tabActions.openResource`
- * for the `ah-resource://file` viewers to claim.
+ * for the `squid-resource://file` viewers to claim.
  */
-import type { ShortcutCommandId } from '@anotherharness/ah-client-shortcuts/client'
-import type { SidebarRightTabDefinition } from '@anotherharness/ah-client-ui-sidebar-right/client'
-import type { TranslateNS } from '@anotherharness/ah-client-locale/client'
+import type { ShortcutCommandId } from '@squidharness/squid-client-shortcuts/client'
+import type { SidebarRightTabDefinition } from '@squidharness/squid-client-ui-sidebar-right/client'
+import type { TranslateNS } from '@squidharness/squid-client-locale/client'
 import type {} from './locales.ts'
-import { GuideArtworkFiles } from '@anotherharness/ah-client-ui-primitives'
+import { GuideArtworkFiles } from '@squidharness/squid-client-ui-primitives'
 
 /** The tab kind this package owns. */
 export const FILES_KIND = 'files'
 
 /** This implementation's identity in the tab system, and the key its body registers under. */
-export const FILES_ID = '@anotherharness/ah-client-ui-sidebar-files'
+export const FILES_ID = '@squidharness/squid-client-ui-sidebar-files'
 
 /**
  * The files type's registry definition.

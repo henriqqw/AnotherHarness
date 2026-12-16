@@ -8,15 +8,15 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import SessionStore from '@anotherharness/ah-session'
-import type { Session } from '@anotherharness/ah-session'
-import { CommandId } from '@anotherharness/ah-commands/brand'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import SessionStore from '@squidharness/squid-session'
+import type { Session } from '@squidharness/squid-session'
+import { CommandId } from '@squidharness/squid-commands/brand'
 // Side-effect type imports: the configuration-event SessionEventMap merges.
-import type {} from '@anotherharness/ah-permission-presets'
-import type {} from '@anotherharness/ah-sandbox-policy'
+import type {} from '@squidharness/squid-permission-presets'
+import type {} from '@squidharness/squid-sandbox-policy'
 import { createSessionTestRemote, type TestSessionRemote } from './test-remote.ts'
 
 async function harness(): Promise<{ ctx: Context; remote: TestSessionRemote; attach: (session: Session) => Promise<void> }> {

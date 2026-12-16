@@ -1,4 +1,4 @@
-import type { MessageImagesProps } from '@anotherharness/ah-client-ui-chat/client'
+import type { MessageImagesProps } from '@squidharness/squid-client-ui-chat/client'
 import { ImageGallery } from '../MessageImage.tsx'
 import { messageImageLabels } from './labels.ts'
 

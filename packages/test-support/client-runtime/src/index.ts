@@ -5,45 +5,45 @@
  * declaration, registration, scope, store, inject, rendering, updates, and
  * disposal without hand-building the machinery per suite.
  *
- * Not part of the product plugin graph (no `ah.client`); feature packages
+ * Not part of the product plugin graph (no `squid.client`); feature packages
  * depend on it in devDependencies only. It copies no SlotCore/renderer/store
  * machinery — everything mounts the production implementations.
- * @module @anotherharness/ah-client-test-runtime
+ * @module @squidharness/squid-client-test-runtime
  */
 /* oxlint-disable typescript/no-redundant-type-constituents --
  * `keyof SlotMap & string` is the declare-merge key pattern (see ui-slots):
  * this compilation unit sees only the runtime's 'root' row, but consumer
  * programs merge their own keys in; the rule fires on the narrow-map view. */
-import { Context, Inject } from '@anotherharness/cordis'
-import type { Fiber, Plugin } from '@anotherharness/cordis'
+import { Context, Inject } from '@squidharness/cordis'
+import type { Fiber, Plugin } from '@squidharness/cordis'
 import { createElement, Fragment, useSyncExternalStore } from 'react'
 import type { ReactNode } from 'react'
 import { act, render, within } from '@testing-library/react'
 import type { RenderResult } from '@testing-library/react'
 import type { queries } from '@testing-library/dom'
 import type { BoundFunctions } from '@testing-library/dom'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import { bindSnapshotSelector as bindRendererSnapshotSelector } from '@anotherharness/ah-client-ui-renderer/src/client/bind.ts'
-import { createSlotRenderer as createRenderer } from '@anotherharness/ah-client-ui-renderer/src/client/scoped-slots.tsx'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import { bindSnapshotSelector as bindRendererSnapshotSelector } from '@squidharness/squid-client-ui-renderer/src/client/bind.ts'
+import { createSlotRenderer as createRenderer } from '@squidharness/squid-client-ui-renderer/src/client/scoped-slots.tsx'
 import {
   apply as applyUiSession, inject as uiSessionInject,
-} from '@anotherharness/ah-client-ui-session/client'
-import type { SessionReference } from '@anotherharness/ah-api-session-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { PanelInfo } from '@anotherharness/ah-client-ui-layout/client'
+} from '@squidharness/squid-client-ui-session/client'
+import type { SessionReference } from '@squidharness/squid-api-session-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { PanelInfo } from '@squidharness/squid-client-ui-layout/client'
 import type {
   ChildrenDecl, ComposedProps, HostObservable, OwnerOf, RenderOpts, SlotComponent, SlotMap, SlotRenderer,
   ScopedStandardSourceBinding, SessionProviderComponent, SlotEntryDef, SlotFactoryMap, SlotRendererHost, SlotSpec,
   SnapshotSelectorHook, StoredFactory, StoreInstanceLike,
-} from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-slots'
 import { registerDomSnapshotSerializer } from './snapshot.ts'
 import { TestRemote } from './remote.ts'
 import { TestSessions } from './sessions.ts'
 import { TestWorkspaces } from './workspaces.ts'
 import type { Stabilizer } from './fixtures.ts'
 
-export type { UseSession } from '@anotherharness/ah-client-ui-session/client'
+export type { UseSession } from '@squidharness/squid-client-ui-session/client'
 export { domSnapshotSerializer, registerDomSnapshotSerializer } from './snapshot.ts'
 export { FixtureSession, TestSessions } from './sessions.ts'
 export { stubConfigForm } from './config-form.ts'

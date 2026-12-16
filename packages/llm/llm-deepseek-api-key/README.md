@@ -3,7 +3,7 @@ description: "DeepSeek api-key authentication and model discovery."
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-llm-deepseek-api-key
+# @squidharness/squid-llm-deepseek-api-key
 
 English | [中文](README.zh.md)
 
@@ -29,7 +29,7 @@ Authentication resolution returns the validated API key in `x-api-key` for both 
 
 ```yaml
 - id: llm-deepseek
-  name: '@anotherharness/ah-llm-deepseek-api-key'
+  name: '@squidharness/squid-llm-deepseek-api-key'
   config:
     reasoningEffort: high
     apiKeyEnv: DEEPSEEK_API_KEY

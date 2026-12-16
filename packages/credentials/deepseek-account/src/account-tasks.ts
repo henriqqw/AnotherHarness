@@ -1,7 +1,7 @@
 /** Account sign-out policy over the latest logged request route. */
-import type { Context } from '@anotherharness/cordis'
-import { LlmError } from '@anotherharness/ah-llm'
-import type { Agent } from '@anotherharness/ah-agent'
+import type { Context } from '@squidharness/cordis'
+import { LlmError } from '@squidharness/squid-llm'
+import type { Agent } from '@squidharness/squid-agent'
 import type {} from './index.ts'
 
 /**

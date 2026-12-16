@@ -1,21 +1,21 @@
 import { mountWorkingDirectoryFixture } from '../../../subagent/subagent/tests/working-directory-fixture.ts'
 /** SDK task completion retains live failures that have no durable terminal outcome. */
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import SubagentRuntime, { NO_START_CAPABILITIES } from '@anotherharness/ah-subagent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import { createUserMessage } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import SubagentRuntime, { NO_START_CAPABILITIES } from '@squidharness/squid-subagent'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import { HarnessSdkJsonRpcServer } from '../src/server.ts'
 
 async function setup(beforeServer?: (ctx: Context) => void) {
-  const root = await mkdtemp(join(tmpdir(), 'ah-sdk-wait-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-sdk-wait-'))
   const ctx = new Context()
   await mountAgentLoopTestDependencies(ctx)
   await ctx.plugin(AgentLoop, { agents: [] })

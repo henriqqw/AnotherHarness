@@ -5,13 +5,13 @@
  * `./types` for host consumers and `./client/types` for client aggregates —
  * with zero content duplication.
  *
- * @module @anotherharness/ah-session-title/types
+ * @module @squidharness/squid-session-title/types
  */
 
 export {}
 
-import type { Branded } from '@anotherharness/ah-brand'
-import type { OptionalSessionSeq, SessionSeq } from '@anotherharness/ah-session/types'
+import type { Branded } from '@squidharness/squid-brand'
+import type { OptionalSessionSeq, SessionSeq } from '@squidharness/squid-session/types'
 
 /** Identifies one session-title provider registration. */
 export type SessionTitleProviderId = Branded<'SessionTitleProviderId'>
@@ -76,7 +76,7 @@ export interface TitleInputState {
   readonly lastSeq: OptionalSessionSeq
 }
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     /** Latest logged title text, or null. */
     title: string | null

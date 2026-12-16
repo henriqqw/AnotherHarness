@@ -1,14 +1,14 @@
 /** The loop logs tool changes as developer messages and carries session tool history to the runtime. */
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry, { type Agent } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import LlmRuntime, { createUserMessage } from '@anotherharness/ah-llm'
-import type { GenerateOptions } from '@anotherharness/ah-llm'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { defineContentToolFixture } from '@anotherharness/ah-tools'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry, { type Agent } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import LlmRuntime, { createUserMessage } from '@squidharness/squid-llm'
+import type { GenerateOptions } from '@squidharness/squid-llm'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { defineContentToolFixture } from '@squidharness/squid-tools'
 import { MockAdapter, textResponse } from './mock-adapter.ts'
 
 const contexts: Context[] = []

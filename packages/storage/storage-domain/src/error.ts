@@ -1,6 +1,6 @@
 /**
  * Error vocabulary of the domain data form.
- * @module @anotherharness/ah-storage-domain/src/error
+ * @module @squidharness/squid-storage-domain/src/error
  */
 
 /** Discriminant codes carried by every {@link DomainError}. */

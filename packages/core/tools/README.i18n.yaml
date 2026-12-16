@@ -5,99 +5,99 @@
 /:
   en: 3b12a77945c0d1e9
   zh: e9af32047e4f658b
-/anotherharness-ah-tools:
-  en: e5698eb0ff150ea7
-  zh: 8edc8811fe9d82a3
-/anotherharness-ah-tools/summary:
-  en: 1be3c4b6d5e00160
-  zh: 3174722d76473ff9
-/anotherharness-ah-tools/table-of-contents:
+/squidharness-squid-tools:
+  en: 16501eeac3998e93
+  zh: e11a0a61c41dc8db
+/squidharness-squid-tools/summary:
+  en: af7431fb45887672
+  zh: d52725d9d0d42a89
+/squidharness-squid-tools/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-tools/use-this-package:
-  en: a4d17b4c50a9bef1
-  zh: ed7d1c3a18e08296
-/anotherharness-ah-tools/use-this-package/register-a-tool:
+/squidharness-squid-tools/use-this-package:
+  en: f5dc63ae05f63265
+  zh: e3f657bb2543b251
+/squidharness-squid-tools/use-this-package/register-a-tool:
   en: 9d2e6caa39c53d62
   zh: 096a777f828c7565
-/anotherharness-ah-tools/use-this-package/configure-the-presentation-mode:
-  en: 1c671ea74fafccc4
-  zh: 46802f835d680c35
-/anotherharness-ah-tools/use-this-package/restrict-tools-per-agent:
+/squidharness-squid-tools/use-this-package/configure-the-presentation-mode:
+  en: ccfe400eb8aeccc7
+  zh: d23ded147acceb65
+/squidharness-squid-tools/use-this-package/restrict-tools-per-agent:
   en: c6f98b2283cc2e47
   zh: c2cdce5d13473f15
-/anotherharness-ah-tools/use-this-package/enforce-policy-on-calls:
+/squidharness-squid-tools/use-this-package/enforce-policy-on-calls:
   en: cbfe8317565ac62d
   zh: 1e71c66941e50881
-/anotherharness-ah-tools/use-this-package/host-presentation-descriptors:
+/squidharness-squid-tools/use-this-package/host-presentation-descriptors:
   en: 8c7d57520bdeb9b5
   zh: 93312096cd624531
-/anotherharness-ah-tools/understand-the-implementation:
+/squidharness-squid-tools/understand-the-implementation:
   en: ce7e776e9d516bdb
   zh: 59d2751743db7795
-/anotherharness-ah-tools/understand-the-implementation/design-concept:
+/squidharness-squid-tools/understand-the-implementation/design-concept:
   en: 92e8af53e6067bad
   zh: 33c7b99b42c5acac
-/anotherharness-ah-tools/understand-the-implementation/source-map:
+/squidharness-squid-tools/understand-the-implementation/source-map:
   en: c14e20d6a5c4c408
   zh: ab9dc0fd38006749
-/anotherharness-ah-tools/understand-the-implementation/execution-and-cancellation:
+/squidharness-squid-tools/understand-the-implementation/execution-and-cancellation:
   en: dc44a88997777988
   zh: 56454aeace1c8b77
-/anotherharness-ah-tools/understand-the-implementation/ptc-mode:
+/squidharness-squid-tools/understand-the-implementation/ptc-mode:
   en: 74af616b97a8de03
   zh: 198f8add367b3508
-/anotherharness-ah-tools/understand-the-implementation/extension-points:
+/squidharness-squid-tools/understand-the-implementation/extension-points:
   en: c2a14d6f22bc9428
   zh: 89c1414fca465931
-/anotherharness-ah-tools/further-exploration:
-  en: 5d7cd5d1d101abc7
-  zh: 6fa36ae073c5a657
-/anotherharness-ah-tools/model-experience:
+/squidharness-squid-tools/further-exploration:
+  en: 7947bd65be655407
+  zh: 4ed522f4ae145d2d
+/squidharness-squid-tools/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/anotherharness-ah-tools/model-experience/normal-tool-schemas:
+/squidharness-squid-tools/model-experience/normal-tool-schemas:
   en: 483b01d9bb2cb49a
   zh: 1d95095e76fb0996
-/anotherharness-ah-tools/model-experience/normal-tool-schemas/what-the-model-sees:
-  en: 7a14728a800b3de7
-  zh: e9d81dd0bd89db75
-/anotherharness-ah-tools/model-experience/normal-tool-schemas/token-effect:
+/squidharness-squid-tools/model-experience/normal-tool-schemas/what-the-model-sees:
+  en: 46611ada48a62fea
+  zh: 43c00138c14c0391
+/squidharness-squid-tools/model-experience/normal-tool-schemas/token-effect:
   en: d594b71ff5e4cc87
   zh: dcec1ea0dd2a0fa6
-/anotherharness-ah-tools/model-experience/normal-tool-schemas/kv-cache-effect:
+/squidharness-squid-tools/model-experience/normal-tool-schemas/kv-cache-effect:
   en: 7c5e75964e020b2c
   zh: d50d0402d15232d9
-/anotherharness-ah-tools/model-experience/ptc-mode-schema-and-system-prompt:
+/squidharness-squid-tools/model-experience/ptc-mode-schema-and-system-prompt:
   en: eaefd7303f22977d
   zh: 9c425f9501128224
-/anotherharness-ah-tools/model-experience/ptc-mode-schema-and-system-prompt/what-the-model-sees:
-  en: 7c662526d1f22c9f
-  zh: e045cfb983a4a2ca
-/anotherharness-ah-tools/model-experience/ptc-mode-schema-and-system-prompt/what-the-model-sees/typescript-ptc-mode-sdk-instructions-with-bash:
+/squidharness-squid-tools/model-experience/ptc-mode-schema-and-system-prompt/what-the-model-sees:
+  en: 0aad9405d3d1fc3c
+  zh: 790afe710ba974c8
+/squidharness-squid-tools/model-experience/ptc-mode-schema-and-system-prompt/what-the-model-sees/typescript-ptc-mode-sdk-instructions-with-bash:
   en: 3a8df15e4ae32f9e
   zh: fc4a800ba363e835
-/anotherharness-ah-tools/model-experience/ptc-mode-schema-and-system-prompt/token-effect:
+/squidharness-squid-tools/model-experience/ptc-mode-schema-and-system-prompt/token-effect:
   en: 12296fcafc14562c
   zh: f8e9351bb8c6437d
-/anotherharness-ah-tools/model-experience/ptc-mode-schema-and-system-prompt/kv-cache-effect:
+/squidharness-squid-tools/model-experience/ptc-mode-schema-and-system-prompt/kv-cache-effect:
   en: 78906628d634441f
   zh: 492f133aea50cfe3
-/anotherharness-ah-tools/model-experience/tool-call-history-and-results:
+/squidharness-squid-tools/model-experience/tool-call-history-and-results:
   en: a8503137ad03720c
   zh: 611a2dadf7c0c706
-/anotherharness-ah-tools/model-experience/tool-call-history-and-results/what-the-model-sees:
+/squidharness-squid-tools/model-experience/tool-call-history-and-results/what-the-model-sees:
   en: 7c568da5a45e99ab
   zh: 7e78f04448fc5450
-/anotherharness-ah-tools/model-experience/tool-call-history-and-results/token-effect:
+/squidharness-squid-tools/model-experience/tool-call-history-and-results/token-effect:
   en: 8fe3f024f364ed9f
   zh: 89c1d5d24c5f950b
-/anotherharness-ah-tools/model-experience/tool-call-history-and-results/kv-cache-effect:
+/squidharness-squid-tools/model-experience/tool-call-history-and-results/kv-cache-effect:
   en: 2fbf2175168e8244
   zh: ad59a120b54a0996
-/anotherharness-ah-tools/known-limitations-and-deferred-work:
-  en: 1b7a0c445134ca84
-  zh: d3a8693b1ef7b84f
-/anotherharness-ah-tools/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-tools/known-limitations-and-deferred-work:
+  en: b97c1af504a7884c
+  zh: 675942b647e34129
+/squidharness-squid-tools/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

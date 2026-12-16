@@ -3,7 +3,7 @@ description: "Keep shell processes alive across tool calls."
 kind: "package-bundle"
 ---
 
-# @anotherharness/ah-experimental-terminal-bundle
+# @squidharness/squid-experimental-terminal-bundle
 
 English | [中文](README.zh.md)
 

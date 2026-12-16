@@ -9,20 +9,20 @@ import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { dump } from 'js-yaml'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import type { Agent, AgentHandle } from '@anotherharness/ah-agent'
-import { entryListSchema } from '@anotherharness/cordis-plugin-include'
-import { bundlePatchPaths, composeEntries, loadOverlayPatches } from '@anotherharness/ah-app-boot'
-import { MessageId, ToolCallId, createUserMessage, LlmAdapter } from '@anotherharness/ah-llm'
+import type { Agent, AgentHandle } from '@squidharness/squid-agent'
+import { entryListSchema } from '@squidharness/cordis-plugin-include'
+import { bundlePatchPaths, composeEntries, loadOverlayPatches } from '@squidharness/squid-app-boot'
+import { MessageId, ToolCallId, createUserMessage, LlmAdapter } from '@squidharness/squid-llm'
 import { appendDelivery } from '../../../packages/schedule/schedule/src/delivery-history.ts'
-import type { ScheduleTask } from '@anotherharness/ah-schedule'
-import type { ContextFormed, GenerateOptions, StreamChunk } from '@anotherharness/ah-llm'
-import { SessionId, type SessionEvent } from '@anotherharness/ah-session'
+import type { ScheduleTask } from '@squidharness/squid-schedule'
+import type { ContextFormed, GenerateOptions, StreamChunk } from '@squidharness/squid-llm'
+import { SessionId, type SessionEvent } from '@squidharness/squid-session'
 import {
   ScheduleId,
   createEveryScheduleRecord,
   foldScheduleEvents,
   type EveryScheduleRecord,
-} from '@anotherharness/ah-schedule'
+} from '@squidharness/squid-schedule'
 import {
   assertFixtureInventory,
   captureStableAria,
@@ -40,7 +40,7 @@ import {
   saveFailureShot,
 } from './support.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'schedule-web-e2e': { kind: 'schedule-web-e2e' } & ContextFormed
   }
@@ -72,7 +72,7 @@ const CATALOG_FIXTURE = join(CATALOG_SNAPSHOT_DIR, 'session.v3.jsonl')
 const CATALOG_EXPECTED = join(CATALOG_SNAPSHOT_DIR, 'catalog.expected.md')
 const BASE_PATCH = fileURLToPath(new URL('../../../packages/bundle/base/cordis.patch.yml', import.meta.url))
 const WEB_BUNDLE = fileURLToPath(new URL('../../../packages/bundle/web-app/', import.meta.url))
-const WEB_PATCHES = bundlePatchPaths(WEB_BUNDLE, (JSON.parse(readFileSync(join(WEB_BUNDLE, 'package.json'), 'utf8')) as { ah: { bundle: { patch: string[] } } }).ah.bundle)
+const WEB_PATCHES = bundlePatchPaths(WEB_BUNDLE, (JSON.parse(readFileSync(join(WEB_BUNDLE, 'package.json'), 'utf8')) as { squid: { bundle: { patch: string[] } } }).squid.bundle)
 
 /**
  * Write the overlay that makes every step carry a fresh clock reading.
@@ -304,7 +304,7 @@ describe.skipIf(MODE === 'record')('web e2e: conversational reminders', () => {
   const everyAdapter = new EveryReminderAdapter()
 
   beforeAll(async () => {
-    const root = await mkdtemp(join(tmpdir(), 'ah-schedule-every-step-'))
+    const root = await mkdtemp(join(tmpdir(), 'squid-schedule-every-step-'))
     overlayRoot = root
     scaffold = await launchWebScaffold({
       extraOverlayPath: [await writeEveryStepOverlay(root)],
@@ -328,7 +328,7 @@ describe.skipIf(MODE === 'record')('web e2e: conversational reminders', () => {
       locale: 'en-US',
       timezoneId: AT_BROWSER_ZONE,
     })
-    await page.addInitScript(() => { localStorage.setItem('ah.locale', 'en') })
+    await page.addInitScript(() => { localStorage.setItem('squid.locale', 'en') })
     tripwire = watchConsole(page)
     await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
     await page.waitForSelector('[class*="frame"]', { timeout: 30_000 })
@@ -760,7 +760,7 @@ describe.skipIf(MODE === 'record')('web e2e: active Schedule catalog', () => {
 
   beforeAll(async () => {
     const fixture = await readFile(CATALOG_FIXTURE, 'utf8')
-    const root = await mkdtemp(join(tmpdir(), 'ah-schedule-catalog-'))
+    const root = await mkdtemp(join(tmpdir(), 'squid-schedule-catalog-'))
     overlayRoot = root
     scaffold = await launchWebScaffold({
       extraOverlayPath: [await writeEveryStepOverlay(root)],
@@ -788,7 +788,7 @@ describe.skipIf(MODE === 'record')('web e2e: active Schedule catalog', () => {
       timezoneId: AT_BROWSER_ZONE,
     })
     await page.clock.setFixedTime(new Date(CATALOG_NOW))
-    await page.addInitScript(() => { localStorage.setItem('ah.locale', 'en') })
+    await page.addInitScript(() => { localStorage.setItem('squid.locale', 'en') })
     tripwire = watchConsole(page)
     await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
     await page.waitForSelector('[class*="frame"]', { timeout: 30_000 })
@@ -900,8 +900,8 @@ describe.skipIf(MODE === 'record')('web e2e: active Schedule catalog', () => {
     // The delivered composition carries the Schedule service and its task page;
     // the clock stays preset-level, so no Host row declares it.
     for (const row of [
-      { id: 'schedule', name: '@anotherharness/ah-schedule' },
-      { id: 'ui-schedule', name: '@anotherharness/ah-client-ui-schedule' },
+      { id: 'schedule', name: '@squidharness/squid-schedule' },
+      { id: 'ui-schedule', name: '@squidharness/squid-client-ui-schedule' },
     ]) {
       expect(shipped.filter(entry => entry.id === row.id && entry.name === row.name && entry.disabled !== true))
         .toHaveLength(1)
@@ -917,17 +917,17 @@ describe.skipIf(MODE === 'record')('web e2e: active Schedule catalog', () => {
     for (const id of ['preset-standard', 'preset-ptc', 'preset-cordis']) {
       const plugins = presetPlugins(id)
       expect(plugins.filter(row => row.id === 'time-context'
-        && row.name === '@anotherharness/ah-time-context')).toHaveLength(1)
+        && row.name === '@squidharness/squid-time-context')).toHaveLength(1)
       expect(plugins.filter(row => row.id === 'tool-schedule'
-        && row.name === '@anotherharness/ah-tool-schedule')).toHaveLength(1)
-      for (const name of ['@anotherharness/ah-time-context', '@anotherharness/ah-tool-schedule']) {
+        && row.name === '@squidharness/squid-tool-schedule')).toHaveLength(1)
+      for (const name of ['@squidharness/squid-time-context', '@squidharness/squid-tool-schedule']) {
         const matches = plugins.filter(row => row.name === name)
         expect(matches).toHaveLength(1)
         expect(matches[0]?.disabled).not.toBe(true)
       }
     }
-    expect(presetPlugins('preset-minimal').some(row => row.name === '@anotherharness/ah-time-context'
-      || row.name === '@anotherharness/ah-tool-schedule')).toBe(false)
+    expect(presetPlugins('preset-minimal').some(row => row.name === '@squidharness/squid-time-context'
+      || row.name === '@squidharness/squid-tool-schedule')).toBe(false)
 
     await page.getByRole('button', { name: 'Automation tasks', exact: true }).click()
     const manager = page.getByTestId('task-manager-page')

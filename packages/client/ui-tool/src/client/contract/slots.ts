@@ -1,17 +1,17 @@
 /** Tool UI slot declarations and their composed component props. */
 import type {
   HostObservable, InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, SessionIdOf,
-} from '@anotherharness/ah-client-ui-slots'
-import type { RemoteHostFacts } from '@anotherharness/ah-api-remotes/client'
+} from '@squidharness/squid-client-ui-slots'
+import type { RemoteHostFacts } from '@squidharness/squid-api-remotes/client'
 import type {
   OpenFileOptions, PreparingToolCall, StartedToolCall,
   ToolResultNode, UseDisclosure,
-} from '@anotherharness/ah-client-ui-chat/client'
-import type { MessageImageLoader, MessageImageSource } from '@anotherharness/ah-client-ui-conversation/client'
-import type { AskUserQuestionAnswerItem, AskUserQuestionItem } from '@anotherharness/ah-user-questions/types'
-import type {} from '@anotherharness/ah-client-locale/client'
+} from '@squidharness/squid-client-ui-chat/client'
+import type { MessageImageLoader, MessageImageSource } from '@squidharness/squid-client-ui-conversation/client'
+import type { AskUserQuestionAnswerItem, AskUserQuestionItem } from '@squidharness/squid-user-questions/types'
+import type {} from '@squidharness/squid-client-locale/client'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface SlotMap {
     /**
      * Keyed Tool call view dispatched by wire Tool name. Any name is allowed,
@@ -130,7 +130,7 @@ export interface UserQuestionPanels {
   review(sessionId: SessionIdOf, callId: string, record: UserQuestionRecord): boolean
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Optional user-question answer-panel provider. */
     userQuestionPanels: UserQuestionPanels

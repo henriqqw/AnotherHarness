@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { pathToFileURL } from 'node:url'
-import Loader from '@anotherharness/cordis-plugin-loader'
+import Loader from '@squidharness/cordis-plugin-loader'
 
 const ctx = new Context()
 ctx.baseUrl = pathToFileURL(process.cwd()).href + '/'
 
 await ctx.plugin(Loader)
 await ctx.loader.create({
-  name: '@anotherharness/cordis-plugin-include',
+  name: '@squidharness/cordis-plugin-include',
   config: {
     path: './cordis.yml',
   },

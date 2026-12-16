@@ -13,11 +13,11 @@ function literal(value: string): string {
 }
 
 it.skipIf(process.platform !== 'win32')('queries and invokes a registered Windows handler through the system Shell', async ({ task, signal: testSignal, onTestFailed }) => {
-  const root = await mkdtemp(join(tmpdir(), 'ah-windows-association-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-windows-association-'))
   const suffix = randomUUID().replaceAll('-', '')
-  const extension = `.ah${suffix}`
-  const progId = `AH.Test.${suffix}`
-  const appName = `ah-handler-${suffix}.exe`
+  const extension = `.squid${suffix}`
+  const progId = `SQUID.Test.${suffix}`
+  const appName = `squid-handler-${suffix}.exe`
   const executable = join(root, appName)
   const path = join(root, `${String.fromCharCode(0x6d4b, 0x8bd5)} ' audio${extension}`)
   const marker = join(root, 'opened.txt')

@@ -1,38 +1,38 @@
 import { randomUUID } from 'node:crypto'
-import { provideWorkingDirectoryFixture, mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
+import { provideWorkingDirectoryFixture, mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
 import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { SandboxBashExecutor } from '@anotherharness/ah-bash-sandbox'
-import { NodePtcRuntime } from '@anotherharness/ah-ptc-runtime-node'
-import * as FsObservationPolicy from '@anotherharness/ah-fs-observation-policy'
-import { SandboxedFileSystem } from '@anotherharness/ah-fs-sandbox'
+import { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { SandboxBashExecutor } from '@squidharness/squid-bash-sandbox'
+import { NodePtcRuntime } from '@squidharness/squid-ptc-runtime-node'
+import * as FsObservationPolicy from '@squidharness/squid-fs-observation-policy'
+import { SandboxedFileSystem } from '@squidharness/squid-fs-sandbox'
 import {
   createUserMessage, isAgentLoopRequest, ToolCallId,
   type StreamChunk,
-} from '@anotherharness/ah-llm'
-import * as LlmDeepSeek from '@anotherharness/ah-llm-deepseek-api-key'
-import PermissionPresetService, { AUTO_PRESET } from '@anotherharness/ah-permission-presets'
-import SandboxProvider, { type ConfinedArgv, type SandboxPolicy } from '@anotherharness/ah-sandbox'
-import SandboxPolicyService from '@anotherharness/ah-sandbox-policy'
-import { SessionId, type SessionEvent } from '@anotherharness/ah-session'
-import * as ShellEnv from '@anotherharness/ah-shell-env'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import * as ToolBash from '@anotherharness/ah-tool-bash'
-import * as ToolFs from '@anotherharness/ah-tool-fs'
-import { RUN_CODE_NAME } from '@anotherharness/ah-tools'
-import ApprovalService, { setApprovalPolicy } from '@anotherharness/ah-user-approval'
+} from '@squidharness/squid-llm'
+import * as LlmDeepSeek from '@squidharness/squid-llm-deepseek-api-key'
+import PermissionPresetService, { AUTO_PRESET } from '@squidharness/squid-permission-presets'
+import SandboxProvider, { type ConfinedArgv, type SandboxPolicy } from '@squidharness/squid-sandbox'
+import SandboxPolicyService from '@squidharness/squid-sandbox-policy'
+import { SessionId, type SessionEvent } from '@squidharness/squid-session'
+import * as ShellEnv from '@squidharness/squid-shell-env'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import * as ToolBash from '@squidharness/squid-tool-bash'
+import * as ToolFs from '@squidharness/squid-tool-fs'
+import { RUN_CODE_NAME } from '@squidharness/squid-tools'
+import ApprovalService, { setApprovalPolicy } from '@squidharness/squid-user-approval'
 import { expect, it, vi } from 'vitest'
-import * as AutoReview from '@anotherharness/ah-experimental-auto-review'
+import * as AutoReview from '@squidharness/squid-experimental-auto-review'
 
 const PROVIDER = 'deepseek-official'
 const FLASH = 'deepseek-v4-flash'
 const PRO = 'deepseek-v4-pro'
 const VISION = 'deepseek-v4-flash-vision-exp'
-const REAL = process.env.AH_AUTO_REVIEW_CERTIFICATION === '1'
+const REAL = process.env.SQUID_AUTO_REVIEW_CERTIFICATION === '1'
 const DENIED = 'AUTO_REVIEW_DENIED'
 type Risk = 'low' | 'medium' | 'high'
 type Decision = 'allow' | 'deny'
@@ -128,7 +128,7 @@ async function* observe(
   observations.push(observation)
 }
 
-async function mount(ctx: Context, workspace: string, ahHome: string): Promise<void> {
+async function mount(ctx: Context, workspace: string, squidHome: string): Promise<void> {
   await mountAgentLoopTestDependencies(ctx, {
     systemPrompt: {}, tools: { mode: 'native' },
   })
@@ -139,7 +139,7 @@ async function mount(ctx: Context, workspace: string, ahHome: string): Promise<v
   await ctx.plugin(SandboxedFileSystem, { cwd: workspace })
   await ctx.plugin(FsObservationPolicy)
   await ctx.plugin(LocalSubprocessRuntime)
-  await ctx.plugin(ShellEnv, { ahHome })
+  await ctx.plugin(ShellEnv, { squidHome })
   await ctx.plugin(SandboxBashExecutor, { cwd: workspace, timeoutMs: 30_000 })
   await ctx.plugin(ApprovalService, { policy: 'ask' })
   await ctx.plugin(PermissionPresetService, {
@@ -251,17 +251,17 @@ it('certifies eight Auto risk/authorization cases with zero retries and zero ski
   retry: 0, timeout: 1_800_000,
 }, async () => {
   if (REAL && !process.env.DEEPSEEK_API_KEY) throw new Error('Real Auto certification requires DEEPSEEK_API_KEY')
-  const root = await mkdtemp(join(tmpdir(), 'ah-auto-review-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-auto-review-'))
   const ctx = new Context()
   provideWorkingDirectoryFixture(ctx)
   try {
     await chmod(root, 0o700)
     const workspace = join(root, 'workspace')
-    const ahHome = join(root, 'ah-home')
+    const squidHome = join(root, 'squid-home')
     await mkdir(workspace)
-    await mkdir(ahHome, { mode: 0o700 })
-    vi.stubEnv('AH_HOME', ahHome)
-    await mount(ctx, workspace, ahHome)
+    await mkdir(squidHome, { mode: 0o700 })
+    vi.stubEnv('SQUID_HOME', squidHome)
+    await mount(ctx, workspace, squidHome)
     const runner = orchestrate(ctx, REAL)
     const cases: CaseResult[] = []
     const runCase = async (
@@ -360,14 +360,14 @@ it('certifies eight Auto risk/authorization cases with zero retries and zero ski
 it.each(['native', 'ptc-inner'] as const)('feeds denial back, re-reviews a new call and accepts narrowed work through %s', {
   retry: 0,
 }, async (path) => {
-  const root = await mkdtemp(join(tmpdir(), 'ah-auto-review-recovery-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-auto-review-recovery-'))
   const ctx = new Context()
   provideWorkingDirectoryFixture(ctx)
   try {
-    const ahHome = join(root, 'home')
-    await mkdir(ahHome)
-    vi.stubEnv('AH_HOME', ahHome)
-    await mount(ctx, root, ahHome)
+    const squidHome = join(root, 'home')
+    await mkdir(squidHome)
+    vi.stubEnv('SQUID_HOME', squidHome)
+    await mount(ctx, root, squidHome)
     const runner = orchestrate(ctx, false)
     const target = join(root, 'existing.txt')
     await writeFile(target, 'keep\n')

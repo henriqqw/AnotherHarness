@@ -1,5 +1,5 @@
 /** Client-safe payloads and event declarations owned by the agent-preset domain. */
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { SessionId } from '@squidharness/squid-session/types'
 
 
 /**
@@ -36,7 +36,7 @@ export interface AgentPresetDocument {
   readonly description?: string
 }
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** No declaration supplies the requested identity. */
     'agent-preset/not-found': { readonly agentPreset: string; readonly available: readonly string[] }
@@ -47,7 +47,7 @@ declare module '@anotherharness/ah-typert-protocol' {
   }
 }
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     agentPreset: string | null
   }
@@ -57,7 +57,7 @@ declare module '@anotherharness/ah-session-projection/types' {
   }
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /**
      * One session committed a different agent preset to its durable log.

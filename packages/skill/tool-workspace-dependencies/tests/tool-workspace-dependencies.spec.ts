@@ -4,14 +4,14 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import z from '@anotherharness/schemastery'
-import AgentRegistry from '@anotherharness/ah-agent'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import { ToolCallId } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import z from '@squidharness/schemastery'
+import AgentRegistry from '@squidharness/squid-agent'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import { ToolCallId } from '@squidharness/squid-llm'
 import * as workspaceDependencies from '../src/index.ts'
 import { installPrimaryRuntime, parsePrimaryRuntime, readPrimaryRuntime, resolvePrimaryRuntime, workspaceDependencyPaths, type PrimaryRuntimeManifest } from '../src/index.ts'
 
@@ -27,10 +27,10 @@ afterEach(async () => {
 })
 
 async function fixture() {
-  const directory = await mkdtemp(join(tmpdir(), 'ah-primary-runtime-'))
+  const directory = await mkdtemp(join(tmpdir(), 'squid-primary-runtime-'))
   roots.push(directory)
   const source = join(directory, 'resources')
-  const root = join(directory, 'home', 'ah-runtimes', 'ah-primary-runtime')
+  const root = join(directory, 'home', 'squid-runtimes', 'squid-primary-runtime')
   const manifest: PrimaryRuntimeManifest = {
     desktopVersion: '1.0.0', platform: process.platform, arch: process.arch,
     python: '3.12.14', node: '24.21.0', pnpm: '11.7.0',
@@ -235,7 +235,7 @@ it('uses a payload in place without copying and tolerates a payload without Node
     pythonPackages: join(source, 'dependencies', 'python', ...(process.platform === 'win32' ? ['Lib'] : ['lib', 'python3.12']), 'site-packages'),
     pythonDistributions: { 'python-docx': '1.2.0' },
   })
-  await expect(readFile(join(directory, 'home', 'ah-runtimes', 'ah-primary-runtime', 'runtime.json'))).rejects.toMatchObject({ code: 'ENOENT' })
+  await expect(readFile(join(directory, 'home', 'squid-runtimes', 'squid-primary-runtime', 'runtime.json'))).rejects.toMatchObject({ code: 'ENOENT' })
   await rm(paths.python)
   await expect(resolvePrimaryRuntime(source)).rejects.toMatchObject({ code: 'ENOENT' })
 })

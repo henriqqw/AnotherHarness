@@ -1,4 +1,4 @@
-You are an AI agent powered by AnotherHarness.
+You are an AI agent powered by SQUID.
 
 Check the [exit code: N] marker on every bash result; investigate failures before moving on.
 

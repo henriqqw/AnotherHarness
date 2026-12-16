@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { createScope } from '@anotherharness/ah-scope'
-import { assembleContextFor } from '@anotherharness/ah-agent'
+import { createScope } from '@squidharness/squid-scope'
+import { assembleContextFor } from '@squidharness/squid-agent'
 import { entryListProblem } from '../src/index.ts'
 import { currentKey, harness, declare, contribution, agentOn, liveRegistries, plugin } from './harness.ts'
 import { omitsGeneratedPage } from '../../../settings/settings/tests/live-config.ts'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+import Loader from '@squidharness/cordis-plugin-loader'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 import AgentPresets from '../src/index.ts'
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 
 const contexts: Context[] = []
 afterEach(async () => { for (const ctx of contexts.splice(0)) await ctx.fiber.dispose() })
@@ -341,7 +341,7 @@ it('refuses to inherit a revision owned by a different registry', async () => {
 
 it('validates malformed child YAML at the declaring plugin and retains diagnostics', async () => {
   const ctx = await setup()
-  const { default: Preset } = await import('@anotherharness/ah-agent-preset')
+  const { default: Preset } = await import('@squidharness/squid-agent-preset')
   ctx.loader.builtins.preset = Preset
   await ctx.loader.root.update([{ id: 'invalid', name: 'cordis:preset', config: { id: 'invalid', plugins: [1] } }])
   expect((await ctx.agentPresets.resolve('invalid')).broken).toContain('not a plugin row')

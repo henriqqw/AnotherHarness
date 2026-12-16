@@ -1,16 +1,16 @@
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { describe, expect, it } from 'vitest'
-import { Context, Service, symbols } from '@anotherharness/cordis'
+import { Context, Service, symbols } from '@squidharness/cordis'
 import { z } from 'zod'
-import { apply as applyConnection, inject as connectionInject } from '@anotherharness/ah-client-connection'
+import { apply as applyConnection, inject as connectionInject } from '@squidharness/squid-client-connection'
 import type {
   ConnectionRpcHandler,
   HostConnectionHandle,
   PeerId,
   PeerScope,
-} from '@anotherharness/ah-client-connection'
-import type { WebServer, WebRoute } from '@anotherharness/ah-host-webserver'
+} from '@squidharness/squid-client-connection'
+import type { WebServer, WebRoute } from '@squidharness/squid-host-webserver'
 import {
   bindTypertRemote,
   Remote,
@@ -20,9 +20,9 @@ import {
   type TypertContext,
   type TypertLookup,
   type TypertLookupProvider,
-} from '@anotherharness/ah-typert-protocol'
-import TypertRegistry, { type TypertContribution } from '@anotherharness/ah-typert-registry'
-import TypertGatewayService, { TypertGatewayError } from '@anotherharness/ah-api-gateway'
+} from '@squidharness/squid-typert-protocol'
+import TypertRegistry, { type TypertContribution } from '@squidharness/squid-typert-registry'
+import TypertGatewayService, { TypertGatewayError } from '@squidharness/squid-api-gateway'
 import { provideBrowserCredentials } from './browser-credentials.ts'
 
 interface FixtureAgent {
@@ -33,7 +33,7 @@ interface MarkedContext extends Context {
   readonly fixtureScope?: string
 }
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface TypertLookupMap {
     gatewayFixture: TypertLookup<FixtureAgent, string>
     gatewayFixtureAlias: TypertLookup<FixtureAgent, string>

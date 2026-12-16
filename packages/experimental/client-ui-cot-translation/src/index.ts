@@ -1,12 +1,12 @@
 /** Host access to machine translation of displayed reasoning. */
 import { addAbortListener } from 'node:events'
-import { Context, type Volatile } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { Remote, RemoteError, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
-import type {} from '@anotherharness/ah-settings'
-import type {} from '@anotherharness/ah-api-session-controller'
-import { TranslationError } from '@anotherharness/ah-experimental-translator'
-import type { TranslationRequest, TranslationSpec } from '@anotherharness/ah-experimental-translator/types'
+import { Context, type Volatile } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { Remote, RemoteError, TypertRemoteService } from '@squidharness/squid-typert-protocol'
+import type {} from '@squidharness/squid-settings'
+import type {} from '@squidharness/squid-api-session-controller'
+import { TranslationError } from '@squidharness/squid-experimental-translator'
+import type { TranslationRequest, TranslationSpec } from '@squidharness/squid-experimental-translator/types'
 import { LANGUAGE_PREFERENCE_PATTERN, PROVIDER_PREFERENCES } from './preferences.ts'
 import type { CotTranslationPreferences, CotTranslationSnapshot } from './types.ts'
 
@@ -18,7 +18,7 @@ export interface Config {
   targetLanguage: Volatile<string>
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Remote consumer of the experimental translation service. */
     cotTranslation: CotTranslationController

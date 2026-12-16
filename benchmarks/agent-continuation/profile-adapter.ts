@@ -1,8 +1,8 @@
 /** Compiled synthetic model for the shipped sdk-minimal profile; tools remain production plugins. */
 
-import type { Context } from '@anotherharness/cordis'
-import { LlmAdapter, ToolCallId } from '@anotherharness/ah-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@anotherharness/ah-llm'
+import type { Context } from '@squidharness/cordis'
+import { LlmAdapter, ToolCallId } from '@squidharness/squid-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@squidharness/squid-llm'
 import { response, WORKLOAD } from './workload.ts'
 
 class ProfileAdapter extends LlmAdapter {

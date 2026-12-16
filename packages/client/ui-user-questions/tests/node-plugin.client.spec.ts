@@ -1,8 +1,8 @@
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
-import ToolRuntime from '@anotherharness/ah-tools'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import UserQuestionService from '@anotherharness/ah-user-questions'
+import ToolRuntime from '@squidharness/squid-tools'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import UserQuestionService from '@squidharness/squid-user-questions'
 import { apply } from '../src/index.ts'
 
 let ctx: Context | undefined

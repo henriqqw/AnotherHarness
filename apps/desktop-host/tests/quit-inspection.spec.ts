@@ -1,8 +1,8 @@
-import { Context } from '@anotherharness/cordis'
-import { JobId, JobRegistry } from '@anotherharness/ah-jobs'
-import type { JobStatus, JobView } from '@anotherharness/ah-jobs'
-import { SessionId } from '@anotherharness/ah-session/types'
-import type { SessionActivity } from '@anotherharness/ah-workspace'
+import { Context } from '@squidharness/cordis'
+import { JobId, JobRegistry } from '@squidharness/squid-jobs'
+import type { JobStatus, JobView } from '@squidharness/squid-jobs'
+import { SessionId } from '@squidharness/squid-session/types'
+import type { SessionActivity } from '@squidharness/squid-workspace'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { installDesktopQuitInspection } from '../src/quit-inspection.ts'
 

@@ -20,17 +20,17 @@
  * guide registers through those stages unmodified, exactly as a type shipped
  * from another package does — `ui-sidebar-documentpreview` is the live proof.
  */
-import type {} from '@anotherharness/ah-client-shortcuts/client'
+import type {} from '@squidharness/squid-client-shortcuts/client'
 import { observeSidebarFocus } from './focus.ts'
 import { registerSidebarShortcuts } from './shortcuts.ts'
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-client-resources/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-session/client'
-import type { ILayout } from '@anotherharness/ah-client-ui-layout/client'
-import type {} from '@anotherharness/ah-client-ui-layout/client'
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-client-resources/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-session/client'
+import type { ILayout } from '@squidharness/squid-client-ui-layout/client'
+import type {} from '@squidharness/squid-client-ui-layout/client'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type {} from './contract/slots.ts'
 import { GuideBody, type GuideInjected } from './tabs/guide/GuideBody.tsx'
 import { GuideTitle } from './tabs/guide/GuideTitle.tsx'
@@ -45,7 +45,7 @@ import { createSidebarRightStore } from './stores.ts'
 import { en, zh } from './locales.ts'
 import { GUIDE_ID, guideDefinition } from './tabs/guide/definition.ts'
 import { guideTabInfoFactory, tabInfoFactory } from './tab-info.ts'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
 import { defaultSeed } from './contract/seed.ts'
 
 export type { SidebarRightTarget } from './focus.ts'
@@ -70,7 +70,7 @@ export type {
   SidebarRightTabParams, SidebarRightTabParamsFor, SidebarRightTabParamsMap,
 } from './contract/params.ts'
 // The layout ids and rectangle the navigation face takes, so a caller needs no import from the kit.
-export type { FloatRect, PaneId, TabId, TabRecord } from '@anotherharness/ah-client-ui-dockkit'
+export type { FloatRect, PaneId, TabId, TabRecord } from '@squidharness/squid-client-ui-dockkit'
 export type { PinResource, SidebarRightNavigator, TabOccurrence, SidebarRightOccurrenceId } from './tab-domain.ts'
 export type { SidebarRightKey } from './locales.ts'
 export type { OpenContentIntent } from './stores.ts'
@@ -82,7 +82,7 @@ const NS = 'sidebarRight'
 /** Required browser services: the slot registry, the frame's panel actions, copy, and the resource model. */
 export const inject = ['slots', 'layout', 'locale', 'resources', 'sessions', 'uiSession', 'shortcuts']
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Right-Sidebar navigation and presentation face. */
     sidebarRight: SidebarRightController

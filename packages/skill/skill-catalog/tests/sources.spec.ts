@@ -3,14 +3,14 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync,
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import { boot, initProfile, readProfilePatches, type ProfileContext } from '@anotherharness/ah-app-boot'
-import ConfigEditor from '@anotherharness/ah-config-editor'
-import Settings from '@anotherharness/ah-settings'
-import SkillRegistry from '@anotherharness/ah-skill'
-import Storage from '@anotherharness/ah-storage'
-import * as StorageDomain from '@anotherharness/ah-storage-domain'
-import * as StorageJson from '@anotherharness/ah-storage-json'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
+import { boot, initProfile, readProfilePatches, type ProfileContext } from '@squidharness/squid-app-boot'
+import ConfigEditor from '@squidharness/squid-config-editor'
+import Settings from '@squidharness/squid-settings'
+import SkillRegistry from '@squidharness/squid-skill'
+import Storage from '@squidharness/squid-storage'
+import * as StorageDomain from '@squidharness/squid-storage-domain'
+import * as StorageJson from '@squidharness/squid-storage-json'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
 import SkillCatalog, { gitTransport, isGitRef, newSourceId, sourceRejection, type SkillSourceRequest } from '../src/index.ts'
 import { sourceConfigs } from '../src/source.ts'
 import {
@@ -19,13 +19,13 @@ import {
 
 /** Boot a profile whose bundle mounts the catalog with Settings, storage, and the local subprocess runtime. */
 async function profile() {
-  const home = realpathSync(mkdtempSync(join(tmpdir(), 'ah-skill-catalog-profile-')))
+  const home = realpathSync(mkdtempSync(join(tmpdir(), 'squid-skill-catalog-profile-')))
   const dir = join(home, 'profiles', 'test')
   initProfile(dir, ['test-bundle'])
   const bundle = join(dir, 'node_modules', 'test-bundle')
   mkdirSync(bundle, { recursive: true })
   writeFileSync(join(home, 'package.json'), '{"name":"test-installation"}\n')
-  writeFileSync(join(bundle, 'package.json'), JSON.stringify({ name: 'test-bundle', version: '1.0.0', ah: { bundle: { patch: 'cordis.patch.yml' } } }))
+  writeFileSync(join(bundle, 'package.json'), JSON.stringify({ name: 'test-bundle', version: '1.0.0', squid: { bundle: { patch: 'cordis.patch.yml' } } }))
   writeFileSync(join(bundle, 'cordis.patch.yml'), [
     '- insert:',
     '    - { id: config-editor, name: "cordis:editor" }',
@@ -69,7 +69,7 @@ describe('skill catalog sources', { timeout: GIT_SUITE_TIMEOUT_MS }, () => {
         source: { id: 'skills', kind: 'git', url: 'https://example.invalid/team/skills.git' }, refresh: {}, bundles: [], invalid: [],
       })
       expect(patchText(patchPath)).toContain('id: skills')
-      const folder = scratch('ah-skill-catalog-My Folder-')
+      const folder = scratch('squid-skill-catalog-My Folder-')
       const local = await catalog.addSource({ kind: 'local', path: folder })
       expect(local.source).toMatchObject({ kind: 'local', path: folder })
       const scp = await catalog.addSource({ kind: 'git', url: 'git@example.invalid:team/skills.git', ref: 'release/v1' })
@@ -135,7 +135,7 @@ describe('skill catalog sources', { timeout: GIT_SUITE_TIMEOUT_MS }, () => {
     try {
       ctx = await start()
       const catalog = ctx.get('skillCatalog')!
-      const folder = scratch('ah-skill-catalog-local-')
+      const folder = scratch('squid-skill-catalog-local-')
       writeTree(folder, { 'tool/SKILL.md': skillText('tool') })
       const local = await catalog.addSource({ kind: 'local', path: folder })
       await catalog.refresh({ sourceId: local.source.id })
@@ -172,7 +172,7 @@ describe('skill catalog sources', { timeout: GIT_SUITE_TIMEOUT_MS }, () => {
 
   it('AC-1: without the settings service and a profile entry, sources cannot change', async () => {
     const { catalog } = await catalogHarness()
-    await expect(catalog.addSource({ kind: 'local', path: scratch('ah-skill-catalog-local-') }))
+    await expect(catalog.addSource({ kind: 'local', path: scratch('squid-skill-catalog-local-') }))
       .rejects.toThrow('changing sources requires the settings service and a profile entry')
     expect(await catalog.sources()).toEqual([])
   })

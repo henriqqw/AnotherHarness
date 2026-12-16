@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 /** FontSizeRow behavior: value display, arrow clicks drive setFontSize,
  * bound-value arrows disable, display follows the store mirror. */
-import type { GlobalStandardProps } from '@anotherharness/ah-client-ui-slots'
+import type { GlobalStandardProps } from '@squidharness/squid-client-ui-slots'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import type { SessionListState } from '@anotherharness/ah-api-session-controller/client'
-import type { WorkspaceSnapshot } from '@anotherharness/ah-api-workspace-controller/client'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { bindSnapshotSelector } from '@anotherharness/ah-client-test-runtime'
+import type { SessionListState } from '@squidharness/squid-api-session-controller/client'
+import type { WorkspaceSnapshot } from '@squidharness/squid-api-workspace-controller/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { bindSnapshotSelector } from '@squidharness/squid-client-test-runtime'
 import { FontSizeRow } from '../src/client/FontSizeRow.tsx'
 import type { FontSizeRowComponentProps } from '../src/client/FontSizeRow.tsx'
 import { createFontRowStore } from '../src/client/settings-store.ts'

@@ -7,16 +7,16 @@
  * ordering. Each provider owns its storage runtime; this suite pins the
  * equivalent observable behavior the seam requires.
  *
- * @module @anotherharness/ah-session-persistence/tests/live-write-contract
+ * @module @squidharness/squid-session-persistence/tests/live-write-contract
  */
 
 import { describe, expect, it, vi } from 'vitest'
-import type { Context } from '@anotherharness/cordis'
-import { appendPluginRecord, pluginRecordOf, SessionId } from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import type { Context } from '@squidharness/cordis'
+import { appendPluginRecord, pluginRecordOf, SessionId } from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
 import type { SessionPersistence } from '../src/index.ts'
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface PluginRecordMap {
     'plugin:persistence-test/state': { count: number }
   }

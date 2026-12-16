@@ -22,7 +22,7 @@ A teardown that issues kills/aborts but returns before the work stops leaves orp
 
 ## Contain callback exceptions in the dispatcher
 
-Catch and report each listener's exception without rejecting the dispatch promise or starving later listeners. The listener's owner must handle state it mutates under the [error-handling rules](../.agents/skills/ah-error-handling/SKILL.md#catch-recover-or-stop); catching alone does not restore state.
+Catch and report each listener's exception without rejecting the dispatch promise or starving later listeners. The listener's owner must handle state it mutates under the [error-handling rules](../.agents/skills/squid-error-handling/SKILL.md#catch-recover-or-stop); catching alone does not restore state.
 
 ## Never hand untrusted output the ambient environment or predictable paths
 

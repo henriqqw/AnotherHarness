@@ -27,8 +27,8 @@ const regionRules = [...css.matchAll(/(?<sel>[^{}]+)\{(?<body>[^{}]*)\}/g)]
 
 it('keeps Windows floating headers 20px below the caption, including restored positions', () => {
   const captionRule = css.split(':global(html[data-windows-titlebar]) .float')[1]?.split('}')[0]
-  expect(captionRule).toContain('--ah-dockkit-float-top: calc(var(--ah-windows-titlebar-height) + 20px);')
-  expect(css).toMatch(/:global\(html\[data-windows-titlebar\]\[data-fullscreen\]\) \.float\s*\{\s*--ah-dockkit-float-top: 20px;/)
+  expect(captionRule).toContain('--squid-dockkit-float-top: calc(var(--squid-windows-titlebar-height) + 20px);')
+  expect(css).toMatch(/:global\(html\[data-windows-titlebar\]\[data-fullscreen\]\) \.float\s*\{\s*--squid-dockkit-float-top: 20px;/)
 })
 
 describe('macOS app-region ownership', () => {

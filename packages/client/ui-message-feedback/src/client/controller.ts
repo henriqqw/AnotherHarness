@@ -4,17 +4,17 @@
  * version this controller last observed, and a `version-conflict` reply carries
  * the authoritative item, so a lost race reconciles from the reply itself
  * instead of refetching the whole Session.
- * @module @anotherharness/ah-client-ui-message-feedback/client/controller
+ * @module @squidharness/squid-client-ui-message-feedback/client/controller
  */
 
-import type { HostObservable } from '@anotherharness/ah-client-ui-slots'
-import type { ClientRemote, MessageId } from '@anotherharness/ah-api-remotes/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { FeedbackRecord } from '@anotherharness/ah-command-feedback/types'
+import type { HostObservable } from '@squidharness/squid-client-ui-slots'
+import type { ClientRemote, MessageId } from '@squidharness/squid-api-remotes/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { FeedbackRecord } from '@squidharness/squid-command-feedback/types'
 import type {
   MessageFeedbackItem,
   MessageFeedbackRating,
-} from '@anotherharness/ah-message-feedback/types'
+} from '@squidharness/squid-message-feedback/types'
 
 /** Load state of the one list read that seeds every per-message control. */
 export type MessageFeedbackStatus = 'cold' | 'loading' | 'ready' | 'error'

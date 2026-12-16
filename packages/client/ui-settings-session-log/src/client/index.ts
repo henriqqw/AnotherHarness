@@ -1,14 +1,14 @@
 /** General settings companion for the Host Session-log upload configuration. */
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-client-locale/client'
-import type {} from '@anotherharness/ah-client-ui-settings/client'
-import type {} from '@anotherharness/ah-client-ui-layout/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-client-locale/client'
+import type {} from '@squidharness/squid-client-ui-settings/client'
+import type {} from '@squidharness/squid-client-ui-layout/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
 import { UploadPreference, type UploadSettings } from './upload-preference.ts'
 import { UploadRow, UploadToast, type UploadInjected } from './UploadRow.tsx'
 import { en, zh } from './locales.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** API Session-log preference copy. */
     'settings.sessionLog': keyof typeof en

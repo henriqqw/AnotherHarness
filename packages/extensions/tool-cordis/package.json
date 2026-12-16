@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-tool-cordis",
+  "name": "@squidharness/squid-tool-cordis",
   "description": "Read-only runtime API inspection for Harness plugin development",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -32,22 +32,22 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-app-boot": "workspace:*",
-    "@anotherharness/ah-cordis-host-runner": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-app-boot": "workspace:*",
+    "@squidharness/squid-cordis-host-runner": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-group": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-app-boot": "workspace:*",
-    "@anotherharness/ah-cordis-host-runner": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-group": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-app-boot": "workspace:*",
+    "@squidharness/squid-cordis-host-runner": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/schemastery": "workspace:~"
   }
 }

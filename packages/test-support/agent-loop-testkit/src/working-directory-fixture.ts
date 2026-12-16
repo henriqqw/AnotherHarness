@@ -1,7 +1,7 @@
 /** Directory collaborator for consumer-only tests with structural Agent stubs. */
-import type { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { Session } from '@anotherharness/ah-session'
+import type { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import type { Session } from '@squidharness/squid-session'
 
 /**
  * Supply fixed directory values without filesystem checks or durable changes.

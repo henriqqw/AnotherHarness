@@ -1,7 +1,7 @@
 /** Coordinates onboarding navigation, transitions and the shared native recharge page. */
-import type { ProductEventMap } from '@anotherharness/ah-client-product-analytics/client'
+import type { ProductEventMap } from '@squidharness/squid-client-product-analytics/client'
 import { useEffect, useRef, useState } from 'react'
-import { Button } from '@anotherharness/ah-client-ui-primitives'
+import { Button } from '@squidharness/squid-client-ui-primitives'
 import { hasOnboardingCredit } from './onboarding-balance.ts'
 import { OnboardingSurface } from './OnboardingSurface.tsx'
 import type { DesktopOnboardingProps } from './onboarding-contract.ts'

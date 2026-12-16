@@ -1,7 +1,7 @@
 /** Derive editable forms and plain values from plugin Config schemas. */
 import { redactSecrets } from './redact.ts'
-import z from '@anotherharness/schemastery'
-import { isVolatile } from '@anotherharness/cosmokit'
+import z from '@squidharness/schemastery'
+import { isVolatile } from '@squidharness/cosmokit'
 
 /** Remove runtime references from a configuration snapshot.
  * @param value Parsed Config output.

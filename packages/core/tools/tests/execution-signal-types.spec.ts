@@ -1,13 +1,13 @@
 import { describe, expectTypeOf, it } from 'vitest'
-import type { Context } from '@anotherharness/cordis'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import { defineTool } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import { ToolCallId } from '@squidharness/squid-llm'
+import { defineTool } from '@squidharness/squid-tools'
 import type {
   ToolDispatchExecution,
   ToolExecution,
   ToolExecutionInput,
   ToolRunContext,
-} from '@anotherharness/ah-tools'
+} from '@squidharness/squid-tools'
 
 function inputAndExecutionContracts(
   input: ToolExecutionInput,

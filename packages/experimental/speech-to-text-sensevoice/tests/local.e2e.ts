@@ -1,21 +1,21 @@
 /** Explicit opt-in real SenseVoice inference, including the managed runtime when no overrides are supplied. */
 import { readFile } from 'node:fs/promises'
-import { Context } from '@anotherharness/cordis'
-import LocalSubprocess from '@anotherharness/ah-subprocess-local'
+import { Context } from '@squidharness/cordis'
+import LocalSubprocess from '@squidharness/squid-subprocess-local'
 import { expect, it, vi } from 'vitest'
 import { Config } from '../src/config.ts'
 import { SenseVoiceWorker } from '../src/recognizer.ts'
 
-const { AH_SPEECH_E2E_ROOT: dataRoot, AH_SPEECH_E2E_AUDIO: audioPath } = process.env
+const { SQUID_SPEECH_E2E_ROOT: dataRoot, SQUID_SPEECH_E2E_AUDIO: audioPath } = process.env
 
 it.skipIf(!dataRoot || !audioPath)('prepares a real local recognizer, transcribes speech, and releases it', { timeout: 3_660_000, retry: 0 }, async () => {
   const ctx = new Context()
   await ctx.plugin(LocalSubprocess)
   const spawn = vi.spyOn(ctx.get('subprocess')!, 'spawn')
   const worker = new SenseVoiceWorker(ctx, Config({ dataRoot: dataRoot!,
-    modelDirectory: process.env.AH_SPEECH_E2E_MODEL,
-    vadModelPath: process.env.AH_SPEECH_E2E_VAD,
-    precision: process.env.AH_SPEECH_E2E_PRECISION === 'fp32' ? 'fp32' : 'int8',
+    modelDirectory: process.env.SQUID_SPEECH_E2E_MODEL,
+    vadModelPath: process.env.SQUID_SPEECH_E2E_VAD,
+    precision: process.env.SQUID_SPEECH_E2E_PRECISION === 'fp32' ? 'fp32' : 'int8',
   }))
   try {
     worker.prepare()

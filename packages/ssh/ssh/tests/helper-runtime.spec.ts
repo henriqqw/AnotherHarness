@@ -1,9 +1,9 @@
 /** Real helper dispatch over private in-memory transport, without changing the Harness process cwd. */
 import { symlink, writeFile } from 'node:fs/promises'
 import { describe, expect, it, vi } from 'vitest'
-import { LocalSandboxProvider } from '@anotherharness/ah-sandbox-local'
-import { SubprocessExecutableNotFoundError } from '@anotherharness/ah-subprocess'
-import { LocalSubprocessRuntime } from '@anotherharness/ah-subprocess-local'
+import { LocalSandboxProvider } from '@squidharness/squid-sandbox-local'
+import { SubprocessExecutableNotFoundError } from '@squidharness/squid-subprocess'
+import { LocalSubprocessRuntime } from '@squidharness/squid-subprocess-local'
 import { z } from 'zod'
 import { createHelperHarness as helper } from './fixtures/helper.ts'
 import { targetSchema, writeResultSchema, editResultSchema, infoSchema, entriesSchema } from '../src/schemas.ts'

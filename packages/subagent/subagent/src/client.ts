@@ -1,7 +1,7 @@
 /**
  * Browser-safe subagent projection and control vocabulary.
  *
- * @module @anotherharness/ah-subagent/client
+ * @module @squidharness/squid-subagent/client
  */
 
 export type * from './control-types.ts'

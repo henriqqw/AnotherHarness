@@ -1,9 +1,9 @@
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import type { Context } from '@anotherharness/cordis'
-import { createScope, scopeOf } from '@anotherharness/ah-scope'
-import type { SkillProvider } from '@anotherharness/ah-skill'
+import type { Context } from '@squidharness/cordis'
+import { createScope, scopeOf } from '@squidharness/squid-scope'
+import type { SkillProvider } from '@squidharness/squid-skill'
 import { catalogHarness, failure, installFrom, scratch, skillText, sourceId, writeTree } from './harness.ts'
 
 function userSkills(name: string): SkillProvider {
@@ -11,7 +11,7 @@ function userSkills(name: string): SkillProvider {
     name: 'filesystem',
     list: async () => [{
       name, description: 'The user wrote this.', invocation: { modelInvocable: true, userInvocable: true },
-      provider: 'filesystem', source: 'user-ah', rank: 400, locator: name,
+      provider: 'filesystem', source: 'user-squid', rank: 400, locator: name,
     }],
     get: async candidate => ({ ...candidate, content: 'User body.' }),
   }
@@ -32,8 +32,8 @@ function presets(ctx: Context): void {
 
 describe('skill catalog name conflicts', () => {
   it('AC-8: installing a name taken by another source is refused naming that source; reinstalling from the owner replaces it and keeps the enabled state', async () => {
-    const first = scratch('ah-skill-catalog-a-')
-    const second = scratch('ah-skill-catalog-b-')
+    const first = scratch('squid-skill-catalog-a-')
+    const second = scratch('squid-skill-catalog-b-')
     writeTree(first, { 'x/SKILL.md': skillText('x', 'From A.') })
     writeTree(second, { 'x/SKILL.md': skillText('x', 'From B.') })
     const { catalog } = await catalogHarness({ config: { sources: [
@@ -56,7 +56,7 @@ describe('skill catalog name conflicts', () => {
   })
 
   it('AC-8: a skill shadowed in the global view or an agent preset view is reported with the winning source, and install is not blocked', async () => {
-    const folder = scratch('ah-skill-catalog-local-')
+    const folder = scratch('squid-skill-catalog-local-')
     writeTree(folder, { 'x/SKILL.md': skillText('x'), 'y/SKILL.md': skillText('y'), 'z/SKILL.md': skillText('z') })
     const { catalog, ctx } = await catalogHarness({ before: presets, config: { sources: [{ id: 'mine', kind: 'local', path: folder }] } })
     const warn = vi.spyOn(ctx.logger, 'warn').mockImplementation(() => undefined)
@@ -65,7 +65,7 @@ describe('skill catalog name conflicts', () => {
     for (const name of ['x', 'y', 'z']) await installFrom(catalog, 'mine', name)
     const views = await catalog.installed()
     expect(views.map(view => [view.name, view.shadowedBy])).toEqual([
-      ['x', [{ view: 'standard', source: 'user-ah', provider: 'filesystem' }]],
+      ['x', [{ view: 'standard', source: 'user-squid', provider: 'filesystem' }]],
       ['y', [{ view: 'global', source: 'runtime', provider: 'runtime' }, { view: 'standard', source: 'runtime', provider: 'runtime' }]],
       ['z', undefined],
     ])

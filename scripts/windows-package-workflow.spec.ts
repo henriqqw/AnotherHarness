@@ -26,7 +26,7 @@ const job = workflow.jobs.package!
 
 it('requires explicit manual dispatch on the dedicated Windows runner', () => {
   expect(Object.keys(workflow.on)).toEqual(['workflow_dispatch'])
-  expect(job['runs-on']).toBe('ah-win-package-trial')
+  expect(job['runs-on']).toBe('squid-win-package-trial')
   expect(workflow.concurrency).toEqual({ group: 'windows-desktop-package', 'cancel-in-progress': false })
   expect(workflow.permissions).toEqual({ contents: 'read' })
   expect(workflow.on.workflow_dispatch!.inputs.policy_origin!.required).toBe(true)

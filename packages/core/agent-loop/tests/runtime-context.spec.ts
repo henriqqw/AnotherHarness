@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import { createUserMessage } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
 import { RuntimeContextProjection } from '../src/runtime-context.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test-compaction': { kind: 'test-compaction' } & ContextFormed
   }

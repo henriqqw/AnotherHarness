@@ -6,10 +6,10 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFinished } from 'vitest'
-import type {} from '@anotherharness/ah-workspace-changes'
-import type { ChangesSummary } from '@anotherharness/ah-client-ui-deliverables/src/changes.ts'
-import { deriveReplayScript, parseSessionLog } from '@anotherharness/ah-llm-replay'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+import type {} from '@squidharness/squid-workspace-changes'
+import type { ChangesSummary } from '@squidharness/squid-client-ui-deliverables/src/changes.ts'
+import { deriveReplayScript, parseSessionLog } from '@squidharness/squid-llm-replay'
+import { PartialArguments } from '@squidharness/squid-util-values'
 import {
   assertFinalWorkspaceSnapshot, captureExpandedTurnProcessAria, compareOrRefreshGolden,
   fixtureUserPrompts, launchWebScaffold, recordFixture, watchConsole,
@@ -68,7 +68,7 @@ describe('web e2e: a git workspace turn ends with its changed files', () => {
   beforeAll(async () => {
     let replayOverride: string | undefined
     if (MODE !== 'record') {
-      replayRoot = await mkdtemp(join(tmpdir(), 'ah-changed-files-turn-replay-'))
+      replayRoot = await mkdtemp(join(tmpdir(), 'squid-changed-files-turn-replay-'))
       replayOverride = join(replayRoot, 'replay.override.json')
       const script = deriveReplayScript(parseSessionLog(await readFile(FIXTURE, 'utf8')))
       // Recorded absolute paths must follow each isolated Session's working directory.

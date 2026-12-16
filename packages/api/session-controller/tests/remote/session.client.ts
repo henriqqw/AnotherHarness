@@ -6,10 +6,10 @@
  * derives them from its log, and builders for the attachment references
  * the Host's log carries.
  */
-import { AttachmentId, type FileAttachmentRef, type ImageAttachmentRef } from '@anotherharness/ah-attachment'
-import { ok, type RemoteMock, type RemoteTable, type StreamScript, type UnaryRuleFn } from '@anotherharness/ah-remote-mock'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
-import type { RemoteFailure, RemoteResult } from '@anotherharness/ah-typert-protocol'
+import { AttachmentId, type FileAttachmentRef, type ImageAttachmentRef } from '@squidharness/squid-attachment'
+import { ok, type RemoteMock, type RemoteTable, type StreamScript, type UnaryRuleFn } from '@squidharness/squid-remote-mock'
+import type { SessionEvent } from '@squidharness/squid-session/types'
+import type { RemoteFailure, RemoteResult } from '@squidharness/squid-typert-protocol'
 import type {
   SessionAssistantStreamBaseline, SessionFollowFrame, SessionFollowRequest,
   SessionPage, SessionPageRequest,

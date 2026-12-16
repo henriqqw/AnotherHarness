@@ -1,7 +1,7 @@
 /** Carrier-independent tab commands and renderer-facing state. */
-import { createSnapshotStore, type BoundActions, type SnapshotStore } from '@anotherharness/ah-client-store'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
-import type { HostObservable } from '@anotherharness/ah-client-ui-slots'
+import { createSnapshotStore, type BoundActions, type SnapshotStore } from '@squidharness/squid-client-store'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
+import type { HostObservable } from '@squidharness/squid-client-ui-slots'
 import type { BrowserFrameState } from './BrowserFrame.ts'
 import type { BrowserPage, BrowserPageFactory } from './BrowserPage.ts'
 import { currentBrowserTarget, type BrowserTabState } from './BrowserPersistence.ts'

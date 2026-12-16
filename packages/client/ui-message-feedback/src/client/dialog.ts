@@ -3,13 +3,13 @@
  * failure toasts. One form serves two targets: the Session itself (a bare `/feedback`)
  * and one assistant message (Like or Dislike). The overlay view renders from
  * the store and raises the acknowledgement after a successful submission.
- * @module @anotherharness/ah-client-ui-message-feedback/client/dialog
+ * @module @squidharness/squid-client-ui-message-feedback/client/dialog
  */
 
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
-import type { MessageId } from '@anotherharness/ah-api-remotes/client'
-import type { FeedbackCategory, FeedbackRecord } from '@anotherharness/ah-command-feedback/types'
-import type { MessageFeedbackRating } from '@anotherharness/ah-message-feedback/types'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
+import type { MessageId } from '@squidharness/squid-api-remotes/client'
+import type { FeedbackCategory, FeedbackRecord } from '@squidharness/squid-command-feedback/types'
+import type { MessageFeedbackRating } from '@squidharness/squid-message-feedback/types'
 import type { MessageFeedbackActionResult } from './controller.ts'
 
 /** What one open dialog submits to. */

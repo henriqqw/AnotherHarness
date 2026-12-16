@@ -1,8 +1,8 @@
 /** Durable Host-wide Schedule tasks, independently of Session activation. */
 import { z } from 'zod'
-import { SessionId } from '@anotherharness/ah-session'
-import { MessageId } from '@anotherharness/ah-llm/brand'
-import { defineDomain, domainTable } from '@anotherharness/ah-storage-domain'
+import { SessionId } from '@squidharness/squid-session'
+import { MessageId } from '@squidharness/squid-llm/brand'
+import { defineDomain, domainTable } from '@squidharness/squid-storage-domain'
 import { decodeScheduleRecord } from './domain.ts'
 import type { ScheduleId, ScheduleRecord } from './types.ts'
 

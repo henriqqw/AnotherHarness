@@ -4,7 +4,7 @@
  * imports, so `./types` serves Host consumers and `./client` serves client
  * aggregates from one declaration.
  *
- * @module @anotherharness/ah-session-usage/types
+ * @module @squidharness/squid-session-usage/types
  */
 
 /** Summed usage counters of one scope; ratios are derived by the reader. */
@@ -97,7 +97,7 @@ export interface UsageSummary {
   index: UsageIndexState
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /**
      * Usage that a summary aggregates changed; clients refetch the summary.

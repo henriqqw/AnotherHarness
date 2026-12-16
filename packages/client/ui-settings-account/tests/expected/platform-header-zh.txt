@@ -1,1 +1,1 @@
-返回 AnotherHarness
+返回 SQUID

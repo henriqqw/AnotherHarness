@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-time-context",
+  "name": "@squidharness/squid-time-context",
   "description": "Durable per-step context with the current time and elapsed time",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -29,32 +29,32 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-util-values": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/squid-util-values": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
     "zod": "^4.4.3"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-agent-loop": "workspace:*",
-    "@anotherharness/ah-agent-loop-testkit": "workspace:*",
-    "@anotherharness/ah-app-boot": "workspace:*",
-    "@anotherharness/ah-bash-local": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-loader-smoke": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-checkpoint-policy": "workspace:*",
-    "@anotherharness/ah-session-persistence-jsonl": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-subprocess-local": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-agent-loop": "workspace:*",
+    "@squidharness/squid-agent-loop-testkit": "workspace:*",
+    "@squidharness/squid-app-boot": "workspace:*",
+    "@squidharness/squid-bash-local": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-loader-smoke": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-checkpoint-policy": "workspace:*",
+    "@squidharness/squid-session-persistence-jsonl": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-subprocess-local": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*"
   }
 }

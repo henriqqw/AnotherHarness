@@ -1,32 +1,32 @@
-import { createUserMessage, createMessage } from '@anotherharness/ah-llm'
-import type { ContextFormed, MessageSource } from '@anotherharness/ah-llm'
+import { createUserMessage, createMessage } from '@squidharness/squid-llm'
+import type { ContextFormed, MessageSource } from '@squidharness/squid-llm'
 import { describe, expect, it, vi } from 'vitest'
-import { Context, type Fiber } from '@anotherharness/cordis'
-import SessionStore, { SessionLogOffset, SessionSeq, SESSION_FORMAT_VERSION, SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import type { SessionEvent, SessionHeader, SessionId as SessionIdType } from '@anotherharness/ah-session'
+import { Context, type Fiber } from '@squidharness/cordis'
+import SessionStore, { SessionLogOffset, SessionSeq, SESSION_FORMAT_VERSION, SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import type { SessionEvent, SessionHeader, SessionId as SessionIdType } from '@squidharness/squid-session'
 import SessionPersistence, {
   SessionPersistenceCorruptionError,
   SessionPersistenceNotFoundError,
   SessionPersistenceRevision,
   SessionReadOnlyError,
-} from '@anotherharness/ah-session-persistence'
+} from '@squidharness/squid-session-persistence'
 import type {
   SessionAccess,
   SessionHandle,
   SessionHandleReadOptions,
   SessionHandleReadResult,
   SessionPersistenceSnapshot,
-} from '@anotherharness/ah-session-persistence'
+} from '@squidharness/squid-session-persistence'
 import SessionQueryEngine, {
   SESSION_QUERY_DEFAULT_PERSISTED_INSPECT_CONCURRENCY,
   type SessionEventSurface,
   type SessionQueryErrorCode,
-} from '@anotherharness/ah-session-query'
-import { SessionTitleProviderId, SessionTitleService } from '@anotherharness/ah-session-title'
+} from '@squidharness/squid-session-query'
+import { SessionTitleProviderId, SessionTitleService } from '@squidharness/squid-session-title'
 import { TestSessionQueryEngine } from './test-service.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

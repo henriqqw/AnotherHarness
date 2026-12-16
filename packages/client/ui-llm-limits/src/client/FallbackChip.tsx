@@ -1,8 +1,8 @@
 /** Composer chip naming the active fallback model, or the serving entry of a model combo, and when the preferred route is tried again. */
-import type { ModelCatalog } from '@anotherharness/ah-api-session-controller/types'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type { ComboView, FallbackRoute } from '@anotherharness/ah-llm-fallback/types'
+import type { ModelCatalog } from '@squidharness/squid-api-session-controller/types'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type { ComboView, FallbackRoute } from '@squidharness/squid-llm-fallback/types'
 import css from './FallbackChip.module.css'
 
 /** The model catalog the chip reads combo display names from. */

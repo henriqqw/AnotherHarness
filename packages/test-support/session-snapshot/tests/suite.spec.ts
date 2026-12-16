@@ -103,7 +103,7 @@ const REPLAY_SCENARIOS: Scenario[] = [
     hasModelTurn: true,
     recorded: true,
     headerClass: 'main',
-    env: { AH_PERMISSION_MODE: 'never' },
+    env: { SQUID_PERMISSION_MODE: 'never' },
     configPath: AGENT.configPath,
     workspaceParent: tmpdir(),
     pinsChildToolSchemas: [1],
@@ -1095,7 +1095,7 @@ describe('refreshFixtureReplacements', () => {
 
   it('stabilizes moved snapshot spill paths by filename while skipping unchanged or unmatched names', () => {
     const spill = (session: string, hash: string, name: string): string =>
-      `/tmp/ah-acp-snapshot-spill/session-${session}/${hash}-${name}`
+      `/tmp/squid-acp-snapshot-spill/session-${session}/${hash}-${name}`
     const record = (text: string): string =>
       `${JSON.stringify({ type: 'session', id: 'same', cwd: '/same' })}\n`
       + `${JSON.stringify({ type: 'tool/result', data: { content: [{ type: 'text', text: `stored at: ${text} ` }] } })}\n`
@@ -1364,8 +1364,8 @@ describe('stabilizeRefreshLog', () => {
   it('preserves normalized volatile fields while accepting fresh semantic fields', () => {
     const freshApprovalId = '11111111-1111-4111-8111-111111111111'
     const existingApprovalId = '22222222-2222-4222-8222-222222222222'
-    const freshSpill = '/tmp/ah-acp-snap-012345678/session-111111111111/222222222222-bash.txt'
-    const existingSpill = '/tmp/ah-acp-snap-012345678/session-aaaaaaaaaaaa/bbbbbbbbbbbb-bash.txt'
+    const freshSpill = '/tmp/squid-acp-snap-012345678/session-111111111111/222222222222-bash.txt'
+    const existingSpill = '/tmp/squid-acp-snap-012345678/session-aaaaaaaaaaaa/bbbbbbbbbbbb-bash.txt'
     const freshEventRead = [
       'Session main — title',
       'Target event seq 4:',

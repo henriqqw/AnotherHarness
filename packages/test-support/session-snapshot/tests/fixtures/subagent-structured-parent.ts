@@ -1,6 +1,6 @@
 /** Structured result delivery after a parent correction reaches the child. */
-import type { Context } from '@anotherharness/cordis'
-import { defineContentToolFixture } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import { defineContentToolFixture } from '@squidharness/squid-tools'
 
 export const name = 'subagent-structured-parent'
 export const inject = ['subagents', 'tools']

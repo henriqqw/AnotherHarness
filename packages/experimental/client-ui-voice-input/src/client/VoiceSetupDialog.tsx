@@ -1,7 +1,7 @@
 /** Shared modal for voice activation and unavailable recognition. */
-import { Button, Modal } from '@anotherharness/ah-client-ui-primitives'
-import type { PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type {} from '@anotherharness/ah-client-ui-plugin-manager/client'
+import { Button, Modal } from '@squidharness/squid-client-ui-primitives'
+import type { PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-plugin-manager/client'
 import type { NS } from './locales.ts'
 
 type VoiceSetupDialogProps = PropsLocale<typeof NS>

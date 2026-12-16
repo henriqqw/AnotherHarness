@@ -1,6 +1,6 @@
 /** Font warning for the Office revision displayed by the document toolbar. */
 import type { ReactNode } from 'react'
-import type { PropsLocale, PropsRuntime, PropsStore } from '@anotherharness/ah-client-ui-slots'
+import type { PropsLocale, PropsRuntime, PropsStore } from '@squidharness/squid-client-ui-slots'
 import type { OfficeStore } from './store.ts'
 import { FontNotice } from './FontNotice.tsx'
 

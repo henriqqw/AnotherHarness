@@ -6,7 +6,7 @@ The Terminal panel in the right sidebar runs shells for you and shows the shells
 
 ## Choose a terminal profile
 
-Open the Terminal panel and use the arrow next to **New terminal** to pick a profile. AH detects the shells of the machine running the conversation:
+Open the Terminal panel and use the arrow next to **New terminal** to pick a profile. SQUID detects the shells of the machine running the conversation:
 
 - On Windows: Command Prompt, PowerShell, Windows PowerShell, Git Bash, and one profile per WSL distribution, such as Ubuntu or Debian.
 - On Linux and macOS: bash, zsh, fish, and PowerShell from `/etc/shells`.

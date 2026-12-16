@@ -4,18 +4,18 @@
  * catalog subscription. Saved drafts enter the model before the first lookup
  * returns; Session-scope disposal releases the shell and its resources.
  */
-import type {} from '@anotherharness/ah-client-product-analytics/client'
-import type { ModelSelectionProjection } from '@anotherharness/ah-api-session-controller/types'
-import type { PlanProjection } from '@anotherharness/ah-plan-mode/types'
-import type { GoalProjection } from '@anotherharness/ah-goal/types'
-import type { Context } from '@anotherharness/cordis'
+import type {} from '@squidharness/squid-client-product-analytics/client'
+import type { ModelSelectionProjection } from '@squidharness/squid-api-session-controller/types'
+import type { PlanProjection } from '@squidharness/squid-plan-mode/types'
+import type { GoalProjection } from '@squidharness/squid-goal/types'
+import type { Context } from '@squidharness/cordis'
 import type {
   ISessions, SessionBinding, SessionFace,
-} from '@anotherharness/ah-api-session-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { TranslateNS } from '@anotherharness/ah-client-locale/client'
-import type { InboxState } from '@anotherharness/ah-agent/types'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
+} from '@squidharness/squid-api-session-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { TranslateNS } from '@squidharness/squid-client-locale/client'
+import type { InboxState } from '@squidharness/squid-agent/types'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
 import type {
   DraftAttachmentId, DraftAttachmentSerializationResult, DraftInitializationOptions, DraftInitializationResult, InputTriggerController,
   SessionInputResolver, SessionInput, SubmitOutcome,

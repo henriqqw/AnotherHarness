@@ -3,7 +3,7 @@ description: "Enable machine translation of displayed reasoning from the Plugins
 kind: "package-bundle"
 ---
 
-# @anotherharness/ah-experimental-cot-translation-bundle
+# @squidharness/squid-experimental-cot-translation-bundle
 
 English | [中文](README.zh.md)
 

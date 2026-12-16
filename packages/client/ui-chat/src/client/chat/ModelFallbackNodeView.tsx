@@ -1,5 +1,5 @@
 import { memo } from 'react'
-import type { FallbackRoute } from '@anotherharness/ah-llm-fallback/types'
+import type { FallbackRoute } from '@squidharness/squid-llm-fallback/types'
 import type { ModelComboEvent, ModelFallbackEvent, ModelRouteEvent } from '../contract/chat-nodes.ts'
 import type { ChatNodeViewProps, ChatViewSlotProps } from '../contract/slots.ts'
 import css from './MessageItem.module.css'

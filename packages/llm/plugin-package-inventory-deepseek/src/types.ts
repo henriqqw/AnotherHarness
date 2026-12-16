@@ -12,8 +12,8 @@ export interface DeepSeekPluginPackageInventoryExtension {
   readonly packages: readonly DeepSeekPluginPackageIdentity[]
 }
 
-declare module '@anotherharness/ah-deepseek-llm-api-extensions/types' {
+declare module '@squidharness/squid-deepseek-llm-api-extensions/types' {
   interface DeepSeekLlmApiExtensionMap {
-    ah_plugin_packages: DeepSeekPluginPackageInventoryExtension
+    squid_plugin_packages: DeepSeekPluginPackageInventoryExtension
   }
 }

@@ -4,9 +4,9 @@
  * test reaches the network.
  */
 import { afterEach, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import LlmRuntime, { LlmAdapter, LlmError } from '@anotherharness/ah-llm'
-import type { GenerateOptions, LlmHealthRequest, LlmProviderInfo, StreamChunk } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import LlmRuntime, { LlmAdapter, LlmError } from '@squidharness/squid-llm'
+import type { GenerateOptions, LlmHealthRequest, LlmProviderInfo, StreamChunk } from '@squidharness/squid-llm'
 import ProviderHealthService from '../src/index.ts'
 import type { ConfigInput } from '../src/index.ts'
 

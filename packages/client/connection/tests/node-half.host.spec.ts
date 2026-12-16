@@ -2,12 +2,12 @@
 import { EventEmitter } from 'node:events'
 import { createServer, request as httpRequest } from 'node:http'
 import { Readable } from 'node:stream'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it } from 'vitest'
 import type { AddressInfo } from 'node:net'
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import type { AttachmentStore } from '@anotherharness/ah-attachment'
-import type { IndexInjection, WebServer, WebRoute, WebUpgradeRoute } from '@anotherharness/ah-host-webserver'
+import type { AttachmentStore } from '@squidharness/squid-attachment'
+import type { IndexInjection, WebServer, WebRoute, WebUpgradeRoute } from '@squidharness/squid-host-webserver'
 import {
   API_PATH,
   RpcId,
@@ -263,7 +263,7 @@ describe('connection node half', () => {
       const rows: IndexInjection[] = []
       ctx.emit('webserver/index-inject', rows)
       expect(rows).toEqual([{
-        kind: 'global', name: '__AH_CONNECTION_RECOVERY__', value: {
+        kind: 'global', name: '__SQUID_CONNECTION_RECOVERY__', value: {
           backoffBaseMs: 500, backoffFactor: 2, backoffMaxMs: 10_000,
           generationReadyWarnMs: 3_000, generationReadyTimeoutMs: 25_000,
         },

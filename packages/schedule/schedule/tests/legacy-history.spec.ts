@@ -3,8 +3,8 @@
  * `schedule/change` stream is unreadable.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { SessionId, SessionSeq } from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import { SessionId, SessionSeq } from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
 import { harness } from './harness.ts'
 
 const tests: Awaited<ReturnType<typeof harness>>[] = []

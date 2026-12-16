@@ -1,11 +1,11 @@
 /**
  * Resource-result projection keeps binary payloads out of model history.
  *
- * @module @anotherharness/ah-mcp-resources
+ * @module @squidharness/squid-mcp-resources
  */
 
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import type { JsonValue } from '@squidharness/squid-util-values'
 
 /**
  * Render resource JSON while retaining raw binary data only for programmatic callers.

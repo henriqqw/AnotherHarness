@@ -4,8 +4,8 @@ import { fileMediaUrl } from '../src/index.ts'
 describe('fileMediaUrl', () => {
   it.each(['/work/测试 文件#100%.png', 'C:\\work\\测试 文件.png'])(
     'preserves the decoded native path %s under a mounted application', (path) => {
-      const url = new URL(fileMediaUrl('https://host/tools/ah/', path)!)
-      expect(url.pathname).toBe('/tools/ah/api/file')
+      const url = new URL(fileMediaUrl('https://host/tools/squid/', path)!)
+      expect(url.pathname).toBe('/tools/squid/api/file')
       expect(url.searchParams.get('path')).toBe(path)
     },
   )
@@ -14,17 +14,17 @@ describe('fileMediaUrl', () => {
       expect(fileMediaUrl('https://host/', path)).toBeUndefined()
     },
   )
-  it.each(['ah-app://app/', 'ah-app://app/index.html'])(
+  it.each(['squid-app://app/', 'squid-app://app/index.html'])(
     'serves decoded native paths through the Desktop application %s', (base) => {
       for (const path of ['/work/测试 文件#100%.png', 'C:\\work\\测试 文件.png']) {
         const url = new URL(fileMediaUrl(base, path)!)
-        expect(url.href.split('?')[0]).toBe('ah-app://app/api/file')
+        expect(url.href.split('?')[0]).toBe('squid-app://app/api/file')
         expect(url.searchParams.get('path')).toBe(path)
       }
     },
   )
-  it.each(['file:///app/', 'ah-app://shell/', 'ah-app://app.example/', 'ah-app://app:80/',
-    'ah-app://user@app/', 'ah-app://app@other/', 'about:blank'])(
+  it.each(['file:///app/', 'squid-app://shell/', 'squid-app://app.example/', 'squid-app://app:80/',
+    'squid-app://user@app/', 'squid-app://app@other/', 'about:blank'])(
     'rejects an unsupported application base %s', (base) => {
       expect(fileMediaUrl(base, '/work/image.png')).toBeUndefined()
     },

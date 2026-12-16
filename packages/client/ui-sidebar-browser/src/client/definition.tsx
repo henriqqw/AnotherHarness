@@ -1,15 +1,15 @@
 /** Static Browser tab type and guide declaration. */
-import type { ShortcutCommandId } from '@anotherharness/ah-client-shortcuts/client'
-import type { TranslateNS } from '@anotherharness/ah-client-locale/client'
-import { GuideArtworkBrowser } from '@anotherharness/ah-client-ui-primitives'
-import type { SidebarRightTabDefinition } from '@anotherharness/ah-client-ui-sidebar-right/client'
+import type { ShortcutCommandId } from '@squidharness/squid-client-shortcuts/client'
+import type { TranslateNS } from '@squidharness/squid-client-locale/client'
+import { GuideArtworkBrowser } from '@squidharness/squid-client-ui-primitives'
+import type { SidebarRightTabDefinition } from '@squidharness/squid-client-ui-sidebar-right/client'
 import type {} from './locales.ts'
 
 /** Browser tab kind. */
 export const BROWSER_KIND = 'browser'
 
 /** Browser implementation identity and keyed Slot dispatch key. */
-export const BROWSER_ID = '@anotherharness/ah-client-ui-sidebar-browser'
+export const BROWSER_ID = '@squidharness/squid-client-ui-sidebar-browser'
 
 /** Build the Browser type with locale-live copy. */
 export function browserDefinition(t: TranslateNS<'sidebarBrowser'>): SidebarRightTabDefinition {

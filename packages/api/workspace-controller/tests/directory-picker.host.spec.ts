@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { DirectoryPicker, DirectoryPickerError } from '@anotherharness/ah-host-directory-picker'
-import type { DirectoryPickerCapability } from '@anotherharness/ah-host-directory-picker'
-import { remoteErrorOf } from '@anotherharness/ah-typert-protocol'
+import { Context } from '@squidharness/cordis'
+import { DirectoryPicker, DirectoryPickerError } from '@squidharness/squid-host-directory-picker'
+import type { DirectoryPickerCapability } from '@squidharness/squid-host-directory-picker'
+import { remoteErrorOf } from '@squidharness/squid-typert-protocol'
 import { DirectoryPickerController } from '../src/directory-picker.ts'
 
 const roots: Context[] = []

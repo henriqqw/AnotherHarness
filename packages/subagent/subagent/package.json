@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-subagent",
+  "name": "@squidharness/squid-subagent",
   "description": "Abstract subagent seam (ctx.subagents): named-provider registry for delegating to child agents",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -48,90 +48,90 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-chunked-list": "workspace:*",
-    "@anotherharness/ah-util-values": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-chunked-list": "workspace:*",
+    "@squidharness/squid-util-values": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
     "zod": "^4.4.3"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-agent-preset-registry": "workspace:*",
-    "@anotherharness/ah-attachment": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-sandbox": "workspace:*",
-    "@anotherharness/ah-sandbox-policy": "workspace:*",
-    "@anotherharness/ah-scope": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-persistence": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-session-query": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*",
-    "@anotherharness/ah-user-approval": "workspace:*",
-    "@anotherharness/ah-util-time": "workspace:*",
-    "@anotherharness/ah-permission-presets": "workspace:*",
-    "@anotherharness/ah-workspace": "workspace:*",
-    "@anotherharness/ah-working-directory": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-agent-preset-registry": "workspace:*",
+    "@squidharness/squid-attachment": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-sandbox": "workspace:*",
+    "@squidharness/squid-sandbox-policy": "workspace:*",
+    "@squidharness/squid-scope": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-persistence": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-session-query": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*",
+    "@squidharness/squid-user-approval": "workspace:*",
+    "@squidharness/squid-util-time": "workspace:*",
+    "@squidharness/squid-permission-presets": "workspace:*",
+    "@squidharness/squid-workspace": "workspace:*",
+    "@squidharness/squid-working-directory": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@anotherharness/ah-agent-preset-registry": {
+    "@squidharness/squid-agent-preset-registry": {
       "optional": true
     },
-    "@anotherharness/ah-permission-presets": {
+    "@squidharness/squid-permission-presets": {
       "optional": true
     },
-    "@anotherharness/ah-sandbox": {
+    "@squidharness/squid-sandbox": {
       "optional": true
     },
-    "@anotherharness/ah-sandbox-policy": {
+    "@squidharness/squid-sandbox-policy": {
       "optional": true
     },
-    "@anotherharness/ah-session-persistence": {
+    "@squidharness/squid-session-persistence": {
       "optional": true
     },
-    "@anotherharness/ah-session-projection": {
+    "@squidharness/squid-session-projection": {
       "optional": true
     },
-    "@anotherharness/ah-session-query": {
+    "@squidharness/squid-session-query": {
       "optional": true
     },
-    "@anotherharness/ah-workspace": {
+    "@squidharness/squid-workspace": {
       "optional": true
     },
-    "@anotherharness/ah-user-approval": {
+    "@squidharness/squid-user-approval": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-agent-preset-registry": "workspace:*",
-    "@anotherharness/ah-attachment": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-sandbox": "workspace:*",
-    "@anotherharness/ah-sandbox-policy": "workspace:*",
-    "@anotherharness/ah-scope": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-persistence": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-session-query": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*",
-    "@anotherharness/ah-user-approval": "workspace:*",
-    "@anotherharness/ah-util-time": "workspace:*",
-    "@anotherharness/ah-permission-presets": "workspace:*",
-    "@anotherharness/ah-workspace": "workspace:*",
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-agent-loop": "workspace:*",
-    "@anotherharness/ah-agent-loop-testkit": "workspace:*",
-    "@anotherharness/ah-fs-sandbox": "workspace:*",
-    "@anotherharness/ah-tool-fs": "workspace:*",
-    "@anotherharness/ah-session-persistence-jsonl": "workspace:*",
-    "@anotherharness/ah-working-directory": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-agent-preset-registry": "workspace:*",
+    "@squidharness/squid-attachment": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-sandbox": "workspace:*",
+    "@squidharness/squid-sandbox-policy": "workspace:*",
+    "@squidharness/squid-scope": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-persistence": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-session-query": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*",
+    "@squidharness/squid-user-approval": "workspace:*",
+    "@squidharness/squid-util-time": "workspace:*",
+    "@squidharness/squid-permission-presets": "workspace:*",
+    "@squidharness/squid-workspace": "workspace:*",
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-agent-loop": "workspace:*",
+    "@squidharness/squid-agent-loop-testkit": "workspace:*",
+    "@squidharness/squid-fs-sandbox": "workspace:*",
+    "@squidharness/squid-tool-fs": "workspace:*",
+    "@squidharness/squid-session-persistence-jsonl": "workspace:*",
+    "@squidharness/squid-working-directory": "workspace:*"
   }
 }

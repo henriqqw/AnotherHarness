@@ -18,21 +18,21 @@
  */
 
 // Type-only: pulls the Session Controller service merge (ctx.sessions).
-import type { SessionBinding } from '@anotherharness/ah-api-session-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { WeakMapWithValues } from '@anotherharness/ah-util-values'
+import type { SessionBinding } from '@squidharness/squid-api-session-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { WeakMapWithValues } from '@squidharness/squid-util-values'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@anotherharness/ah-client-locale/client'
+import type {} from '@squidharness/squid-client-locale/client'
 // Type-only: pulls the ctx.remote merge and the forwarded-event key face
 // (the settings invalidation rides the allowlist) into this program.
-import type {} from '@anotherharness/ah-api-remotes/client'
+import type {} from '@squidharness/squid-api-remotes/client'
 // Type-only: pulls the settings shell's SlotMap merge (the 'settings.section' entry).
-import type {} from '@anotherharness/ah-client-ui-settings/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-settings/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
 // Type-only: pulls the Workspace UI navigation service merge (ctx.uiWorkspace).
-import type {} from '@anotherharness/ah-client-ui-workspace/client'
-import type {} from '@anotherharness/ah-client-ui-plugin-manager/client'
-import type { Context as ClientContext } from '@anotherharness/cordis'
+import type {} from '@squidharness/squid-client-ui-workspace/client'
+import type {} from '@squidharness/squid-client-ui-plugin-manager/client'
+import type { Context as ClientContext } from '@squidharness/cordis'
 import { AgentPresetLabel } from './AgentPresetLabel.tsx'
 import { CreatePluginMenuItem } from './CreatePluginMenuItem.tsx'
 import type { AgentPresetLabelInjected } from './AgentPresetLabel.tsx'
@@ -45,7 +45,7 @@ import { AgentPresetSectionController } from './section-store.ts'
 import { en, zh, type AgentPresetSettingsKey } from './locales.ts'
 import { AGENT_PRESET_SETTINGS_NS, AgentPresetSettingsController } from './settings-store.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Agent-preset surface copy. */
     'settings.agentPreset': AgentPresetSettingsKey

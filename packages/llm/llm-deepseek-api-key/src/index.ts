@@ -1,9 +1,9 @@
 /** API-key authentication and credential-gated discovery for the official DeepSeek route. */
-import type { Context } from '@anotherharness/cordis'
-import { assertUsableApiKey, LlmError, modelListingRequest } from '@anotherharness/ah-llm'
-import type {} from '@anotherharness/cordis-plugin-loader'
-import { launchEnvironmentOf } from '@anotherharness/ah-launch-environment'
-import { registerDeepSeekProvider, catalogModelInfo } from '@anotherharness/ah-llm-deepseek'
+import type { Context } from '@squidharness/cordis'
+import { assertUsableApiKey, LlmError, modelListingRequest } from '@squidharness/squid-llm'
+import type {} from '@squidharness/cordis-plugin-loader'
+import { launchEnvironmentOf } from '@squidharness/squid-launch-environment'
+import { registerDeepSeekProvider, catalogModelInfo } from '@squidharness/squid-llm-deepseek'
 import { Config, plainOptions, resolveAdapterOptions } from './config.ts'
 import type { ResolvedDeepSeekOptions } from './config.ts'
 

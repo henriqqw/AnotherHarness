@@ -4,10 +4,10 @@
  * (zod, the projection definition). Host consumers import `./types`; client
  * aggregates import `./client`, which re-exports this module.
  *
- * @module @anotherharness/ah-session-turn-outline/types
+ * @module @squidharness/squid-session-turn-outline/types
  */
 
-import type { SessionSeq } from '@anotherharness/ah-session/types'
+import type { SessionSeq } from '@squidharness/squid-session/types'
 
 export {}
 
@@ -37,7 +37,7 @@ export interface TurnOutlineState {
   readonly draft: string
 }
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     /** Whole-log turn outline fold state (entries plus the open turn's response draft). */
     turnOutline: TurnOutlineState

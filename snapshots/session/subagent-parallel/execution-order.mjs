@@ -4,7 +4,7 @@ export const inject = ['tools', 'agents', 'subagents']
 
 /**
  * Install task-local barriers over real tool, Agent, and subagent lifecycle events.
- * @param {import('@anotherharness/cordis').Context} ctx - Scenario host context.
+ * @param {import('@squidharness/cordis').Context} ctx - Scenario host context.
  */
 export function apply(ctx) {
   const firstRecorded = Promise.withResolvers()

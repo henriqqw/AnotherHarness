@@ -1,12 +1,12 @@
 import { once } from 'node:events'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import WebSocket, { type RawData } from 'ws'
-import { Context } from '@anotherharness/cordis'
-import { apply as applyConnection, inject as connectionInject } from '@anotherharness/ah-client-connection'
-import WebServer from '@anotherharness/ah-host-webserver'
-import { Remote, TypertRemoteService, type RemoteStream } from '@anotherharness/ah-typert-protocol'
-import TypertRegistry from '@anotherharness/ah-typert-registry'
-import TypertGatewayService from '@anotherharness/ah-api-gateway'
+import { Context } from '@squidharness/cordis'
+import { apply as applyConnection, inject as connectionInject } from '@squidharness/squid-client-connection'
+import WebServer from '@squidharness/squid-host-webserver'
+import { Remote, TypertRemoteService, type RemoteStream } from '@squidharness/squid-typert-protocol'
+import TypertRegistry from '@squidharness/squid-typert-registry'
+import TypertGatewayService from '@squidharness/squid-api-gateway'
 import { browserCookie, provideBrowserCredentials } from './browser-credentials.ts'
 
 /** The smallest Remote stream that reads its uplink: every carrier has to serve it alike. */

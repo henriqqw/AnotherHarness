@@ -1,7 +1,7 @@
 /** Sidebar-owned commands resolved against the currently mounted page. */
-import type { Shortcuts, ShortcutBinding, ShortcutCommandId } from '@anotherharness/ah-client-shortcuts/client'
-import type { TranslateNS } from '@anotherharness/ah-client-locale/client'
-import { closeTopModal } from '@anotherharness/ah-client-ui-primitives'
+import type { Shortcuts, ShortcutBinding, ShortcutCommandId } from '@squidharness/squid-client-shortcuts/client'
+import type { TranslateNS } from '@squidharness/squid-client-locale/client'
+import { closeTopModal } from '@squidharness/squid-client-ui-primitives'
 import type { SidebarRightController } from './service.ts'
 import type { SidebarRightTarget } from './focus.ts'
 import type {} from './locales.ts'

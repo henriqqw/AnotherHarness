@@ -9,8 +9,8 @@ Each `cordis.yml` entry can carry a `config` block, and the plugin declares a sc
 Create `config-demo.ts` in `tmp/cordis-tutorial`:
 
 ```ts
-import type { Context } from '@anotherharness/cordis'
-import Schema from '@anotherharness/schemastery'
+import type { Context } from '@squidharness/cordis'
+import Schema from '@squidharness/schemastery'
 
 export const name = 'config-demo'
 
@@ -73,9 +73,9 @@ The plugin's fiber goes to FAILED, and this tutorial's launcher exits with statu
 Use `.volatile()` for a field that the plugin reads during each operation. A change to that field updates its stable reference without remounting the plugin. Read it with `.get()`:
 
 ```ts
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/cordis-plugin-loader'
-import Schema from '@anotherharness/schemastery'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/cordis-plugin-loader'
+import Schema from '@squidharness/schemastery'
 
 export const Config = Schema.object({
   greeting: Schema.string().default('Hello').volatile(),
@@ -108,4 +108,4 @@ The loader used in this repo supports a `!!js` tag for config values that must b
 
 Next: [Composition and HMR](06-composition-and-hmr.md) — treating `cordis.yml` as the application.
 
-[![](https://img.shields.io/badge/powered_by-ah-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/henriqqw/AnotherHarness)
+[![](https://img.shields.io/badge/powered_by-squid-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/henriqqw/AnotherHarness)

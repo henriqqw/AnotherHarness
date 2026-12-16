@@ -61,18 +61,18 @@ it('boots the built plugin graph and renders a fixture session end to end', asyn
 
   // The sidebar renders from the boot graph: every inject layer activated.
   const tree = await screen.findByRole('tree', { name: 'Sessions' }, { timeout: 10_000 })
-  if (clientBuildValue('AH_CLIENT_BUILD_PROFILE') === 'official') {
+  if (clientBuildValue('SQUID_CLIENT_BUILD_PROFILE') === 'official') {
     expect(document.querySelector('svg[viewBox="26 0 156 24"]')).not.toBeNull()
-    expect(screen.queryByText('AH Local Build')).toBeNull()
+    expect(screen.queryByText('SQUID Local Build')).toBeNull()
   } else {
     expect(document.querySelector('svg[viewBox="0 0 23.16 17.04"]')).not.toBeNull()
-    const version = clientBuildValue('AH_CLIENT_VERSION')
-    if (version === undefined) throw new Error('default client build record must carry AH_CLIENT_VERSION')
-    const commit = clientBuildValue('AH_CLIENT_COMMIT_HASH')
+    const version = clientBuildValue('SQUID_CLIENT_VERSION')
+    if (version === undefined) throw new Error('default client build record must carry SQUID_CLIENT_VERSION')
+    const commit = clientBuildValue('SQUID_CLIENT_COMMIT_HASH')
     const buildVersion = version
       + (commit === undefined ? '' : `-${commit}`)
-      + (clientBuildValue('AH_CLIENT_GIT_DIRTY') === 'true' ? '-dirty' : '')
-    screen.getByText('AH Local Build')
+      + (clientBuildValue('SQUID_CLIENT_GIT_DIRTY') === 'true' ? '-dirty' : '')
+    screen.getByText('SQUID Local Build')
     screen.getByText(buildVersion)
   }
   // The compact layout dropped group session counts; the fixture workspace
@@ -169,17 +169,17 @@ it('boots the built plugin graph and renders a fixture session end to end', asyn
   // Every bundle injected its plugin-owned style tag (the loader's CSS path).
   const styleOwners = [...document.head.querySelectorAll('style[data-plugin]')]
     .map(style => style.getAttribute('data-plugin'))
-  for (const plugin of ['@anotherharness/ah-client-ui-layout', '@anotherharness/ah-client-ui-sidebar', '@anotherharness/ah-client-ui-conversation', '@anotherharness/ah-client-ui-tool']) {
+  for (const plugin of ['@squidharness/squid-client-ui-layout', '@squidharness/squid-client-ui-sidebar', '@squidharness/squid-client-ui-conversation', '@squidharness/squid-client-ui-tool']) {
     expect(styleOwners).toContain(plugin)
   }
 })
 
 it('boots without ui-chat and does not select another conversation view implicitly', async () => {
-  mountAssembledApp({ exclude: ['@anotherharness/ah-client-ui-chat'] })
+  mountAssembledApp({ exclude: ['@squidharness/squid-client-ui-chat'] })
 
   const tree = await screen.findByRole('tree', { name: 'Sessions' }, { timeout: 10_000 })
-  const boot = Reflect.get(window, '__AH_BOOT__') as { entries: Array<{ id: string }> } | undefined
-  expect(boot?.entries.some(entry => entry.id === '@anotherharness/ah-client-ui-chat')).toBe(false)
+  const boot = Reflect.get(window, '__SQUID_BOOT__') as { entries: Array<{ id: string }> } | undefined
+  expect(boot?.entries.some(entry => entry.id === '@squidharness/squid-client-ui-chat')).toBe(false)
   const sessionTitle = await within(tree).findByText('Fixture 历史会话')
   fireEvent.click(sessionTitle)
   await waitFor(() => {

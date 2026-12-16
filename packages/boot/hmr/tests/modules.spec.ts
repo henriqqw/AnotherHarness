@@ -4,10 +4,10 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import NodeModule, { createRequire } from 'node:module'
-import { Context, type Plugin } from '@anotherharness/cordis'
-import Loader, { type ModuleJob, type ModuleLoader } from '@anotherharness/cordis-plugin-loader'
-import Timer from '@anotherharness/cordis-plugin-timer'
-import z from '@anotherharness/schemastery'
+import { Context, type Plugin } from '@squidharness/cordis'
+import Loader, { type ModuleJob, type ModuleLoader } from '@squidharness/cordis-plugin-loader'
+import Timer from '@squidharness/cordis-plugin-timer'
+import z from '@squidharness/schemastery'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import Hmr from '../src/index.ts'
 
@@ -22,7 +22,7 @@ interface ModuleReload {
 }
 
 async function fixture(version: 'v1' | 'v2' = 'v2') {
-  const dir = mkdtempSync(join(tmpdir(), 'ah-hmr-graph-'))
+  const dir = mkdtempSync(join(tmpdir(), 'squid-hmr-graph-'))
   const ctx = new Context()
   ctx.baseUrl = pathToFileURL(dir).href + '/'
   onTestFinished(async () => { await ctx.fiber.dispose(); rmSync(dir, { recursive: true, force: true }) })

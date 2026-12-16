@@ -3,7 +3,7 @@ description: "Named experimental transcription providers and cancellation owners
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-experimental-speech-to-text
+# @squidharness/squid-experimental-speech-to-text
 
 English | [中文](README.zh.md)
 

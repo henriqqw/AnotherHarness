@@ -8,15 +8,15 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import { LAUNCHER_FAILURE_EXIT } from '@anotherharness/node-addon-system/landlock-run'
-import { SANDBOX_UNAVAILABLE, SandboxUnavailableError } from '@anotherharness/ah-sandbox'
-import { LocalSandboxProvider } from '@anotherharness/ah-sandbox-local'
-import { SandboxPolicyService } from '@anotherharness/ah-sandbox-policy'
-import { SandboxBashExecutor } from '@anotherharness/ah-bash-sandbox'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import type { ShellExecSpec, ShellExecution, ShellRunResult } from '@anotherharness/ah-shell'
+import { Context } from '@squidharness/cordis'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import { LAUNCHER_FAILURE_EXIT } from '@squidharness/node-addon-system/landlock-run'
+import { SANDBOX_UNAVAILABLE, SandboxUnavailableError } from '@squidharness/squid-sandbox'
+import { LocalSandboxProvider } from '@squidharness/squid-sandbox-local'
+import { SandboxPolicyService } from '@squidharness/squid-sandbox-policy'
+import { SandboxBashExecutor } from '@squidharness/squid-bash-sandbox'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import type { ShellExecSpec, ShellExecution, ShellRunResult } from '@squidharness/squid-shell'
 
 /** Historical foreground shorthand over the unified execute() seam. */
 async function run(x: { execute(spec: ShellExecSpec): Promise<ShellExecution> }, spec: ShellExecSpec): Promise<ShellRunResult> {
@@ -43,7 +43,7 @@ afterEach(async () => {
 
 /** Write a fake native launcher that reports partial enforcement, then execs or fails. */
 async function fakeLauncher(fatalExit?: number): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'ah-partial-landlock-'))
+  const dir = await mkdtemp(join(tmpdir(), 'squid-partial-landlock-'))
   tempDirs.push(dir)
   const launcher = join(dir, 'landlock-run')
   const fatalBranch = fatalExit === undefined ? '' : `printf '%s\\n' '${FATAL}' >&2\nexit ${fatalExit}\n`
@@ -95,12 +95,12 @@ async function setupConfiguredRunner(runner: string): Promise<SandboxBashExecuto
 
 describe('partial Landlock runner-failure classification', () => {
   it.each(['missing', 'unexecutable', 'missing-interpreter'] as const)('classifies a %s configured runner through the direct spawn error channel', async (kind) => {
-    const dir = await mkdtemp(join(tmpdir(), 'ah-unusable-sandbox-runner-'))
+    const dir = await mkdtemp(join(tmpdir(), 'squid-unusable-sandbox-runner-'))
     tempDirs.push(dir)
     const runner = join(dir, `${kind}-runner`)
     if (kind === 'unexecutable') await writeFile(runner, '#!/bin/sh\nexit 0\n', { mode: 0o644 })
     if (kind === 'missing-interpreter') {
-      await writeFile(runner, '#!/ah-definitely-missing-sandbox-interpreter\nexit 0\n', { mode: 0o755 })
+      await writeFile(runner, '#!/squid-definitely-missing-sandbox-interpreter\nexit 0\n', { mode: 0o755 })
     }
     const bash = await setupConfiguredRunner(runner)
 
@@ -126,11 +126,11 @@ describe('partial Landlock runner-failure classification', () => {
   it.each(['bare-name', 'relative'] as const)(
     'classifies a %s runner whose shebang interpreter is missing',
     async (form) => {
-      const dir = await mkdtemp(join(tmpdir(), 'ah-argv-form-sandbox-runner-'))
+      const dir = await mkdtemp(join(tmpdir(), 'squid-argv-form-sandbox-runner-'))
       tempDirs.push(dir)
       const filename = 'missing-interpreter-runner'
       const runner = form === 'bare-name' ? filename : `./${filename}`
-      await writeFile(join(dir, filename), '#!/ah-definitely-missing-sandbox-interpreter\nexit 0\n', { mode: 0o755 })
+      await writeFile(join(dir, filename), '#!/squid-definitely-missing-sandbox-interpreter\nexit 0\n', { mode: 0o755 })
       const bash = await setupConfiguredRunner(runner)
       const request = form === 'bare-name'
         ? { command: 'true', env: { PATH: dir } }
@@ -157,7 +157,7 @@ describe('partial Landlock runner-failure classification', () => {
   )
 
   it('keeps a real malformed executable ordinary across no-shebang spawn behavior', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'ah-malformed-sandbox-runner-'))
+    const dir = await mkdtemp(join(tmpdir(), 'squid-malformed-sandbox-runner-'))
     tempDirs.push(dir)
     const runner = join(dir, 'malformed-runner')
     await writeFile(runner, 'not a native executable or shebang script\n', { mode: 0o755 })

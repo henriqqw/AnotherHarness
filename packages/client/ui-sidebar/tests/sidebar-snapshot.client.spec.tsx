@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 /**
  * Local DOM snapshots of the sidebar shell through the real assembly path:
  * SlotTestRuntime mounts the package apply on its own fiber, the auto frame
@@ -11,20 +11,20 @@ import { createSnapshotStore } from '@anotherharness/ah-client-store'
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, waitFor } from '@testing-library/react'
-import { SlotTestRuntime, usePinnedBrowserLanguages } from '@anotherharness/ah-client-test-runtime'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { en as commonEn } from '@anotherharness/ah-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@anotherharness/ah-client-locale/src/locales/zh.ts'
-import { apply, inject } from '@anotherharness/ah-client-ui-sidebar/client'
+import { SlotTestRuntime, usePinnedBrowserLanguages } from '@squidharness/squid-client-test-runtime'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { en as commonEn } from '@squidharness/squid-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@squidharness/squid-client-locale/src/locales/zh.ts'
+import { apply, inject } from '@squidharness/squid-client-ui-sidebar/client'
 
 // The service reads its initial locale from the browser; these specs assert
 // the shipped Chinese copy, so they state the browser they assume.
 usePinnedBrowserLanguages('zh-CN')
 
 beforeEach(() => {
-  vi.stubEnv('AH_CLIENT_COMMIT_HASH', 'abc1234')
-  vi.stubEnv('AH_CLIENT_GIT_DIRTY', 'true')
-  vi.stubEnv('AH_CLIENT_VERSION', '1.2.3-rc.4')
+  vi.stubEnv('SQUID_CLIENT_COMMIT_HASH', 'abc1234')
+  vi.stubEnv('SQUID_CLIENT_GIT_DIRTY', 'true')
+  vi.stubEnv('SQUID_CLIENT_VERSION', '1.2.3-rc.4')
 })
 
 afterEach(() => {

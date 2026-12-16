@@ -1,35 +1,35 @@
 /**
- * @anotherharness/ah-headless — one-shot direct Agent driver. The bundle patch
- * rides over ah-base without Host, HTTP, or browser plugins; this runner
+ * @squidharness/squid-headless — one-shot direct Agent driver. The bundle patch
+ * rides over squid-base without Host, HTTP, or browser plugins; this runner
  * creates one Agent through the core registry (or adopts the exact Session a
  * `--session-id` names), drives the task to quiescence, streams provider
  * reasoning to stderr, flushes its Session, prints the final assistant text to
  * stdout, and exits. With `--json` it projects the run as newline-delimited
  * events instead of the final text.
  *
- * @module @anotherharness/ah-headless
+ * @module @squidharness/squid-headless
  */
 
 import { randomUUID } from 'node:crypto'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { brandString } from '@anotherharness/ah-brand'
-import { installModelSelection } from '@anotherharness/ah-agent'
-import type { Agent, ModelSelectionRef } from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-agent-default-model'
-import type {} from '@anotherharness/ah-fs'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import { assertNever } from '@anotherharness/ah-util-values'
-import { SessionSeq } from '@anotherharness/ah-session'
-import type { Session, SessionEvent, SessionId, SessionLogOffset } from '@anotherharness/ah-session'
-import { SessionQueryError } from '@anotherharness/ah-session-query'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { brandString } from '@squidharness/squid-brand'
+import { installModelSelection } from '@squidharness/squid-agent'
+import type { Agent, ModelSelectionRef } from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-agent-default-model'
+import type {} from '@squidharness/squid-fs'
+import { createUserMessage } from '@squidharness/squid-llm'
+import { assertNever } from '@squidharness/squid-util-values'
+import { SessionSeq } from '@squidharness/squid-session'
+import type { Session, SessionEvent, SessionId, SessionLogOffset } from '@squidharness/squid-session'
+import { SessionQueryError } from '@squidharness/squid-session-query'
 // Empty type imports carry the loader Context merge for the settlement await,
 // the cmdline Context merge for the appExit host value, and the sessionQuery
 // Context merge for exact Session adoption.
-import type {} from '@anotherharness/cordis-plugin-loader'
-import type {} from '@anotherharness/ah-cmdline'
-import type {} from '@anotherharness/ah-session-query'
-import type {} from '@anotherharness/ah-subagent'
+import type {} from '@squidharness/cordis-plugin-loader'
+import type {} from '@squidharness/squid-cmdline'
+import type {} from '@squidharness/squid-session-query'
+import type {} from '@squidharness/squid-subagent'
 import { internals } from './runner-internals.ts'
 import { projectJsonRun, boundJsonLine } from './json-stream.ts'
 
@@ -134,7 +134,7 @@ function streamReasoning(
       case 'reasoning-delta':
         if (chunk.text === '') return
         if (!open) {
-          stderr.write('ah: reasoning:\n')
+          stderr.write('squid: reasoning:\n')
           open = true
         }
         stderr.write(chunk.text)
@@ -193,7 +193,7 @@ function* liveEvents(session: Session): Generator<SessionEvent> {
 function currentPreset(header: AdoptableHeader, events: Iterable<SessionEvent>, sessionId: SessionId): string | undefined {
   let preset = header.agentPreset
   for (const event of events) {
-    // Owned by ah-agent-preset-registry, which this bundle does not compose, so the
+    // Owned by squid-agent-preset-registry, which this bundle does not compose, so the
     // event is read structurally rather than through its module augmentation.
     const candidate = event as unknown as { type: string; data?: { agentPreset?: unknown } }
     if (candidate.type !== 'agent-preset/selected') continue
@@ -261,7 +261,7 @@ async function resolveAgent(
   // query service, so every --session-id run requires it.
   const query = ctx.get('sessionQuery')
   if (query === undefined) {
-    throw new Error('headless --session-id requires the sessionQuery service; ah-base provides it')
+    throw new Error('headless --session-id requires the sessionQuery service; squid-base provides it')
   }
   const live = agents.get(sessionId)
   if (live !== undefined) {
@@ -297,7 +297,7 @@ async function resolveAgent(
 function fail(io: HeadlessIo, error: unknown, json: boolean): void {
   const message = error instanceof Error ? error.message : String(error)
   if (json) io.stdout.write(`${boundJsonLine({ type: 'error', message })}\n`)
-  io.stderr.write(`ah: ${message}\n`)
+  io.stderr.write(`squid: ${message}\n`)
   io.exit(1)
 }
 
@@ -328,7 +328,7 @@ async function run(ctx: Context, config: Config, io: HeadlessIo): Promise<void> 
     ? await internals.readStdin()
     : config.task
   if (task.trim() === '') {
-    throw new Error('a task is required, for example: ah --profile headless "run the tests"')
+    throw new Error('a task is required, for example: squid --profile headless "run the tests"')
   }
 
   const selection = defaultModel.currentSelection()
@@ -336,7 +336,7 @@ async function run(ctx: Context, config: Config, io: HeadlessIo): Promise<void> 
   // This bundle composes no preset roster, so the model-facing rows sit in the
   // host plane and the agent reads them from the global layer. A deployment
   // that DOES configure one has to join it here first
-  // (@anotherharness/ah-agent-preset-registry README, "Composing a child agent").
+  // (@squidharness/squid-agent-preset-registry README, "Composing a child agent").
   const setup = (agentCtx: Context): void => {
     const selected: ModelSelectionRef = { current: selection, assembled: undefined }
     installModelSelection(agentCtx, selected)
@@ -393,7 +393,7 @@ async function run(ctx: Context, config: Config, io: HeadlessIo): Promise<void> 
     if (projection === undefined) io.stdout.write(outcome.text + '\n')
     else projection.finish(outcome.text)
     if (outcome.reason?.kind === 'error') {
-      io.stderr.write(`ah: ${outcome.reason.error.code}: ${outcome.reason.error.message}\n`)
+      io.stderr.write(`squid: ${outcome.reason.error.code}: ${outcome.reason.error.message}\n`)
     }
     io.exit(outcome.reason?.kind === 'completed' ? 0 : 1)
   } finally {

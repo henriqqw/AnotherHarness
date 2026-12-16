@@ -5,13 +5,13 @@
  * back into the mirror.
  */
 
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type { SettingsNamespaceView } from '@anotherharness/ah-api-remotes/client'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type { SettingsNamespaceView } from '@squidharness/squid-api-remotes/client'
 import {
   createSnapshotStore, type SnapshotStore,
-} from '@anotherharness/ah-client-store'
-import type { SettingsDescribeFace } from '@anotherharness/ah-client-ui-settings/client'
-import type { PermissionCatalog } from '@anotherharness/ah-permission-presets/client'
+} from '@squidharness/squid-client-store'
+import type { SettingsDescribeFace } from '@squidharness/squid-client-ui-settings/client'
+import type { PermissionCatalog } from '@squidharness/squid-permission-presets/client'
 import type { PermissionCatalogDirectory } from './catalog.ts'
 import { displayPermissionPreset } from './presentation.ts'
 

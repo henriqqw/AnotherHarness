@@ -1,7 +1,7 @@
 /** Translate Messages events while preserving block order and cumulative usage. */
 
-import { LlmError, ToolCallId } from '@anotherharness/ah-llm'
-import type { ContentBlock, FinishReason, StreamChunk, TokenUsage } from '@anotherharness/ah-llm'
+import { LlmError, ToolCallId } from '@squidharness/squid-llm'
+import type { ContentBlock, FinishReason, StreamChunk, TokenUsage } from '@squidharness/squid-llm'
 import { object, replayState } from './replay.ts'
 import type { ReplayBlock } from './replay.ts'
 

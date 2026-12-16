@@ -3,8 +3,8 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
-import { Service, type Context } from '@anotherharness/cordis'
-import type { PluginLocalizedMeta } from '@anotherharness/ah-package-manifest'
+import { Service, type Context } from '@squidharness/cordis'
+import type { PluginLocalizedMeta } from '@squidharness/squid-package-manifest'
 import {
   barePackageName,
   installRuntimeInterception,
@@ -14,7 +14,7 @@ import {
 import { ProfileRuntimeResolution, type RuntimeResolution } from '../profile.ts'
 import { readPluginMeta } from '../package-meta.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Deterministic package lookup for configured plugin specifiers. */
     pluginPackages: PluginPackages

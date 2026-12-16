@@ -5,93 +5,93 @@
 /:
   en: 8a6ec0a589e6fd18
   zh: e85fc352c9cba373
-/anotherharness-ah-llm-pi-ai:
-  en: d3587a82501421c3
-  zh: cecfa4e4e0af646c
-/anotherharness-ah-llm-pi-ai/summary:
-  en: b5269e6e90f344b0
-  zh: 417886f411a36745
-/anotherharness-ah-llm-pi-ai/table-of-contents:
+/squidharness-squid-llm-pi-ai:
+  en: ebd599ccdf5472fb
+  zh: 7aead6f99fd423e9
+/squidharness-squid-llm-pi-ai/summary:
+  en: 03aa3bffda2280c3
+  zh: 96cf1f39ec5e5011
+/squidharness-squid-llm-pi-ai/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-llm-pi-ai/use-this-package:
+/squidharness-squid-llm-pi-ai/use-this-package:
   en: 04564da1eb6a5f4b
   zh: fd153d9ffe05d08a
-/anotherharness-ah-llm-pi-ai/use-this-package/when-to-choose-it:
-  en: bf938fd492b49b66
-  zh: 095e67acae50a1f6
-/anotherharness-ah-llm-pi-ai/use-this-package/configure-provider-routes:
-  en: cacd2bee62adea6c
-  zh: 13dfea9738a258ce
-/anotherharness-ah-llm-pi-ai/use-this-package/sign-in-to-a-provider:
+/squidharness-squid-llm-pi-ai/use-this-package/when-to-choose-it:
+  en: 927d724a4ca380c7
+  zh: ba8364ebd8f24701
+/squidharness-squid-llm-pi-ai/use-this-package/configure-provider-routes:
+  en: be290ace1ea49f8f
+  zh: 43a46da8bd6bbc7e
+/squidharness-squid-llm-pi-ai/use-this-package/sign-in-to-a-provider:
   en: c36f66438638ae08
   zh: 066a2fc4cb97c86f
-/anotherharness-ah-llm-pi-ai/use-this-package/resolve-the-model-catalog:
+/squidharness-squid-llm-pi-ai/use-this-package/resolve-the-model-catalog:
   en: 376f83206858b601
   zh: 38bb6993609c96a6
-/anotherharness-ah-llm-pi-ai/use-this-package/run-with-reasoning-and-wire-compatibility:
+/squidharness-squid-llm-pi-ai/use-this-package/run-with-reasoning-and-wire-compatibility:
   en: b58b917e7f250aee
   zh: aff599081bac08c3
-/anotherharness-ah-llm-pi-ai/use-this-package/change-configuration-at-runtime:
+/squidharness-squid-llm-pi-ai/use-this-package/change-configuration-at-runtime:
   en: 92f554e1718614ca
   zh: f17ed3ad3e5d28e2
-/anotherharness-ah-llm-pi-ai/use-this-package/discover-models-from-endpoints:
+/squidharness-squid-llm-pi-ai/use-this-package/discover-models-from-endpoints:
   en: 8af0278be02c7550
   zh: bebe1854811104be
-/anotherharness-ah-llm-pi-ai/use-this-package/health-check-requests:
+/squidharness-squid-llm-pi-ai/use-this-package/health-check-requests:
   en: 81e84cd76b249915
   zh: c10750db08fa7bd6
-/anotherharness-ah-llm-pi-ai/use-this-package/failures-and-recovery:
+/squidharness-squid-llm-pi-ai/use-this-package/failures-and-recovery:
   en: 1de1915243462b0b
   zh: 6415dc16c7333e86
-/anotherharness-ah-llm-pi-ai/understand-the-implementation:
+/squidharness-squid-llm-pi-ai/understand-the-implementation:
   en: 1598ac8a8bb9b6bf
   zh: fdd089c5ae7722cd
-/anotherharness-ah-llm-pi-ai/understand-the-implementation/design-philosophy:
+/squidharness-squid-llm-pi-ai/understand-the-implementation/design-philosophy:
   en: 8aba1113937b368a
   zh: 804a4ca672a776df
-/anotherharness-ah-llm-pi-ai/understand-the-implementation/source-map:
+/squidharness-squid-llm-pi-ai/understand-the-implementation/source-map:
   en: 58516f6c14533b14
   zh: 73c00dfa62ebb201
-/anotherharness-ah-llm-pi-ai/understand-the-implementation/registration-and-directory:
+/squidharness-squid-llm-pi-ai/understand-the-implementation/registration-and-directory:
   en: 3e12da237dea76da
   zh: f4d917343e822d2d
-/anotherharness-ah-llm-pi-ai/understand-the-implementation/replay-and-vocabulary:
+/squidharness-squid-llm-pi-ai/understand-the-implementation/replay-and-vocabulary:
   en: 36e0c59a0f9f5980
   zh: 90a62c4a9cd23429
-/anotherharness-ah-llm-pi-ai/further-exploration:
-  en: 08298332e7adbf4a
-  zh: c1adbf5898d4aeaf
-/anotherharness-ah-llm-pi-ai/model-experience:
+/squidharness-squid-llm-pi-ai/further-exploration:
+  en: 0380726c6613710d
+  zh: 78f2ce546e455c7e
+/squidharness-squid-llm-pi-ai/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/anotherharness-ah-llm-pi-ai/model-experience/provider-request-through-pi-ai:
+/squidharness-squid-llm-pi-ai/model-experience/provider-request-through-pi-ai:
   en: e7348db3f7115960
   zh: 5fd5fb09d7d09982
-/anotherharness-ah-llm-pi-ai/model-experience/provider-request-through-pi-ai/what-the-model-sees:
-  en: 4e5b6d116645278c
-  zh: 72a5466ff324b715
-/anotherharness-ah-llm-pi-ai/model-experience/provider-request-through-pi-ai/token-effect:
+/squidharness-squid-llm-pi-ai/model-experience/provider-request-through-pi-ai/what-the-model-sees:
+  en: 6c06e3d72407c54b
+  zh: b006b8b0b08a48ab
+/squidharness-squid-llm-pi-ai/model-experience/provider-request-through-pi-ai/token-effect:
   en: 820221e8ae37aa61
   zh: 7e6ff4db10067fc0
-/anotherharness-ah-llm-pi-ai/model-experience/provider-request-through-pi-ai/kv-cache-effect:
+/squidharness-squid-llm-pi-ai/model-experience/provider-request-through-pi-ai/kv-cache-effect:
   en: 8c1f842a95ab46fb
   zh: d6dd124c82f1d96b
-/anotherharness-ah-llm-pi-ai/model-experience/provider-response:
+/squidharness-squid-llm-pi-ai/model-experience/provider-response:
   en: 802d7ff60a1d03ff
   zh: c41c56e28f3e8680
-/anotherharness-ah-llm-pi-ai/model-experience/provider-response/what-the-model-sees:
+/squidharness-squid-llm-pi-ai/model-experience/provider-response/what-the-model-sees:
   en: 9b7d6b95ec2c4351
   zh: 356ac01aef9e8bed
-/anotherharness-ah-llm-pi-ai/model-experience/provider-response/token-effect:
+/squidharness-squid-llm-pi-ai/model-experience/provider-response/token-effect:
   en: f002b21d0f4c3df0
   zh: 388c8ed4676ed1af
-/anotherharness-ah-llm-pi-ai/model-experience/provider-response/kv-cache-effect:
+/squidharness-squid-llm-pi-ai/model-experience/provider-response/kv-cache-effect:
   en: b6bd570c0159ba08
   zh: 7d2d91eea6a8d830
-/anotherharness-ah-llm-pi-ai/known-limitations-and-deferred-work:
+/squidharness-squid-llm-pi-ai/known-limitations-and-deferred-work:
   en: 86ba7f0c4fc7193e
   zh: 51223260f879a3df
-/anotherharness-ah-llm-pi-ai/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-llm-pi-ai/known-limitations-and-deferred-work/dev-note:
   en: 3678dd0f6642c2a5
   zh: 75cbdd064cc64282

@@ -1,14 +1,14 @@
 /** Raw Session journal transport and message-aligned pagination coverage. */
 
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry, { type Agent, type AssistantStreamFrame } from '@anotherharness/ah-agent'
-import SessionStore from '@anotherharness/ah-session'
-import { LlmAttemptId, ToolCallId, createMessage, createToolResultMessage, createUserMessage } from '@anotherharness/ah-llm'
-import type { MessageSource } from '@anotherharness/ah-llm'
-import type { Session, SessionEvent, SessionId } from '@anotherharness/ah-session'
-import { SessionHistoryController } from '@anotherharness/ah-api-session-controller/src/history.ts'
-import type { SessionFollowFrame, SessionPage, SessionWireEvent } from '@anotherharness/ah-api-session-controller/types'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry, { type Agent, type AssistantStreamFrame } from '@squidharness/squid-agent'
+import SessionStore from '@squidharness/squid-session'
+import { LlmAttemptId, ToolCallId, createMessage, createToolResultMessage, createUserMessage } from '@squidharness/squid-llm'
+import type { MessageSource } from '@squidharness/squid-llm'
+import type { Session, SessionEvent, SessionId } from '@squidharness/squid-session'
+import { SessionHistoryController } from '@squidharness/squid-api-session-controller/src/history.ts'
+import type { SessionFollowFrame, SessionPage, SessionWireEvent } from '@squidharness/squid-api-session-controller/types'
 import { createSessionTestRemote, installSessionReadTestServices } from './test-remote.ts'
 
 type CheckpointSource = Extract<MessageSource, { readonly kind: 'compact-checkpoint' }>

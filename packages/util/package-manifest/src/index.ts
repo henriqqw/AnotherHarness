@@ -1,15 +1,15 @@
 /**
  * Public package manifest and plugin display types, with no runtime exports.
- * @module @anotherharness/ah-package-manifest
+ * @module @squidharness/squid-package-manifest
  */
 
 export type {
-  AhBundleManifest,
-  AhClientManifest,
-  AhEnginesManifest,
-  AhManifest,
-  AhPackageManifest,
-  AhProfileManifest,
+  SquidBundleManifest,
+  SquidClientManifest,
+  SquidEnginesManifest,
+  SquidManifest,
+  SquidPackageManifest,
+  SquidProfileManifest,
   LocalizedText,
   PluginLocalizedMeta,
 } from './types.ts'

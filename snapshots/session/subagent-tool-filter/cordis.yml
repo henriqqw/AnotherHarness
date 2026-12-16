@@ -1,6 +1,6 @@
 # Restrict inherited capabilities before the child assembles its first request.
 - id: tool-subagent
-  name: '@anotherharness/ah-tool-subagent'
+  name: '@squidharness/squid-tool-subagent'
   config:
     provider: spawn
     toolName: subagent

@@ -1,7 +1,7 @@
 /** Session-local ownership index for Package business views on `cordis_run` cards. */
 
-import type { SessionId } from '@anotherharness/ah-api-remotes/client'
-import type { HostObservable } from '@anotherharness/ah-client-ui-slots'
+import type { SessionId } from '@squidharness/squid-api-remotes/client'
+import type { HostObservable } from '@squidharness/squid-client-ui-slots'
 import type {
   CordisDynamicPackageId, CordisDynamicPluginId, CordisDynamicPluginRunId,
 } from './events.ts'

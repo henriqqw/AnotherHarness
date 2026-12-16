@@ -40,7 +40,7 @@ vi.mock('../scripts/packaging-run.mjs', async (original) => {
 const versions = ['0.1.6-nightly.20260914.1', '0.1.6-nightly.20260914.2'] as const
 
 async function fixture(body: (manifest: string, root: string) => Promise<void>): Promise<void> {
-  const root = await mkdtemp(join(tmpdir(), 'ah-packaging-entry-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-packaging-entry-'))
   const previous = { ...state }
   try {
     state.home = root
@@ -52,12 +52,12 @@ async function fixture(body: (manifest: string, root: string) => Promise<void>):
     await writeFile(tool, 'inert unused signer fixture')
     await mkdir(join(run.root, 'application'))
     await writeFile(join(run.root, 'application/result.json'), '{}')
-    await mkdir(join(run.root, versions[0], 'ah'), { recursive: true })
-    await writeFile(join(run.root, versions[0], 'ah/desktop-runtime.json'), '{}')
+    await mkdir(join(run.root, versions[0], 'squid'), { recursive: true })
+    await writeFile(join(run.root, versions[0], 'squid/desktop-runtime.json'), '{}')
     state.settings = { ...Object.fromEntries(Object.entries(process.env)
       .filter(([name]) => !/KEY|SECRET|TOKEN|PASSWORD|^NODE_OPTIONS$/iu.test(name))),
-    AH_DESKTOP_WINDOWS_CER_FILE: certificate, AH_DESKTOP_WINDOWS_SIGNTOOL: tool,
-    AH_DESKTOP_WINDOWS_TOKEN_PIN: 'fixture-secret-pin', AH_DESKTOP_WINDOWS_KEY_CONTAINER: 'fixture-container' }
+    SQUID_DESKTOP_WINDOWS_CER_FILE: certificate, SQUID_DESKTOP_WINDOWS_SIGNTOOL: tool,
+    SQUID_DESKTOP_WINDOWS_TOKEN_PIN: 'fixture-secret-pin', SQUID_DESKTOP_WINDOWS_KEY_CONTAINER: 'fixture-container' }
     await body(join(run.root, 'run.json'), root)
   } finally { Object.assign(state, previous); await rm(root, { recursive: true, force: true }) }
 }
@@ -65,25 +65,25 @@ async function fixture(body: (manifest: string, root: string) => Promise<void>):
 describe('operator-driven packaging entry', () => {
   it('refuses the interlock before loading credentials, confirmation, or child allocation and preserves it byte-for-byte', async () => {
     await fixture(async (manifest, root) => {
-      const lock = join(root, '.ah-desktop-signing/attempt.json')
-      await mkdir(join(root, '.ah-desktop-signing'))
+      const lock = join(root, '.squid-desktop-signing/attempt.json')
+      await mkdir(join(root, '.squid-desktop-signing'))
       await writeFile(lock, 'retained incident record')
       const confirm = vi.fn(async () => true)
       await expect(packageInstalledUpdate(manifest, versions[0], { execute: true, confirm })).rejects.toThrow('interlock exists')
       expect(state.loads).toBe(0)
       expect(confirm).not.toHaveBeenCalled()
       expect(await readFile(lock, 'utf8')).toBe('retained incident record')
-      expect(await readdir(join(manifest, '..', versions[0]))).toEqual(['ah'])
+      expect(await readdir(join(manifest, '..', versions[0]))).toEqual(['squid'])
       await expect(assertInstalledUpdateSigningClear(lock)).rejects.toThrow('interlock exists')
     })
   })
 
   it('strips unrelated secrets and preload overrides while retaining signing inputs and the Windows archive filter', () => {
-    expect(installedUpdatePackagingEnvironment({ AH_DESKTOP_TARGET_PLATFORM: 'win32', PATH: 'tool-path',
-      AH_DESKTOP_WINDOWS_TOKEN_PIN: 'pin', AH_DESKTOP_WINDOWS_KEY_CONTAINER: 'container',
+    expect(installedUpdatePackagingEnvironment({ SQUID_DESKTOP_TARGET_PLATFORM: 'win32', PATH: 'tool-path',
+      SQUID_DESKTOP_WINDOWS_TOKEN_PIN: 'pin', SQUID_DESKTOP_WINDOWS_KEY_CONTAINER: 'container',
       DEEPSEEK_API_KEY: 'llm', DOWNLOAD_TEST_COS_SECRET_KEY: 'cos', NODE_OPTIONS: 'preload', NODE_PATH: 'injected' }))
-      .toEqual({ AH_DESKTOP_TARGET_PLATFORM: 'win32', PATH: 'tool-path', AH_DESKTOP_WINDOWS_TOKEN_PIN: 'pin',
-        AH_DESKTOP_WINDOWS_KEY_CONTAINER: 'container', AH_DESKTOP_UNSIGNED: '0', ELECTRON_BUILDER_7Z_FILTER: 'BCJ' })
+      .toEqual({ SQUID_DESKTOP_TARGET_PLATFORM: 'win32', PATH: 'tool-path', SQUID_DESKTOP_WINDOWS_TOKEN_PIN: 'pin',
+        SQUID_DESKTOP_WINDOWS_KEY_CONTAINER: 'container', SQUID_DESKTOP_UNSIGNED: '0', ELECTRON_BUILDER_7Z_FILTER: 'BCJ' })
   })
 
   it('checks without confirmation or allocating a packaging directory', async () => {
@@ -92,14 +92,14 @@ describe('operator-driven packaging entry', () => {
       expect(await packageInstalledUpdate(manifest, versions[0], { execute: false, confirm }))
         .toMatchObject({ mode: 'check', childLaunched: false, signed: false })
       expect(confirm).not.toHaveBeenCalled()
-      expect(await readdir(join(manifest, '..', versions[0]))).toEqual(['ah'])
+      expect(await readdir(join(manifest, '..', versions[0]))).toEqual(['squid'])
     })
   })
 
   it.runIf(process.platform === 'win32' && process.arch === 'x64').each([true, false])(
     'supervises an inert child with failure=%s, retains redaction and refuses reuse', async (failure) => {
       await fixture(async (manifest) => {
-        state.settings.AH_TEST_PACKAGING_FAIL = failure ? '1' : '0'
+        state.settings.SQUID_TEST_PACKAGING_FAIL = failure ? '1' : '0'
         const result = packageInstalledUpdate(manifest, versions[0], { execute: true, confirm: async () => true })
         if (failure) await expect(result).rejects.toThrow('signed-installer failed')
         else expect(await result).toMatchObject({ builderCompleted: true, packageVerification: 'pending', published: false })
@@ -122,11 +122,11 @@ describe('operator-driven packaging entry', () => {
       await expect(packageInstalledUpdate(manifest, versions[0], { execute: true, confirm: async () => false }))
         .rejects.toThrow('did not confirm')
       await expect(packageInstalledUpdate(manifest, versions[0], { execute: true, confirm: async () => {
-        await mkdir(join(root, '.ah-desktop-signing'))
-        await writeFile(join(root, '.ah-desktop-signing/attempt.json'), 'another operation acquired the token')
+        await mkdir(join(root, '.squid-desktop-signing'))
+        await writeFile(join(root, '.squid-desktop-signing/attempt.json'), 'another operation acquired the token')
         return true
       } })).rejects.toThrow('interlock exists')
-      expect(await readdir(join(manifest, '..', versions[0]))).toEqual(['ah'])
+      expect(await readdir(join(manifest, '..', versions[0]))).toEqual(['squid'])
     })
   })
 

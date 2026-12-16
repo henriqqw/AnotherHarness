@@ -7,8 +7,8 @@
 // row assembly lives here once instead of being copied per tool.
 
 import type { ReactNode } from 'react'
-import { IconBrowseOutlineRegular } from '@anotherharness/ah-client-ui-primitives'
-import type { PropsRenderSlots } from '@anotherharness/ah-client-ui-slots'
+import { IconBrowseOutlineRegular } from '@squidharness/squid-client-ui-primitives'
+import type { PropsRenderSlots } from '@squidharness/squid-client-ui-slots'
 import type { ToolCallViewProps } from '../../contract/slots.ts'
 import { toolRowModel } from '../models/tool-call-model.ts'
 import { ToolRow, type ToolRowProps } from '../components/ToolRow.tsx'

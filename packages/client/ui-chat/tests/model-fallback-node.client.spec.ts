@@ -2,16 +2,16 @@
 import { createElement } from 'react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import type { SessionEventLikeEntry } from '@anotherharness/ah-api-session-controller/client'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import type { SessionEventLikeEntry } from '@squidharness/squid-api-session-controller/client'
 import {
   ConversationNodeAssembler,
   type ConversationNodeContext,
   type ConversationNodeDefinition,
   type ConversationViewDefinition,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type { ChatSnapshot } from '@anotherharness/ah-client-ui-chat/client'
-import type { LlmFallbackEventData } from '@anotherharness/ah-llm-fallback/types'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type { ChatSnapshot } from '@squidharness/squid-client-ui-chat/client'
+import type { LlmFallbackEventData } from '@squidharness/squid-llm-fallback/types'
 import { ModelFallbackNodeView } from '../src/client/chat/ModelFallbackNodeView.tsx'
 import type { ChatNode, ModelFallbackChatData } from '../src/client/contract/chat-nodes.ts'
 import { chatViewDefinition } from '../src/client/conversation-nodes/chat-snapshot-builder.ts'

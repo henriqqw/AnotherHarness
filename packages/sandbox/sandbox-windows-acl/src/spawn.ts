@@ -4,15 +4,15 @@ import {
   spawnInheritedJobProcess,
   spawnPipedProcess,
   waitForProcessExit,
-} from '@anotherharness/ah-win32-process'
+} from '@squidharness/squid-win32-process'
 import type {
   NativePtr,
   SpawnedJobProcess,
   SpawnedPipedProcess,
-} from '@anotherharness/ah-win32-process'
+} from '@squidharness/squid-win32-process'
 import type { Win32Bindings } from './ffi.ts'
 
-export { drainPipe } from '@anotherharness/ah-win32-process'
+export { drainPipe } from '@squidharness/squid-win32-process'
 
 /** Restricted-token child with piped stdio resources. */
 export interface SpawnedNative extends SpawnedPipedProcess {}

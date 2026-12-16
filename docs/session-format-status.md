@@ -43,10 +43,10 @@ The [final V3 vocabulary](cookbook/adding-a-session-format-version.md#final-v3-v
 
 ```yaml session-format-release
 latestReleasedVersion: 4
-evidenceTag: ah-v0.2.0-rc.2
+evidenceTag: squid-v0.2.0-rc.2
 ```
 
-Evidence: published product tag `ah-v0.2.0-rc.2`; tagged writer: `packages/core/session/src/types.ts`.
+Evidence: published product tag `squid-v0.2.0-rc.2`; tagged writer: `packages/core/session/src/types.ts`.
 
 <a id="updating-the-record"></a>
 ## Updating the record

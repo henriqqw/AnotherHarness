@@ -10,7 +10,7 @@ import { generatedRegions } from './translation-pairing.ts'
 
 const roots: string[] = []
 const sharedSchema = `
-import Schema from '@anotherharness/schemastery'
+import Schema from '@squidharness/schemastery'
 export interface LaunchConfig {
   /** Browser ownership mode. */
   mode: 'launch'
@@ -31,7 +31,7 @@ export const Shared = Schema.union([
 `
 
 function fixture(schema = sharedSchema) {
-  const root = mkdtempSync(join(tmpdir(), 'ah-config-catalog-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid-config-catalog-'))
   roots.push(root)
   const write = (path: string, value: string): void => {
     const file = join(root, path)
@@ -143,14 +143,14 @@ export const Shared = Schema.union([MissingSchema])
 describe('config catalog rendering', () => {
   const entries = (inject: string[]): CatalogEntry[] => [
     {
-      pkg: '@anotherharness/ah-demo',
+      pkg: '@squidharness/squid-demo',
       dir: 'packages/demo/demo',
       entry: 'packages/demo/demo/src/index.ts',
       kind: 'config',
       inject,
       pastes: [{ text: 'export interface DemoConfig {}', source: 'packages/demo/demo/src/index.ts:3' }],
     },
-    { pkg: '@anotherharness/ah-plain', dir: 'packages/demo/plain', entry: 'packages/demo/plain/src/index.ts', kind: 'no-config', inject },
+    { pkg: '@squidharness/squid-plain', dir: 'packages/demo/plain', entry: 'packages/demo/plain/src/index.ts', kind: 'no-config', inject },
   ]
   const paths = translationPairPaths('docs/config-catalog.md')
   const record = (inject: string[]) => computeTranslationPairingRecord(
@@ -163,7 +163,7 @@ describe('config catalog rendering', () => {
   it('keeps package data in generated regions shared by both languages', () => {
     const en = generatedRegions(render(entries(['jobs']), 'en')).map(region => region.text)
     expect(en.map(region => region.split('\n')[0])).toEqual([
-      '<!-- BEGIN GENERATED config-catalog:@anotherharness/ah-demo -->',
+      '<!-- BEGIN GENERATED config-catalog:@squidharness/squid-demo -->',
       '<!-- BEGIN GENERATED config-catalog:no-config -->',
       '<!-- BEGIN GENERATED config-catalog:seam -->',
       '<!-- BEGIN GENERATED config-catalog:library -->',
@@ -174,6 +174,6 @@ describe('config catalog rendering', () => {
 
   it('leaves the consistency record unchanged when only package data changes', () => {
     expect(record(['jobs', 'typert'])).toEqual(record(['jobs']))
-    expect([...record(['jobs']).keys()].some(key => key.includes('ah-demo'))).toBe(false)
+    expect([...record(['jobs']).keys()].some(key => key.includes('squid-demo'))).toBe(false)
   })
 })

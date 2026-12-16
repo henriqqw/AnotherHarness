@@ -1,6 +1,6 @@
 /** Host-driven Cordis query integration. */
 
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createCordisRuntimeTreeReader } from '../src/shared/cordis/reader.ts'
 import {

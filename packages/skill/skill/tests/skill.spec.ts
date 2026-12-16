@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { bindScopeParent, createScope, scopeOf } from '@anotherharness/ah-scope'
+import { Context } from '@squidharness/cordis'
+import { bindScopeParent, createScope, scopeOf } from '@squidharness/squid-scope'
 import SkillRegistry, {
   isModelInvocable,
   isUserInvocable,
@@ -11,7 +11,7 @@ import SkillRegistry, {
   type SkillLookupOptions,
   type SkillProvider,
   type SkillProviderObservation,
-} from '@anotherharness/ah-skill'
+} from '@squidharness/squid-skill'
 
 function memorySkill(name: string, description: string, rank: number, body = `${name} body.`): SkillCandidate {
   return {

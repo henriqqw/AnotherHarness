@@ -2,35 +2,35 @@
 
 [English](github-review.md) | 中文
 
-此可选 overlay 会为 `ah web` 增加一个签名 GitHub 端点。当已配置仓库中的 pull request 从 draft 变为 ready for review 时，规则会在该仓库的 Web Workspace 下创建带标题的根 Session，并启动只读评审提示词。
+此可选 overlay 会为 `squid web` 增加一个签名 GitHub 端点。当已配置仓库中的 pull request 从 draft 变为 ready for review 时，规则会在该仓库的 Web Workspace 下创建带标题的根 Session，并启动只读评审提示词。
 
 ## 前置条件
 
-- 一个可由 AH 注册为 Web Workspace 的本地 checkout。
-- 一个可通过 `AH_GITHUB_WEBHOOK_SECRET` 凭据引用访问的高熵 GitHub webhook 密钥。
+- 一个可由 SQUID 注册为 Web Workspace 的本地 checkout。
+- 一个可通过 `SQUID_GITHUB_WEBHOOK_SECRET` 凭据引用访问的高熵 GitHub webhook 密钥。
 - 一个可以把单个公共 URL 转发到 loopback 监听器的 TLS 反向代理或 tunnel。
 - GitHub webhook 订阅 Pull requests 事件，且 content type 为 `application/json`。
 
-overlay 默认使用启动目录作为 Workspace，并监听 `127.0.0.1:3081`。可通过 `AH_GITHUB_REVIEW_WORKSPACE` 与 `AH_GITHUB_WEBHOOK_PORT` 覆盖它们。
+overlay 默认使用启动目录作为 Workspace，并监听 `127.0.0.1:3081`。可通过 `SQUID_GITHUB_REVIEW_WORKSPACE` 与 `SQUID_GITHUB_WEBHOOK_PORT` 覆盖它们。
 
-## 启动 AH
+## 启动 SQUID
 
 生成密钥，并在重启后继续使用同一值：
 
 ```sh
-export AH_GITHUB_WEBHOOK_SECRET="$(openssl rand -hex 32)"
-printf '%s\n' "$AH_GITHUB_WEBHOOK_SECRET"
+export SQUID_GITHUB_WEBHOOK_SECRET="$(openssl rand -hex 32)"
+printf '%s\n' "$SQUID_GITHUB_WEBHOOK_SECRET"
 ```
 
 先把两个实验包安装到 Web profile。Profile 不会自动安装 peer；GitHub 适配器需要显式安装 webhook 运行时：
 
 ```sh
-ah plugin --profile web add @anotherharness/ah-webhook @anotherharness/ah-webhook-github
-export AH_GITHUB_REVIEW_WORKSPACE=/path/to/another-harness
-ah web --patch "${AH_HOME:-$HOME/.ah}/profiles/web/node_modules/@anotherharness/ah-webhook-github/examples/github-review/cordis.yml"
+squid plugin --profile web add @squidharness/squid-webhook @squidharness/squid-webhook-github
+export SQUID_GITHUB_REVIEW_WORKSPACE=/path/to/squidharness
+squid web --patch "${SQUID_HOME:-$HOME/.squid}/profiles/web/node_modules/@squidharness/squid-webhook-github/examples/github-review/cordis.yml"
 ```
 
-示例随 GitHub 适配器发布，并从 profile 的安装目录加载，因此规则模块能解析该 profile 安装的 peer。不要把规则单独放到 profile 之外的任意目录运行。需要定制时，将示例的两个文件复制到 `$AH_HOME/profiles/web/github-review/`，修改其配置并把 `--patch` 指向复制后的 `cordis.yml`；未设置 `AH_HOME` 时使用 `~/.ah`。
+示例随 GitHub 适配器发布，并从 profile 的安装目录加载，因此规则模块能解析该 profile 安装的 peer。不要把规则单独放到 profile 之外的任意目录运行。需要定制时，将示例的两个文件复制到 `$SQUID_HOME/profiles/web/github-review/`，修改其配置并把 `--patch` 指向复制后的 `cordis.yml`；未设置 `SQUID_HOME` 时使用 `~/.squid`。
 
 仓库中的示例位于 `packages/experimental/webhook-github/examples/github-review/`。Webhook 包不随 CLI 安装，也不出现在官方插件列表中；安装包与提供 overlay 是两个独立步骤。
 
@@ -55,7 +55,7 @@ GitHub 配置如下：
 ```text
 Payload URL:  https://hooks.example.com/github
 Content type: application/json
-Secret:       AH_GITHUB_WEBHOOK_SECRET value
+Secret:       SQUID_GITHUB_WEBHOOK_SECRET value
 Events:       Pull requests
 Active:       yes
 ```
@@ -86,8 +86,8 @@ if (!response.ok || (await response.json()).automaticReview !== true) return nul
 
 ```js
 const workspacePath = {
-  'henriqqw/AnotherHarness': '/path/to/another-harness',
-  'another-harness/ah-sdk': '/path/to/ah-sdk',
+  'henriqqw/AnotherHarness': '/path/to/squidharness',
+  'squidharness/squid-sdk': '/path/to/squid-sdk',
 }[payload.repository.full_name]
 if (workspacePath === undefined) return null
 ```

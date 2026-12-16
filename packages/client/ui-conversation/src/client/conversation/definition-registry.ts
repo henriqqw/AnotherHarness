@@ -1,5 +1,5 @@
-import { Service, type Context } from '@anotherharness/cordis'
-import { notifySubscribers } from '@anotherharness/ah-client-store'
+import { Service, type Context } from '@squidharness/cordis'
+import { notifySubscribers } from '@squidharness/squid-client-store'
 
 /** Shared lifecycle and stable-entry storage for one Conversation Definition registry. */
 export abstract class ConversationDefinitionRegistry<Definition> {

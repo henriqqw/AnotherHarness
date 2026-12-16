@@ -1,9 +1,9 @@
 /** Translation controls for one expanded reasoning body. */
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Button, IconLoadingOutlineRegular } from '@anotherharness/ah-client-ui-primitives'
-import type { LocaleSnapshot } from '@anotherharness/ah-client-locale/client'
-import type {} from '@anotherharness/ah-client-ui-chat/client'
-import type { HostObservable, InjectFace, PropsLocale, PropsRenderFactories, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import { Button, IconLoadingOutlineRegular } from '@squidharness/squid-client-ui-primitives'
+import type { LocaleSnapshot } from '@squidharness/squid-client-locale/client'
+import type {} from '@squidharness/squid-client-ui-chat/client'
+import type { HostObservable, InjectFace, PropsLocale, PropsRenderFactories, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import type { CotTranslationPreferences } from '../preferences.ts'
 import { ReasoningTranslation, type TranslateText, type TranslationState } from './translation.ts'
 import { NS } from './locales.ts'

@@ -10,9 +10,9 @@ import {
   type ReplayEnvelope,
   type StreamChunk,
   type TokenUsage,
-} from '@anotherharness/ah-llm'
-import type { AssistantStreamFrame } from '@anotherharness/ah-agent'
-import type { SessionEventMap, SessionId, SessionSeq } from '@anotherharness/ah-session'
+} from '@squidharness/squid-llm'
+import type { AssistantStreamFrame } from '@squidharness/squid-agent'
+import type { SessionEventMap, SessionId, SessionSeq } from '@squidharness/squid-session'
 
 /** Folds one model attempt into one compact stream plus ordered transient frames. */
 export class AssistantStreamAttempt {

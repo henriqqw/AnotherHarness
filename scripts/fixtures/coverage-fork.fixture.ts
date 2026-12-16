@@ -3,13 +3,13 @@ import { expect, it } from 'vitest'
 
 declare global {
   /** Native process exit captured by this fixture's Node preload. */
-  function __ahCoverageFixtureExit(code: number): never
+  function __squidCoverageFixtureExit(code: number): never
 }
 
 it('runs in the configured pool', () => {
   writeSync(2, `coverage-fixture-pid: ${process.pid}\n`)
-  if (process.env.AH_TEST_FORK_OUTCOME === 'exit') {
-    globalThis.__ahCoverageFixtureExit(23)
+  if (process.env.SQUID_TEST_FORK_OUTCOME === 'exit') {
+    globalThis.__squidCoverageFixtureExit(23)
   }
   expect(2 + 2).toBe(4)
 })

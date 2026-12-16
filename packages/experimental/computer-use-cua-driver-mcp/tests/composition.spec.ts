@@ -4,20 +4,20 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context, FiberState } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import ComputerUse from '@anotherharness/ah-computer-use'
-import { ComputerUseProviderName } from '@anotherharness/ah-computer-use/brand'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import LlmRuntime, { LlmAdapter, ToolCallId, createUserMessage } from '@anotherharness/ah-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@anotherharness/ah-llm'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import AgentRegistry from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import LocalAttachmentStore from '@anotherharness/ah-attachment-local'
+import { Context, FiberState } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import ComputerUse from '@squidharness/squid-computer-use'
+import { ComputerUseProviderName } from '@squidharness/squid-computer-use/brand'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import LlmRuntime, { LlmAdapter, ToolCallId, createUserMessage } from '@squidharness/squid-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@squidharness/squid-llm'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import AgentRegistry from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import LocalAttachmentStore from '@squidharness/squid-attachment-local'
 import * as Provider from '../src/index.ts'
 
 const TOOL = 'mcp__cua-driver-mcp__screenshot'
@@ -56,35 +56,35 @@ class ScreenshotModel extends LlmAdapter {
 }
 
 async function load(mode?: string): Promise<{ ctx: Context; root: string; model: ScreenshotModel }> {
-  const root = await mkdtemp(join(tmpdir(), 'ah-computer-use-mcp-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-computer-use-mcp-'))
   roots.push(root)
   const model = new ScreenshotModel()
   const modules = new Map<string, unknown>([
-    ['@anotherharness/ah-computer-use', ComputerUse],
-    ['@anotherharness/ah-system-prompt', SystemPrompt],
-    ['@anotherharness/ah-tools', ToolRuntime],
-    ['@anotherharness/ah-llm', LlmRuntime],
-    ['@anotherharness/ah-session', SessionStore],
-    ['@anotherharness/ah-agent', AgentRegistry],
-    ['@anotherharness/ah-agent-loop', AgentLoop],
-    ['@anotherharness/ah-session-projection', SessionProjectionRegistry],
-    ['@anotherharness/ah-attachment-local', LocalAttachmentStore],
+    ['@squidharness/squid-computer-use', ComputerUse],
+    ['@squidharness/squid-system-prompt', SystemPrompt],
+    ['@squidharness/squid-tools', ToolRuntime],
+    ['@squidharness/squid-llm', LlmRuntime],
+    ['@squidharness/squid-session', SessionStore],
+    ['@squidharness/squid-agent', AgentRegistry],
+    ['@squidharness/squid-agent-loop', AgentLoop],
+    ['@squidharness/squid-session-projection', SessionProjectionRegistry],
+    ['@squidharness/squid-attachment-local', LocalAttachmentStore],
     ['@fixture/model', { inject: ['llm'], apply(ctx: Context) { ctx.effect(() => ctx.llm.registerAdapter(['fixture'], model)) } }],
-    ['@anotherharness/ah-experimental-computer-use-cua-driver-mcp', Provider],
+    ['@squidharness/squid-experimental-computer-use-cua-driver-mcp', Provider],
   ])
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, JSON.stringify([...modules.keys()].map(name => ({
-    id: name === '@anotherharness/ah-experimental-computer-use-cua-driver-mcp' ? 'computer-use-driver' : undefined,
+    id: name === '@squidharness/squid-experimental-computer-use-cua-driver-mcp' ? 'computer-use-driver' : undefined,
     name,
-    config: name === '@anotherharness/ah-experimental-computer-use-cua-driver-mcp'
+    config: name === '@squidharness/squid-experimental-computer-use-cua-driver-mcp'
       ? {
         command: process.execPath,
         args: [fixture, root, ...(mode === undefined ? [] : [mode])],
         reconnect: { initialDelayMs: 20, maxDelayMs: 40, maxAttempts: 2 },
       }
-      : name === '@anotherharness/ah-attachment-local'
-        ? { ahHome: root }
-        : name === '@anotherharness/ah-agent-loop' ? { agents: [] } : {},
+      : name === '@squidharness/squid-attachment-local'
+        ? { squidHome: root }
+        : name === '@squidharness/squid-agent-loop' ? { agents: [] } : {},
   }))))
   const ctx = new Context()
   contexts.push(ctx)

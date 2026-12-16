@@ -6,14 +6,14 @@
  * and a subject-less root dispatch stays unfiltered. Scope-owned listeners
  * dispose with the fiber.
  */
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it } from 'vitest'
-import type { SessionId } from '@anotherharness/ah-api-remotes/client'
+import type { SessionId } from '@squidharness/squid-api-remotes/client'
 import { createScope, scopeOf } from '../src/client/scope.ts'
 
 const sid = (k: string): SessionId => k as SessionId
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /**
      * Test-only routed probe event.

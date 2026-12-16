@@ -5,26 +5,26 @@ import { describe, expect, it, vi } from 'vitest'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import type { IPtyForkOptions, IWindowsPtyForkOptions } from 'node-pty'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import type { SubprocessSpawnSpec, SubprocessTerminalHandle, SubprocessTerminalSpawnSpec } from '@anotherharness/ah-subprocess'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import type { SubprocessSpawnSpec, SubprocessTerminalHandle, SubprocessTerminalSpawnSpec } from '@squidharness/squid-subprocess'
 import { childEnv } from '../src/spawn.ts'
 import { signalLinuxDirectProcess } from '../src/linux-scope.ts'
 
 function mockWin32ForIsolatedRuntime(): void {
-  vi.doMock('@anotherharness/ah-win32-process', () => ({
+  vi.doMock('@squidharness/squid-win32-process', () => ({
     loadWin32ProcessBindings: vi.fn(),
     probeCurrentTokenJobSupport: vi.fn(),
   }))
 }
 
 function unmockWin32ForIsolatedRuntime(): void {
-  vi.doUnmock('@anotherharness/ah-win32-process')
+  vi.doUnmock('@squidharness/squid-win32-process')
 }
 
 function mockNodePtyForIsolatedRuntime(spawn: unknown): void {
-  vi.doMock('@anotherharness/ah-lazy-require', () => ({
+  vi.doMock('@squidharness/squid-lazy-require', () => ({
     createLazyRequire: (specifier: string) => () => {
       if (specifier === 'node-pty') return { spawn }
       throw new Error(`unexpected lazy dependency ${specifier}`)
@@ -33,7 +33,7 @@ function mockNodePtyForIsolatedRuntime(spawn: unknown): void {
 }
 
 function unmockLazyRequireForIsolatedRuntime(): void {
-  vi.doUnmock('@anotherharness/ah-lazy-require')
+  vi.doUnmock('@squidharness/squid-lazy-require')
 }
 
 function spec(command: string, overrides: Partial<SubprocessSpawnSpec> = {}): SubprocessSpawnSpec {
@@ -252,9 +252,9 @@ describe('LocalSubprocessRuntime', () => {
       .rejects.toThrow('is a relative path')
     await expect(ctx.subprocess.resolveExecutable('node_modules/.bin/server'))
       .rejects.toThrow('is a relative path')
-    await expect(ctx.subprocess.resolveExecutable('ah-command-that-does-not-exist', { PATH: '' }))
+    await expect(ctx.subprocess.resolveExecutable('squid-command-that-does-not-exist', { PATH: '' }))
       .rejects.toThrow('was not found on PATH')
-    await expect(ctx.subprocess.resolveExecutable('/ah-absolute-command-that-does-not-exist'))
+    await expect(ctx.subprocess.resolveExecutable('/squid-absolute-command-that-does-not-exist'))
       .rejects.toThrow('is not an executable file')
     await expect(ctx.subprocess.resolveExecutable(process.cwd()))
       .rejects.toThrow('is not an executable file')
@@ -808,7 +808,7 @@ describe('LocalSubprocessRuntime', () => {
   })
 
   it('logs one error through the plugin logger when a spill cannot be written and keeps the tail', async () => {
-    const removedDir = mkdtempSync(join(tmpdir(), 'ah-subprocess-removed-'))
+    const removedDir = mkdtempSync(join(tmpdir(), 'squid-subprocess-removed-'))
     rmSync(removedDir, { recursive: true, force: true })
     const ctx = new Context()
     const logged = vi.spyOn(ctx.logger, 'error').mockImplementation(() => {})
@@ -890,7 +890,7 @@ describe('LocalSubprocessRuntime', () => {
     const probeLinuxNative = vi.fn(() => true)
     const probeLinuxManager = vi.fn(() => true)
     const probeWindowsJob = vi.fn(() => true)
-    const prepareManagedProcessBinding = vi.fn(() => ({ spillDir: '/tmp/ah-test-spill' }))
+    const prepareManagedProcessBinding = vi.fn(() => ({ spillDir: '/tmp/squid-test-spill' }))
     const handles = [true, false, false].map((failFirstWait) => {
       let waits = 0
       return {
@@ -1128,7 +1128,7 @@ describe('LocalSubprocessRuntime', () => {
   it('disposal tolerates a handle whose spawn already failed', async () => {
     const ctx = new Context()
     const fiber = await ctx.plugin(LocalSubprocessRuntime)
-    const handle = ctx.subprocess.spawn(spec('true', { cwd: '/nonexistent-dir-ah-subprocess-test' }))
+    const handle = ctx.subprocess.spawn(spec('true', { cwd: '/nonexistent-dir-squid-subprocess-test' }))
     await expect(handle.done).rejects.toThrow()
     await fiber.dispose()
   })
@@ -1143,7 +1143,7 @@ describe('LocalSubprocessRuntime', () => {
     // that stops the bootstrap first settles as the requested termination —
     // the recorded failure only outranks the stop when it was published before
     // the stop landed.
-    const handle = ctx.subprocess.spawn(spec('true', { cwd: '/nonexistent-dir-ah-subprocess-test' }))
+    const handle = ctx.subprocess.spawn(spec('true', { cwd: '/nonexistent-dir-squid-subprocess-test' }))
     await fiber.dispose()
     const settlement = await handle.done.then(
       outcome => ({ kind: 'stopped' as const, outcome }),

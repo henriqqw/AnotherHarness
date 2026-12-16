@@ -2,17 +2,17 @@ import { mountWorkingDirectoryFixture } from '../../subagent/tests/working-direc
 /** Default-off settings and per-session model-selection decisions. */
 
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import { Session, SESSION_FORMAT_VERSION, SessionId } from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import { bindScopeParent, createScope, scopeOf, scopeTarget } from '@anotherharness/ah-scope'
+import { Context } from '@squidharness/cordis'
+import { ToolCallId } from '@squidharness/squid-llm'
+import { Session, SESSION_FORMAT_VERSION, SessionId } from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
+import { bindScopeParent, createScope, scopeOf, scopeTarget } from '@squidharness/squid-scope'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SubagentRuntime from '@anotherharness/ah-subagent'
-import * as SubagentSpawn from '@anotherharness/ah-subagent-spawn-in-process'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SubagentRuntime from '@squidharness/squid-subagent'
+import * as SubagentSpawn from '@squidharness/squid-subagent-spawn-in-process'
 import * as tool from '../src/index.ts'
 import SubagentModelSelectionConfig from '../src/model-selection-settings.ts'
 import {
@@ -374,7 +374,7 @@ describe('SubagentModelSelectionConfig', () => {
         modelSelectionSettings: true,
         maxDepth: 'provider-managed',
       })
-    }).toThrow('requires @anotherharness/ah-tool-subagent/model-selection-settings')
+    }).toThrow('requires @squidharness/squid-tool-subagent/model-selection-settings')
     await withoutSettings.fiber.dispose()
 
     const withoutAgent = await boot(false)

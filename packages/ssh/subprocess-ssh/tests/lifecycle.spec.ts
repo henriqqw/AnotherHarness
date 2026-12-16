@@ -1,6 +1,6 @@
 /** The provider joins unpublished terminal allocations before disposal completes. */
 import { PassThrough } from 'node:stream'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, vi } from 'vitest'
 import { SshSubprocessRuntime } from '../src/index.ts'
 

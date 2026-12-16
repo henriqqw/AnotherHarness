@@ -8,9 +8,9 @@
  * makes a reload safe.
  */
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import type { ShortcutCommand } from '@anotherharness/ah-client-shortcuts/client'
-import { SidebarRightTabRegistry } from '@anotherharness/ah-client-ui-sidebar-right/src/client/tab-registry.ts'
+import { Context } from '@squidharness/cordis'
+import type { ShortcutCommand } from '@squidharness/squid-client-shortcuts/client'
+import { SidebarRightTabRegistry } from '@squidharness/squid-client-ui-sidebar-right/src/client/tab-registry.ts'
 import { FILES_ID, FILES_KIND } from '../src/client/definition.tsx'
 import { apply, inject } from '../src/client/index.ts'
 import { apply as hostApply } from '../src/index.ts'

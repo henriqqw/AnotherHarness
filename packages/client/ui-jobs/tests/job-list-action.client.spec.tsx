@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import type { JobsSnapshot, JobView, ObservedJob } from '@anotherharness/ah-api-job-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import type { JobsSnapshot, JobView, ObservedJob } from '@squidharness/squid-api-job-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { JobListAction, type JobListActionProps } from '../src/client/JobListAction.tsx'
 import { zh } from '../src/client/locales.ts'
 

@@ -6,29 +6,29 @@
       name: '../../../packages/core/tools/tests/fixtures/literal-sdk.ts'
 
 - id: agent-default-model
-  name: '@anotherharness/ah-agent-default-model'
+  name: '@squidharness/squid-agent-default-model'
   config:
     provider: deepseek-official
     model: deepseek-v4-pro
 
 - id: session-persistence-jsonl
-  name: '@anotherharness/ah-session-persistence-jsonl'
+  name: '@squidharness/squid-session-persistence-jsonl'
   config:
-    root: !!js ahHomePath('sessions')
-    compression: !!js 'process.env.AH_SNAPSHOT === undefined ? ''zstd'' : ''none'''
+    root: !!js squidHomePath('sessions')
+    compression: !!js 'process.env.SQUID_SNAPSHOT === undefined ? ''zstd'' : ''none'''
 
 - id: agent-instructions
-  name: '@anotherharness/ah-agent-instructions'
+  name: '@squidharness/squid-agent-instructions'
   config:
     maxBytes: 65536
 
 - id: tools
-  name: '@anotherharness/ah-tools'
+  name: '@squidharness/squid-tools'
   config:
     mode: ptc
 
 - id: system-prompt
-  name: '@anotherharness/ah-system-prompt'
+  name: '@squidharness/squid-system-prompt'
   config:
     personaPrefix: |
       You are a coding assistant powered by the {{model}} model.

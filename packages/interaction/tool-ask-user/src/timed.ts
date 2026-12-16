@@ -2,12 +2,12 @@
  * Opt-in timed `ask_user_question` tool definition.
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { defineTool, type ToolExecution } from '@anotherharness/ah-tools'
-import { TIMED_WAIT_PARAMETER } from '@anotherharness/ah-user-questions'
+import type { Context } from '@squidharness/cordis'
+import { defineTool, type ToolExecution } from '@squidharness/squid-tools'
+import { TIMED_WAIT_PARAMETER } from '@squidharness/squid-user-questions'
 import type {
   AskUserQuestionAnswer, AskUserQuestionRequestEvent,
-} from '@anotherharness/ah-user-questions/types'
+} from '@squidharness/squid-user-questions/types'
 
 function validateTimeout(timeout: number): number {
   if (timeout !== -1 && (!Number.isInteger(timeout) || timeout < 1 || timeout > 2_147_483)) {

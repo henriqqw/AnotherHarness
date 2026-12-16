@@ -5,23 +5,23 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import { agentEvents, type Agent } from '@anotherharness/ah-agent'
-import { createUserMessage, ToolCallId } from '@anotherharness/ah-llm'
-import * as systemPromptPlugin from '@anotherharness/ah-system-prompt'
-import * as toolsPlugin from '@anotherharness/ah-tools'
-import * as fsPlugin from '@anotherharness/ah-fs-local'
-import * as toolFsPlugin from '@anotherharness/ah-tool-fs'
-import * as sessionPlugin from '@anotherharness/ah-session'
-import * as sessionProjectionPlugin from '@anotherharness/ah-session-projection'
-import * as workingDirectoryPlugin from '@anotherharness/ah-working-directory'
-import { Session, SessionId } from '@anotherharness/ah-session'
-import * as queryPlugin from '@anotherharness/ah-session-query-sqlite'
-import * as referencePlugin from '@anotherharness/ah-session-reference'
-import * as spillPlugin from '@anotherharness/ah-spill-local'
-import { sessionDir } from '@anotherharness/ah-spill-local'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import { agentEvents, type Agent } from '@squidharness/squid-agent'
+import { createUserMessage, ToolCallId } from '@squidharness/squid-llm'
+import * as systemPromptPlugin from '@squidharness/squid-system-prompt'
+import * as toolsPlugin from '@squidharness/squid-tools'
+import * as fsPlugin from '@squidharness/squid-fs-local'
+import * as toolFsPlugin from '@squidharness/squid-tool-fs'
+import * as sessionPlugin from '@squidharness/squid-session'
+import * as sessionProjectionPlugin from '@squidharness/squid-session-projection'
+import * as workingDirectoryPlugin from '@squidharness/squid-working-directory'
+import { Session, SessionId } from '@squidharness/squid-session'
+import * as queryPlugin from '@squidharness/squid-session-query-sqlite'
+import * as referencePlugin from '@squidharness/squid-session-reference'
+import * as spillPlugin from '@squidharness/squid-spill-local'
+import { sessionDir } from '@squidharness/squid-spill-local'
 import * as sourcePlugin from './fixtures/source-session.ts'
 
 let context: Context | undefined
@@ -46,16 +46,16 @@ describe('session-reference real Loader composition', () => {
     await ctx.plugin(Loader)
     ctx.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@anotherharness/ah-session', sessionPlugin],
-      ['@anotherharness/ah-session-projection', sessionProjectionPlugin],
-      ['@anotherharness/ah-working-directory', workingDirectoryPlugin],
-      ['@anotherharness/ah-system-prompt', systemPromptPlugin],
-      ['@anotherharness/ah-tools', toolsPlugin],
-      ['@anotherharness/ah-fs-local', fsPlugin],
-      ['@anotherharness/ah-tool-fs', toolFsPlugin],
-      ['@anotherharness/ah-session-query-sqlite', queryPlugin],
-      ['@anotherharness/ah-session-reference', referencePlugin],
-      ['@anotherharness/ah-spill-local', spillPlugin],
+      ['@squidharness/squid-session', sessionPlugin],
+      ['@squidharness/squid-session-projection', sessionProjectionPlugin],
+      ['@squidharness/squid-working-directory', workingDirectoryPlugin],
+      ['@squidharness/squid-system-prompt', systemPromptPlugin],
+      ['@squidharness/squid-tools', toolsPlugin],
+      ['@squidharness/squid-fs-local', fsPlugin],
+      ['@squidharness/squid-tool-fs', toolFsPlugin],
+      ['@squidharness/squid-session-query-sqlite', queryPlugin],
+      ['@squidharness/squid-session-reference', referencePlugin],
+      ['@squidharness/squid-spill-local', spillPlugin],
       ['./source-session.ts', sourcePlugin],
     ])
     ctx.loader.internal = {

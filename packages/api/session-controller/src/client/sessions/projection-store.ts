@@ -12,19 +12,19 @@
  * exists: a domain ships projection support with zero client code. Per-key
  * bare observable faces feed `useProjection` (ui-renderer binds them).
  */
-import type { SessionProjectionMap } from '@anotherharness/ah-session-projection/types'
-import type { SessionSeqCursor } from '@anotherharness/ah-session/types'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
+import type { SessionProjectionMap } from '@squidharness/squid-session-projection/types'
+import type { SessionSeqCursor } from '@squidharness/squid-session/types'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
 import { Notifier } from './notifier.ts'
 
 // The single projection type table, typed end to end (host unit, wire block,
 // client store, React hook) — the Service Definition package's pure-type outlet
-// (`/types`, zero imports), never the package root: the root's ah-agent →
-// ah-session chain would drag the host `Context.sessions` merge into the
+// (`/types`, zero imports), never the package root: the root's squid-agent →
+// squid-session chain would drag the host `Context.sessions` merge into the
 // client program (one program must not hold both sides). No second
 // client-side "views" table (rejected in the Alternatives of
 // .agents/notes/proposed/architecture/2026-07-27-session-projection-and-command-log.md).
-export type { SessionProjectionMap } from '@anotherharness/ah-session-projection/types'
+export type { SessionProjectionMap } from '@squidharness/squid-session-projection/types'
 
 /**
  * The fifth framework hook seat (see the session-projection subsystem page,

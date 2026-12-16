@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-experimental-voice-input-bundle",
+  "name": "@squidharness/squid-experimental-voice-input-bundle",
   "description": "Experimental voice input with local SenseVoice; downloads its runtime on first use",
   "version": "0.2.1-alpha.2",
   "icon": "./icon.svg",
@@ -33,20 +33,20 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-experimental-speech-to-text": "workspace:*",
-    "@anotherharness/ah-experimental-speech-to-text-sensevoice": "workspace:*",
-    "@anotherharness/ah-experimental-api-speech-to-text": "workspace:*",
-    "@anotherharness/ah-experimental-client-ui-voice-input": "workspace:*"
+    "@squidharness/squid-experimental-speech-to-text": "workspace:*",
+    "@squidharness/squid-experimental-speech-to-text-sensevoice": "workspace:*",
+    "@squidharness/squid-experimental-api-speech-to-text": "workspace:*",
+    "@squidharness/squid-experimental-client-ui-voice-input": "workspace:*"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-include": "workspace:~",
     "js-yaml": "^4.3.2"
   },
-  "ah": {
+  "squid": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }

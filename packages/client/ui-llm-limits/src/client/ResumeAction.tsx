@@ -1,11 +1,11 @@
 /** Failure-row resume button, and the scheduled resume with its Cancel. */
 import { useEffect, useState } from 'react'
-import { Button } from '@anotherharness/ah-client-ui-primitives'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
-import type { ConfigFormSnapshot } from '@anotherharness/ah-client-ui-settings/client'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import { limitResumeAutomatic, limitResumeEligibility } from '@anotherharness/ah-llm-limit-resume/client'
-import type { LimitResumeEligibility, LimitResumeId, LlmLimitResumeView } from '@anotherharness/ah-llm-limit-resume/client'
+import { Button } from '@squidharness/squid-client-ui-primitives'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
+import type { ConfigFormSnapshot } from '@squidharness/squid-client-ui-settings/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import { limitResumeAutomatic, limitResumeEligibility } from '@squidharness/squid-llm-limit-resume/client'
+import type { LimitResumeEligibility, LimitResumeId, LlmLimitResumeView } from '@squidharness/squid-llm-limit-resume/client'
 import type { LimitResumeConfig } from './mode-preference.ts'
 import css from './ResumeAction.module.css'
 

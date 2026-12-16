@@ -3,7 +3,7 @@ description: "Explicit, token-free provider health checks and site-icon fetches 
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-llm-health
+# @squidharness/squid-llm-health
 
 English | [中文](README.zh.md)
 
@@ -30,7 +30,7 @@ Mount the service beside the LLM runtime. Each route's adapter builds its reques
 ### Composition
 
 ```yaml
-- name: '@anotherharness/ah-llm-health'
+- name: '@squidharness/squid-llm-health'
   config:
     concurrency: 4
     timeoutMs: 10000

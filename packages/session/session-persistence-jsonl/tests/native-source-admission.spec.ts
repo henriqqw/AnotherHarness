@@ -1,7 +1,7 @@
-import { Context } from '@anotherharness/cordis'
-import { SESSION_FORMAT_VERSION, SessionId } from '@anotherharness/ah-session'
-import { SessionPersistenceCorruptionError } from '@anotherharness/ah-session-persistence'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
+import { Context } from '@squidharness/cordis'
+import { SESSION_FORMAT_VERSION, SessionId } from '@squidharness/squid-session'
+import { SessionPersistenceCorruptionError } from '@squidharness/squid-session-persistence'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -13,7 +13,7 @@ const id = SessionId('native-source-admission')
 const modes = (['none', 'zstd'] as const).flatMap(compression => (['read', 'write'] as const).map(access => ({ compression, access })))
 let root: string
 const contexts: Context[] = []
-beforeEach(async () => { root = await mkdtemp(join(tmpdir(), 'ah-native-source-')) })
+beforeEach(async () => { root = await mkdtemp(join(tmpdir(), 'squid-native-source-')) })
 afterEach(async () => {
   try {
     for (const ctx of contexts.splice(0).reverse()) await ctx.fiber.dispose()

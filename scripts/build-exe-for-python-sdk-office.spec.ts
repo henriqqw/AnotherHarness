@@ -15,7 +15,7 @@ afterEach(async () => {
 })
 
 async function fixture() {
-  const root = await mkdtemp(join(tmpdir(), 'ah-python-office-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-python-office-'))
   temporaryDirectories.push(root)
   const staging = join(root, 'staging')
   const destination = join(root, 'runtime-office')
@@ -48,10 +48,10 @@ it('locates installed target optionals and leaves other platforms and absent opt
 
 it('rejects a missing required dependency in the deployed closure', async () => {
   const { staging, packageAt } = await fixture()
-  await packageAt('@deepseek-ai/libreoffice-kit', { dependencies: { 'ah-missing-office-fixture': '1' } })
+  await packageAt('@deepseek-ai/libreoffice-kit', { dependencies: { 'squid-missing-office-fixture': '1' } })
 
   await expect(officePackageDirectories(staging, { platform: 'linux', arch: 'x64' }))
-    .rejects.toThrow('ah-missing-office-fixture required by @deepseek-ai/libreoffice-kit is missing')
+    .rejects.toThrow('squid-missing-office-fixture required by @deepseek-ai/libreoffice-kit is missing')
 })
 
 it('rejects an incomplete installed optional instead of omitting it', async () => {

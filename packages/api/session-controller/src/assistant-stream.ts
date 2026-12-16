@@ -1,9 +1,9 @@
 /** Process-local assistant state retained for reconnecting Web followers. */
 
-import type { AssistantStreamFrame } from '@anotherharness/ah-agent'
-import { AssistantStreamAccumulator } from '@anotherharness/ah-llm'
-import type { SessionSeqCursor } from '@anotherharness/ah-session'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+import type { AssistantStreamFrame } from '@squidharness/squid-agent'
+import { AssistantStreamAccumulator } from '@squidharness/squid-llm'
+import type { SessionSeqCursor } from '@squidharness/squid-session'
+import type { JsonValue } from '@squidharness/squid-util-values'
 import type {
   SessionAssistantStreamAttempt,
   SessionAssistantStreamBaseline,

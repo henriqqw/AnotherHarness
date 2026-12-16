@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, act } from '@testing-library/react'
-import { bindSnapshotSelector, makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { ShortcutCatalogEntry, ShortcutCommandId } from '@anotherharness/ah-client-shortcuts/client'
+import { bindSnapshotSelector, makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { ShortcutCatalogEntry, ShortcutCommandId } from '@squidharness/squid-client-shortcuts/client'
 import { OpenInAppAction, type OpenInAppActionProps } from '../src/client/OpenInAppAction.tsx'
 import { OpenInAppController } from '../src/client/controller.ts'
 import { zh } from '../src/client/locales.ts'

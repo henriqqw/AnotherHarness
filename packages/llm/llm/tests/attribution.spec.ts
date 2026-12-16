@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module'
 import { describe, expect, it } from 'vitest'
-import { APP_IDENTITY, attributionHeaders, userAgent } from '@anotherharness/ah-llm'
-import type { AppIdentity } from '@anotherharness/ah-llm'
+import { APP_IDENTITY, attributionHeaders, userAgent } from '@squidharness/squid-llm'
+import type { AppIdentity } from '@squidharness/squid-llm'
 
 const manifest = createRequire(import.meta.url)('../package.json') as { version: string }
 
@@ -19,7 +19,7 @@ describe('APP_IDENTITY', () => {
 
   it('carries only static public product facts', () => {
     expect(APP_IDENTITY).toEqual({
-      product: 'another-harness',
+      product: 'squidharness',
       version: manifest.version,
       url: 'https://github.com/henriqqw/AnotherHarness',
     })
@@ -29,7 +29,7 @@ describe('APP_IDENTITY', () => {
 describe('userAgent', () => {
   it('renders product/version with the +url comment', () => {
     expect(userAgent()).toBe(
-      `another-harness/${manifest.version} (+https://github.com/henriqqw/AnotherHarness)`,
+      `squidharness/${manifest.version} (+https://github.com/henriqqw/AnotherHarness)`,
     )
   })
 

@@ -2,7 +2,7 @@
 /** AC-4: the review an install waits on, from the Catalog tab's Install to the confirmation. */
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { fileSizeText } from '@anotherharness/ah-client-ui-primitives'
+import { fileSizeText } from '@squidharness/squid-client-ui-primitives'
 import { en } from '../src/client/locales.ts'
 import { bundle, renderSection, reviewOf, sid, SKILL_TEXT, skillFile, sourceView } from './fixtures.client.tsx'
 

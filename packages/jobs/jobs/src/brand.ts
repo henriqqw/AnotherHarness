@@ -1,16 +1,16 @@
 /**
- * ah-jobs' owned branded id, carried across the registry, the model-facing
+ * squid-jobs' owned branded id, carried across the registry, the model-facing
  * control surface, and the client wire.
  *
  * It lives in its own leaf because the package root and `./types` both reach
- * `ah-agent` through the owner and listener signatures, which a Client program
+ * `squid-agent` through the owner and listener signatures, which a Client program
  * cannot resolve even as a type. A browser-safe consumer imports the id here;
- * `Branded<B>` itself comes from the zero-dependency `@anotherharness/ah-brand`.
+ * `Branded<B>` itself comes from the zero-dependency `@squidharness/squid-brand`.
  *
- * @module @anotherharness/ah-jobs/brand
+ * @module @squidharness/squid-jobs/brand
  */
 
-import type { Branded } from '@anotherharness/ah-brand'
+import type { Branded } from '@squidharness/squid-brand'
 
 /**
  * Identifies a background job. The registry generates `<kind>-N`; predictable

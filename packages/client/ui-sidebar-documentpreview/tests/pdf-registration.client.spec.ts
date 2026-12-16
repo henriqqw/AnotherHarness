@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 /** PDF metadata, keyed slot, dictionary, and tab-view lifetime registration. */
 import { createElement } from 'react'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
 import { DocumentPreviewRegistry } from '../src/client/document/registry.ts'
 import { createPdfStore } from '../src/client/pdf/store.ts'
 import type { PdfBodyInjected } from '../src/client/pdf/pdf.tsx'

@@ -2,11 +2,11 @@
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import SessionStore, { appendPluginRecord, SessionId, type SessionEvent } from '@anotherharness/ah-session'
-import { ReasoningEffortId, createUserMessage } from '@anotherharness/ah-llm'
-import type {} from '@anotherharness/ah-experimental-translator/types'
-import { createProcessAnotherHarness } from '../src/api.ts'
+import { Context } from '@squidharness/cordis'
+import SessionStore, { appendPluginRecord, SessionId, type SessionEvent } from '@squidharness/squid-session'
+import { ReasoningEffortId, createUserMessage } from '@squidharness/squid-llm'
+import type {} from '@squidharness/squid-experimental-translator/types'
+import { createProcessSQUID } from '../src/api.ts'
 
 const expectedPath = fileURLToPath(new URL('./expected/cot-translation-projection.json', import.meta.url))
 const fakeRuntime = fileURLToPath(new URL('./fake-runtime.ts', import.meta.url))
@@ -49,7 +49,7 @@ it('preserves common translation requests and results in SDK events without repl
     await ctx.fiber.dispose()
   }
   expect(records).toEqual(expected.auditEvents)
-  const harness = createProcessAnotherHarness({
+  const harness = createProcessSQUID({
     command: process.execPath, args: [fakeRuntime],
     environment: () => ({ ...process.env, FAKE_TEXT: expected.finalResponse, FAKE_SESSION_EVENTS: JSON.stringify(records) }),
     description: 'scripted SDK audit projection', initializeTimeoutMs: 5000,

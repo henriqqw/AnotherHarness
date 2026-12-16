@@ -24,7 +24,7 @@ export interface SettingsNavigation {
   open(target: SettingsNavigationTarget): void
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     settingsNavigation: SettingsNavigation
   }

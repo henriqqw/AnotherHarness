@@ -5,12 +5,12 @@
  * Isolated file so vi.mock of the MCP SDK doesn't pollute other test suites.
  */
 import { describe, expect, it, vi, beforeEach } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import McpResources from '@anotherharness/ah-mcp-resources'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import type { Config } from '@anotherharness/ah-mcp-client'
+import { Context } from '@squidharness/cordis'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import McpResources from '@squidharness/squid-mcp-resources'
+import { ToolCallId } from '@squidharness/squid-llm'
+import type { Config } from '@squidharness/squid-mcp-client'
 
 // ---- Mock MCP SDK ----
 
@@ -55,8 +55,8 @@ vi.mock('@modelcontextprotocol/client/stdio', () => ({
 
 // vi.mock is hoisted above static imports, so the modules under test see the
 // mocked SDK even through a static import.
-import { apply } from '@anotherharness/ah-mcp-client/src/index.ts'
-import { RECONNECT_DEFAULTS, resolveReconnectPolicy, startConnection } from '@anotherharness/ah-mcp-client/src/connection.ts'
+import { apply } from '@squidharness/squid-mcp-client/src/index.ts'
+import { RECONNECT_DEFAULTS, resolveReconnectPolicy, startConnection } from '@squidharness/squid-mcp-client/src/connection.ts'
 
 // ---- Helpers ----
 

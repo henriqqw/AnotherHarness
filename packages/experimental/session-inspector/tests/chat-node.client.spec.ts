@@ -1,10 +1,10 @@
 /** Chat inspection follows grouping while content updates stay on keyed row sources. */
 
-import type { ChatConversationViewNode, ChatSnapshot } from '@anotherharness/ah-client-ui-chat/client'
-import { ChatSnapshotBuilder } from '@anotherharness/ah-client-ui-chat/src/client/conversation-nodes/chat-snapshot-builder.ts'
-import { ConversationGroupStore } from '@anotherharness/ah-client-ui-conversation/src/client/conversation/group-store.ts'
-import type { ConversationBinding, ConversationSnapshot, GroupKey, GroupSnapshot, NodeKey } from '@anotherharness/ah-client-ui-conversation/client'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import type { ChatConversationViewNode, ChatSnapshot } from '@squidharness/squid-client-ui-chat/client'
+import { ChatSnapshotBuilder } from '@squidharness/squid-client-ui-chat/src/client/conversation-nodes/chat-snapshot-builder.ts'
+import { ConversationGroupStore } from '@squidharness/squid-client-ui-conversation/src/client/conversation/group-store.ts'
+import type { ConversationBinding, ConversationSnapshot, GroupKey, GroupSnapshot, NodeKey } from '@squidharness/squid-client-ui-conversation/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { ChatNodeModel } from '../src/client/views/chat-node/model.ts'
 

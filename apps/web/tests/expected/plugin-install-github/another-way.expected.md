@@ -2,13 +2,13 @@
   - heading "添加插件" [level=2]
   - button "关闭"
   - textbox "插件包名":
-    - /placeholder: 例如 ah-plugin-whale-pet
+    - /placeholder: 例如 squid-plugin-whale-pet
   - button "收起引导" [expanded]
   - button "安装源 中国大陆镜像源"
   - list:
     - listitem:
-      - text: 填入插件 npm 包名 插件包名即 npm 包名（如 ah-xxx 或 @作者/插件名），社区插件的 README 安装命令中 ah plugin add 或 pnpm add 之后的部分。 示例：
-      - code: ah-plugin-whale-pet
-      - button "填入示例 ah-plugin-whale-pet": 填入示例
-  - note: 请确认插件来源可信。插件在本机以你的权限运行，来源不明的插件可能损坏 AnotherHarness，或读取和泄露你的数据。 按需安装的官方插件会在版本与 AH 不同时提供“更新”。其他插件请先卸载再安装新版。
+      - text: 填入插件 npm 包名 插件包名即 npm 包名（如 squid-xxx 或 @作者/插件名），社区插件的 README 安装命令中 squid plugin add 或 pnpm add 之后的部分。 示例：
+      - code: squid-plugin-whale-pet
+      - button "填入示例 squid-plugin-whale-pet": 填入示例
+  - note: 请确认插件来源可信。插件在本机以你的权限运行，来源不明的插件可能损坏 SQUID，或读取和泄露你的数据。 按需安装的官方插件会在版本与 SQUID 不同时提供“更新”。其他插件请先卸载再安装新版。
   - button "安装" [disabled]

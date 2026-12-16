@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/workspace.md
 /workspaces:
-  en: 6a41335cc6996835
-  zh: 9b3410fdd0e62d7c
+  en: 2be2712fffdf81f5
+  zh: f79769392752ae37
 /workspaces/identity:
   en: 2c11c683747fd6f4
   zh: 11482a66ee6f4a4e
@@ -24,5 +24,5 @@
   en: d5033825d6f62cc2
   zh: 864038954dd27fb6
 /workspaces/consumers:
-  en: 8a04a4b81f12e317
-  zh: cd28345ea173e95e
+  en: 7639debbf0361b2a
+  zh: bf150e2580bb6332

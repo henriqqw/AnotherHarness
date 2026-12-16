@@ -3,8 +3,8 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { expect, it, onTestFinished } from 'vitest'
-import { applyEntryPatches } from '@anotherharness/cordis-plugin-include'
-import { loadOptionalPatches } from '@anotherharness/ah-app-boot'
+import { applyEntryPatches } from '@squidharness/cordis-plugin-include'
+import { loadOptionalPatches } from '@squidharness/squid-app-boot'
 import { writePluginEnabled } from '../src/patch.ts'
 
 async function fixture(text?: string): Promise<string> {

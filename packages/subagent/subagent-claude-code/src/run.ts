@@ -3,7 +3,7 @@
  * real CLI process under the shared subprocess owner, map only strict SDK
  * success to completion, and dispose to whole-range quiescence.
  *
- * @module @anotherharness/ah-subagent-claude-code/run
+ * @module @squidharness/squid-subagent-claude-code/run
  */
 
 import { randomUUID } from 'node:crypto'
@@ -15,9 +15,9 @@ import {
   type SDKResultMessage,
   type SpawnOptions,
 } from '@anthropic-ai/claude-agent-sdk'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import { brandString } from '@anotherharness/ah-brand'
-import type { SessionId } from '@anotherharness/ah-session'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import { brandString } from '@squidharness/squid-brand'
+import type { SessionId } from '@squidharness/squid-session'
 import {
   settleRunResult,
   subprocessRunHandle,
@@ -25,13 +25,13 @@ import {
   type SubagentRun,
   type SubagentStartRequest,
   type SubagentStopReason,
-} from '@anotherharness/ah-subagent'
+} from '@squidharness/squid-subagent'
 import {
   scrubbedParentEnv,
   type SubprocessHandle,
   type SubprocessOutcome,
   type SubprocessSpawnSpec,
-} from '@anotherharness/ah-subprocess'
+} from '@squidharness/squid-subprocess'
 import {
   claudeSpawnSpec,
   ManagedClaudeCodeProcess,

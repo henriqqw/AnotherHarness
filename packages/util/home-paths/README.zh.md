@@ -1,15 +1,15 @@
 ---
-description: "AnotherHarness 主目录与共享 agent 配置根目录的共享解析，以及用户数据路径、波浪号展开与稳定监听路径。"
+description: "SQUID 主目录与共享 agent 配置根目录的共享解析，以及用户数据路径、波浪号展开与稳定监听路径。"
 kind: "package-library"
 ---
 
-# @anotherharness/ah-home-paths
+# @squidharness/squid-home-paths
 
 [English](README.md) | 中文
 
 ## 概述
 
-`@anotherharness/ah-home-paths` 让包作者能够解析 AnotherHarness 数据根目录，以及其消费方读取的共享 agent 配置根目录。显式路径优先于环境变量，后者优先于操作系统主目录下的默认值；空白环境变量会被忽略。其公开辅助函数可以在不暴露机器绝对路径的情况下显示根目录，仅展开单独或当前用户的波浪号形式，并规范化最终路径段尚不存在的监听目标。请把它作为库依赖直接使用，不要通过 `cordis.yml` 加载。
+`@squidharness/squid-home-paths` 让包作者能够解析 SQUID 数据根目录，以及其消费方读取的共享 agent 配置根目录。显式路径优先于环境变量，后者优先于操作系统主目录下的默认值；空白环境变量会被忽略。其公开辅助函数可以在不暴露机器绝对路径的情况下显示根目录，仅展开单独或当前用户的波浪号形式，并规范化最终路径段尚不存在的监听目标。请把它作为库依赖直接使用，不要通过 `cordis.yml` 加载。
 
 ## 目录
 
@@ -29,31 +29,31 @@ kind: "package-library"
 ### 解析主目录
 
 ```ts
-import { resolveAhHome, ahHomePath, ahCachePath } from '@anotherharness/ah-home-paths'
+import { resolveSquidHome, squidHomePath, squidCachePath } from '@squidharness/squid-home-paths'
 
-const home = resolveAhHome()                // configured path, else $AH_HOME, else ~/.ah
-const settings = ahHomePath('settings')     // join one child onto the resolved home
-const cache = ahCachePath('models')         // $AH_HOME/cache/models, default ~/.ah/cache/models
+const home = resolveSquidHome()                // configured path, else $SQUID_HOME, else ~/.squid
+const settings = squidHomePath('settings')     // join one child onto the resolved home
+const cache = squidCachePath('models')         // $SQUID_HOME/cache/models, default ~/.squid/cache/models
 ```
 
-显式配置的路径优先级最高，然后是 `$AH_HOME`，最后是默认的 `~/.ah`。空或仅含空白的 `$AH_HOME` 视为未设置，因此空白的覆盖值绝不会把主目录解析到当前工作目录。
+显式配置的路径优先级最高，然后是 `$SQUID_HOME`，最后是默认的 `~/.squid`。空或仅含空白的 `$SQUID_HOME` 视为未设置，因此空白的覆盖值绝不会把主目录解析到当前工作目录。
 
-`ahCachePath(...segments)` 从解析出的主目录下的 `cache` 目录派生路径。不传路径段时返回缓存目录本身。传入首个选项对象 `ahCachePath({ ahHome: home }, ...segments)` 可使用显式配置的主目录，遵循相同的优先级与波浪号展开规则。它返回绝对路径，不会创建目录。
+`squidCachePath(...segments)` 从解析出的主目录下的 `cache` 目录派生路径。不传路径段时返回缓存目录本身。传入首个选项对象 `squidCachePath({ squidHome: home }, ...segments)` 可使用显式配置的主目录，遵循相同的优先级与波浪号展开规则。它返回绝对路径，不会创建目录。
 
 ### 解析共享 agents 根目录
 
 ```ts
-import { resolveAgentsHome, agentsHomeDisplay } from '@anotherharness/ah-home-paths'
+import { resolveAgentsHome, agentsHomeDisplay } from '@squidharness/squid-home-paths'
 
-const agents = resolveAgentsHome()   // configured path, else $AH_AGENTS_HOME, else ~/.agents
-agentsHomeDisplay(agents)            // ~/.agents, or $AH_AGENTS_HOME for any configured root
+const agents = resolveAgentsHome()   // configured path, else $SQUID_AGENTS_HOME, else ~/.agents
+agentsHomeDisplay(agents)            // ~/.agents, or $SQUID_AGENTS_HOME for any configured root
 ```
 
-`resolveAgentsHome` 采用与 `resolveAhHome` 相同的优先级、空白值处理与波浪号展开。该根目录刻意位于 `$AH_HOME` 之外，因为其他 agent 工具也会共享它：`ah-agent-instructions` 读取其中的用户全局 `AGENTS.md`，`ah-skill-filesystem` 扫描其中的 `skills/` 目录。
+`resolveAgentsHome` 采用与 `resolveSquidHome` 相同的优先级、空白值处理与波浪号展开。该根目录刻意位于 `$SQUID_HOME` 之外，因为其他 agent 工具也会共享它：`squid-agent-instructions` 读取其中的用户全局 `AGENTS.md`，`squid-skill-filesystem` 扫描其中的 `skills/` 目录。
 
 ### 展示主目录
 
-面向用户的路径请以符号形式渲染根目录，而不是机器路径：默认主目录显示为 `~/.ah`，任何已配置的主目录显示为 `$AH_HOME`，默认共享 agents 根目录显示为 `~/.agents`，任何已配置的共享 agents 根目录显示为 `$AH_AGENTS_HOME`。两种展示形式都不会泄露机器的绝对路径。
+面向用户的路径请以符号形式渲染根目录，而不是机器路径：默认主目录显示为 `~/.squid`，任何已配置的主目录显示为 `$SQUID_HOME`，默认共享 agents 根目录显示为 `~/.agents`，任何已配置的共享 agents 根目录显示为 `$SQUID_AGENTS_HOME`。两种展示形式都不会泄露机器的绝对路径。
 
 ### 展开用户路径
 
@@ -81,7 +81,7 @@ agentsHomeDisplay(agents)            // ~/.agents, or $AH_AGENTS_HOME for any co
 
 ### 解析规则
 
-`resolveAhHome` 先读显式覆盖值，然后读 `$AH_HOME`，最后回退到操作系统主目录拼接 `.ah`。`resolveAgentsHome` 对 `$AH_AGENTS_HOME` 与 `~/.agents` 读取同样的三层值。选中的值经过波浪号展开并规范化为绝对路径；`ahHomePath` 用 Node 的平台路径规则拼接子路径段。`ahHomeDisplay` 与 `agentsHomeDisplay` 把解析出的路径与默认根目录比较并返回符号标签，因此已配置的根目录绝不泄露其绝对路径。
+`resolveSquidHome` 先读显式覆盖值，然后读 `$SQUID_HOME`，最后回退到操作系统主目录拼接 `.squid`。`resolveAgentsHome` 对 `$SQUID_AGENTS_HOME` 与 `~/.agents` 读取同样的三层值。选中的值经过波浪号展开并规范化为绝对路径；`squidHomePath` 用 Node 的平台路径规则拼接子路径段。`squidHomeDisplay` 与 `agentsHomeDisplay` 把解析出的路径与默认根目录比较并返回符号标签，因此已配置的根目录绝不泄露其绝对路径。
 
 ### 规范化机制
 
@@ -97,7 +97,7 @@ agentsHomeDisplay(agents)            // ~/.agents, or $AH_AGENTS_HOME for any co
 当你需要启动器或依赖统一主目录根的消费方时，阅读以下页面。
 
 - [boot 包](../../boot/app-boot/README.zh.md)——在任何插件挂载之前解析主目录的启动器。
-- [shell 环境](../../shell/shell-env/README.zh.md)——`AH_HOME` 如何到达模型 shell 调用。
+- [shell 环境](../../shell/shell-env/README.zh.md)——`SQUID_HOME` 如何到达模型 shell 调用。
 - [匿名用户 id](../../identity/anonymous-user-id/README.zh.md)——位于解析后主目录下的存储身份文件。
 
 -----

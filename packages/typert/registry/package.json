@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-typert-registry",
+  "name": "@squidharness/squid-typert-registry",
   "description": "Runtime registry for generated package reflection and Zod schemas",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -29,7 +29,7 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
-  "ah": {
+  "squid": {
     "client": {
       "inject": [],
       "platform": "web",
@@ -51,10 +51,10 @@
     "zod": "^4.4.3"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-typert-protocol": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-typert-protocol": "workspace:*"
   }
 }

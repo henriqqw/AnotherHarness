@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { SettingsSchemaService } from '@anotherharness/ah-client-ui-settings/src/client/schema.ts'
-import { SettingsDescribeMirror } from '@anotherharness/ah-client-ui-settings/src/client/settings-mirror.ts'
-import { ConfigFormController } from '@anotherharness/ah-client-ui-settings/src/client/config-form.ts'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
+import { Context } from '@squidharness/cordis'
+import { SettingsSchemaService } from '@squidharness/squid-client-ui-settings/src/client/schema.ts'
+import { SettingsDescribeMirror } from '@squidharness/squid-client-ui-settings/src/client/settings-mirror.ts'
+import { ConfigFormController } from '@squidharness/squid-client-ui-settings/src/client/config-form.ts'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
 import { decodeWelcomeSection, WelcomeNoticeStore } from '../src/client/welcome-store.ts'
 import {
   WELCOME_NOTICE_ACK_FIELD, WELCOME_NOTICE_SETTINGS_NAMESPACE, WELCOME_NOTICE_VERSION,

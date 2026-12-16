@@ -5,13 +5,13 @@
  * Export discipline: packages/client/AGENTS.md.
  */
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@anotherharness/ah-client-locale/client'
+import type {} from '@squidharness/squid-client-locale/client'
 // Type-only: pulls the settings shell's SlotMap merge (the 'settings.section' entry).
-import type {} from '@anotherharness/ah-client-ui-settings/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-settings/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
 // Type-only: the ctx.remote Context merge and the forwarded-event key face.
-import type {} from '@anotherharness/ah-api-remotes/client'
-import type { Context as ClientContext } from '@anotherharness/cordis'
+import type {} from '@squidharness/squid-api-remotes/client'
+import type { Context as ClientContext } from '@squidharness/cordis'
 import { SkillsSection, type SkillsSectionInjected } from './SkillsSection.tsx'
 import { SkillsController } from './skills-store.ts'
 import { en, zh, type SkillsLocaleKey } from './locales.ts'
@@ -20,7 +20,7 @@ export type { SkillsActions, SkillsSectionInjected, SkillsSectionProps } from '.
 export type { SkillsFailure, SkillReviewState, SkillsSectionState, SkillViewerState } from './skills-store.ts'
 export type { SkillsLocaleKey } from './locales.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Skills settings section copy. */
     'settings.skills': SkillsLocaleKey

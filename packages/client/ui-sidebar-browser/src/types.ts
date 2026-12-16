@@ -1,5 +1,5 @@
 /** Type-only Electron bridge declarations shared by the desktop shell and browser provider. */
-import type { Branded } from '@anotherharness/ah-brand'
+import type { Branded } from '@squidharness/squid-brand'
 
 /** Main-issued identity of one guest reservation. */
 export type DesktopBrowserLeaseId = Branded<'DesktopBrowserLeaseId'>

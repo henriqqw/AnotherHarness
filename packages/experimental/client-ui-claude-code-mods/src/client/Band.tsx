@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import type { HostObservable, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type { SerializedElement, SerializedNode, SurfaceSnapshot } from '@anotherharness/ah-experimental-claude-code-mods/types'
+import type { HostObservable, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type { SerializedElement, SerializedNode, SurfaceSnapshot } from '@squidharness/squid-experimental-claude-code-mods/types'
 import { NS } from './locales.ts'
 import css from './Band.module.css'
 

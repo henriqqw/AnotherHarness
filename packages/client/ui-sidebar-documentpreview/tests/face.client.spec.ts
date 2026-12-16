@@ -6,16 +6,16 @@
  * runs under the session the file names, not the one the face was injected for.
  */
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { sessionFileAddress } from '@anotherharness/ah-util-workspace-path'
-import type { WorkspaceFileText } from '@anotherharness/ah-api-workspace-files/types'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { sessionFileAddress } from '@squidharness/squid-util-workspace-path'
+import type { WorkspaceFileText } from '@squidharness/squid-api-workspace-files/types'
 import { textFace } from '../src/client/face.ts'
 import type { DocumentFileBytes, ReadDocumentBytes, ReadWorkspaceFilePage } from '../src/client/rpc.ts'
 import { hostFileOf } from '../src/client/rpc.ts'
 import { createTextStore } from '../src/client/store.ts'
 import { ABSOLUTE_PATH, FILE, PATH, SESSION, createResources, failure, page } from './fixtures.client.ts'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
 
 const TAB_1 = 'tab-1' as TabId
 

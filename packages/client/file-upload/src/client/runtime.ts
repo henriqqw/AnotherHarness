@@ -1,10 +1,10 @@
 /** Background browser upload implementation for Blob and byte-stream bodies. */
 
-import { Service, type Context } from '@anotherharness/cordis'
-import { bytesToBase64 } from '@anotherharness/ah-util-crypto'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import type { RemoteResult } from '@anotherharness/ah-typert-protocol'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { Service, type Context } from '@squidharness/cordis'
+import { bytesToBase64 } from '@squidharness/squid-util-crypto'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import type { RemoteResult } from '@squidharness/squid-typert-protocol'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { FILE_UPLOAD_ROUTE } from '../protocol.ts'
 import type {
   ClientFileUploadHooks, EncodedFileUploadRequest, FileUploadFetch, FileUploadValue,
@@ -152,7 +152,7 @@ export function fileUploadWorker(
 }
 
 interface ClientFileUploadGlobal {
-  __AH_FILE_UPLOAD__?: ClientFileUploadHooks
+  __SQUID_FILE_UPLOAD__?: ClientFileUploadHooks
 }
 
 interface FileUploadTransport {
@@ -166,7 +166,7 @@ export class FileUploadRuntime extends Service implements FileUploadService {
   /** @param ctx - providing Client context. */
   constructor(ctx: Context) {
     super(ctx, 'fileUpload')
-    const hook = (globalThis as ClientFileUploadGlobal).__AH_FILE_UPLOAD__
+    const hook = (globalThis as ClientFileUploadGlobal).__SQUID_FILE_UPLOAD__
     this.transport = hook === undefined ? workerTransport() : customTransport(hook.fetch)
   }
 
@@ -246,7 +246,7 @@ function workerTransport(): FileUploadTransport {
       const workerUrl = URL.createObjectURL(new Blob([
         `(${fileUploadWorker.toString()})()`,
       ], { type: 'text/javascript' }))
-      const worker = new Worker(workerUrl, { name: 'ah-file-upload' })
+      const worker = new Worker(workerUrl, { name: 'squid-file-upload' })
       URL.revokeObjectURL(workerUrl)
       return new Promise((resolve, reject) => {
         let settled = false

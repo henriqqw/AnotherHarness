@@ -4,7 +4,7 @@
  * real rather than throwing because several `[Service.init]` bodies read them
  * during construction.
  */
-import { AH_HOME, AH_TMP } from '../../../storage/paths.ts'
+import { SQUID_HOME, SQUID_TMP } from '../../../storage/paths.ts'
 import type { CpuInfo, NetworkInterfaceInfo } from 'node:os'
 
 /** Line ending of the virtual platform. */
@@ -15,15 +15,15 @@ export const EOL = '\n'
  * @returns the VFS temp path.
  */
 export function tmpdir(): string {
-  return AH_TMP
+  return SQUID_TMP
 }
 
 /**
  * Home directory.
- * @returns `$AH_HOME` inside the VFS.
+ * @returns `$SQUID_HOME` inside the VFS.
  */
 export function homedir(): string {
-  return AH_HOME
+  return SQUID_HOME
 }
 
 /**
@@ -55,7 +55,7 @@ export function arch(): string {
  * @returns a synthetic release string.
  */
 export function release(): string {
-  return '0.0.0-ah-worker'
+  return '0.0.0-squid-worker'
 }
 
 /**
@@ -63,7 +63,7 @@ export function release(): string {
  * @returns a synthetic name.
  */
 export function hostname(): string {
-  return 'ah-worker'
+  return 'squid-worker'
 }
 
 /**

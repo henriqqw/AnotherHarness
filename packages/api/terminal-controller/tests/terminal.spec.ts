@@ -1,7 +1,7 @@
 /** Terminal screen continuity and process ownership under real output scheduling. */
 import { PassThrough } from 'node:stream'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { SubprocessOutcome, SubprocessTerminalHandle } from '@anotherharness/ah-subprocess'
+import type { SubprocessOutcome, SubprocessTerminalHandle } from '@squidharness/squid-subprocess'
 import { BrowserTerminal } from '../src/terminal.ts'
 import { TerminalFollower } from '../src/stream.ts'
 import type { TerminalAttachmentId, TerminalFrame, WebTerminalId, WebTerminalInfo } from '../src/types.ts'

@@ -1,6 +1,6 @@
 /** Browser entry registering the Agent Teams conversation-header action. */
 
-import type { Context as ClientContext } from '@anotherharness/cordis'
+import type { Context as ClientContext } from '@squidharness/cordis'
 import { registerAgentTeamUi } from './mount.ts'
 
 export { inject } from './mount.ts'

@@ -1,9 +1,9 @@
 /** Request conversion and durable replay validation. */
 import { describe, expect, it, vi } from 'vitest'
-import { createDeveloperMessage, createUserMessage, createAssistantMessage, createMessage, createSystemMessage, createToolResultMessage, ReasoningEffortId, ToolCallId } from '@anotherharness/ah-llm'
-import type { ContentBlock, GenerateOptions, ImageBlock, Message, RequestMessage, RequestUserInput } from '@anotherharness/ah-llm'
-import { AttachmentId, ImageVariantId } from '@anotherharness/ah-attachment'
-import type { ImageAttachmentRef, RequestImageAttachment } from '@anotherharness/ah-attachment'
+import { createDeveloperMessage, createUserMessage, createAssistantMessage, createMessage, createSystemMessage, createToolResultMessage, ReasoningEffortId, ToolCallId } from '@squidharness/squid-llm'
+import type { ContentBlock, GenerateOptions, ImageBlock, Message, RequestMessage, RequestUserInput } from '@squidharness/squid-llm'
+import { AttachmentId, ImageVariantId } from '@squidharness/squid-attachment'
+import type { ImageAttachmentRef, RequestImageAttachment } from '@squidharness/squid-attachment'
 import { resolveAdapterOptions } from '../src/config.ts'
 import { modelInfo } from '../src/model-info.ts'
 import type { Options as Config } from '../src/config.ts'

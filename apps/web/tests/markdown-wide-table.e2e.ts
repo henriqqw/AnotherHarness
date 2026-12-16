@@ -22,13 +22,13 @@ import { fileURLToPath } from 'node:url'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import { createMessage, createUserMessage } from '@anotherharness/ah-llm'
+import { createMessage, createUserMessage } from '@squidharness/squid-llm'
 import {
   SESSION_FORMAT_VERSION,
   Session,
   SessionId,
-} from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-session-title'
+} from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-session-title'
 import {
   assertFixtureInventory,
   compareOrRefreshGolden,
@@ -74,7 +74,7 @@ const WIDTHS = [1680, 1100, 640]
 /** A sentence long enough that three of them cannot sit unwrapped in the 748px column. */
 const SENTENCE = 'This cell carries one full sentence so the unwrapped table is far wider than the message column.'
 /** Unbroken path-like token (no scheme, so GFM does not autolink it and no anchor joins the tab order). */
-const LONG_TOKEN = 'workspace/another-harness/packages/client/ui-primitives/src/markdown/render.tsx/'.repeat(3)
+const LONG_TOKEN = 'workspace/squidharness/packages/client/ui-primitives/src/markdown/render.tsx/'.repeat(3)
 const CJK_SENTENCE = '这个单元格包含一段较长的中文说明，用来验证长内容在窄列宽下按最小可读宽度换行而不是把列压缩到无法阅读。'
 
 /** The assistant markdown includes fitting and overflowing wide tables. */
@@ -221,7 +221,7 @@ async function awaitTableLayout(target: Page): Promise<void> {
       && element.getAnimations().every(animation =>
         animation.playState === 'finished' || animation.playState === 'idle')
       && root !== null
-      && root.style.getPropertyValue('--ah-conversation-column-width') === `${String(root.offsetWidth)}px`
+      && root.style.getPropertyValue('--squid-conversation-column-width') === `${String(root.offsetWidth)}px`
   }, undefined, { timeout: 10_000 })
 }
 

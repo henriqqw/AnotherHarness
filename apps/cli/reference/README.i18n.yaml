@@ -2,30 +2,30 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write apps/cli/reference/README.md
-/ah-cli-behavior-reference:
-  en: d125115146969859
-  zh: 442852821da6754b
-/ah-cli-behavior-reference/profile-boot:
-  en: fe21bd54b9fe5fb7
-  zh: 1a121387780b7506
-/ah-cli-behavior-reference/profile-boot/app-arguments:
-  en: 0aeaa2bec889a084
-  zh: d8ce72d185a334f0
-/ah-cli-behavior-reference/profile-boot/config-schema-dump:
-  en: 2380cdda8d9fffc3
-  zh: f8ce273bc9ae23ef
-/ah-cli-behavior-reference/startup-diagnostics:
-  en: 3b36b83811100e3f
-  zh: cd862b63b59ae2e9
-/ah-cli-behavior-reference/plugin-management:
-  en: 221a860a5d92f57a
-  zh: 4ca91b94b4f099e9
-/ah-cli-behavior-reference/web-profile:
-  en: 409201b3a0048f53
-  zh: 4ea87b2e15bb2ac8
-/ah-cli-behavior-reference/shared-deployment-behavior:
-  en: da6d8e1f67849a06
-  zh: 9331eca46f074bba
-/ah-cli-behavior-reference/source-execution:
-  en: 37a196b569717556
-  zh: 26b05b3b5e8d936c
+/squid-cli-behavior-reference:
+  en: 91fd1094aa4c3f47
+  zh: 14af4f04834a2af3
+/squid-cli-behavior-reference/profile-boot:
+  en: d85e8f5be8ee525e
+  zh: a537ee056d704007
+/squid-cli-behavior-reference/profile-boot/app-arguments:
+  en: 2074a205c8051a91
+  zh: 51d3c2ae57316ee2
+/squid-cli-behavior-reference/profile-boot/config-schema-dump:
+  en: aec678f4dd993f1f
+  zh: 017b22913143e4ca
+/squid-cli-behavior-reference/startup-diagnostics:
+  en: 9efbe6bdc10fb53a
+  zh: ab8519bef62c7bea
+/squid-cli-behavior-reference/plugin-management:
+  en: d55810d20f6c2140
+  zh: be1700292b1819d3
+/squid-cli-behavior-reference/web-profile:
+  en: 984a81c66645543f
+  zh: 5c39d0faf53e75cc
+/squid-cli-behavior-reference/shared-deployment-behavior:
+  en: efea5f156646e0f0
+  zh: bb12c32aea0814c6
+/squid-cli-behavior-reference/source-execution:
+  en: 42afedac831c8d9e
+  zh: d3b1ca7eeabf7332

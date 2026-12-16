@@ -2,14 +2,14 @@ import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promis
 import { homedir } from 'node:os'
 import { createServer, type Socket } from 'node:net'
 import { basename, delimiter, join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import Sandbox from '@anotherharness/ah-sandbox-local'
-import SandboxPolicy from '@anotherharness/ah-sandbox-policy'
-import SessionProjections from '@anotherharness/ah-session-projection'
-import { SandboxUnavailableError } from '@anotherharness/ah-sandbox'
-import { SessionId } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import Sandbox from '@squidharness/squid-sandbox-local'
+import SandboxPolicy from '@squidharness/squid-sandbox-policy'
+import SessionProjections from '@squidharness/squid-session-projection'
+import { SandboxUnavailableError } from '@squidharness/squid-sandbox'
+import { SessionId } from '@squidharness/squid-session'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import type { ConfinedArgv, SandboxMode } from '@anotherharness/ah-sandbox'
+import type { ConfinedArgv, SandboxMode } from '@squidharness/squid-sandbox'
 import type { Config } from '../src/index.ts'
 import { PythonPtcRuntime } from '../src/index.ts'
 import { createRuntimeContext } from './setup.ts'
@@ -29,7 +29,7 @@ const sandboxUsable = await (async () => {
 
 async function setup(mode: SandboxMode = 'read-only', config: Config = {}) {
   // A home-directory fixture stays outside the Linux backend's writable /tmp.
-  const root = await mkdtemp(join(homedir(), '.ah-python-sandbox-test-'))
+  const root = await mkdtemp(join(homedir(), '.squid-python-sandbox-test-'))
   const cwd = join(root, 'workspace')
   await mkdir(cwd)
   const ctx = await createRuntimeContext({ mode, workspaceRoot: cwd })
@@ -199,10 +199,10 @@ describe('Python file sandbox', () => {
 
   it.skipIf(!sandboxUsable)('boots under confinement with stdin EOF, fd-3 bindings, resource limits and a scrubbed environment', async () => {
     const { runtime } = await setup('read-only', { cpuSeconds: 7 })
-    vi.stubEnv('AH_PYTHON_TEST_SECRET', 'must-not-inherit')
+    vi.stubEnv('SQUID_PYTHON_TEST_SECRET', 'must-not-inherit')
     onTestFinished(() => { vi.unstubAllEnvs() })
     const result = await runtime.run(runtime.resolve({
-      program: 'import sys, os, resource\nreturn [sys.stdin.read(), await tools.echo(42), resource.getrlimit(resource.RLIMIT_CPU)[0], os.environ.get("AH_PYTHON_TEST_SECRET")]',
+      program: 'import sys, os, resource\nreturn [sys.stdin.read(), await tools.echo(42), resource.getrlimit(resource.RLIMIT_CPU)[0], os.environ.get("SQUID_PYTHON_TEST_SECRET")]',
       bindings: [{ global: 'tools', functions: { echo: async args => args as number } }],
     }))
     expect(result.error).toBeUndefined()

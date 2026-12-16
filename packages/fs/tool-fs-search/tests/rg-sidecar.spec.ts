@@ -36,10 +36,10 @@ describe('ripgrep resolution', () => {
   it('uses the native sidecar beside the current executable', async () => {
     Reflect.defineProperty(process, 'pkg', { configurable: true, value: {} })
     Reflect.defineProperty(process, 'platform', { configurable: true, enumerable: true, value: 'linux' })
-    process.execPath = '/runtime/ah'
+    process.execPath = '/runtime/squid'
     existsSync.mockReturnValue(true)
-    const sidecar = '/runtime/ah-rg'
-    const { resolveRgPath } = await import('@anotherharness/ah-tool-fs-search')
+    const sidecar = '/runtime/squid-rg'
+    const { resolveRgPath } = await import('@squidharness/squid-tool-fs-search')
 
     await expect(resolveRgPath()).resolves.toBe(sidecar)
     expect(existsSync).toHaveBeenCalledWith(sidecar)
@@ -48,10 +48,10 @@ describe('ripgrep resolution', () => {
   it('uses a conventional executable name for the Windows ripgrep sidecar', async () => {
     Reflect.defineProperty(process, 'pkg', { configurable: true, value: {} })
     Reflect.defineProperty(process, 'platform', { configurable: true, enumerable: true, value: 'win32' })
-    process.execPath = 'C:\\runtime\\another-harness-sdk-runtime-win-x64.exe'
+    process.execPath = 'C:\\runtime\\squidharness-sdk-runtime-win-x64.exe'
     existsSync.mockReturnValue(true)
-    const sidecar = 'C:\\runtime\\another-harness-sdk-runtime-win-x64-rg.exe'
-    const { resolveRgPath } = await import('@anotherharness/ah-tool-fs-search')
+    const sidecar = 'C:\\runtime\\squidharness-sdk-runtime-win-x64-rg.exe'
+    const { resolveRgPath } = await import('@squidharness/squid-tool-fs-search')
 
     await expect(resolveRgPath()).resolves.toBe(sidecar)
     expect(existsSync).toHaveBeenCalledWith(sidecar)
@@ -59,7 +59,7 @@ describe('ripgrep resolution', () => {
 
   it('uses the dependency binary in an ordinary Node process', async () => {
     existsSync.mockReturnValue(true)
-    const { resolveRgPath } = await import('@anotherharness/ah-tool-fs-search')
+    const { resolveRgPath } = await import('@squidharness/squid-tool-fs-search')
 
     await expect(resolveRgPath()).resolves.toBe(dependency.rgPath)
     expect(existsSync).not.toHaveBeenCalled()
@@ -68,7 +68,7 @@ describe('ripgrep resolution', () => {
   it('uses the dependency binary when a packaged runtime has no sidecar', async () => {
     Reflect.defineProperty(process, 'pkg', { configurable: true, value: {} })
     existsSync.mockReturnValue(false)
-    const { resolveRgPath } = await import('@anotherharness/ah-tool-fs-search')
+    const { resolveRgPath } = await import('@squidharness/squid-tool-fs-search')
 
     await expect(resolveRgPath()).resolves.toBe(dependency.rgPath)
     const executable = parse(process.execPath)
@@ -80,11 +80,11 @@ describe('ripgrep resolution', () => {
 
   it('uses the unpacked executable path for an Electron ASAR dependency', async () => {
     Reflect.defineProperty(process.versions, 'electron', { configurable: true, value: '44.0.0' })
-    dependency.rgPath = '/Applications/AnotherHarness.app/Contents/Resources/app.asar/ah/node_modules/@vscode/ripgrep/bin/rg'
-    const { resolveRgPath } = await import('@anotherharness/ah-tool-fs-search')
+    dependency.rgPath = '/Applications/SQUID.app/Contents/Resources/app.asar/squid/node_modules/@vscode/ripgrep/bin/rg'
+    const { resolveRgPath } = await import('@squidharness/squid-tool-fs-search')
 
     await expect(resolveRgPath()).resolves.toBe(
-      '/Applications/AnotherHarness.app/Contents/Resources/app.asar.unpacked/ah/node_modules/@vscode/ripgrep/bin/rg',
+      '/Applications/SQUID.app/Contents/Resources/app.asar.unpacked/squid/node_modules/@vscode/ripgrep/bin/rg',
     )
   })
 })

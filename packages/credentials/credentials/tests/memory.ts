@@ -1,4 +1,4 @@
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import { CredentialProvider } from '../src/index.ts'
 import type {
   CredentialInfo,

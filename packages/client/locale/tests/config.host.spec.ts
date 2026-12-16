@@ -1,11 +1,11 @@
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it } from 'vitest'
 import * as HostPlugin from '../src/index.ts'
 import { liveConfig, omitsGeneratedPage } from '../../../settings/settings/tests/live-config.ts'
 import { plainConfig } from '../../../settings/settings/src/schema.ts'
 import {
   Config, apply,
-} from '@anotherharness/ah-client-locale'
+} from '@squidharness/squid-client-locale'
 
 
 describe('locale host', () => {

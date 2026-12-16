@@ -1,19 +1,19 @@
 /**
  * Model-facing `str_replace_editor` over the Harness filesystem seam.
- * @module @anotherharness/ah-tool-str-replace-editor
+ * @module @squidharness/squid-tool-str-replace-editor
  */
 
 import { isAbsolute } from 'node:path'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { FsError } from '@anotherharness/ah-fs'
-import type { FsInfo, FsTarget, FsWriteIntent } from '@anotherharness/ah-fs'
-import { truncateWithoutSplittingSurrogatePair } from '@anotherharness/ah-output-retention'
-import { sandboxDenialMarker } from '@anotherharness/ah-sandbox'
-import type { SandboxExecutionPolicy } from '@anotherharness/ah-sandbox'
-import type { SandboxPolicyService } from '@anotherharness/ah-sandbox-policy'
-import { defineTool } from '@anotherharness/ah-tools'
-import type { ToolCallView, ToolRunContext } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { FsError } from '@squidharness/squid-fs'
+import type { FsInfo, FsTarget, FsWriteIntent } from '@squidharness/squid-fs'
+import { truncateWithoutSplittingSurrogatePair } from '@squidharness/squid-output-retention'
+import { sandboxDenialMarker } from '@squidharness/squid-sandbox'
+import type { SandboxExecutionPolicy } from '@squidharness/squid-sandbox'
+import type { SandboxPolicyService } from '@squidharness/squid-sandbox-policy'
+import { defineTool } from '@squidharness/squid-tools'
+import type { ToolCallView, ToolRunContext } from '@squidharness/squid-tools'
 
 const TRUNCATED_MESSAGE = '<response clipped><NOTE>To save on context only part of this file has been shown to you. You should retry this tool after you have searched inside the file with `grep -n` in order to find the line numbers of what you are looking for.</NOTE>'
 

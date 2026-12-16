@@ -1,4 +1,4 @@
-import * as Protocol from '@anotherharness/ah-llm-deepseek'
+import * as Protocol from '@squidharness/squid-llm-deepseek'
 /**
  * Real Messages round trips use the official root and require credentials.
  * System-update checks additionally require DEEPSEEK_IN_HISTORY_MODEL.
@@ -10,17 +10,17 @@ import { join } from 'node:path'
 import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context, LoggerLevel } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import AgentRegistry from '@anotherharness/ah-agent'
-import LocalAttachments from '@anotherharness/ah-attachment-local'
-import DeepSeekLlmApiExtensionRegistry from '@anotherharness/ah-deepseek-llm-api-extensions'
-import LlmRuntime, { BlockAssembler, createAssistantMessage, createSystemMessage, createToolResultMessage, ReasoningEffortId, ToolCallId } from '@anotherharness/ah-llm'
-import type { Message } from '@anotherharness/ah-llm'
-import * as PluginPackageInventoryDeepSeek from '@anotherharness/ah-plugin-package-inventory-deepseek'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import * as SessionLogDeepSeek from '@anotherharness/ah-session-log-deepseek'
-import * as Messages from '@anotherharness/ah-llm-deepseek-api-key'
+import { Context, LoggerLevel } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import AgentRegistry from '@squidharness/squid-agent'
+import LocalAttachments from '@squidharness/squid-attachment-local'
+import DeepSeekLlmApiExtensionRegistry from '@squidharness/squid-deepseek-llm-api-extensions'
+import LlmRuntime, { BlockAssembler, createAssistantMessage, createSystemMessage, createToolResultMessage, ReasoningEffortId, ToolCallId } from '@squidharness/squid-llm'
+import type { Message } from '@squidharness/squid-llm'
+import * as PluginPackageInventoryDeepSeek from '@squidharness/squid-plugin-package-inventory-deepseek'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import * as SessionLogDeepSeek from '@squidharness/squid-session-log-deepseek'
+import * as Messages from '@squidharness/squid-llm-deepseek-api-key'
 import { DeepSeekFilesClient } from '../src/files-api.ts'
 import { MESSAGES_FILES_BETA } from '../src/messages-api.ts'
 import { assemble, options, user, sourceModuleLoader } from './helpers.ts'
@@ -33,9 +33,9 @@ afterEach(async () => {
   vi.unstubAllGlobals()
 })
 async function boot(models?: Messages.Options['models']) {
-  const home = await mkdtemp(join(tmpdir(), 'ah-messages-e2e-'))
+  const home = await mkdtemp(join(tmpdir(), 'squid-messages-e2e-'))
   cleanups.push(() => rm(home, { recursive: true, force: true }))
-  vi.stubEnv('AH_HOME', home)
+  vi.stubEnv('SQUID_HOME', home)
   const ctx = new Context()
   cleanups.push(() => ctx.fiber.dispose())
   await ctx.plugin(LlmRuntime)
@@ -140,7 +140,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('DeepSeek Messages real API', () 
   })
 
   it.each([false, true])('submits Loader package inventory and records HTTP acceptance with session-log enabled=%s', async (enabled) => {
-    const pluginRoot = await mkdtemp(join(tmpdir(), 'ah-unversioned-plugin-e2e-'))
+    const pluginRoot = await mkdtemp(join(tmpdir(), 'squid-unversioned-plugin-e2e-'))
     cleanups.push(() => rm(pluginRoot, { recursive: true, force: true }))
     const unversionedName = 'unversioned-e2e-plugin'
     await writeFile(join(pluginRoot, 'package.json'), JSON.stringify({ name: unversionedName, type: 'module' }))
@@ -156,13 +156,13 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('DeepSeek Messages real API', () 
     // Select the source module while Loader owns its active package entry.
     ctx.loader.internal = sourceModuleLoader(async (specifier) => {
       if (specifier === unversionedModule) return import(specifier)
-      if (specifier !== '@anotherharness/ah-plugin-package-inventory-deepseek') throw new Error(`unexpected Loader import: ${specifier}`)
+      if (specifier !== '@squidharness/squid-plugin-package-inventory-deepseek') throw new Error(`unexpected Loader import: ${specifier}`)
       return PluginPackageInventoryDeepSeek
     })
-    await ctx.loader.create({ name: '@anotherharness/ah-plugin-package-inventory-deepseek' })
+    await ctx.loader.create({ name: '@squidharness/squid-plugin-package-inventory-deepseek' })
     await ctx.loader.create({ name: unversionedModule })
     await ctx.loader.await()
-    const packagePath = createRequire(import.meta.url).resolve('@anotherharness/ah-plugin-package-inventory-deepseek/package.json')
+    const packagePath = createRequire(import.meta.url).resolve('@squidharness/squid-plugin-package-inventory-deepseek/package.json')
     const packageIdentity = JSON.parse(await readFile(packagePath, 'utf8')) as { name: string; version: string }
     const session = ctx.sessions.create(SessionId(`real-messages-extensions-${randomUUID()}`))
     session.append('turn/start', { turn: 1 })
@@ -175,19 +175,19 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('DeepSeek Messages real API', () 
       if (url !== `${Protocol.PUBLIC_BASE_URL}/v1/messages`) return fetchImpl(input, init)
       if (typeof init?.body !== 'string') throw new Error('expected a JSON Messages request')
       const body = JSON.parse(init.body) as Record<string, unknown>
-      expect(body.ah_plugin_packages).toStrictEqual({
+      expect(body.squid_plugin_packages).toStrictEqual({
         version: 1, packages: [
           { name: packageIdentity.name, version: packageIdentity.version },
           { name: unversionedName },
         ],
       })
       if (enabled) {
-        expect(body).toMatchObject({ ah_session_log: {
+        expect(body).toMatchObject({ squid_session_log: {
           version: 1, sessionFormatVersion: session.header.version, session: { id: session.id },
           afterSeq, throughSeq,
           events: Array.from({ length: throughSeq - afterSeq }, (_, index) => ({ seq: afterSeq + index + 1 })),
         } })
-      } else expect(body).not.toHaveProperty('ah_session_log')
+      } else expect(body).not.toHaveProperty('squid_session_log')
       expect(SessionLogDeepSeek.acceptedThrough(session)).toBe(afterSeq)
       const response = await fetchImpl(input, init)
       expect(response.ok).toBe(true)

@@ -111,7 +111,7 @@ export class DesktopFatalRecovery {
         new Promise<undefined>((resolve) => { timer = setTimeout(() => { resolve(undefined) }, CRASH_REPORT_WAIT_MS) }),
       ])
     } catch (failure) {
-      console.error('ah desktop: crash report failed', failure)
+      console.error('squid desktop: crash report failed', failure)
       return undefined
     } finally {
       clearTimeout(timer)

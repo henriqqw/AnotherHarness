@@ -1,21 +1,21 @@
 import { mountWorkingDirectoryFixture } from '../../subagent/tests/working-directory-fixture.ts'
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import LlmRuntime, {
   ToolCallId,
   LlmAdapter,
   ReasoningEffortId,
-} from '@anotherharness/ah-llm'
+} from '@squidharness/squid-llm'
 import type {
   GenerateOptions,
   LlmModelInfo,
   LlmResolvedModelInfo,
   StreamChunk,
-} from '@anotherharness/ah-llm'
-import ToolRuntime from '@anotherharness/ah-tools'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import SubagentRuntime from '@anotherharness/ah-subagent'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+} from '@squidharness/squid-llm'
+import ToolRuntime from '@squidharness/squid-tools'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import SubagentRuntime from '@squidharness/squid-subagent'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 import * as tool from '../src/index.ts'
 import { registerListSubagentModels } from '../src/list-models.ts'
 import { testToolSignal, text } from './harness.ts'

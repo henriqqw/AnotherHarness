@@ -11,15 +11,15 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createMessage, ToolCallId } from '@anotherharness/ah-llm'
-import type { StreamChunk, TokenUsage } from '@anotherharness/ah-llm'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import type { Session, SessionEvent } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import * as SessionStatsPlugin from '@anotherharness/ah-session-stats'
-import { sessionStatsProjectionDefinition } from '@anotherharness/ah-session-stats/src/projection.ts'
-import type { SessionStatsProjection } from '@anotherharness/ah-session-stats/types'
+import { Context } from '@squidharness/cordis'
+import { createMessage, ToolCallId } from '@squidharness/squid-llm'
+import type { StreamChunk, TokenUsage } from '@squidharness/squid-llm'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import type { Session, SessionEvent } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import * as SessionStatsPlugin from '@squidharness/squid-session-stats'
+import { sessionStatsProjectionDefinition } from '@squidharness/squid-session-stats/src/projection.ts'
+import type { SessionStatsProjection } from '@squidharness/squid-session-stats/types'
 
 async function harness(withStatsPlugin: boolean): Promise<{ ctx: Context; session: Session }> {
   const ctx = new Context()

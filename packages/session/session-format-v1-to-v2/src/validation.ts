@@ -4,14 +4,14 @@ import {
   SessionFormatUnsupportedMigrationError,
   sessionFormatCount,
   sessionFormatSafeInteger,
-} from '@anotherharness/ah-session-format'
+} from '@squidharness/squid-session-format'
 import type {
   SessionFormatArtifact,
   SessionFormatHeader,
   SessionFormatJsonObject,
   SessionFormatJsonValue,
-} from '@anotherharness/ah-session-format'
-import { assertReleasedArtifactRelationships } from '@anotherharness/ah-session-format-v0-to-v1'
+} from '@squidharness/squid-session-format'
+import { assertReleasedArtifactRelationships } from '@squidharness/squid-session-format-v0-to-v1'
 import { RELEASED_V2_EVENT_DISPOSITIONS } from './dispositions.ts'
 
 const HEADER_REQUIRED = ['version', 'id', 'createdAt', 'isSeeded', 'delegationDepth'] as const

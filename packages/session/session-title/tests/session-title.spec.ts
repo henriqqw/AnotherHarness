@@ -1,18 +1,18 @@
-import { createUserMessage } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import { Context } from '@anotherharness/cordis'
+import { createUserMessage } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it } from 'vitest'
-import SessionStore, { Session, SessionId, SessionSeq } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+import SessionStore, { Session, SessionId, SessionSeq } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 import SessionTitleService, {
   SessionTitleProviderId,
   fallbackSessionTitle,
   foldSessionTitle,
   normalizeSessionTitle,
   truncateTitleUtf8,
-} from '@anotherharness/ah-session-title'
+} from '@squidharness/squid-session-title'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'seed': { kind: 'seed' } & ContextFormed
   }

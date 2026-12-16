@@ -7,14 +7,14 @@
  */
 
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@anotherharness/ah-client-locale/client'
+import type {} from '@squidharness/squid-client-locale/client'
 // Type-only: the ctx.configForms Context merge. Cross-plugin collaboration
 // goes through the service, never a value import (client bundle purity gate).
-import type {} from '@anotherharness/ah-client-ui-settings/client'
+import type {} from '@squidharness/squid-client-ui-settings/client'
 // Type-only: the Plugins page's SlotMap merge (the 'plugins.item' entry).
-import type {} from '@anotherharness/ah-client-ui-plugin-manager/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type { Context as ClientContext } from '@anotherharness/cordis'
+import type {} from '@squidharness/squid-client-ui-plugin-manager/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type { Context as ClientContext } from '@squidharness/cordis'
 import { ShellCard } from './ShellCard.tsx'
 import { BASH_NS, PWSH_NS, ShellCardController } from './shell-card-controller.ts'
 import { en, zh, type ShellSettingsLocaleKey } from './locales.ts'
@@ -23,7 +23,7 @@ export type { ShellCardProps } from './ShellCard.tsx'
 export type { ShellCardFace, ShellCardState, ShellSettings } from './shell-card-controller.ts'
 export type { ShellSettingsLocaleKey } from './locales.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Shell settings page copy. */
     'settings.shell': ShellSettingsLocaleKey

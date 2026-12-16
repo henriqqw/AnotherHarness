@@ -3,13 +3,13 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import type { Agent } from '@anotherharness/ah-agent'
-import CommandRuntime from '@anotherharness/ah-commands'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import * as SessionLogDownload from '@anotherharness/ah-session-log-export'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import type { Agent } from '@squidharness/squid-agent'
+import CommandRuntime from '@squidharness/squid-commands'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import * as SessionLogDownload from '@squidharness/squid-session-log-export'
 
 let root: string | undefined
 let context: Context | undefined
@@ -23,12 +23,12 @@ afterEach(async () => {
 
 describe('session-log-download real Loader composition', () => {
   it('discovers and executes /export through the assembled command plane', async () => {
-    root = await mkdtemp(join(tmpdir(), 'ah-session-export-loader-'))
+    root = await mkdtemp(join(tmpdir(), 'squid-session-export-loader-'))
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
-      "- name: '@anotherharness/ah-session'",
-      "- name: '@anotherharness/ah-commands'",
-      "- name: '@anotherharness/ah-session-log-export'",
+      "- name: '@squidharness/squid-session'",
+      "- name: '@squidharness/squid-commands'",
+      "- name: '@squidharness/squid-session-log-export'",
       '',
     ].join('\n'))
 
@@ -40,9 +40,9 @@ describe('session-log-download real Loader composition', () => {
     await context.plugin(Loader)
     context.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@anotherharness/ah-session', SessionStore],
-      ['@anotherharness/ah-commands', CommandRuntime],
-      ['@anotherharness/ah-session-log-export', SessionLogDownload],
+      ['@squidharness/squid-session', SessionStore],
+      ['@squidharness/squid-commands', CommandRuntime],
+      ['@squidharness/squid-session-log-export', SessionLogDownload],
     ])
     context.loader.internal = {
       version: 'v2',
@@ -61,7 +61,7 @@ describe('session-log-download real Loader composition', () => {
       .create(SessionId('loader-session-export'), { meta: { createdAt: 1 } })
     const agent = { session, status: 'idle', options: {} } as unknown as Agent
     expect(context.commands.list(agent)).toContainEqual({
-      definitionId: '@anotherharness/ah-session-log-export',
+      definitionId: '@squidharness/squid-session-log-export',
       name: 'export', description: 'Download this Session log as a ZIP archive',
     })
     const execution = await context.commands.execute(agent, '/export', [], new AbortController().signal)

@@ -12,13 +12,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import clsx from 'clsx'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
-import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore } from '@anotherharness/ah-client-ui-slots'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
+import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore } from '@squidharness/squid-client-ui-slots'
 import {
   FileTypeIcon, IconNowrapFillRegular, IconPauseOutlineRegular, IconPlayOutlineRegular,
   IconRefreshOutlineRegular, IconWrapFillRegular, Menu, PathLabel, Tooltip, classifyFileType,
-} from '@anotherharness/ah-client-ui-primitives'
-import { pathPartsOf } from '@anotherharness/ah-util-workspace-path'
+} from '@squidharness/squid-client-ui-primitives'
+import { pathPartsOf } from '@squidharness/squid-util-workspace-path'
 import type { TextInjected } from './face.ts'
 import { emptyFailureRecourse, failureLine } from './failure-line.ts'
 import { LoadingIndicator } from './LoadingIndicator.tsx'

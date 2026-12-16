@@ -6,9 +6,9 @@
 import { createServer, type IncomingHttpHeaders, type Server, type ServerResponse } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import WebRuntime, { WebError } from '@anotherharness/ah-web'
-import { TimeoutReason } from '@anotherharness/ah-timeout'
+import { Context } from '@squidharness/cordis'
+import WebRuntime, { WebError } from '@squidharness/squid-web'
+import { TimeoutReason } from '@squidharness/squid-timeout'
 import * as searxngPlugin from '../src/index.ts'
 import {
   SearXNGSearchProvider,

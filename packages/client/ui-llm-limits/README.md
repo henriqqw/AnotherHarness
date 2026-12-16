@@ -3,7 +3,7 @@ description: "Choose whether a conversation resumes after a provider limit and s
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-llm-limits
+# @squidharness/squid-client-ui-llm-limits
 
 English | [中文](README.zh.md)
 
@@ -37,10 +37,10 @@ The package has no configuration of its own. The Web bundle mounts it with this 
 
 ```yaml
 - id: ui-llm-limits
-  name: '@anotherharness/ah-client-ui-llm-limits'
+  name: '@squidharness/squid-client-ui-llm-limits'
 ```
 
-The mode card edits only the Host plugin's `mode` field through the shared configuration form. It shows the accepted Host value and saves each choice at once; a refused or failed save keeps the accepted mode and shows an error. Read-only clients and a form that has not loaded cannot change it. The other fields stay in the configuration file; the [configuration catalog](../../../docs/config-catalog.md#anotherharnessah-llm-limit-resume) lists them.
+The mode card edits only the Host plugin's `mode` field through the shared configuration form. It shows the accepted Host value and saves each choice at once; a refused or failed save keeps the accepted mode and shows an error. Read-only clients and a form that has not loaded cannot change it. The other fields stay in the configuration file; the [configuration catalog](../../../docs/config-catalog.md#squidharnesssquid-llm-limit-resume) lists them.
 
 ### The resume action
 
@@ -68,7 +68,7 @@ While a fallback serves a Session, a chip below the composer names the active mo
 
 ### Design concept
 
-The resume entries register inside `configForms.whileServed(['llm-limit-resume'])` and the fallback entries inside `configForms.whileServed(['llm-fallback'])`. A served namespace is the sign that its Host plugin, Remote, and projection are mounted, so a Host without the plugin shows none of its controls. The mode card is a `settings.models.footer` entry; `ModePreference` serializes writes and publishes no optimistic value. The action is a session-scope `conversation.chat.turn-error-actions` entry whose `inject` binds the Session id into the two Remote calls. The component reads the view with `useProjection('llmLimitResume')`, formats times with the `formatTime` owner prop, and imports the rule from the browser-safe `@anotherharness/ah-llm-limit-resume/client` channel, which the client bundle inlines. The fallback card is a second `settings.models.footer` entry: it checks each chain entry against the Session Remote's model catalog and writes the whole `chain` through `FieldPreference`. The chip is a `conversation.composer.dock` entry that reads `useProjection('llmFallback')`.
+The resume entries register inside `configForms.whileServed(['llm-limit-resume'])` and the fallback entries inside `configForms.whileServed(['llm-fallback'])`. A served namespace is the sign that its Host plugin, Remote, and projection are mounted, so a Host without the plugin shows none of its controls. The mode card is a `settings.models.footer` entry; `ModePreference` serializes writes and publishes no optimistic value. The action is a session-scope `conversation.chat.turn-error-actions` entry whose `inject` binds the Session id into the two Remote calls. The component reads the view with `useProjection('llmLimitResume')`, formats times with the `formatTime` owner prop, and imports the rule from the browser-safe `@squidharness/squid-llm-limit-resume/client` channel, which the client bundle inlines. The fallback card is a second `settings.models.footer` entry: it checks each chain entry against the Session Remote's model catalog and writes the whole `chain` through `FieldPreference`. The chip is a `conversation.composer.dock` entry that reads `useProjection('llmFallback')`.
 
 ### Source map
 

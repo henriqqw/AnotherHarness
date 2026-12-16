@@ -1,5 +1,5 @@
 /** Download diagnostics distinguish actionable causes without publishing raw network errors. */
-import { TimeoutReason } from '@anotherharness/ah-timeout'
+import { TimeoutReason } from '@squidharness/squid-timeout'
 import { expect, it } from 'vitest'
 import { classifyDownloadFailure } from '../src/download-error.ts'
 

@@ -1,6 +1,6 @@
-/** Attachment identifier brand. @module @anotherharness/ah-attachment/brand */
+/** Attachment identifier brand. @module @squidharness/squid-attachment/brand */
 
-import type { Branded } from '@anotherharness/ah-brand'
+import type { Branded } from '@squidharness/squid-brand'
 
 /** Opaque content-addressed identifier for one immutable attachment object. */
 export type AttachmentId = Branded<'AttachmentId'>

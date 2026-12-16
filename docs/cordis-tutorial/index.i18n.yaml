@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/cordis-tutorial/index.md
 /cordis-tutorial:
-  en: 7f5b4229f269c776
-  zh: 0185cd7deccb3531
+  en: e6e14198152c2965
+  zh: 892a85b5e5894595
 /cordis-tutorial/setup:
   en: b88294c900cc5824
   zh: 96b6f16459f9dfcf
@@ -12,5 +12,5 @@
   en: 13380472fd64f4c1
   zh: 5c43161dd2b2bef0
 /cordis-tutorial/typescript-notes:
-  en: 0e5f733439e39898
-  zh: b806acab64675186
+  en: 0a41006867eee307
+  zh: f4bab0fc4ab392f3

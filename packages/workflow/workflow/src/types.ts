@@ -3,11 +3,11 @@
  * consumes and produces, plus the fields in the `workflow/*` event payloads.
  * Types only (plus the id-brand factory), per the package convention.
  *
- * @module @anotherharness/ah-workflow/types
+ * @module @squidharness/squid-workflow/types
  */
 
-import type { Branded } from '@anotherharness/ah-brand'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { Branded } from '@squidharness/squid-brand'
+import type { SessionId } from '@squidharness/squid-session/types'
 
 /** Identifies one workflow run. */
 export type WorkflowRunId = Branded<'WorkflowRunId'>

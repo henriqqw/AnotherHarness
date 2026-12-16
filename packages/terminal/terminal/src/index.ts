@@ -1,11 +1,11 @@
 /**
  * Owner-scoped persistent PTY registry. Backends own terminal mechanics while
  * this service owns ids, publication, authorization, and awaited cleanup.
- * @module @anotherharness/ah-terminal
+ * @module @squidharness/squid-terminal
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
+import { Context, Service } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
 import { TerminalBackendCleanupError } from './types.ts'
 import type {
   TerminalBackend,
@@ -47,7 +47,7 @@ export { TerminalBackendCleanupError } from './types.ts'
 /** Opaque identity minted by {@link TerminalSessionService} for one live PTY session. */
 export type TerminalSessionId = TerminalSessionIdValue
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     terminals: TerminalSessionService
   }

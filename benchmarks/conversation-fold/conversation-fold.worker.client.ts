@@ -1,13 +1,13 @@
 /** Compiled worker for Client history folding and live tool preparation. */
 
 import { performance } from 'node:perf_hooks'
-import { Context } from '@anotherharness/cordis'
-import { AssistantStreamAccumulator } from '@anotherharness/ah-llm/assistant-stream'
-import { LlmAttemptId, ToolCallId } from '@anotherharness/ah-llm/brand'
-import type { StreamChunk } from '@anotherharness/ah-llm'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
-import type { ChatNode, ChatSnapshot } from '@anotherharness/ah-client-ui-chat/client'
-import type { SessionEventLikeEntry } from '@anotherharness/ah-api-session-controller/client'
+import { Context } from '@squidharness/cordis'
+import { AssistantStreamAccumulator } from '@squidharness/squid-llm/assistant-stream'
+import { LlmAttemptId, ToolCallId } from '@squidharness/squid-llm/brand'
+import type { StreamChunk } from '@squidharness/squid-llm'
+import type { SessionEvent } from '@squidharness/squid-session/types'
+import type { ChatNode, ChatSnapshot } from '@squidharness/squid-client-ui-chat/client'
+import type { SessionEventLikeEntry } from '@squidharness/squid-api-session-controller/client'
 // These Client-only fold modules have no plain-Node package export and are compiled into this worker.
 import { ConversationNodeAssembler } from '../../packages/client/ui-conversation/src/client/conversation/assembler.ts'
 import { ConversationEventRegistry } from '../../packages/client/ui-conversation/src/client/conversation/event-registry.ts'
@@ -258,12 +258,12 @@ function preparingTool(tool: 'write' | 'bash', characters: number, definitions: 
 }
 
 assertBuiltBenchmarkRuntime(import.meta.url, {
-  '@anotherharness/ah-brand': import.meta.resolve('@anotherharness/ah-brand'),
-  '@anotherharness/ah-client-store': import.meta.resolve('@anotherharness/ah-client-store'),
-  '@anotherharness/ah-llm/assistant-stream': import.meta.resolve('@anotherharness/ah-llm/assistant-stream'),
-  '@anotherharness/ah-session/surface': import.meta.resolve('@anotherharness/ah-session/surface'),
-  '@anotherharness/ah-token-meter/client': import.meta.resolve('@anotherharness/ah-token-meter/client'),
-  '@anotherharness/ah-util-values': import.meta.resolve('@anotherharness/ah-util-values'),
+  '@squidharness/squid-brand': import.meta.resolve('@squidharness/squid-brand'),
+  '@squidharness/squid-client-store': import.meta.resolve('@squidharness/squid-client-store'),
+  '@squidharness/squid-llm/assistant-stream': import.meta.resolve('@squidharness/squid-llm/assistant-stream'),
+  '@squidharness/squid-session/surface': import.meta.resolve('@squidharness/squid-session/surface'),
+  '@squidharness/squid-token-meter/client': import.meta.resolve('@squidharness/squid-token-meter/client'),
+  '@squidharness/squid-util-values': import.meta.resolve('@squidharness/squid-util-values'),
 })
 const scope = new Context()
 try {

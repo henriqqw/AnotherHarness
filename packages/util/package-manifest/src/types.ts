@@ -1,11 +1,11 @@
 /**
  * Shared declarations for package.json fields and plugin display metadata.
  * Each reader owns JSON validation and resolved defaults.
- * @module @anotherharness/ah-package-manifest/types
+ * @module @squidharness/squid-package-manifest/types
  */
 
 /** Package identity and metadata; local profile readers may accept a partial declaration. */
-export interface AhPackageManifest {
+export interface SquidPackageManifest {
   /** Published npm package name. */
   name: string
   /** Published npm package version. */
@@ -20,22 +20,22 @@ export interface AhPackageManifest {
   dependencies?: Record<string, string>
   /** Compatible versions of packages supplied by the consuming project. */
   peerDependencies?: Record<string, string>
-  /** Runtime requirements; AH compatibility is declarative until a reader enforces it. */
-  engines?: AhEnginesManifest
-  /** AH-specific author declarations. */
-  ah?: AhManifest
+  /** Runtime requirements; SQUID compatibility is declarative until a reader enforces it. */
+  engines?: SquidEnginesManifest
+  /** SQUID-specific author declarations. */
+  squid?: SquidManifest
 }
 
-/** Public author fields under `package.json.ah`; a package may declare several roles. */
-export interface AhManifest {
+/** Public author fields under `package.json.squid`; a package may declare several roles. */
+export interface SquidManifest {
   /** Manifest format version, independent of the npm package and Session format versions. */
   manifestVersion?: 1
   /** Bundle metadata consumed by the profile launcher. */
-  bundle?: AhBundleManifest
+  bundle?: SquidBundleManifest
   /** Profile metadata consumed by the profile launcher. */
-  profile?: AhProfileManifest
+  profile?: SquidProfileManifest
   /** Client module loading and build metadata. */
-  client?: AhClientManifest
+  client?: SquidClientManifest
 }
 
 /** Literal text or translations indexed by lowercase language id, with a required English fallback. */
@@ -54,9 +54,9 @@ export interface PluginLocalizedMeta {
 }
 
 /** Runtime version requirements under `package.json.engines`. */
-export interface AhEnginesManifest {
-  /** Compatible AH versions as a SemVer range, including an exact version. */
-  ah?: string
+export interface SquidEnginesManifest {
+  /** Compatible SQUID versions as a SemVer range, including an exact version. */
+  squid?: string
   /** Compatible Node.js versions. */
   node?: string
   /** Compatible npm versions. */
@@ -66,19 +66,19 @@ export interface AhEnginesManifest {
 }
 
 /** The configuration layer exported by a bundle package. */
-export interface AhBundleManifest {
+export interface SquidBundleManifest {
   /** One patch file path, or an ordered list applied in sequence, each relative to the declaring package root. */
   patch: string | string[]
 }
 
 /** The bundle composition declared by a profile directory. */
-export interface AhProfileManifest {
+export interface SquidProfileManifest {
   /** Ordered bundle layer list, using installed package names. */
   bundles?: string[]
 }
 
 /** Client module declaration read by client-modules and the client build. */
-export interface AhClientManifest {
+export interface SquidClientManifest {
   /** Client platform identifier; the Web consumer selects `web`. */
   platform: string
   /** Informational package-name dependencies, not Cordis service injection. */

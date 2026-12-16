@@ -1,10 +1,10 @@
 /** Authorized source identity and cancellation survive Host rendering. */
-import { Context } from '@anotherharness/cordis'
-import { SessionId } from '@anotherharness/ah-session/types'
-import type { WorkspaceFiles } from '@anotherharness/ah-api-workspace-files'
-import type { FileSystem, FsInfo, FsTarget } from '@anotherharness/ah-fs'
+import { Context } from '@squidharness/cordis'
+import { SessionId } from '@squidharness/squid-session/types'
+import type { WorkspaceFiles } from '@squidharness/squid-api-workspace-files'
+import type { FileSystem, FsInfo, FsTarget } from '@squidharness/squid-fs'
 import { OfficeToPdfError, OfficeToPdfKey, type OfficeToPdfResult } from '../src/index.ts'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import OfficeToPdf from '../src/index.ts'
 

@@ -1,10 +1,10 @@
-import { Context } from '@anotherharness/cordis'
-import { provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import SessionStore, { SESSION_FORMAT_VERSION, SessionSeq, SessionId } from '@anotherharness/ah-session'
-import type { SessionEvent, SessionHeader } from '@anotherharness/ah-session'
-import SubagentRuntime from '@anotherharness/ah-subagent'
+import { Context } from '@squidharness/cordis'
+import { provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import SessionStore, { SESSION_FORMAT_VERSION, SessionSeq, SessionId } from '@squidharness/squid-session'
+import type { SessionEvent, SessionHeader } from '@squidharness/squid-session'
+import SubagentRuntime from '@squidharness/squid-subagent'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   createSessionTestController,

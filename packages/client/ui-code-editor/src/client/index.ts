@@ -13,19 +13,19 @@
  * first through a dialog in the shell overlay, and tabs follow renames and
  * deletes from the Files tree.
  */
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-api-remotes/client'
-import type {} from '@anotherharness/ah-api-workspace-files/remote'
-import type {} from '@anotherharness/ah-api-gateway/client'
-import type {} from '@anotherharness/ah-client-locale/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-sidebar-documentpreview/client'
-import type {} from '@anotherharness/ah-client-ui-sidebar-files/client'
-import type {} from '@anotherharness/ah-client-ui-sidebar-right/client'
-import type {} from '@anotherharness/ah-client-ui-layout/client'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { CODE_HIGHLIGHT_EXTENSIONS } from '@anotherharness/ah-client-ui-primitives'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-api-remotes/client'
+import type {} from '@squidharness/squid-api-workspace-files/remote'
+import type {} from '@squidharness/squid-api-gateway/client'
+import type {} from '@squidharness/squid-client-locale/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-sidebar-documentpreview/client'
+import type {} from '@squidharness/squid-client-ui-sidebar-files/client'
+import type {} from '@squidharness/squid-client-ui-sidebar-right/client'
+import type {} from '@squidharness/squid-client-ui-layout/client'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { CODE_HIGHLIGHT_EXTENSIONS } from '@squidharness/squid-client-ui-primitives'
 import { createCloseFlow } from './close-prompt.ts'
 import { ClosePrompt, type ClosePromptInjected } from './ClosePrompt.tsx'
 import { DraftStore } from './drafts.ts'
@@ -50,9 +50,9 @@ export type { EditorLanguage } from './languages.ts'
 export type { EditableText, LineEnding } from './text-codec.ts'
 
 /** Identity of the default editor renderer for source and text files. */
-export const CODE_EDITOR_ID = '@anotherharness/ah-client-ui-code-editor'
+export const CODE_EDITOR_ID = '@squidharness/squid-client-ui-code-editor'
 /** Identity of the editor offered beside a rendered view. */
-export const CODE_EDITOR_ALT_ID = '@anotherharness/ah-client-ui-code-editor/alternative'
+export const CODE_EDITOR_ALT_ID = '@squidharness/squid-client-ui-code-editor/alternative'
 
 /** Suffixes whose rendered view stays the default; the editor is offered beside it. */
 export const RENDERED_SUFFIXES: readonly string[] = ['md', 'markdown', 'mdx', 'html', 'htm', 'xhtml', 'csv', 'ipynb', 'svg']

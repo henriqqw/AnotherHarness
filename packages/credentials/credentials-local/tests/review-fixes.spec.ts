@@ -1,18 +1,18 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { credentialKey, credentialRef } from '@anotherharness/ah-credentials'
+import { credentialKey, credentialRef } from '@squidharness/squid-credentials'
 import { LocalCredentialProvider } from '../src/index.ts'
 
 function writeCredentials(file: string, text: string): Promise<void> {
   return writeFile(file, text, { mode: 0o600 })
 }
 
-const ALPHA = credentialRef('AH_REVIEW_ALPHA')
-const BETA = credentialRef('AH_REVIEW_BETA')
-const INNER = credentialRef('AH_REVIEW_INNER')
+const ALPHA = credentialRef('SQUID_REVIEW_ALPHA')
+const BETA = credentialRef('SQUID_REVIEW_BETA')
+const INNER = credentialRef('SQUID_REVIEW_INNER')
 
 const cleanups: Array<() => Promise<void>> = []
 
@@ -21,7 +21,7 @@ afterEach(async () => {
 })
 
 async function tempDir(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'ah-cred-review-'))
+  const dir = await mkdtemp(join(tmpdir(), 'squid-cred-review-'))
   cleanups.push(() => rm(dir, { recursive: true, force: true }))
   return dir
 }
@@ -139,13 +139,13 @@ describe('document editor', () => {
   it('leaves a sibling multi-line value untouched while patching one entry', async () => {
     const dir = await tempDir()
     const path = join(dir, '.credentials.yaml')
-    const wrapped = `version: 1\nrefs:\n  AH_REVIEW_WRAPPED: |-\n    line1\n    line2\n  ${ALPHA}: a\n`
+    const wrapped = `version: 1\nrefs:\n  SQUID_REVIEW_WRAPPED: |-\n    line1\n    line2\n  ${ALPHA}: a\n`
     await writeCredentials(path, wrapped)
     const ctx = await boot({ path, watch: false })
     await ctx.credentials.set(ALPHA, 'b')
     expect(await readFile(path, 'utf8'))
-      .toBe(`version: 1\nrefs:\n  AH_REVIEW_WRAPPED: |-\n    line1\n    line2\n  ${ALPHA}: b\n`)
-    expect(await ctx.credentials.resolve(credentialRef('AH_REVIEW_WRAPPED')))
+      .toBe(`version: 1\nrefs:\n  SQUID_REVIEW_WRAPPED: |-\n    line1\n    line2\n  ${ALPHA}: b\n`)
+    expect(await ctx.credentials.resolve(credentialRef('SQUID_REVIEW_WRAPPED')))
       .toEqual({ value: 'line1\nline2', source: 'file' })
   })
 

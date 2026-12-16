@@ -5,57 +5,57 @@
 /:
   en: 7cfe3761eedff848
   zh: 80b0bed5743d0924
-/anotherharness-ah-hook-protocol:
-  en: dd086bab9632b65d
-  zh: d7fb27ddbf7834c4
-/anotherharness-ah-hook-protocol/summary:
-  en: 34333c5499de5108
-  zh: 6a085c900fd39152
-/anotherharness-ah-hook-protocol/table-of-contents:
+/squidharness-squid-hook-protocol:
+  en: fc6cdd181843b83e
+  zh: e83ecdee7ef88718
+/squidharness-squid-hook-protocol/summary:
+  en: 47dbf6779c9783b3
+  zh: 6376802b6736faf2
+/squidharness-squid-hook-protocol/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-hook-protocol/use-this-package:
-  en: 328419a6dd105f81
-  zh: 627611aaeb412896
-/anotherharness-ah-hook-protocol/use-this-package/when-to-choose-it:
-  en: ed0afe7352f7b72a
-  zh: 27242e5e53a3178e
-/anotherharness-ah-hook-protocol/use-this-package/what-a-hook-can-do:
+/squidharness-squid-hook-protocol/use-this-package:
+  en: ffe2151fa1af3822
+  zh: fbdd02dae10cd576
+/squidharness-squid-hook-protocol/use-this-package/when-to-choose-it:
+  en: 189053ed27dc0a27
+  zh: ff213ede679d6ee6
+/squidharness-squid-hook-protocol/use-this-package/what-a-hook-can-do:
   en: 043f54b3a5b518a7
   zh: a4115083a9b1cef1
-/anotherharness-ah-hook-protocol/use-this-package/what-you-see-when-hooks-run:
+/squidharness-squid-hook-protocol/use-this-package/what-you-see-when-hooks-run:
   en: ba2d6ed1db063f53
   zh: ab1b8d72dccd2ff1
-/anotherharness-ah-hook-protocol/understand-the-implementation:
+/squidharness-squid-hook-protocol/understand-the-implementation:
   en: 08b3960150e9c5e2
   zh: 6bb2f236d697de01
-/anotherharness-ah-hook-protocol/understand-the-implementation/processing-pipeline:
-  en: 5a0ae14e7b72e056
-  zh: d734a5e16cde6803
-/anotherharness-ah-hook-protocol/understand-the-implementation/hook-session-events:
+/squidharness-squid-hook-protocol/understand-the-implementation/processing-pipeline:
+  en: 1e9f93a32d27cbed
+  zh: c95e3d8306f34f5b
+/squidharness-squid-hook-protocol/understand-the-implementation/hook-session-events:
   en: a3a56419de3357ca
   zh: 36caf81851e88a85
-/anotherharness-ah-hook-protocol/understand-the-implementation/design-philosophy:
-  en: 28f1d8ee946c96bd
-  zh: cdae5b6a2ec1590c
-/anotherharness-ah-hook-protocol/understand-the-implementation/source-map:
+/squidharness-squid-hook-protocol/understand-the-implementation/design-philosophy:
+  en: dfd8f2dcbdce5a45
+  zh: 26a2a1b18b216d3e
+/squidharness-squid-hook-protocol/understand-the-implementation/source-map:
   en: 0d8956a6d8608ee0
   zh: 9f554284c4c0a36e
-/anotherharness-ah-hook-protocol/further-exploration:
+/squidharness-squid-hook-protocol/further-exploration:
   en: 67e30ea568e62411
   zh: 2eca13bb10e6ce96
-/anotherharness-ah-hook-protocol/model-experience:
-  en: 7bd614f76df87636
-  zh: 919154ed1d1dd7d9
-/anotherharness-ah-hook-protocol/model-experience/kv-cache-effect:
+/squidharness-squid-hook-protocol/model-experience:
+  en: 779a776e0603f047
+  zh: 27d413f4bbaa7e4b
+/squidharness-squid-hook-protocol/model-experience/kv-cache-effect:
   en: e290ccc9b3c92c08
   zh: cb3c8823f41e7afe
-/anotherharness-ah-hook-protocol/known-limitations-and-deferred-work:
+/squidharness-squid-hook-protocol/known-limitations-and-deferred-work:
   en: 221ff46dda86a9fd
   zh: f5bb731a6461037a
-/anotherharness-ah-hook-protocol/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-hook-protocol/known-limitations-and-deferred-work/dev-note:
   en: ac1d08360a93382b
   zh: 6c58749bae9a6e65
-/anotherharness-ah-hook-protocol/known-limitations-and-deferred-work/dev-note/future-run-level-halt:
+/squidharness-squid-hook-protocol/known-limitations-and-deferred-work/dev-note/future-run-level-halt:
   en: bfb3db50de22c1d0
   zh: 2a979359b0edbbe7

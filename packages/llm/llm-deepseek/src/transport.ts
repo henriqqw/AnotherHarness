@@ -1,6 +1,6 @@
 /** Normalize HTTP and in-band Messages errors into provider-neutral failures. */
 
-import { isContextWindowExceededError, isQuotaExceededError, LlmError, parseProviderHeaders } from '@anotherharness/ah-llm'
+import { isContextWindowExceededError, isQuotaExceededError, LlmError, parseProviderHeaders } from '@squidharness/squid-llm'
 
 /** Read only provider error fields used by bounded Files recovery.
  * @param raw - decoded HTTP error response.

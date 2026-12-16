@@ -4,7 +4,7 @@ import {
   LlmAdapter,
   LlmError,
   resolveRetryPolicy,
-} from '@anotherharness/ah-llm'
+} from '@squidharness/squid-llm'
 
 class RetrySnapshotAdapter extends LlmAdapter {
   requests = 0
@@ -46,7 +46,7 @@ export const inject = ['llm']
 
 /**
  * Register the deterministic provider adapter.
- * @param {import('@anotherharness/cordis').Context} ctx - plugin context carrying the LLM service.
+ * @param {import('@squidharness/cordis').Context} ctx - plugin context carrying the LLM service.
  */
 export function apply(ctx) {
   ctx.llm.registerAdapter(['deepseek-official'], new RetrySnapshotAdapter())

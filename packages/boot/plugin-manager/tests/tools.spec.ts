@@ -1,13 +1,13 @@
 /** Agent controls use the same manager methods as the Web and bound inventory reads. */
-import { Context } from '@anotherharness/cordis'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import type { Agent } from '@anotherharness/ah-agent'
-import SandboxPolicy, { setSandboxMode } from '@anotherharness/ah-sandbox-policy'
-import { Session, SessionId, SESSION_FORMAT_VERSION } from '@anotherharness/ah-session'
-import SessionProjections from '@anotherharness/ah-session-projection'
-import ApprovalService, { type ApprovalOutcome } from '@anotherharness/ah-user-approval'
+import { Context } from '@squidharness/cordis'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import { ToolCallId } from '@squidharness/squid-llm'
+import type { Agent } from '@squidharness/squid-agent'
+import SandboxPolicy, { setSandboxMode } from '@squidharness/squid-sandbox-policy'
+import { Session, SessionId, SESSION_FORMAT_VERSION } from '@squidharness/squid-session'
+import SessionProjections from '@squidharness/squid-session-projection'
+import ApprovalService, { type ApprovalOutcome } from '@squidharness/squid-user-approval'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import type PluginManager from '../src/index.ts'
 import type { BundleInfo } from '../src/types.ts'
@@ -84,9 +84,9 @@ it('preserves selected bundle load errors in the agent list result', async () =>
 it('exposes an absent Official bundle installation target without display metadata', async () => {
   const { manager, call } = await fixture()
   const offered: BundleInfo = {
-    name: '@anotherharness/ah-subagent-codex', official: true, availability: 'missing',
+    name: '@squidharness/squid-subagent-codex', official: true, availability: 'missing',
     installed: false, enabled: false, optional: false, removable: false, rows: [], overrides: [],
-    installTarget: { spec: '@anotherharness/ah-subagent-codex@1.2.3', version: '1.2.3' },
+    installTarget: { spec: '@squidharness/squid-subagent-codex@1.2.3', version: '1.2.3' },
     meta: { title: 'Codex subagent' },
   }
   manager.listBundles.mockResolvedValue([offered])
@@ -97,11 +97,11 @@ it('exposes an absent Official bundle installation target without display metada
           "availability": "missing",
           "enabled": false,
           "installTarget": {
-            "spec": "@anotherharness/ah-subagent-codex@1.2.3",
+            "spec": "@squidharness/squid-subagent-codex@1.2.3",
             "version": "1.2.3",
           },
           "installed": false,
-          "name": "@anotherharness/ah-subagent-codex",
+          "name": "@squidharness/squid-subagent-codex",
           "official": true,
           "optional": false,
           "overrides": [],

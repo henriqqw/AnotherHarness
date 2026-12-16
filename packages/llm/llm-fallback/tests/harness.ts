@@ -1,6 +1,6 @@
-import { Context } from '@anotherharness/cordis'
-import type { Fiber } from '@anotherharness/cordis'
-import LlmRuntime, { createUserMessage, LlmAdapter, LlmError, ReasoningEffortId, resolveRetryPolicy } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import type { Fiber } from '@squidharness/cordis'
+import LlmRuntime, { createUserMessage, LlmAdapter, LlmError, ReasoningEffortId, resolveRetryPolicy } from '@squidharness/squid-llm'
 import type {
   GenerateOptions,
   LlmModelInfo,
@@ -9,16 +9,16 @@ import type {
   ResolvedRetryPolicy,
   RetryPolicyConfig,
   StreamChunk,
-} from '@anotherharness/ah-llm'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import AgentRegistry, { installModelSelection } from '@anotherharness/ah-agent'
-import type { Agent, ModelSelection, ModelSelectionRef } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import * as retry from '@anotherharness/ah-llm-retry'
+} from '@squidharness/squid-llm'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import AgentRegistry, { installModelSelection } from '@squidharness/squid-agent'
+import type { Agent, ModelSelection, ModelSelectionRef } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import * as retry from '@squidharness/squid-llm-retry'
 import * as fallback from '../src/index.ts'
 import type { LlmComboEventData, LlmFallbackEventData } from '../src/types.ts'
 

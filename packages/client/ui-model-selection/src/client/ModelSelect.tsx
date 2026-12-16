@@ -25,19 +25,19 @@
  * chevron, and each row whose value that selection carries shows one in place
  * of its check mark.
  */
-import { MenuGroup, MenuSurface, observeStickyMenuGroups } from '@anotherharness/ah-client-ui-primitives'
+import { MenuGroup, MenuSurface, observeStickyMenuGroups } from '@squidharness/squid-client-ui-primitives'
 import {
   useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore,
   type CSSProperties, type KeyboardEvent, type FocusEvent,
 } from 'react'
 import { createPortal } from 'react-dom'
 import clsx from 'clsx'
-import type { ModelReasoningEffort, ModelSelection } from '@anotherharness/ah-api-remotes/client'
+import type { ModelReasoningEffort, ModelSelection } from '@squidharness/squid-api-remotes/client'
 import {
   IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconCloseFillRegular,
   IconDataOutlineRegular, IconWarningOutlineRegular, Input, rankByName, StateDot, Toast,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { PropsLocale } from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-primitives'
+import type { PropsLocale } from '@squidharness/squid-client-ui-slots'
 import type { ModelSelectInjected } from './slots.ts'
 import css from './ModelSelect.module.css'
 import { COMBO_PROVIDER, orderModelProviders, providerLabel } from './provider-order.ts'

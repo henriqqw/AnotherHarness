@@ -1,4 +1,4 @@
-/** External Chromium process fixture; the AH launcher still owns profile cleanup. */
+/** External Chromium process fixture; the SQUID launcher still owns profile cleanup. */
 
 import { EventEmitter } from 'node:events'
 import { FixtureBrowser, fixture } from './stagehand.ts'

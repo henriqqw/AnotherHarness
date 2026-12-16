@@ -3,10 +3,10 @@
 import assert from 'node:assert/strict'
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-fs'
-import type {} from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-fs'
+import type {} from '@squidharness/squid-tools'
 
 export const name = 'workspace-context-global-failure'
 export const inject = ['fs']
@@ -43,7 +43,7 @@ export function apply(ctx: Context): void {
       || !('file_path' in exec.arguments)) return downstream
     const cwd = exec.agent.session.header.cwd
     if (cwd === undefined) throw new Error('Global instruction snapshot requires a session cwd')
-    const homeFile = join(cwd, '.ah', 'AGENTS.md')
+    const homeFile = join(cwd, '.squid', 'AGENTS.md')
     const sharedFile = join(cwd, '.agents', 'AGENTS.md')
     switch (exec.arguments.file_path) {
       case 'first.txt':

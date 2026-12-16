@@ -5,60 +5,60 @@
 /:
   en: 34b851d97ea0313e
   zh: 2fa00063647b6eee
-/anotherharness-ah-mcp-resources:
-  en: 1d168432dcb7c2d7
-  zh: 8c0d597f033d5e75
-/anotherharness-ah-mcp-resources/summary:
-  en: 789567a650553a37
-  zh: fca9ae5b79c86afa
-/anotherharness-ah-mcp-resources/table-of-contents:
+/squidharness-squid-mcp-resources:
+  en: 4470f860cc4898bf
+  zh: e686c7e36dcd4082
+/squidharness-squid-mcp-resources/summary:
+  en: c35fabe96be9c71e
+  zh: 9474b026f432bce9
+/squidharness-squid-mcp-resources/table-of-contents:
   en: d152484eb41ac6b4
   zh: 725b47765ee8f30b
-/anotherharness-ah-mcp-resources/use-this-package:
+/squidharness-squid-mcp-resources/use-this-package:
   en: e6d3dca0ad1cda75
   zh: 2fa84ef11de340f1
-/anotherharness-ah-mcp-resources/use-this-package/server-configuration:
+/squidharness-squid-mcp-resources/use-this-package/server-configuration:
   en: ed2d3472a50c459f
   zh: 08bca2f6341b63a5
-/anotherharness-ah-mcp-resources/use-this-package/discover-and-read:
+/squidharness-squid-mcp-resources/use-this-package/discover-and-read:
   en: f7fb6597acd3c5dc
   zh: 9c59219fb4ab00d9
-/anotherharness-ah-mcp-resources/understand-the-implementation:
+/squidharness-squid-mcp-resources/understand-the-implementation:
   en: 5a68f2f8697b0754
   zh: 59726bd8df415db1
-/anotherharness-ah-mcp-resources/further-exploration:
+/squidharness-squid-mcp-resources/further-exploration:
   en: 376f93c4f23d7030
   zh: ed05a432c43ce9b8
-/anotherharness-ah-mcp-resources/model-experience:
+/squidharness-squid-mcp-resources/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/anotherharness-ah-mcp-resources/model-experience/shared-resource-tools:
+/squidharness-squid-mcp-resources/model-experience/shared-resource-tools:
   en: 520e0b6cb35e4285
   zh: 20a323f87e6d12fc
-/anotherharness-ah-mcp-resources/model-experience/shared-resource-tools/what-the-model-sees:
-  en: 60b5219dbbead40f
-  zh: 78dab92536bf13b8
-/anotherharness-ah-mcp-resources/model-experience/shared-resource-tools/token-effect:
+/squidharness-squid-mcp-resources/model-experience/shared-resource-tools/what-the-model-sees:
+  en: 67413d18810508fa
+  zh: 23f8e6cb87a9a7b7
+/squidharness-squid-mcp-resources/model-experience/shared-resource-tools/token-effect:
   en: 92682e15ca9e90a5
   zh: 3487ef2adb89c9e4
-/anotherharness-ah-mcp-resources/model-experience/shared-resource-tools/kv-cache-effect:
+/squidharness-squid-mcp-resources/model-experience/shared-resource-tools/kv-cache-effect:
   en: fdb450babcdf877b
   zh: f013ae46ce9e1125
-/anotherharness-ah-mcp-resources/model-experience/resource-results:
+/squidharness-squid-mcp-resources/model-experience/resource-results:
   en: f46ae3151a215b4d
   zh: 8d15019792d3fe61
-/anotherharness-ah-mcp-resources/model-experience/resource-results/what-the-model-sees:
+/squidharness-squid-mcp-resources/model-experience/resource-results/what-the-model-sees:
   en: 62d0a18c52283474
   zh: 70b2fbea70c98818
-/anotherharness-ah-mcp-resources/model-experience/resource-results/token-effect:
+/squidharness-squid-mcp-resources/model-experience/resource-results/token-effect:
   en: e6fb5043a1ccc6ff
   zh: d15d2e7b5986d614
-/anotherharness-ah-mcp-resources/model-experience/resource-results/kv-cache-effect:
+/squidharness-squid-mcp-resources/model-experience/resource-results/kv-cache-effect:
   en: ea0dfc069bf175c0
   zh: 3e1465e56ff79764
-/anotherharness-ah-mcp-resources/known-limitations-and-deferred-work:
+/squidharness-squid-mcp-resources/known-limitations-and-deferred-work:
   en: 58d13dc99946c11d
   zh: 4099c46a1ca60512
-/anotherharness-ah-mcp-resources/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-mcp-resources/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

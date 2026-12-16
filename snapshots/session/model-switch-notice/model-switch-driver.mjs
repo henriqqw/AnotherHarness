@@ -1,6 +1,6 @@
 /** Test-only driver that selects another model after the first step's tool call. */
 
-import { installModelSelection } from '@anotherharness/ah-agent'
+import { installModelSelection } from '@squidharness/squid-agent'
 
 const SELECTED = { provider: 'deepseek-official', model: 'deepseek-v4-pro' }
 const selections = new WeakMap()
@@ -10,7 +10,7 @@ export const inject = ['agents']
 
 /**
  * Install the real selection helper and change its input after `todo_write`.
- * @param {import('@anotherharness/cordis').Context} ctx - composition context.
+ * @param {import('@squidharness/cordis').Context} ctx - composition context.
  */
 export function apply(ctx) {
   ctx.on('agent/created', ({ agent }) => {

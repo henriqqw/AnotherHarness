@@ -4,19 +4,19 @@
  * resume survives a restart, appears on the Automation tasks page, and joins archive
  * admission. Mode `ask` (the default) waits for a click on the failure row,
  * `auto` schedules without one, and `off` never schedules.
- * @module @anotherharness/ah-llm-limit-resume
+ * @module @squidharness/squid-llm-limit-resume
  */
 import { randomUUID } from 'node:crypto'
-import type { Context, Volatile } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { Remote, RemoteError, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
-import type { LlmFailure } from '@anotherharness/ah-llm'
-import type { ScheduleId } from '@anotherharness/ah-schedule/client'
-import type { Session, SessionId } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-api-session-controller'
-import type {} from '@anotherharness/ah-session-projection'
-import type {} from '@anotherharness/ah-settings'
-import type {} from '@anotherharness/ah-workspace'
+import type { Context, Volatile } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { Remote, RemoteError, TypertRemoteService } from '@squidharness/squid-typert-protocol'
+import type { LlmFailure } from '@squidharness/squid-llm'
+import type { ScheduleId } from '@squidharness/squid-schedule/client'
+import type { Session, SessionId } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-api-session-controller'
+import type {} from '@squidharness/squid-session-projection'
+import type {} from '@squidharness/squid-settings'
+import type {} from '@squidharness/squid-workspace'
 import { LimitResumeId } from './brand.ts'
 import { isSubagentHeader, limitResumeProjection } from './projection.ts'
 import { LIMIT_RESUME_MODES, limitResumeAutomatic, limitResumeEligibility } from './rule.ts'
@@ -40,7 +40,7 @@ export { applyLimitResume, isSubagentHeader, limitResumeProjection } from './pro
 export { LIMIT_RESUME_MODES, limitResumeAutomatic, limitResumeEligibility } from './rule.ts'
 export type { LimitResumeEligibility } from './rule.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Resume-at-reset scheduling and its `llmLimitResume` Remote. */
     llmLimitResume: LlmLimitResumeService

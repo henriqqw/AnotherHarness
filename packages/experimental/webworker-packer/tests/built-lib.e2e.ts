@@ -10,10 +10,10 @@ import { pnpmInvocation } from '../../../../scripts/pnpm-invocation.ts'
 
 const experimentalDirectory = fileURLToPath(new URL('../..', import.meta.url))
 const packages = ['webworker-runtime', 'webworker-packer']
-const packageNames = new Set(packages.map(name => `@anotherharness/ah-experimental-${name}`))
+const packageNames = new Set(packages.map(name => `@squidharness/squid-experimental-${name}`))
 
 it('loads both tarballs through plain Node and mounts their base image and overlay', { retry: 0 }, async (test) => {
-  const root = await mkdtemp(join(tmpdir(), 'ah-webworker-packed-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-webworker-packed-'))
   const links: string[] = []
   let pending: Promise<string> = Promise.resolve('')
   test.onTestFinished(async () => {
@@ -45,7 +45,7 @@ it('loads both tarballs through plain Node and mounts their base image and overl
   await writeFile(join(root, 'package.json'), JSON.stringify({ private: true, type: 'module' }))
   for (const name of packages) {
     const source = join(experimentalDirectory, name)
-    const directory = join(root, 'node_modules/@anotherharness', `ah-experimental-${name}`)
+    const directory = join(root, 'node_modules/@squidharness', `squid-experimental-${name}`)
     const packRoot = join(root, name)
     await mkdir(packRoot, { recursive: true })
     await mkdir(directory, { recursive: true })
@@ -73,22 +73,22 @@ it('loads both tarballs through plain Node and mounts their base image and overl
     import assert from 'node:assert/strict'
     import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
     import { fileURLToPath } from 'node:url'
-    import * as packer from '@anotherharness/ah-experimental-webworker-packer'
-    import * as runtime from '@anotherharness/ah-experimental-webworker-runtime'
-    import * as client from '@anotherharness/ah-experimental-webworker-runtime/client'
-    import { sessionFormatCatalog } from '@anotherharness/ah-session-format-catalog'
+    import * as packer from '@squidharness/squid-experimental-webworker-packer'
+    import * as runtime from '@squidharness/squid-experimental-webworker-runtime'
+    import * as client from '@squidharness/squid-experimental-webworker-runtime/client'
+    import { sessionFormatCatalog } from '@squidharness/squid-session-format-catalog'
     for (const name of ['webworker-packer', 'webworker-runtime']) {
-      assert.equal(import.meta.resolve('@anotherharness/ah-experimental-' + name),
-        new URL('./node_modules/@anotherharness/ah-experimental-' + name + '/lib/index.js', import.meta.url).href)
+      assert.equal(import.meta.resolve('@squidharness/squid-experimental-' + name),
+        new URL('./node_modules/@squidharness/squid-experimental-' + name + '/lib/index.js', import.meta.url).href)
     }
     assert.equal(typeof client.connectWorkerHost, 'function')
-    const worker = fileURLToPath(import.meta.resolve('@anotherharness/ah-experimental-webworker-runtime/worker'))
+    const worker = fileURLToPath(import.meta.resolve('@squidharness/squid-experimental-webworker-runtime/worker'))
     assert.ok(existsSync(worker))
     assert.equal(readFileSync(worker, 'utf8').match(/^import[ \\t]/m), null)
     const base = packer.packVfsImage({ config: '[]\\n', profile: 'packed-consumer', workspaces: new Map(), resolveFrom: process.cwd(), entries: [] })
     assert.deepEqual(base.missing, [])
     mkdirSync('subject/lib', { recursive: true })
-    const subject = '@anotherharness/ah-image-export-fixture'
+    const subject = '@squidharness/squid-image-export-fixture'
     writeFileSync('subject/package.json', JSON.stringify({ name: subject, files: ['lib'], exports: {
       '.': { default: './lib/index.js' }, './types': { types: './lib/index.d.ts' },
     } }))
@@ -105,19 +105,19 @@ it('loads both tarballs through plain Node and mounts their base image and overl
     assert.throws(() => packer.packVfsImage(typedOptions),
       error => error instanceof Error && error.message.includes('does not export "./types"'))
     const vfs = runtime.loadVfsImage(await runtime.inflateImage(base.image, 'packed base'))
-    assert.ok(vfs.existsSync('/ah/' + packer.MANIFEST_PATH))
+    assert.ok(vfs.existsSync('/squid/' + packer.MANIFEST_PATH))
     mkdirSync('overlay')
     writeFileSync('overlay/hello.txt', 'packed worker pair\\n')
     const overlay = packer.packVfsOverlay([{ mount: 'workspace', directory: fileURLToPath(new URL('./overlay', import.meta.url)) }])
-    runtime.loadVfsOverlay(await runtime.inflateImage(overlay.image, 'packed overlay'), '/ah', vfs)
-    assert.equal(vfs.readFileSync('/ah/workspace/hello.txt', 'utf8'), 'packed worker pair\\n')
+    runtime.loadVfsOverlay(await runtime.inflateImage(overlay.image, 'packed overlay'), '/squid', vfs)
+    assert.equal(vfs.readFileSync('/squid/workspace/hello.txt', 'utf8'), 'packed worker pair\\n')
     mkdirSync('home/sessions/project/preview', { recursive: true })
     const historical = JSON.stringify({ type: 'session', version: 3, id: 'preview', createdAt: 1, isSeeded: false, delegationDepth: 0 }) + '\\n'
     writeFileSync('home/sessions/project/preview/session.v3.jsonl', historical)
     const prepared = packer.packPreviewFixture([{ mount: 'home', directory: fileURLToPath(new URL('./home', import.meta.url)) }])
-    runtime.loadVfsOverlay(await runtime.inflateImage(prepared.image, 'prepared preview'), '/ah', vfs)
-    assert.equal(vfs.readFileSync('/ah/home/sessions/project/preview/session.v3.jsonl', 'utf8'), historical)
-    const current = JSON.parse(vfs.readFileSync('/ah/home/sessions/project/preview/session.v' + sessionFormatCatalog.currentVersion + '.jsonl', 'utf8'))
+    runtime.loadVfsOverlay(await runtime.inflateImage(prepared.image, 'prepared preview'), '/squid', vfs)
+    assert.equal(vfs.readFileSync('/squid/home/sessions/project/preview/session.v3.jsonl', 'utf8'), historical)
+    const current = JSON.parse(vfs.readFileSync('/squid/home/sessions/project/preview/session.v' + sessionFormatCatalog.currentVersion + '.jsonl', 'utf8'))
     assert.equal(current.version, sessionFormatCatalog.currentVersion)
     console.log('packed image and overlay mounted')
   `

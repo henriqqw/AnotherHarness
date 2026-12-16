@@ -5,36 +5,36 @@
 /:
   en: 79be2b7361d4b190
   zh: f96c9c4a9de66bdc
-/anotherharness-ah-client-ui-directory-picker-browse:
-  en: 936febd091925f51
-  zh: 927f9f58407e8245
-/anotherharness-ah-client-ui-directory-picker-browse/summary:
+/squidharness-squid-client-ui-directory-picker-browse:
+  en: c72139318d1d20bf
+  zh: 73526c45b6b98984
+/squidharness-squid-client-ui-directory-picker-browse/summary:
   en: c55d06709158f78f
   zh: 074299c5bbda6991
-/anotherharness-ah-client-ui-directory-picker-browse/table-of-contents:
+/squidharness-squid-client-ui-directory-picker-browse/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-client-ui-directory-picker-browse/use-this-package:
-  en: 57f5e909fe8c37f1
-  zh: 07560411d5ca386d
-/anotherharness-ah-client-ui-directory-picker-browse/use-this-package/navigating-and-creating:
+/squidharness-squid-client-ui-directory-picker-browse/use-this-package:
+  en: 166587c7a5c50566
+  zh: 38fc7ad95d4f6483
+/squidharness-squid-client-ui-directory-picker-browse/use-this-package/navigating-and-creating:
   en: 8687b682080c3020
   zh: ae2ffd0256073632
-/anotherharness-ah-client-ui-directory-picker-browse/understand-the-implementation:
+/squidharness-squid-client-ui-directory-picker-browse/understand-the-implementation:
   en: 360cc0e9e5783a48
   zh: 679bcd233eb84e6d
-/anotherharness-ah-client-ui-directory-picker-browse/further-exploration:
-  en: 46b6e6f5548d4f0b
-  zh: a8d7177ebe7c25df
-/anotherharness-ah-client-ui-directory-picker-browse/model-experience:
+/squidharness-squid-client-ui-directory-picker-browse/further-exploration:
+  en: 446959877bf4e10e
+  zh: 6ffd3528a7c73ad0
+/squidharness-squid-client-ui-directory-picker-browse/model-experience:
   en: 3bcc2b54b66f366e
   zh: 489716ece3a4ef2a
-/anotherharness-ah-client-ui-directory-picker-browse/model-experience/kv-cache-effect:
+/squidharness-squid-client-ui-directory-picker-browse/model-experience/kv-cache-effect:
   en: ca75c51c89c2c9b0
   zh: f57cc48a1b5cbfa9
-/anotherharness-ah-client-ui-directory-picker-browse/known-limitations-and-deferred-work:
+/squidharness-squid-client-ui-directory-picker-browse/known-limitations-and-deferred-work:
   en: 865c72d29fcf8bd3
   zh: 96902abaab96baf9
-/anotherharness-ah-client-ui-directory-picker-browse/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-client-ui-directory-picker-browse/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

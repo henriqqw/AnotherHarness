@@ -1,4 +1,4 @@
-import { createAssistantMessage, createToolResultMessage, createUserMessage, ToolCallId } from '@anotherharness/ah-llm'
+import { createAssistantMessage, createToolResultMessage, createUserMessage, ToolCallId } from '@squidharness/squid-llm'
 /**
  * Coordinator semantics against a bare fake backend — the RFC's named unit
  * tier for the seam: adoption (fresh, seeded, re-adoption via the handoff
@@ -7,15 +7,15 @@ import { createAssistantMessage, createToolResultMessage, createUserMessage, Too
  */
 
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import SessionStore, {
   SESSION_FORMAT_VERSION,
   Session,
   SessionId,
   SessionLogOffset,
   type SessionEvent,
-} from '@anotherharness/ah-session'
-import type { Agent } from '@anotherharness/ah-agent'
+} from '@squidharness/squid-session'
+import type { Agent } from '@squidharness/squid-agent'
 import {
   SessionTelemetryCoordinator,
   type SessionTelemetrySink,
@@ -23,7 +23,7 @@ import {
   type SessionTelemetryRecord,
 } from '../src/index.ts'
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /**
      * Test-only merged event proving unknown types flow through unchanged.

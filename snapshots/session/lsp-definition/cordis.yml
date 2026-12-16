@@ -2,9 +2,9 @@
 # The scenario workspace supplies the deterministic stdio server used by this test composition.
 - insert:
     - id: lsp
-      name: '@anotherharness/ah-lsp'
+      name: '@squidharness/squid-lsp'
     - id: lsp-stdio
-      name: '@anotherharness/ah-lsp-stdio'
+      name: '@squidharness/squid-lsp-stdio'
       config:
         servers:
           fixture:
@@ -13,9 +13,9 @@
             extensionToLanguage:
               '.ts': typescript
     - id: tool-lsp
-      name: '@anotherharness/ah-tool-lsp'
+      name: '@squidharness/squid-tool-lsp'
       config:
         maxLocations: 1
 
 - id: timeout-policy
-  name: '@anotherharness/ah-tool-call-timeout-policy'
+  name: '@squidharness/squid-tool-call-timeout-policy'

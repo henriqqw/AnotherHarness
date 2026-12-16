@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import { carrierKeyOf, createScope } from '@anotherharness/ah-scope'
-import type { Scope } from '@anotherharness/ah-scope'
-import SessionStore, { Session, SessionId } from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ApprovalService, { ApprovalOutcome, ApprovalRequest, setApprovalPolicy } from '@anotherharness/ah-user-approval'
+import { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import { ToolCallId } from '@squidharness/squid-llm'
+import { carrierKeyOf, createScope } from '@squidharness/squid-scope'
+import type { Scope } from '@squidharness/squid-scope'
+import SessionStore, { Session, SessionId } from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ApprovalService, { ApprovalOutcome, ApprovalRequest, setApprovalPolicy } from '@squidharness/squid-user-approval'
 
 /**
  * A minimal Agent stand-in — the service only reaches `agent.session.append`

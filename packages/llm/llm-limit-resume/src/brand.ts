@@ -1,4 +1,4 @@
-import type { Branded } from '@anotherharness/ah-brand'
+import type { Branded } from '@squidharness/squid-brand'
 
 /** Stable identity of one resume scheduled after a provider limit. */
 export type LimitResumeId = Branded<'LimitResumeId'>

@@ -1,16 +1,16 @@
 /**
- * The web app's command-line provider: it parses the `ah --profile web` flag
+ * The web app's command-line provider: it parses the `squid --profile web` flag
  * family (`--host`, `--port`, `--public-url`, `--trusted-host`, `--no-open`, TLS)
  * and its `--help` text, then provides the immutable values as
  * {@link WEB_STARTUP_SERVICE}. Ordinary rows inject that service before
  * reading it from lazy config.
- * @module @anotherharness/ah-web-app/startup
+ * @module @squidharness/squid-web-app/startup
  */
 
 import { Command } from 'commander'
-import type { Context } from '@anotherharness/cordis'
-import { parseCmdline } from '@anotherharness/ah-cmdline'
-import { isWildcardHost, type TlsConfig } from '@anotherharness/ah-host-webserver'
+import type { Context } from '@squidharness/cordis'
+import { parseCmdline } from '@squidharness/squid-cmdline'
+import { isWildcardHost, type TlsConfig } from '@squidharness/squid-host-webserver'
 import { parsePublicUrl } from './public-url.ts'
 
 /** Stable Cordis plugin name. */
@@ -58,25 +58,25 @@ interface WebOptions {
  */
 function webCommand(): Command {
   return new Command()
-    .name('ah --profile web')
-    .description('Serve the AnotherHarness browser UI.')
+    .name('squid --profile web')
+    .description('Serve the SQUID browser UI.')
     .helpOption('-h, --help', 'show this help')
     .option('--host <host>', 'bind address: one concrete IPv4 or IPv6 literal of a local interface; wildcard addresses are rejected')
     .option('--no-open', 'do not open the Web UI in the default browser')
     .option('--port <port>', 'listen port; pass 0 to let the OS pick a free one')
-    .option('--public-url <url>', 'advertise this HTTP(S) root in the printed, opened, web-surface, and AH_WEB_URL forms; grants no trust')
+    .option('--public-url <url>', 'advertise this HTTP(S) root in the printed, opened, web-surface, and SQUID_WEB_URL forms; grants no trust')
     .option('--trusted-host <authority...>', 'extra authority the /api browser-trust fence accepts (host or host:port; repeatable)')
     .option('--tls-cert <file>', 'PEM server certificate chain; requires --tls-key')
     .option('--tls-key <file>', 'unencrypted PEM private key; requires --tls-cert')
     .addHelpText('after', `
 Examples:
-  ah --profile web                          serve on the composed host and port
-  ah --profile web --no-open                serve without opening a browser
-  ah --profile web --port 8080              serve on another port
-  ah --profile web --host 10.0.0.7          bind one local interface address
-  ah --profile web --public-url https://app.example/ui/ --trusted-host app.example
+  squid --profile web                          serve on the composed host and port
+  squid --profile web --no-open                serve without opening a browser
+  squid --profile web --port 8080              serve on another port
+  squid --profile web --host 10.0.0.7          bind one local interface address
+  squid --profile web --public-url https://app.example/ui/ --trusted-host app.example
                                              advertise a prefix-stripping HTTPS proxy entry and admit its authority
-  ah --profile web --tls-cert ./server-chain.pem --tls-key ./server-key.pem
+  squid --profile web --tls-cert ./server-chain.pem --tls-key ./server-key.pem
                                              serve HTTPS with an existing certificate and key
 `)
 }

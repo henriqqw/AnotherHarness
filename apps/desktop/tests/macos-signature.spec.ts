@@ -13,13 +13,13 @@ import {
 } from '../scripts/verify-macos-signature.mjs'
 
 const RELEASE_ENVIRONMENT = {
-  AH_DESKTOP_APP_ID: 'com.example.desktop',
-  AH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://policy.example.com',
-  AH_DESKTOP_MANDATORY_UPDATE_CONFIG: JSON.stringify({ allowedAuthOrigins: ['https://login.example.com'] }),
-  AH_DESKTOP_TARGET_PLATFORM: 'darwin',
-  AH_DESKTOP_TARGET_ARCH: 'arm64',
-  AH_DESKTOP_MACOS_SIGNING_IDENTITY: 'Example Company (TEAMID1234)',
-  AH_DESKTOP_MACOS_TEAM_ID: 'TEAMID1234',
+  SQUID_DESKTOP_APP_ID: 'com.example.desktop',
+  SQUID_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://policy.example.com',
+  SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG: JSON.stringify({ allowedAuthOrigins: ['https://login.example.com'] }),
+  SQUID_DESKTOP_TARGET_PLATFORM: 'darwin',
+  SQUID_DESKTOP_TARGET_ARCH: 'arm64',
+  SQUID_DESKTOP_MACOS_SIGNING_IDENTITY: 'Example Company (TEAMID1234)',
+  SQUID_DESKTOP_MACOS_TEAM_ID: 'TEAMID1234',
   APPLE_API_KEY: '/private/credentials/AuthKey_TEST123456.p8',
   APPLE_API_KEY_ID: 'TEST123456',
   APPLE_API_ISSUER: '11111111-2222-3333-4444-555555555555',
@@ -42,7 +42,7 @@ describe('desktop macOS release signature', () => {
   it('loads release identifiers from the environment and requires code signing', async () => {
     const { createElectronBuilderConfig } = await import('../electron-builder.config.mjs')
     const config = createElectronBuilderConfig(RELEASE_ENVIRONMENT, 'darwin', 'arm64')
-    expect(config.protocols).toEqual([{ name: 'AnotherHarness', schemes: ['ah'] }])
+    expect(config.protocols).toEqual([{ name: 'SQUID', schemes: ['squid'] }])
     expect(portablePath(config.directories.output)).toContain('/.desktop-build/targets/mac-arm64/artifacts')
     expect(config.mac.extendInfo.NSMicrophoneUsageDescription).toContain('microphone')
     expect(config.mac.entitlementsInherit).toBe(config.mac.entitlements)
@@ -54,25 +54,25 @@ describe('desktop macOS release signature', () => {
     expect(config.extraResources).toHaveLength(2)
     expect(config.extraResources[0]?.to).toBe('runtime')
     expect(portablePath(config.extraResources[0]?.from ?? '')).toContain('/.desktop-build/targets/mac-arm64/runtime')
-    const [ahFiles, ahNodeModules] = config.files.slice(-2)
-    if (!ahFiles || !ahNodeModules || typeof ahFiles === 'string' || typeof ahNodeModules === 'string') {
-      throw new Error('desktop AH resources must use electron-builder file mappings')
+    const [squidFiles, squidNodeModules] = config.files.slice(-2)
+    if (!squidFiles || !squidNodeModules || typeof squidFiles === 'string' || typeof squidNodeModules === 'string') {
+      throw new Error('desktop SQUID resources must use electron-builder file mappings')
     }
-    expect(portablePath(ahFiles.from)).toContain('/.desktop-build/targets/mac-arm64/ah')
-    expect(ahFiles.to).toBe('ah')
-    expect(portablePath(ahNodeModules.from)).toContain('/.desktop-build/targets/mac-arm64/ah/node_modules')
-    expect(ahNodeModules.to).toBe('ah/node_modules')
+    expect(portablePath(squidFiles.from)).toContain('/.desktop-build/targets/mac-arm64/squid')
+    expect(squidFiles.to).toBe('squid')
+    expect(portablePath(squidNodeModules.from)).toContain('/.desktop-build/targets/mac-arm64/squid/node_modules')
+    expect(squidNodeModules.to).toBe('squid/node_modules')
     expect(config.asarUnpack).toEqual(expect.arrayContaining([
       '**/*.{node,dylib,dll,so,exe}',
       '**/@vscode/ripgrep-*/bin/rg',
     ]))
     expect(config).toMatchObject({
-      appId: RELEASE_ENVIRONMENT.AH_DESKTOP_APP_ID,
+      appId: RELEASE_ENVIRONMENT.SQUID_DESKTOP_APP_ID,
       mac: {
-        identity: RELEASE_ENVIRONMENT.AH_DESKTOP_MACOS_SIGNING_IDENTITY,
+        identity: RELEASE_ENVIRONMENT.SQUID_DESKTOP_MACOS_SIGNING_IDENTITY,
         forceCodeSigning: true,
         notarize: true,
-        signIgnore: ['/Contents/Resources/app\\.asar\\.unpacked/ah(?:/|$)', '/Contents/Resources/runtime/primary-runtime(?:/|$)', '\\.pak$'],
+        signIgnore: ['/Contents/Resources/app\\.asar\\.unpacked/squid(?:/|$)', '/Contents/Resources/runtime/primary-runtime(?:/|$)', '\\.pak$'],
       },
       dmg: {
         sign: true,
@@ -80,7 +80,7 @@ describe('desktop macOS release signature', () => {
       },
       publish: [{
         provider: 'generic',
-        url: 'https://desktop-updates.example.com/ah-desk/0123456789abcdef0123456789abcdef/feeds/mac-arm64/',
+        url: 'https://desktop-updates.example.com/squid-desk/0123456789abcdef0123456789abcdef/feeds/mac-arm64/',
         channel: 'nightly',
       }],
     })
@@ -105,21 +105,21 @@ describe('desktop macOS release signature', () => {
   it('validates Windows signing without requiring macOS identifiers for a Windows target', async () => {
     const { createElectronBuilderConfig } = await import('../electron-builder.config.mjs')
     expect(() => createElectronBuilderConfig({
-      AH_DESKTOP_APP_ID: RELEASE_ENVIRONMENT.AH_DESKTOP_APP_ID,
-      AH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://policy.example.com',
-      AH_DESKTOP_MANDATORY_UPDATE_CONFIG: JSON.stringify({ allowedAuthOrigins: ['https://login.example.com'] }),
-      AH_DESKTOP_TARGET_PLATFORM: 'win32',
-    }, 'win32')).toThrow(/AH_DESKTOP_WINDOWS_CER_FILE/u)
+      SQUID_DESKTOP_APP_ID: RELEASE_ENVIRONMENT.SQUID_DESKTOP_APP_ID,
+      SQUID_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://policy.example.com',
+      SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG: JSON.stringify({ allowedAuthOrigins: ['https://login.example.com'] }),
+      SQUID_DESKTOP_TARGET_PLATFORM: 'win32',
+    }, 'win32')).toThrow(/SQUID_DESKTOP_WINDOWS_CER_FILE/u)
   })
 
   it('isolates unsigned Windows artifacts and omits updater metadata without release credentials', async () => {
     const { createElectronBuilderConfig } = await import('../electron-builder.config.mjs')
     const config = createElectronBuilderConfig({
-      AH_DESKTOP_APP_ID: RELEASE_ENVIRONMENT.AH_DESKTOP_APP_ID,
-      AH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://policy.example.com',
-      AH_DESKTOP_MANDATORY_UPDATE_CONFIG: JSON.stringify({ allowedAuthOrigins: ['https://login.example.com'] }),
-      AH_DESKTOP_TARGET_PLATFORM: 'win32',
-      AH_DESKTOP_UNSIGNED: '1',
+      SQUID_DESKTOP_APP_ID: RELEASE_ENVIRONMENT.SQUID_DESKTOP_APP_ID,
+      SQUID_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://policy.example.com',
+      SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG: JSON.stringify({ allowedAuthOrigins: ['https://login.example.com'] }),
+      SQUID_DESKTOP_TARGET_PLATFORM: 'win32',
+      SQUID_DESKTOP_UNSIGNED: '1',
     }, 'win32', 'x64')
     expect(portablePath(config.directories.output)).toContain('/targets/win-x64/unsigned-artifacts')
     expect(portablePath(config.nsis.include)).toMatch(/\/scripts\/installer\.nsh$/u)
@@ -132,29 +132,29 @@ describe('desktop macOS release signature', () => {
   it.each(['arm64', 'x64'])('builds local macOS %s DMGs without release credentials or update metadata', async (arch) => {
     const { createElectronBuilderConfig } = await import('../scripts/electron-builder-config.mjs')
     const config = createElectronBuilderConfig({
-      AH_DESKTOP_APP_ID: RELEASE_ENVIRONMENT.AH_DESKTOP_APP_ID,
-      AH_DESKTOP_UNSIGNED: '1',
+      SQUID_DESKTOP_APP_ID: RELEASE_ENVIRONMENT.SQUID_DESKTOP_APP_ID,
+      SQUID_DESKTOP_UNSIGNED: '1',
     }, 'darwin', arch)
     expect(portablePath(config.directories.output)).toContain(`/targets/mac-${arch}/unsigned-artifacts`)
-    expect(config.artifactName).toBe('another-harness-${version}-${os}-${arch}-unsigned.${ext}')
+    expect(config.artifactName).toBe('squidharness-${version}-${os}-${arch}-unsigned.${ext}')
     expect(config.mac).toMatchObject({ identity: '-', forceCodeSigning: false, notarize: false, target: ['dmg'] })
     expect(config.dmg).toMatchObject({ sign: false, writeUpdateInfo: false })
     expect(config.publish).toBeNull()
-    expect(config.extraMetadata).not.toHaveProperty('ahMandatoryUpdatePolicy')
+    expect(config.extraMetadata).not.toHaveProperty('squidMandatoryUpdatePolicy')
     await expect(config.afterSign({ electronPlatformName: 'darwin' } as Parameters<typeof config.afterSign>[0])).resolves.toBeUndefined()
     expect(config.artifactBuildCompleted({ file: '/tmp/local-unsigned.dmg' })).toBeUndefined()
   })
 
   it('omits mandatory-update policy from local macOS builds even when release settings are supplied', async () => {
     const { createElectronBuilderConfig } = await import('../scripts/electron-builder-config.mjs')
-    const config = createElectronBuilderConfig({ ...RELEASE_ENVIRONMENT, AH_DESKTOP_UNSIGNED: '1' }, 'darwin', 'arm64')
-    expect(config.extraMetadata).not.toHaveProperty('ahMandatoryUpdatePolicy')
+    const config = createElectronBuilderConfig({ ...RELEASE_ENVIRONMENT, SQUID_DESKTOP_UNSIGNED: '1' }, 'darwin', 'arm64')
+    expect(config.extraMetadata).not.toHaveProperty('squidMandatoryUpdatePolicy')
     expect(config.publish).toBeNull()
   })
 
   it('rejects malformed signing modes', async () => {
     const { createElectronBuilderConfig } = await import('../electron-builder.config.mjs')
-    expect(() => createElectronBuilderConfig({ ...RELEASE_ENVIRONMENT, AH_DESKTOP_UNSIGNED: 'yes' }))
+    expect(() => createElectronBuilderConfig({ ...RELEASE_ENVIRONMENT, SQUID_DESKTOP_UNSIGNED: 'yes' }))
       .toThrow(/must be 0 or 1/u)
   })
 
@@ -206,16 +206,16 @@ describe('desktop macOS release signature', () => {
   })
 
   it('rejects missing and malformed release identifiers', () => {
-    expect(() => resolveDesktopAppId({})).toThrow(/AH_DESKTOP_APP_ID/u)
-    expect(() => resolveDesktopAppId({ AH_DESKTOP_APP_ID: 'not-a-bundle-id' })).toThrow(/reverse-DNS/u)
-    expect(() => resolveMacOSSigningEnvironment({})).toThrow(/AH_DESKTOP_MACOS_SIGNING_IDENTITY/u)
+    expect(() => resolveDesktopAppId({})).toThrow(/SQUID_DESKTOP_APP_ID/u)
+    expect(() => resolveDesktopAppId({ SQUID_DESKTOP_APP_ID: 'not-a-bundle-id' })).toThrow(/reverse-DNS/u)
+    expect(() => resolveMacOSSigningEnvironment({})).toThrow(/SQUID_DESKTOP_MACOS_SIGNING_IDENTITY/u)
     expect(() => resolveMacOSSigningEnvironment({
-      AH_DESKTOP_MACOS_SIGNING_IDENTITY: 'Developer ID Application: Example Company (TEAMID1234)',
-      AH_DESKTOP_MACOS_TEAM_ID: 'TEAMID1234',
+      SQUID_DESKTOP_MACOS_SIGNING_IDENTITY: 'Developer ID Application: Example Company (TEAMID1234)',
+      SQUID_DESKTOP_MACOS_TEAM_ID: 'TEAMID1234',
     })).toThrow(/must omit/u)
     expect(() => resolveMacOSSigningEnvironment({
-      AH_DESKTOP_MACOS_SIGNING_IDENTITY: 'Example Company (TEAMID1234)',
-      AH_DESKTOP_MACOS_TEAM_ID: 'short',
+      SQUID_DESKTOP_MACOS_SIGNING_IDENTITY: 'Example Company (TEAMID1234)',
+      SQUID_DESKTOP_MACOS_TEAM_ID: 'short',
     })).toThrow(/10 uppercase/u)
   })
 
@@ -226,8 +226,8 @@ describe('desktop macOS release signature', () => {
       appleApiIssuer: RELEASE_ENVIRONMENT.APPLE_API_ISSUER,
     })
     expect(resolveMacOSNotarizationEnvironment({
-      APPLE_KEYCHAIN_PROFILE: 'ah-notary',
-    })).toEqual({ keychainProfile: 'ah-notary' })
+      APPLE_KEYCHAIN_PROFILE: 'squid-notary',
+    })).toEqual({ keychainProfile: 'squid-notary' })
     expect(() => resolveMacOSNotarizationEnvironment({})).toThrow(/macOS packaging requires/u)
     expect(() => resolveMacOSNotarizationEnvironment({ APPLE_API_KEY: '/tmp/key.p8' })).toThrow(/APPLE_API_KEY_ID/u)
   })

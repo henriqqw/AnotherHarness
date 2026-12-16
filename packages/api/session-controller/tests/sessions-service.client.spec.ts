@@ -1,14 +1,14 @@
 /** Client catalog projection, explicitly retained scopes, streams, and Host operations. */
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, vi } from 'vitest'
-import type { SessionId } from '@anotherharness/ah-api-remotes/client'
+import type { SessionId } from '@squidharness/squid-api-remotes/client'
 import type { SessionReference } from '../src/client/contract/sessions.ts'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import { LlmAttemptId } from '@anotherharness/ah-llm'
-import { RemoteStreamCarrierError } from '@anotherharness/ah-api-gateway/client'
-import { SESSION_FORMAT_VERSION, SessionSeq } from '@anotherharness/ah-session/types'
-import { ok, streamHandle, type RemoteMock } from '@anotherharness/ah-remote-mock'
-import { createClientTest, webApp } from '@anotherharness/ah-client-test-runtime/src/assembly/index.ts'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import { LlmAttemptId } from '@squidharness/squid-llm'
+import { RemoteStreamCarrierError } from '@squidharness/squid-api-gateway/client'
+import { SESSION_FORMAT_VERSION, SessionSeq } from '@squidharness/squid-session/types'
+import { ok, streamHandle, type RemoteMock } from '@squidharness/squid-remote-mock'
+import { createClientTest, webApp } from '@squidharness/squid-client-test-runtime/src/assembly/index.ts'
 import { ClientSessions, SessionCreateError, SessionForkError } from '../src/client/sessions/service.ts'
 import { scopeOf } from '../src/client/scope.ts'
 import type {
@@ -18,7 +18,7 @@ import { FOLLOW, err, followScript, sessionWorld } from './remote/session.client
 
 const sid = (s: string): SessionId => s as SessionId
 /** ClientSessions uses the Gateway client for stream supervision and the native Remote mocks for responses. */
-const API_ROSTER = webApp.closure(['@anotherharness/ah-api-gateway'])
+const API_ROSTER = webApp.closure(['@squidharness/squid-api-gateway'])
 /** The first client boot pays the cold module transform of the api cone. */
 const COLD_BOOT_TIMEOUT_MS = 60_000
 

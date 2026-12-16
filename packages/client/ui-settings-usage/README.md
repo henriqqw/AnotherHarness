@@ -1,9 +1,9 @@
 ---
-description: "The Usage section of the ah web client's Settings: local token totals, a daily heatmap, streaks, and per-model efficiency from the Host usage Remote."
+description: "The Usage section of the squid web client's Settings: local token totals, a daily heatmap, streaks, and per-model efficiency from the Host usage Remote."
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-settings-usage
+# @squidharness/squid-client-ui-settings-usage
 
 English | [中文](README.zh.md)
 

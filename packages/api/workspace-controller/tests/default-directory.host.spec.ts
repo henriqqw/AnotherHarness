@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { NativeCommandRunner } from '@anotherharness/ah-native-command'
+import type { NativeCommandRunner } from '@squidharness/squid-native-command'
 import { defaultWorkspaceDirectory, validateDocumentsDirectory } from '../src/default-directory.ts'
 
 describe('system Documents directory', () => {
   it.each([
-    ['darwin', '/Users/a/文档/\n', '/Users/a/文档/another-harness/default-workspace', 'osascript'],
-    ['win32', 'D:\\Redirected Documents\r\n', 'D:\\Redirected Documents\\another-harness\\default-workspace', 'powershell.exe'],
-    ['linux', '/home/a/My Documents\n', '/home/a/My Documents/another-harness/default-workspace', 'xdg-user-dir'],
+    ['darwin', '/Users/a/文档/\n', '/Users/a/文档/squidharness/default-workspace', 'osascript'],
+    ['win32', 'D:\\Redirected Documents\r\n', 'D:\\Redirected Documents\\squidharness\\default-workspace', 'powershell.exe'],
+    ['linux', '/home/a/My Documents\n', '/home/a/My Documents/squidharness/default-workspace', 'xdg-user-dir'],
   ] as const)('uses the %s account directory and preserves spaces and Unicode', async (platform, stdout, path, command) => {
     const run = vi.fn<NativeCommandRunner>(async () => ({ stdout, stderr: '' }))
     const signal = new AbortController().signal
@@ -17,7 +17,7 @@ describe('system Documents directory', () => {
   it('uses the configured directory without a system lookup', async () => {
     const run = vi.fn<NativeCommandRunner>()
     await expect(defaultWorkspaceDirectory('/documents', new AbortController().signal, { platform: 'linux', run }))
-      .resolves.toBe('/documents/another-harness/default-workspace')
+      .resolves.toBe('/documents/squidharness/default-workspace')
     expect(run).not.toHaveBeenCalled()
   })
 

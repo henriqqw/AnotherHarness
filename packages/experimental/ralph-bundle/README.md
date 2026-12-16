@@ -3,7 +3,7 @@ description: "Run explicitly requested repeated work with fresh agents."
 kind: "package-bundle"
 ---
 
-# @anotherharness/ah-experimental-ralph-bundle
+# @squidharness/squid-experimental-ralph-bundle
 
 English | [中文](README.zh.md)
 

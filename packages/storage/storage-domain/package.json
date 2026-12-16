@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-storage-domain",
-  "description": "Domain data form (ctx.storage.domain): schema-validated, event-emitting KV domains over storage backends for the AnotherHarness",
+  "name": "@squidharness/squid-storage-domain",
+  "description": "Domain data form (ctx.storage.domain): schema-validated, event-emitting KV domains over storage backends for the SQUID",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -27,15 +27,15 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-storage": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-storage": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/schemastery": "workspace:~",
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@anotherharness/ah-storage": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-storage": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

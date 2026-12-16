@@ -1,7 +1,7 @@
 /**
  * Default Agent driver over queued turns and step-boundary input. Every request
  * is derived from the session log.
- * @module ah-agent-loop/agent
+ * @module squid-agent-loop/agent
  */
 
 import type {
@@ -14,25 +14,25 @@ import type {
   InboxTarget,
   PreStepDecision,
   RequestErrorAction,
-} from '@anotherharness/ah-agent'
-import { agentEvents, assembleContextFor } from '@anotherharness/ah-agent'
-import type { GenerateOptions, LlmCallConfig, Message, PreparedLlmCall } from '@anotherharness/ah-llm'
+} from '@squidharness/squid-agent'
+import { agentEvents, assembleContextFor } from '@squidharness/squid-agent'
+import type { GenerateOptions, LlmCallConfig, Message, PreparedLlmCall } from '@squidharness/squid-llm'
 import {
   LlmError,
   createAssistantMessage,
   createDeveloperMessage,
   errorChain,
   markAgentLoopRequest,
-} from '@anotherharness/ah-llm'
-import { assertNever, deepFreeze } from '@anotherharness/ah-util-values'
-import type { Scope } from '@anotherharness/ah-scope'
-import { createScope } from '@anotherharness/ah-scope'
-import type { EpochHeader, RequestContext, Session, SessionId, SessionSeq, TurnEndReason, UserMessage } from '@anotherharness/ah-session'
-import { canonicalHeader, headerEquals, ToolCallRecovery } from '@anotherharness/ah-session'
-import { joinContextSections, renderContextSections, renderPrompt } from '@anotherharness/ah-system-prompt'
-import type { PromptAssembly } from '@anotherharness/ah-system-prompt'
-import type {} from '@anotherharness/ah-session-projection'
-import type { Context } from '@anotherharness/cordis'
+} from '@squidharness/squid-llm'
+import { assertNever, deepFreeze } from '@squidharness/squid-util-values'
+import type { Scope } from '@squidharness/squid-scope'
+import { createScope } from '@squidharness/squid-scope'
+import type { EpochHeader, RequestContext, Session, SessionId, SessionSeq, TurnEndReason, UserMessage } from '@squidharness/squid-session'
+import { canonicalHeader, headerEquals, ToolCallRecovery } from '@squidharness/squid-session'
+import { joinContextSections, renderContextSections, renderPrompt } from '@squidharness/squid-system-prompt'
+import type { PromptAssembly } from '@squidharness/squid-system-prompt'
+import type {} from '@squidharness/squid-session-projection'
+import type { Context } from '@squidharness/cordis'
 import { ReactLoopInbox } from './inbox.ts'
 import { RuntimeContextProjection } from './runtime-context.ts'
 import { AssistantStreamAttempt } from './assistant-stream.ts'

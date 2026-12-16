@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-sdk-jsonrpc-server",
-  "description": "Stdio JSON-RPC server plugin for out-of-process AnotherHarness SDK clients",
+  "name": "@squidharness/squid-sdk-jsonrpc-server",
+  "description": "Stdio JSON-RPC server plugin for out-of-process SQUID SDK clients",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -27,36 +27,36 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-attachment": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-llm-deepseek-api-key": "workspace:*",
-    "@anotherharness/ah-scope": "workspace:*",
-    "@anotherharness/ah-sdk-protocol": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-subagent": "workspace:*",
-    "@anotherharness/ah-working-directory": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-attachment": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-llm-deepseek-api-key": "workspace:*",
+    "@squidharness/squid-scope": "workspace:*",
+    "@squidharness/squid-sdk-protocol": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-subagent": "workspace:*",
+    "@squidharness/squid-working-directory": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-agent-loop": "workspace:*",
-    "@anotherharness/ah-agent-loop-testkit": "workspace:*",
-    "@anotherharness/ah-attachment": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-llm-deepseek-api-key": "workspace:*",
-    "@anotherharness/ah-scope": "workspace:*",
-    "@anotherharness/ah-sdk-protocol": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-persistence-jsonl": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-subagent": "workspace:*",
-    "@anotherharness/ah-working-directory": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-agent-loop": "workspace:*",
+    "@squidharness/squid-agent-loop-testkit": "workspace:*",
+    "@squidharness/squid-attachment": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-llm-deepseek-api-key": "workspace:*",
+    "@squidharness/squid-scope": "workspace:*",
+    "@squidharness/squid-sdk-protocol": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-persistence-jsonl": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-subagent": "workspace:*",
+    "@squidharness/squid-working-directory": "workspace:*"
   }
 }

@@ -9,11 +9,11 @@
  * is what makes a reload safe. The seats' components have their own specs.
  */
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { Shortcuts, ShortcutCommand } from '@anotherharness/ah-client-shortcuts/client'
+import { Context } from '@squidharness/cordis'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { Shortcuts, ShortcutCommand } from '@squidharness/squid-client-shortcuts/client'
 import { apply, inject } from '../src/client/index.ts'
 import type { GuideInjected, SidebarRightInjected } from '../src/client/index.ts'
 import { apply as hostApply } from '../src/index.ts'
@@ -176,7 +176,7 @@ describe('ui-sidebar-right apply', () => {
     expect(injected.hooks.tabTypes.getSnapshot().find(type => type.kind === 'guide')?.id).toBe(GUIDE_ID)
     const seen = vi.fn()
     const unsubscribe = injected.hooks.tabTypes.subscribe(seen)
-    ctx.sidebarRightTabs.register({ id: 'spec/text', kind: 'text', patterns: ['ah-resource://file/**'], title: () => 'text' })
+    ctx.sidebarRightTabs.register({ id: 'spec/text', kind: 'text', patterns: ['squid-resource://file/**'], title: () => 'text' })
     expect(seen).toHaveBeenCalledOnce()
     unsubscribe()
     // The runtime mints each Session's store from the handle the registration
@@ -227,7 +227,7 @@ describe('ui-sidebar-right apply', () => {
     instance.actions.open(SESSION)
     // The first expansion seeds the guide; a second tab beside it makes it closable.
     instance.actions.setExpanded(SESSION, true)
-    instance.actions.openContent(SESSION, { kind: 'text', contentId: 'ah-resource://file/session/s/a.txt', title: 'a' }, () => {})
+    instance.actions.openContent(SESSION, { kind: 'text', contentId: 'squid-resource://file/session/s/a.txt', title: 'a' }, () => {})
     const guide = Object.values(instance.getSnapshot().bySession[SESSION]?.layout.tabs ?? {}).find(tab => tab.kind === 'guide')
     if (guide === undefined) throw new Error('expected the seeded guide')
     // Held and pinned from the store's own commit: no seat synced anything.

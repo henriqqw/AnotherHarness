@@ -1,10 +1,10 @@
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type {
   ConversationLocation, ConversationNodeContext, ConversationNodeDefinition, TurnLocation,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type {} from '@anotherharness/ah-llm-retry/types'
-import type { StreamChunk } from '@anotherharness/ah-llm'
-import type {} from '@anotherharness/ah-tools/types'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type {} from '@squidharness/squid-llm-retry/types'
+import type { StreamChunk } from '@squidharness/squid-llm'
+import type {} from '@squidharness/squid-tools/types'
 import { hasAssistantReplyContent } from '../contract/assistant-content.ts'
 import type { AssistantChatData, ChatNode, FinalAssistantChatData } from '../contract/chat-nodes.ts'
 import {
@@ -20,7 +20,7 @@ declare module '../contract/chat-nodes.ts' {
   }
 }
 
-declare module '@anotherharness/ah-client-ui-conversation/client' {
+declare module '@squidharness/squid-client-ui-conversation/client' {
   interface ConversationTurnDataMap {
     /** Process range and finalized answer boundary for this Turn. */
     'turn-process': TurnProcessSpec

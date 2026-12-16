@@ -42,8 +42,8 @@
   en: 6d865d0eb0c5e003
   zh: 1eb0fb7acfb30975
 /agent-note-client-derived-presentation-from-raw-session-tool-events/remote-and-durable-data-contracts/sessionevententry:
-  en: d2f3ff86279ff59e
-  zh: 989e0dd8b543e5b9
+  en: 14020cd3b4fb8eda
+  zh: d15b2769fb223802
 /agent-note-client-derived-presentation-from-raw-session-tool-events/remote-and-durable-data-contracts/durable-log:
   en: 6a0aa4dac1cf48d7
   zh: 23753410e5056612
@@ -147,11 +147,11 @@
   en: 5c43e9a729a57a4f
   zh: aef26f6ef83f1fe1
 /agent-note-client-derived-presentation-from-raw-session-tool-events/verification-matrix/static-and-documentation:
-  en: 83a46510e3486a1b
-  zh: 67232283348949e3
+  en: 415c0a80eae99fb7
+  zh: 9d4b4af1dff2d8eb
 /agent-note-client-derived-presentation-from-raw-session-tool-events/verification-commands:
-  en: 73b0c025c94dc799
-  zh: c0476b5ee63b2947
+  en: b8be217883e75bd3
+  zh: f9e9ebcd5457b218
 /agent-note-client-derived-presentation-from-raw-session-tool-events/shipped-invariants:
   en: 3377510eb7639807
   zh: 1d7cdf2a67cf9bde

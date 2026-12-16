@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { SessionFormatEventCollector } from '@anotherharness/ah-session-format'
+import { SessionFormatEventCollector } from '@squidharness/squid-session-format'
 import type {
   SessionFormatArtifact,
   SessionFormatArtifactDecoder,
@@ -8,7 +8,7 @@ import type {
   SessionFormatJsonValue,
   SessionFormatMigrationContext,
   SessionFormatRecovery,
-} from '@anotherharness/ah-session-format'
+} from '@squidharness/squid-session-format'
 import {
   releasedV0SessionFormatCodec,
   releasedV1SessionFormatCodec,

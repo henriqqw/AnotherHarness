@@ -1,21 +1,21 @@
 /**
  * Tool operation orchestration over session-query service capabilities.
  *
- * @module @anotherharness/ah-tool-session-query/operations
+ * @module @squidharness/squid-tool-session-query/operations
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { HarnessError } from '@anotherharness/ah-llm'
-import { SessionSeq } from '@anotherharness/ah-session'
-import type { SessionId } from '@anotherharness/ah-session'
+import type { Context } from '@squidharness/cordis'
+import { HarnessError } from '@squidharness/squid-llm'
+import { SessionSeq } from '@squidharness/squid-session'
+import type { SessionId } from '@squidharness/squid-session'
 import {
   SessionQueryError,
   type SessionEventSearchPage,
   type SessionEventSurface,
   type SessionRecord,
   type SessionSearchCursor,
-} from '@anotherharness/ah-session-query'
-import type { ToolRunContext } from '@anotherharness/ah-tools'
+} from '@squidharness/squid-session-query'
+import type { ToolRunContext } from '@squidharness/squid-tools'
 import { toolInput } from './input.ts'
 import { presentation } from './presentation.ts'
 import { serviceBoundary } from './service-boundary.ts'

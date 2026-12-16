@@ -4,16 +4,16 @@
  * the concrete class. Widening this interface is the
  * explicit act of widening what features may do to the sessions domain.
  */
-import type { Context } from '@anotherharness/cordis'
-import type { SubagentAddress } from '@anotherharness/ah-subagent/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { WorkspaceId } from '@anotherharness/ah-workspace/types'
-import type { RemoteResult } from '@anotherharness/ah-typert-protocol'
+import type { Context } from '@squidharness/cordis'
+import type { SubagentAddress } from '@squidharness/squid-subagent/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { WorkspaceId } from '@squidharness/squid-workspace/types'
+import type { RemoteResult } from '@squidharness/squid-typert-protocol'
 import type { AgentContext } from '../scope.ts'
 import type { SessionSearchResultItem } from '../sessions/manager.ts'
 import type { SessionBinding, SessionListState } from '../sessions/service.ts'
 import type { SessionFace } from './session.ts'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
 import type { SessionReferenceSource } from '../index.ts'
 
 export type { AgentContext } from '../scope.ts'

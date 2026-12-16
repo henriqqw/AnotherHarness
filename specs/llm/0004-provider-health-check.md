@@ -88,7 +88,7 @@ A user who pastes a key on the Models page learns whether it works only when a c
 
 ## Contracts
 
-### Package `@anotherharness/ah-llm-health`
+### Package `@squidharness/squid-llm-health`
 
 `packages/llm/llm-health` is a Host plugin (`name = 'llm-health'`, `inject = ['llm']`). It provides the service `providerHealth`, a `TypertRemoteService` with the namespace `providerHealth`, following `UsageService` (`packages/session/session-usage/src/index.ts:63-85`).
 
@@ -130,7 +130,7 @@ interface ProviderCheck {
 - **Abort.** It fails the call with `gateway/cancelled`. It aborts the request only when no other caller is waiting on it.
 - **`siteIcon`.** [Spec client/0004](../client/0004-settings-redesign.md) adds a third method, `siteIcon`, under the same explicit-only rules.
 
-### Request seam in `ah-llm`
+### Request seam in `squid-llm`
 
 ```ts ignore-check
 interface LlmHealthRequest {
@@ -147,7 +147,7 @@ interface LlmHealthRequest {
 
 - **`LlmAdapter.healthRequest(provider, signal)`** is a new base method on `LlmAdapter` (`packages/llm/llm/src/index.ts:209`). It resolves to `undefined` by default, which means `unverifiable`. An adapter that needs a credential and resolves none throws `LlmError` `MISSING_CREDENTIAL`.
 - **`LlmRuntime.healthRequest(provider, signal)`** delegates to the route's adapter. It throws `NO_ADAPTER` for an unregistered route. It is not a `@Remote`, because the headers carry the credential.
-- **Shared helpers.** `modelListingRequest({ baseURL, api, apiKey, headers })` and `readModelListing(response, url)` move from pi-ai discovery into `ah-llm`: the listing URL rules (`packages/llm/llm-pi-ai/src/discovery.ts:124-130`), the bounded read with its 4 MiB ceiling (`:137`), and the listing parser (`:188`). Discovery and health use the same code.
+- **Shared helpers.** `modelListingRequest({ baseURL, api, apiKey, headers })` and `readModelListing(response, url)` move from pi-ai discovery into `squid-llm`: the listing URL rules (`packages/llm/llm-pi-ai/src/discovery.ts:124-130`), the bounded read with its 4 MiB ceiling (`:137`), and the listing parser (`:188`). Discovery and health use the same code.
 - **`attributionHeaders()`** (`packages/llm/llm/src/attribution.ts:64`) is the only non-credential header added. No other identifying header is sent.
 
 ### Adapter implementations
@@ -225,9 +225,9 @@ The implementation adds an item to "What leaves the machine" in [docs/privacy.md
 ## Rollout
 
 - **P1 (Host).** It adds:
-  - the seam and the shared helpers in `ah-llm`;
+  - the seam and the shared helpers in `squid-llm`;
   - the pi-ai and DeepSeek builders;
-  - the `ah-llm-health` package, its README with the Model Experience section, and the web-app row;
+  - the `squid-llm-health` package, its README with the Model Experience section, and the web-app row;
   - the Remote aggregate entry;
   - the privacy line;
   - the generated catalogs.
@@ -237,7 +237,7 @@ The feature has no flag. It does nothing until the user clicks, and no upgrade-g
 
 ## Implementation plan
 
-1. Move `listingUrl`, `readBounded`, and `readListing` into `ah-llm` as shared helpers, with pi-ai discovery tests kept green.
+1. Move `listingUrl`, `readBounded`, and `readListing` into `squid-llm` as shared helpers, with pi-ai discovery tests kept green.
 2. Add `LlmHealthRequest`, `LlmAdapter.healthRequest`, and `LlmRuntime.healthRequest`, with contract tests for `NO_ADAPTER` and the default.
 3. Implement the pi-ai builder (protocol table, catalog base URL, templated URLs, OpenRouter key endpoint) and the DeepSeek builders.
 4. Scaffold `packages/llm/llm-health`: Config, limiter, in-flight sharing, timeout, classification, and Remote methods.

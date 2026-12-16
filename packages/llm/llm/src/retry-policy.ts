@@ -2,13 +2,13 @@
  * Provider-owned request-retry policy configuration and resolution.
  *
  * Adapters expose one resolved policy per registered provider route; the
- * optional ah-llm-retry plugin executes it on the agent's failed-step extension point.
+ * optional squid-llm-retry plugin executes it on the agent's failed-step extension point.
  *
- * @module @anotherharness/ah-llm/retry-policy
+ * @module @squidharness/squid-llm/retry-policy
  */
 
-import z from '@anotherharness/schemastery'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
+import z from '@squidharness/schemastery'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
 import { EMPTY_RESPONSE_CODE } from './error.ts'
 
 const DEFAULT_MAX_RETRIES = 5

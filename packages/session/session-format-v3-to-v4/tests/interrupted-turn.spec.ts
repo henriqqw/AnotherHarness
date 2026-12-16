@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { SessionFormatEventCollector, type SessionFormatEvent, type SessionFormatJsonObject } from '@anotherharness/ah-session-format'
-import { createSessionFormatCatalogWithChildren, sessionFormatCatalog } from '@anotherharness/ah-session-format-catalog'
-import { Session, SessionId, SessionLogOffset, type SessionEvent, type SessionHeader } from '@anotherharness/ah-session'
-import { imageOffloadProjection } from '@anotherharness/ah-compaction-image-offload/projection'
+import { SessionFormatEventCollector, type SessionFormatEvent, type SessionFormatJsonObject } from '@squidharness/squid-session-format'
+import { createSessionFormatCatalogWithChildren, sessionFormatCatalog } from '@squidharness/squid-session-format-catalog'
+import { Session, SessionId, SessionLogOffset, type SessionEvent, type SessionHeader } from '@squidharness/squid-session'
+import { imageOffloadProjection } from '@squidharness/squid-compaction-image-offload/projection'
 import { createSessionFormatV3ToV4 } from '../src/index.ts'
 import { remapV3References } from '../src/references.ts'
 

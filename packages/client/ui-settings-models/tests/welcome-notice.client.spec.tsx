@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
-import type { GlobalStandardProps } from '@anotherharness/ah-client-ui-slots'
+import type { GlobalStandardProps } from '@squidharness/squid-client-ui-slots'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { bindSnapshotSelector, RemoteError } from '@anotherharness/ah-client-test-runtime'
-import { Context } from '@anotherharness/cordis'
-import { SettingsSchemaService } from '@anotherharness/ah-client-ui-settings/src/client/schema.ts'
-import { SettingsDescribeMirror } from '@anotherharness/ah-client-ui-settings/src/client/settings-mirror.ts'
-import { ConfigFormController } from '@anotherharness/ah-client-ui-settings/src/client/config-form.ts'
+import { bindSnapshotSelector, RemoteError } from '@squidharness/squid-client-test-runtime'
+import { Context } from '@squidharness/cordis'
+import { SettingsSchemaService } from '@squidharness/squid-client-ui-settings/src/client/schema.ts'
+import { SettingsDescribeMirror } from '@squidharness/squid-client-ui-settings/src/client/settings-mirror.ts'
+import { ConfigFormController } from '@squidharness/squid-client-ui-settings/src/client/config-form.ts'
 
 // Every fixture carries the resource hook the resources plugin merges into GlobalStandardProps.
 const useResource = (() => ({ status: 'none' as const, value: undefined, failure: undefined, reload: () => {} })) as GlobalStandardProps['useResource']
@@ -107,7 +107,7 @@ describe('WelcomeNotice', () => {
   it('uses the exact owner copy in both GUI locales', () => {
     expect(WELCOME_NOTICE_COPY.en).toEqual({
       title: 'Preview Notice',
-      body: 'AnotherHarness 0.2 is still in preview, and many areas need continued improvement and refinement. We welcome feedback and suggestions from all developers and users. The new desktop app now targets a broad range of users, while developer-related advanced features can be enabled in the settings. AnotherHarness’s product features and plugin APIs are expected to continue rapid iteration and evolution, and will gradually stabilize over time.\n\nWe look forward to exploring the limits of intelligence together with users and developers around the world, building on open-source, reusable, and composable infrastructure. We welcome everyone to bring their ideas to life with AnotherHarness and participate in the community to enrich the plugin ecosystem.',
+      body: 'SQUID 0.2 is still in preview, and many areas need continued improvement and refinement. We welcome feedback and suggestions from all developers and users. The new desktop app now targets a broad range of users, while developer-related advanced features can be enabled in the settings. SQUID’s product features and plugin APIs are expected to continue rapid iteration and evolution, and will gradually stabilize over time.\n\nWe look forward to exploring the limits of intelligence together with users and developers around the world, building on open-source, reusable, and composable infrastructure. We welcome everyone to bring their ideas to life with SQUID and participate in the community to enrich the plugin ecosystem.',
       continueLabel: 'Continue',
     })
     expect(en.welcomeBody).toBe(WELCOME_NOTICE_COPY.en.body)

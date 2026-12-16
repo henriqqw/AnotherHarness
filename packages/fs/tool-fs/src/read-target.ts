@@ -1,12 +1,12 @@
 /**
  * Shared path resolution and regular-file validation for model-facing read tools.
- * @module @anotherharness/ah-tool-fs/src/read-target
+ * @module @squidharness/squid-tool-fs/src/read-target
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { FsError } from '@anotherharness/ah-fs'
-import type { FsInfo, FsTarget } from '@anotherharness/ah-fs'
-import type { ToolExecution } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import { FsError } from '@squidharness/squid-fs'
+import type { FsInfo, FsTarget } from '@squidharness/squid-fs'
+import type { ToolExecution } from '@squidharness/squid-tools'
 import { sessionResolveOptions } from './session-cwd.ts'
 
 /**

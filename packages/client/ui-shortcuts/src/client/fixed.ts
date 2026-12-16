@@ -1,6 +1,6 @@
 /** Menu reservations contributed by the product's shortcut reference integration. */
-import type { ShortcutFixedCommand, ShortcutCommandId } from '@anotherharness/ah-client-shortcuts/client'
-import type { PropsLocale } from '@anotherharness/ah-client-ui-slots'
+import type { ShortcutFixedCommand, ShortcutCommandId } from '@squidharness/squid-client-shortcuts/client'
+import type { PropsLocale } from '@squidharness/squid-client-ui-slots'
 
 /**
  * Describe shared menu actions for display and conflict checking.

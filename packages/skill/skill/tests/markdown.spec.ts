@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isSkillName, parseSkillMarkdown } from '@anotherharness/ah-skill'
+import { isSkillName, parseSkillMarkdown } from '@squidharness/squid-skill'
 
 function skill(frontmatter: string, body = 'Body text.\n'): string {
   return `---\n${frontmatter}\n---\n${body}`

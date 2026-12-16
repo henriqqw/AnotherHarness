@@ -1,10 +1,10 @@
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type {
   ConversationMatch, ConversationNodeContext, ConversationNodeDefinition, TurnLocation,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type {} from '@anotherharness/ah-llm-retry/types'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
-import { deriveTurnTokenUsage } from '@anotherharness/ah-token-meter/client'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type {} from '@squidharness/squid-llm-retry/types'
+import type { SessionEvent } from '@squidharness/squid-session/types'
+import { deriveTurnTokenUsage } from '@squidharness/squid-token-meter/client'
 import type {
   AssistantChatData, FinalAssistantChatData, TurnTailChatData,
 } from '../contract/chat-nodes.ts'
@@ -17,7 +17,7 @@ declare module '../contract/chat-nodes.ts' {
   }
 }
 
-declare module '@anotherharness/ah-client-ui-conversation/client' {
+declare module '@squidharness/squid-client-ui-conversation/client' {
   interface ConversationTurnDataMap {
     /** Closing Assistant and footer facts derived for this completed Turn. */
     'turn-tail': TurnTailChatData

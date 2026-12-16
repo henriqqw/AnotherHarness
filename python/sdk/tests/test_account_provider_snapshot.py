@@ -6,23 +6,23 @@ from pathlib import Path
 
 import pytest
 
-from another_harness import AnotherHarness
+from squidharness import SQUID
 
 ROOT = Path(__file__).resolve().parents[3]
 CLI = ROOT / 'apps' / 'cli' / 'lib' / 'bin.js'
 
 
-@pytest.mark.skipif(not CLI.exists(), reason='requires the built ah profile runtime')
+@pytest.mark.skipif(not CLI.exists(), reason='requires the built squid profile runtime')
 def test_account_provider_signout_snapshot(tmp_path: Path) -> None:
-    with AnotherHarness(
-        ah_bin=str(CLI),
-        ah_home=str(tmp_path / 'home'),
+    with SQUID(
+        squid_bin=str(CLI),
+        squid_home=str(tmp_path / 'home'),
         cwd=str(tmp_path),
         profile='sdk',
         patches=(str(ROOT / 'snapshots' / 'sdk' / 'account-provider-signout' / 'cordis.yml'),),
         provider='deepseek-account',
         model='deepseek-v4-flash',
-        env={'AH_TELEMETRY_DISABLED': '1', 'AH_SNAPSHOT': 'replay'},
+        env={'SQUID_TELEMETRY_DISABLED': '1', 'SQUID_SNAPSHOT': 'replay'},
     ) as harness:
         result = harness.run('Reply with exactly: SDK snapshot')
     ending = next(event for event in reversed(result.events) if event['type'] == 'turn/end')

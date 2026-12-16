@@ -3,11 +3,11 @@
  */
 
 import { z } from 'zod'
-import { lastAssistantStreamChunk, type TokenUsage } from '@anotherharness/ah-llm'
-import type {} from '@anotherharness/ah-llm-retry/types'
-import { SessionSeq } from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import type { ProjectionDefinition } from '@anotherharness/ah-session-projection'
+import { lastAssistantStreamChunk, type TokenUsage } from '@squidharness/squid-llm'
+import type {} from '@squidharness/squid-llm-retry/types'
+import { SessionSeq } from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
+import type { ProjectionDefinition } from '@squidharness/squid-session-projection'
 import type { ContextPressureProjection, TokenUsageProjection } from './projection.ts'
 import { foldSurfaceProjection } from './surface-projection.ts'
 
@@ -85,7 +85,7 @@ function usageOf(event: SessionEvent): TokenUsage | undefined {
   return lastAssistantStreamChunk(event.data.stream, 'usage')?.usage
 }
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     tokenUsage: TokenUsageState
     contextPressure: ContextPressureState

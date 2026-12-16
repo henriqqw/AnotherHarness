@@ -14,7 +14,7 @@ The Web UI shows workspace files read-only: the workspace-files service exposes 
 
 ## Goals
 
-- A VS Code-style code editor built on CodeMirror 6, with AnotherHarness's own look: VS Code key bindings, multiple cursors, search and replace, folding, minimap, autocomplete, and a status bar.
+- A VS Code-style code editor built on CodeMirror 6, with SQUID's own look: VS Code key bindings, multiple cursors, search and replace, folding, minimap, autocomplete, and a status bar.
 - Edit in the file preview tab or in a full-screen editor with tabs, and save to disk like VS Code (Ctrl/Cmd+S, unsaved-changes markers, close confirmation).
 - Version-guarded saves with conflict handling in both directions between the user and the agent.
 - Create, rename, and delete files and folders from the Files tree.
@@ -71,13 +71,13 @@ The Web UI shows workspace files read-only: the workspace-files service exposes 
 
 ## Design
 
-- **`ui-code-editor` (new client package)** — owns the CodeMirror 6 composition behind a `FileEditor` interface (`mount`, `setText`, `getText`, `onChange`, `setReadOnly`, `focus`, `reveal(line, column)`, `dispose`), loaded lazily in its own chunk. It composes the CodeMirror `basicSetup` set, the VS Code key map, `@codemirror/search`, `@codemirror/autocomplete`, the language packages (and `@codemirror/legacy-modes` for shell, Dockerfile, TOML), indentation markers, and the MIT-licensed `@replit/codemirror-minimap`. Colors come from the client theme tokens, so light and dark themes match the rest of AnotherHarness. Hover, definition, and references are CodeMirror extensions that call the `navigate` Remote method.
+- **`ui-code-editor` (new client package)** — owns the CodeMirror 6 composition behind a `FileEditor` interface (`mount`, `setText`, `getText`, `onChange`, `setReadOnly`, `focus`, `reveal(line, column)`, `dispose`), loaded lazily in its own chunk. It composes the CodeMirror `basicSetup` set, the VS Code key map, `@codemirror/search`, `@codemirror/autocomplete`, the language packages (and `@codemirror/legacy-modes` for shell, Dockerfile, TOML), indentation markers, and the MIT-licensed `@replit/codemirror-minimap`. Colors come from the client theme tokens, so light and dark themes match the rest of SQUID. Hover, definition, and references are CodeMirror extensions that call the `navigate` Remote method.
 - **Editor area** — the right sidebar's own tabs, splits, and fullscreen mode, with one tab per open file; a second tab system would duplicate them. Closing a dirty tab is vetoed through `ctx.sidebarRight.registerCloseGuard` and answered by a dialog in `shell.overlay`. Renames and deletes reach open tabs through the client event `workspace-file/moved` from the Files tree.
 - **Draft model** — per open file `{ path, baseVersion, draft, dirty, conflict?, viewState }`, React-free and testable. The change feed drives conflicts: a different version while dirty sets `conflict`; while clean it reloads. Compare reuses the `DiffBlock` primitive in a side-by-side layout.
 - **Host (`api/workspace-files`)** — new Remote methods reuse the existing file location checks, add containment through the same `confine` used by `list`, and call the filesystem seam with version guards. `FS_STALE_VERSION` maps to `workspace-file/conflict`. The README drops "no mutations" and documents the methods (EN/ZH).
 - **Agent awareness** — the fs observation policy already records versions per agent; any user mutation changes the version, so the agent's next write refuses with `FS_STALE_VERSION` and re-reads.
 - **Files tree (`ui-sidebar-files`)** — context menu and toolbar actions call the new methods; deletion uses the shared confirmation dialog.
-- **Alternatives considered** — Monaco (VS Code parity but several megabytes, weak on mobile, hard to restyle); embedding openvscode-server (full VS Code, but a separate product inside AnotherHarness that writes to disk outside the version check); a `<textarea>` with a Shiki overlay (no real undo, find, or multi-cursor).
+- **Alternatives considered** — Monaco (VS Code parity but several megabytes, weak on mobile, hard to restyle); embedding openvscode-server (full VS Code, but a separate product inside SQUID that writes to disk outside the version check); a `<textarea>` with a Shiki overlay (no real undo, find, or multi-cursor).
 
 ## Risks and mitigations
 

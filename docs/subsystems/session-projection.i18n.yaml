@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/session-projection.md
 /session-projections:
-  en: 761f0c78eb10c778
-  zh: 524eb0cd08943b30
+  en: 3d9747df08b69490
+  zh: 33a667dfd3c1f30b
 /session-projections/the-unit:
   en: fad897af8b8839ff
   zh: 3c68c5256973bc39

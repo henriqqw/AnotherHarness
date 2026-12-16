@@ -8,14 +8,14 @@
  */
 
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@anotherharness/ah-client-locale/client'
+import type {} from '@squidharness/squid-client-locale/client'
 // Type-only: the settings shell's SlotMap merge (the 'settings.section'
 // entry). Cross-plugin collaboration goes through slots, never a value import
 // (client bundle purity gate).
-import type {} from '@anotherharness/ah-client-ui-settings/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import { resolveSlotLabel } from '@anotherharness/ah-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-settings/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import { resolveSlotLabel } from '@squidharness/squid-client-ui-slots'
 import { PluginsSettingsSection } from './PluginsSettingsSection.tsx'
 import type { PluginsSettingsSectionInjected, PluginsSettingsTabEntry } from './PluginsSettingsSection.tsx'
 import { en, zh } from './locales.ts'

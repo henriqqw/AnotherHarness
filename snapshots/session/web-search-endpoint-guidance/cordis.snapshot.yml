@@ -1,7 +1,7 @@
 # Keyless replay counterpart: the failed search remains real; only the
 # conversation model adapter is replaced by replay.
 - id: llm-deepseek
-  name: '@anotherharness/ah-llm-deepseek-api-key'
+  name: '@squidharness/squid-llm-deepseek-api-key'
   disabled: true
 
 - id: plugin-package-inventory-deepseek
@@ -9,7 +9,7 @@
 
 - insert:
     - id: llm-replay
-      name: '@anotherharness/ah-llm-replay'
+      name: '@squidharness/squid-llm-replay'
       config:
         providers:
           - id: deepseek-official
@@ -26,7 +26,7 @@
       name: './web-search-error-fixture.mjs'
 
 - id: web-search-deepseek
-  name: '@anotherharness/ah-web-search-deepseek'
+  name: '@squidharness/squid-web-search-deepseek'
   config:
     apiKey: snapshot-key
     # The fixture maps this recorded authority to its OS-assigned listener.

@@ -2,21 +2,21 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write apps/cli/README.md
-/anotherharness-ah:
-  en: b56eca1e99602648
-  zh: 5fbab5fff57a58ef
-/anotherharness-ah/entry-modes:
-  en: 322777eb24a63316
-  zh: d004212f2564c609
-/anotherharness-ah/app-arguments:
-  en: 05943c7da1b13f54
-  zh: c88558060ecb276f
-/anotherharness-ah/profiles:
-  en: f323be7a4074d2d3
-  zh: 72c4ae1ecbe55f11
-/anotherharness-ah/optional-overlays:
-  en: dbd956d90398ee57
-  zh: d3b296823b036ed2
-/anotherharness-ah/development:
-  en: fd8d81763e075816
-  zh: c6fdfef0d5f721a4
+/squidharness-squid:
+  en: 9daf9881d72398dd
+  zh: 56126aea150d6bca
+/squidharness-squid/entry-modes:
+  en: 06e90b17794efba9
+  zh: 02a4288287c558e1
+/squidharness-squid/app-arguments:
+  en: a02c9ae5acbe735c
+  zh: 730a8f1e4c2f0d31
+/squidharness-squid/profiles:
+  en: de8729d26f266230
+  zh: 47ecd3958d357913
+/squidharness-squid/optional-overlays:
+  en: 2c32ad5a55fe1303
+  zh: 5521c61cbab9f710
+/squidharness-squid/development:
+  en: ec13cdffef62ccd9
+  zh: 9281776687a882de

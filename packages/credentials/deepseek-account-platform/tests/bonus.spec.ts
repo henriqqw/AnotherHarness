@@ -4,11 +4,11 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
-import { Context } from '@anotherharness/cordis'
-import AuthorizationService from '@anotherharness/ah-authorization'
-import { LocalCredentialProvider } from '@anotherharness/ah-credentials-local'
-import { credentialKey } from '@anotherharness/ah-credentials'
-import type { AccountBonusBatch, AccountBonusOrderId, AccountClientMetadata, AccountUserId, AccountView } from '@anotherharness/ah-deepseek-account'
+import { Context } from '@squidharness/cordis'
+import AuthorizationService from '@squidharness/squid-authorization'
+import { LocalCredentialProvider } from '@squidharness/squid-credentials-local'
+import { credentialKey } from '@squidharness/squid-credentials'
+import type { AccountBonusBatch, AccountBonusOrderId, AccountClientMetadata, AccountUserId, AccountView } from '@squidharness/squid-deepseek-account'
 import { PlatformAccount } from '../src/index.ts'
 
 const cleanups: Array<() => Promise<unknown>> = []
@@ -46,7 +46,7 @@ function requestBody(req: IncomingMessage): Promise<string> {
 }
 
 async function fixture() {
-  const home = await mkdtemp(join(tmpdir(), 'ah-bonus-'))
+  const home = await mkdtemp(join(tmpdir(), 'squid-bonus-'))
   cleanups.push(() => rm(home, { recursive: true, force: true }))
   const requests: Recorded[] = []
   let profileId: string | null = USER
@@ -55,10 +55,10 @@ async function fixture() {
   let bonusBizCode = 0
   let bonusStatus = 200
   let bonuses: unknown = [
-    { order_id: ORDER, campaign: 'ah_login_bonus', amount: '5.00', currency: 'CNY',
-      granted_at: '2026-09-21T12:00:00Z', expires_at: '2026-10-21T12:00:00Z', msg: '已赠送您 5.00 元 AH 体验赠金。' },
-    { order_id: SECOND_ORDER, campaign: 'ah_login_bonus', amount: '1.50', currency: 'CNY',
-      granted_at: '2026-09-20T12:00:00Z', expires_at: '2026-10-20T12:00:00Z', msg: '已赠送您 1.50 元 AH 体验赠金。' },
+    { order_id: ORDER, campaign: 'squid_login_bonus', amount: '5.00', currency: 'CNY',
+      granted_at: '2026-09-21T12:00:00Z', expires_at: '2026-10-21T12:00:00Z', msg: '已赠送您 5.00 元 SQUID 体验赠金。' },
+    { order_id: SECOND_ORDER, campaign: 'squid_login_bonus', amount: '1.50', currency: 'CNY',
+      granted_at: '2026-09-20T12:00:00Z', expires_at: '2026-10-20T12:00:00Z', msg: '已赠送您 1.50 元 SQUID 体验赠金。' },
   ]
   let ackBizCode = 0
   let ackStatus = 200
@@ -67,7 +67,7 @@ async function fixture() {
   const handle = async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
     expect(req.headers.authorization).toBeUndefined()
     const body = await requestBody(req)
-    requests.push({ method: req.method, url: req.url, token: req.headers['x-ah-auth-token'] as string | undefined,
+    requests.push({ method: req.method, url: req.url, token: req.headers['x-squid-auth-token'] as string | undefined,
       locale: req.headers['x-client-locale'] as string | undefined,
       bundleId: req.headers['x-client-bundle-id'] as string | undefined,
       platform: req.headers['x-client-platform'] as string | undefined,
@@ -192,10 +192,10 @@ it('reads unnotified bonuses with the platform origin, grant header, and locale 
   expect(batch).toEqual<AccountBonusBatch>({
     accountId: USER as AccountUserId,
     bonuses: [
-      { orderId: ORDER as AccountBonusOrderId, campaign: 'ah_login_bonus', amount: '5.00', currency: 'CNY',
-        grantedAt: '2026-09-21T12:00:00Z', expiresAt: '2026-10-21T12:00:00Z', message: '已赠送您 5.00 元 AH 体验赠金。' },
-      { orderId: SECOND_ORDER as AccountBonusOrderId, campaign: 'ah_login_bonus', amount: '1.50', currency: 'CNY',
-        grantedAt: '2026-09-20T12:00:00Z', expiresAt: '2026-10-20T12:00:00Z', message: '已赠送您 1.50 元 AH 体验赠金。' },
+      { orderId: ORDER as AccountBonusOrderId, campaign: 'squid_login_bonus', amount: '5.00', currency: 'CNY',
+        grantedAt: '2026-09-21T12:00:00Z', expiresAt: '2026-10-21T12:00:00Z', message: '已赠送您 5.00 元 SQUID 体验赠金。' },
+      { orderId: SECOND_ORDER as AccountBonusOrderId, campaign: 'squid_login_bonus', amount: '1.50', currency: 'CNY',
+        grantedAt: '2026-09-20T12:00:00Z', expiresAt: '2026-10-20T12:00:00Z', message: '已赠送您 1.50 元 SQUID 体验赠金。' },
     ],
   })
   expect(f.requests).toEqual([
@@ -210,9 +210,9 @@ it('accepts exponent and full-precision bonus amounts through the Platform numer
   const f = await fixture()
   await f.grant('test-account-token')
   f.bonuses([
-    { order_id: ORDER, campaign: 'ah_login_bonus', amount: '5.0000000000000000', currency: 'CNY',
+    { order_id: ORDER, campaign: 'squid_login_bonus', amount: '5.0000000000000000', currency: 'CNY',
       granted_at: '2026-09-21T12:00:00Z', expires_at: '2026-10-21T12:00:00Z', msg: 'fixture' },
-    { order_id: SECOND_ORDER, campaign: 'ah_login_bonus', amount: '1E+3', currency: 'CNY',
+    { order_id: SECOND_ORDER, campaign: 'squid_login_bonus', amount: '1E+3', currency: 'CNY',
       granted_at: '2026-09-20T12:00:00Z', expires_at: '2026-10-20T12:00:00Z', msg: 'fixture' },
   ])
   const batch = await f.account.getUnnotifiedBonuses(clientMetadata('en'))

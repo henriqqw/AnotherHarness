@@ -1,8 +1,8 @@
 /** Adapt a relative workspace read without changing its Session or Host path authority. */
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
 import type { DocumentFileBytes } from '../rpc.ts'
 import type { ReadHtmlRelative } from './pack.ts'
-import { sessionFileAddress } from '@anotherharness/ah-util-workspace-path'
+import { sessionFileAddress } from '@squidharness/squid-util-workspace-path'
 import { hostFileOf } from '../rpc.ts'
 
 /**

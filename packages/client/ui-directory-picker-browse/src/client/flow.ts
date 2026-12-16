@@ -5,10 +5,10 @@
  */
 import { createElement, useMemo } from 'react'
 import type { ReactElement } from 'react'
-import type { DirectoryListing, DirectoryPlaces, WorkspaceView } from '@anotherharness/ah-api-remotes/client'
-import type { Translate } from '@anotherharness/ah-client-locale/client'
+import type { DirectoryListing, DirectoryPlaces, WorkspaceView } from '@squidharness/squid-api-remotes/client'
+import type { Translate } from '@squidharness/squid-client-locale/client'
 // Type-only: the owner contract of the directory-flow holes.
-import type { DirectoryFlowOwnerProps } from '@anotherharness/ah-client-ui-workspace/client'
+import type { DirectoryFlowOwnerProps } from '@squidharness/squid-client-ui-workspace/client'
 import type { LocationMemory, RecentWorkspace } from './DirectoryBrowser.tsx'
 import { DirectoryBrowser } from './DirectoryBrowser.tsx'
 

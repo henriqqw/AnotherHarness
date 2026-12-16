@@ -4,7 +4,7 @@ vi.mock('../src/web-document.ts', () => ({ authenticateWebHost: async () => 'tes
 import { afterEach, expect, it, vi } from 'vitest'
 import type { BrowserWindowConstructorOptions } from 'electron'
 import type { DesktopLocale } from '../src/locale.ts'
-import type { AccountView } from '@anotherharness/ah-deepseek-account/types'
+import type { AccountView } from '@squidharness/squid-deepseek-account/types'
 import type { WelcomeOperations } from '../src/welcome-api.ts'
 import { DESKTOP_IPC } from '../src/ipc.ts'
 
@@ -69,7 +69,7 @@ vi.mock('electron', () => ({
   BrowserWindow: class {
     constructor(options: BrowserWindowConstructorOptions) { state.windowOptions = options }
     private ready: (() => void) | undefined
-    webContents = { mainFrame: { url: 'ah-app://app/' }, setWindowOpenHandler: vi.fn(),
+    webContents = { mainFrame: { url: 'squid-app://app/' }, setWindowOpenHandler: vi.fn(),
       on: vi.fn(), once: vi.fn(), send: vi.fn(), openDevTools: state.openDevTools }
     static getAllWindows() { return [] }
     once(name: string, callback: () => void) { if (name === 'ready-to-show') this.ready = callback; return this }
@@ -181,23 +181,23 @@ it.each([false, true])('starts welcome onboarding without carrying update focus 
   state.accountState.mockResolvedValue({ status: 'signed-out', attempt: null, links: { usageUrl: '', topUpUrl: '' } })
   if (updated) vi.stubGlobal('process', { ...process, platform: 'win32', argv: ['desktop', '--updated'] })
   vi.useFakeTimers()
-  vi.stubEnv('AH_CLIENT_VERSION', '1.2.3')
-  vi.stubEnv('AH_DESKTOP_DEV_PROJECT_DIR', '/development-profile')
-  vi.stubEnv('AH_DESKTOP_NODE_BINARY', '/runtime/node')
-  vi.stubEnv('AH_DESKTOP_PNPM_ENTRY', '/runtime/pnpm')
-  vi.stubEnv('AH_DESKTOP_AH_DIR', '/runtime/ah')
-  vi.stubEnv('AH_DESKTOP_PRIMARY_RUNTIME_DIR', '/runtime/primary-runtime')
-  vi.stubEnv('AH_DESKTOP_HOST_INSPECT_PORT', undefined)
-  vi.stubEnv('AH_DESKTOP_OPEN_DEVTOOLS', '0')
-  vi.stubEnv('AH_DESKTOP_MANDATORY_UPDATE_CONFIG', undefined)
-  vi.stubEnv('AH_DESKTOP_UPDATE_JOURNAL_DIR', undefined)
+  vi.stubEnv('SQUID_CLIENT_VERSION', '1.2.3')
+  vi.stubEnv('SQUID_DESKTOP_DEV_PROJECT_DIR', '/development-profile')
+  vi.stubEnv('SQUID_DESKTOP_NODE_BINARY', '/runtime/node')
+  vi.stubEnv('SQUID_DESKTOP_PNPM_ENTRY', '/runtime/pnpm')
+  vi.stubEnv('SQUID_DESKTOP_SQUID_DIR', '/runtime/squid')
+  vi.stubEnv('SQUID_DESKTOP_PRIMARY_RUNTIME_DIR', '/runtime/primary-runtime')
+  vi.stubEnv('SQUID_DESKTOP_HOST_INSPECT_PORT', undefined)
+  vi.stubEnv('SQUID_DESKTOP_OPEN_DEVTOOLS', '0')
+  vi.stubEnv('SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG', undefined)
+  vi.stubEnv('SQUID_DESKTOP_UPDATE_JOURNAL_DIR', undefined)
   const reading = Promise.withResolvers<undefined>()
   const loading = Promise.withResolvers<undefined>()
   state.beforeRead.mockReturnValueOnce(reading.promise)
   state.beforeWelcome.mockReturnValueOnce(loading.promise)
   const activate = () => {
     state.appListeners.get('second-instance')!()
-    state.appListeners.get('open-url')!({ preventDefault: vi.fn() }, 'ah://open')
+    state.appListeners.get('open-url')!({ preventDefault: vi.fn() }, 'squid://open')
   }
   await import('../src/main.ts')
   await vi.waitFor(() => { expect(state.beforeRead).toHaveBeenCalledOnce() })
@@ -214,7 +214,7 @@ it.each([false, true])('starts welcome onboarding without carrying update focus 
   }
   await vi.waitFor(() => { expect(state.operations).toBeDefined() })
   expect(state.startHost).toHaveBeenCalledOnce()
-  expect(state.loadWorkspace).toHaveBeenCalledExactlyOnceWith('ah-app://app/')
+  expect(state.loadWorkspace).toHaveBeenCalledExactlyOnceWith('squid-app://app/')
   expect(state.showWorkspace).not.toHaveBeenCalled()
   state.loadWorkspace.mockClear()
   expect(state.welcomeLocale).toMatchObject({ id: 'zh-CN' })
@@ -288,14 +288,14 @@ it.each([false, true])('starts welcome onboarding without carrying update focus 
   expect(await state.operations!.takeNotice()).toBeUndefined()
   state.showWorkspace.mockClear()
   state.focusWorkspace.mockClear()
-  vi.stubEnv('AH_DESKTOP_OPEN_DEVTOOLS', '1')
+  vi.stubEnv('SQUID_DESKTOP_OPEN_DEVTOOLS', '1')
   state.accountListener!({ ...account, status: 'credential-stored', attempt: { id: attemptId, phase: 'succeeded' } })
   await vi.waitFor(() => { expect(state.showInactiveWorkspace).toHaveBeenCalledOnce() })
   expect(state.showWorkspace).not.toHaveBeenCalled()
   expect(state.focusWorkspace).not.toHaveBeenCalled()
   expect(state.moveTopWorkspace).not.toHaveBeenCalled()
   expect(state.openDevTools).not.toHaveBeenCalled()
-  state.appListeners.get('open-url')!({ preventDefault: vi.fn() }, 'ah://open')
+  state.appListeners.get('open-url')!({ preventDefault: vi.fn() }, 'squid://open')
   expect(state.showWorkspace).toHaveBeenCalledOnce()
   expect(state.focusWorkspace).toHaveBeenCalledOnce()
 

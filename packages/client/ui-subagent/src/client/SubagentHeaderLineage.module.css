@@ -100,8 +100,8 @@
   padding: 3px;
   overflow: hidden;
   border-radius: var(--dsw-radius-lg);
-  --ah-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
-  --ah-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
+  --squid-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
+  --squid-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
   --dsw-elevation-stroke-color: var(--dsw-alias-border-l1);
   box-shadow: var(--dsw-elevation-prominent);
 }

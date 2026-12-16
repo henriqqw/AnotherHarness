@@ -10,8 +10,8 @@ import { expect, it } from 'vitest'
 import { assertInstalledTree, createPackedInstallation } from './packed-installation.ts'
 
 const root = fileURLToPath(new URL('../../../..', import.meta.url))
-const adapter = '@anotherharness/ah-webhook-github'
-const runtime = '@anotherharness/ah-webhook'
+const adapter = '@squidharness/squid-webhook-github'
+const runtime = '@squidharness/squid-webhook'
 const built = existsSync(join(root, 'apps/cli/lib/bin.js'))
   && existsSync(join(root, 'packages/experimental/webhook-github/lib/index.js'))
 const secret = 'packed-webhook-test-secret'
@@ -22,13 +22,13 @@ it.skipIf(!built)('loads the packed GitHub example with its explicitly installed
   retry: 0,
 }, async () => {
   const { temporary, installation, home, profile, environment, tarballs, members, externalVersions, packageCommand }
-    = await createPackedInstallation('ah-webhook-packed-', [runtime, adapter])
-  Object.assign(environment, { AH_GITHUB_WEBHOOK_SECRET: secret, AH_GITHUB_WEBHOOK_PORT: '0' })
+    = await createPackedInstallation('squid-webhook-packed-', [runtime, adapter])
+  Object.assign(environment, { SQUID_GITHUB_WEBHOOK_SECRET: secret, SQUID_GITHUB_WEBHOOK_PORT: '0' })
   expect(existsSync(join(installation, 'node_modules', runtime))).toBe(false)
   expect(existsSync(join(installation, 'node_modules', adapter))).toBe(false)
   await writeFile(join(profile, 'package.json'), JSON.stringify({
     name: 'packed-webhook-profile', private: true, dependencies: {},
-    ah: { profile: { bundles: ['@anotherharness/ah-base', '@anotherharness/ah-web-app'] } },
+    squid: { profile: { bundles: ['@squidharness/squid-base', '@squidharness/squid-web-app'] } },
   }))
   const profileDependencies = new Set([runtime, adapter])
   for (const name of profileDependencies) {
@@ -68,7 +68,7 @@ export function apply(ctx) {
     { id: 'github-webhook-ingress', insert: [{ id: 'observe-packed-ingress', name: observer }] },
   ]))
   const child = execa(process.execPath, [
-    join(installation, 'node_modules/@anotherharness/ah/lib/bin.js'), 'web', '--patch', example, '--patch', patch, '--no-open', '--port', '0',
+    join(installation, 'node_modules/@squidharness/squid/lib/bin.js'), 'web', '--patch', example, '--patch', patch, '--no-open', '--port', '0',
   ], { cwd: temporary, env: environment, extendEnv: false, reject: false, timeout: 90_000 })
   try {
     const ready = new Promise<string>((resolveReady, rejectReady) => {
@@ -76,7 +76,7 @@ export function apply(ctx) {
       child.stdout?.on('data', (chunk: Buffer) => {
         output += chunk.toString()
         const origin = /PACKED_WEBHOOK_READY=(http:\/\/127\.0\.0\.1:\d+)/.exec(output)?.[1]
-        if (origin !== undefined && output.includes('ah web: ')) resolveReady(origin)
+        if (origin !== undefined && output.includes('squid web: ')) resolveReady(origin)
       })
       void child.then((result) => {
         rejectReady(new Error(`Web profile exited before readiness:\n${result.stdout}\n${result.stderr}`))

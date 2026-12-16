@@ -1,13 +1,13 @@
 /** One-shot session-lineage and event-relationship tracing helpers. */
 
-import { currentSessionMessageProjections } from '@anotherharness/ah-session-format-catalog/message-projections'
-import { foldSurface, isSurfaceEvent, snapshotSessionEvent } from '@anotherharness/ah-session'
+import { currentSessionMessageProjections } from '@squidharness/squid-session-format-catalog/message-projections'
+import { foldSurface, isSurfaceEvent, snapshotSessionEvent } from '@squidharness/squid-session'
 import type {
   SessionEvent,
   SessionId,
   SessionSeq,
   SurfaceEvent,
-} from '@anotherharness/ah-session'
+} from '@squidharness/squid-session'
 import { SessionQueryError } from './config.ts'
 import type {
   SessionEventRecord,

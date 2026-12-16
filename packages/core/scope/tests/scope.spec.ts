@@ -1,9 +1,9 @@
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { bindScopeParent, carrierKeyOf, createScope, isScopeCarrier, scopeChainOf, scopeOf, scopeParentOf, scopeTarget } from '@anotherharness/ah-scope'
-import type { Scope, Scoped } from '@anotherharness/ah-scope'
+import { Context } from '@squidharness/cordis'
+import { bindScopeParent, carrierKeyOf, createScope, isScopeCarrier, scopeChainOf, scopeOf, scopeParentOf, scopeTarget } from '@squidharness/squid-scope'
+import type { Scope, Scoped } from '@squidharness/squid-scope'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /**
      * Test-only event for scope-filtered dispatch.

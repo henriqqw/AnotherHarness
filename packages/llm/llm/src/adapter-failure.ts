@@ -1,7 +1,7 @@
 /**
  * Normalization for values thrown by a final LLM adapter boundary.
  *
- * @module @anotherharness/ah-llm/adapter-failure
+ * @module @squidharness/squid-llm/adapter-failure
  */
 
 import { HarnessError } from './error.ts'

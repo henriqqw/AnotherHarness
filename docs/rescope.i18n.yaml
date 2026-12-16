@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/rescope.md
 /vendored-package-rescope:
-  en: 7a47fd355ff621ec
-  zh: 605591491d347776
+  en: 121c9f2fd5b06caa
+  zh: ab864efcb1e699dc
 /vendored-package-rescope/name-mapping:
-  en: 7954d9484308edc0
-  zh: ba78b2af87570469
+  en: 91821be0b0113993
+  zh: 1ed730e361a26911
 /vendored-package-rescope/what-the-rename-does-not-touch:
-  en: e65820053db55288
-  zh: 1bf74df7e3c1be8d
+  en: 9c89743bf3abea4e
+  zh: 03810aa4de06ab70
 /vendored-package-rescope/what-your-code-has-to-change:
-  en: a37b151923795eab
-  zh: 8540546ea4e34d6a
+  en: d43ffe0bab1953c8
+  zh: 61a368ca4ab84c22
 /vendored-package-rescope/applying-verifying-and-reverting:
   en: 2a7f21e03e6cb4f7
   zh: dcf4172adf916fda

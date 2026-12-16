@@ -1,9 +1,9 @@
 /** Plain-Node smoke of the published provider and its independently configured attachment Worker. */
-import { Context } from '@anotherharness/cordis'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@anotherharness/ah-agent-loop-testkit'
-import BrowserUseRegistry from '@anotherharness/ah-browser-use'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@squidharness/squid-agent-loop-testkit'
+import BrowserUseRegistry from '@squidharness/squid-browser-use'
+import { ToolCallId } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
 import * as Provider from '../../lib/index.js'
 
 const [endpoint, url] = process.argv.slice(2)

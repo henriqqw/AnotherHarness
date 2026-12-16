@@ -1,7 +1,7 @@
 /** Client Cordis plugin that publishes browser observations directly to the Inspector Worker. */
 
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-client-connection/client'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-client-connection/client'
 import type { InspectorClientBootstrap } from '../shared/bridge/messages/control.ts'
 import { INSPECTOR_BOOTSTRAP_ROUTE } from '../shared/web.ts'
 import { parseInspectorClientBootstrap } from '../shared/bridge/control-codec.ts'
@@ -26,10 +26,10 @@ export interface InspectorService extends SharedInspectorService {}
 
 declare global {
   /** Host-injected Inspector Client connection parameters. */
-  var __AH_INSPECTOR__: unknown
+  var __SQUID_INSPECTOR__: unknown
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Publish Client-realm observations and query the shared Inspector state. */
     inspector: InspectorService
@@ -55,7 +55,7 @@ export async function apply(ctx: Context): Promise<void> {
       ctx.logger.warn('experimental-inspector: Client connection failed; reconnect or reload the page to retry', error)
     })
   })
-  const injected = globalThis.__AH_INSPECTOR__
+  const injected = globalThis.__SQUID_INSPECTOR__
   if (injected !== undefined) await session.connect(parseInspectorClientBootstrap(injected))
   else await session.refresh()
 }

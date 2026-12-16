@@ -19,17 +19,17 @@ await mkdir(join(root, 'runtime'))
 const environment = Object.fromEntries(Object.entries(process.env).filter(([name]) =>
   !/KEY|SECRET|TOKEN|PASSWORD|^NODE_OPTIONS$|^ELECTRON_RUN_AS_NODE$/iu.test(name)))
 let timedOut = false
-const timeoutMs = Number(process.env.AH_SIGNED_UPDATE_TEST_TIMEOUT_MS ?? 180_000)
+const timeoutMs = Number(process.env.SQUID_SIGNED_UPDATE_TEST_TIMEOUT_MS ?? 180_000)
 assert.ok(Number.isSafeInteger(timeoutMs) && timeoutMs >= 1000 && timeoutMs <= 180_000,
-  'AH_SIGNED_UPDATE_TEST_TIMEOUT_MS must be an integer from 1000 to 180000')
+  'SQUID_SIGNED_UPDATE_TEST_TIMEOUT_MS must be an integer from 1000 to 180000')
 let termination = Promise.resolve()
 let terminationError
 let launchError
 const startedAt = new Date().toISOString()
 const child = spawn(electron, [fileURLToPath(new URL('../tests/fixtures/signed-updates.mjs', import.meta.url))], {
-  env: { ...environment, AH_SIGNED_UPDATE_TEST_ROOT: root,
-    AH_SIGNED_UPDATE_CERTIFICATE: paths[0], AH_SIGNED_UPDATE_SIGNED: paths[1], AH_SIGNED_UPDATE_UNSIGNED: paths[2],
-    AH_SIGNED_UPDATE_OLD: paths[3] ?? '' },
+  env: { ...environment, SQUID_SIGNED_UPDATE_TEST_ROOT: root,
+    SQUID_SIGNED_UPDATE_CERTIFICATE: paths[0], SQUID_SIGNED_UPDATE_SIGNED: paths[1], SQUID_SIGNED_UPDATE_UNSIGNED: paths[2],
+    SQUID_SIGNED_UPDATE_OLD: paths[3] ?? '' },
   stdio: 'inherit', windowsHide: true,
 })
 child.once('error', error => { launchError = error.message })

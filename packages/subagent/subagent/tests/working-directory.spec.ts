@@ -3,21 +3,21 @@ import { mountWorkingDirectoryFixture } from './working-directory-fixture.ts'
 import { mkdtemp, mkdir, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import * as Spawn from '@anotherharness/ah-subagent-spawn-in-process'
-import * as Fork from '@anotherharness/ah-subagent-fork-in-process'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import { createUserMessage } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import * as Spawn from '@squidharness/squid-subagent-spawn-in-process'
+import * as Fork from '@squidharness/squid-subagent-fork-in-process'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import SubagentRuntime from '../src/index.ts'
 import { TestSessionQuery } from './test-session-query.ts'
 
 async function fixture() {
-  const root = await mkdtemp(join(tmpdir(), 'ah-child-directory-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-child-directory-'))
   const origin = join(root, 'origin')
   const first = join(origin, 'first')
   const second = join(origin, 'second')

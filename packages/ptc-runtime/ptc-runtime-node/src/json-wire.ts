@@ -1,9 +1,9 @@
 /**
  * Lossless-JSON snapshots for the dependency-free source bootstrap closure.
- * @module @anotherharness/ah-ptc-runtime-node/json-wire
+ * @module @squidharness/squid-ptc-runtime-node/json-wire
  */
 
-import type { PtcJsonValue } from '@anotherharness/ah-ptc-runtime'
+import type { PtcJsonValue } from '@squidharness/squid-ptc-runtime'
 
 /* jscpd:ignore-start -- the source bootstrap mirrors session JSON helpers without workspace runtime imports */
 type IntrinsicCallable = (this: unknown, ...args: unknown[]) => unknown

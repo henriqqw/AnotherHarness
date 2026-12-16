@@ -1,8 +1,8 @@
 /** Chromium acceptance of the shipped Web profile's actual Client plugin and module registries. */
 
-import { FiberState } from '@anotherharness/cordis'
-import type { Context, Plugin, RegistryService } from '@anotherharness/cordis'
-import type { ClientModuleLoader, ClientModuleLoaderTarget } from '@anotherharness/ah-client-modules/client'
+import { FiberState } from '@squidharness/cordis'
+import type { Context, Plugin, RegistryService } from '@squidharness/cordis'
+import type { ClientModuleLoader, ClientModuleLoaderTarget } from '@squidharness/squid-client-modules/client'
 import { chromium } from 'playwright'
 import { hasExperimentalPackageReference } from '../../../scripts/experimental-package-policy.ts'
 import { expect, it } from 'vitest'
@@ -15,7 +15,7 @@ interface ClientObservation {
 }
 
 async function readClientRoster() {
-  const observation = Reflect.get(globalThis, '__ahIsolationObservation') as ClientObservation
+  const observation = Reflect.get(globalThis, '__squidIsolationObservation') as ClientObservation
   const { ctx, modules } = observation
   if (ctx === undefined || modules === undefined) throw new Error('Real Client registry was not observed')
   await ctx.loader.await()
@@ -59,14 +59,14 @@ it('activates the actual default Client registry without experimental packages',
       page.on('pageerror', error => errors.push(error.message))
       await page.addInitScript(() => {
         const observation: ClientObservation = {}
-        Reflect.set(globalThis, '__ahIsolationObservation', observation)
+        Reflect.set(globalThis, '__squidIsolationObservation', observation)
         Object.defineProperty(globalThis, '__ModuleLoader__', {
           configurable: true,
           set(target: ClientModuleLoaderTarget) {
             Object.defineProperty(globalThis, '__ModuleLoader__', { configurable: true, writable: true, value: target })
             const create = target.create.bind(target)
             target.create = function (options) {
-              const cordis = options.staticModules['@anotherharness/cordis'] as { RegistryService: typeof RegistryService }
+              const cordis = options.staticModules['@squidharness/cordis'] as { RegistryService: typeof RegistryService }
               const prototype = cordis.RegistryService.prototype
               // eslint-disable-next-line @typescript-eslint/unbound-method -- apply() preserves the runtime registry receiver.
               const plugin = prototype.plugin
@@ -91,10 +91,10 @@ it('activates the actual default Client registry without experimental packages',
       expect(roster.entries.map(entry => entry.name).sort()).toEqual(host.client.entries.map(entry => entry.id).sort())
       expect(roster.entries.every(entry => entry.state === FiberState.ACTIVE)).toBe(true)
       expect(roster.plugins.length).toBeGreaterThan(roster.entries.length)
-      expect(roster.plugins.some(plugin => plugin.modules.includes('@anotherharness/ah-client-ui-layout'))).toBe(true)
+      expect(roster.plugins.some(plugin => plugin.modules.includes('@squidharness/squid-client-ui-layout'))).toBe(true)
       expect(experimentalClientReferences(roster)).toEqual([])
       const contaminatedHost = await request('mount-experimental-entry')
-      const experimentalName = '@anotherharness/ah-experimental-client-ui-agent-team'
+      const experimentalName = '@squidharness/squid-experimental-client-ui-agent-team'
       expect(contaminatedHost.client.entries.map(entry => entry.id)).toContain(experimentalName)
       await page.reload()
       await expect.poll(async () => {

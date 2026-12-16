@@ -5,33 +5,33 @@
 /:
   en: 1c32778606f3027a
   zh: db7994fdb50333c8
-/anotherharness-ah-api-remotes:
-  en: 845e2c1dc609f25e
-  zh: fbf82ab69a9a9bca
-/anotherharness-ah-api-remotes/summary:
+/squidharness-squid-api-remotes:
+  en: b6628b709fec8eb1
+  zh: 0c433e0150560658
+/squidharness-squid-api-remotes/summary:
   en: 3c54c157bb823fd0
   zh: 0db6778e94ae671c
-/anotherharness-ah-api-remotes/table-of-contents:
+/squidharness-squid-api-remotes/table-of-contents:
   en: a7a78c6d1aeebeb3
   zh: 4bb69f32d8b05ba3
-/anotherharness-ah-api-remotes/use-this-package:
-  en: 8883297f335a688a
-  zh: a0d279e127bc6167
-/anotherharness-ah-api-remotes/forwarded-host-events:
+/squidharness-squid-api-remotes/use-this-package:
+  en: 020980101d986a84
+  zh: bc41f69cf080c473
+/squidharness-squid-api-remotes/forwarded-host-events:
   en: d6d82bf0e55ae5e9
   zh: c3a0c80f8b115039
-/anotherharness-ah-api-remotes/build-boundary:
-  en: 7566cec2572bbb45
-  zh: 3ce1b15cb25712c6
-/anotherharness-ah-api-remotes/model-experience:
+/squidharness-squid-api-remotes/build-boundary:
+  en: c9646d7f0136af4f
+  zh: a6205b9acc041800
+/squidharness-squid-api-remotes/model-experience:
   en: 6a60ae036c71e76f
   zh: bf5e86a5ac5b4be4
-/anotherharness-ah-api-remotes/model-experience/kv-cache-effect:
+/squidharness-squid-api-remotes/model-experience/kv-cache-effect:
   en: 6b51b98ce6368599
   zh: 3d7a63126352741d
-/anotherharness-ah-api-remotes/known-limitations-and-deferred-work:
+/squidharness-squid-api-remotes/known-limitations-and-deferred-work:
   en: 00a837c9e7b5a800
   zh: 1b86e789327b7798
-/anotherharness-ah-api-remotes/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-api-remotes/known-limitations-and-deferred-work/dev-note:
   en: d60df1790fac729c
   zh: cfc4e027025639bf

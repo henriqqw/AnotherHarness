@@ -1,7 +1,7 @@
 /** Remote values and the English translator shared by the Skills section's specs. */
 import type {
   InstalledSkillView, SkillBundleView, SkillFileView, SkillReview, SkillSourceId, SkillSourceView,
-} from '@anotherharness/ah-api-remotes/client'
+} from '@squidharness/squid-api-remotes/client'
 import { en, type SkillsLocaleKey } from '../src/client/locales.ts'
 
 /** @param id - plain source id. @returns the branded id. */

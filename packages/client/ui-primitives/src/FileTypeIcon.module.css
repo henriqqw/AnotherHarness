@@ -1,50 +1,50 @@
 .icon {
   /* The design platform has no violet token matching the supplied image/video artwork. */
-  --ah-file-type-violet: rgb(139, 118, 246);
+  --squid-file-type-violet: rgb(139, 118, 246);
 
-  color: var(--ah-file-type-icon-color, var(--ah-file-type-default-color));
+  color: var(--squid-file-type-icon-color, var(--squid-file-type-default-color));
 }
 
 .code {
-  --ah-file-type-default-color: var(--dsw-static-azure-500);
+  --squid-file-type-default-color: var(--dsw-static-azure-500);
 }
 
 .excel {
-  --ah-file-type-default-color: var(--dsw-static-green-500);
+  --squid-file-type-default-color: var(--dsw-static-green-500);
 }
 
 .folder {
-  --ah-file-type-default-color: var(--dsw-static-amber-400);
+  --squid-file-type-default-color: var(--dsw-static-amber-400);
 }
 
 .html {
-  --ah-file-type-default-color: var(--dsw-static-azure-500);
+  --squid-file-type-default-color: var(--dsw-static-azure-500);
 }
 
 .image {
-  --ah-file-type-default-color: var(--ah-file-type-violet);
+  --squid-file-type-default-color: var(--squid-file-type-violet);
 }
 
 .markdown {
-  --ah-file-type-default-color: var(--dsw-static-azure-500);
+  --squid-file-type-default-color: var(--dsw-static-azure-500);
 }
 
 .other {
-  --ah-file-type-default-color: var(--dsw-static-neutral-bluish-300);
+  --squid-file-type-default-color: var(--dsw-static-neutral-bluish-300);
 }
 
 .pdf {
-  --ah-file-type-default-color: var(--dsw-static-red-600);
+  --squid-file-type-default-color: var(--dsw-static-red-600);
 }
 
 .ppt {
-  --ah-file-type-default-color: var(--dsw-static-amber-500);
+  --squid-file-type-default-color: var(--dsw-static-amber-500);
 }
 
 .video {
-  --ah-file-type-default-color: var(--ah-file-type-violet);
+  --squid-file-type-default-color: var(--squid-file-type-violet);
 }
 
 .word {
-  --ah-file-type-default-color: var(--dsw-static-azure-450);
+  --squid-file-type-default-color: var(--dsw-static-azure-450);
 }

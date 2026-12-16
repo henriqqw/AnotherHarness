@@ -1,8 +1,8 @@
 /** Current-generation benchmark seeds retain the system head across continuation. */
 import { expect, it } from 'vitest'
-import { createSystemMessage } from '@anotherharness/ah-llm'
-import { parseSessionLog } from '@anotherharness/ah-llm-replay'
-import { Session, SessionId, SESSION_FORMAT_VERSION } from '@anotherharness/ah-session'
+import { createSystemMessage } from '@squidharness/squid-llm'
+import { parseSessionLog } from '@squidharness/squid-llm-replay'
+import { Session, SessionId, SESSION_FORMAT_VERSION } from '@squidharness/squid-session'
 import { syntheticHistory as browserHistory } from '../long-session-browser/synthetic-history.ts'
 import { syntheticHistory } from './workload.ts'
 

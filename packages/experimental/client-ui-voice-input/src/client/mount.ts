@@ -1,16 +1,16 @@
 /** Source-safe lifecycle for the optional speech Remote and browser UI. */
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-api-remotes/client'
-import type {} from '@anotherharness/ah-experimental-api-speech-to-text/remote'
-import type {} from '@anotherharness/ah-client-locale/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
-import type { TypertRemoteContribution } from '@anotherharness/ah-typert-protocol'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-api-remotes/client'
+import type {} from '@squidharness/squid-experimental-api-speech-to-text/remote'
+import type {} from '@squidharness/squid-client-locale/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
+import type { TypertRemoteContribution } from '@squidharness/squid-typert-protocol'
 import { VoiceInput, type VoiceInputInjected } from './VoiceInput.tsx'
 import { Recording } from './audio.ts'
 import { createMicrophoneDeviceStore } from './microphone-device.ts'
 import { en, NS, zh } from './locales.ts'
-import type {} from '@anotherharness/ah-client-ui-plugin-manager/client'
+import type {} from '@squidharness/squid-client-ui-plugin-manager/client'
 import { observeReadiness } from './readiness.ts'
 import { VoicePreparation } from './PreparationCard.tsx'
 import { VoiceSetupPrompt } from './VoiceSetupPrompt.tsx'
@@ -25,7 +25,7 @@ function registerUi(ctx: Context): void {
   ctx.effect(() => readiness.dispose)
   ctx.effect(() => async () => { await Promise.all([...recordings].map(recording => recording.dispose())) })
   const actions: VoiceInputInjected = {
-    openSettings: () => { ctx.pluginNavigation.openBundle('@anotherharness/ah-experimental-voice-input-bundle') },
+    openSettings: () => { ctx.pluginNavigation.openBundle('@squidharness/squid-experimental-voice-input-bundle') },
     hooks: { speechReadiness: readiness.state, microphoneDevice: microphone },
     selectMicrophone: (device) => { microphone.set(device) },
     createRecording: () => {
@@ -46,10 +46,10 @@ function registerUi(ctx: Context): void {
     name: 'conversation.input.activity', locale: NS, inject: () => actions,
   }, VoiceInput))
   ctx.slots.inject('plugins.bundle.config', () => ctx.slots.register({ name: 'plugins.bundle.config',
-    key: '@anotherharness/ah-experimental-voice-input-bundle', locale: NS, inject: () => actions,
+    key: '@squidharness/squid-experimental-voice-input-bundle', locale: NS, inject: () => actions,
   }, VoicePreparation))
   ctx.slots.inject('plugins.bundle.activation', () => ctx.slots.register({ name: 'plugins.bundle.activation',
-    key: '@anotherharness/ah-experimental-voice-input-bundle', locale: NS, inject: () => actions,
+    key: '@squidharness/squid-experimental-voice-input-bundle', locale: NS, inject: () => actions,
   }, VoiceSetupPrompt))
 
 }

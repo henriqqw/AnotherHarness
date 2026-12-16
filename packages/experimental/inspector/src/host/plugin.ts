@@ -1,13 +1,13 @@
 /** Host Cordis plugin for the cross-realm Inspector Worker and full fetch capture. */
 
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import { fileURLToPath } from 'node:url'
 import { connect } from 'node:net'
 import type { Duplex } from 'node:stream'
 import serveStatic from 'serve-static'
-import type { IndexInjection } from '@anotherharness/ah-host-webserver'
-import type {} from '@anotherharness/ah-client-connection'
-import type {} from '@anotherharness/ah-cmdline'
+import type { IndexInjection } from '@squidharness/squid-host-webserver'
+import type {} from '@squidharness/squid-client-connection'
+import type {} from '@squidharness/squid-cmdline'
 import open, { apps } from 'open'
 import { resolveInspectorOptions, startInspector, type InspectorOptions } from './bridge/controller.ts'
 import { createInspectorService } from '../shared/service.ts'
@@ -59,7 +59,7 @@ export async function apply(ctx: Context, config: HostPluginConfig): Promise<voi
       }))
       disposers.push(ctx.provide('inspector', createInspectorService(handle.source)))
       disposers.push(ctx.on('webserver/index-inject', (table: IndexInjection[]) => {
-        table.push({ kind: 'global', name: '__AH_INSPECTOR__', value: handle.endpoint.client })
+        table.push({ kind: 'global', name: '__SQUID_INSPECTOR__', value: handle.endpoint.client })
       }))
       disposers.push(ctx.connection.fetch.register({
         path: INSPECTOR_BOOTSTRAP_PATH, methods: ['GET'], requestBody: 'buffered',
@@ -68,7 +68,7 @@ export async function apply(ctx: Context, config: HostPluginConfig): Promise<voi
         })),
       }))
       const assets = serveStatic(fileURLToPath(new URL('./lib/devtools/',
-        import.meta.resolve('@anotherharness/ah-experimental-inspector/package.json'))), {
+        import.meta.resolve('@squidharness/squid-experimental-inspector/package.json'))), {
         index: false, redirect: false, fallthrough: true,
         setHeaders: (res) => { res.setHeader('X-Content-Type-Options', 'nosniff') },
       })
@@ -147,7 +147,7 @@ export async function apply(ctx: Context, config: HostPluginConfig): Promise<voi
         },
       }))
       // This readiness URL is emitted while the plugin tree is still loading, before a logger sink is guaranteed.
-      console.log(`ah inspector: ${handle.endpoint.devtoolsFrontendUrl}`)
+      console.log(`squid inspector: ${handle.endpoint.devtoolsFrontendUrl}`)
       if (ctx.get('cmdlineArgs')?.get().includes('--inspect')) {
         await open(handle.endpoint.devtoolsFrontendUrl, { app: { name: apps.chrome }, wait: false }).catch((error: unknown) => {
           ctx.logger.error('experimental-inspector: Chrome could not open DevTools', error)

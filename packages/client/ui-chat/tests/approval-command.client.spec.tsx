@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import type { ChatSnapshot, UseChat } from '@anotherharness/ah-client-ui-chat/client'
-import type { PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+import type { ChatSnapshot, UseChat } from '@squidharness/squid-client-ui-chat/client'
+import type { PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import { PartialArguments } from '@squidharness/squid-util-values'
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { ApprovalCommand, commandOf } from '../src/client/chat/ApprovalCommand.tsx'

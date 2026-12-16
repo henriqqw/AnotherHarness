@@ -6,8 +6,8 @@ import {
   requestMethod,
   supportsOperation,
   supportsTransientOpen,
-} from '@anotherharness/ah-lsp-stdio'
-import type { WireServerCapabilities } from '@anotherharness/ah-lsp-stdio/src/protocol.ts'
+} from '@squidharness/squid-lsp-stdio'
+import type { WireServerCapabilities } from '@squidharness/squid-lsp-stdio/src/protocol.ts'
 
 const RANGE = { start: { line: 1, character: 2 }, end: { line: 1, character: 5 } }
 

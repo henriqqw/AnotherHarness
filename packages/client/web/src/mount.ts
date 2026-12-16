@@ -1,10 +1,10 @@
 /**
  * Application mount through a dependency fiber, so replacing `uiRenderer`
  * remounts the application. Shared by `AppWebEntry` and the test carrier.
- * @module @anotherharness/ah-client-web/src/mount
+ * @module @squidharness/squid-client-web/src/mount
  */
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
 
 /**
  * Mount the UI renderer into `container` through a dependency fiber on

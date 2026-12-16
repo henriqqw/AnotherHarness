@@ -3,13 +3,13 @@ description: "The skill provider registry for users and maintainers choosing, co
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-skill
+# @squidharness/squid-skill
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-Use this package to give agents and users one catalog of reusable, task-specific instructions collected from local directories, embedded plugin data, or remote services. It resolves duplicate names predictably, validates entries, tolerates unavailable sources without discarding usable results, and loads the selected skill's full instructions on demand. Mount it when a composition needs skills from multiple or non-filesystem sources; pair it with `ah-skill-filesystem` for local discovery and `ah-tool-skill` for model access, because it includes no skill content itself.
+Use this package to give agents and users one catalog of reusable, task-specific instructions collected from local directories, embedded plugin data, or remote services. It resolves duplicate names predictably, validates entries, tolerates unavailable sources without discarding usable results, and loads the selected skill's full instructions on demand. Mount it when a composition needs skills from multiple or non-filesystem sources; pair it with `squid-skill-filesystem` for local discovery and `squid-tool-skill` for model access, because it includes no skill content itself.
 
 ## Table of Contents
 
@@ -29,21 +29,21 @@ Mount the plugin to give a composition one skill registry. Skill sources (provid
 
 ### When to choose it
 
-Use `ah-skill` when agents should load skills from more than one source through one interface, or when the source of skills is not the local filesystem. Avoid it when a composition needs no skill loading at all — the plugin adds a service and a per-lookup discovery cost. The shipped local provider (`ah-skill-filesystem`) and the model-facing consumer (`ah-tool-skill`) are separate packages; mount them alongside when the deployment wants local skills and model access.
+Use `squid-skill` when agents should load skills from more than one source through one interface, or when the source of skills is not the local filesystem. Avoid it when a composition needs no skill loading at all — the plugin adds a service and a per-lookup discovery cost. The shipped local provider (`squid-skill-filesystem`) and the model-facing consumer (`squid-tool-skill`) are separate packages; mount them alongside when the deployment wants local skills and model access.
 
 ### Mount and configure
 
 Load the plugin like any Cordis plugin. The only configuration limits how many completed provider catalogs are kept in memory; everything else is provider behavior.
 
 ```yaml
-- name: '@anotherharness/ah-skill'
+- name: '@squidharness/squid-skill'
 ```
 
 | Field | Default | Meaning |
 |---|---|---|
 | `collectCacheMaxEntries` | `128` | Completed cwd/provider catalogs kept in memory |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#anotherharnessah-skill) is the exhaustive source for every accepted field.
+The generated [configuration catalog](../../../docs/config-catalog.md#squidharnesssquid-skill) is the exhaustive source for every accepted field.
 
 ### What the registry gives you
 
@@ -113,7 +113,7 @@ Read these pages when the package-level contract is not enough. They move from t
 - [Skill subsystem reference](../../../docs/subsystems/skills.md) — the registry, provider contract, and local discovery priority.
 - [skill-filesystem package](../skill-filesystem/README.md) — the shipped local provider that discovers skills from disk.
 - [tool-skill package](../tool-skill/README.md) — the consumer that renders the session catalog and the `skill` tool.
-- [Generated configuration catalog](../../../docs/config-catalog.md#anotherharnessah-skill) — every config field and its source declaration.
+- [Generated configuration catalog](../../../docs/config-catalog.md#squidharnesssquid-skill) — every config field and its source declaration.
 - [historical Skill invocation policy Agent Note](../../../.agents/notes/archived/feature/2026-07-28-skill-invocation-policy.md) — the rationale for the model and user invocation controls.
 
 -----
@@ -121,7 +121,7 @@ Read these pages when the package-level contract is not enough. They move from t
 <a id="model-experience"></a>
 ## Model Experience
 
-Indirectly, through `ah-tool-skill`, which renders provider summaries into durable initial or replacement catalog messages and loaded instruction bodies into retained tool results.
+Indirectly, through `squid-tool-skill`, which renders provider summaries into durable initial or replacement catalog messages and loaded instruction bodies into retained tool results.
 
 #### KV Cache effect
 

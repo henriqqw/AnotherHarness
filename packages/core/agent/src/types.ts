@@ -1,15 +1,15 @@
 /**
  * Durable agent session-event vocabulary shared with type-only consumers.
  *
- * @module @anotherharness/ah-agent/types
+ * @module @squidharness/squid-agent/types
  */
 
-import type { UserMessage } from '@anotherharness/ah-llm/types'
+import type { UserMessage } from '@squidharness/squid-llm/types'
 // Type-only: the Workspace registry's archive-admission family map this registry merges `turn` into.
-import type {} from '@anotherharness/ah-workspace/types'
-import type { OptionalSessionSeq, SessionId, SessionSeq } from '@anotherharness/ah-session/types'
-import type { TypertContext, TypertLookup } from '@anotherharness/ah-typert-protocol'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+import type {} from '@squidharness/squid-workspace/types'
+import type { OptionalSessionSeq, SessionId, SessionSeq } from '@squidharness/squid-session/types'
+import type { TypertContext, TypertLookup } from '@squidharness/squid-typert-protocol'
+import type { JsonValue } from '@squidharness/squid-util-values'
 
 /** Public live-agent handle; the runtime face augments its live capabilities. */
 export interface Agent {
@@ -17,14 +17,14 @@ export interface Agent {
   readonly id: SessionId
 }
 
-declare module '@anotherharness/ah-workspace/types' {
+declare module '@squidharness/squid-workspace/types' {
   interface SessionActivityKindMap {
     /** The session's own Agent is inside a turn, including one waiting for an approval or an answer. */
     turn: true
   }
 }
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface TypertLookupMap {
     agent: TypertLookup<Agent, SessionId>
   }
@@ -55,7 +55,7 @@ export interface InboxWireState {
   readonly 'next-step': readonly JsonValue[]
 }
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     /** Pending agent input reconstructed from durable inbox splices. */
     inbox: InboxState
@@ -69,7 +69,7 @@ declare module '@anotherharness/ah-session-projection/types' {
 /**
  * Turn and step boundaries folded from one agent session log.
  *
- * Reader contract: the key is registered by `ah-agent-loop` and absent
+ * Reader contract: the key is registered by `squid-agent-loop` and absent
  * otherwise. Without agent-loop no turn events exist, so readers treat an
  * absent key as "no open turn / no boundaries" — capability absence, not a
  * corrupt state. A reader whose behavior has no safe fallback for that
@@ -86,7 +86,7 @@ export interface TurnBoundaryProjection {
   readonly lastTurn: number
 }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /**
      * One normalized mutation of an agent's durable pending-message lists.

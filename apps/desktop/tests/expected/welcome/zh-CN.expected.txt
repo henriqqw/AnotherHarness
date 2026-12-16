@@ -1,6 +1,6 @@
-AnotherHarness
-AnotherHarness
-欢迎使用 AnotherHarness
+SQUID
+SQUID
+欢迎使用 SQUID
 为 AI 智能体打造的模块化智能
 登录
 添加 API Key

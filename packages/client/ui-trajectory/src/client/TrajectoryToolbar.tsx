@@ -1,7 +1,7 @@
 /** Trajectory toolbar: timeline and ledger fold controls. */
 
-import type { TranslateNS } from '@anotherharness/ah-client-ui-slots'
-import { IconSearchOutlineRegular } from '@anotherharness/ah-client-ui-primitives'
+import type { TranslateNS } from '@squidharness/squid-client-ui-slots'
+import { IconSearchOutlineRegular } from '@squidharness/squid-client-ui-primitives'
 import type { NS } from './locales.ts'
 import css from './TrajectoryToolbar.module.css'
 

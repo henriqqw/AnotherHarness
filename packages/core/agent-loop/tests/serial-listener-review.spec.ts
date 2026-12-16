@@ -3,23 +3,23 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import { SessionId } from '@anotherharness/ah-session'
-import { defineContentToolFixture } from '@anotherharness/ah-tools'
-import { bindScopeParent, createScope, scopeOf } from '@anotherharness/ah-scope'
-import LocalFileReference from '@anotherharness/ah-file-reference-local'
-import SubagentRuntime from '@anotherharness/ah-subagent'
-import * as SubagentSpawn from '@anotherharness/ah-subagent-spawn-in-process'
-import * as SubagentTool from '@anotherharness/ah-tool-subagent'
-import Selection from '@anotherharness/ah-tool-subagent/model-selection-settings'
-import type { Agent } from '@anotherharness/ah-agent'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import { SessionId } from '@squidharness/squid-session'
+import { defineContentToolFixture } from '@squidharness/squid-tools'
+import { bindScopeParent, createScope, scopeOf } from '@squidharness/squid-scope'
+import LocalFileReference from '@squidharness/squid-file-reference-local'
+import SubagentRuntime from '@squidharness/squid-subagent'
+import * as SubagentSpawn from '@squidharness/squid-subagent-spawn-in-process'
+import * as SubagentTool from '@squidharness/squid-tool-subagent'
+import Selection from '@squidharness/squid-tool-subagent/model-selection-settings'
+import type { Agent } from '@squidharness/squid-agent'
+import { createUserMessage } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'due-work': { kind: 'due-work'; plugin: string } & ContextFormed
   }
@@ -125,7 +125,7 @@ describe('serial creation listener integrations', () => {
   })
 
   it('starts due plugin work only after every creation listener finishes', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'ah-serial-due-'))
+    const root = await mkdtemp(join(tmpdir(), 'squid-serial-due-'))
     roots.push(root)
     const ctx = await core(root)
     const sessionId = SessionId('review-due-work')

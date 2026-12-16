@@ -1,8 +1,8 @@
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import { describe, expect, it, vi } from 'vitest'
-import type { SettingsNamespaceView } from '@anotherharness/ah-api-remotes/client'
-import { SettingsDescribeMirror } from '@anotherharness/ah-client-ui-settings/src/client/settings-mirror.ts'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
+import type { SettingsNamespaceView } from '@squidharness/squid-api-remotes/client'
+import { SettingsDescribeMirror } from '@squidharness/squid-client-ui-settings/src/client/settings-mirror.ts'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
 import {
   PermissionPresetSettingsController, permissionDefaultOf,
 } from '../src/client/settings-store.ts'

@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { stubConfigForm, type StubConfigForm } from '@anotherharness/ah-client-test-runtime'
+import { Context } from '@squidharness/cordis'
+import { stubConfigForm, type StubConfigForm } from '@squidharness/squid-client-test-runtime'
 import type {
   ThemeSettings,
   ThemeSnapshot,
   ThemeTokenOverrides,
-} from '@anotherharness/ah-client-ui-theme/client'
-import { ThemeRuntime } from '@anotherharness/ah-client-ui-theme/client'
+} from '@squidharness/squid-client-ui-theme/client'
+import { ThemeRuntime } from '@squidharness/squid-client-ui-theme/client'
 
 const make = (host = stubConfigForm<ThemeSettings>()): {
   ctx: Context
@@ -36,13 +36,13 @@ describe('ThemeRuntime', () => {
   it('seeds the initial font size from the boot-script body variable, ignoring junk', () => {
     // The Host boot script writes the durable size on body before any plugin
     // runs; the first snapshot must match it so activation never flashes 14.
-    document.body.style.setProperty('--ah-content-font-size', '22px')
+    document.body.style.setProperty('--squid-content-font-size', '22px')
     try {
       expect(make().theme.getTheme().fontSizes.text).toBe(22)
-      document.body.style.setProperty('--ah-content-font-size', '23px')
+      document.body.style.setProperty('--squid-content-font-size', '23px')
       expect(make().theme.getTheme().fontSizes.text).toBe(14)
     } finally {
-      document.body.style.removeProperty('--ah-content-font-size')
+      document.body.style.removeProperty('--squid-content-font-size')
     }
   })
 
@@ -78,13 +78,13 @@ describe('ThemeRuntime', () => {
   })
 
   it('seeds code and terminal sizes from the boot-script body variables, ignoring junk', () => {
-    document.body.style.setProperty('--ah-code-font-size', '14px')
-    document.body.style.setProperty('--ah-terminal-font-size', '99px')
+    document.body.style.setProperty('--squid-code-font-size', '14px')
+    document.body.style.setProperty('--squid-terminal-font-size', '99px')
     try {
       expect(make().theme.getTheme().fontSizes).toEqual({ text: 14, code: 14, terminal: 13 })
     } finally {
-      document.body.style.removeProperty('--ah-code-font-size')
-      document.body.style.removeProperty('--ah-terminal-font-size')
+      document.body.style.removeProperty('--squid-code-font-size')
+      document.body.style.removeProperty('--squid-terminal-font-size')
     }
   })
 
@@ -97,11 +97,11 @@ describe('ThemeRuntime', () => {
   })
 
   it('seeds initial font lists from the boot-script body variables, normalizing them', () => {
-    document.body.style.setProperty('--ah-font-family-code', 'Iosevka')
+    document.body.style.setProperty('--squid-font-family-code', 'Iosevka')
     try {
       expect(make().theme.getTheme().fontFamilies).toEqual({ text: '', code: '"Iosevka"', terminal: '' })
     } finally {
-      document.body.style.removeProperty('--ah-font-family-code')
+      document.body.style.removeProperty('--squid-font-family-code')
     }
   })
 

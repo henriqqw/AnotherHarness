@@ -1,12 +1,12 @@
 /** Named references use runtime identity and read the latest materialized values. */
 
 import { expect, it, vi } from 'vitest'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { ChatSnapshotBuilder } from '@anotherharness/ah-client-ui-chat/src/client/conversation-nodes/chat-snapshot-builder.ts'
-import type { ChatSnapshot } from '@anotherharness/ah-client-ui-chat/client'
-import { ConversationGroupStore } from '@anotherharness/ah-client-ui-conversation/src/client/conversation/group-store.ts'
-import type { ConversationBinding, ConversationSnapshot, GroupKey, NodeKey } from '@anotherharness/ah-client-ui-conversation/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { ChatSnapshotBuilder } from '@squidharness/squid-client-ui-chat/src/client/conversation-nodes/chat-snapshot-builder.ts'
+import type { ChatSnapshot } from '@squidharness/squid-client-ui-chat/client'
+import { ConversationGroupStore } from '@squidharness/squid-client-ui-conversation/src/client/conversation/group-store.ts'
+import type { ConversationBinding, ConversationSnapshot, GroupKey, NodeKey } from '@squidharness/squid-client-ui-conversation/client'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { ChatNodeModel } from '../src/client/views/chat-node/model.ts'
 import { InspectorObjectValue } from '../src/client/views/object-value.ts'
 import { chatNodeWithLocation } from './chat-node-fixture.client.ts'

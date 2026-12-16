@@ -8,8 +8,8 @@
  * select one by name.
  *
  * This package owns the Service Definition role of the capability seam. Service Providers
- * (`@anotherharness/ah-subagent-spawn-in-process`, `-fork`, `-acp`) and the model-facing
- * consumer (`@anotherharness/ah-tool-subagent`) are separate packages.
+ * (`@squidharness/squid-subagent-spawn-in-process`, `-fork`, `-acp`) and the model-facing
+ * consumer (`@squidharness/squid-tool-subagent`) are separate packages.
  *
  * `startActivation` establishes every child under the activation manager, which
  * owns execution, result delivery, and resource release. Local providers seed
@@ -25,22 +25,22 @@
  * serialization and hostile-input validation belong at real process, worker,
  * persistence, and model boundaries.
  *
- * @module @anotherharness/ah-subagent
+ * @module @squidharness/squid-subagent
  */
-import type { Volatile } from '@anotherharness/cordis'
+import type { Volatile } from '@squidharness/cordis'
 
-import { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type {} from '@anotherharness/ah-working-directory'
-import type {} from '@anotherharness/ah-attachment'
-import { scopeTarget } from '@anotherharness/ah-scope'
-import type { Scoped } from '@anotherharness/ah-scope'
-import { assertObjectJsonSchema } from '@anotherharness/ah-tools'
-import type { ContentBlock, MessageId, MessageSource } from '@anotherharness/ah-llm'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { SessionId } from '@anotherharness/ah-session'
-import { canonicalClientTimeZone } from '@anotherharness/ah-util-time'
-import { Remote, RemoteError, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
+import { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type {} from '@squidharness/squid-working-directory'
+import type {} from '@squidharness/squid-attachment'
+import { scopeTarget } from '@squidharness/squid-scope'
+import type { Scoped } from '@squidharness/squid-scope'
+import { assertObjectJsonSchema } from '@squidharness/squid-tools'
+import type { ContentBlock, MessageId, MessageSource } from '@squidharness/squid-llm'
+import type { Agent } from '@squidharness/squid-agent'
+import type { SessionId } from '@squidharness/squid-session'
+import { canonicalClientTimeZone } from '@squidharness/squid-util-time'
+import { Remote, RemoteError, TypertRemoteService } from '@squidharness/squid-typert-protocol'
 import {
   rejectPrompt, validateControlRequest,
 } from './control.ts'
@@ -128,7 +128,7 @@ export type { SubagentDescendantListEntry } from './list-children.ts'
 export type { SubagentRunEndInfo, SubagentRunInfo } from './types.ts'
 export type { SubagentCatalogEntry, SubagentIdentityProjection, SubagentTimingProjection } from './projection-types.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     subagents: SubagentRuntime
   }

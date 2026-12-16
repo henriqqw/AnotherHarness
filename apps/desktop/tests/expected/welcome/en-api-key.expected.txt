@@ -1,7 +1,7 @@
-AnotherHarness
-AnotherHarness
+SQUID
+SQUID
 Add an API key to get started
-Configure official DeepSeek models to start using AnotherHarness
+Configure official DeepSeek models to start using SQUID
 Enter API key [password]
 Save and continue [disabled]
 Set up later

@@ -8,11 +8,11 @@
  * Unsupported or misplaced keywords reject rather than being accepted without
  * enforcement. Consumers that require an object root apply
  * {@link assertObjectJsonSchema} before accepting input.
- * @module ah-tools/json-schema
+ * @module squid-tools/json-schema
  */
 
-import { HarnessError } from '@anotherharness/ah-llm'
-import { assertNever, isJsonValue, type JsonValue } from '@anotherharness/ah-util-values'
+import { HarnessError } from '@squidharness/squid-llm'
+import { assertNever, isJsonValue, type JsonValue } from '@squidharness/squid-util-values'
 
 /** Scalar JSON values supported by `enum` and `const`. */
 export type JsonSchemaScalar = string | number | boolean | null

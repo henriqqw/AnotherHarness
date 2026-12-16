@@ -1,6 +1,6 @@
 /** File-resource membership and invalidation for one document preview. */
-import type { Resources, ResourceSnapshot } from '@anotherharness/ah-client-resources/client'
-import type { WorkspaceFileStat } from '@anotherharness/ah-api-workspace-files/types'
+import type { Resources, ResourceSnapshot } from '@squidharness/squid-client-resources/client'
+import type { WorkspaceFileStat } from '@squidharness/squid-api-workspace-files/types'
 
 /** Forwards member metadata changes to one document preview. */
 export class ResourceGroup {

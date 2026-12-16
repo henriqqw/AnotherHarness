@@ -5,13 +5,13 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { onTestFinished } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import SkillRegistry, { type SkillProvider } from '@anotherharness/ah-skill'
-import { remoteErrorOf } from '@anotherharness/ah-typert-protocol'
-import Storage from '@anotherharness/ah-storage'
-import { DomainFacility, defineDomain, domainTable } from '@anotherharness/ah-storage-domain'
+import { Context } from '@squidharness/cordis'
+import SkillRegistry, { type SkillProvider } from '@squidharness/squid-skill'
+import { remoteErrorOf } from '@squidharness/squid-typert-protocol'
+import Storage from '@squidharness/squid-storage'
+import { DomainFacility, defineDomain, domainTable } from '@squidharness/squid-storage-domain'
 import { z } from 'zod'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
 import { MemoryMediaPool, MemoryStorageBackend } from '../../../storage/storage-domain/tests/helpers/memory-backend.ts'
 import SkillCatalog, { type SkillCatalogService, type SkillSourceId } from '../src/index.ts'
 
@@ -19,7 +19,7 @@ export { MemoryMediaPool }
 
 /**
  * Case budget for a suite whose cases build and clone real Git repositories, so process creation
- * bounds them rather than their assertions. It matches AH_COVERAGE_TEST_TIMEOUT_MS, which the
+ * bounds them rather than their assertions. It matches SQUID_COVERAGE_TEST_TIMEOUT_MS, which the
  * coverage lanes pass as --testTimeout: a describe value overrides that flag rather than yielding
  * to it, so a smaller one would lower what the lane grants. The harness teardown hooks take the
  * same budget, because disposing the subprocess runtime and deleting the scratch trees pay the same
@@ -58,7 +58,7 @@ export function git(cwd: string, ...args: string[]): string {
 
 /** Create a repository holding the files, committed on `main`. */
 export function gitRepo(files: Readonly<Record<string, string | Buffer>>): { dir: string; url: string } {
-  const dir = scratch('ah-skill-catalog-repo-')
+  const dir = scratch('squid-skill-catalog-repo-')
   git(dir, 'init', '-q')
   writeTree(dir, files)
   git(dir, 'add', '-A')
@@ -105,7 +105,7 @@ export interface CatalogHarness {
  * @returns the mounted catalog.
  */
 export async function catalogHarness(options: HarnessOptions = {}): Promise<CatalogHarness> {
-  const root = options.root ?? join(scratch('ah-skill-catalog-root-'), 'catalog')
+  const root = options.root ?? join(scratch('squid-skill-catalog-root-'), 'catalog')
   const pool = options.pool ?? new MemoryMediaPool()
   const ctx = new Context()
   let stopped = false

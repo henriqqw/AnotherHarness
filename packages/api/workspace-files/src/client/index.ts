@@ -5,9 +5,9 @@
  * `changes` stream per session, `provider.ts` turns it and `stat` into a value
  * stream, and this module only wires them into `ctx.resources`.
  */
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-api-gateway/client'
-import type {} from '@anotherharness/ah-client-resources/client'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-api-gateway/client'
+import type {} from '@squidharness/squid-client-resources/client'
 import { ChangeFeed } from './change-feed.ts'
 import { createFileResourceProvider } from './provider.ts'
 

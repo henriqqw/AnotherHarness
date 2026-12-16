@@ -3,7 +3,7 @@
  * callers. The limit is read at each admission, so a live Config edit applies
  * to the next check without a remount.
  *
- * @module @anotherharness/ah-llm-health/limiter
+ * @module @squidharness/squid-llm-health/limiter
  */
 
 interface Waiter {

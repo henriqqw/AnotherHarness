@@ -3,13 +3,13 @@ description: "Tool-output trimming for deployments composing compaction: choosin
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-compaction-tool-result-pruner
+# @squidharness/squid-compaction-tool-result-pruner
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-`ah-compaction-tool-result-pruner` keeps oversized tool output from filling the context window. Once a compaction trigger qualifies, it replaces over-budget text with a bounded head, a short "middle pruned" marker, and a bounded tail; below-pressure conversations remain unchanged. The complete original result remains in the session log for exact replay and inspection. Trimming makes no model call and may relieve enough token pressure to skip summarization. Character budgets only approximate token use; the token meter determines whether pressure was relieved.
+`squid-compaction-tool-result-pruner` keeps oversized tool output from filling the context window. Once a compaction trigger qualifies, it replaces over-budget text with a bounded head, a short "middle pruned" marker, and a bounded tail; below-pressure conversations remain unchanged. The complete original result remains in the session log for exact replay and inspection. Trimming makes no model call and may relieve enough token pressure to skip summarization. Character budgets only approximate token use; the token meter determines whether pressure was relieved.
 
 ## Table of Contents
 
@@ -25,16 +25,16 @@ English | [中文](README.zh.md)
 <a id="use-this-package"></a>
 ## Use this package
 
-Mount this package next to `ah-compaction-basic` when tool output regularly dominates the conversation window. Trimming changes what the model sees — shorter results — and gives compaction less history to condense.
+Mount this package next to `squid-compaction-basic` when tool output regularly dominates the conversation window. Trimming changes what the model sees — shorter results — and gives compaction less history to condense.
 
 ### Smallest working composition
 
 Mount token measurement, this package, and the backend in this order:
 
 ```yaml
-- name: '@anotherharness/ah-token-meter'
-- name: '@anotherharness/ah-compaction-tool-result-pruner'
-- name: '@anotherharness/ah-compaction-basic'
+- name: '@squidharness/squid-token-meter'
+- name: '@squidharness/squid-compaction-tool-result-pruner'
+- name: '@squidharness/squid-compaction-basic'
 ```
 
 With these rows, oversized tool results are trimmed automatically as part of condensation. You can verify success by checking that future requests show the trimmed results; the full originals remain in the session log.
@@ -45,7 +45,7 @@ Every tool result whose text exceeds the threshold is replaced by a trimmed vers
 
 ### Setting the size limits
 
-All settings are optional; the defaults trim any result with more than 8,192 text characters to its first 4,096 plus its last 1,024, joined by the marker. The generated [configuration catalog](../../../docs/config-catalog.md#anotherharnessah-compaction-tool-result-pruner) is the exhaustive source.
+All settings are optional; the defaults trim any result with more than 8,192 text characters to its first 4,096 plus its last 1,024, joined by the marker. The generated [configuration catalog](../../../docs/config-catalog.md#squidharnesssquid-compaction-tool-result-pruner) is the exhaustive source.
 
 | Field | Default | Meaning |
 |---|---|---|
@@ -57,7 +57,7 @@ Character counts are Unicode code points, so slicing never splits an emoji pair,
 
 ### When trimming runs
 
-Trimming only runs when a compaction trigger qualifies: `ah-compaction-basic` invokes it after pressure or overflow is confirmed, before it selects what to condense. Below pressure nothing is trimmed, and trimming itself makes no model call.
+Trimming only runs when a compaction trigger qualifies: `squid-compaction-basic` invokes it after pressure or overflow is confirmed, before it selects what to condense. Below pressure nothing is trimmed, and trimming itself makes no model call.
 
 -----
 
@@ -102,7 +102,7 @@ Read these pages when the package-level contract is not enough; they move from t
 - [Compaction seam](../compaction/README.md) — the condensation contract this package plugs into.
 - [Compaction subsystem reference](../../../docs/subsystems/compaction.md) — the condensation vocabulary, results, and service behavior.
 - [Token meter](../../llm/token-meter/README.md) — the measurement service that decides whether trimming relieved pressure.
-- [Generated configuration catalog](../../../docs/config-catalog.md#anotherharnessah-compaction-tool-result-pruner) — every accepted config field and its source declaration.
+- [Generated configuration catalog](../../../docs/config-catalog.md#squidharnesssquid-compaction-tool-result-pruner) — every accepted config field and its source declaration.
 
 -----
 

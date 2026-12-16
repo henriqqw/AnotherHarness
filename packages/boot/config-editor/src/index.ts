@@ -2,16 +2,16 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
-import { Context, FiberState, Service, resolveConfig } from '@anotherharness/cordis'
-import { entryListSchema, type PatchOptions } from '@anotherharness/cordis-plugin-include'
+import { Context, FiberState, Service, resolveConfig } from '@squidharness/cordis'
+import { entryListSchema, type PatchOptions } from '@squidharness/cordis-plugin-include'
 import yaml from 'js-yaml'
-import type { Entry, EntryOptions } from '@anotherharness/cordis-plugin-loader'
-import type {} from '@anotherharness/ah-hmr'
-import { composeEntries, loadProfileDirectory, readProfilePatches, reconcileProfilePatches } from '@anotherharness/ah-app-boot'
-import { withFileLock, writeFileAtomic } from '@anotherharness/ah-atomic-write'
+import type { Entry, EntryOptions } from '@squidharness/cordis-plugin-loader'
+import type {} from '@squidharness/squid-hmr'
+import { composeEntries, loadProfileDirectory, readProfilePatches, reconcileProfilePatches } from '@squidharness/squid-app-boot'
+import { withFileLock, writeFileAtomic } from '@squidharness/squid-atomic-write'
 import { isMap, isSeq, parseDocument, Scalar, visit } from 'yaml'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Persistent edits to the active profile's plugin configuration. */
     configEditor: ConfigEditor
@@ -48,7 +48,7 @@ export class ConfigEditor extends Service {
    */
   configuration(): Array<{ entry: Entry; inherited: Record<string, unknown>; override: Record<string, unknown> }> {
     const profile = this.ownerContext.profileContext
-    const loaded = loadProfileDirectory('ah', profile.dir, profile.installAnchor)
+    const loaded = loadProfileDirectory('squid', profile.dir, profile.installAnchor)
     const entries = this.entries()
     // An own config key can replace inherited config even when its value is undefined.
     const overridden = new Set(loaded.patches.filter(patch => patch.insert === undefined && Object.hasOwn(patch, 'config')).map(patch => patch.id))
@@ -92,11 +92,11 @@ export class ConfigEditor extends Service {
       const path = this.documentPath
       await withFileLock(join(this.ownerContext.profileContext.dir, 'package.json'), async () => {
         if (!this.entries().includes(entry) || entry.fiber === undefined) throw new Error('Configuration entry is no longer available')
-        const beforePatches = readProfilePatches('ah', this.ownerContext.profileContext)
-        await reconcileProfilePatches(this.ownerContext.root, beforePatches, 'ah')
+        const beforePatches = readProfilePatches('squid', this.ownerContext.profileContext)
+        await reconcileProfilePatches(this.ownerContext.root, beforePatches, 'squid')
         if (!this.entries().includes(entry)) throw new Error('Configuration entry changed during reload')
         const current = structuredClone((entry.options.config ?? {}) as Record<string, unknown>)
-        const inherited = this.inherited(entry, loadProfileDirectory('ah', this.ownerContext.profileContext.dir, this.ownerContext.profileContext.installAnchor))
+        const inherited = this.inherited(entry, loadProfileDirectory('squid', this.ownerContext.profileContext.dir, this.ownerContext.profileContext.installAnchor))
         const next = change(current, inherited)
         const fiber = entry.fiber
         if (fiber.state !== FiberState.ACTIVE) throw new Error('Configuration plugin is no longer active')
@@ -133,18 +133,18 @@ export class ConfigEditor extends Service {
           return expression
         } })
         const profile = this.ownerContext.profileContext
-        const loaded = loadProfileDirectory('ah', profile.dir, profile.installAnchor)
-        const patches = readProfilePatches('ah', profile, { ...loaded, patches: yaml.load(String(document), { schema: entryListSchema }) as PatchOptions[] })
+        const loaded = loadProfileDirectory('squid', profile.dir, profile.installAnchor)
+        const patches = readProfilePatches('squid', profile, { ...loaded, patches: yaml.load(String(document), { schema: entryListSchema }) as PatchOptions[] })
         const effective = flatten(composeEntries([patches])).find(row => row.id === entry.options.id)
         if (!isDeepStrictEqual(effective?.config ?? {}, next)) {
           throw new Error(`Configuration for "${entry.options.id}" is overridden by a home patch or command-line overlay`)
         }
         await writeFileAtomic(path, String(document), { mode: 0o600 })
         try {
-          await reconcileProfilePatches(this.ownerContext.root, patches, 'ah', [entry.options.id])
+          await reconcileProfilePatches(this.ownerContext.root, patches, 'squid', [entry.options.id])
         } catch (error) {
           await writeFileAtomic(path, before, { mode: 0o600 })
-          await reconcileProfilePatches(this.ownerContext.root, beforePatches, 'ah')
+          await reconcileProfilePatches(this.ownerContext.root, beforePatches, 'squid')
           throw error
         }
       })

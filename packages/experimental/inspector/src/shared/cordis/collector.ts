@@ -1,6 +1,6 @@
 /** Shared Host/Client projection from live Cordis objects to a bounded semantic tree. */
 
-import { Context, type Fiber } from '@anotherharness/cordis'
+import { Context, type Fiber } from '@squidharness/cordis'
 import { jsonByteLength, type InspectorJsonValue } from '../json.ts'
 import {
   CORDIS_TREE_SCHEMA_VERSION,

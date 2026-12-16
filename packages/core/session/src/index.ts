@@ -3,24 +3,24 @@
  * the derived LLM message history. Persistence is a plugin concern (subscribe
  * to `session/event`, drain on `session/flush`).
  *
- * @module @anotherharness/ah-session
+ * @module @squidharness/squid-session
  */
 
-import { Context, Service } from '@anotherharness/cordis'
+import { Context, Service } from '@squidharness/cordis'
 import { isAbsolute } from 'node:path'
-import { brandString } from '@anotherharness/ah-brand'
-import { assertNever, deepFreeze, snapshotJsonValue } from '@anotherharness/ah-util-values'
-import { scopeOf, scopeTarget } from '@anotherharness/ah-scope'
-import type { Scoped } from '@anotherharness/ah-scope'
-import type { Message } from '@anotherharness/ah-llm'
+import { brandString } from '@squidharness/squid-brand'
+import { assertNever, deepFreeze, snapshotJsonValue } from '@squidharness/squid-util-values'
+import { scopeOf, scopeTarget } from '@squidharness/squid-scope'
+import type { Scoped } from '@squidharness/squid-scope'
+import type { Message } from '@squidharness/squid-llm'
 import { SESSION_FORMAT_VERSION, SessionLogOffset, SessionSeq } from './types.ts'
-import type { TypertLookup } from '@anotherharness/ah-typert-protocol'
+import type { TypertLookup } from '@squidharness/squid-typert-protocol'
 import type { CreateSessionOptions, EpochHeader, PluginRecord, PluginRecordMap, PluginRecordType, PrepareSessionOptions, RequestContext, SessionEvent, SessionEventMap, SessionEventType, SessionHeader, SessionId, SessionSeedEventState, SurfaceIntent, SurfaceEventType } from './types.ts'
 import { SurfaceManager, validateSessionEventData, validateSurfaceMetadata } from './surface.ts'
 import type { SessionSurface, SessionMessageProjection } from './surface.ts'
 import { foldRequestHeader } from './request-header.ts'
 import { ToolHistoryProjection } from './tool-history.ts'
-import type { ToolHistory } from '@anotherharness/ah-llm'
+import type { ToolHistory } from '@squidharness/squid-llm'
 
 import { buildForkSeed } from './fork.ts'
 
@@ -28,14 +28,14 @@ export { buildForkSeed } from './fork.ts'
 export * from './types.ts'
 export { SessionPreparation } from './preparation.ts'
 export type { SessionPreparationOptions } from './preparation.ts'
-export type { AssistantMessage, DeveloperMessage, SystemMessage, ToolResultMessage, UserMessage } from '@anotherharness/ah-llm'
+export type { AssistantMessage, DeveloperMessage, SystemMessage, ToolResultMessage, UserMessage } from '@squidharness/squid-llm'
 export { interruptedTurnClosers, ToolCallRecovery, TOOL_NOT_STARTED, TOOL_OUTCOME_UNKNOWN } from './repair.ts'
 export type { SessionSurface, SurfaceFoldReplacement, SurfaceFoldResult, SessionMessageProjection, SessionMessageProjectionContext } from './surface.ts'
 export { deriveEventMessage, foldSurface, isAppendSurfaceEvent, isReplacementSurfaceEvent, isSurfaceEvent, isSurfaceEligibleType } from './surface.ts'
 export { canonicalHeader, foldRequestHeader, headerEquals } from './request-header.ts'
 export { KNOWN_SESSION_EVENT_TYPES } from './known-event-types.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     sessions: SessionStore
   }
@@ -46,7 +46,7 @@ declare module '@anotherharness/cordis' {
      * back with a paired disposal; detach requested during dispatch is deferred.
      * A returned-promise rejection is logged but cannot retroactively veto this
      * synchronous boundary.
-     * Scope-filtered dispatch (`@anotherharness/ah-scope`): agent-scoped listeners
+     * Scope-filtered dispatch (`@squidharness/squid-scope`): agent-scoped listeners
      * receive only sessions entered through that agent's context.
      * @param session - the session just entered and announced.
      * @mode emit
@@ -56,7 +56,7 @@ declare module '@anotherharness/cordis' {
      * Emitted once when an announced session leaves the store, including
      * publication rollback, but never for an entry whose creation announcement
      * did not begin. Listener failures are logged and contained.
-     * Scope-filtered dispatch (`@anotherharness/ah-scope`) reuses the owner scope.
+     * Scope-filtered dispatch (`@squidharness/squid-scope`) reuses the owner scope.
      * @param session - the session that is no longer live in the store.
      * @mode emit
      */
@@ -65,7 +65,7 @@ declare module '@anotherharness/cordis' {
      * Post-commit, fire-and-forget append feed. The listener snapshot resolves
      * before the log push, but callbacks run after it; observer failures are
      * logged and contained without making the committed append fail.
-     * Scope-filtered dispatch (`@anotherharness/ah-scope`): agent-scoped listeners
+     * Scope-filtered dispatch (`@squidharness/squid-scope`): agent-scoped listeners
      * receive only events from sessions entered through that agent's context.
      * @param session - the session whose log grew.
      * @param event - the appended event, exactly as recorded.
@@ -75,7 +75,7 @@ declare module '@anotherharness/cordis' {
     /**
      * Awaited parallel durability checkpoint: every listener runs and the
      * caller awaits all of them, with no waterfall veto. Scope-filtered dispatch
-     * (`@anotherharness/ah-scope`) reuses the session's owner scope.
+     * (`@squidharness/squid-scope`) reuses the session's owner scope.
      * @param session - the session whose buffered events must reach durable storage.
      * @mode parallel
      */
@@ -83,7 +83,7 @@ declare module '@anotherharness/cordis' {
   }
 }
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface TypertLookupMap {
     session: TypertLookup<Session, SessionId>
   }
@@ -1079,8 +1079,8 @@ export class SessionStore extends Service {
       typeCtx.typert.lookups.register('session', {
         parameter: 'session',
         wire: 'sessionId',
-        hostTypeSymbol: '@anotherharness/ah-session#Session',
-        wireTypeSymbol: '@anotherharness/ah-session/types#SessionId',
+        hostTypeSymbol: '@squidharness/squid-session#Session',
+        wireTypeSymbol: '@squidharness/squid-session/types#SessionId',
         resolve: sessionId => this.get(sessionId),
       })
     })
@@ -1098,7 +1098,7 @@ export class SessionStore extends Service {
    * loop's final events are published before the store attachment ends), do NOT use this
    * — fold the session lifecycle into the agent's own effect via
    * {@link prepare} + {@link enter} + {@link announce} (see
-   * `ah-agent-loop`'s creation transaction).
+   * `squid-agent-loop`'s creation transaction).
    *
    * @param id - the session id; omitted, the store mints `session-<n>`.
    * @param options - seed events and/or creation metadata for the header.

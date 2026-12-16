@@ -1,23 +1,23 @@
-import { imageOffloadProjection } from '@anotherharness/ah-compaction-image-offload/projection'
+import { imageOffloadProjection } from '@squidharness/squid-compaction-image-offload/projection'
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { ToolCallId , createMessage, createToolResultMessage } from '@anotherharness/ah-llm'
-import type { ContentBlock } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import { ToolCallId , createMessage, createToolResultMessage } from '@squidharness/squid-llm'
+import type { ContentBlock } from '@squidharness/squid-llm'
 import {
   Session,
   SessionId,
   SessionSeq,
-} from '@anotherharness/ah-session'
-import type { SurfaceEvent } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import TokenMeter from '@anotherharness/ah-token-meter'
+} from '@squidharness/squid-session'
+import type { SurfaceEvent } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import TokenMeter from '@squidharness/squid-token-meter'
 import ToolResultPruner, {
   codePointLength,
   DEFAULTS,
   PRUNE_MARKER,
   resolveConfig,
-} from '@anotherharness/ah-compaction-tool-result-pruner'
-import type { ToolResultPruneConfig } from '@anotherharness/ah-compaction-tool-result-pruner'
+} from '@squidharness/squid-compaction-tool-result-pruner'
+import type { ToolResultPruneConfig } from '@squidharness/squid-compaction-tool-result-pruner'
 
 const MODEL = 'test-model'
 const SMALL: ToolResultPruneConfig = {

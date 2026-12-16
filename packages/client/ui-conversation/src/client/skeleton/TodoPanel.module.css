@@ -5,19 +5,19 @@
   margin: 0 auto;
   width: calc(
     100% -
-    var(--ah-composer-side-clearance) -
-    var(--ah-composer-side-clearance) -
-    var(--ah-composer-dock-inset) -
-    var(--ah-composer-dock-inset) -
-    var(--ah-composer-dock-inset) -
-    var(--ah-composer-dock-inset)
+    var(--squid-composer-side-clearance) -
+    var(--squid-composer-side-clearance) -
+    var(--squid-composer-dock-inset) -
+    var(--squid-composer-dock-inset) -
+    var(--squid-composer-dock-inset) -
+    var(--squid-composer-dock-inset)
   );
   max-width: calc(
-    var(--ah-composer-card-max-width) -
-    var(--ah-composer-dock-inset) -
-    var(--ah-composer-dock-inset) -
-    var(--ah-composer-dock-inset) -
-    var(--ah-composer-dock-inset)
+    var(--squid-composer-card-max-width) -
+    var(--squid-composer-dock-inset) -
+    var(--squid-composer-dock-inset) -
+    var(--squid-composer-dock-inset) -
+    var(--squid-composer-dock-inset)
   );
   border: 0;
   --dsw-elevation-stroke-color: var(--dsw-alias-border-l1);
@@ -28,8 +28,8 @@
   /* The menu surface and the scrolling `.list` use the l2 scrollbar colors.
      Declared here because the custom properties inherit into `.list` (see
      ui-theme styles/scrollbar.css for the rebinding contract). */
-  --ah-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
-  --ah-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
+  --squid-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
+  --squid-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
 }
 
 .body {

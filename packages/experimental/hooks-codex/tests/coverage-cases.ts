@@ -1,22 +1,22 @@
-import { createUserMessage } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import { provideWorkingDirectoryFixture, mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
+import { createUserMessage } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import { provideWorkingDirectoryFixture, mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mkdtempSync, rmSync, writeFileSync, chmodSync, existsSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import { SessionId, type SessionEvent } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import { defineContentToolFixture } from '@anotherharness/ah-tools'
-import type { Agent } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { LocalBashExecutor } from '@anotherharness/ah-bash-local'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import * as HooksCodex from '@anotherharness/ah-hooks-codex'
+import { Context } from '@squidharness/cordis'
+import { SessionId, type SessionEvent } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import { defineContentToolFixture } from '@squidharness/squid-tools'
+import type { Agent } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { LocalBashExecutor } from '@squidharness/squid-bash-local'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import * as HooksCodex from '@squidharness/squid-hooks-codex'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'policy': { kind: 'policy' } & ContextFormed
   }
@@ -30,7 +30,7 @@ afterEach(async () => {
   for (const ctx of contexts.splice(0)) await ctx.fiber.dispose()
   for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true })
 })
-function dir(): string { const d = mkdtempSync(join(tmpdir(), 'ah-hx-cov-')); dirs.push(d); return d }
+function dir(): string { const d = mkdtempSync(join(tmpdir(), 'squid-hx-cov-')); dirs.push(d); return d }
 function sh(d: string, name: string, body: string): string {
   const p = join(d, name); writeFileSync(p, body); chmodSync(p, 0o755); return p
 }
@@ -473,7 +473,7 @@ export function defineCoverageCases(groups: CoverageGroup | readonly CoverageGro
       const ctx = await harness(join(d, 'hooks.json'), new MockAdapter([]))
       let ran = false
       ctx.tools.register(defineContentToolFixture({ name: 'Bash', description: 'b', parameters: { command: { type: 'string' } }, async execute() { ran = true; return [{ type: 'text', text: 'x' }] } }))
-      const { ToolCallId } = await import('@anotherharness/ah-llm')
+      const { ToolCallId } = await import('@squidharness/squid-llm')
       const result = await ctx.tools.execute({ signal: testToolSignal, callId: ToolCallId('c1'), name: 'Bash', arguments: { command: 'x' } })
       expect(ran).toBe(false) // denied
       expect(result.isError).toBe(true)
@@ -484,7 +484,7 @@ export function defineCoverageCases(groups: CoverageGroup | readonly CoverageGro
       hooks(d, { PostToolUse: [{ hooks: [{ type: 'command', command: sh(d, 'pc.sh', '#!/usr/bin/env bash\necho \'{"hookSpecificOutput":{"hookEventName":"PostToolUse","additionalContext":"x"}}\'\n') }] }] })
       const ctx = await harness(join(d, 'hooks.json'), new MockAdapter([]))
       ctx.tools.register(defineContentToolFixture({ name: 'Bash', description: 'b', parameters: { command: { type: 'string' } }, async execute() { return [{ type: 'text', text: 'ok' }] } }))
-      const { ToolCallId } = await import('@anotherharness/ah-llm')
+      const { ToolCallId } = await import('@squidharness/squid-llm')
       const result = await ctx.tools.execute({ signal: testToolSignal, callId: ToolCallId('c1'), name: 'Bash', arguments: { command: 'x' } })
       expect(result.isError).toBeFalsy()
       expect(result.additionalContexts?.[0]?.content.some(b => b.type === 'text' && b.text === 'x')).toBe(true)
@@ -646,7 +646,7 @@ export function defineCoverageCases(groups: CoverageGroup | readonly CoverageGro
       await ctx.plugin(HooksCodex, { configPath: join(serverDir, 'hooks.json'), model: 'm' })
       ctx.llm.registerAdapter(['mock'], adapter)
       ctx.tools.register(defineContentToolFixture({ name: 'Bash', description: 'b', parameters: { command: { type: 'string' } }, async execute() { return [{ type: 'text', text: 'ok' }] } }))
-      const { SessionId } = await import('@anotherharness/ah-session')
+      const { SessionId } = await import('@squidharness/squid-session')
       const handle = await ctx.agents.create({ sessionId: SessionId('s1'), meta: { cwd: sessionDir }, agentOptions: { provider: 'mock', model: 'mock' } })
       handle.agent.followup(createUserMessage({ content: [{ type: 'text', text: 'go' }], source: { kind: 'user' } }))
       await waitForIdle(ctx, handle.agent)

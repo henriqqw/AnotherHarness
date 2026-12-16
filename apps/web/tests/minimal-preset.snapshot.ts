@@ -4,12 +4,12 @@ import { fileURLToPath } from 'node:url'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import type { AgentHandle } from '@anotherharness/ah-agent'
-import { ToolCallId, createUserMessage } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
-import type { Session } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-agent-preset-registry'
-import type {} from '@anotherharness/ah-system-prompt'
+import type { AgentHandle } from '@squidharness/squid-agent'
+import { ToolCallId, createUserMessage } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
+import type { Session } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-agent-preset-registry'
+import type {} from '@squidharness/squid-system-prompt'
 import {
   assertFixtureInventory,
   captureStableAria,
@@ -98,14 +98,14 @@ describe('minimal agent preset', () => {
       signal,
       callId: ToolCallId('minimal-bash-state-setup'),
       name: 'bash',
-      arguments: { command: `cd ${JSON.stringify(stateDir)} && export AH_MINIMAL_STATE=PERSISTED` },
+      arguments: { command: `cd ${JSON.stringify(stateDir)} && export SQUID_MINIMAL_STATE=PERSISTED` },
       agent: agentHandle.agent,
     })
     const bash = await scaffold.ctx.tools.execute({
       signal,
       callId: ToolCallId('minimal-bash-state-read'),
       name: 'bash',
-      arguments: { command: 'printf \'%s:%s\n\' "$AH_MINIMAL_STATE" "$PWD"' },
+      arguments: { command: 'printf \'%s:%s\n\' "$SQUID_MINIMAL_STATE" "$PWD"' },
       agent: agentHandle.agent,
     })
     const text = (result: typeof bash): string => result.content

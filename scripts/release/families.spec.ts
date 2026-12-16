@@ -28,9 +28,9 @@ function write(path: string, content: string): void {
 }
 
 function buildFixture(environment: Record<string, string>): string {
-  const root = mkdtempSync(join(tmpdir(), 'ah-release-build-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid-release-build-'))
   roots.push(root)
-  write(join(root, 'package.json'), `${JSON.stringify({ version: environment.AH_CLIENT_VERSION ?? '0.0.1' })}\n`)
+  write(join(root, 'package.json'), `${JSON.stringify({ version: environment.SQUID_CLIENT_VERSION ?? '0.0.1' })}\n`)
   write(join(root, 'apps/web/dist/index.html'), '<main></main>')
   write(join(root, 'packages/client/example/lib/client.js'), 'module.exports = {}\n')
   writeClientBuildRecord(root, environment)
@@ -44,129 +44,129 @@ afterEach(() => {
 
 describe('release families', () => {
   it('publishes all current experimental packages', () => {
-    const members = releaseFamily('ah').members(resolve(import.meta.dirname, '../..'))
+    const members = releaseFamily('squid').members(resolve(import.meta.dirname, '../..'))
 
     expect(members
       .filter(member => member.directory.startsWith('packages/experimental/'))
       .map(member => member.name)).toEqual([
-      '@anotherharness/ah-experimental-agent-team-profile',
-      '@anotherharness/ah-experimental-agent-team',
-      '@anotherharness/ah-experimental-api-speech-to-text',
-      '@anotherharness/ah-experimental-auto-review',
-      '@anotherharness/ah-experimental-badge-skill-bundle',
-      '@anotherharness/ah-experimental-browser-use-chrome-devtools-mcp',
-      '@anotherharness/ah-experimental-browser-use-playwright-mcp',
-      '@anotherharness/ah-experimental-browser-use-runtime',
-      '@anotherharness/ah-experimental-browser-use-stagehand-native',
-      '@anotherharness/ah-experimental-claude-code-mods',
-      '@anotherharness/ah-experimental-client-ui-agent-team',
-      '@anotherharness/ah-experimental-client-ui-claude-code-mods',
-      '@anotherharness/ah-experimental-client-ui-cot-translation',
-      '@anotherharness/ah-experimental-client-ui-voice-input',
-      '@anotherharness/ah-experimental-computer-use-cua-driver-mcp',
-      '@anotherharness/ah-experimental-computer-use-cua-driver-native',
-      '@anotherharness/ah-experimental-cot-translation-bundle',
-      '@anotherharness/ah-hook-protocol',
-      '@anotherharness/ah-hooks-claude-code',
-      '@anotherharness/ah-hooks-codex',
-      '@anotherharness/ah-experimental-inspector-profile',
-      '@anotherharness/ah-experimental-inspector',
-      '@anotherharness/ah-experimental-ptc-runtime-python',
-      '@anotherharness/ah-experimental-ralph-bundle',
-      '@anotherharness/ah-experimental-session-inspector',
-      '@anotherharness/ah-experimental-session-search',
-      '@anotherharness/ah-session-title-all-prompts-llm',
-      '@anotherharness/ah-experimental-session-titles-bundle',
-      '@anotherharness/ah-skill-badge',
-      '@anotherharness/ah-experimental-speech-to-text-sensevoice',
-      '@anotherharness/ah-experimental-speech-to-text',
-      '@anotherharness/ah-experimental-terminal-bundle',
-      '@anotherharness/ah-experimental-tool-agent-team',
-      '@anotherharness/ah-tool-ralph',
-      '@anotherharness/ah-tool-session-query',
-      '@anotherharness/ah-tool-terminal',
-      '@anotherharness/ah-experimental-tool-worktree',
-      '@anotherharness/ah-experimental-translator',
-      '@anotherharness/ah-experimental-voice-input-bundle',
-      '@anotherharness/ah-webhook-github',
-      '@anotherharness/ah-webhook',
-      '@anotherharness/ah-experimental-webworker-packer',
-      '@anotherharness/ah-experimental-webworker-runtime',
-      '@anotherharness/ah-experimental-worktree',
+      '@squidharness/squid-experimental-agent-team-profile',
+      '@squidharness/squid-experimental-agent-team',
+      '@squidharness/squid-experimental-api-speech-to-text',
+      '@squidharness/squid-experimental-auto-review',
+      '@squidharness/squid-experimental-badge-skill-bundle',
+      '@squidharness/squid-experimental-browser-use-chrome-devtools-mcp',
+      '@squidharness/squid-experimental-browser-use-playwright-mcp',
+      '@squidharness/squid-experimental-browser-use-runtime',
+      '@squidharness/squid-experimental-browser-use-stagehand-native',
+      '@squidharness/squid-experimental-claude-code-mods',
+      '@squidharness/squid-experimental-client-ui-agent-team',
+      '@squidharness/squid-experimental-client-ui-claude-code-mods',
+      '@squidharness/squid-experimental-client-ui-cot-translation',
+      '@squidharness/squid-experimental-client-ui-voice-input',
+      '@squidharness/squid-experimental-computer-use-cua-driver-mcp',
+      '@squidharness/squid-experimental-computer-use-cua-driver-native',
+      '@squidharness/squid-experimental-cot-translation-bundle',
+      '@squidharness/squid-hook-protocol',
+      '@squidharness/squid-hooks-claude-code',
+      '@squidharness/squid-hooks-codex',
+      '@squidharness/squid-experimental-inspector-profile',
+      '@squidharness/squid-experimental-inspector',
+      '@squidharness/squid-experimental-ptc-runtime-python',
+      '@squidharness/squid-experimental-ralph-bundle',
+      '@squidharness/squid-experimental-session-inspector',
+      '@squidharness/squid-experimental-session-search',
+      '@squidharness/squid-session-title-all-prompts-llm',
+      '@squidharness/squid-experimental-session-titles-bundle',
+      '@squidharness/squid-skill-badge',
+      '@squidharness/squid-experimental-speech-to-text-sensevoice',
+      '@squidharness/squid-experimental-speech-to-text',
+      '@squidharness/squid-experimental-terminal-bundle',
+      '@squidharness/squid-experimental-tool-agent-team',
+      '@squidharness/squid-tool-ralph',
+      '@squidharness/squid-tool-session-query',
+      '@squidharness/squid-tool-terminal',
+      '@squidharness/squid-experimental-tool-worktree',
+      '@squidharness/squid-experimental-translator',
+      '@squidharness/squid-experimental-voice-input-bundle',
+      '@squidharness/squid-webhook-github',
+      '@squidharness/squid-webhook',
+      '@squidharness/squid-experimental-webworker-packer',
+      '@squidharness/squid-experimental-webworker-runtime',
+      '@squidharness/squid-experimental-worktree',
     ])
   })
 
   it('excludes private applications from the publish set', () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-release-private-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-release-private-'))
     roots.push(root)
-    write(join(root, 'apps/public/package.json'), '{"name":"@anotherharness/ah-public","version":"0.0.1"}\n')
-    write(join(root, 'apps/private/package.json'), '{"name":"@anotherharness/ah-private","version":"0.0.1","private":true}\n')
+    write(join(root, 'apps/public/package.json'), '{"name":"@squidharness/squid-public","version":"0.0.1"}\n')
+    write(join(root, 'apps/private/package.json'), '{"name":"@squidharness/squid-private","version":"0.0.1","private":true}\n')
 
-    expect(releaseFamily('ah').members(root).map(entry => entry.name)).toEqual(['@anotherharness/ah-public'])
+    expect(releaseFamily('squid').members(root).map(entry => entry.name)).toEqual(['@squidharness/squid-public'])
   })
 
   it('publishes unlisted experimental packages while retaining private exclusions', () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-release-experimental-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-release-experimental-'))
     roots.push(root)
     write(join(root, 'packages/experimental/prototype/package.json'), JSON.stringify({
-      name: '@anotherharness/ah-experimental-prototype',
+      name: '@squidharness/squid-experimental-prototype',
       version: '0.0.1',
       publishConfig: { access: 'public' },
     }))
     write(join(root, 'packages/experimental/inspector/package.json'), JSON.stringify({
-      name: '@anotherharness/ah-experimental-inspector',
+      name: '@squidharness/squid-experimental-inspector',
       version: '0.0.1',
       private: true,
     }))
 
-    expect(releaseFamily('ah').members(root).map(entry => entry.name)).toEqual([
-      '@anotherharness/ah-experimental-prototype',
+    expect(releaseFamily('squid').members(root).map(entry => entry.name)).toEqual([
+      '@squidharness/squid-experimental-prototype',
     ])
   })
 
-  it('bumps private ah workspaces without adding release tags', () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-release-version-'))
+  it('bumps private squid workspaces without adding release tags', () => {
+    const root = mkdtempSync(join(tmpdir(), 'squid-release-version-'))
     roots.push(root)
     write(join(root, 'package.json'), '{"version":"0.0.1"}\n')
     write(join(root, 'apps/desktop/package.json'), '{"version":"0.0.1","private":true}\n')
     write(join(root, 'packages/experimental/prototype/package.json'), '{"version":"0.0.1","private":true}\n')
     write(join(root, 'packages/core/unselected/package.json'), '{"version":"0.0.1"}\n')
 
-    const ah = releaseFamily('ah')
-    const published = member('packages/core/published', '@anotherharness/ah-published')
-    const { planned } = planShared(ah, root, [published], '0.0.2')
+    const squid = releaseFamily('squid')
+    const published = member('packages/core/published', '@squidharness/squid-published')
+    const { planned } = planShared(squid, root, [published], '0.0.2')
 
     expect(planned.map(entry => ({ path: entry.manifestPath, tag: entry.tag }))).toEqual([
       { path: 'package.json', tag: undefined },
-      { path: 'packages/core/published/package.json', tag: 'ah-v0.0.2' },
+      { path: 'packages/core/published/package.json', tag: 'squid-v0.0.2' },
       { path: 'apps/desktop/package.json', tag: undefined },
       { path: 'packages/experimental/prototype/package.json', tag: undefined },
     ])
   })
 
   it.each(['0.0.2-alpha.1', '0.0.2-canary.1', '0.0.2-rc.1'])(
-    'accepts the explicit ah prerelease version %s',
+    'accepts the explicit squid prerelease version %s',
     (version) => {
-      const root = mkdtempSync(join(tmpdir(), 'ah-release-prerelease-'))
+      const root = mkdtempSync(join(tmpdir(), 'squid-release-prerelease-'))
       roots.push(root)
       write(join(root, 'package.json'), '{"version":"0.0.1"}\n')
 
-      const ah = releaseFamily('ah')
-      const published = member('packages/core/published', '@anotherharness/ah-published')
-      const plan = planShared(ah, root, [published], version)
+      const squid = releaseFamily('squid')
+      const published = member('packages/core/published', '@squidharness/squid-published')
+      const plan = planShared(squid, root, [published], version)
 
       expect(plan.version).toBe(version)
-      expect(plan.planned[1]?.tag).toBe(`ah-v${version}`)
+      expect(plan.planned[1]?.tag).toBe(`squid-v${version}`)
     },
   )
 
-  it('names one tag for the whole ah family and one per vendored package', () => {
-    const ah = releaseFamily('ah')
+  it('names one tag for the whole squid family and one per vendored package', () => {
+    const squid = releaseFamily('squid')
     const vendor = releaseFamily('vendor')
-    const cli = member('apps/cli', '@anotherharness/ah')
-    const cordis = { ...member('vendor/cordis', '@anotherharness/cordis'), version: '4.0.1' }
+    const cli = member('apps/cli', '@squidharness/squid')
+    const cordis = { ...member('vendor/cordis', '@squidharness/cordis'), version: '4.0.1' }
 
-    expect(ah.tagFor(cli)).toBe('ah-v0.0.1')
+    expect(squid.tagFor(cli)).toBe('squid-v0.0.1')
     expect(vendor.tagFor(cordis)).toBe('vendor-cordis-v4.0.1')
     // The prefix is constructed, not recovered from a tag: a version with a
     // hyphen would defeat any suffix-stripping.
@@ -174,227 +174,228 @@ describe('release families', () => {
     expect(vendor.tagFor({ ...cordis, version: '4.0.0-rc.7' })).toBe('vendor-cordis-v4.0.0-rc.7')
   })
 
-  it('assigns alpha and canary dist-tags only to ah releases', () => {
-    const ah = releaseFamily('ah')
+  it('assigns alpha and canary dist-tags only to squid releases', () => {
+    const squid = releaseFamily('squid')
     const vendor = releaseFamily('vendor')
 
-    expect(ah.distTagForVersion('0.0.2-alpha.1')).toBe('alpha')
-    expect(ah.distTagForVersion('0.0.2-canary.1')).toBe('canary')
-    expect(ah.distTagForVersion('0.0.2-rc.1')).toBe('next')
-    expect(ah.distTagForVersion('0.0.2')).toBeUndefined()
+    expect(squid.distTagForVersion('0.0.2-alpha.1')).toBe('alpha')
+    expect(squid.distTagForVersion('0.0.2-canary.1')).toBe('canary')
+    expect(squid.distTagForVersion('0.0.2-rc.1')).toBe('next')
+    expect(squid.distTagForVersion('0.0.2')).toBeUndefined()
     expect(vendor.distTagForVersion('4.0.1-alpha.1')).toBe('next')
     expect(vendor.distTagForVersion('4.0.1-canary.1')).toBe('next')
   })
 
   it('rejects a family whose members disagree on the shared version', () => {
-    const ah = releaseFamily('ah')
-    const members = [member('apps/cli', '@anotherharness/ah'), { ...member('apps/web', '@anotherharness/ah-web-frontend'), version: '0.0.2' }]
+    const squid = releaseFamily('squid')
+    const members = [member('apps/cli', '@squidharness/squid'), { ...member('apps/web', '@squidharness/squid-web-frontend'), version: '0.0.2' }]
 
-    expect(() => { ah.verifyVersions(members) }).toThrow(/must share one version/)
-    expect(() => { ah.verifyVersions([members[0]!]) }).not.toThrow()
+    expect(() => { squid.verifyVersions(members) }).toThrow(/must share one version/)
+    expect(() => { squid.verifyVersions([members[0]!]) }).not.toThrow()
   })
 
   it('accepts independent vendored versions and rejects an unpublishable one', () => {
     const vendor = releaseFamily('vendor')
     const members = [
-      { ...member('vendor/cordis', '@anotherharness/cordis'), version: '4.0.1' },
-      { ...member('vendor/cosmokit', '@anotherharness/cosmokit'), version: '1.8.2' },
+      { ...member('vendor/cordis', '@squidharness/cordis'), version: '4.0.1' },
+      { ...member('vendor/cosmokit', '@squidharness/cosmokit'), version: '1.8.2' },
     ]
 
     expect(() => { vendor.verifyVersions(members) }).not.toThrow()
     expect(() => { vendor.verifyVersions([{ ...members[0]!, version: 'latest' }]) }).toThrow(/unpublishable version/)
   })
 
-  it('requires a current official client build only for ah artifacts', () => {
-    const ah = releaseFamily('ah')
+  it('requires a current official client build only for squid artifacts', () => {
+    const squid = releaseFamily('squid')
     const vendor = releaseFamily('vendor')
     const officialEnvironment = officialClientBuildEnvironment(resolve(import.meta.dirname, '../..'))
-    vi.stubEnv('AH_CLIENT_COMMIT_HASH', officialEnvironment.AH_CLIENT_COMMIT_HASH)
+    vi.stubEnv('SQUID_CLIENT_COMMIT_HASH', officialEnvironment.SQUID_CLIENT_COMMIT_HASH)
     const official = buildFixture(officialEnvironment)
     const defaultBuild = buildFixture({})
     const missing = join(defaultBuild, 'missing')
-    write(join(missing, 'package.json'), `${JSON.stringify({ version: officialEnvironment.AH_CLIENT_VERSION })}\n`)
+    write(join(missing, 'package.json'), `${JSON.stringify({ version: officialEnvironment.SQUID_CLIENT_VERSION })}\n`)
 
-    expect(() => { ah.verifyBuildArtifacts(official) }).not.toThrow()
-    expect(() => { ah.verifyBuildArtifacts(defaultBuild) }).toThrow(/AH_CLIENT_TITLE/)
-    expect(() => { ah.verifyBuildArtifacts(missing) }).toThrow(/record.*missing/)
+    expect(() => { squid.verifyBuildArtifacts(official) }).not.toThrow()
+    expect(() => { squid.verifyBuildArtifacts(defaultBuild) }).toThrow(/SQUID_CLIENT_TITLE/)
+    expect(() => { squid.verifyBuildArtifacts(missing) }).toThrow(/record.*missing/)
     expect(() => { vendor.verifyBuildArtifacts(missing) }).not.toThrow()
 
     write(join(official, 'packages/client/example/lib/client.js'), 'module.exports = { changed: true }\n')
-    expect(() => { ah.verifyBuildArtifacts(official) }).toThrow(/artifacts differ/)
+    expect(() => { squid.verifyBuildArtifacts(official) }).toThrow(/artifacts differ/)
   })
 
   it('publishes a dependency before its consumer, and orders ties by name', () => {
-    const ah = releaseFamily('ah')
+    const squid = releaseFamily('squid')
     const members = [
-      member('packages/a/consumer', '@anotherharness/ah-consumer', { dependencies: { '@anotherharness/ah-library': 'workspace:^' } }),
-      member('packages/a/library', '@anotherharness/ah-library'),
-      member('packages/a/zebra', '@anotherharness/ah-zebra'),
+      member('packages/a/consumer', '@squidharness/squid-consumer', { dependencies: { '@squidharness/squid-library': 'workspace:^' } }),
+      member('packages/a/library', '@squidharness/squid-library'),
+      member('packages/a/zebra', '@squidharness/squid-zebra'),
     ]
 
-    expect(ah.publishOrder(members).order.map(entry => entry.name)).toEqual([
-      '@anotherharness/ah-library',
-      '@anotherharness/ah-consumer',
-      '@anotherharness/ah-zebra',
+    expect(squid.publishOrder(members).order.map(entry => entry.name)).toEqual([
+      '@squidharness/squid-library',
+      '@squidharness/squid-consumer',
+      '@squidharness/squid-zebra',
     ])
   })
 
-  it('publishes on-demand catalog members before ah without adding installed dependencies', () => {
-    const ah = member('apps/cli', '@anotherharness/ah')
+  it('publishes on-demand catalog members before squid without adding installed dependencies', () => {
+    const squid = member('apps/cli', '@squidharness/squid')
     const providers = ON_DEMAND_BUNDLES.map(name => member(`packages/subagent/${name}`, name))
-    const plan = releaseFamily('ah').publishOrder([ah, ...providers])
-    expect(plan.order.map(entry => entry.name)).toEqual([...ON_DEMAND_BUNDLES, ah.name])
-    expect(ah.manifest).toEqual({})
+    const plan = releaseFamily('squid').publishOrder([squid, ...providers])
+    expect(plan.order.map(entry => entry.name)).toEqual([...ON_DEMAND_BUNDLES, squid.name])
+    expect(squid.manifest).toEqual({})
     expect(plan.droppedPeerEdges).toEqual([])
   })
 
   it('rejects an advertised provider missing from the public release family', () => {
-    expect(() => releaseFamily('ah').publishOrder([member('apps/cli', '@anotherharness/ah')]))
+    expect(() => releaseFamily('squid').publishOrder([member('apps/cli', '@squidharness/squid')]))
       .toThrow('Official catalog prerequisite')
   })
 
-  it('keeps catalog prerequisites ahead of a ah peer declaration', () => {
-    const ah = member('apps/cli', '@anotherharness/ah')
+  it('keeps catalog prerequisites ahead of a squid peer declaration', () => {
+    const squid = member('apps/cli', '@squidharness/squid')
     const providers = ON_DEMAND_BUNDLES.map(name => member(`packages/subagent/${name}`, name, {
-      peerDependencies: { '@anotherharness/ah': 'workspace:*' },
+      peerDependencies: { '@squidharness/squid': 'workspace:*' },
     }))
-    const plan = releaseFamily('ah').publishOrder([ah, ...providers])
-    expect(plan.order.map(entry => entry.name)).toEqual([...ON_DEMAND_BUNDLES, ah.name])
-    expect(plan.droppedPeerEdges).toEqual(ON_DEMAND_BUNDLES.map(name => ({ consumer: name, peer: ah.name })))
+    const plan = releaseFamily('squid').publishOrder([squid, ...providers])
+    expect(plan.order.map(entry => entry.name)).toEqual([...ON_DEMAND_BUNDLES, squid.name])
+    expect(plan.droppedPeerEdges).toEqual(ON_DEMAND_BUNDLES.map(name => ({ consumer: name, peer: squid.name })))
   })
 
   it.each(['dependencies', 'optionalDependencies', 'peerDependencies'])(
-    'requires exact packed AH %s while preserving external ranges', (section) => {
-      const pkg = member('packages/example/provider', '@anotherharness/ah-provider')
-      const family = releaseFamily('ah')
-      const manifest = { name: pkg.name, version: pkg.version, [section]: { '@anotherharness/ah-tools': pkg.version, external: '^4.0.0' } }
+    'requires exact packed SQUID %s while preserving external ranges', (section) => {
+      const pkg = member('packages/example/provider', '@squidharness/squid-provider')
+      const family = releaseFamily('squid')
+      const manifest = { name: pkg.name, version: pkg.version, [section]: { '@squidharness/squid-tools': pkg.version, external: '^4.0.0' } }
       expect(() => { family.validatePackedManifest(pkg, manifest) }).not.toThrow()
       for (const range of ['workspace:*', '^0.0.1', '~0.0.1', '0.0.2', '*']) {
-        expect(() => { family.validatePackedManifest(pkg, { ...manifest, [section]: { '@anotherharness/ah-tools': range } }) })
-          .toThrow(`packed ${section}.@anotherharness/ah-tools must equal`)
+        expect(() => { family.validatePackedManifest(pkg, { ...manifest, [section]: { '@squidharness/squid-tools': range } }) })
+          .toThrow(`packed ${section}.@squidharness/squid-tools must equal`)
       }
     },
   )
 
   it('checks packed identities and preserves independent vendor versions', () => {
-    const pkg = member('vendor/example', '@anotherharness/example')
+    const pkg = member('vendor/example', '@squidharness/example')
     const family = releaseFamily('vendor')
-    expect(() => { family.validatePackedManifest(pkg, { name: pkg.name, version: pkg.version, dependencies: { '@anotherharness/ah-tools': '^4.0.0' } }) })
+    expect(() => { family.validatePackedManifest(pkg, { name: pkg.name, version: pkg.version, dependencies: { '@squidharness/squid-tools': '^4.0.0' } }) })
       .not.toThrow()
-    expect(() => { family.validatePackedManifest(pkg, { name: '@anotherharness/other', version: pkg.version }) }).toThrow('packed identity')
+    expect(() => { family.validatePackedManifest(pkg, { name: '@squidharness/other', version: pkg.version }) }).toThrow('packed identity')
     expect(() => { family.validatePackedManifest(pkg, { name: pkg.name, version: '0.0.2' }) }).toThrow('packed identity')
   })
 
   it('reports a runtime dependency cycle instead of emitting an arbitrary order', () => {
-    const ah = releaseFamily('ah')
+    const squid = releaseFamily('squid')
     const members = [
-      member('packages/a/left', '@anotherharness/ah-left', { dependencies: { '@anotherharness/ah-right': 'workspace:^' } }),
-      member('packages/a/right', '@anotherharness/ah-right', { dependencies: { '@anotherharness/ah-left': 'workspace:^' } }),
+      member('packages/a/left', '@squidharness/squid-left', { dependencies: { '@squidharness/squid-right': 'workspace:^' } }),
+      member('packages/a/right', '@squidharness/squid-right', { dependencies: { '@squidharness/squid-left': 'workspace:^' } }),
     ]
 
-    expect(() => { ah.publishOrder(members) }).toThrow(/dependency cycle/)
+    expect(() => { squid.publishOrder(members) }).toThrow(/dependency cycle/)
   })
 
   it('publishes a peer before its consumer', () => {
-    const ah = releaseFamily('ah')
+    const squid = releaseFamily('squid')
     const members = [
-      member('packages/a/consumer', '@anotherharness/ah-consumer', { peerDependencies: { '@anotherharness/ah-zebra': 'workspace:^' } }),
-      member('packages/a/zebra', '@anotherharness/ah-zebra'),
+      member('packages/a/consumer', '@squidharness/squid-consumer', { peerDependencies: { '@squidharness/squid-zebra': 'workspace:^' } }),
+      member('packages/a/zebra', '@squidharness/squid-zebra'),
     ]
 
     // Name order alone would place the consumer first; the peer edge moves it.
-    expect(ah.publishOrder(members).order.map(entry => entry.name)).toEqual([
-      '@anotherharness/ah-zebra',
-      '@anotherharness/ah-consumer',
+    expect(squid.publishOrder(members).order.map(entry => entry.name)).toEqual([
+      '@squidharness/squid-zebra',
+      '@squidharness/squid-consumer',
     ])
   })
 
   it('orders around a peer cycle rather than refusing to publish, and reports the edge it dropped', () => {
-    const ah = releaseFamily('ah')
+    const squid = releaseFamily('squid')
     const members = [
-      member('packages/a/left', '@anotherharness/ah-left', { peerDependencies: { '@anotherharness/ah-right': 'workspace:^' } }),
-      member('packages/a/right', '@anotherharness/ah-right', { peerDependencies: { '@anotherharness/ah-left': 'workspace:^' } }),
+      member('packages/a/left', '@squidharness/squid-left', { peerDependencies: { '@squidharness/squid-right': 'workspace:^' } }),
+      member('packages/a/right', '@squidharness/squid-right', { peerDependencies: { '@squidharness/squid-left': 'workspace:^' } }),
     ]
 
     // Sibling packages declare each other as peers, and npm treats an unmet peer
     // as a warning, so this pair has to publish rather than fail the release.
-    const plan = ah.publishOrder(members)
+    const plan = squid.publishOrder(members)
     expect(plan.order.map(entry => entry.name)).toEqual([
-      '@anotherharness/ah-right',
-      '@anotherharness/ah-left',
+      '@squidharness/squid-right',
+      '@squidharness/squid-left',
     ])
     // One of the two edges has to give, and which one it is belongs in the log.
     expect(plan.droppedPeerEdges).toEqual([
-      { consumer: '@anotherharness/ah-right', peer: '@anotherharness/ah-left' },
+      { consumer: '@squidharness/squid-right', peer: '@squidharness/squid-left' },
     ])
   })
 
   it('honours an install edge even when a peer cycle surrounds it', () => {
-    const ah = releaseFamily('ah')
+    const squid = releaseFamily('squid')
     const members = [
-      member('packages/a/base', '@anotherharness/ah-base', { peerDependencies: { '@anotherharness/ah-consumer': 'workspace:^' } }),
-      member('packages/a/consumer', '@anotherharness/ah-consumer', {
-        dependencies: { '@anotherharness/ah-base': 'workspace:^' },
-        peerDependencies: { '@anotherharness/ah-base': 'workspace:^' },
+      member('packages/a/base', '@squidharness/squid-base', { peerDependencies: { '@squidharness/squid-consumer': 'workspace:^' } }),
+      member('packages/a/consumer', '@squidharness/squid-consumer', {
+        dependencies: { '@squidharness/squid-base': 'workspace:^' },
+        peerDependencies: { '@squidharness/squid-base': 'workspace:^' },
       }),
     ]
 
     // The install edge is absolute: base publishes first, and the peer edge that
     // would reverse it is the one dropped.
-    const plan = ah.publishOrder(members)
+    const plan = squid.publishOrder(members)
     expect(plan.order.map(entry => entry.name)).toEqual([
-      '@anotherharness/ah-base',
-      '@anotherharness/ah-consumer',
+      '@squidharness/squid-base',
+      '@squidharness/squid-consumer',
     ])
     expect(plan.droppedPeerEdges).toEqual([
-      { consumer: '@anotherharness/ah-base', peer: '@anotherharness/ah-consumer' },
+      { consumer: '@squidharness/squid-base', peer: '@squidharness/squid-consumer' },
     ])
   })
 
   it('refuses an order that would publish a consumer before a dependency it installs', () => {
-    const ah = releaseFamily('ah')
+    const squid = releaseFamily('squid')
     const members = [
-      member('packages/a/alpha', '@anotherharness/ah-alpha', { peerDependencies: { '@anotherharness/ah-bravo': 'workspace:^' } }),
-      member('packages/a/bravo', '@anotherharness/ah-bravo', { peerDependencies: { '@anotherharness/ah-charlie': 'workspace:^' } }),
-      member('packages/a/charlie', '@anotherharness/ah-charlie', { dependencies: { '@anotherharness/ah-alpha': 'workspace:^' } }),
+      member('packages/a/alpha', '@squidharness/squid-alpha', { peerDependencies: { '@squidharness/squid-bravo': 'workspace:^' } }),
+      member('packages/a/bravo', '@squidharness/squid-bravo', { peerDependencies: { '@squidharness/squid-charlie': 'workspace:^' } }),
+      member('packages/a/charlie', '@squidharness/squid-charlie', { dependencies: { '@squidharness/squid-alpha': 'workspace:^' } }),
     ]
 
     // A cycle of two peer edges closed by one install edge: dropping a peer edge
     // would order this, and the traversal drops the install edge instead. That
     // order would publish charlie before the alpha it installs, so it is refused
     // here rather than published.
-    expect(() => { ah.publishOrder(members) }).toThrow(/no publish order honours @anotherharness\/ah-charlie -> @anotherharness\/ah-alpha/)
+    expect(() => { squid.publishOrder(members) })
+      .toThrow(/no publish order honours @squidharness\/squid-charlie -> @squidharness\/squid-alpha/)
   })
 
   it('ignores devDependencies when ordering', () => {
-    const ah = releaseFamily('ah')
+    const squid = releaseFamily('squid')
     const members = [
-      member('packages/a/alpha', '@anotherharness/ah-alpha', { devDependencies: { '@anotherharness/ah-zebra': 'workspace:^' } }),
-      member('packages/a/zebra', '@anotherharness/ah-zebra'),
+      member('packages/a/alpha', '@squidharness/squid-alpha', { devDependencies: { '@squidharness/squid-zebra': 'workspace:^' } }),
+      member('packages/a/zebra', '@squidharness/squid-zebra'),
     ]
 
     // A dev dependency is absent from the published package, so it must not move
     // the consumer behind it.
-    expect(ah.publishOrder(members).order.map(entry => entry.name)).toEqual([
-      '@anotherharness/ah-alpha',
-      '@anotherharness/ah-zebra',
+    expect(squid.publishOrder(members).order.map(entry => entry.name)).toEqual([
+      '@squidharness/squid-alpha',
+      '@squidharness/squid-zebra',
     ])
   })
 
-  it('applies the harness payload policy to ah and keeps upstream payloads for vendored packages', () => {
-    const ah = releaseFamily('ah')
+  it('applies the harness payload policy to squid and keeps upstream payloads for vendored packages', () => {
+    const squid = releaseFamily('squid')
     const vendor = releaseFamily('vendor')
-    const harness = member('packages/a/library', '@anotherharness/ah-library')
-    const vendored = member('vendor/cordis', '@anotherharness/cordis')
+    const harness = member('packages/a/library', '@squidharness/squid-library')
+    const vendored = member('vendor/cordis', '@squidharness/cordis')
 
-    expect(() => { ah.validatePayload(harness, ['package/lib/index.js', 'package/src/index.ts']) })
+    expect(() => { squid.validatePayload(harness, ['package/lib/index.js', 'package/src/index.ts']) })
       .toThrow(/publishes source file/)
     expect(() => { vendor.validatePayload(vendored, ['package/lib/index.js', 'package/src/index.ts']) }).not.toThrow()
     expect(() => { vendor.validatePayload(vendored, []) }).toThrow(/empty tarball/)
   })
 
   it('drives the installed entry only for the family that publishes one', () => {
-    expect(releaseFamily('ah').installedEntry).toEqual({ packageName: '@anotherharness/ah', binPath: 'lib/bin.js' })
+    expect(releaseFamily('squid').installedEntry).toEqual({ packageName: '@squidharness/squid', binPath: 'lib/bin.js' })
     expect(releaseFamily('vendor').installedEntry).toBeUndefined()
   })
 
@@ -455,10 +456,10 @@ describe('version precedence', () => {
 })
 
 describe('payload change judgement', () => {
-  const sourceShipping = member('vendor/cosmokit', '@anotherharness/cosmokit', {
+  const sourceShipping = member('vendor/cosmokit', '@squidharness/cosmokit', {
     files: ['lib/index.js', 'lib/types/**/*.d.ts', 'src'],
   })
-  const buildOutputOnly = member('vendor/cordis', '@anotherharness/cordis', {
+  const buildOutputOnly = member('vendor/cordis', '@squidharness/cordis', {
     files: ['lib/index.js', 'lib/types/**/*.d.ts', 'bin.js'],
   })
 
@@ -483,7 +484,7 @@ describe('payload change judgement', () => {
     // unnecessary patch bump, while under-reporting fails the next publish on a
     // version whose bytes moved.
     expect(reachesPayload(sourceShipping, 'vendor/cosmokit/README.i18n.yaml')).toBe(true)
-    expect(reachesPayload(member('packages/a/library', '@anotherharness/ah-library', { files: ['lib/index.js'] }),
+    expect(reachesPayload(member('packages/a/library', '@squidharness/squid-library', { files: ['lib/index.js'] }),
       'packages/a/library/tests/library.spec.ts')).toBe(false)
   })
 })

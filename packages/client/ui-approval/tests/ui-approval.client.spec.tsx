@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
-import { Context } from '@anotherharness/cordis'
-import { createScope, scopeOf } from '@anotherharness/ah-api-session-controller/client'
-import type { ToolCallId } from '@anotherharness/ah-llm'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { Context } from '@squidharness/cordis'
+import { createScope, scopeOf } from '@squidharness/squid-api-session-controller/client'
+import type { ToolCallId } from '@squidharness/squid-llm'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ApprovalPanel } from '../src/client/ApprovalPanel.tsx'

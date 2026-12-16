@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { updateVolatile } from '@anotherharness/cosmokit'
-import type { Agent } from '@anotherharness/ah-agent'
-import { SessionId } from '@anotherharness/ah-session'
+import { updateVolatile } from '@squidharness/cosmokit'
+import type { Agent } from '@squidharness/squid-agent'
+import { SessionId } from '@squidharness/squid-session'
 import * as fallback from '../src/index.ts'
 import { routeKey } from '../src/index.ts'
 import {

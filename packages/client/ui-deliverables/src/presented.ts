@@ -1,7 +1,7 @@
 /** Validate declared workspace paths and address their native-open actions. */
-import type { PresentedFile } from '@anotherharness/ah-tool-present/types'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { ToolCallId } from '@anotherharness/ah-llm/brand'
+import type { PresentedFile } from '@squidharness/squid-tool-present/types'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { ToolCallId } from '@squidharness/squid-llm/brand'
 
 /** Authenticated POST route for opening a workspace file on the Host desktop. */
 export const PRESENT_OPEN_PATH = '/api/present.open'

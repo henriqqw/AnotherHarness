@@ -17,15 +17,19 @@ import { dirname, isAbsolute, join, resolve } from 'node:path'
 import lefthookPackage from 'lefthook/package.json' with { type: 'json' }
 
 const MINIMUM_GIT = [2, 26, 0]
-const HOOKS_DIRECTORY = 'ah-hooks'
-const OWNERSHIP_MARKER = '.ah-lefthook-owned'
+const HOOKS_DIRECTORY = 'squid-hooks'
+const OWNERSHIP_MARKER = '.squid-lefthook-owned'
 const OWNERSHIP_MARKER_VERSION = 1
-const OWNERSHIP_MARKER_OWNER = 'another-harness worktree-local lefthook hooks'
-const INSTALL_LOCK = 'ah-lefthook-install.lock'
+const OWNERSHIP_MARKER_OWNER = 'squidharness worktree-local lefthook hooks'
+// Names written before the SQUID rename; a checkout installed then still points git at them.
+const LEGACY_HOOKS_DIRECTORY = 'ah-hooks'
+const LEGACY_OWNERSHIP_MARKER = '.ah-lefthook-owned'
+const LEGACY_OWNERSHIP_MARKER_OWNER = 'another-harness worktree-local lefthook hooks'
+const INSTALL_LOCK = 'squid-lefthook-install.lock'
 const INSTALL_LOCK_TIMEOUT_MS = 30_000
 const INSTALL_LOCK_INITIALIZATION_TIMEOUT_MS = 5_000
 const INSTALL_LOCK_POLL_MS = 50
-const ALLOW_HOOKS_PATH_OVERRIDE = 'AH_LEFTHOOK_ALLOW_HOOKS_PATH_OVERRIDE'
+const ALLOW_HOOKS_PATH_OVERRIDE = 'SQUID_LEFTHOOK_ALLOW_HOOKS_PATH_OVERRIDE'
 const REPOSITORY_EXTENSION_PATTERN = '^extensions\\.'
 function errorCode(error) {
   return typeof error === 'object' && error !== null && 'code' in error
@@ -391,14 +395,14 @@ async function acquireInstallLock(commonDirectory) {
   const deadline = Date.now() + INSTALL_LOCK_TIMEOUT_MS
   const ownedRecord = `${String(process.pid)} ${randomUUID()}\n`
   let initializingLock
-  let observeBarrier = process.env.AH_TEST_LEFTHOOK_LOCK_OBSERVE_BARRIER
+  let observeBarrier = process.env.SQUID_TEST_LEFTHOOK_LOCK_OBSERVE_BARRIER
   while (true) {
     try {
       const lockHandle = await accessInstallLock(() => openSync(lockPath, 'wx', 0o600), deadline)
       let ownedStat
       try {
         ownedStat = fstatSync(lockHandle)
-        const publicationBarrier = process.env.AH_TEST_LEFTHOOK_LOCK_PUBLISH_BARRIER
+        const publicationBarrier = process.env.SQUID_TEST_LEFTHOOK_LOCK_PUBLISH_BARRIER
         if (publicationBarrier !== undefined) await waitForLockTestBarrier(publicationBarrier)
         writeFileSync(lockHandle, ownedRecord)
       } finally {
@@ -487,7 +491,7 @@ function parseOwnershipMarker(content) {
     typeof parsed !== 'object'
     || parsed === null
     || parsed.version !== OWNERSHIP_MARKER_VERSION
-    || parsed.owner !== OWNERSHIP_MARKER_OWNER
+    || (parsed.owner !== OWNERSHIP_MARKER_OWNER && parsed.owner !== LEGACY_OWNERSHIP_MARKER_OWNER)
     || typeof parsed.hooksPath !== 'string'
     || !isAbsolute(parsed.hooksPath)
   ) {
@@ -497,7 +501,8 @@ function parseOwnershipMarker(content) {
 }
 
 function inspectOwnedHooksDirectory(hooksPath) {
-  const markerPath = join(hooksPath, OWNERSHIP_MARKER)
+  const legacyMarkerPath = join(hooksPath, LEGACY_OWNERSHIP_MARKER)
+  const markerPath = existsSync(legacyMarkerPath) ? legacyMarkerPath : join(hooksPath, OWNERSHIP_MARKER)
   if (!existsSync(hooksPath)) return undefined
   const hooksStat = lstatSync(hooksPath)
   if (!hooksStat.isDirectory() || hooksStat.isSymbolicLink()) {
@@ -514,7 +519,7 @@ function inspectOwnedHooksDirectory(hooksPath) {
     throw new Error(`refusing to overwrite hooks directory with an invalid ownership marker: ${hooksPath}`)
   }
   for (const name of readdirSync(hooksPath)) {
-    if (name === OWNERSHIP_MARKER) continue
+    if (name === OWNERSHIP_MARKER || name === LEGACY_OWNERSHIP_MARKER) continue
     const entryPath = join(hooksPath, name)
     const entryStat = lstatSync(entryPath)
     if (!entryStat.isFile() || entryStat.isSymbolicLink() || entryStat.nlink !== 1) {
@@ -529,7 +534,8 @@ function inspectOwnedHooksDirectory(hooksPath) {
 function isRegisteredOwnedHooksPath(commonDirectory, hooksPath) {
   const normalizedHooksPath = normalizedPath(hooksPath)
   const isRegistered = registeredWorktreeConfigPaths(commonDirectory).some(
-    configPath => normalizedPath(join(dirname(configPath), HOOKS_DIRECTORY)) === normalizedHooksPath,
+    configPath => [HOOKS_DIRECTORY, LEGACY_HOOKS_DIRECTORY]
+      .some(directory => normalizedPath(join(dirname(configPath), directory)) === normalizedHooksPath),
   )
   if (!isRegistered) return false
   return inspectOwnedHooksDirectory(hooksPath)?.hooksPath === hooksPath

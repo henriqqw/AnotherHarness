@@ -3,13 +3,13 @@ import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promi
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@anotherharness/ah-agent-loop-testkit'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import * as ToolFs from '@anotherharness/ah-tool-fs'
-import * as StrReplaceEditor from '@anotherharness/ah-tool-str-replace-editor'
+import { Context } from '@squidharness/cordis'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@squidharness/squid-agent-loop-testkit'
+import { createUserMessage } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import * as ToolFs from '@squidharness/squid-tool-fs'
+import * as StrReplaceEditor from '@squidharness/squid-tool-str-replace-editor'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import * as WorkspaceChanges from '../src/index.ts'
 
@@ -20,7 +20,7 @@ afterEach(async () => {
 })
 
 it.each(['write', 'edit', 'str_replace_editor'] as const)('captures the resolved %s target before mutation, without a repository', async (name) => {
-  const origin = await realpath(await mkdtemp(join(tmpdir(), 'ah-workspace-directory-')))
+  const origin = await realpath(await mkdtemp(join(tmpdir(), 'squid-workspace-directory-')))
   cleanups.push(() => rm(origin, { recursive: true, force: true }))
   const current = join(origin, 'current')
   await mkdir(current)

@@ -6,18 +6,18 @@
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
 import {
   ConversationNodeAssembler, type ConversationLocationDataSource, type ConversationLocationDataStore,
   type ConversationMatch, type ConversationNodeDefinition, type ConversationStartMatch,
   type ConversationTimelineSnapshot, type ConversationTurnDataMap,
   type ConversationViewDefinition, type ConversationViewNode, type ToolResultNode, type TurnLocation,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type { SessionLiveEventEntry } from '@anotherharness/ah-api-session-controller/client'
-import { createToolResultMessage, ToolCallId } from '@anotherharness/ah-llm'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
-import type { ScheduleCatalogEntry, ScheduleId } from '@anotherharness/ah-schedule/client'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type { SessionLiveEventEntry } from '@squidharness/squid-api-session-controller/client'
+import { createToolResultMessage, ToolCallId } from '@squidharness/squid-llm'
+import type { SessionEvent } from '@squidharness/squid-session/types'
+import type { ScheduleCatalogEntry, ScheduleId } from '@squidharness/squid-schedule/client'
+import { PartialArguments } from '@squidharness/squid-util-values'
 import { ScheduleTurnCard, type ScheduleTurnCardProps } from '../src/client/ScheduleTurnCard.tsx'
 import { zoneLabel } from '../src/client/schedule-format.ts'
 import {

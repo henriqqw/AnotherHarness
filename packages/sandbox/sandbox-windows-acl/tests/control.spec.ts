@@ -1,6 +1,6 @@
-import { Context } from '@anotherharness/cordis'
-import { LocalSubprocessRuntime } from '@anotherharness/ah-subprocess-local'
-import { SUBPROCESS_CONTROL_ENV } from '@anotherharness/ah-subprocess/control'
+import { Context } from '@squidharness/cordis'
+import { LocalSubprocessRuntime } from '@squidharness/squid-subprocess-local'
+import { SUBPROCESS_CONTROL_ENV } from '@squidharness/squid-subprocess/control'
 import { mkdir, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -19,7 +19,7 @@ afterEach(async () => {
 
 describe.skipIf(process.platform !== 'win32')('managed Windows ACL control pipe', () => {
   it.each(['read-only', 'workspace-write'])('runs without a visible console in %s mode', async (mode) => {
-    scratch = await mkdtemp(join(tmpdir(), 'ah-acl-console-'))
+    scratch = await mkdtemp(join(tmpdir(), 'squid-acl-console-'))
     const workspace = join(scratch, 'workspace')
     const temp = join(scratch, 'temp')
     await mkdir(workspace)
@@ -46,11 +46,11 @@ describe.skipIf(process.platform !== 'win32')('managed Windows ACL control pipe'
   })
 
   it('preserves binary bytes through the Job and restricted-token runners while denying writes', async () => {
-    scratch = await mkdtemp(join(tmpdir(), 'ah-acl-control-'))
+    scratch = await mkdtemp(join(tmpdir(), 'squid-acl-control-'))
     ctx = new Context()
     await ctx.plugin(LocalSubprocessRuntime)
     const runner = fileURLToPath(new URL('../src/runner.ts', import.meta.url))
-    const helper = import.meta.resolve('@anotherharness/ah-subprocess/src/control.ts')
+    const helper = import.meta.resolve('@squidharness/squid-subprocess/src/control.ts')
     const program = `
       const { openInheritedControlChannel } = await import(process.argv[1]);
       const { writeFileSync } = await import('node:fs');

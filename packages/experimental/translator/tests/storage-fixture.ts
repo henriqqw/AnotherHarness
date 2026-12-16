@@ -1,11 +1,11 @@
 /** Loader-owned anonymous provider, live Sessions, and restartable real JSONL storage. */
-import type { Context, Fiber } from '@anotherharness/cordis'
-import type { ModuleLoaderV2 } from '@anotherharness/cordis-plugin-loader'
-import { boot } from '@anotherharness/ah-app-boot'
-import { createAssistantMessage, createUserMessage } from '@anotherharness/ah-llm'
-import SessionStore, { SESSION_FORMAT_VERSION, SessionId, SessionSeq, type Session, type SessionEvent, type SessionHeader } from '@anotherharness/ah-session'
-import type { SessionHandle } from '@anotherharness/ah-session-persistence'
-import JsonlPersistence from '@anotherharness/ah-session-persistence-jsonl'
+import type { Context, Fiber } from '@squidharness/cordis'
+import type { ModuleLoaderV2 } from '@squidharness/cordis-plugin-loader'
+import { boot } from '@squidharness/squid-app-boot'
+import { createAssistantMessage, createUserMessage } from '@squidharness/squid-llm'
+import SessionStore, { SESSION_FORMAT_VERSION, SessionId, SessionSeq, type Session, type SessionEvent, type SessionHeader } from '@squidharness/squid-session'
+import type { SessionHandle } from '@squidharness/squid-session-persistence'
+import JsonlPersistence from '@squidharness/squid-session-persistence-jsonl'
 import { once } from 'node:events'
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
@@ -51,7 +51,7 @@ function mainEvents(): SessionEvent[] {
  * @returns the real Host composition, restart operation, and Session/storage observations.
  */
 export async function storageFixture(cleanups: Array<() => Promise<void>>, options: StorageFixtureOptions = {}) {
-  const root = await mkdtemp(join(tmpdir(), 'ah-translator-storage-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-translator-storage-'))
   cleanups.push(async () => { await rm(root, { recursive: true, force: true }) })
   const requests: StorageWireCall[] = [], errors: unknown[] = [], handlers = new Set<Promise<void>>()
   const respond = async (request: IncomingMessage, response: ServerResponse): Promise<void> => {
@@ -95,16 +95,16 @@ export async function storageFixture(cleanups: Array<() => Promise<void>>, optio
   const origin = `http://127.0.0.1:${address.port}`, path = join(root, 'cordis.yml'), storedRoot = join(root, 'sessions')
   const config = { bingEndpoint: `${origin}/bing`, googleEndpoint: `${origin}/google`, timeoutMs: 60_000 }
   await writeFile(path, JSON.stringify([
-    ...options.withSessions === false ? [] : [{ id: 'sessions', name: '@anotherharness/ah-session' }],
+    ...options.withSessions === false ? [] : [{ id: 'sessions', name: '@squidharness/squid-session' }],
     ...options.withPersistence === false ? [] : [
-      { id: 'storage', name: '@anotherharness/ah-session-persistence-jsonl', config: { root: storedRoot, compression: 'none' } },
+      { id: 'storage', name: '@squidharness/squid-session-persistence-jsonl', config: { root: storedRoot, compression: 'none' } },
     ],
-    { id: 'translator', name: '@anotherharness/ah-experimental-translator', config },
+    { id: 'translator', name: '@squidharness/squid-experimental-translator', config },
   ]))
   const start = () => boot('translator-storage', path, [], (host) => {
     const modules = new Map<string, unknown>([
-      ['@anotherharness/ah-session', SessionStore], ['@anotherharness/ah-session-persistence-jsonl', JsonlPersistence],
-      ['@anotherharness/ah-experimental-translator', Translator],
+      ['@squidharness/squid-session', SessionStore], ['@squidharness/squid-session-persistence-jsonl', JsonlPersistence],
+      ['@squidharness/squid-experimental-translator', Translator],
     ])
     const loader: ModuleLoaderV2 = {
       version: 'v2', loadCache: new Map(),

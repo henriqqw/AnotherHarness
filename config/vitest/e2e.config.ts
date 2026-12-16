@@ -27,7 +27,7 @@ function positiveIntFromEnv(name: string, fallback: number): number {
   return value
 }
 
-const e2eMaxWorkers = positiveIntFromEnv('AH_E2E_MAX_WORKERS', DEFAULT_E2E_MAX_WORKERS)
+const e2eMaxWorkers = positiveIntFromEnv('SQUID_E2E_MAX_WORKERS', DEFAULT_E2E_MAX_WORKERS)
 
 export default defineConfig({
   // Configs live in config/vitest/; every relative path below resolves from the repository root.
@@ -58,7 +58,7 @@ export default defineConfig({
     retry: 2,
     // Run files in a bounded pool: enough lower-level parallelism to keep CI
     // and local with-key runs moving, while leaving a resource knob for shared
-    // API quotas (`AH_E2E_MAX_WORKERS=1` restores serial execution).
+    // API quotas (`SQUID_E2E_MAX_WORKERS=1` restores serial execution).
     fileParallelism: e2eMaxWorkers > 1,
     maxWorkers: e2eMaxWorkers,
   },

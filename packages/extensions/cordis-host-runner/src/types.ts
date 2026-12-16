@@ -1,11 +1,11 @@
 /**
  * Client-safe wire vocabulary of the dynamic Cordis plugin runner.
- * @module @anotherharness/ah-cordis-host-runner/types
+ * @module @squidharness/squid-cordis-host-runner/types
  */
 
-import type { Branded } from '@anotherharness/ah-brand'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+import type { Branded } from '@squidharness/squid-brand'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { JsonValue } from '@squidharness/squid-util-values'
 
 /** Stable identity of one dynamic plugin instance. */
 export type CordisDynamicPluginId = Branded<'CordisDynamicPluginId'>
@@ -361,7 +361,7 @@ export type DynamicCordisInvokeResult =
   | { ok: true; value: JsonValue }
   | ({ ok: false; code: 'plugin-not-running' | 'stale-run' | 'method-not-found' | 'handler-error' } & CordisErrorDetails)
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /**
      * A Client-bearing activation needs a browser page, and may require a user decision.

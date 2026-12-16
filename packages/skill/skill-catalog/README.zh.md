@@ -3,13 +3,13 @@ description: "技能目录，供把 Git 仓库或文件夹添加为技能来源�
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-skill-catalog
+# @squidharness/squid-skill-catalog
 
 [English](README.md) | 中文
 
 ## 概述
 
-把 Git 仓库或文件夹添加为技能来源，刷新它以列出其中的技能，并在审阅技能包含的每个文件之后安装。智能体收到的恰好是审阅过的字节：磁盘上文件被改动的技能会被扣下，直到你重新安装或移除它；被禁用的技能仍保持安装但不可见。只有对 Git 来源点击刷新才会运行 Git，任何更新都需要重新审阅。用它在机器或团队之间共享技能；自己编写的技能请放在 `~/.ah/skills`。
+把 Git 仓库或文件夹添加为技能来源，刷新它以列出其中的技能，并在审阅技能包含的每个文件之后安装。智能体收到的恰好是审阅过的字节：磁盘上文件被改动的技能会被扣下，直到你重新安装或移除它；被禁用的技能仍保持安装但不可见。只有对 Git 来源点击刷新才会运行 Git，任何更新都需要重新审阅。用它在机器或团队之间共享技能；自己编写的技能请放在 `~/.squid/skills`。
 
 ## 目录
 
@@ -29,17 +29,17 @@ kind: "package-reference"
 
 ### 何时选择
 
-当技能来自他人（例如团队仓库或共享文件夹），并且应当在审阅之后才交给智能体时，使用本目录。不要用它管理你自己编写和修改的技能：已安装副本对目录而言是只读的，一旦编辑就会被标记为已修改。这类技能请放在 `~/.ah/skills`，由 [`skill-filesystem`](../skill-filesystem/README.zh.md) 发现。
+当技能来自他人（例如团队仓库或共享文件夹），并且应当在审阅之后才交给智能体时，使用本目录。不要用它管理你自己编写和修改的技能：已安装副本对目录而言是只读的，一旦编辑就会被标记为已修改。这类技能请放在 `~/.squid/skills`，由 [`skill-filesystem`](../skill-filesystem/README.zh.md) 发现。
 
 ### 最小配置
 
-内置的 `web-app` 配置以 AH 主目录下的托管根目录挂载该行；该行需要 `ctx.skills`、`ctx.storageDomain` 和 `ctx.subprocess`，修改来源还需要 `ctx.settings`。
+内置的 `web-app` 配置以 SQUID 主目录下的托管根目录挂载该行；该行需要 `ctx.skills`、`ctx.storageDomain` 和 `ctx.subprocess`，修改来源还需要 `ctx.settings`。
 
 ```yaml
 - id: skill-catalog
-  name: '@anotherharness/ah-skill-catalog'
+  name: '@squidharness/squid-skill-catalog'
   config:
-    root: !!js ahHomePath('skill-catalog')
+    root: !!js squidHomePath('skill-catalog')
 ```
 
 | 字段 | 默认值 | 含义 |
@@ -54,7 +54,7 @@ kind: "package-reference"
 | `scanMaxDepth` | `4` | 发现过程在来源根目录下访问的目录层数 |
 | `rank` | `450` | 已安装技能在全局层内的注册表排名 |
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#anotherharnessah-skill-catalog)是所有可接受字段的完整来源。
+生成的[配置目录](../../../docs/config-catalog.zh.md#squidharnesssquid-skill-catalog)是所有可接受字段的完整来源。
 
 ### 来源
 
@@ -76,7 +76,7 @@ kind: "package-reference"
 
 已安装技能在启用且托管副本与账本一致时由注册表提供。当技能目录的文件集合、任一大小、可执行位或 SHA-256 与账本不同，或其中含有链接或其他非普通条目时，该技能为**已修改**。检查在 Host 启动时、每次列出“已安装”时以及智能体每次加载时运行；已修改的技能会离开目录，直到其文件重新一致（例如重新安装之后），或直到你移除它。禁用只写账本，文件保留。移除会删除 `<root>/installed/<name>/` 与账本条目，不触及其他任何路径；移除来源会删除其克隆与刷新记录，而从它安装的技能仍保持安装。
 
-“已安装”列表还会报告同名技能在何处胜过已安装技能：在全局视图中，或在某个智能体预设的视图中，例如该预设的 `skill-filesystem` 找到的 `~/.ah/skills/<name>`。目录提供方位于注册表的全局层，因此预设自己的层直接胜出；在全局层内，排名 450 让目录技能排在 `~/.ah/skills`（400）之后、`~/.agents/skills`（500）与内置技能（600）之前。
+“已安装”列表还会报告同名技能在何处胜过已安装技能：在全局视图中，或在某个智能体预设的视图中，例如该预设的 `skill-filesystem` 找到的 `~/.squid/skills/<name>`。目录提供方位于注册表的全局层，因此预设自己的层直接胜出；在全局层内，排名 450 让目录技能排在 `~/.squid/skills`（400）之后、`~/.agents/skills`（500）与内置技能（600）之前。
 
 ### Remote 接口
 
@@ -84,7 +84,7 @@ kind: "package-reference"
 
 ### 账本与托管根目录
 
-账本是存储域 `skill_catalog`，版本 1，内置 JSON 后端将其保存在 `~/.ah/storages/skill_catalog.json`。表 `installed` 以技能名称为键，记录来源 id、出处（URL、ref 与提交，或文件夹路径）、树哈希、每个文件的大小、SHA-256 与可执行位、安装时读取的描述、使用提示与调用标记、安装时间以及启用标记；表 `refreshes` 以来源 id 为键，记录上次成功的刷新与上次错误。格式错误的记录会使打开该域失败。托管根目录包含 `sources/<id>/`、`installed/<name>/`、`tmp/` 与 `empty-hooks/`；Host 启动时清空 `tmp/`，并删除来源已不存在的克隆。
+账本是存储域 `skill_catalog`，版本 1，内置 JSON 后端将其保存在 `~/.squid/storages/skill_catalog.json`。表 `installed` 以技能名称为键，记录来源 id、出处（URL、ref 与提交，或文件夹路径）、树哈希、每个文件的大小、SHA-256 与可执行位、安装时读取的描述、使用提示与调用标记、安装时间以及启用标记；表 `refreshes` 以来源 id 为键，记录上次成功的刷新与上次错误。格式错误的记录会使打开该域失败。托管根目录包含 `sources/<id>/`、`installed/<name>/`、`tmp/` 与 `empty-hooks/`；Host 启动时清空 `tmp/`，并删除来源已不存在的克隆。
 
 ### Git 与网络
 
@@ -132,7 +132,7 @@ Git 在首次刷新时解析，而不是在加载时；在 macOS 上，`/usr/bin
 <a id="model-experience"></a>
 ## 模型体验
 
-通过 `ah-tool-skill` 间接影响模型；它把每个已启用且未修改的已安装技能在安装时记录的名称和描述渲染到会话目录中，并把其经过校验的 `SKILL.md` 正文渲染到 `skill` 工具结果中；托管路径、来源以及已禁用或已修改的技能仍被隐藏。
+通过 `squid-tool-skill` 间接影响模型；它把每个已启用且未修改的已安装技能在安装时记录的名称和描述渲染到会话目录中，并把其经过校验的 `SKILL.md` 正文渲染到 `skill` 工具结果中；托管路径、来源以及已禁用或已修改的技能仍被隐藏。
 
 #### KV Cache 影响
 

@@ -4,8 +4,8 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { SESSION_FORMAT_VERSION, SessionId } from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import { SESSION_FORMAT_VERSION, SessionId } from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
 import {
   SessionAlreadyExistsError,
   SessionAlreadyOwnedError,

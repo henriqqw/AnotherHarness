@@ -1,16 +1,16 @@
 /**
  * Same-session goal-round driver over public agent, session, and goal services.
- * @module @anotherharness/ah-goal-round-driver
+ * @module @squidharness/squid-goal-round-driver
  */
 
 import { isDeepStrictEqual } from 'node:util'
-import { FiberState } from '@anotherharness/cordis'
-import type { Context } from '@anotherharness/cordis'
-import type { Agent, PreStepDecision } from '@anotherharness/ah-agent'
-import type { GoalMessageSource, GoalRef, GoalView } from '@anotherharness/ah-goal'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import type { ContentBlock, MessageId, MessageSource } from '@anotherharness/ah-llm'
-import type { Session, SessionEvent, UserMessage } from '@anotherharness/ah-session'
+import { FiberState } from '@squidharness/cordis'
+import type { Context } from '@squidharness/cordis'
+import type { Agent, PreStepDecision } from '@squidharness/squid-agent'
+import type { GoalMessageSource, GoalRef, GoalView } from '@squidharness/squid-goal'
+import { createUserMessage } from '@squidharness/squid-llm'
+import type { ContentBlock, MessageId, MessageSource } from '@squidharness/squid-llm'
+import type { Session, SessionEvent, UserMessage } from '@squidharness/squid-session'
 import { renderGoalRoundPrompt } from './prompt.ts'
 
 export { renderGoalRoundPrompt } from './prompt.ts'

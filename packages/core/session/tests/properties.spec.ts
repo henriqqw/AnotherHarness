@@ -9,9 +9,9 @@
 
 import { describe, expect, it } from 'vitest'
 import fc from 'fast-check'
-import { createUserMessage, ToolCallId , createMessage, createToolResultMessage } from '@anotherharness/ah-llm'
-import { Session, SessionId } from '@anotherharness/ah-session'
-import type { SessionEventMap, SessionEventType, SurfaceIntent } from '@anotherharness/ah-session'
+import { createUserMessage, ToolCallId , createMessage, createToolResultMessage } from '@squidharness/squid-llm'
+import { Session, SessionId } from '@squidharness/squid-session'
+import type { SessionEventMap, SessionEventType, SurfaceIntent } from '@squidharness/squid-session'
 
 // Each arbitrary supplies its own surface intent; `build` must not synthesize
 // one or the property would fail to exercise malformed fixture choices.

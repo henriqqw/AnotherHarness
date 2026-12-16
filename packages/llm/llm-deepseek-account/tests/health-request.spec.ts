@@ -1,7 +1,7 @@
 /** The account route has no token-free check: the provider health check reports it as unverifiable. */
-import { Context } from '@anotherharness/cordis'
-import LlmRuntime from '@anotherharness/ah-llm'
-import type { DeepSeekAccount } from '@anotherharness/ah-deepseek-account'
+import { Context } from '@squidharness/cordis'
+import LlmRuntime from '@squidharness/squid-llm'
+import type { DeepSeekAccount } from '@squidharness/squid-deepseek-account'
 import { afterEach, expect, it } from 'vitest'
 import * as Account from '../src/index.ts'
 

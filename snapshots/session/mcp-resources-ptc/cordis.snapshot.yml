@@ -3,7 +3,7 @@
 
 - insert:
     - id: llm-replay
-      name: '@anotherharness/ah-llm-replay'
+      name: '@squidharness/squid-llm-replay'
       config:
         providers:
           - id: deepseek-official
@@ -17,17 +17,17 @@
 
 - insert:
     - id: mcp-resource-catalog
-      name: '@anotherharness/ah-mcp-client'
+      name: '@squidharness/squid-mcp-client'
       config:
         transport: stdio
         serverName: catalog
         command: !!js process.execPath
-        args: !!js '[process.env.AH_MCP_RESOURCES_FIXTURE]'
+        args: !!js '[process.env.SQUID_MCP_RESOURCES_FIXTURE]'
         failOnStartupError: true
         reconnect:
           enabled: false
 
 - id: tools
-  name: '@anotherharness/ah-tools'
+  name: '@squidharness/squid-tools'
   config:
     mode: ptc

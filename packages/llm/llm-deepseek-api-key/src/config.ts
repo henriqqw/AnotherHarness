@@ -1,10 +1,10 @@
 /** API-key configuration resolved together with one Messages endpoint generation. */
-import type { Volatile } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { credentialRef, type CredentialRef } from '@anotherharness/ah-credentials'
-import type { LaunchEnvironmentSnapshot } from '@anotherharness/ah-launch-environment'
-import { deepSeekConfigFields, type Config as ProtocolConfig, plainOptions as protocolOptions, resolveAdapterOptions as resolveProtocolOptions } from '@anotherharness/ah-llm-deepseek'
-import type { Options as ProtocolOptions, DeepSeekConnectionOptions } from '@anotherharness/ah-llm-deepseek'
+import type { Volatile } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { credentialRef, type CredentialRef } from '@squidharness/squid-credentials'
+import type { LaunchEnvironmentSnapshot } from '@squidharness/squid-launch-environment'
+import { deepSeekConfigFields, type Config as ProtocolConfig, plainOptions as protocolOptions, resolveAdapterOptions as resolveProtocolOptions } from '@squidharness/squid-llm-deepseek'
+import type { Options as ProtocolOptions, DeepSeekConnectionOptions } from '@squidharness/squid-llm-deepseek'
 
 /** Messages configuration with a per-request API-key reference. */
 export interface Config extends ProtocolConfig {

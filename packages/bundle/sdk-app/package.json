@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-sdk-app",
-  "description": "The ah SDK profile bundle: stdio JSON-RPC serving and process lifecycle over ah-base",
+  "name": "@squidharness/squid-sdk-app",
+  "description": "The squid SDK profile bundle: stdio JSON-RPC serving and process lifecycle over squid-base",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -28,24 +28,24 @@
     "lib/types/**/*.d.ts"
   ],
   "license": "MIT",
-  "ah": {
+  "squid": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
   },
   "dependencies": {
-    "@anotherharness/ah-cmdline": "workspace:*",
-    "@anotherharness/ah-sdk-jsonrpc-server": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/squid-cmdline": "workspace:*",
+    "@squidharness/squid-sdk-jsonrpc-server": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
     "commander": "^15.0.0",
-    "@anotherharness/ah-skill-office": "workspace:*",
-    "@anotherharness/ah-tool-workspace-dependencies": "workspace:*"
+    "@squidharness/squid-skill-office": "workspace:*",
+    "@squidharness/squid-tool-workspace-dependencies": "workspace:*"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/cordis": "workspace:~"
   }
 }

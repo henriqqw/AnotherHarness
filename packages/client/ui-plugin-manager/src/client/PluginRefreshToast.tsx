@@ -1,7 +1,7 @@
 /** Refresh failure feedback hosted outside the Plugins panel's lifetime. */
 import type { ReactNode } from 'react'
-import { IconWarningOutlineRegular, Toast } from '@anotherharness/ah-client-ui-primitives'
-import type { InjectFace, PropsLocale } from '@anotherharness/ah-client-ui-slots'
+import { IconWarningOutlineRegular, Toast } from '@squidharness/squid-client-ui-primitives'
+import type { InjectFace, PropsLocale } from '@squidharness/squid-client-ui-slots'
 import type { PluginManagerFace } from './manager-store.ts'
 import { noticeText } from './presentation.ts'
 

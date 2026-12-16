@@ -1,15 +1,15 @@
 /** Shared live/prepared observations for Session page and lifecycle consumers. */
 
-import type { Context } from '@anotherharness/cordis'
-import { SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
-import type { Session, SessionEvent, SessionHeader, SessionId , SessionLogOffset as SessionLogOffsetType , SessionSeqCursor } from '@anotherharness/ah-session'
-import type SessionPersistence from '@anotherharness/ah-session-persistence'
+import type { Context } from '@squidharness/cordis'
+import { SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
+import type { Session, SessionEvent, SessionHeader, SessionId , SessionLogOffset as SessionLogOffsetType , SessionSeqCursor } from '@squidharness/squid-session'
+import type SessionPersistence from '@squidharness/squid-session-persistence'
 import type {
   SessionPersistenceRevision,
   SessionPersistenceSnapshot,
-} from '@anotherharness/ah-session-persistence'
-import type { ProjectionSnapshot } from '@anotherharness/ah-session-projection'
-import type {} from '@anotherharness/ah-session-projection-cache'
+} from '@squidharness/squid-session-persistence'
+import type { ProjectionSnapshot } from '@squidharness/squid-session-projection'
+import type {} from '@squidharness/squid-session-projection-cache'
 import { SESSION_QUERY_DEFAULT_PREPARED_SESSION_CACHE_SIZE, SessionQueryError } from './config.ts'
 import { readColdSessionLog, type ColdSessionLog } from './cold-read.ts'
 

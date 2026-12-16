@@ -1,12 +1,12 @@
-import * as Protocol from '@anotherharness/ah-llm-deepseek'
+import * as Protocol from '@squidharness/squid-llm-deepseek'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import { AttachmentId, ImageVariantId } from '@anotherharness/ah-attachment'
-import type { AttachmentStore, ImageAttachmentRef, RequestImageAttachment } from '@anotherharness/ah-attachment'
-import { createLaunchEnvironmentSnapshot } from '@anotherharness/ah-launch-environment'
+import { Context } from '@squidharness/cordis'
+import { AttachmentId, ImageVariantId } from '@squidharness/squid-attachment'
+import type { AttachmentStore, ImageAttachmentRef, RequestImageAttachment } from '@squidharness/squid-attachment'
+import { createLaunchEnvironmentSnapshot } from '@squidharness/squid-launch-environment'
 import LlmRuntime, { ToolCallId, createUserMessage,
   CONTEXT_WINDOW_EXCEEDED_CODE,
   createToolResultMessage,
@@ -16,14 +16,14 @@ import LlmRuntime, { ToolCallId, createUserMessage,
   QUOTA_EXCEEDED_CODE,
   ReasoningEffortId,
   userAgent,
-} from '@anotherharness/ah-llm'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
-import { SessionId } from '@anotherharness/ah-session'
-import DeepSeekLlmApiExtensionRegistry from '@anotherharness/ah-deepseek-llm-api-extensions'
-import type { PreparedDeepSeekLlmApiExtensions } from '@anotherharness/ah-deepseek-llm-api-extensions'
-import * as LlmDeepSeek from '@anotherharness/ah-llm-deepseek-api-key'
-import { DeepSeekAdapter, resolveAdapterOptions } from '@anotherharness/ah-llm-deepseek'
-import type { ContextFormed } from '@anotherharness/ah-llm'
+} from '@squidharness/squid-llm'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
+import { SessionId } from '@squidharness/squid-session'
+import DeepSeekLlmApiExtensionRegistry from '@squidharness/squid-deepseek-llm-api-extensions'
+import type { PreparedDeepSeekLlmApiExtensions } from '@squidharness/squid-deepseek-llm-api-extensions'
+import * as LlmDeepSeek from '@squidharness/squid-llm-deepseek-api-key'
+import { DeepSeekAdapter, resolveAdapterOptions } from '@squidharness/squid-llm-deepseek'
+import type { ContextFormed } from '@squidharness/squid-llm'
 import { providerError } from '../src/transport.ts'
 import { resolveRequestImageTarget } from '../src/request-pricing.ts'
 import { assemble } from './assemble.ts'
@@ -31,7 +31,7 @@ import { closeMockServers, mockServer, textEvents } from './mock-server.ts'
 import type { Behavior } from './mock-server.ts'
 import { requestImageStore } from './helpers.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }
@@ -40,8 +40,8 @@ declare module '@anotherharness/ah-llm' {
 let testHome: string
 
 beforeEach(() => {
-  testHome = mkdtempSync(join(tmpdir(), 'ah-llm-deepseek-'))
-  vi.stubEnv('AH_HOME', testHome)
+  testHome = mkdtempSync(join(tmpdir(), 'squid-llm-deepseek-'))
+  vi.stubEnv('SQUID_HOME', testHome)
 })
 
 afterEach(async () => {
@@ -206,7 +206,7 @@ describe('DeepSeekAdapter against a mock server', () => {
     const server = await mockServer([{ kind: 'sse', events: textEvents }])
     const accept = vi.fn()
     const prepareExtensions = vi.fn(async () => ({
-      fields: { ah_test: { version: 1 } },
+      fields: { squid_test: { version: 1 } },
       accept: async () => { accept() },
     }))
     const adapter = new DeepSeekAdapter({
@@ -216,7 +216,7 @@ describe('DeepSeekAdapter against a mock server', () => {
     })
 
     await drain(adapter.stream({ provider: 'deepseek-official', model: 'm', messages: [], sessionId: SessionId('s') }))
-    expect(server.requests[0]).toMatchObject({ ah_test: { version: 1 } })
+    expect(server.requests[0]).toMatchObject({ squid_test: { version: 1 } })
     expect(prepareExtensions).toHaveBeenCalledWith(expect.objectContaining({ sessionId: 's' }))
     expect(accept).toHaveBeenCalledOnce()
   })
@@ -318,7 +318,7 @@ describe('DeepSeekAdapter against a mock server', () => {
     const adapter = new DeepSeekAdapter({
       options: () => resolveAdapterOptions({ baseURL: server.url }),
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'k' } }),
-      prepareExtensions: () => Promise.resolve({ fields: { ah_test: 1 }, accept: async () => { accept() } }) as never,
+      prepareExtensions: () => Promise.resolve({ fields: { squid_test: 1 }, accept: async () => { accept() } }) as never,
     })
     const request = { provider: 'deepseek-official', model: 'm', messages: [] }
 
@@ -336,7 +336,7 @@ describe('DeepSeekAdapter against a mock server', () => {
       options: () => resolveAdapterOptions({ baseURL: server.url }),
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'k' } }),
       prepareExtensions: () => Promise.resolve({
-        fields: { ah_test: 1 },
+        fields: { squid_test: 1 },
         accept: () => Promise.reject(failure),
       }) as never,
     }
@@ -372,12 +372,12 @@ describe('DeepSeekAdapter against a mock server', () => {
     })
     // App attribution and DeepSeek request identity are independent wire facts.
     expect(server.headers[0]?.['user-agent']).toBe(userAgent())
-    expect(server.headers[0]).not.toHaveProperty('x-another-harness-user-id')
-    expect(server.headers[0]).not.toHaveProperty('x-another-harness-session-id')
+    expect(server.headers[0]).not.toHaveProperty('x-squidharness-user-id')
+    expect(server.headers[0]).not.toHaveProperty('x-squidharness-session-id')
     expect(server.headers[0]).not.toHaveProperty('http-referer')
     expect(server.headers[0]).not.toHaveProperty('x-openrouter-title')
     expect(server.headers[0]).not.toHaveProperty('x-openrouter-categories')
-    expect(server.headers[0]).not.toHaveProperty('x-another-harness-compact')
+    expect(server.headers[0]).not.toHaveProperty('x-squidharness-compact')
   })
 
   it('uploads a durable image once and sends only its Files API id to the vision model', async () => {
@@ -417,7 +417,7 @@ describe('DeepSeekAdapter against a mock server', () => {
     expect(server.fileRequests).toEqual([{
       method: 'POST',
       path: '/v1/files',
-      filename: `ah-${'a'.repeat(16)}-${'b'.repeat(8)}.png`,
+      filename: `squid-${'a'.repeat(16)}-${'b'.repeat(8)}.png`,
       bytes: 3,
     }])
     expect(signalSeen[0]).toBeInstanceOf(AbortSignal)
@@ -737,7 +737,7 @@ describe('DeepSeekAdapter against a mock server', () => {
       { messages: [{ content: [expect.objectContaining({ type: 'text' }), { type: 'image', source: { type: 'file', file_id: 'file-api-1' } }] }] },
       { messages: [{ content: [expect.objectContaining({ type: 'text' }), { type: 'image', source: { type: 'file', file_id: 'file-api-1' } }] }] },
     ])
-    expect(server.headers[1]?.['x-another-harness-compact']).toBe('1')
+    expect(server.headers[1]?.['x-squidharness-compact']).toBe('1')
   })
 
   it('explains a provider rejection of a normalized image and retains the raw response as cause', async () => {
@@ -1212,8 +1212,8 @@ describe('DeepSeekAdapter against a mock server', () => {
       sessionId: SessionId('child-session'),
     })
 
-    expect(server.headers[0]?.['x-another-harness-session-id']).toBe('child-session')
-    expect(server.headers[0]).not.toHaveProperty('x-another-harness-user-id')
+    expect(server.headers[0]?.['x-squidharness-session-id']).toBe('child-session')
+    expect(server.headers[0]).not.toHaveProperty('x-squidharness-user-id')
   })
 
   it('marks the auxiliary compaction call on the wire', async () => {
@@ -1229,7 +1229,7 @@ describe('DeepSeekAdapter against a mock server', () => {
       purpose: 'compaction',
     })
 
-    expect(server.headers[0]?.['x-another-harness-compact']).toBe('1')
+    expect(server.headers[0]?.['x-squidharness-compact']).toBe('1')
   })
 
   it('switches dynamically from the configured low default through off to max', async () => {
@@ -2273,7 +2273,7 @@ describe('plugin registration and config', () => {
 
   it('takes DEEPSEEK_BASE_URL from any environment layer, with explicit config still on top', () => {
     const trusted = createLaunchEnvironmentSnapshot([
-      { source: 'user-env', path: '/home/.ah/.env', values: { DEEPSEEK_BASE_URL: 'https://user.example' } },
+      { source: 'user-env', path: '/home/.squid/.env', values: { DEEPSEEK_BASE_URL: 'https://user.example' } },
     ])
     expect(resolveAdapterOptions({}, trusted).baseURL).toBe('https://user.example')
     // The product trusts the project it is launched in, so a checkout can
@@ -2316,7 +2316,7 @@ describe('plugin registration and config', () => {
 
     expect(options).toHaveBeenCalledTimes(1)
     expect(resolveAuth).toHaveBeenCalledTimes(1)
-    expect(server.headers[0]).not.toHaveProperty('x-another-harness-user-id')
+    expect(server.headers[0]).not.toHaveProperty('x-squidharness-user-id')
     expect(server.headers[0]?.['x-api-key']).toBe('per-request-key')
   })
 

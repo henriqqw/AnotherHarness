@@ -3,10 +3,10 @@ import { mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@anotherharness/cordis'
-import Loader, { ModuleLoader } from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import Timer from '@anotherharness/cordis-plugin-timer'
+import { Context } from '@squidharness/cordis'
+import Loader, { ModuleLoader } from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import Timer from '@squidharness/cordis-plugin-timer'
 import { FSWatcher } from 'chokidar'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import Hmr from '../src/index.ts'
@@ -24,7 +24,7 @@ vi.mock('chokidar', async (original) => {
 })
 
 async function fixture(config: Partial<Hmr.Config> = {}) {
-  const dir = mkdtempSync(join(tmpdir(), 'ah-hmr-coordination-'))
+  const dir = mkdtempSync(join(tmpdir(), 'squid-hmr-coordination-'))
   const ctx = new Context()
   ctx.baseUrl = pathToFileURL(dir).href + '/'
   onTestFinished(async () => { await ctx.fiber.dispose(); rmSync(dir, { recursive: true, force: true }) })

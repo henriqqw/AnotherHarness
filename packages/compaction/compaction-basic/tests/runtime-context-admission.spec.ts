@@ -2,14 +2,14 @@
 import { mkdtemp, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import { createUserMessage, LlmAdapter, ToolCallId } from '@anotherharness/ah-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@anotherharness/ah-agent-loop-testkit'
-import TokenMeter from '@anotherharness/ah-token-meter'
-import { defineContentToolFixture } from '@anotherharness/ah-tools'
-import BasicCompaction from '@anotherharness/ah-compaction-basic'
+import { Context } from '@squidharness/cordis'
+import { createUserMessage, LlmAdapter, ToolCallId } from '@squidharness/squid-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@squidharness/squid-agent-loop-testkit'
+import TokenMeter from '@squidharness/squid-token-meter'
+import { defineContentToolFixture } from '@squidharness/squid-tools'
+import BasicCompaction from '@squidharness/squid-compaction-basic'
 import { expect, it } from 'vitest'
 
 class CompactionAdapter extends LlmAdapter {
@@ -39,7 +39,7 @@ class CompactionAdapter extends LlmAdapter {
 }
 
 it('retains required cwd in the first request after proactive compaction with optional context disabled', async () => {
-  const root = await realpath(await mkdtemp(join(tmpdir(), 'ah-compaction-admission-')))
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'squid-compaction-admission-')))
   const ctx = new Context()
   try {
     await mountAgentLoopTestDependencies(ctx, {

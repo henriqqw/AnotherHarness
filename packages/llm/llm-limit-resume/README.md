@@ -3,7 +3,7 @@ description: "Resume a conversation at the time a provider says its rate limit o
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-llm-limit-resume
+# @squidharness/squid-llm-limit-resume
 
 English | [中文](README.zh.md)
 
@@ -25,7 +25,7 @@ Resume a conversation at the time a provider says its rate limit or quota resets
 <a id="use-this-package"></a>
 ## Use this package
 
-The shipped Web composition mounts the service after the schedule; [`@anotherharness/ah-client-ui-llm-limits`](../../client/ui-llm-limits/README.md) supplies the mode control in the model settings and the buttons on the failure row.
+The shipped Web composition mounts the service after the schedule; [`@squidharness/squid-client-ui-llm-limits`](../../client/ui-llm-limits/README.md) supplies the mode control in the model settings and the buttons on the failure row.
 
 ### When to choose it
 
@@ -35,7 +35,7 @@ Choose it when a provider reports when its limit resets: a failure whose code is
 
 ```yaml
 - id: llm-limit-resume
-  name: '@anotherharness/ah-llm-limit-resume'
+  name: '@squidharness/squid-llm-limit-resume'
 ```
 
 | Field | Default | Meaning |
@@ -47,7 +47,7 @@ Choose it when a provider reports when its limit resets: a failure whose code is
 | `maxConsecutiveResumes` | `3` | Uncancelled resumes since the latest user message after which `auto` stops; an integer of at least 1 |
 | `maxDelayMs` | `86400000` (24 hours) | Longest provider delay that may receive a resume; a safe integer of at least 1 |
 
-Every field takes effect at the next decision without a remount. The service turns off the automatic settings page, since the client package renders the mode control. The generated [configuration catalog](../../../docs/config-catalog.md#anotherharnessah-llm-limit-resume) is the exhaustive source for every accepted field.
+Every field takes effect at the next decision without a remount. The service turns off the automatic settings page, since the client package renders the mode control. The generated [configuration catalog](../../../docs/config-catalog.md#squidharnesssquid-llm-limit-resume) is the exhaustive source for every accepted field.
 
 ### Eligibility and scheduling
 

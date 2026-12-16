@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-sandbox-windows-acl",
-  "description": "Windows ACL write-restriction sandbox backend (restricted-token spawn with capability-SID write allowlist) for the AnotherHarness sandbox seam",
+  "name": "@squidharness/squid-sandbox-windows-acl",
+  "description": "Windows ACL write-restriction sandbox backend (restricted-token spawn with capability-SID write allowlist) for the SQUID sandbox seam",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -34,24 +34,24 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-skill": "workspace:*",
-    "@anotherharness/ah-subprocess": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-skill": "workspace:*",
+    "@squidharness/squid-subprocess": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/ah-lazy-require": "workspace:*",
-    "@anotherharness/ah-win32-process": "workspace:*",
+    "@squidharness/squid-lazy-require": "workspace:*",
+    "@squidharness/squid-win32-process": "workspace:*",
     "koffi": "3.1.1",
     "yaml": "^2.4.2"
   },
   "devDependencies": {
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/ah-pwsh-local": "workspace:*",
-    "@anotherharness/ah-sandbox-local": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-skill": "workspace:*",
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/ah-subprocess-local": "workspace:*"
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/squid-pwsh-local": "workspace:*",
+    "@squidharness/squid-sandbox-local": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-skill": "workspace:*",
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/squid-subprocess-local": "workspace:*"
   }
 }

@@ -1,5 +1,5 @@
-import type { Context } from '@anotherharness/cordis'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
+import type { Context } from '@squidharness/cordis'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
 import type { PerformanceUsageMode } from '../../chat-settings.ts'
 import type { ChatPresentationPolicy } from '../presentation-policy.ts'
 import { NS } from '../locale.ts'

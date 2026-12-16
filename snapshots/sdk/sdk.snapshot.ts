@@ -1,11 +1,11 @@
 /**
  * Keyless snapshot coverage for the TypeScript SDK path: each scenario spawns
- * the real `ah --profile sdk` runtime through
- * `@anotherharness/ah-sdk-client`, drives one turn over stdio JSON-RPC,
+ * the real `squid --profile sdk` runtime through
+ * `@squidharness/squid-sdk-client`, drives one turn over stdio JSON-RPC,
  * and pins the SDK `RunResult`, the complete notification stream, and the
  * persisted session logs. Replay serves recorded model
- * responses via `llm-replay` (`cordis.snapshot.yml`); `AH_SNAPSHOT=record`
- * re-records against the live API; `AH_SNAPSHOT=refresh` replays committed
+ * responses via `llm-replay` (`cordis.snapshot.yml`); `SQUID_SNAPSHOT=record`
+ * re-records against the live API; `SQUID_SNAPSHOT=refresh` replays committed
  * fixtures and rewrites expected outputs.
  */
 
@@ -53,15 +53,15 @@ import {
   type NormalizeContext,
   type SnapshotManifest,
   type WorkspaceSnapshotEntry,
-} from '@anotherharness/ah-session-snapshot'
+} from '@squidharness/squid-session-snapshot'
 import {
-  AnotherHarness,
+  SQUID,
   type HarnessNotification,
   type NotificationSubscription,
   type RunResult,
   type SdkPromptContentBlock,
-} from '@anotherharness/ah-sdk-client'
-import { SESSION_FORMAT_VERSION } from '@anotherharness/ah-session'
+} from '@squidharness/squid-sdk-client'
+import { SESSION_FORMAT_VERSION } from '@squidharness/squid-session'
 
 const corpusRoot = fileURLToPath(new URL('../', import.meta.url))
 
@@ -75,23 +75,23 @@ const MINIMAL_BASH_DESCRIPTION = `Run commands in a bash shell
 * Please avoid commands that may produce a very large amount of output.
 * Please run long lived commands in the background, e.g. 'sleep 10 &' or start a server in the background.`
 
-const mode = process.env.AH_SNAPSHOT ?? 'replay'
+const mode = process.env.SQUID_SNAPSHOT ?? 'replay'
 const recording = mode === 'record'
 const refreshing = mode === 'refresh'
 const sessionWriteMode = recording ? 'record' : refreshing ? 'refresh' : 'replay'
 const RUNTIME_WORKSPACE_ENTRIES = [
   '.agents',
-  '.child-ah',
-  '.ah',
+  '.child-squid',
+  '.squid',
   '.replay-fixtures',
   '.snapshot-patches',
 ] as const
-const ahSdkDiagnosticChildPatch = fileURLToPath(new URL(
-  './subagent-ah-sdk-diagnostic/child.cordis.yml',
+const squidSdkDiagnosticChildPatch = fileURLToPath(new URL(
+  './subagent-squid-sdk-diagnostic/child.cordis.yml',
   import.meta.url,
 ))
-const ahSdkChildConfig = fileURLToPath(new URL(
-  '../../packages/subagent/subagent-ah-sdk/tests/fixtures/loader/child.patch.yml',
+const squidSdkChildConfig = fileURLToPath(new URL(
+  '../../packages/subagent/subagent-squid-sdk/tests/fixtures/loader/child.patch.yml',
   import.meta.url,
 ))
 
@@ -108,8 +108,8 @@ interface SdkAssertions {
   expectedFinalResponse?: string
   /** Environment overrides passed to the runtime subprocess. */
   environment?: Readonly<Record<string, string>>
-  /** A separate AH SDK child whose persisted session joins the evidence. */
-  ahSdkChild?: {
+  /** A separate SQUID SDK child whose persisted session joins the evidence. */
+  squidSdkChild?: {
     /** Profile patch materialized for the child runtime. */
     config: string
     /** Exact request configuration committed by the child runtime. */
@@ -155,26 +155,26 @@ const SDK_ASSERTIONS: Readonly<Record<string, SdkAssertions>> = {
     patches: [fileURLToPath(new URL('./subagent-spawn-in-process/runtime.cordis.yml', import.meta.url))],
   },
   'subagent-continuable': {
-    environment: { AH_SNAPSHOT_HUMAN_STEER: '1' },
+    environment: { SQUID_SNAPSHOT_HUMAN_STEER: '1' },
   },
-  'subagent-ah-sdk-diagnostic': {
-    expectedFinalResponse: 'PARENT_OBSERVED_AH_SDK_DIAGNOSTIC',
-    environment: { AH_TEST_CHILD_PATCH: ahSdkDiagnosticChildPatch },
+  'subagent-squid-sdk-diagnostic': {
+    expectedFinalResponse: 'PARENT_OBSERVED_SQUID_SDK_DIAGNOSTIC',
+    environment: { SQUID_TEST_CHILD_PATCH: squidSdkDiagnosticChildPatch },
   },
   'persistent-tools': {
-    environment: { AH_SYSTEM_PROMPT: MINIMAL_SYSTEM_PROMPT },
+    environment: { SQUID_SYSTEM_PROMPT: MINIMAL_SYSTEM_PROMPT },
     expectedTools: { bash: ['command'], str_replace_editor: ['command', 'path'], working_directory: [] },
     expectedSystem: MINIMAL_SYSTEM_PROMPT,
     expectedToolDescriptions: { bash: MINIMAL_BASH_DESCRIPTION },
     runtimeContext: {
-      includes: ['Current working directory:', 'Current AH file policy: danger-full-access', 'Approval prompts are disabled in this session'],
+      includes: ['Current working directory:', 'Current SQUID file policy: danger-full-access', 'Approval prompts are disabled in this session'],
       excludes: ['workspace-write'],
     },
   },
-  'subagent-ah-sdk-dynamic-route': {
-    environment: { AH_TEST_PARENT_PROVIDER: 'deepseek-official' },
-    ahSdkChild: {
-      config: ahSdkChildConfig,
+  'subagent-squid-sdk-dynamic-route': {
+    environment: { SQUID_TEST_PARENT_PROVIDER: 'deepseek-official' },
+    squidSdkChild: {
+      config: squidSdkChildConfig,
       agentConfig: {
         provider: 'mock',
         model: 'mock-routed',
@@ -553,7 +553,7 @@ function authoredPatches(scenario: CorpusScenario, replaying: boolean): string[]
   ]
 }
 
-/** One SDK-controlled recorded scenario against a fresh `ah --profile sdk` subprocess. */
+/** One SDK-controlled recorded scenario against a fresh `squid --profile sdk` subprocess. */
 async function runScenario(scenario: CorpusScenario): Promise<{
   results: RunResult[]
   notifications: HarnessNotification[]
@@ -564,8 +564,8 @@ async function runScenario(scenario: CorpusScenario): Promise<{
   cwd: string
 }> {
   const cwd = await realpath(await mkdtemp(join(tmpdir(), `sdk-snapshot-${scenario.name}-`)))
-  const ahHome = join(cwd, '.ah')
-  const sessionsRoot = join(ahHome, 'sessions')
+  const squidHome = join(cwd, '.squid')
+  const sessionsRoot = join(squidHome, 'sessions')
   const replayFixtures = recording ? [] : await hydrateReplayFixtures(scenario, cwd)
   const fixtureContents = await Promise.all((await fixtureFiles(scenario)).map(file => readFile(file, 'utf8')))
   const primaryFixture = fixtureContents[0]
@@ -578,14 +578,14 @@ async function runScenario(scenario: CorpusScenario): Promise<{
     .map((patch, index) => materializeProfilePatch(patch, cwd, 'sdk', patchRoot, index))
   let childSessionsRoot: string | undefined
   let childEnvironment: Record<string, string> = {}
-  if (assertions.ahSdkChild !== undefined) {
-    const childHome = join(cwd, '.child-ah')
-    const childPatch = materializeProfilePatch(assertions.ahSdkChild.config, cwd, 'sdk', patchRoot, patches.length)
+  if (assertions.squidSdkChild !== undefined) {
+    const childHome = join(cwd, '.child-squid')
+    const childPatch = materializeProfilePatch(assertions.squidSdkChild.config, cwd, 'sdk', patchRoot, patches.length)
     await mkdir(childHome, { recursive: true })
     childSessionsRoot = join(childHome, 'sessions')
     childEnvironment = {
-      AH_TEST_CHILD_PATCHES: JSON.stringify([childPatch]),
-      AH_TEST_CHILD_HOME: childHome,
+      SQUID_TEST_CHILD_PATCHES: JSON.stringify([childPatch]),
+      SQUID_TEST_CHILD_HOME: childHome,
     }
   }
   const workspaceDir = join(scenario.dir, 'workspace')
@@ -600,28 +600,28 @@ async function runScenario(scenario: CorpusScenario): Promise<{
   const [parentFixture, ...childFixtures] = replayFixtures
   const env: Record<string, string> = {
     ...Object.fromEntries(Object.entries(process.env).filter(([, value]) => value !== undefined)) as Record<string, string>,
-    AH_SNAPSHOT: mode,
-    AH_SNAPSHOT_PROVIDER: route.provider,
-    AH_SNAPSHOT_MODEL: route.model,
-    AH_TELEMETRY_DISABLED: '1',
-    AH_AGENTS_HOME: join(cwd, '.agents'),
+    SQUID_SNAPSHOT: mode,
+    SQUID_SNAPSHOT_PROVIDER: route.provider,
+    SQUID_SNAPSHOT_MODEL: route.model,
+    SQUID_TELEMETRY_DISABLED: '1',
+    SQUID_AGENTS_HOME: join(cwd, '.agents'),
     NODE_OPTIONS: [process.env.NODE_OPTIONS, '--disable-warning=ExperimentalWarning'].filter(Boolean).join(' '),
     ...parentFixture === undefined ? {} : {
-      AH_SNAPSHOT_FILE: parentFixture,
-      ...childFixtures.length > 0 ? { AH_SNAPSHOT_CHILD_FILES: childFixtures.join(delimiter) } : {},
+      SQUID_SNAPSHOT_FILE: parentFixture,
+      ...childFixtures.length > 0 ? { SQUID_SNAPSHOT_CHILD_FILES: childFixtures.join(delimiter) } : {},
     },
     ...!recording && scenario.manifest.replay?.override === true
-      ? { AH_SNAPSHOT_OVERRIDE: join(scenario.dir, 'replay.override.json') }
+      ? { SQUID_SNAPSHOT_OVERRIDE: join(scenario.dir, 'replay.override.json') }
       : {},
     ...scenario.manifest.environment,
     ...assertions.environment,
     ...childEnvironment,
   }
 
-  const harness = new AnotherHarness({
+  const harness = new SQUID({
     profile: 'sdk',
     patches,
-    ahHome,
+    squidHome,
     processCwd: cwd,
     env,
     requestTimeoutMs: 110_000,
@@ -707,7 +707,7 @@ async function runScenario(scenario: CorpusScenario): Promise<{
             data: { turn: 2, message: { content: [{ type: 'text', text: 'SUBAGENT_SETTLED_NOTED' }] } },
           })
         }
-        if (scenario.manifest.environment?.AH_SNAPSHOT_FEEDBACK === '1') {
+        if (scenario.manifest.environment?.SQUID_SNAPSHOT_FEEDBACK === '1') {
           const feedback = result.events.filter(event => event.type.startsWith('feedback/'))
           expect(feedback.map(event => event.type)).toEqual([
             'feedback/record', 'feedback/record', 'feedback/message-put', 'feedback/message-put', 'feedback/message-delete',
@@ -744,8 +744,8 @@ async function runScenario(scenario: CorpusScenario): Promise<{
 }
 
 /** Order logs parent-first, children by creation time (fixture layout order). */
-function orderLogs(logs: PersistedLog[], expectedCount: number, separateAhSdkChild: boolean): PersistedLog[] {
-  if (separateAhSdkChild) {
+function orderLogs(logs: PersistedLog[], expectedCount: number, separateSquidSdkChild: boolean): PersistedLog[] {
+  if (separateSquidSdkChild) {
     expect(logs).toHaveLength(expectedCount)
     return logs
   }
@@ -804,7 +804,7 @@ async function verifyHeaders(
   scenario: CorpusScenario,
   ordered: readonly PersistedLog[],
   ctx: NormalizeContext,
-  ahSdkChildConfig?: Readonly<Record<string, unknown>>,
+  squidSdkChildConfig?: Readonly<Record<string, unknown>>,
 ): Promise<void> {
   const pin = headerPin(scenario)
   const [pinFixturePath] = await fixtureFiles(pin)
@@ -846,8 +846,8 @@ async function verifyHeaders(
     for (const [index, header] of headers.entries()) {
       const selectedSchemas = childSchemas.get(logIndex)?.[index]
       const base = reconstructed[index] ?? reconstructed[0]
-      const configured = logIndex === 1 && ahSdkChildConfig !== undefined
-        ? { ...base as JsonObject, config: ahSdkChildConfig }
+      const configured = logIndex === 1 && squidSdkChildConfig !== undefined
+        ? { ...base as JsonObject, config: squidSdkChildConfig }
         : base
       const expected = selectedSchemas === undefined
         ? configured
@@ -885,7 +885,7 @@ describe('TypeScript SDK snapshots over the jsonrpc runtime', () => {
       && (scenario.manifest.recording === 'authored' || scenario.manifest.sessionFormat !== undefined)
       ? it.skip
       : it
-    scenarioTest(`${mode}s ${scenario.name} through ah --profile sdk`, async () => {
+    scenarioTest(`${mode}s ${scenario.name} through squid --profile sdk`, async () => {
       const scenarioDir = scenario.dir
       const retained = scenario.manifest.sessionFormat !== undefined
       const notificationsExpectedPath = join(scenarioDir, retained ? 'notifications.current.expected.jsonl' : 'notifications.expected.jsonl')
@@ -905,22 +905,22 @@ describe('TypeScript SDK snapshots over the jsonrpc runtime', () => {
       const ordered = orderLogs(
         logs,
         recording ? logs.length : files.length,
-        assertions.ahSdkChild !== undefined,
+        assertions.squidSdkChild !== undefined,
       )
       reconcileCatalogCreationTimes(ordered.map(log => log.content), 'validate')
       const actualContext = contextOf(ordered, cwd)
       expect(logs.some(log => log.content.includes('llm-replay: script exhausted')), `${scenario.name}: replay script covers every model request`).toBe(false)
-      if (scenario.name === 'subagent-ah-sdk-diagnostic' || scenario.name === 'subagent-ah-sdk-dynamic-route') {
+      if (scenario.name === 'subagent-squid-sdk-diagnostic' || scenario.name === 'subagent-squid-sdk-dynamic-route') {
         const parentEvents = records(ordered[0]!.content)
         const notices = parentEvents.filter(event => event.type === 'user/message'
           && (event.data as JsonObject | undefined)?.source !== undefined
           && ((event.data as JsonObject).source as JsonObject).kind === 'subagent-settled')
-        const expectedCount = scenario.name === 'subagent-ah-sdk-diagnostic' ? 2 : 1
+        const expectedCount = scenario.name === 'subagent-squid-sdk-diagnostic' ? 2 : 1
         expect(notices).toHaveLength(expectedCount)
         const catalog = parentEvents.filter(event => event.type === 'subagent/catalog')
         expect(catalog).toHaveLength(expectedCount)
         expect(catalog.every(event => (event.data as JsonObject).mode === 'external')).toBe(true)
-        const expectedContent = scenario.name === 'subagent-ah-sdk-diagnostic'
+        const expectedContent = scenario.name === 'subagent-squid-sdk-diagnostic'
           ? 'partial child loader answer'
           : 'child route: mock/mock-routed/max/777; cwd:'
         for (const notice of notices) expect(JSON.stringify(notice)).toContain(expectedContent)
@@ -1079,7 +1079,7 @@ describe('TypeScript SDK snapshots over the jsonrpc runtime', () => {
       const actualSnapshots = normalizeSessionSnapshots(ordered.map(log => log.content), actualContext, { nativeWriterOutput: true })
       const expectedSnapshots = normalizeSessionSnapshots(expectedContents, expectedContext, { nativeWriterOutput: true })
       expect(actualSnapshots.map(records), `${scenario.name}: sessions`).toEqual(expectedSnapshots.map(records))
-      await verifyHeaders(scenario, ordered, actualContext, assertions.ahSdkChild?.agentConfig)
+      await verifyHeaders(scenario, ordered, actualContext, assertions.squidSdkChild?.agentConfig)
 
       // Genuine SDK protocol cases retain their secondary wire projections.
       const finalResult = results.at(-1)
@@ -1159,7 +1159,7 @@ describe('TypeScript SDK snapshots over the jsonrpc runtime', () => {
           for (const clause of assertions.runtimeContext.includes) expect(system).not.toContain(clause)
         }
       }
-      if (ordered.length > 1 && assertions.ahSdkChild === undefined) {
+      if (ordered.length > 1 && assertions.squidSdkChild === undefined) {
         expect(observedMethods.has('subagent.started')).toBe(true)
         expect(observedMethods.has('subagent.finished')).toBe(true)
       }

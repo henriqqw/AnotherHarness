@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-shell",
-  "description": "Abstract bash executor seam (ctx.shell) for the AnotherHarness",
+  "name": "@squidharness/squid-shell",
+  "description": "Abstract bash executor seam (ctx.shell) for the SQUID",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -27,13 +27,13 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/ah-sandbox": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/squid-sandbox": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/ah-sandbox": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/squid-sandbox": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

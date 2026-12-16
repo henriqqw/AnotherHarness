@@ -2,13 +2,13 @@
  * Public request, value, and failure vocabulary for per-message feedback.
  * This module contains types only so generated Remote clients can consume it
  * without importing Host runtime code.
- * @module @anotherharness/ah-message-feedback/types
+ * @module @squidharness/squid-message-feedback/types
  */
 
-import type { Branded } from '@anotherharness/ah-brand'
-import type { MessageId } from '@anotherharness/ah-llm/brand'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { FeedbackCategory } from '@anotherharness/ah-command-feedback/types'
+import type { Branded } from '@squidharness/squid-brand'
+import type { MessageId } from '@squidharness/squid-llm/brand'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { FeedbackCategory } from '@squidharness/squid-command-feedback/types'
 
 /** Opaque compare-and-set token for one exact feedback item revision. */
 export type MessageFeedbackVersion = Branded<'MessageFeedbackVersion'>
@@ -50,7 +50,7 @@ export interface MessageFeedbackDelete {
   readonly messageId: MessageId
 }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /** Log-only human feedback; never enters model history. */
     'feedback/message-put': MessageFeedbackPut

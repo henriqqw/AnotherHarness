@@ -1,17 +1,17 @@
 /**
  * Scoped MCP resource providers and the shared model-facing resource tools.
  *
- * @module @anotherharness/ah-mcp-resources
+ * @module @squidharness/squid-mcp-resources
  */
 
-import { Service, type Context } from '@anotherharness/cordis'
-import { createScope, NamedEntries, ScopedLayers, scopeOf, type ScopeKey, type ScopeLayer } from '@anotherharness/ah-scope'
-import type { JsonValue } from '@anotherharness/ah-util-values'
-import type { ToolExecution } from '@anotherharness/ah-tools'
-import type {} from '@anotherharness/ah-system-prompt'
+import { Service, type Context } from '@squidharness/cordis'
+import { createScope, NamedEntries, ScopedLayers, scopeOf, type ScopeKey, type ScopeLayer } from '@squidharness/squid-scope'
+import type { JsonValue } from '@squidharness/squid-util-values'
+import type { ToolExecution } from '@squidharness/squid-tools'
+import type {} from '@squidharness/squid-system-prompt'
 import { registerResourceTools } from './tools.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     mcpResources: McpResourceRuntime
   }

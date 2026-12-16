@@ -4,12 +4,12 @@
  * layer — consumers depend on this package and never touch backends directly.
  * Plugin `Config` is schemastery; record schemas inside domain specs are zod
  * (see `src/spec.ts` for the split rationale).
- * @module @anotherharness/ah-storage-domain
+ * @module @squidharness/squid-storage-domain
  */
 
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { storageBackendServiceKey } from '@anotherharness/ah-storage'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { storageBackendServiceKey } from '@squidharness/squid-storage'
 import { DomainError } from './error.ts'
 import { descriptorOf } from './spec.ts'
 import type { DomainSpec } from './spec.ts'
@@ -26,13 +26,13 @@ export type {
 export type { DomainChanged } from './events.ts'
 export type { Domain, DomainGlobal, DomainGlobalHandleOf, KvTable } from './domain.ts'
 
-declare module '@anotherharness/ah-storage' {
+declare module '@squidharness/squid-storage' {
   interface StorageForms {
     domain: DomainFacility
   }
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     storageDomain: DomainFacility
   }

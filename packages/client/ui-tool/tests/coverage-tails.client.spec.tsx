@@ -1,19 +1,19 @@
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { useDisclosure } from '@anotherharness/ah-client-ui-chat/src/client/chat/use-disclosure.ts'
+import { useDisclosure } from '@squidharness/squid-client-ui-chat/src/client/chat/use-disclosure.ts'
 import { cleanup, render } from '@testing-library/react'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { bindSnapshotSelector, makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import type { SessionListState } from '@anotherharness/ah-api-session-controller/client'
-import type { StartedToolCall, ToolResultNode } from '@anotherharness/ah-client-ui-chat/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { zh as commonZh } from '@anotherharness/ah-client-locale/src/locales/zh.ts'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { bindSnapshotSelector, makeTranslate } from '@squidharness/squid-client-test-runtime'
+import type { SessionListState } from '@squidharness/squid-api-session-controller/client'
+import type { StartedToolCall, ToolResultNode } from '@squidharness/squid-client-ui-chat/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { zh as commonZh } from '@squidharness/squid-client-locale/src/locales/zh.ts'
 import { GenericToolCard, type GenericToolCardProps } from '../src/client/tool/toolviews/GenericToolCard.tsx'
 import { ToolRow } from '../src/client/tool/components/ToolRow.tsx'
 import { BashRow } from '../src/client/tool/toolviews/bash-sample.tsx'
-import { zh } from '@anotherharness/ah-client-ui-conversation/src/client/locales.ts'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+import { zh } from '@squidharness/squid-client-ui-conversation/src/client/locales.ts'
+import { PartialArguments } from '@squidharness/squid-util-values'
 
 type BashRowProps = Parameters<typeof BashRow>[0]
 

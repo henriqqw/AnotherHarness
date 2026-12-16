@@ -2,18 +2,18 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write python/sdk-runtime/README.md
-/another-harness-runtime-bin:
-  en: 57c9b5fc3e741978
-  zh: d73901818c9c3db3
-/another-harness-runtime-bin/installed-commands-and-artifacts:
-  en: e09734618c7d1625
-  zh: 6541aba3e0f77a81
-/another-harness-runtime-bin/python-module-api:
-  en: 175d5e352df0f655
-  zh: 50327536d2c28350
-/another-harness-runtime-bin/packaged-profile-resolution:
-  en: c2d0fde6ad134c4a
-  zh: e7343a090e01994b
-/another-harness-runtime-bin/build-and-distribution:
-  en: f88ceb589a14f186
-  zh: b7b0c3c42a92dad1
+/squidharness-runtime-bin:
+  en: b56bd547794dc16a
+  zh: 894a9a8809bf4f1a
+/squidharness-runtime-bin/installed-commands-and-artifacts:
+  en: 461563b62bcd0508
+  zh: d522e5be786c57df
+/squidharness-runtime-bin/python-module-api:
+  en: 5e5815a8352ebfb2
+  zh: a259014d357ebe4b
+/squidharness-runtime-bin/packaged-profile-resolution:
+  en: 9da131cc24807c47
+  zh: 288320e6dbcd3caf
+/squidharness-runtime-bin/build-and-distribution:
+  en: d61bdd738249e651
+  zh: 4d8595e82792ff45

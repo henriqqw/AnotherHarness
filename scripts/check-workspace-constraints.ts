@@ -18,7 +18,7 @@ import {
   PRIVATE_EXPERIMENTAL_PACKAGE_DIRECTORIES,
 } from './experimental-package-policy.ts'
 import { hasTypertRemoteNavigation, isForbiddenPublicationFile } from './publication-payload.ts'
-import type { AhBundleManifest } from '../packages/util/package-manifest/src/types.ts'
+import type { SquidBundleManifest } from '../packages/util/package-manifest/src/types.ts'
 import { OPTIONAL_BUNDLES, bundlePatchFiles } from '../packages/boot/app-boot/src/profile.ts'
 import { collectProjectReferenceFaceViolations } from './project-reference-faces.ts'
 
@@ -32,26 +32,26 @@ const workspaceGlobs = [
   { dir: 'apps', depth: 1 },
 ] as const
 const vendoredPackages = new Set([
-  '@anotherharness/cordis',
-  '@anotherharness/cosmokit',
-  '@anotherharness/schemastery',
-  '@anotherharness/cordis-plugin-loader',
-  '@anotherharness/cordis-plugin-include',
-  '@anotherharness/cordis-plugin-group',
-  '@anotherharness/cordis-plugin-timer',
-  '@anotherharness/cordis-plugin-hmr',
-  '@anotherharness/cordis-plugin-logger-console',
+  '@squidharness/cordis',
+  '@squidharness/cosmokit',
+  '@squidharness/schemastery',
+  '@squidharness/cordis-plugin-loader',
+  '@squidharness/cordis-plugin-include',
+  '@squidharness/cordis-plugin-group',
+  '@squidharness/cordis-plugin-timer',
+  '@squidharness/cordis-plugin-hmr',
+  '@squidharness/cordis-plugin-logger-console',
 ])
 const publicNativePackages = new Set([
-  '@anotherharness/node-addon-system',
-  '@anotherharness/node-addon-system-darwin-arm64',
-  '@anotherharness/node-addon-system-darwin-x64',
-  '@anotherharness/node-addon-system-linux-arm64',
-  '@anotherharness/node-addon-system-linux-x64',
+  '@squidharness/node-addon-system',
+  '@squidharness/node-addon-system-darwin-arm64',
+  '@squidharness/node-addon-system-darwin-x64',
+  '@squidharness/node-addon-system-linux-arm64',
+  '@squidharness/node-addon-system-linux-x64',
 ])
 /** Deliberate source payloads whose exact bytes are part of the package's audit surface. */
 const publicationSourceAllowlist: Readonly<Record<string, readonly string[]>> = {
-  '@anotherharness/node-addon-system': ['src/main.c', 'src/flock.c'],
+  '@squidharness/node-addon-system': ['src/main.c', 'src/flock.c'],
 }
 /** Public source home recorded in maintained package manifests. */
 const publishedRepositoryUrl = 'git+https://github.com/henriqqw/AnotherHarness.git'
@@ -63,14 +63,14 @@ const standardReleaseMemberDirectory = /^(?:packages\/(?!experimental\/)[^/]+\/[
 const desktopApplicationDirectory = 'apps/desktop'
 const localArtifactDirs = new Set(['node_modules'])
 const appPackageFiles: Readonly<Record<string, readonly string[]>> = {
-  '@anotherharness/ah': ['lib/*.js', 'lib/types/*.d.ts'],
-  '@anotherharness/ah-desktop-host': [
+  '@squidharness/squid': ['lib/*.js', 'lib/types/*.d.ts'],
+  '@squidharness/squid-desktop-host': [
     'lib/index.js', 'lib/cli.js',
   ],
   // Sourcemaps stay out by payload policy; the worker-preview surface
   // (dist/preview.html and dist/preview/) backs opt-in experimental
   // packages and is not published.
-  '@anotherharness/ah-web-frontend': ['dist', '!dist/**/*.map', '!dist/preview.html', '!dist/preview'],
+  '@squidharness/squid-web-frontend': ['dist', '!dist/**/*.map', '!dist/preview.html', '!dist/preview'],
 }
 
 /** The subset of package.json fields this constraint check cares about. */
@@ -91,8 +91,8 @@ export interface PackageManifest {
   devDependencies?: Record<string, string>
   dependencies?: Record<string, string>
   optionalDependencies?: Record<string, string>
-  ah?: {
-    bundle?: AhBundleManifest
+  squid?: {
+    bundle?: SquidBundleManifest
   }
 }
 
@@ -170,54 +170,54 @@ export function readWorkspaceManifests(repositoryRoot: string): WorkspaceManifes
 }
 
 const packageFileExtras: Readonly<Record<string, readonly string[]>> = {
-  '@anotherharness/ah-webhook-github': ['examples/github-review/cordis.yml', 'examples/github-review/github-ready-review-rule.mjs'],
+  '@squidharness/squid-webhook-github': ['examples/github-review/cordis.yml', 'examples/github-review/github-ready-review-rule.mjs'],
   // Owned Worker bundles import this public bootstrap before their business entry.
-  '@anotherharness/ah-app-boot': ['lib/worker/profile-resolution-bootstrap.js'],
+  '@squidharness/squid-app-boot': ['lib/worker/profile-resolution-bootstrap.js'],
   // Statically linked client libraries keep their stylesheets next to the emitted
   // JavaScript, which imports them by relative path: the compile shell runs
   // them through its own CSS pipeline, so the sheets are published artifacts.
   // The glob covers whichever sheets a package emits; sourcemaps stay
   // unpublished, as everywhere else in the repository.
-  '@anotherharness/ah-client-ui-primitives': ['lib/**/*.css'],
-  '@anotherharness/ah-client-ui-dockkit': ['lib/**/*.css'],
-  '@anotherharness/ah-client-ui-sidebar-documentpreview': ['lib/client.*.js'],
-  '@anotherharness/ah-client-ui-sidebar-terminal': ['lib/client.*.js'],
-  '@anotherharness/ah-client-ui-code-editor': ['lib/client.*.js'],
-  '@anotherharness/ah-client-web': ['lib/**/*.css', 'lib/apply-injections.js'],
-  '@anotherharness/ah-client-ui-theme': ['lib/styles'],
+  '@squidharness/squid-client-ui-primitives': ['lib/**/*.css'],
+  '@squidharness/squid-client-ui-dockkit': ['lib/**/*.css'],
+  '@squidharness/squid-client-ui-sidebar-documentpreview': ['lib/client.*.js'],
+  '@squidharness/squid-client-ui-sidebar-terminal': ['lib/client.*.js'],
+  '@squidharness/squid-client-ui-code-editor': ['lib/client.*.js'],
+  '@squidharness/squid-client-web': ['lib/**/*.css', 'lib/apply-injections.js'],
+  '@squidharness/squid-client-ui-theme': ['lib/styles'],
   // The physical-key protocol is a public entry usable without the browser service.
-  '@anotherharness/ah-client-shortcuts': ['lib/protocol.js'],
+  '@squidharness/squid-client-shortcuts': ['lib/protocol.js'],
   // The CPython side ships as source .py files, published as-is rather than built.
-  '@anotherharness/ah-experimental-ptc-runtime-python': ['py/**/*.py'],
-  '@anotherharness/ah-experimental-speech-to-text-sensevoice': ['runtime/assets.json'],
+  '@squidharness/squid-experimental-ptc-runtime-python': ['py/**/*.py'],
+  '@squidharness/squid-experimental-speech-to-text-sensevoice': ['runtime/assets.json'],
   // The isolated Node bootstrap is a separately launched bundle.
-  '@anotherharness/ah-ptc-runtime-node': ['lib/process.js'],
+  '@squidharness/squid-ptc-runtime-node': ['lib/process.js'],
   // The Inspector owns a Worker and a mirrored frontend outside package export paths.
-  '@anotherharness/ah-experimental-inspector': ['lib/client.*.js', 'lib/worker.js', 'lib/devtools/**'],
+  '@squidharness/squid-experimental-inspector': ['lib/client.*.js', 'lib/worker.js', 'lib/devtools/**'],
   // Creator's composition guidance travels with the declaration package.
-  '@anotherharness/ah-agent-preset': ['skills'],
+  '@squidharness/squid-agent-preset': ['skills'],
   // The Web Host mounts the default-off settings owner independently of each
   // Agent-scoped delegation-tool instance.
-  '@anotherharness/ah-tool-subagent': ['lib/model-selection-settings.js'],
+  '@squidharness/squid-tool-subagent': ['lib/model-selection-settings.js'],
   // The JSONL backend resolves its private verification Worker relative to
   // import.meta.url; it is shipped without a public package subpath.
-  '@anotherharness/ah-session-persistence-jsonl': ['lib/worker.cjs'],
+  '@squidharness/squid-session-persistence-jsonl': ['lib/worker.cjs'],
   // The argv-prefix runner entry ships beside the lib as its own bundle;
   // sandbox-local resolves it through the package's ./runner export. tsdown
   // also shares its generated FFI code through a hashed runtime chunk.
-  '@anotherharness/ah-sandbox-windows-acl': ['lib/runner.js', 'lib/types-*.js', 'assets'],
-  '@anotherharness/ah-skill-badge': ['assets'],
-  '@anotherharness/ah-skill-office': ['assets'],
-  '@anotherharness/ah-subprocess': ['lib/control.js'],
+  '@squidharness/squid-sandbox-windows-acl': ['lib/runner.js', 'lib/types-*.js', 'assets'],
+  '@squidharness/squid-skill-badge': ['assets'],
+  '@squidharness/squid-skill-office': ['assets'],
+  '@squidharness/squid-subprocess': ['lib/control.js'],
   // SSH launches a private helper and shares wire definitions and TLS setup
   // between that helper and the connection owner.
-  '@anotherharness/ah-ssh': [
+  '@squidharness/squid-ssh': [
     'lib/helper.js', 'lib/protocol.js', 'lib/schemas.js',
     'lib/protocol-*.js', 'lib/schemas-*.js', 'lib/stream-security-*.js',
   ],
   // Ordinary native containment ships a path-loaded runner and its shared
   // runner chunk beside the existing node-pty permission repair.
-  '@anotherharness/ah-subprocess-local': [
+  '@squidharness/squid-subprocess-local': [
     'lib/runner.js',
     'lib/runner-*.js',
     'lib/output.js',
@@ -226,12 +226,12 @@ const packageFileExtras: Readonly<Record<string, readonly string[]>> = {
   // tsdown shares the repository/pack code between the lib entry and the bin
   // through a hashed chunk. The committed bin.js is the link target pnpm can
   // resolve at install time, before the build produces lib/bin.js.
-  '@anotherharness/ah-experimental-webworker-packer': ['bin.js', 'lib/repository-*.js'],
+  '@squidharness/squid-experimental-webworker-packer': ['bin.js', 'lib/repository-*.js'],
   // Startup and runtime share the advertised URL parser.
-  '@anotherharness/ah-web-app': ['lib/public-url-*.js'],
+  '@squidharness/squid-web-app': ['lib/public-url-*.js'],
   // The headless entry and its startup row share the JSON projection code
   // through a hashed tsdown chunk; both import it by relative path.
-  '@anotherharness/ah-headless': ['lib/json-stream-*.js'],
+  '@squidharness/squid-headless': ['lib/json-stream-*.js'],
 }
 
 function sameStringList(actual: readonly string[] | undefined, expected: readonly string[]): boolean {
@@ -243,14 +243,14 @@ function sameStringList(actual: readonly string[] | undefined, expected: readonl
  * @param manifest - workspace package manifest.
  * @returns the icon and deduplicated locale targets followed by runtime and declaration payloads.
  */
-export function expectedAhPackageFiles(manifest: PackageManifest): readonly string[] {
+export function expectedSquidPackageFiles(manifest: PackageManifest): readonly string[] {
   const localeFiles = new Set<string>()
   for (const resource of Object.keys(manifest.exports ?? {})) {
     if (!/^\.\/(?:.+\/)?locale\/[^/]+\.json$/u.test(resource)) continue
     const target = exportDefault(manifest, resource)
     if (target?.startsWith('./') && target.endsWith('.json')) localeFiles.add(target.slice(2))
   }
-  const bundle = manifest.ah?.bundle
+  const bundle = manifest.squid?.bundle
   const bundleFiles = bundle === undefined ? [] : bundlePatchFiles(bundle).map(file => file.replace(/^\.\//, ''))
   const extras = [
     ...bundleFiles,
@@ -385,21 +385,21 @@ function isReleaseMemberDirectory(dir: string): boolean {
 }
 
 /**
- * Require a ah-family manifest to carry the workspace version.
+ * Require a squid-family manifest to carry the workspace version.
  *
- * The ah release sequence publishes packages/ and apps/ members and every
- * private ah package on one shared version, written by `release:ah` and
+ * The squid release sequence publishes packages/ and apps/ members and every
+ * private squid package on one shared version, written by `release:squid` and
  * shared with the workspace root. This name test is that boundary: it covers
  * the family wherever the manifest lives, so apps/ members cannot drift with
  * only the release lane noticing.
  * @param manifest - the workspace package manifest.
- * @param expected - the version every ah-family manifest must carry (the root's).
+ * @param expected - the version every squid-family manifest must carry (the root's).
  * @returns one violation naming the manifest and the expected version, or
  * undefined when the manifest is compliant or not in the family.
  */
-export function checkAhFamilyVersion(manifest: PackageManifest, expected: string | undefined): string | undefined {
+export function checkSquidFamilyVersion(manifest: PackageManifest, expected: string | undefined): string | undefined {
   const name = manifest.name
-  if (name !== '@anotherharness/ah' && name?.startsWith('@anotherharness/ah-') !== true) return undefined
+  if (name !== '@squidharness/squid' && name?.startsWith('@squidharness/squid-') !== true) return undefined
   if (manifest.version !== expected) {
     return `${name}: package.json version must match root version ${expected ?? '(missing)'}`
   }
@@ -407,14 +407,14 @@ export function checkAhFamilyVersion(manifest: PackageManifest, expected: string
 }
 
 /**
- * Check one workspace manifest against publication and ah-package policy.
+ * Check one workspace manifest against publication and squid-package policy.
  * @param workspace - package directory and parsed manifest.
  * @returns path-qualified policy violations.
  */
 export function checkWorkspaceManifest({ dir, manifest }: WorkspaceManifest): string[] {
   const errors = checkExperimentalManifest({ dir, manifest })
   const label = manifest.name ?? dir
-  const familyVersionError = checkAhFamilyVersion(manifest, repositoryVersion)
+  const familyVersionError = checkSquidFamilyVersion(manifest, repositoryVersion)
   if (familyVersionError !== undefined) errors.push(familyVersionError)
   const isNativePackageDir = dir.startsWith('native/system/packages/')
   const isPublicNativePackage = isNativePackageDir
@@ -441,7 +441,7 @@ export function checkWorkspaceManifest({ dir, manifest }: WorkspaceManifest): st
     //
     // Access is per release sequence, not per scope: the vendored framework and
     // the Landlock packages publish publicly because outside consumers install
-    // them, and the ah family published publicly with its own sequence on
+    // them, and the squid family published publicly with its own sequence on
     // 2026-08-13. No publish path passes `--access`; each packed manifest declares
     // it, and this gate requires every release member to be public.
     if (manifest.private === true) {
@@ -463,7 +463,7 @@ export function checkWorkspaceManifest({ dir, manifest }: WorkspaceManifest): st
     return errors
   }
 
-  if (manifest.name?.startsWith('@anotherharness/')) {
+  if (manifest.name?.startsWith('@squidharness/')) {
     const allowedSources = publicationSourceAllowlist[manifest.name] ?? []
     for (const file of manifest.files ?? []) {
       if (isForbiddenPublicationFile(file) && !allowedSources.includes(file)) {
@@ -472,7 +472,7 @@ export function checkWorkspaceManifest({ dir, manifest }: WorkspaceManifest): st
     }
   }
 
-  if (dir.startsWith('apps/') && dir !== desktopApplicationDirectory && manifest.name?.startsWith('@anotherharness/')) {
+  if (dir.startsWith('apps/') && dir !== desktopApplicationDirectory && manifest.name?.startsWith('@squidharness/')) {
     const expectedFiles = appPackageFiles[manifest.name]
     if (expectedFiles === undefined) {
       errors.push(`${label}: app package has no publication files policy`)
@@ -490,14 +490,14 @@ export function checkWorkspaceManifest({ dir, manifest }: WorkspaceManifest): st
     }
   }
 
-  if (dir.startsWith('packages/') && manifest.name?.startsWith('@anotherharness/ah-')) {
-    const peer = manifest.peerDependencies?.['@anotherharness/cordis']
-    const dev = manifest.devDependencies?.['@anotherharness/cordis']
+  if (dir.startsWith('packages/') && manifest.name?.startsWith('@squidharness/squid-')) {
+    const peer = manifest.peerDependencies?.['@squidharness/cordis']
+    const dev = manifest.devDependencies?.['@squidharness/cordis']
 
-    if (!peer) errors.push(`${label}: @anotherharness/cordis must be a peerDependency`)
-    if (!dev) errors.push(`${label}: @anotherharness/cordis must also be a devDependency`)
+    if (!peer) errors.push(`${label}: @squidharness/cordis must be a peerDependency`)
+    if (!dev) errors.push(`${label}: @squidharness/cordis must also be a devDependency`)
     if (peer && dev && peer !== dev) {
-      errors.push(`${label}: @anotherharness/cordis peer (${peer}) and dev (${dev}) ranges must match`)
+      errors.push(`${label}: @squidharness/cordis peer (${peer}) and dev (${dev}) ranges must match`)
     }
     if (manifest.type !== 'module') {
       errors.push(`${label}: package.json must set "type": "module"`)
@@ -515,7 +515,7 @@ export function checkWorkspaceManifest({ dir, manifest }: WorkspaceManifest): st
     if (rootEntry?.default !== './lib/index.js') {
       errors.push(`${label}: package.json exports["."].default must be "./lib/index.js"`)
     }
-    const expectedFiles = expectedAhPackageFiles(manifest)
+    const expectedFiles = expectedSquidPackageFiles(manifest)
     if (!sameStringList(manifest.files, expectedFiles)) {
       errors.push(`${label}: package.json files must be ${JSON.stringify(expectedFiles)}`)
     }
@@ -551,8 +551,8 @@ function checkHierarchyShape(): string[] {
 }
 
 function checkRepositoryVersion(): string[] {
-  // The root carries the ah release family's version, so a prerelease such as
-  // 0.0.1-rc.1 is a valid state between `release:ah` and its publication.
+  // The root carries the squid release family's version, so a prerelease such as
+  // 0.0.1-rc.1 is a valid state between `release:squid` and its publication.
   if (repositoryVersion && /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(repositoryVersion)) return []
   return ['package.json: version must be X.Y.Z with an optional prerelease segment']
 }
@@ -563,7 +563,7 @@ const dependencySections = ['dependencies', 'devDependencies', 'peerDependencies
 const runtimeDependencySections = ['dependencies', 'optionalDependencies', 'peerDependencies'] as const
 
 /**
- * Prevent an official runtime from requiring an experimental package. The ah installation's `dependencies`
+ * Prevent an official runtime from requiring an experimental package. The squid installation's `dependencies`
  * may hold the bundles the launcher's `OPTIONAL_BUNDLES` names: shipped switched off, they are not a requirement
  * ([rationale](../.agents/notes/implemented/process/2026-09-15-shipped-optional-bundles.md)).
  * @param manifests - release, private experimental, and deployment-root manifests.
@@ -580,7 +580,7 @@ export function checkExperimentalDependencyIsolation(
   const errors: string[] = []
   for (const { dir, manifest } of manifests) {
     if (!standardReleaseMemberDirectory.test(dir) && dir !== 'python/sdk-runtime') continue
-    const offered = manifest.name === '@anotherharness/ah' ? new Set(optionalBundles) : new Set<string>()
+    const offered = manifest.name === '@squidharness/squid' ? new Set(optionalBundles) : new Set<string>()
     for (const section of runtimeDependencySections) {
       for (const [name, range] of Object.entries(manifest[section] ?? {})) {
         const experimental = experimentalNames.has(name) || isExperimentalPackageName(name)
@@ -595,7 +595,7 @@ export function checkExperimentalDependencyIsolation(
 }
 
 /**
- * Require exact AH ranges, tilde vendor/native ranges, and the workspace protocol elsewhere.
+ * Require exact SQUID ranges, tilde vendor/native ranges, and the workspace protocol elsewhere.
  *
  * A hand-written range says nothing about the version the workspace actually
  * carries, and `pnpm pack` leaves it alone: `^0.0.1` published from version
@@ -614,7 +614,7 @@ export function checkWorkspaceProtocol(manifests: readonly WorkspaceManifest[]):
     for (const section of dependencySections) {
       for (const [name, range] of Object.entries(manifest[section] ?? {})) {
         if (!members.has(name)) continue
-        const expected = name === '@anotherharness/ah' || name.startsWith('@anotherharness/ah-')
+        const expected = name === '@squidharness/squid' || name.startsWith('@squidharness/squid-')
           ? 'workspace:*'
           : vendors.has(name) ? 'workspace:~' : undefined
         if (expected !== undefined ? range === expected : range.startsWith('workspace:')) continue

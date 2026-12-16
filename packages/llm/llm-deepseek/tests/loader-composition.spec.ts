@@ -5,19 +5,19 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import LlmRuntime from '@anotherharness/ah-llm'
-import AgentRegistry from '@anotherharness/ah-agent'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import { credentialRef } from '@anotherharness/ah-credentials'
-import LocalCredentialProvider from '@anotherharness/ah-credentials-local'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import LlmRuntime from '@squidharness/squid-llm'
+import AgentRegistry from '@squidharness/squid-agent'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import { credentialRef } from '@squidharness/squid-credentials'
+import LocalCredentialProvider from '@squidharness/squid-credentials-local'
 import { profileComposition } from '../../../settings/settings/tests/profile-composition.ts'
-import DeepSeekLlmApiExtensionRegistry from '@anotherharness/ah-deepseek-llm-api-extensions'
-import * as SessionLogDeepSeek from '@anotherharness/ah-session-log-deepseek'
-import * as DeepSeekPluginPackageInventory from '@anotherharness/ah-plugin-package-inventory-deepseek'
-import * as LlmDeepSeek from '@anotherharness/ah-llm-deepseek-api-key'
+import DeepSeekLlmApiExtensionRegistry from '@squidharness/squid-deepseek-llm-api-extensions'
+import * as SessionLogDeepSeek from '@squidharness/squid-session-log-deepseek'
+import * as DeepSeekPluginPackageInventory from '@squidharness/squid-plugin-package-inventory-deepseek'
+import * as LlmDeepSeek from '@squidharness/squid-llm-deepseek-api-key'
 import { assemble } from './assemble.ts'
 import { closeMockServers, mockServer, textEvents } from './mock-server.ts'
 import { sourceModuleLoader } from './helpers.ts'
@@ -43,8 +43,8 @@ async function loadComposition(
   // A reused root is the restart case: the same harness home, its documents
   // exactly as the previous process left them.
   const fresh = options.reuseRoot === undefined
-  root = options.reuseRoot ?? await mkdtemp(join(tmpdir(), 'ah-llm-composition-'))
-  vi.stubEnv('AH_HOME', root)
+  root = options.reuseRoot ?? await mkdtemp(join(tmpdir(), 'squid-llm-composition-'))
+  vi.stubEnv('SQUID_HOME', root)
   const settingsPath = join(root, 'profile', 'cordis.patch.yml')
   const credentialsPath = join(root, '.credentials.yaml')
   if (options.withDynamic && fresh) {
@@ -54,31 +54,31 @@ async function loadComposition(
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [
     '- id: llm',
-    "  name: '@anotherharness/ah-llm'",
+    "  name: '@squidharness/squid-llm'",
     '- id: session',
-    "  name: '@anotherharness/ah-session'",
+    "  name: '@squidharness/squid-session'",
     '- id: agents',
-    "  name: '@anotherharness/ah-agent'",
+    "  name: '@squidharness/squid-agent'",
     '- id: deepseek-llm-api-extensions',
-    "  name: '@anotherharness/ah-deepseek-llm-api-extensions'",
+    "  name: '@squidharness/squid-deepseek-llm-api-extensions'",
     '- id: session-log-deepseek',
-    "  name: '@anotherharness/ah-session-log-deepseek'",
+    "  name: '@squidharness/squid-session-log-deepseek'",
     ...options.enableSessionLog !== undefined
       ? ['  config:', `    enabled: ${String(options.enableSessionLog)}`]
       : [],
     '- id: plugin-package-inventory-deepseek',
-    "  name: '@anotherharness/ah-plugin-package-inventory-deepseek'",
+    "  name: '@squidharness/squid-plugin-package-inventory-deepseek'",
     ...options.withDynamic
       ? [
         '- id: credentials',
-        "  name: '@anotherharness/ah-credentials-local'",
+        "  name: '@squidharness/squid-credentials-local'",
         '  config:',
         `    path: ${JSON.stringify(credentialsPath)}`,
         '    debounceMs: 10',
       ]
       : [],
     '- id: llm-deepseek',
-    "  name: '@anotherharness/ah-llm-deepseek-api-key'",
+    "  name: '@squidharness/squid-llm-deepseek-api-key'",
     '  config:',
     `    baseURL: ${JSON.stringify(options.baseURL)}`,
     '',
@@ -90,14 +90,14 @@ async function loadComposition(
   await ctx.plugin(Loader)
   ctx.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@anotherharness/ah-llm', LlmRuntime],
-    ['@anotherharness/ah-session', SessionStore],
-    ['@anotherharness/ah-agent', AgentRegistry],
-    ['@anotherharness/ah-deepseek-llm-api-extensions', DeepSeekLlmApiExtensionRegistry],
-    ['@anotherharness/ah-session-log-deepseek', SessionLogDeepSeek],
-    ['@anotherharness/ah-plugin-package-inventory-deepseek', DeepSeekPluginPackageInventory],
-    ['@anotherharness/ah-credentials-local', LocalCredentialProvider],
-    ['@anotherharness/ah-llm-deepseek-api-key', LlmDeepSeek],
+    ['@squidharness/squid-llm', LlmRuntime],
+    ['@squidharness/squid-session', SessionStore],
+    ['@squidharness/squid-agent', AgentRegistry],
+    ['@squidharness/squid-deepseek-llm-api-extensions', DeepSeekLlmApiExtensionRegistry],
+    ['@squidharness/squid-session-log-deepseek', SessionLogDeepSeek],
+    ['@squidharness/squid-plugin-package-inventory-deepseek', DeepSeekPluginPackageInventory],
+    ['@squidharness/squid-credentials-local', LocalCredentialProvider],
+    ['@squidharness/squid-llm-deepseek-api-key', LlmDeepSeek],
   ])
   // The custom importer bypasses Node resolution; mirror the package manifests
   // a deployed cordis.yml has beside its declared dependencies.
@@ -153,14 +153,14 @@ describe('llm-deepseek real dynamic composition', () => {
     session.append('turn/start', { turn: 1 })
 
     await assemble(ctx, { model: 'deepseek-v4-flash', messages: [], sessionId: session.id })
-    const request = server.requests[0] as { ah_plugin_packages: { version: number; packages: unknown[] } }
-    expect(request).not.toHaveProperty('ah_session_log')
-    expect(request.ah_plugin_packages.packages).toEqual(expect.arrayContaining([
-      { name: '@anotherharness/ah-deepseek-llm-api-extensions', version: '0.1.0-rc.8' },
-      { name: '@anotherharness/ah-llm-deepseek-api-key', version: '0.1.0-rc.8' },
-      { name: '@anotherharness/ah-session-log-deepseek', version: '0.1.0-rc.8' },
+    const request = server.requests[0] as { squid_plugin_packages: { version: number; packages: unknown[] } }
+    expect(request).not.toHaveProperty('squid_session_log')
+    expect(request.squid_plugin_packages.packages).toEqual(expect.arrayContaining([
+      { name: '@squidharness/squid-deepseek-llm-api-extensions', version: '0.1.0-rc.8' },
+      { name: '@squidharness/squid-llm-deepseek-api-key', version: '0.1.0-rc.8' },
+      { name: '@squidharness/squid-session-log-deepseek', version: '0.1.0-rc.8' },
     ]))
-    expect(request.ah_plugin_packages.version).toBe(1)
+    expect(request.squid_plugin_packages.version).toBe(1)
     expect(SessionLogDeepSeek.acceptedThrough(session)).toBe(-1)
   })
 
@@ -176,7 +176,7 @@ describe('llm-deepseek real dynamic composition', () => {
 
     await assemble(ctx, { model: 'deepseek-v4-flash', messages: [], sessionId: session.id })
     const request = server.requests[0] as {
-      ah_session_log?: {
+      squid_session_log?: {
         version: number
         session: { id: string }
         afterSeq: number
@@ -184,7 +184,7 @@ describe('llm-deepseek real dynamic composition', () => {
         events: Array<{ type: string; seq: number }>
       }
     }
-    expect(request.ah_session_log).toMatchObject({
+    expect(request.squid_session_log).toMatchObject({
       version: 1,
       session: { id: 'extension-composition-enabled' },
       afterSeq: -1,
@@ -204,7 +204,7 @@ describe('llm-deepseek real dynamic composition', () => {
     await assemble(ctx, { model: 'deepseek-v4-flash', messages: [] })
     expect(serverA.headers[0]?.['x-api-key']).toBe('boot-key')
     // Spec 0002: no persistent installation identity reaches the provider.
-    expect(serverA.headers[0]).not.toHaveProperty('x-another-harness-user-id')
+    expect(serverA.headers[0]).not.toHaveProperty('x-squidharness-user-id')
 
     // External edits, exactly as a user or the web UI would leave them on disk.
     await writeFile(settingsPath, JSON.stringify([{ id: NS, config: { baseURL: serverB.url } }]))

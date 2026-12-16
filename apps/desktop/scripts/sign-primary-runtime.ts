@@ -48,20 +48,20 @@ export async function signWindowsDesktopRuntime(root: string, version: string,
 async function main(): Promise<void> {
   if (process.platform !== 'win32' || resolveDesktopBuildTarget() !== 'win-x64') throw new Error('primary runtime signing requires Windows x64')
   const { signatureCacheConcurrency } = resolveWindowsPackageSettings(process.env)
-  const runDirectory = process.env.AH_DESKTOP_PACKAGING_RUN_DIR
+  const runDirectory = process.env.SQUID_DESKTOP_PACKAGING_RUN_DIR
   if (!runDirectory) throw new Error('primary runtime signing requires a supervised packaging run')
   await readFile(join(runDirectory, 'run.json'))
-  const certificateFile = process.env.AH_DESKTOP_WINDOWS_CER_FILE
+  const certificateFile = process.env.SQUID_DESKTOP_WINDOWS_CER_FILE
   if (!certificateFile) throw new Error('primary runtime signing requires the configured certificate')
   const thumbprint = new X509Certificate(await readFile(certificateFile)).fingerprint.replaceAll(':', '')
   const record = (event: object): void => { recordPackagingEvent(runDirectory, event) }
   try {
-    await withWindowsSigningStage({ stage: process.argv.includes('--ah') ? 'ah-runtime' : 'primary-runtime', record }, async () => {
+    await withWindowsSigningStage({ stage: process.argv.includes('--squid') ? 'squid-runtime' : 'primary-runtime', record }, async () => {
       const paths = resolveDesktopTargetBuildPaths()
-      const sign = createWindowsTokenSigner({ certificateFile, signTool: process.env.AH_DESKTOP_WINDOWS_SIGNTOOL,
-        keyContainer: process.env.AH_DESKTOP_WINDOWS_KEY_CONTAINER, tokenPin: process.env.AH_DESKTOP_WINDOWS_TOKEN_PIN })
+      const sign = createWindowsTokenSigner({ certificateFile, signTool: process.env.SQUID_DESKTOP_WINDOWS_SIGNTOOL,
+        keyContainer: process.env.SQUID_DESKTOP_WINDOWS_KEY_CONTAINER, tokenPin: process.env.SQUID_DESKTOP_WINDOWS_TOKEN_PIN })
       const identity = await signatureCacheIdentity([
-        await realpath(certificateFile), await realpath(process.env.AH_DESKTOP_WINDOWS_SIGNTOOL!),
+        await realpath(certificateFile), await realpath(process.env.SQUID_DESKTOP_WINDOWS_SIGNTOOL!),
         join(import.meta.dirname, 'windows-sign.cmd'), join(import.meta.dirname, 'windows-sign.mjs'),
         join(import.meta.dirname, 'windows-timestamp.mjs'),
       ])
@@ -73,10 +73,10 @@ async function main(): Promise<void> {
         cache: { restore: cachedSign.restore, concurrency: signatureCacheConcurrency } }
       record({ type: 'signature-cache-open', root: cachedSign.summary().root, identity })
       try {
-        if (process.argv.includes('--ah')) {
-          const version = JSON.parse(await readFile(join(paths.ah, 'package.json'), 'utf8')).version as string
-          await signWindowsDesktopRuntime(paths.ah, version, { ...options,
-            smoke: descriptor => smokePreparedRuntime(paths.ah, join(paths.electron, 'electron.exe'), paths.runtime, descriptor),
+        if (process.argv.includes('--squid')) {
+          const version = JSON.parse(await readFile(join(paths.squid, 'package.json'), 'utf8')).version as string
+          await signWindowsDesktopRuntime(paths.squid, version, { ...options,
+            smoke: descriptor => smokePreparedRuntime(paths.squid, join(paths.electron, 'electron.exe'), paths.runtime, descriptor),
           })
         } else {
           await signWindowsPrimaryRuntime(join(paths.runtime, 'primary-runtime'), { ...options, smoke: smokePrimaryRuntime })

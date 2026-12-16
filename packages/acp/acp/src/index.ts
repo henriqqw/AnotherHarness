@@ -6,18 +6,18 @@
  * committed semantic updates, cancellation, and one-shot permission decisions;
  * presentation and human-interaction features stay with the harness's UI modules.
  *
- * @module @anotherharness/ah-acp
+ * @module @squidharness/squid-acp
  */
 
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import { Buffer } from 'node:buffer'
 import { randomUUID } from 'node:crypto'
 import { realpath } from 'node:fs/promises'
 import { isAbsolute, resolve } from 'node:path'
 import { Readable, Writable } from 'node:stream'
-import Schema from '@anotherharness/schemastery'
-import { brandString } from '@anotherharness/ah-brand'
-import { errorChain } from '@anotherharness/ah-llm'
+import Schema from '@squidharness/schemastery'
+import { brandString } from '@squidharness/squid-brand'
+import { errorChain } from '@squidharness/squid-llm'
 import {
   agent as createAcpAgentApp,
   methods,
@@ -45,11 +45,11 @@ import {
   type SessionNotification,
   type Stream,
 } from '@agentclientprotocol/sdk'
-import type { ModelSelection } from '@anotherharness/ah-agent'
-import type { SessionId } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-session-persistence'
+import type { ModelSelection } from '@squidharness/squid-agent'
+import type { SessionId } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-session-persistence'
 // Side-effect type import: declaration-merges the approval waterfall answered below.
-import type {} from '@anotherharness/ah-user-approval'
+import type {} from '@squidharness/squid-user-approval'
 import { supportsAcpImagePrompts } from './content.ts'
 import { AcpMcpConfigError } from './mcp.ts'
 import { AcpModelConfigError } from './model-control.ts'
@@ -154,7 +154,7 @@ export function apply(ctx: Context, config: AcpConfig): void {
   })
 
   // Permission requests are a machine policy channel for ACP clients such as
-  // ah-subagent-acp. The bridge offers one-shot choices only and never infers a
+  // squid-subagent-acp. The bridge offers one-shot choices only and never infers a
   // durable grant from an unknown client response.
   ctx.on('approval/request', (request, next) => {
     const record = ownedRecord(request.agent)
@@ -183,7 +183,7 @@ export function apply(ctx: Context, config: AcpConfig): void {
       imagePromptEnabled = await supportsAcpImagePrompts(ctx, config.provider, config.model)
       return {
         protocolVersion: PROTOCOL_VERSION,
-        agentInfo: { name: 'another-harness-acp', version: '0.0.1' },
+        agentInfo: { name: 'squidharness-acp', version: '0.0.1' },
         agentCapabilities: {
           mcpCapabilities: { http: true },
           promptCapabilities: { image: imagePromptEnabled, audio: false, embeddedContext: false },
@@ -204,7 +204,7 @@ export function apply(ctx: Context, config: AcpConfig): void {
       // No preset composition: the ACP bundle keeps the model-facing rows in
       // the host plane, so this agent reads them from the global layer. A
       // deployment that configures a roster has to join one here first
-      // (@anotherharness/ah-agent-preset-registry README, "Composing a child agent").
+      // (@squidharness/squid-agent-preset-registry README, "Composing a child agent").
       let record: AcpSession
       try {
         record = await AcpSession.create(ctx, {
@@ -379,7 +379,7 @@ export function apply(ctx: Context, config: AcpConfig): void {
     Writable.toWeb(process.stdout) as WritableStream<Uint8Array>,
     Readable.toWeb(process.stdin) as ReadableStream<Uint8Array>,
   )
-  const app = createAcpAgentApp({ name: 'another-harness-acp' })
+  const app = createAcpAgentApp({ name: 'squidharness-acp' })
     .onRequest(methods.agent.initialize, ({ params }) => implementation.initialize(params))
     .onRequest(methods.agent.authenticate, async ({ params }) => {
       await implementation.authenticate(params)

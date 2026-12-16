@@ -4,26 +4,26 @@
  * isolation, and prompt failure mapping.
  */
 
-import { SESSION_FORMAT_VERSION, SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
+import { SESSION_FORMAT_VERSION, SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import SessionStore from '@anotherharness/ah-session'
-import AgentRegistry from '@anotherharness/ah-agent'
-import { SessionHistoryController } from '@anotherharness/ah-api-session-controller/src/history.ts'
-import { subagentIdentityProjectionDefinition } from '@anotherharness/ah-subagent/src/projection.ts'
-import TypertRegistry from '@anotherharness/ah-typert-registry'
-import { createUserMessage, MessageId } from '@anotherharness/ah-llm'
-import { snapshotSubagentDescriptor } from '@anotherharness/ah-subagent'
-import { createInboxStub, mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@anotherharness/ah-agent-loop-testkit'
-import type { Agent, Inbox } from '@anotherharness/ah-agent'
-import type { SessionEvent, SessionHeader, SessionId } from '@anotherharness/ah-session'
-import AttachmentStore from '@anotherharness/ah-attachment'
+import { Context } from '@squidharness/cordis'
+import SessionStore from '@squidharness/squid-session'
+import AgentRegistry from '@squidharness/squid-agent'
+import { SessionHistoryController } from '@squidharness/squid-api-session-controller/src/history.ts'
+import { subagentIdentityProjectionDefinition } from '@squidharness/squid-subagent/src/projection.ts'
+import TypertRegistry from '@squidharness/squid-typert-registry'
+import { createUserMessage, MessageId } from '@squidharness/squid-llm'
+import { snapshotSubagentDescriptor } from '@squidharness/squid-subagent'
+import { createInboxStub, mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@squidharness/squid-agent-loop-testkit'
+import type { Agent, Inbox } from '@squidharness/squid-agent'
+import type { SessionEvent, SessionHeader, SessionId } from '@squidharness/squid-session'
+import AttachmentStore from '@squidharness/squid-attachment'
 import type { SessionPromptRequest, SessionRequestId } from '../src/types.ts'
 import {
   SessionPersistenceRevision,
   type SessionPersistenceSnapshot,
   type SessionHandle, SessionAccess,
-} from '@anotherharness/ah-session-persistence'
+} from '@squidharness/squid-session-persistence'
 import {
   createSessionTestRemote,
   testSessionPersistence,
@@ -418,7 +418,7 @@ describe('Remote Agent and Session lookup policy', () => {
       list: () => Promise.resolve([meta]),
       inspect,
     })
-    const resumedSession = { id: sessionId, header: meta, events: [] } as unknown as import('@anotherharness/ah-session').Session
+    const resumedSession = { id: sessionId, header: meta, events: [] } as unknown as import('@squidharness/squid-session').Session
     const resumedAgent = { id: sessionId, session: resumedSession, status: 'idle', ctx } as Agent
     const release = Promise.withResolvers<undefined>()
     const resume = vi.spyOn(ctx.agents, 'resume').mockImplementation(async () => {

@@ -3,24 +3,24 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
-import type { Agent } from '@anotherharness/ah-agent'
-import AttachmentStore, { AttachmentId } from '@anotherharness/ah-attachment'
-import type { ImageAttachmentRef, SaveImageAttachment, StoredImageAttachment } from '@anotherharness/ah-attachment'
-import FileSystem from '@anotherharness/ah-fs-local'
-import { LlmAdapter, LlmRuntime, ToolCallId } from '@anotherharness/ah-llm'
-import type { GenerateOptions, StreamChunk, ImageBlock, LlmImageRequestPricing, LlmResolvedModelInfo } from '@anotherharness/ah-llm'
-import { deepSeekImageTokens } from '@anotherharness/ah-llm-deepseek'
-import { estimateContent } from '@anotherharness/ah-token-meter/estimate'
-import { createMcpToolDefinition } from '@anotherharness/ah-mcp-client'
-import { Session, SessionId } from '@anotherharness/ah-session'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { defineContentToolFixture } from '@anotherharness/ah-tools'
-import LocalSpillStore from '@anotherharness/ah-spill-local'
-import { PtcRuntime } from '@anotherharness/ah-ptc-runtime'
-import type { PtcRunRequest, PtcRunSpec, PtcRunResult } from '@anotherharness/ah-ptc-runtime'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+import { Context } from '@squidharness/cordis'
+import { provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
+import type { Agent } from '@squidharness/squid-agent'
+import AttachmentStore, { AttachmentId } from '@squidharness/squid-attachment'
+import type { ImageAttachmentRef, SaveImageAttachment, StoredImageAttachment } from '@squidharness/squid-attachment'
+import FileSystem from '@squidharness/squid-fs-local'
+import { LlmAdapter, LlmRuntime, ToolCallId } from '@squidharness/squid-llm'
+import type { GenerateOptions, StreamChunk, ImageBlock, LlmImageRequestPricing, LlmResolvedModelInfo } from '@squidharness/squid-llm'
+import { deepSeekImageTokens } from '@squidharness/squid-llm-deepseek'
+import { estimateContent } from '@squidharness/squid-token-meter/estimate'
+import { createMcpToolDefinition } from '@squidharness/squid-mcp-client'
+import { Session, SessionId } from '@squidharness/squid-session'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { defineContentToolFixture } from '@squidharness/squid-tools'
+import LocalSpillStore from '@squidharness/squid-spill-local'
+import { PtcRuntime } from '@squidharness/squid-ptc-runtime'
+import type { PtcRunRequest, PtcRunSpec, PtcRunResult } from '@squidharness/squid-ptc-runtime'
+import type { JsonValue } from '@squidharness/squid-util-values'
 import * as SpillPolicy from '../src/index.ts'
 
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAADElEQVQImWNgZGIGAAAOAAeCcsnOAAAAAElFTkSuQmCC', 'base64')
@@ -63,7 +63,7 @@ class VisionAdapter extends LlmAdapter {
 }
 
 async function setup(content: JsonValue[], maxInlineTokens: number, mode: 'native' | 'ptc' = 'native') {
-  const root = await mkdtemp(join(tmpdir(), 'ah-multimodal-spill-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-multimodal-spill-'))
   const ctx = new Context()
   provideWorkingDirectoryFixture(ctx, root)
   onTestFinished(async () => {

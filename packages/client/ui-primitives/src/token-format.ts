@@ -4,7 +4,7 @@
  * surfaces showing one count agree; unit words and separators stay in each
  * plugin's own dictionary, per locale-owned copy.
  *
- * @module @anotherharness/ah-client-ui-primitives/token-format
+ * @module @squidharness/squid-client-ui-primitives/token-format
  */
 
 /** Magnitude bucket of a compact token count. */

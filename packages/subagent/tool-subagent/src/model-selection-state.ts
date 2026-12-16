@@ -1,12 +1,12 @@
 /** Durable per-session state for the user-controlled model-selection opt-in. */
 
 import { z as zod } from 'zod'
-import type { Session } from '@anotherharness/ah-session'
-import type SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import type { ProjectionDefinition } from '@anotherharness/ah-session-projection'
+import type { Session } from '@squidharness/squid-session'
+import type SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import type { ProjectionDefinition } from '@squidharness/squid-session-projection'
 import { assertAllowedModelRoutes, type AllowedModelRoute } from './model-selection.ts'
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /**
      * Records that this session's delegation tool exposes child provider,
@@ -21,7 +21,7 @@ declare module '@anotherharness/ah-session/types' {
   }
 }
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     /** Exact routes authorized for child LLM selection, or null when disabled. */
     subagentModelSelectionPolicy: AllowedModelRoute[] | null

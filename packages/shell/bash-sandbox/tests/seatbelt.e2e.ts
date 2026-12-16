@@ -4,14 +4,14 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { LocalSandboxProvider } from '@anotherharness/ah-sandbox-local'
-import { SandboxPolicyService } from '@anotherharness/ah-sandbox-policy'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import { seatbeltProfileArgs } from '@anotherharness/ah-sandbox-local/src/profiles.ts'
-import { SandboxBashExecutor } from '@anotherharness/ah-bash-sandbox'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import type { ShellExecSpec, ShellExecution, ShellRunResult } from '@anotherharness/ah-shell'
+import { Context } from '@squidharness/cordis'
+import { LocalSandboxProvider } from '@squidharness/squid-sandbox-local'
+import { SandboxPolicyService } from '@squidharness/squid-sandbox-policy'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import { seatbeltProfileArgs } from '@squidharness/squid-sandbox-local/src/profiles.ts'
+import { SandboxBashExecutor } from '@squidharness/squid-bash-sandbox'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import type { ShellExecSpec, ShellExecution, ShellRunResult } from '@squidharness/squid-shell'
 
 /** Historical foreground shorthand over the unified execute() seam. */
 async function run(x: { execute(spec: ShellExecSpec): Promise<ShellExecution> }, spec: ShellExecSpec): Promise<ShellRunResult> {
@@ -28,7 +28,7 @@ function start(x: { execute(spec: ShellExecSpec): Promise<ShellExecution> }, spe
  * Keyless macOS integration of the real provider and executor through public run/start paths.
  * Linux rungs are forced off so Seatbelt is selected. The tests check world effects and stamped
  * facts, including EPERM classification through the wrap-carried dialect; backend-only
- * confinement is covered by `@anotherharness/ah-sandbox-local`. Skips off macOS or when
+ * confinement is covered by `@squidharness/squid-sandbox-local`. Skips off macOS or when
  * `sandbox-exec` rejects the profile.
  */
 
@@ -45,7 +45,7 @@ afterEach(async () => {
 })
 
 async function tempDir(base: string): Promise<string> {
-  const dir = await mkdtemp(join(base, 'ah-seatbelt-e2e-'))
+  const dir = await mkdtemp(join(base, 'squid-seatbelt-e2e-'))
   tempDirs.push(dir)
   return dir
 }
@@ -97,8 +97,8 @@ describe.skipIf(!seatbeltUsable)('bash-sandbox: real Seatbelt confinement throug
     const insideProbe = join(workdir, 'hook-ran.txt')
     const outsideProbe = join(outside, 'escaped.txt')
     await writeFile(hook, [
-      'printf hook > "$AH_BASH_ENV_INSIDE"',
-      'printf escaped > "$AH_BASH_ENV_OUTSIDE"',
+      'printf hook > "$SQUID_BASH_ENV_INSIDE"',
+      'printf escaped > "$SQUID_BASH_ENV_OUTSIDE"',
       '',
     ].join('\n'))
     const bash = await sandboxedBash(workdir, 'workspace-write')
@@ -106,9 +106,9 @@ describe.skipIf(!seatbeltUsable)('bash-sandbox: real Seatbelt confinement throug
     await run(bash, bash.resolve({
       command: 'true',
       env: { BASH_ENV: hook },
-      ahEnv: {
-        AH_BASH_ENV_INSIDE: insideProbe,
-        AH_BASH_ENV_OUTSIDE: outsideProbe,
+      squidEnv: {
+        SQUID_BASH_ENV_INSIDE: insideProbe,
+        SQUID_BASH_ENV_OUTSIDE: outsideProbe,
       },
     }))
 

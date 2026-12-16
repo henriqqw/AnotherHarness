@@ -3,7 +3,7 @@ description: "Client command API for the Web GUI: the / command source, three di
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-commands
+# @squidharness/squid-client-ui-commands
 
 English | [中文](README.zh.md)
 

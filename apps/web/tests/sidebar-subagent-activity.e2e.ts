@@ -4,12 +4,12 @@ import { fileURLToPath } from 'node:url'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import type { AgentHandle } from '@anotherharness/ah-agent'
-import { createUserMessage, LlmAdapter } from '@anotherharness/ah-llm'
-import type { GenerateOptions, StreamChunk } from '@anotherharness/ah-llm'
-import { SessionId, type SessionId as SessionIdValue } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-subagent'
-import type {} from '@anotherharness/ah-workspace'
+import type { AgentHandle } from '@squidharness/squid-agent'
+import { createUserMessage, LlmAdapter } from '@squidharness/squid-llm'
+import type { GenerateOptions, StreamChunk } from '@squidharness/squid-llm'
+import { SessionId, type SessionId as SessionIdValue } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-subagent'
+import type {} from '@squidharness/squid-workspace'
 import {
   assertFixtureInventory,
   captureStableAria,

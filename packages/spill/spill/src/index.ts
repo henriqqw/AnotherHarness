@@ -3,24 +3,24 @@
  * spill backend does — persist oversized text and return a model-facing
  * locator plus retrieval guidance — without saying HOW. Implementations
  * subclass {@link SpillStore} and register as the `spillStore` service;
- * `@anotherharness/ah-spill-local` (host filesystem) is the first.
+ * `@squidharness/squid-spill-local` (host filesystem) is the first.
  *
  * The Service Definition is deliberately minimal: `saveText` and nothing else. It owns NO
- * retention policy (that is `@anotherharness/ah-output-retention`), NO tool-result
- * replacement (that is `@anotherharness/ah-spill-policy`), and NO retrieval or
+ * retention policy (that is `@squidharness/squid-output-retention`), NO tool-result
+ * replacement (that is `@squidharness/squid-spill-policy`), and NO retrieval or
  * search API. The backend supplies the locator and retrieval hint appropriate
  * for its storage substrate.
  *
- * @module @anotherharness/ah-spill
+ * @module @squidharness/squid-spill
  */
 
-import { Context, Service } from '@anotherharness/cordis'
+import { Context, Service } from '@squidharness/cordis'
 import type { SaveTextSpill, SpillRef } from './types.ts'
 
 export { SpillLocator } from './types.ts'
 export type { SaveTextSpill, SpillOwner, SpillRef, SpillSource } from './types.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     spillStore: SpillStore
   }

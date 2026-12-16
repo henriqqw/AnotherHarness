@@ -10,9 +10,9 @@ import { verifyDefaultProductIsolation } from './verify-default-product-isolatio
 import { writeFixtureFile as write } from './fixture-file.ts'
 
 const roots: string[] = []
-const experimental = '@anotherharness/ah-experimental-prototype'
-const core = '@anotherharness/ah-core'
-const base = '@anotherharness/ah-base'
+const experimental = '@squidharness/squid-experimental-prototype'
+const core = '@squidharness/squid-core'
+const base = '@squidharness/squid-base'
 const profile = 'packages/boot/app-boot/src/profile.ts'
 const preset = 'packages/bundle/web-app/presets/standard.patch.yml'
 const patch = 'packages/bundle/base/cordis.patch.yml'
@@ -23,20 +23,20 @@ function manifest(root: string, path: string, fields: Record<string, unknown>): 
 }
 
 function fixture(): string {
-  const root = mkdtempSync(join(tmpdir(), 'ah.default-isolation-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid.default-isolation-'))
   roots.push(root)
-  write(root, 'apps/cli/package.json', { name: '@anotherharness/ah', dependencies: { [core]: 'workspace:^' } })
+  write(root, 'apps/cli/package.json', { name: '@squidharness/squid', dependencies: { [core]: 'workspace:^' } })
   write(root, 'apps/cli/src/bin.ts', 'export {}\n')
-  write(root, 'apps/web/package.json', { name: '@anotherharness/ah-web-frontend' })
+  write(root, 'apps/web/package.json', { name: '@squidharness/squid-web-frontend' })
   write(root, 'apps/web/index.html', '<script type="module" src="/src/main.ts"></script>')
   write(root, 'apps/web/src/main.ts', 'export {}\n')
-  write(root, 'python/sdk-runtime/package.json', { name: '@anotherharness/ah-python-runtime' })
+  write(root, 'python/sdk-runtime/package.json', { name: '@squidharness/squid-python-runtime' })
   write(root, 'packages/core/core/package.json', { name: core })
   write(root, 'packages/core/core/src/index.ts', 'export {}\n')
-  write(root, 'packages/bundle/base/package.json', { name: base, ah: { bundle: { patch: './cordis.patch.yml' } } })
+  write(root, 'packages/bundle/base/package.json', { name: base, squid: { bundle: { patch: './cordis.patch.yml' } } })
   write(root, patch, [{ insert: [{ name: core }] }])
-  write(root, preset, [{ insert: [{ name: '@anotherharness/ah-agent-preset', config: { id: 'standard', plugins: [{ name: core }] } }] }])
-  write(root, 'packages/preset/agent-preset/package.json', { name: '@anotherharness/ah-agent-preset' })
+  write(root, preset, [{ insert: [{ name: '@squidharness/squid-agent-preset', config: { id: 'standard', plugins: [{ name: core }] } }] }])
+  write(root, 'packages/preset/agent-preset/package.json', { name: '@squidharness/squid-agent-preset' })
   write(root, profile, `export const PROFILE_TEMPLATES = { web: { bundles: ['${base}'] } }\n`
     + `export const DEFAULT_PROFILE_BUNDLES = ['${base}']\n`)
   write(root, 'packages/experimental/prototype/package.json', { name: experimental })
@@ -59,7 +59,7 @@ describe('default product isolation', () => {
         if (route === 'value import') write(root, 'apps/cli/src/bin.ts', `import '${name}'\n`)
         if (route === 'subpath import') write(root, 'apps/cli/src/bin.ts', `import '${name}/feature'\n`)
         if (route === 'profile row') write(root, patch, [{ insert: [{ name }] }])
-        if (route === 'preset row') write(root, preset, [{ insert: [{ name: '@anotherharness/ah-agent-preset', config: { id: 'standard', plugins: [{ name }] } }] }])
+        if (route === 'preset row') write(root, preset, [{ insert: [{ name: '@squidharness/squid-agent-preset', config: { id: 'standard', plugins: [{ name }] } }] }])
         expect(verifyDefaultProductIsolation(root).failures).toEqual(expect.arrayContaining([
           expect.stringMatching(new RegExp(`${name}.*default product must not include experimental packages`)),
         ]))
@@ -83,8 +83,8 @@ describe('default product isolation', () => {
       expect(verifyDefaultProductIsolation(root).failures).toEqual([])
       manifest(root, file, { dependencies: { [`${name}-unknown`]: '0.0.1' } })
       expect(verifyDefaultProductIsolation(root).failures.join('\n')).toContain('unreviewed external kit package')
-      manifest(root, file, { dependencies: { '@anotherharness/ah-unknown': '0.0.1' } })
-      expect(verifyDefaultProductIsolation(root).failures.join('\n')).toContain('unknown workspace package @anotherharness/ah-unknown')
+      manifest(root, file, { dependencies: { '@squidharness/squid-unknown': '0.0.1' } })
+      expect(verifyDefaultProductIsolation(root).failures.join('\n')).toContain('unknown workspace package @squidharness/squid-unknown')
     },
   )
 
@@ -117,11 +117,11 @@ describe('default product isolation', () => {
 
   it.each([true, false])('ships an optional bundle switched off with legacy icon=%s', (legacy) => {
     const root = fixture()
-    const layer = '@anotherharness/ah-experimental-layer'
+    const layer = '@squidharness/squid-experimental-layer'
     write(root, 'packages/experimental/layer/package.json', {
       name: layer, ...legacy ? { icon: './icon.svg' } : {},
       exports: { ...legacy ? {} : { './icon': './icon.svg' }, './locale/*.json': './locale/*.json' },
-      dependencies: { [experimental]: 'workspace:^' }, ah: { bundle: { patch: './cordis.patch.yml' } },
+      dependencies: { [experimental]: 'workspace:^' }, squid: { bundle: { patch: './cordis.patch.yml' } },
     })
     write(root, 'packages/experimental/layer/cordis.patch.yml', [{ insert: [{ name: experimental }] }])
     manifest(root, 'apps/cli/package.json', { dependencies: { [core]: 'workspace:^', [layer]: 'workspace:^' } })
@@ -143,10 +143,10 @@ describe('default product isolation', () => {
   it.each(['dependencies', 'source', 'patch'])(
     'checks a nonexperimental optional bundle for experimental %s', (kind) => {
       const root = fixture()
-      const layer = '@anotherharness/ah-optional-layer'
+      const layer = '@squidharness/squid-optional-layer'
       write(root, 'packages/bundle/optional-layer/package.json', {
         name: layer, icon: './icon.svg', exports: { './locale/*.json': './locale/*.json' },
-        ah: { bundle: { patch: './cordis.patch.yml' } },
+        squid: { bundle: { patch: './cordis.patch.yml' } },
       })
       write(root, 'packages/bundle/optional-layer/src/index.ts', 'export {}')
       write(root, 'packages/bundle/optional-layer/cordis.patch.yml', [])
@@ -172,7 +172,7 @@ describe('default product isolation', () => {
       + `export const OPTIONAL_BUNDLES = ['${experimental}']\n`)
     const failures = verifyDefaultProductIsolation(root).failures.join('\n')
     expect(failures).toContain(`optional bundle ${experimental} must be a runtime dependency of apps/cli`)
-    expect(failures).toContain(`optional bundle ${experimental} must declare ah.bundle.patch`)
+    expect(failures).toContain(`optional bundle ${experimental} must declare squid.bundle.patch`)
     expect(failures).toContain(`optional bundle ${experimental} must declare icon or export ./icon`)
     expect(failures).toContain(`optional bundle ${experimental} must export ./locale/*.json display metadata`)
 
@@ -180,7 +180,7 @@ describe('default product isolation', () => {
     write(root, profile, `export const PROFILE_TEMPLATES = { web: { bundles: ['${base}'] } }\n`
       + `export const DEFAULT_PROFILE_BUNDLES = ['${base}']\n`)
     manifest(root, 'apps/cli/package.json', { dependencies: { [core]: 'workspace:^', [experimental]: 'workspace:^' } })
-    expect(verifyDefaultProductIsolation(root).failures.join('\n')).toContain(`@anotherharness/ah dependencies -> ${experimental}`)
+    expect(verifyDefaultProductIsolation(root).failures.join('\n')).toContain(`@squidharness/squid dependencies -> ${experimental}`)
   })
 
   it.each(['dependencies', 'optionalDependencies', 'peerDependencies'])(
@@ -206,12 +206,12 @@ describe('default product isolation', () => {
 
   it('rejects experimental names absent from the inventory and paths with another package name', () => {
     const root = fixture()
-    manifest(root, 'apps/cli/package.json', { dependencies: { '@anotherharness/ah-experimental-missing': '*' } })
+    manifest(root, 'apps/cli/package.json', { dependencies: { '@squidharness/squid-experimental-missing': '*' } })
     manifest(root, 'packages/experimental/prototype/package.json', { name: '@fixture/innocent' })
     manifest(root, 'python/sdk-runtime/package.json', { dependencies: { '@fixture/innocent': '*' } })
 
     const failures = verifyDefaultProductIsolation(root).failures.join('\n')
-    expect(failures).toContain('@anotherharness/ah-experimental-missing')
+    expect(failures).toContain('@squidharness/squid-experimental-missing')
     expect(failures).toContain('@fixture/innocent')
   })
 
@@ -314,8 +314,8 @@ describe('default product isolation', () => {
     [{ name: experimental, disabled: true }],
     [{ group: true, config: [{ name: experimental }] }],
     [{ insert: [{ name: experimental }] }],
-    [{ name: '@anotherharness/cordis-plugin-group', config: [{ name: experimental }] }],
-    [{ name: '@anotherharness/cordis-plugin-include', config: { patches: [{ insert: [{ name: experimental }] }] } }],
+    [{ name: '@squidharness/cordis-plugin-group', config: [{ name: experimental }] }],
+    [{ name: '@squidharness/cordis-plugin-include', config: { patches: [{ insert: [{ name: experimental }] }] } }],
   ].map(entries => ({ entries })))('rejects experimental plugin rows in $entries', ({ entries }) => {
     const root = fixture()
     write(root, patch, entries)
@@ -327,7 +327,7 @@ describe('default product isolation', () => {
     const root = fixture()
     write(root, patch, [{ insert: [{ name: core, config: { name: experimental, insert: [{ name: experimental }] } }] }])
     expect(verifyDefaultProductIsolation(root).failures).toEqual([])
-    write(root, patch, [{ name: '@anotherharness/cordis-plugin-include', config: { path: './nested.yml' } }])
+    write(root, patch, [{ name: '@squidharness/cordis-plugin-include', config: { path: './nested.yml' } }])
     write(root, 'packages/bundle/base/nested.yml', [{ name: experimental }])
     expect(verifyDefaultProductIsolation(root).failures.join('\n')).toContain(experimental)
   })
@@ -373,7 +373,7 @@ describe('default product isolation', () => {
     const root = fixture()
     write(root, profile, `export const PROFILE_TEMPLATES = { web: { bundles: ['${experimental}'] } }\n`
       + `export const DEFAULT_PROFILE_BUNDLES = ['${base}']\n`)
-    manifest(root, 'apps/cli/package.json', { ah: { configTrees: [{ path: './config' }] } })
+    manifest(root, 'apps/cli/package.json', { squid: { configTrees: [{ path: './config' }] } })
     write(root, 'apps/cli/config/extra.cordis.yml', [{ name: experimental }])
     const failures = verifyDefaultProductIsolation(root).failures.join('\n')
     expect(failures).toContain(`${profile} -> ${experimental}`)
@@ -382,7 +382,7 @@ describe('default product isolation', () => {
 
   it.each([false, true])('rejects a declared config tree without composition files when its directory exists: %s', (existing) => {
     const root = fixture()
-    manifest(root, 'apps/cli/package.json', { ah: { configTrees: [{ path: './config' }] } })
+    manifest(root, 'apps/cli/package.json', { squid: { configTrees: [{ path: './config' }] } })
     if (existing) write(root, 'apps/cli/config/README.i18n.yaml', 'en: test\n')
 
     expect(verifyDefaultProductIsolation(root).failures.join('\n')).toContain('apps/cli/config')
@@ -407,8 +407,8 @@ describe('default product isolation', () => {
 
   it('checks group contents after an id-only patch changes the composed Web tree', () => {
     const root = fixture()
-    const web = '@anotherharness/ah-web-app'
-    write(root, 'packages/bundle/web-app/package.json', { name: web, ah: { bundle: { patch: './cordis.patch.yml' } } })
+    const web = '@squidharness/squid-web-app'
+    write(root, 'packages/bundle/web-app/package.json', { name: web, squid: { bundle: { patch: './cordis.patch.yml' } } })
     write(root, patch, [{ insert: [{ id: 'feature-group', group: true, config: [{ name: core }] }] }])
     write(root, 'packages/bundle/web-app/cordis.patch.yml', [
       { id: 'feature-group', config: [{ name: experimental }] },

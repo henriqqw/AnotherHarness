@@ -2,12 +2,12 @@
  * Deliverables plugin, node half. Registers Web file-reference guidance and
  * serves authenticated native opens of declared files. The browser
  * half ships via exports["./client"], discovered through the package.json
- * ah.client declaration.
+ * squid.client declaration.
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-system-prompt'
-import type {} from '@anotherharness/ah-workspace-changes/types'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-system-prompt'
+import type {} from '@squidharness/squid-workspace-changes/types'
 import { registerPresentOpen } from './present-open.ts'
 
 /** Services required for file-reference guidance, change summaries, and authenticated native opens. */

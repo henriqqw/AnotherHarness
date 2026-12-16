@@ -1,7 +1,7 @@
-import { Context } from '@anotherharness/cordis'
-import { CordisInspectRegistryService } from '@anotherharness/ah-cordis-host-runner'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRegistry from '@anotherharness/ah-tools'
+import { Context } from '@squidharness/cordis'
+import { CordisInspectRegistryService } from '@squidharness/squid-cordis-host-runner'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRegistry from '@squidharness/squid-tools'
 import { describe, expect, it } from 'vitest'
 import * as CordisInspectProviders from '../src/host.ts'
 

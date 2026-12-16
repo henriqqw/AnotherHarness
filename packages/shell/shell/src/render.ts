@@ -1,9 +1,9 @@
 /**
- * Shared rendering helpers for the shell tools (`ah-tool-bash`,
- * `ah-tool-pwsh`): the exit-status marker contract the tools' renderers emit,
+ * Shared rendering helpers for the shell tools (`squid-tool-bash`,
+ * `squid-tool-pwsh`): the exit-status marker contract the tools' renderers emit,
  * Host `presentResult` implementations parse here, and the Web terminal card
  * model mirrors without importing Host code.
- * @module @anotherharness/ah-shell/render
+ * @module @squidharness/squid-shell/render
  */
 
 /**

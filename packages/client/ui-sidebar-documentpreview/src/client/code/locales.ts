@@ -1,7 +1,7 @@
 /** Locale-owned code renderer name and CodeBlock controls. */
-import type {} from '@anotherharness/ah-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-slots'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Code document implementation name and copy controls. */
     sidebarCodePreview: keyof typeof zh

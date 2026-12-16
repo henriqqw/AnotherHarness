@@ -1,6 +1,6 @@
 /** The `shell.overlay` entry that renders the account feature's shared native Platform page. */
-import type {} from '@anotherharness/ah-client-ui-layout/client'
-import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-layout/client'
+import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import type { PlatformPageClaim } from './platform-pages.ts'
 import { PlatformOverlay, type PlatformBridge } from './PlatformOverlay.tsx'
 

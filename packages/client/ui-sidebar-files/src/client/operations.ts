@@ -3,9 +3,9 @@
  * delete. Each call goes through the workspace-files Remote, which confines
  * the paths to the Session workspace and refuses symbolic links.
  */
-import type { RemoteFailure, RemoteResult } from '@anotherharness/ah-api-remotes/client'
-import type { WorkspaceFileStat } from '@anotherharness/ah-api-workspace-files/types'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { RemoteFailure, RemoteResult } from '@squidharness/squid-api-remotes/client'
+import type { WorkspaceFileStat } from '@squidharness/squid-api-workspace-files/types'
+import type { SessionId } from '@squidharness/squid-session/types'
 
 /** The slice of the Client Remote the operations call. */
 export interface WorkspaceFilesMutationRemote {

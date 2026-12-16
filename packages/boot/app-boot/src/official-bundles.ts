@@ -1,6 +1,6 @@
-/** Official bundles offered without installing their provider runtimes in the AH distribution. */
+/** Official bundles offered without installing their provider runtimes in the SQUID distribution. */
 
-import type { PluginLocalizedMeta } from '@anotherharness/ah-package-manifest'
+import type { PluginLocalizedMeta } from '@squidharness/squid-package-manifest'
 
 export { ON_DEMAND_BUNDLES } from './official-bundle-packages.ts'
 

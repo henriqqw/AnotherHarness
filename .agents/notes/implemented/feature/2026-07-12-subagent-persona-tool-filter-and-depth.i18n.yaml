@@ -9,8 +9,8 @@
   en: 311bc04b9c36ab53
   zh: 0c52e6493e9350a5
 /agent-note-configure-subagent-persona-tool-visibility-and-depth/decision:
-  en: 55154027ae42fdfd
-  zh: 7d7310f6d7e4315c
+  en: 2980a95dba44ad2b
+  zh: 0967472c0d59a390
 /agent-note-configure-subagent-persona-tool-visibility-and-depth/decision/persona-is-a-scoped-shadow:
   en: 8b299c99d26aa5c3
   zh: 6956efbd236cef8e
@@ -18,8 +18,8 @@
   en: a9fe46283ea28722
   zh: 7b7d1be7c070b893
 /agent-note-configure-subagent-persona-tool-visibility-and-depth/decision/depth-is-an-absolute-tree-cap:
-  en: cd0a65133ef7a0b1
-  zh: 0aead4c38bec77ba
+  en: 3ae25d5a9f177d07
+  zh: ffb73b433b2dd7e5
 /agent-note-configure-subagent-persona-tool-visibility-and-depth/decision/capability-gating-keeps-providers-honest:
   en: 5334afafefdb0f59
   zh: 7e96c9a08bbc3d1a

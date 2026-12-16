@@ -3,7 +3,7 @@ description: "Give Agents tools to search and read earlier sessions from the cur
 kind: "package-bundle"
 ---
 
-# @anotherharness/ah-experimental-session-search
+# @squidharness/squid-experimental-session-search
 
 English | [中文](README.zh.md)
 

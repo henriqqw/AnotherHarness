@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import type { SessionEvent } from '@squidharness/squid-session'
 import { applyFallbackEvent, ComboId, FallbackId, fallbackView, llmFallbackProjection, routeKey } from '../src/index.ts'
 import type { LlmComboEventData, LlmFallbackEventData } from '../src/types.ts'
 

@@ -14,20 +14,20 @@
  * carry the complete post-change state, never a bare delta — it keeps every
  * unit's transition trivially cheap and every served value self-describing.
  *
- * @module @anotherharness/ah-session-projection
+ * @module @squidharness/squid-session-projection
  */
 
-import { Context, Service } from '@anotherharness/cordis'
+import { Context, Service } from '@squidharness/cordis'
 import type { ZodType } from 'zod'
-import { SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
+import { SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
 import type {
   Session,
   SessionEvent,
   SessionHeader,
   SessionSeqCursor,
-} from '@anotherharness/ah-session'
+} from '@squidharness/squid-session'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     sessionProjections: SessionProjectionRegistry
   }

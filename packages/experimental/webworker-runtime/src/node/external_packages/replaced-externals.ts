@@ -10,7 +10,7 @@ export const REPLACED_EXTERNAL_PACKAGES: readonly string[] = [
   '@earendil-works/pi-ai',
   '@vscode/ripgrep',
   '@deepseek-ai/libreoffice-kit',
-  '@anotherharness/node-addon-system/flock',
+  '@squidharness/node-addon-system/flock',
   'koffi',
   'node-pty',
   'execa',

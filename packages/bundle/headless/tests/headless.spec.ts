@@ -2,25 +2,25 @@
 
 import { Readable } from 'node:stream'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { brandString } from '@anotherharness/ah-brand'
-import AgentRegistry from '@anotherharness/ah-agent'
+import { Context } from '@squidharness/cordis'
+import { brandString } from '@squidharness/squid-brand'
+import AgentRegistry from '@squidharness/squid-agent'
 import type {
   Agent,
   AgentHandle,
   AssistantStreamFrame,
   CreateAgentOptions,
   ResumeAgentOptions,
-} from '@anotherharness/ah-agent'
-import AgentDefaultModelConfig from '@anotherharness/ah-agent-default-model'
-import { LlmAttemptId, ToolCallId, createAssistantMessage, createToolResultMessage, createUserMessage, type MessageId, type StreamChunk } from '@anotherharness/ah-llm'
-import SessionStore from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import type { Session, SessionId, UserMessage } from '@anotherharness/ah-session'
-import { SessionQueryError } from '@anotherharness/ah-session-query'
-import { createInboxStub, provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
+} from '@squidharness/squid-agent'
+import AgentDefaultModelConfig from '@squidharness/squid-agent-default-model'
+import { LlmAttemptId, ToolCallId, createAssistantMessage, createToolResultMessage, createUserMessage, type MessageId, type StreamChunk } from '@squidharness/squid-llm'
+import SessionStore from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import type { Session, SessionId, UserMessage } from '@squidharness/squid-session'
+import { SessionQueryError } from '@squidharness/squid-session-query'
+import { createInboxStub, provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
 import { apply, Config } from '../src/index.ts'
-import SubagentRuntime from '@anotherharness/ah-subagent'
+import SubagentRuntime from '@squidharness/squid-subagent'
 import { internals } from '../src/runner-internals.ts'
 
 const originalInternals = { ...internals }
@@ -115,7 +115,7 @@ function appendTurn(
   })
 }
 
-/** Append the preset-selection event owned by ah-agent-preset-registry. */
+/** Append the preset-selection event owned by squid-agent-preset-registry. */
 function selectPreset(session: Session, agentPreset: string): void {
   const target = session as unknown as { append(type: string, data: unknown): void }
   target.append('agent-preset/selected', { agentPreset })
@@ -487,13 +487,13 @@ describe('headless runner', () => {
     const result = await running
     expect(streamed).toEqual({
       out: '',
-      err: 'ah: reasoning:\nchecking the workspace safely\nsecond pass\n',
+      err: 'squid: reasoning:\nchecking the workspace safely\nsecond pass\n',
       order: [],
     })
     expect(result).toEqual({
       code: 0,
       out: 'done\n',
-      err: 'ah: reasoning:\nchecking the workspace safely\nsecond pass\n',
+      err: 'squid: reasoning:\nchecking the workspace safely\nsecond pass\n',
       order: ['flush', 'exit'],
     })
     await test.ctx.fiber.dispose()
@@ -532,11 +532,11 @@ describe('headless runner', () => {
     })
     const running = test.run()
     await reasoningAppended.promise
-    expect(test.output().err).toBe('ah: reasoning:\nunfinished reasoning')
+    expect(test.output().err).toBe('squid: reasoning:\nunfinished reasoning')
 
     releaseEnd.resolve(undefined)
     await ended.promise
-    expect(test.output().err).toBe('ah: reasoning:\nunfinished reasoning\n')
+    expect(test.output().err).toBe('squid: reasoning:\nunfinished reasoning\n')
 
     finish.resolve(undefined)
     await expect(running).resolves.toMatchObject({ code: 1 })
@@ -567,7 +567,7 @@ describe('headless runner', () => {
     expect(await test.run()).toMatchObject({
       code: 1,
       out: '\n',
-      err: 'ah: SERVER: provider unavailable\n',
+      err: 'squid: SERVER: provider unavailable\n',
     })
     await test.ctx.fiber.dispose()
   })
@@ -590,7 +590,7 @@ describe('headless runner', () => {
     expect(await test.run()).toMatchObject({
       code: 1,
       out: '\n',
-      err: 'ah: reasoning:\ntrying recovery\nah: SERVER: provider unavailable\n',
+      err: 'squid: reasoning:\ntrying recovery\nsquid: SERVER: provider unavailable\n',
     })
     await test.ctx.fiber.dispose()
   })
@@ -615,7 +615,7 @@ describe('headless runner', () => {
     expect(result).toMatchObject({
       code: 1,
       out: '',
-      err: `ah: headless summary cannot read seq 0 below captured length ${String(capturedLength)}\n`,
+      err: `squid: headless summary cannot read seq 0 below captured length ${String(capturedLength)}\n`,
     })
     await test.ctx.fiber.dispose()
   })
@@ -638,7 +638,7 @@ describe('headless runner', () => {
     })
     expect(await test.run()).toMatchObject({
       code: 1,
-      err: 'ah: a task is required, for example: ah --profile headless "run the tests"\n',
+      err: 'squid: a task is required, for example: squid --profile headless "run the tests"\n',
     })
     await test.ctx.fiber.dispose()
   })
@@ -1020,7 +1020,7 @@ describe('headless runner', () => {
     })
     const result = await test.run()
     expect(result.code).toBe(1)
-    expect(result.err).toBe('ah: log is corrupt\n')
+    expect(result.err).toBe('squid: log is corrupt\n')
     await test.ctx.fiber.dispose()
   })
 
@@ -1112,7 +1112,7 @@ describe('headless runner', () => {
     ctx.provide('agents', { create: () => Promise.reject(new Error('factory exploded')) } as never)
     apply(ctx, { task: 't' })
     expect(await exited).toBe(1)
-    expect(err).toBe('ah: factory exploded\n')
+    expect(err).toBe('squid: factory exploded\n')
     await ctx.fiber.dispose()
   })
 
@@ -1134,7 +1134,7 @@ describe('headless runner', () => {
     ctx.provide('agents', { create: () => rejected } as never)
     apply(ctx, { task: 't' })
     expect(await exited).toBe(1)
-    expect(err).toBe('ah: factory exploded\n')
+    expect(err).toBe('squid: factory exploded\n')
     await ctx.fiber.dispose()
   })
 

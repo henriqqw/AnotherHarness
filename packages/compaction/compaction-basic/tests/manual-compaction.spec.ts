@@ -1,17 +1,17 @@
-import { imageOffloadProjection } from '@anotherharness/ah-compaction-image-offload/projection'
+import { imageOffloadProjection } from '@squidharness/squid-compaction-image-offload/projection'
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import { CommandId } from '@anotherharness/ah-commands/brand'
-import { BasicCompactionEngine } from '@anotherharness/ah-compaction-basic'
-import { CompactionId, isCompactCheckpointSource, ManualCompactionError } from '@anotherharness/ah-compaction'
-import type { CompactionResult } from '@anotherharness/ah-compaction'
+import { Context } from '@squidharness/cordis'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import { CommandId } from '@squidharness/squid-commands/brand'
+import { BasicCompactionEngine } from '@squidharness/squid-compaction-basic'
+import { CompactionId, isCompactCheckpointSource, ManualCompactionError } from '@squidharness/squid-compaction'
+import type { CompactionResult } from '@squidharness/squid-compaction'
 import {
   createAssistantMessage,
   createUserMessage,
   LlmAdapter,
-} from '@anotherharness/ah-llm'
+} from '@squidharness/squid-llm'
 import type {
   ContentBlock,
   LlmResolvedModelInfo,
@@ -19,19 +19,19 @@ import type {
   RequestMessage,
   StreamChunk,
   TokenUsage,
-} from '@anotherharness/ah-llm'
-import SessionStore, { buildForkSeed, Session, SessionId, type SessionEvent } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import LlmRuntime from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import TokenMeter from '@anotherharness/ah-token-meter'
-import type { Agent } from '@anotherharness/ah-agent'
+} from '@squidharness/squid-llm'
+import SessionStore, { buildForkSeed, Session, SessionId, type SessionEvent } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import LlmRuntime from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import TokenMeter from '@squidharness/squid-token-meter'
+import type { Agent } from '@squidharness/squid-agent'
 import type {
   SummarizationInput,
   SummaryResult,
-} from '@anotherharness/ah-compaction-basic/src/summarizer.ts'
+} from '@squidharness/squid-compaction-basic/src/summarizer.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'listener': { kind: 'listener' } & ContextFormed
     'rival': { kind: 'rival' } & ContextFormed

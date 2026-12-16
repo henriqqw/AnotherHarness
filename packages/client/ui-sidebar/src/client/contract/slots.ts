@@ -7,13 +7,13 @@
  * `sidebar.settings` registrant's (ui-settings), followed by optional footer
  * actions in `sidebar.footer.action`.
  */
-import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
-import type { WorkspaceId } from '@anotherharness/ah-api-workspace-controller/client'
-import type { ShortcutCatalogEntry } from '@anotherharness/ah-client-shortcuts/client'
-import type { MainPanelId } from '@anotherharness/ah-client-ui-layout/client'
+import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
+import type { WorkspaceId } from '@squidharness/squid-api-workspace-controller/client'
+import type { ShortcutCatalogEntry } from '@squidharness/squid-client-shortcuts/client'
+import type { MainPanelId } from '@squidharness/squid-client-ui-layout/client'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface SlotMap {
     /** Non-interactive notification inside the collapsed sidebar expand button. */
     'sidebar.toggle.badge': { kind: 'single'; scope: 'root'; owner: Record<never, never> }

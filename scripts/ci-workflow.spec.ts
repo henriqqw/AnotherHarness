@@ -123,7 +123,7 @@ describe('CI workflow', () => {
     const execute = steps.find(step => step.name === 'Build single-exe')
     expect(steps.some(step => step.run === 'pnpm run build --artifacts-only')).toBe(false)
     expect(execute).toMatchObject({
-      env: { AH_BUILD_CLIENT_PROFILE: 'official' },
+      env: { SQUID_BUILD_CLIENT_PROFILE: 'official' },
     })
     if (typeof execute?.run !== 'string') throw new TypeError('Python executable builder must define a command')
     const expression = [...execute.run.matchAll(/\$\{\{ ([^{}]+) \}\}/g)]
@@ -198,7 +198,7 @@ describe('CI workflow', () => {
     const restore = steps.findIndex(step => step.name === 'Restore coverage duration history')
     const coverage = steps.findIndex(step => step.run === command)
     const save = steps.findIndex(step => step.name === 'Save coverage duration history')
-    const prefix = `coverage-times-${platform}-\${{ runner.environment }}-\${{ vars.AH_CI_FAILOVER_${variable} || 'enterprise' }}-`
+    const prefix = `coverage-times-${platform}-\${{ runner.environment }}-\${{ vars.SQUID_CI_FAILOVER_${variable} || 'enterprise' }}-`
     const key = prefix + '${{ github.run_id }}-${{ github.run_attempt }}'
     expect(checkout).toBeGreaterThanOrEqual(0)
     expect(restore).toBeGreaterThan(checkout)
@@ -335,13 +335,13 @@ describe('CI workflow', () => {
     // The split native jobs all resolve their pool through the Windows switch.
     for (const [jobName, job] of [['windows-build', windowsBuild], ['windows-coverage', windowsCoverage], ['windows-native-tests', windowsNativeTests]] as const) {
       expect(typeof job['runs-on']).toBe('string')
-      expect(job['runs-on'], `${jobName} runs-on must use the Windows failover switch`).toContain('AH_CI_FAILOVER_WINDOWS')
-      expect(job['runs-on'], `${jobName} runs-on must not use the Linux failover switch`).not.toContain('AH_CI_FAILOVER_LINUX')
+      expect(job['runs-on'], `${jobName} runs-on must use the Windows failover switch`).toContain('SQUID_CI_FAILOVER_WINDOWS')
+      expect(job['runs-on'], `${jobName} runs-on must not use the Linux failover switch`).not.toContain('SQUID_CI_FAILOVER_LINUX')
       expect(job['runs-on']).toContain('self-hosted')
-      expect(job['runs-on']).toContain('ah-win-ci')
-      expect(job['runs-on']).toContain('ah-windows-2025-16core')
+      expect(job['runs-on']).toContain('squid-win-ci')
+      expect(job['runs-on']).toContain('squid-windows-2025-16core')
       const cores = jobName === 'windows-native-tests' ? 2 : 16
-      expect(evaluateRunsOn(job['runs-on'], { vars: { AH_CI_FAILOVER_WINDOWS: 'blacksmith' } }))
+      expect(evaluateRunsOn(job['runs-on'], { vars: { SQUID_CI_FAILOVER_WINDOWS: 'blacksmith' } }))
         .toBe(`blacksmith-${cores}vcpu-windows-2025`)
       expect(job.if).toBe("github.event_name == 'pull_request'")
     }
@@ -384,7 +384,7 @@ describe('CI workflow', () => {
     }
 
     expect(windowsCoverage.name).toBe('windows node 24 / coverage')
-    expect(windowsCoverage.env).toMatchObject({ AH_COVERAGE_PARTITIONS: "${{ vars.AH_CI_FAILOVER_WINDOWS == 'selfhosted' && github.event.pull_request.user.login != 'dependabot[bot]' && '4' || '' }}" })
+    expect(windowsCoverage.env).toMatchObject({ SQUID_COVERAGE_PARTITIONS: "${{ vars.SQUID_CI_FAILOVER_WINDOWS == 'selfhosted' && github.event.pull_request.user.login != 'dependabot[bot]' && '4' || '' }}" })
     const coverageSteps = windowsCoverage.steps as unknown[]
     const coverageCommands = coverageSteps.filter((step): step is Record<string, unknown> & { run: string } => (
       isRecord(step) && typeof step.run === 'string'
@@ -420,8 +420,8 @@ describe('CI workflow', () => {
       'continue-on-error': true,
       'timeout-minutes': 15,
       env: {
-        AH_GATE_FAIL_FAST: '',
-        AH_PUBLINT_CONCURRENCY: "${{ vars.AH_CI_FAILOVER_WINDOWS == 'selfhosted' && github.event.pull_request.user.login != 'dependabot[bot]' && '8' || '' }}",
+        SQUID_GATE_FAIL_FAST: '',
+        SQUID_PUBLINT_CONCURRENCY: "${{ vars.SQUID_CI_FAILOVER_WINDOWS == 'selfhosted' && github.event.pull_request.user.login != 'dependabot[bot]' && '8' || '' }}",
       },
     })
     expect(observational?.if).toBeUndefined()
@@ -438,7 +438,7 @@ describe('CI workflow', () => {
 
     // serial-windows: master-only standby, self-hosted, non-blocking, lives in ci-master.
     expect(serialWindows.if).toBe("github.event_name == 'push' && github.ref == 'refs/heads/master'")
-    expect(serialWindows['runs-on']).toEqual(['self-hosted', 'ah-win-ci', 'windows'])
+    expect(serialWindows['runs-on']).toEqual(['self-hosted', 'squid-win-ci', 'windows'])
     expect(serialWindows.name).toBe('serial / windows (self-hosted standby)')
     // Its store must share the ReFS workspace volume for clone; the install
     // must carry the same filesystem branch as the PR jobs.
@@ -468,7 +468,7 @@ describe('CI workflow', () => {
       isRecord(step) && step.name === 'Run complete unsharded Windows gate inventory serially'
     ))
     expect(serialGate).toBeDefined()
-    expect(serialGate!.env).toMatchObject({ AH_COVERAGE_TEST_TIMEOUT_MS: '90000' })
+    expect(serialGate!.env).toMatchObject({ SQUID_COVERAGE_TEST_TIMEOUT_MS: '90000' })
 
     // windows-coverage is temporarily non-blocking while Windows ACP
     // half-close tests are stabilized; observational stays out too.
@@ -481,12 +481,12 @@ describe('CI workflow', () => {
     expect(node24Bench.env).toBeUndefined()
     expect(node24Bench.steps).toContainEqual({
       name: 'Install benchmark browser and hosted dependencies',
-      run: 'pnpm --filter @anotherharness/ah-benchmarks exec playwright install --with-deps chromium',
+      run: 'pnpm --filter @squidharness/squid-benchmarks exec playwright install --with-deps chromium',
     })
-    expect(JSON.stringify(node24Bench.steps)).not.toContain('AH_CI_FAILOVER_LINUX')
+    expect(JSON.stringify(node24Bench.steps)).not.toContain('SQUID_CI_FAILOVER_LINUX')
     expect(node24Bench.steps).toContainEqual({
       name: 'Run performance benchmarks',
-      env: { AH_GATE_VERBOSE: '1' },
+      env: { SQUID_GATE_VERBOSE: '1' },
       run: 'pnpm run check:ci:bench',
     })
     expect(aggregate.needs).not.toContain('windows-coverage')
@@ -495,18 +495,18 @@ describe('CI workflow', () => {
     expect(aggregate.needs).not.toContain('serial-windows')
 
     // Linux failover is a separate switch: the three enterprise Linux workers
-    // and the verdict job resolve their pool through AH_CI_FAILOVER_LINUX,
+    // and the verdict job resolve their pool through SQUID_CI_FAILOVER_LINUX,
     // never the Windows switch.
     for (const [jobName, job] of [['node-24', node24], ['node-24-coverage', node24Coverage], ['node-24-consumers', node24Consumers]] as const) {
       expect(typeof job['runs-on']).toBe('string')
-      expect(job['runs-on'], `${jobName} runs-on must use the Linux failover switch`).toContain('AH_CI_FAILOVER_LINUX')
-      expect(job['runs-on'], `${jobName} runs-on must not use the Windows failover switch`).not.toContain('AH_CI_FAILOVER_WINDOWS')
+      expect(job['runs-on'], `${jobName} runs-on must use the Linux failover switch`).toContain('SQUID_CI_FAILOVER_LINUX')
+      expect(job['runs-on'], `${jobName} runs-on must not use the Windows failover switch`).not.toContain('SQUID_CI_FAILOVER_WINDOWS')
       expect(job['runs-on']).toContain('vm-backup')
-      expect(evaluateRunsOn(job['runs-on'], { vars: { AH_CI_FAILOVER_LINUX: 'blacksmith' } }))
+      expect(evaluateRunsOn(job['runs-on'], { vars: { SQUID_CI_FAILOVER_LINUX: 'blacksmith' } }))
         .toBe(`blacksmith-${jobName === 'node-24' ? 8 : 16}vcpu-ubuntu-2404`)
     }
-    expect(aggregate['runs-on']).toContain('AH_CI_FAILOVER_LINUX')
-    expect(aggregate['runs-on']).not.toContain('AH_CI_FAILOVER_WINDOWS')
+    expect(aggregate['runs-on']).toContain('SQUID_CI_FAILOVER_LINUX')
+    expect(aggregate['runs-on']).not.toContain('SQUID_CI_FAILOVER_WINDOWS')
     expect(aggregate['runs-on']).toContain('vm-backup')
     expect(aggregate['runs-on']).toContain('blacksmith-4vcpu-ubuntu-2404')
 
@@ -526,9 +526,9 @@ describe('CI workflow', () => {
       })
     }
     for (const [name, selector, variable, pool, hosted] of [
-      ['linux gates', selectors.linux, 'AH_CI_FAILOVER_LINUX', ['self-hosted', 'linux', 'x64', 'vm-backup'], 'ah-ubuntu-24-04-16core'],
-      ['linux aggregate', selectors.linuxAggregate, 'AH_CI_FAILOVER_LINUX', ['self-hosted', 'linux', 'x64', 'vm-backup'], 'ubuntu-latest'],
-      ['windows lanes', selectors.windows, 'AH_CI_FAILOVER_WINDOWS', ['self-hosted', 'ah-win-ci', 'windows'], 'ah-windows-2025-16core'],
+      ['linux gates', selectors.linux, 'SQUID_CI_FAILOVER_LINUX', ['self-hosted', 'linux', 'x64', 'vm-backup'], 'squid-ubuntu-24-04-16core'],
+      ['linux aggregate', selectors.linuxAggregate, 'SQUID_CI_FAILOVER_LINUX', ['self-hosted', 'linux', 'x64', 'vm-backup'], 'ubuntu-latest'],
+      ['windows lanes', selectors.windows, 'SQUID_CI_FAILOVER_WINDOWS', ['self-hosted', 'squid-win-ci', 'windows'], 'squid-windows-2025-16core'],
     ] as const) {
       expect(evaluate(selector, { [variable]: 'blacksmith' }), `${name} blacksmith value`).toMatch(/^blacksmith-/)
       expect(evaluate(selector, { [variable]: 'selfhosted' }), `${name} selfhosted value`).toEqual(pool)
@@ -545,25 +545,25 @@ describe('CI workflow', () => {
     // gates. Removing the flag silently reverts to running every independent
     // gate to completion.
     for (const [jobName, job] of [['node-24', node24], ['node-24-coverage', node24Coverage], ['node-24-consumers', node24Consumers], ['node-compat', nodeCompat]] as const) {
-      expect(job.env, `${jobName} must enable fail-fast`).toMatchObject({ AH_GATE_FAIL_FAST: '1' })
+      expect(job.env, `${jobName} must enable fail-fast`).toMatchObject({ SQUID_GATE_FAIL_FAST: '1' })
     }
 
     // The native Windows lanes with run-gates aggregates fail fast for the
     // same reason: a failing gate aborts the sibling gate instead of waiting
     // out the multi-minute instrumented coverage run.
-    expect(windowsBuild.env, 'windows-build must enable fail-fast').toMatchObject({ AH_GATE_FAIL_FAST: '1' })
-    expect(windowsCoverage.env, 'windows-coverage must enable fail-fast').toMatchObject({ AH_GATE_FAIL_FAST: '1' })
+    expect(windowsBuild.env, 'windows-build must enable fail-fast').toMatchObject({ SQUID_GATE_FAIL_FAST: '1' })
+    expect(windowsCoverage.env, 'windows-coverage must enable fail-fast').toMatchObject({ SQUID_GATE_FAIL_FAST: '1' })
 
     // The observational lane stays complete: it is continue-on-error by design
     // and exists to collect as much Windows-native evidence per run as
     // possible, so the first failure must not truncate the rest.
-    expect(observational?.env).toMatchObject({ AH_GATE_FAIL_FAST: '' })
+    expect(observational?.env).toMatchObject({ SQUID_GATE_FAIL_FAST: '' })
   })
 
   it('runs the darwin unit parity inventory at the coverage lanes\' test budget', () => {
     const coverage = workflowJob(loadWorkflow('.github/workflows/ci.yml'), 'node-24-coverage')
-    if (!isRecord(coverage.env) || typeof coverage.env.AH_COVERAGE_TEST_TIMEOUT_MS !== 'string') {
-      throw new TypeError('node-24-coverage must grant AH_COVERAGE_TEST_TIMEOUT_MS')
+    if (!isRecord(coverage.env) || typeof coverage.env.SQUID_COVERAGE_TEST_TIMEOUT_MS !== 'string') {
+      throw new TypeError('node-24-coverage must grant SQUID_COVERAGE_TEST_TIMEOUT_MS')
     }
     const unitDarwin = workflowJob(loadWorkflow('.github/workflows/sandbox.yml'), 'unit-darwin')
     if (!Array.isArray(unitDarwin.steps)) throw new TypeError('unit-darwin job must define steps')
@@ -574,19 +574,19 @@ describe('CI workflow', () => {
     // coverage lane's so the two budget classes cannot drift apart.
     expect(unit).toMatchObject({
       run: 'pnpm run check:ci:unit',
-      env: { AH_COVERAGE_TEST_TIMEOUT_MS: coverage.env.AH_COVERAGE_TEST_TIMEOUT_MS },
+      env: { SQUID_COVERAGE_TEST_TIMEOUT_MS: coverage.env.SQUID_COVERAGE_TEST_TIMEOUT_MS },
     })
   })
 
   it('gates standalone keyless blacksmith jobs and benchmark tiers on the failover variables', () => {
     const expectedFilenames = workflowJob(loadWorkflow('.github/workflows/expected-filenames.yml'), 'expected-filenames')
     const sandbox = workflowJob(loadWorkflow('.github/workflows/sandbox.yml'), 'sandbox-e2e')
-    expect(expectedFilenames['runs-on']).toContain('AH_CI_FAILOVER_LINUX')
+    expect(expectedFilenames['runs-on']).toContain('SQUID_CI_FAILOVER_LINUX')
     expect(expectedFilenames['runs-on']).toContain("== 'blacksmith'")
     expect(expectedFilenames['runs-on']).toContain('blacksmith-4vcpu-ubuntu-2404')
     expect(expectedFilenames['runs-on']).toContain("'ubuntu-latest'")
     expect(sandbox['runs-on']).toContain("matrix.runner == 'bwrap'")
-    expect(sandbox['runs-on']).toContain('AH_CI_FAILOVER_LINUX')
+    expect(sandbox['runs-on']).toContain('SQUID_CI_FAILOVER_LINUX')
     expect(sandbox['runs-on']).toContain('blacksmith-4vcpu-ubuntu-2404')
     for (const name of ['larger-runner-benchmark', 'consolidated-runner-benchmark'] as const) {
       const benchmark = workflowJob(loadWorkflow('.github/workflows/ci-master.yml'), name)
@@ -594,8 +594,8 @@ describe('CI workflow', () => {
         throw new TypeError(`${name} must define a matrix include list`)
       }
       expect(benchmark['runs-on']).toContain('matrix.blacksmith')
-      expect(benchmark['runs-on']).toContain('AH_CI_FAILOVER_LINUX')
-      expect(benchmark['runs-on']).toContain('AH_CI_FAILOVER_WINDOWS')
+      expect(benchmark['runs-on']).toContain('SQUID_CI_FAILOVER_LINUX')
+      expect(benchmark['runs-on']).toContain('SQUID_CI_FAILOVER_WINDOWS')
       for (const row of benchmark.strategy.matrix.include as Array<Record<string, string>>) {
         expect(typeof row.blacksmith, `${name} ${row.cores}-core row must declare a blacksmith label`).toBe('string')
         if (row.cores === '64' || row.cores === '96') {
@@ -641,7 +641,7 @@ describe('CI workflow', () => {
     expect(benchmark['timeout-minutes']).toBe(20)
     expect(benchmark.steps).toContainEqual({
       name: 'Run performance benchmarks',
-      env: { AH_GATE_VERBOSE: '1' },
+      env: { SQUID_GATE_VERBOSE: '1' },
       run: 'pnpm run check:ci:bench',
     })
   })
@@ -656,7 +656,7 @@ describe('CI workflow', () => {
       uses: 'actions/upload-artifact@v7.0.1',
       with: {
         name: 'benchmark-report',
-        path: 'benchmarks/.ah-report/',
+        path: 'benchmarks/.squid-report/',
         'include-hidden-files': true,
         'if-no-files-found': 'warn',
         'retention-days': 7,
@@ -875,9 +875,9 @@ describe('CI workflow', () => {
     const expected = `version=1.2.3\ncommit=${'a'.repeat(40)}\n`
     expect(evaluate(false, 'branch', 'worktree/helper')).toBe(expected)
     expect(evaluate(false, 'tag', 'arbitrary-tag')).toBe(expected)
-    expect(evaluate(true, 'tag', 'ah-v1.2.3')).toBe(expected)
-    for (const [type, name] of [['branch', 'ah-v1.2.3'], ['tag', 'ah-v1.2.2'], ['tag', 'python-v1.2.3']] as const) {
-      expect(() => evaluate(true, type, name)).toThrow('Publication requires the matching ah-v<version> tag')
+    expect(evaluate(true, 'tag', 'squid-v1.2.3')).toBe(expected)
+    for (const [type, name] of [['branch', 'squid-v1.2.3'], ['tag', 'squid-v1.2.2'], ['tag', 'python-v1.2.3']] as const) {
+      expect(() => evaluate(true, type, name)).toThrow('Publication requires the matching squid-v<version> tag')
     }
   })
 
@@ -908,7 +908,7 @@ describe('CI workflow', () => {
 
   it('applies the lane test budget inside every Vitest project', () => {
     // Each inline project spreads coverageTestTimeoutOptions, the only route
-    // for AH_COVERAGE_TEST_TIMEOUT_MS into projects; the behavior itself is
+    // for SQUID_COVERAGE_TEST_TIMEOUT_MS into projects; the behavior itself is
     // pinned by scripts/lane-test-budget.spec.ts.
     const config = readFileSync(resolve(root, 'vitest.config.ts'), 'utf8')
 
@@ -921,7 +921,7 @@ describe('Runtime and LLM e2e Blacksmith routing', () => {
   it('routes DeepSeek e2e only through the Linux Blacksmith switch', () => {
     const job = workflowJob(loadWorkflow('.github/workflows/e2e.yml'), 'e2e')
     for (const mode of ['', 'selfhosted', 'unexpected', 'blacksmith']) {
-      expect(evaluateRunsOn(job['runs-on'], { vars: { AH_CI_FAILOVER_LINUX: mode, AH_CI_FAILOVER_WINDOWS: 'blacksmith' } }))
+      expect(evaluateRunsOn(job['runs-on'], { vars: { SQUID_CI_FAILOVER_LINUX: mode, SQUID_CI_FAILOVER_WINDOWS: 'blacksmith' } }))
         .toBe(mode === 'blacksmith' ? 'blacksmith-4vcpu-ubuntu-2404' : 'ubuntu-latest')
     }
   })
@@ -930,16 +930,16 @@ describe('Runtime and LLM e2e Blacksmith routing', () => {
     const workflow = loadWorkflow('.github/workflows/build-exe-for-python-sdk.yml')
     const build = workflowJob(workflow, 'build')
     for (const [target, runner, variable, blacksmith] of [
-      ['node24-linux-x64', 'ubuntu-latest', 'AH_CI_FAILOVER_LINUX', 'blacksmith-2vcpu-ubuntu-2404'],
-      ['node24-win-x64', 'windows-2025', 'AH_CI_FAILOVER_WINDOWS', 'blacksmith-2vcpu-windows-2025'],
-      ['node24-linux-arm64', 'ubuntu-24.04-arm', 'AH_CI_FAILOVER_LINUX', 'ubuntu-24.04-arm'],
-      ['node24-macos-arm64', 'macos-latest', 'AH_CI_FAILOVER_LINUX', 'macos-latest'],
-      ['node24-macos-x64', 'macos-15-intel', 'AH_CI_FAILOVER_LINUX', 'macos-15-intel'],
+      ['node24-linux-x64', 'ubuntu-latest', 'SQUID_CI_FAILOVER_LINUX', 'blacksmith-2vcpu-ubuntu-2404'],
+      ['node24-win-x64', 'windows-2025', 'SQUID_CI_FAILOVER_WINDOWS', 'blacksmith-2vcpu-windows-2025'],
+      ['node24-linux-arm64', 'ubuntu-24.04-arm', 'SQUID_CI_FAILOVER_LINUX', 'ubuntu-24.04-arm'],
+      ['node24-macos-arm64', 'macos-latest', 'SQUID_CI_FAILOVER_LINUX', 'macos-latest'],
+      ['node24-macos-x64', 'macos-15-intel', 'SQUID_CI_FAILOVER_LINUX', 'macos-15-intel'],
     ] as const) {
       for (const ci of [false, true]) {
         for (const release of [false, true]) {
           for (const mode of ['', 'selfhosted', 'unexpected', 'blacksmith']) {
-            const vars = { AH_CI_FAILOVER_LINUX: 'blacksmith', AH_CI_FAILOVER_WINDOWS: 'blacksmith', [variable]: mode }
+            const vars = { SQUID_CI_FAILOVER_LINUX: 'blacksmith', SQUID_CI_FAILOVER_WINDOWS: 'blacksmith', [variable]: mode }
             expect(evaluateRunsOn(build['runs-on'], { inputs: { ci, release }, vars, matrix: { target, runner } }), `${target} ci=${ci} release=${release} mode=${mode}`)
               .toBe(ci && !release && mode === 'blacksmith' ? blacksmith : runner)
           }
@@ -953,7 +953,7 @@ describe('Runtime and LLM e2e Blacksmith routing', () => {
     for (const ci of [false, true]) {
       for (const release of [false, true]) {
         for (const mode of ['', 'selfhosted', 'unexpected', 'blacksmith']) {
-          expect(evaluateRunsOn(job['runs-on'], { inputs: { ci, release }, vars: { AH_CI_FAILOVER_LINUX: mode } }))
+          expect(evaluateRunsOn(job['runs-on'], { inputs: { ci, release }, vars: { SQUID_CI_FAILOVER_LINUX: mode } }))
             .toBe(ci && !release && mode === 'blacksmith' ? 'blacksmith-4vcpu-ubuntu-2404' : 'ubuntu-latest')
         }
       }
@@ -993,7 +993,7 @@ describe('DeepSeek e2e workflow', () => {
     if (!Array.isArray(e2e.steps)) throw new TypeError('DeepSeek e2e workflow must define steps')
 
     const step = e2e.steps.filter(isRecord).find(candidate => candidate.name === 'E2E tests (real DeepSeek API)')
-    expect(step).toMatchObject({ env: { AH_E2E_MAX_WORKERS: 4 } })
+    expect(step).toMatchObject({ env: { SQUID_E2E_MAX_WORKERS: 4 } })
   })
 })
 
@@ -1027,8 +1027,8 @@ describe('Python release workflows', () => {
     })
     expect(pythonCompat.strategy).toMatchObject({ matrix: { python: ['3.10', '3.14'] } })
     const pythonCompatSteps = JSON.stringify(pythonCompat.steps)
-    expect(pythonCompatSteps).toContain('dist/another_harness_sdk-$VERSION-py3-none-any.whl')
-    expect(pythonCompatSteps).toContain('dist/another_harness_runtime_bin-$VERSION-py3-none-manylinux_2_28_x86_64.whl')
+    expect(pythonCompatSteps).toContain('dist/squidharness_sdk-$VERSION-py3-none-any.whl')
+    expect(pythonCompatSteps).toContain('dist/squidharness_runtime_bin-$VERSION-py3-none-manylinux_2_28_x86_64.whl')
     expect(pythonCompatSteps).not.toContain('--find-links')
     const validateSteps = JSON.stringify(validate.steps)
     const authorize = validate.steps.filter(isRecord).find(step => step.name === 'Authorize publication request')
@@ -1172,11 +1172,11 @@ describe('Python release workflows', () => {
       })
     }
     expect(JSON.stringify(installedRealApiPosix)).toContain('--scenario sdk-live')
-    expect(JSON.stringify(installedRealApiPosix)).toContain('-u AH_RUNTIME_MODE')
+    expect(JSON.stringify(installedRealApiPosix)).toContain('-u SQUID_RUNTIME_MODE')
     expect(installedRealApiWindows).toMatchObject({ shell: 'pwsh' })
     expect(JSON.stringify(installedRealApiWindows)).toContain('--scenario sdk-live --installed-wheel')
     expect(manylinuxSmoke).toMatchObject({ if: "runner.os == 'Linux'" })
-    expect(JSON.stringify(manylinuxSmoke)).toContain('-e AH_TELEMETRY_DISABLED')
+    expect(JSON.stringify(manylinuxSmoke)).toContain('-e SQUID_TELEMETRY_DISABLED')
   })
 })
 
@@ -1337,10 +1337,10 @@ describe('Issue lifecycle workflow', () => {
       if: "${{ steps.preflight.outputs.needs-project == 'true' }}",
       uses: 'actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1',
       with: {
-        'client-id': '${{ vars.AH_ISSUE_APP_CLIENT_ID }}',
-        'private-key': '${{ secrets.AH_ISSUE_APP_PRIVATE_KEY }}',
-        owner: 'another-harness',
-        repositories: 'another-harness',
+        'client-id': '${{ vars.SQUID_ISSUE_APP_CLIENT_ID }}',
+        'private-key': '${{ secrets.SQUID_ISSUE_APP_PRIVATE_KEY }}',
+        owner: 'squidharness',
+        repositories: 'squidharness',
         'permission-issues': 'read',
         'permission-organization-projects': 'read',
       },
@@ -1407,11 +1407,11 @@ describe('npm release workflows', () => {
     }
   })
 
-  it('runs dependency policy and npm layout checks in the AH release workflow', () => {
+  it('runs dependency policy and npm layout checks in the SQUID release workflow', () => {
     const workflow = loadWorkflow('.github/workflows/release.yml')
     const dependencies = workflowJob(workflow, 'dependencies')
     if (!isRecord(workflow.on) || !Array.isArray(dependencies.steps)) {
-      throw new TypeError('AH release workflow must define triggers and dependency steps')
+      throw new TypeError('SQUID release workflow must define triggers and dependency steps')
     }
     const commands = dependencies.steps.flatMap(step =>
       isRecord(step) && typeof step.run === 'string' ? [step.run] : [])
@@ -1423,7 +1423,7 @@ describe('npm release workflows', () => {
 })
 
 describe('Documentation site publication', () => {
-  it('keeps Pages deployment dispatch-only from a ah-v* tag', () => {
+  it('keeps Pages deployment dispatch-only from a squid-v* tag', () => {
     const workflow = loadWorkflow('.github/workflows/docs-pages.yml')
     const build = workflowJob(workflow, 'build')
     const deploy = workflowJob(workflow, 'deploy')
@@ -1435,7 +1435,7 @@ describe('Documentation site publication', () => {
     // publication must never appear as a PR check.
     expect(Object.keys(workflow.on)).toEqual(['workflow_dispatch'])
 
-    // RELEASE_PUBLISH makes release:verify reject every ref that is not a ah-v*
+    // RELEASE_PUBLISH makes release:verify reject every ref that is not a squid-v*
     // tag naming this tree's version, so the site and the npm sequence share one
     // definition of a released version.
     const steps = build.steps.filter(isRecord)
@@ -1445,7 +1445,7 @@ describe('Documentation site publication', () => {
     )
     expect(verify).toMatchObject({
       env: { RELEASE_PUBLISH: 'true' },
-      run: 'pnpm run release:verify --family ah',
+      run: 'pnpm run release:verify --family squid',
     })
     // Complete history: the release scripts read tags.
     expect(checkout).toMatchObject({ with: { 'fetch-depth': 0 } })

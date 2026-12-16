@@ -207,7 +207,7 @@
    already the hover that re-enables scrolling. */
 .tableScroll:global(.md-table-wide) {
   overflow-x: hidden;
-  padding-bottom: var(--ah-scrollbar-width, 5px);
+  padding-bottom: var(--squid-scrollbar-width, 5px);
 }
 
 .tableScroll:global(.md-table-wide):hover,
@@ -330,8 +330,8 @@
 
 .compact {
   max-width: 100%;
-  font-size: var(--ah-content-font-size-secondary, 13px);
-  line-height: calc(20px + var(--ah-content-font-delta-secondary, 0px));
+  font-size: var(--squid-content-font-size-secondary, 13px);
+  line-height: calc(20px + var(--squid-content-font-delta-secondary, 0px));
   color: var(--dsw-alias-label-tertiary);
 }
 

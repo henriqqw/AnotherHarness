@@ -5,7 +5,7 @@
  * alike) reaches the global directly, Node-style. The worker patches the one
  * `crypto` instance instead of teaching every caller.
  */
-import { randomUUID } from '@anotherharness/ah-util-crypto'
+import { randomUUID } from '@squidharness/squid-util-crypto'
 
 /** Install `crypto.randomUUID` when the context withholds it. */
 export function installCryptoGlobals(): void {

@@ -1,10 +1,10 @@
 /** Real Location readers expose the store/source cycle reached by raw Node inspection. */
 
-import type { ChatConversationViewNode } from '@anotherharness/ah-client-ui-chat/client'
-import { ConversationLocationIndex } from '@anotherharness/ah-client-ui-conversation/client'
-import { SessionSeq, type SessionEvent } from '@anotherharness/ah-session/types'
+import type { ChatConversationViewNode } from '@squidharness/squid-client-ui-chat/client'
+import { ConversationLocationIndex } from '@squidharness/squid-client-ui-conversation/client'
+import { SessionSeq, type SessionEvent } from '@squidharness/squid-session/types'
 
-declare module '@anotherharness/ah-client-ui-conversation/client' {
+declare module '@squidharness/squid-client-ui-conversation/client' {
   interface ConversationStepDataMap {
     'inspector-test': { readonly text: string }
   }

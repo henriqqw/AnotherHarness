@@ -1,9 +1,9 @@
 /** One settings card for Subagent delegation limits and model authorization. */
 
 import { useId } from 'react'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type {} from '@anotherharness/ah-client-ui-plugin-manager/client'
-import { SettingsForm } from '@anotherharness/ah-client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-plugin-manager/client'
+import { SettingsForm } from '@squidharness/squid-client-ui-primitives'
 import { formLabels } from './locales.ts'
 import { SubagentLimitsFields } from './SubagentLimitsFields.tsx'
 import { SubagentModelSelectionFields } from './SubagentModelSelectionFields.tsx'

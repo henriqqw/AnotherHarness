@@ -1,11 +1,11 @@
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type {
   ConversationMatch, ConversationNodeContext, ConversationNodeDefinition, PreparingToolCall, StartedToolCall,
   ToolCallBlock, ToolResultNode,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import { isAppendSurfaceEvent } from '@anotherharness/ah-session/surface'
-import type {} from '@anotherharness/ah-tools/types'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-client-ui-conversation/client'
+import { isAppendSurfaceEvent } from '@squidharness/squid-session/surface'
+import type {} from '@squidharness/squid-tools/types'
+import { PartialArguments } from '@squidharness/squid-util-values'
 import type { ChatNode, ToolChatData } from '../contract/chat-nodes.ts'
 import { CHAT_SYNTHETIC_SEQ_OFFSETS, chatNode, contextLocation } from './common.ts'
 

@@ -7,7 +7,7 @@
  */
 import * as React from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import type { CordisDynamicPluginId } from '@anotherharness/ah-api-remotes/client'
+import type { CordisDynamicPluginId } from '@squidharness/squid-api-remotes/client'
 import {
   DynamicCordisStyles,
   DYNAMIC_CLIENT_REDIRECTS,

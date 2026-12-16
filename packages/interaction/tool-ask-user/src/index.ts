@@ -3,14 +3,14 @@
  * The tool pauses until a UI provider returns a human answer, then feeds that
  * answer back into the agent loop as an ordinary tool result.
  *
- * @module @anotherharness/ah-tool-ask-user
+ * @module @squidharness/squid-tool-ask-user
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { defineTool } from '@anotherharness/ah-tools'
-import z from '@anotherharness/schemastery'
+import type { Context } from '@squidharness/cordis'
+import { defineTool } from '@squidharness/squid-tools'
+import z from '@squidharness/schemastery'
 import { registerTimedAskUser } from './timed.ts'
-import '@anotherharness/ah-user-questions'
+import '@squidharness/squid-user-questions'
 
 /** Cordis row selecting the tool schema and its default foreground wait. */
 export interface Config {

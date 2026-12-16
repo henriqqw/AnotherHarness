@@ -2,7 +2,7 @@
 
 import type {
   AssistantMessageNode,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 
 /** One assistant step's derivable latency facts; null marks an unrecorded part. */
 export interface StepReading {

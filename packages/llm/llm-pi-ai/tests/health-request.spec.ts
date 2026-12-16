@@ -5,9 +5,9 @@
  * sends nothing; the llm-health package owns the network side.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import LlmRuntime, { attributionHeaders } from '@anotherharness/ah-llm'
-import * as LlmPiAi from '@anotherharness/ah-llm-pi-ai'
+import { Context } from '@squidharness/cordis'
+import LlmRuntime, { attributionHeaders } from '@squidharness/squid-llm'
+import * as LlmPiAi from '@squidharness/squid-llm-pi-ai'
 import { catalogModels } from '../src/catalog.ts'
 import { resolveProfiles } from '../src/config.ts'
 import { routeEndpoint, routeHealthRequest } from '../src/health.ts'

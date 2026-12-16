@@ -1,16 +1,16 @@
 /** GitHub HTTP authentication, parsing, and fire-and-forget dispatch. */
 
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { Webhooks } from '@octokit/webhooks'
-import type { CredentialRef } from '@anotherharness/ah-credentials'
-import { snapshotJsonValue } from '@anotherharness/ah-util-values'
+import type { CredentialRef } from '@squidharness/squid-credentials'
+import { snapshotJsonValue } from '@squidharness/squid-util-values'
 import {
   WebhookDeliveryId,
   WebhookSourceId,
   type VerifiedWebhookDelivery,
-} from '@anotherharness/ah-webhook'
-import type { WebRoute } from '@anotherharness/ah-host-webserver'
+} from '@squidharness/squid-webhook'
+import type { WebRoute } from '@squidharness/squid-host-webserver'
 import { readBoundedUtf8Body, WebhookHttpError } from './body.ts'
 import type { GitHubJsonObject } from './types.ts'
 

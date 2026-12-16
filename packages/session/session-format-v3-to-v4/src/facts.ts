@@ -1,7 +1,7 @@
 /** Historical child identity reduced to the fields required by a parent's catalog. */
 
-import { SessionFormatError, SessionFormatUnsupportedMigrationError, isSessionFormatJsonObject, sessionFormatCount } from '@anotherharness/ah-session-format'
-import type { SessionFormatArtifact, SessionFormatJsonObject, SessionFormatJsonValue } from '@anotherharness/ah-session-format'
+import { SessionFormatError, SessionFormatUnsupportedMigrationError, isSessionFormatJsonObject, sessionFormatCount } from '@squidharness/squid-session-format'
+import type { SessionFormatArtifact, SessionFormatJsonObject, SessionFormatJsonValue } from '@squidharness/squid-session-format'
 
 /**
  * Collect a child's own descriptor without requiring one before its parent catalog is read.

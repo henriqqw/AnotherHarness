@@ -2,23 +2,23 @@
  * Shared service mounting, real AgentLoop drivers, and structural Inbox stubs
  * for agent-loop tests. Callers retain ownership of their contexts, adapters,
  * optional plugins, agents, and teardown.
- * @module @anotherharness/ah-agent-loop-testkit
+ * @module @squidharness/squid-agent-loop-testkit
  */
 
-import type { Context } from '@anotherharness/cordis'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent, AgentOptions, Inbox, InboxTarget } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import LlmRuntime from '@anotherharness/ah-llm'
-import SessionStore from '@anotherharness/ah-session'
-import type { SessionHeader, SessionId, UserMessage } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import type { Config as SystemPromptConfig } from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import type { Config as ToolRuntimeConfig } from '@anotherharness/ah-tools'
-import FsLocal from '@anotherharness/ah-fs-local'
-import WorkingDirectory from '@anotherharness/ah-working-directory'
+import type { Context } from '@squidharness/cordis'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent, AgentOptions, Inbox, InboxTarget } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import LlmRuntime from '@squidharness/squid-llm'
+import SessionStore from '@squidharness/squid-session'
+import type { SessionHeader, SessionId, UserMessage } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import type { Config as SystemPromptConfig } from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import type { Config as ToolRuntimeConfig } from '@squidharness/squid-tools'
+import FsLocal from '@squidharness/squid-fs-local'
+import WorkingDirectory from '@squidharness/squid-working-directory'
 
 export { createInboxStub, unsupportedInbox } from './inbox.ts'
 export { provideWorkingDirectoryFixture } from './working-directory-fixture.ts'

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context, type Fiber } from '@anotherharness/cordis'
-import { provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
+import { Context, type Fiber } from '@squidharness/cordis'
+import { provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
 import ClaudeCodeMods, { defineMod } from '../src/index.ts'
 
 const fibers: Fiber[] = []

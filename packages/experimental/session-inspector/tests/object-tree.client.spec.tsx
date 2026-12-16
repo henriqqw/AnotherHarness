@@ -2,11 +2,11 @@
 /** Reference links stop traversal; expanded collections retain original entry values. */
 
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import { afterEach, expect, it, vi } from 'vitest'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { SessionSeq, type SessionId } from '@anotherharness/ah-session/types'
-import { ConversationLocationIndex } from '@anotherharness/ah-client-ui-conversation/client'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { SessionSeq, type SessionId } from '@squidharness/squid-session/types'
+import { ConversationLocationIndex } from '@squidharness/squid-client-ui-conversation/client'
 import { InspectorJsonTree, InspectorObjectTree } from '../src/client/views/InspectorObjectTree.tsx'
 import type { InspectorObjects, InspectorObjectReference } from '../src/client/views/objects.ts'
 import { en } from '../src/client/locales.ts'
@@ -15,7 +15,7 @@ interface TreeProbeData {
   readonly status: string
 }
 
-declare module '@anotherharness/ah-client-ui-conversation/client' {
+declare module '@squidharness/squid-client-ui-conversation/client' {
   interface ConversationTurnDataMap {
     'tree-probe': TreeProbeData
   }

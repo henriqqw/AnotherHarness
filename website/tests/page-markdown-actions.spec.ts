@@ -107,13 +107,13 @@ describe('page Markdown actions', () => {
 
   it.each(['en-US', 'zh-CN'])('offers a working raw link before hydration in %s', async (lang) => {
     data.lang.value = lang
-    data.site.value = { base: '/another-harness/' }
+    data.site.value = { base: '/squidharness/' }
     const path = `${lang === 'en-US' ? 'en/' : ''}guide/quickstart.md`
     data.frontmatter.value = { rawMarkdownPath: path }
     host.innerHTML = await renderToString(createSSRApp(Theme.Layout))
     expect(queryAllByRole(host, 'button')).toHaveLength(0)
     const link = getByRole(host, 'link')
-    expect(link.getAttribute('href')).toBe(`/another-harness/${path}`)
+    expect(link.getAttribute('href')).toBe(`/squidharness/${path}`)
     expect(link.getAttribute('target')).toBe('_blank')
     expect(link.getAttribute('aria-label')).toBe(lang === 'en-US'
       ? 'View as Markdown (opens in a new tab)' : '以 Markdown 格式查看（在新标签页打开）')
@@ -254,7 +254,7 @@ describe('page Markdown actions', () => {
     }
   })
 
-  it.each(['/', '/another-harness/'])('uses the manifest index route under base %s, independent of the visible URL', async (base) => {
+  it.each(['/', '/squidharness/'])('uses the manifest index route under base %s, independent of the visible URL', async (base) => {
     data.site.value = { base }
     data.frontmatter.value = { rawMarkdownPath: 'en/reference/index.md' }
     route.path = `${base}en/reference/index.html?from=nav#api`
@@ -285,7 +285,7 @@ describe('page Markdown actions', () => {
     expect(copied).toBeUndefined()
     fireEvent.click(button)
     expect(fetchMock).toHaveBeenCalledOnce()
-    expect(fetchMock.mock.calls[0]?.[0]).toBe('/en/guide/quickstart.md?ah-raw=1')
+    expect(fetchMock.mock.calls[0]?.[0]).toBe('/en/guide/quickstart.md?squid-raw=1')
     expect(fetchMock.mock.calls[0]?.[1]?.signal).toBeInstanceOf(AbortSignal)
     await nextTick()
     expect(button).toHaveProperty('disabled', false)
@@ -409,7 +409,7 @@ describe('page Markdown actions', () => {
       expect(getByRole(host, 'status').textContent).toBe('')
       fireEvent.click(getByRole(host, 'button', { name: change === 'route' ? 'Copy page' : '复制页面' }))
       await waitFor(() => { expect(getByRole(host, 'status').textContent).toBe(change === 'route' ? 'Markdown copied.' : '已复制 Markdown。') })
-      expect(fetchMock.mock.calls[1]?.[0]).toBe(change === 'route' ? '/en/reference/index.md?ah-raw=1' : '/guide/quickstart.md?ah-raw=1')
+      expect(fetchMock.mock.calls[1]?.[0]).toBe(change === 'route' ? '/en/reference/index.md?squid-raw=1' : '/guide/quickstart.md?squid-raw=1')
     }
   })
 })

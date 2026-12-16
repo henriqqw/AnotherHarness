@@ -1,4 +1,4 @@
-import OTel from '@anotherharness/ah-otel'
+import OTel from '@squidharness/squid-otel'
 /**
  * OTel backend unit tier: wire assertions against a scripted `node:http`
  * mock collector through the SDK's REAL pipeline (BatchLogRecordProcessor →
@@ -13,14 +13,14 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
-import { Context } from '@anotherharness/cordis'
-import { getOrCreateAnonymousUserId } from '@anotherharness/ah-anonymous-user-id'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import { recordFeedback } from '@anotherharness/ah-command-feedback'
-import { createAssistantMessage } from '@anotherharness/ah-llm'
-import SessionStore, { SESSION_FORMAT_VERSION, Session, SessionId, SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
-import MessageFeedbackService from '@anotherharness/ah-message-feedback'
-import JsonlPersistence from '@anotherharness/ah-session-persistence-jsonl'
+import { Context } from '@squidharness/cordis'
+import { getOrCreateAnonymousUserId } from '@squidharness/squid-anonymous-user-id'
+import Loader from '@squidharness/cordis-plugin-loader'
+import { recordFeedback } from '@squidharness/squid-command-feedback'
+import { createAssistantMessage } from '@squidharness/squid-llm'
+import SessionStore, { SESSION_FORMAT_VERSION, Session, SessionId, SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
+import MessageFeedbackService from '@squidharness/squid-message-feedback'
+import JsonlPersistence from '@squidharness/squid-session-persistence-jsonl'
 import OpenTelemetrySessionBackend, { Config, DEFAULT_TELEMETRY_MODE, SessionTelemetryMode } from '../src/index.ts'
 
 interface Capture {
@@ -48,17 +48,17 @@ interface OtlpLogsRequest {
 const servers: Server[] = []
 
 // The backend resolves the harness home's anonymous user id at construction;
-// pin AH_HOME to a temp dir so the suite never touches the ambient ~/.ah.
+// pin SQUID_HOME to a temp dir so the suite never touches the ambient ~/.squid.
 let tempHome: string
-let previousAhHome: string | undefined
+let previousSquidHome: string | undefined
 beforeAll(() => {
-  tempHome = mkdtempSync(join(tmpdir(), 'ah-otel-home-'))
-  previousAhHome = process.env.AH_HOME
-  process.env.AH_HOME = tempHome
+  tempHome = mkdtempSync(join(tmpdir(), 'squid-otel-home-'))
+  previousSquidHome = process.env.SQUID_HOME
+  process.env.SQUID_HOME = tempHome
 })
 afterAll(() => {
-  if (previousAhHome === undefined) delete process.env.AH_HOME
-  else process.env.AH_HOME = previousAhHome
+  if (previousSquidHome === undefined) delete process.env.SQUID_HOME
+  else process.env.SQUID_HOME = previousSquidHome
   rmSync(tempHome, { recursive: true, force: true })
 })
 
@@ -167,12 +167,12 @@ describe('OpenTelemetrySessionBackend wire', () => {
     expect(authorization).toBe('Bearer test-token')
 
     const resource = first.body.resourceLogs[0]!.resource.attributes
-    expect(resource).toContainEqual({ key: 'service.name', value: { stringValue: 'another-harness' } })
+    expect(resource).toContainEqual({ key: 'service.name', value: { stringValue: 'squidharness' } })
     expect(resource).toContainEqual({ key: 'user.id', value: { stringValue: getOrCreateAnonymousUserId() } })
 
     const records = allRecords(captures)
-    const ledger = records.filter(r => r.scope === '@anotherharness/ah-session-telemetry-otel')
-    const ops = records.filter(r => r.scope === '@anotherharness/ah-session-telemetry-otel/ops')
+    const ledger = records.filter(r => r.scope === '@squidharness/squid-session-telemetry-otel')
+    const ops = records.filter(r => r.scope === '@squidharness/squid-session-telemetry-otel/ops')
 
     const start = ledger.find(r => r.record.attributes?.some(a => a.key === 'event.type' && a.value.stringValue === 'turn/start'))
     expect(start).toBeDefined()
@@ -532,7 +532,7 @@ describe('OpenTelemetrySessionBackend route and feedback', () => {
 
   it.each(['deepseek-official', 'mock', undefined])('uploads live ratings, notes and withdrawal for %s without further interaction', async (provider) => {
     const { url, captures } = await mockCollector()
-    const root = mkdtempSync(join(tmpdir(), 'ah-otel-live-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-otel-live-'))
     const ctx = new Context()
     ctx.plugin(OTel)
     try {
@@ -609,7 +609,7 @@ describe('OpenTelemetrySessionBackend route and feedback', () => {
 
   it.each([SessionTelemetryMode.FEEDBACK_ONLY])('restores a cold fork with its exact inherited cut in %s', async (mode) => {
     const { url, captures } = await mockCollector()
-    const root = mkdtempSync(join(tmpdir(), 'ah-otel-cold-fork-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-otel-cold-fork-'))
     const ctx = new Context()
     ctx.plugin(OTel)
     try {
@@ -665,7 +665,7 @@ describe('OpenTelemetrySessionBackend route and feedback', () => {
     ['mock', SessionTelemetryMode.DISABLED],
   ] as const)('captures cold put, note edit and withdrawal for %s in %s without opening a live Session', async (provider, mode) => {
     const { url, captures } = await mockCollector()
-    const root = mkdtempSync(join(tmpdir(), 'ah-otel-cold-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-otel-cold-'))
     const ctx = new Context()
     ctx.plugin(OTel)
     const warn = vi.spyOn(ctx.logger, 'warn').mockImplementation(() => {})
@@ -799,7 +799,7 @@ describe('OpenTelemetrySessionBackend config fails loud', () => {
   })
 })
 
-describe('ah-session-telemetry-otel real-load-path guard', () => {
+describe('squid-session-telemetry-otel real-load-path guard', () => {
   it('keeps the Service class with inject/Config through unwrapExports', async () => {
     const module = await import('../src/index.ts')
     const loader = Object.create(Loader.prototype) as Loader

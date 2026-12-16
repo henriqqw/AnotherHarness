@@ -63,8 +63,8 @@ describe('ToolRow.module.css summary line', () => {
     // tier (one step under the body), matching think text.
     for (const selector of ['.summary', '.summarySuffix', '.fileLink']) {
       expect(declarations(selector)).toEqual(expect.arrayContaining([
-        'font-size: var(--ah-content-font-size-secondary, 13px)',
-        'line-height: calc(24px + var(--ah-content-font-delta, 0px))',
+        'font-size: var(--squid-content-font-size-secondary, 13px)',
+        'line-height: calc(24px + var(--squid-content-font-delta, 0px))',
       ]))
     }
   })

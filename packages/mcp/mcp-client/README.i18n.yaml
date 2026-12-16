@@ -5,93 +5,93 @@
 /:
   en: 6440e0efb151c0fa
   zh: d767308eb95b9d3f
-/anotherharness-ah-mcp-client:
-  en: 10de6f5ad5d958af
-  zh: 7ff1729992cb4988
-/anotherharness-ah-mcp-client/summary:
-  en: 0946c6a1f885ed2e
-  zh: 83909aaac11f54bd
-/anotherharness-ah-mcp-client/table-of-contents:
+/squidharness-squid-mcp-client:
+  en: ba295a9c08892895
+  zh: 8d187210c4063e59
+/squidharness-squid-mcp-client/summary:
+  en: 688970636883a634
+  zh: 989c9a476f6a16b9
+/squidharness-squid-mcp-client/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-mcp-client/use-this-package:
-  en: 8f81d5e4a0985e02
-  zh: 38d9c97f83c2e5c0
-/anotherharness-ah-mcp-client/use-this-package/minimal-configuration:
-  en: e256fe789244226e
-  zh: 2ee4582bf56329e7
-/anotherharness-ah-mcp-client/use-this-package/tool-naming-and-coexistence:
+/squidharness-squid-mcp-client/use-this-package:
+  en: a4ada129caa1616e
+  zh: f11d52a98dbd9175
+/squidharness-squid-mcp-client/use-this-package/minimal-configuration:
+  en: 78b9f701f42e57e3
+  zh: dbe48456ea90f7c8
+/squidharness-squid-mcp-client/use-this-package/tool-naming-and-coexistence:
   en: 75ae9745d5b04796
   zh: 8ae5b8ca6e73296e
-/anotherharness-ah-mcp-client/use-this-package/calling-tools-and-reading-results:
+/squidharness-squid-mcp-client/use-this-package/calling-tools-and-reading-results:
   en: cad16c6102b0e316
   zh: 03841eea6ead54cd
-/anotherharness-ah-mcp-client/use-this-package/startup-updates-and-reconnection:
+/squidharness-squid-mcp-client/use-this-package/startup-updates-and-reconnection:
   en: d7b393106cf6b8fc
   zh: a95bdc34e914b0da
-/anotherharness-ah-mcp-client/understand-the-implementation:
+/squidharness-squid-mcp-client/understand-the-implementation:
   en: d33ddd080880b3f5
   zh: 64328f5239c26752
-/anotherharness-ah-mcp-client/understand-the-implementation/design-philosophy:
+/squidharness-squid-mcp-client/understand-the-implementation/design-philosophy:
   en: 4e213d68082b07f0
   zh: 7617949ba46a3b63
-/anotherharness-ah-mcp-client/understand-the-implementation/source-map:
+/squidharness-squid-mcp-client/understand-the-implementation/source-map:
   en: f134d7502d573290
   zh: 5dd8ad502f8db776
-/anotherharness-ah-mcp-client/understand-the-implementation/lifecycle-and-sync:
+/squidharness-squid-mcp-client/understand-the-implementation/lifecycle-and-sync:
   en: ae9029b48b2a2e4e
   zh: 048f08361b799667
-/anotherharness-ah-mcp-client/understand-the-implementation/tool-execution-internals:
+/squidharness-squid-mcp-client/understand-the-implementation/tool-execution-internals:
   en: b4333df1bd3f027c
   zh: 6bb4be691452c27a
-/anotherharness-ah-mcp-client/understand-the-implementation/environment-scrubbing-stdio:
-  en: 742ba17d35402db5
-  zh: c59a2f7941cb9c03
-/anotherharness-ah-mcp-client/further-exploration:
-  en: bc4b3b1b264f2521
-  zh: 8110f9ad63c7bf4d
-/anotherharness-ah-mcp-client/model-experience:
+/squidharness-squid-mcp-client/understand-the-implementation/environment-scrubbing-stdio:
+  en: de9f2c07c1dbc258
+  zh: ec31a41e28f6fa67
+/squidharness-squid-mcp-client/further-exploration:
+  en: 8029df9f7d175c09
+  zh: ae2989dce96ee27f
+/squidharness-squid-mcp-client/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/anotherharness-ah-mcp-client/model-experience/discovered-mcp-tools:
+/squidharness-squid-mcp-client/model-experience/discovered-mcp-tools:
   en: 9f6397197d9a607d
   zh: 79cf93aaf2e25a39
-/anotherharness-ah-mcp-client/model-experience/discovered-mcp-tools/what-the-model-sees:
+/squidharness-squid-mcp-client/model-experience/discovered-mcp-tools/what-the-model-sees:
   en: 866a129e71634e0e
   zh: b27e4b22a07c2f26
-/anotherharness-ah-mcp-client/model-experience/discovered-mcp-tools/token-effect:
+/squidharness-squid-mcp-client/model-experience/discovered-mcp-tools/token-effect:
   en: 17175add7c927681
   zh: ecc775df008c98a7
-/anotherharness-ah-mcp-client/model-experience/discovered-mcp-tools/kv-cache-effect:
+/squidharness-squid-mcp-client/model-experience/discovered-mcp-tools/kv-cache-effect:
   en: dae97512f6d61027
   zh: 5e6103fab15ab42d
-/anotherharness-ah-mcp-client/model-experience/tool-call-history-and-results:
+/squidharness-squid-mcp-client/model-experience/tool-call-history-and-results:
   en: a8503137ad03720c
   zh: 611a2dadf7c0c706
-/anotherharness-ah-mcp-client/model-experience/tool-call-history-and-results/what-the-model-sees:
+/squidharness-squid-mcp-client/model-experience/tool-call-history-and-results/what-the-model-sees:
   en: 5b3a7fe5bf11e73b
   zh: e015c2468962fcf3
-/anotherharness-ah-mcp-client/model-experience/tool-call-history-and-results/token-effect:
+/squidharness-squid-mcp-client/model-experience/tool-call-history-and-results/token-effect:
   en: cc030374eca00e1c
   zh: d4b19b9db621b367
-/anotherharness-ah-mcp-client/model-experience/tool-call-history-and-results/kv-cache-effect:
+/squidharness-squid-mcp-client/model-experience/tool-call-history-and-results/kv-cache-effect:
   en: f5d5f97a153f7c70
   zh: 31911b4f3506d6c8
-/anotherharness-ah-mcp-client/model-experience/server-instructions:
+/squidharness-squid-mcp-client/model-experience/server-instructions:
   en: a3cb7c5760a8c141
   zh: ec9fc8d4f00a5eb6
-/anotherharness-ah-mcp-client/model-experience/server-instructions/what-the-model-sees:
+/squidharness-squid-mcp-client/model-experience/server-instructions/what-the-model-sees:
   en: d3e9d53702f9c494
   zh: 62bd2b185abbd38c
-/anotherharness-ah-mcp-client/model-experience/server-instructions/token-effect:
+/squidharness-squid-mcp-client/model-experience/server-instructions/token-effect:
   en: 082214331ebf38d7
   zh: 2251c4f8e4d2e05c
-/anotherharness-ah-mcp-client/model-experience/server-instructions/kv-cache-effect:
+/squidharness-squid-mcp-client/model-experience/server-instructions/kv-cache-effect:
   en: 189198f7ace2a991
   zh: 00948145a803d614
-/anotherharness-ah-mcp-client/known-limitations-and-deferred-work:
+/squidharness-squid-mcp-client/known-limitations-and-deferred-work:
   en: 3df37bb5fa806cce
   zh: 0493775b0b52be65
-/anotherharness-ah-mcp-client/known-limitations-and-deferred-work/dev-note:
-  en: 31a7f20c3428fcd2
-  zh: 7c5dd2463e92c984
+/squidharness-squid-mcp-client/known-limitations-and-deferred-work/dev-note:
+  en: b62068a97183a9b5
+  zh: 3b30aceae002e339

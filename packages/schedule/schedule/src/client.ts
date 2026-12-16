@@ -1,2 +1,2 @@
-/** Browser-safe Schedule vocabulary. @module @anotherharness/ah-schedule/client */
+/** Browser-safe Schedule vocabulary. @module @squidharness/squid-schedule/client */
 export type * from './types.ts'

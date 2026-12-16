@@ -1,15 +1,15 @@
 /**
  * Command definition identities and execution ids for discovery and lifecycle pairing.
  *
- * The `Branded<B>` primitive lives in `@anotherharness/ah-brand`; this module
+ * The `Branded<B>` primitive lives in `@squidharness/squid-brand`; this module
  * is a pure type/constructor outlet (no cordis imports, no module
  * augmentation) so wire and client programs can name the brand without
- * loading the host plugin's Context merges — the `ah-llm/brand` shape.
+ * loading the host plugin's Context merges — the `squid-llm/brand` shape.
  *
- * @module @anotherharness/ah-commands/brand
+ * @module @squidharness/squid-commands/brand
  */
 
-import type { Branded } from '@anotherharness/ah-brand'
+import type { Branded } from '@squidharness/squid-brand'
 
 /** Stable, plugin-owned identity of a command definition, independent of its name and copy. */
 export type CommandDefinitionId = Branded<'CommandDefinitionId'>

@@ -4,16 +4,16 @@
  * creation, flatten post-publication failures, and dispose to whole-range
  * quiescence.
  *
- * @module @anotherharness/ah-subagent-codex/run
+ * @module @squidharness/squid-subagent-codex/run
  */
 
 import { randomUUID } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
-import { brandString } from '@anotherharness/ah-brand'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import type { SessionId } from '@anotherharness/ah-session'
+import { brandString } from '@squidharness/squid-brand'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import type { SessionId } from '@squidharness/squid-session'
 import {
   settleRunResult,
   subprocessRunHandle,
@@ -21,12 +21,12 @@ import {
   type SubagentRun,
   type SubagentStartRequest,
   type SubagentStopReason,
-} from '@anotherharness/ah-subagent'
+} from '@squidharness/squid-subagent'
 import type {
   SubprocessHandle,
   SubprocessOutcome,
   SubprocessSpawnSpec,
-} from '@anotherharness/ah-subprocess'
+} from '@squidharness/squid-subprocess'
 import {
   CodexAppServerWire,
   type CodexWireFailureFacts,

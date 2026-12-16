@@ -1,5 +1,5 @@
 /** Locale-owned messages shared by microphone preview and dictation. */
-import type { PropsLocale } from '@anotherharness/ah-client-ui-slots'
+import type { PropsLocale } from '@squidharness/squid-client-ui-slots'
 import { RecordingError } from './audio.ts'
 import type { NS } from './locales.ts'
 

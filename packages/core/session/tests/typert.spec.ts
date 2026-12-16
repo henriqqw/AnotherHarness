@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import TypertRegistry from '@anotherharness/ah-typert-registry'
+import { Context } from '@squidharness/cordis'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import TypertRegistry from '@squidharness/squid-typert-registry'
 
 describe('Session Typert provider', () => {
   it('contributes live Session lookup in either service load order', async () => {
@@ -15,8 +15,8 @@ describe('Session Typert provider', () => {
     expect(lookup).toMatchObject({
       parameter: 'session',
       wire: 'sessionId',
-      hostTypeSymbol: '@anotherharness/ah-session#Session',
-      wireTypeSymbol: '@anotherharness/ah-session/types#SessionId',
+      hostTypeSymbol: '@squidharness/squid-session#Session',
+      wireTypeSymbol: '@squidharness/squid-session/types#SessionId',
     })
     expect(lookup?.resolve(session.id)).toBe(session)
 

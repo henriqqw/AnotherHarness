@@ -2,13 +2,13 @@
  * Exa-backed `WebSearchProvider` plugin. It contributes to the `ctx.web`
  * registry without owning the service.
  *
- * @module @anotherharness/ah-web-search-exa
+ * @module @squidharness/squid-web-search-exa
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { launchEnvironmentOf } from '@anotherharness/ah-launch-environment'
-import z from '@anotherharness/schemastery'
-import type {} from '@anotherharness/ah-web'
+import type { Context } from '@squidharness/cordis'
+import { launchEnvironmentOf } from '@squidharness/squid-launch-environment'
+import z from '@squidharness/schemastery'
+import type {} from '@squidharness/squid-web'
 import {
   ExaSearchProvider,
   EXA_DEFAULT_BASE_URL,

@@ -1,20 +1,20 @@
 /** Target-neutral Conversation slot declarations and composed component props. */
 import type { ReactNode, RefObject } from 'react'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@anotherharness/ah-attachment'
-import type { SessionSnapshot } from '@anotherharness/ah-api-session-controller/client'
-import type { FileUploadReceiptId } from '@anotherharness/ah-client-file-upload/client'
-import type { WorkspaceSnapshot } from '@anotherharness/ah-api-workspace-controller/client'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@squidharness/squid-attachment'
+import type { SessionSnapshot } from '@squidharness/squid-api-session-controller/client'
+import type { FileUploadReceiptId } from '@squidharness/squid-client-file-upload/client'
+import type { WorkspaceSnapshot } from '@squidharness/squid-api-workspace-controller/client'
 import type {
   MaybeSnapshotSelectorHook, ObservableSnapshot, SnapshotSelectorHook,
-} from '@anotherharness/ah-client-store'
+} from '@squidharness/squid-client-store'
 import type {
   FactoryComponentPropsOf, FactoryLocalComponentPropsOf,
   InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime, PropsStore,
-} from '@anotherharness/ah-client-ui-slots'
-import type { SessionPendingInteraction } from '@anotherharness/ah-client-ui-session/client'
-import type {} from '@anotherharness/ah-client-ui-layout/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { WorkspaceId } from '@anotherharness/ah-workspace/types'
+} from '@squidharness/squid-client-ui-slots'
+import type { SessionPendingInteraction } from '@squidharness/squid-client-ui-session/client'
+import type {} from '@squidharness/squid-client-ui-layout/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { WorkspaceId } from '@squidharness/squid-workspace/types'
 import type { ComposerBlock } from './composer-blocks.ts'
 import type { DraftAttachmentId, InputActions, InputNotice, InputState } from './input.ts'
 import type { ComposerKeyboard, DraftSnapshot, EditSelection } from './draft-editor.ts'
@@ -125,7 +125,7 @@ export type UseConversation = SnapshotSelectorHook<ConversationSnapshot>
 /** Selector hook over the registered Conversation View roster. */
 export type UseConversationViews = SnapshotSelectorHook<readonly ViewTab[]>
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface SlotMap {
     /** Conversation shell beneath its root-scoped main-panel entry. */
     'main.conversation': { kind: 'single'; scope: 'session-maybe' }
@@ -217,8 +217,8 @@ declare module '@anotherharness/ah-client-ui-slots' {
     'conversation.input.permission': { kind: 'single'; scope: 'session'; owner: InputControlOwnerProps }
     /**
      * Model selector inside the composer tool row. When expanded controls cannot
-     * share a line, the row sets --ah-composer-model-text-display to none and
-     * --ah-composer-model-icon-display to block for an occupant's compact display.
+     * share a line, the row sets --squid-composer-model-text-display to none and
+     * --squid-composer-model-icon-display to block for an occupant's compact display.
      */
     'conversation.input.model': { kind: 'single'; scope: 'session'; owner: InputControlOwnerProps }
   }

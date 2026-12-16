@@ -3,9 +3,9 @@
  * @module subagent-settlement-fence
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-agent-loop'
-import type {} from '@anotherharness/ah-subagent'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-agent-loop'
+import type {} from '@squidharness/squid-subagent'
 
 /** Fixture plugin name. */
 export const name = 'subagent-settlement-fence'

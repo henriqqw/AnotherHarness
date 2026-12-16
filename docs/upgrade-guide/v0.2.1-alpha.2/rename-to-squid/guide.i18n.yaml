@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.1-alpha.2/rename-to-squid/guide.md
+/:
+  en: 6a047b6780d315f6
+  zh: bd9e028f88e11307
+/anotherharness-is-renamed-squid:
+  en: 34ecc8b0de6a6e09
+  zh: 389cc13bf58ad47c
+/anotherharness-is-renamed-squid/change:
+  en: df765ab40109f7a5
+  zh: 1eaf3acb52594140
+/anotherharness-is-renamed-squid/migration:
+  en: a56257dedee68143
+  zh: 4470ccc8b62a6dde

@@ -1,15 +1,15 @@
 /** Directory subscriptions and read settlements through the face's real store actions. */
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { WorkspaceDirectoryListing } from '@anotherharness/ah-api-workspace-files/types'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { WorkspaceDirectoryListing } from '@squidharness/squid-api-workspace-files/types'
 import { childPath, createList, filesFace } from '../src/client/face.ts'
 import type { WorkspaceFilesListRemote } from '../src/client/face.ts'
 import { createFilesStore } from '../src/client/store.ts'
 import type { DirLevel } from '../src/client/store.ts'
 import { DirectoryNode } from '../src/client/directory-node.ts'
 import { scriptedList } from './scripted-list.client.ts'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
 
 const SESSION = 's-1' as SessionId
 const ROOT = '/work/app'

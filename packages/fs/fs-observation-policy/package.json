@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-fs-observation-policy",
-  "description": "File-context policy plugin for the AnotherHarness — observed-state, read-before-edit, and version-guarded write/edit added over the ctx.fs provider seam through the fs/* event gate (no service API)",
+  "name": "@squidharness/squid-fs-observation-policy",
+  "description": "File-context policy plugin for the SQUID — observed-state, read-before-edit, and version-guarded write/edit added over the ctx.fs provider seam through the fs/* event gate (no service API)",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -27,12 +27,12 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-fs": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-fs": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-fs": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-fs": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

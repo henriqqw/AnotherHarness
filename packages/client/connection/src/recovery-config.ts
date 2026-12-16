@@ -1,5 +1,5 @@
 /** Shared validation for Host-configured and browser-local connection recovery. */
-import z from '@anotherharness/schemastery'
+import z from '@squidharness/schemastery'
 
 /** Timing for generation readiness and automatic reconnection. */
 export interface ConnectionRecoveryConfig {

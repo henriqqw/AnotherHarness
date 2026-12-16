@@ -2,15 +2,15 @@ import { mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:f
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Storage, { storageBackendServiceKey } from '@anotherharness/ah-storage'
+import { Context } from '@squidharness/cordis'
+import Storage, { storageBackendServiceKey } from '@squidharness/squid-storage'
 import { runKvBackendContract } from '../../storage/tests/contract.ts'
 import { Config, JsonStorageBackend, apply } from '../src/index.ts'
 
 const roots: string[] = []
 
 async function freshRoot(): Promise<string> {
-  const root = await mkdtemp(join(tmpdir(), 'ah-storage-json-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-storage-json-'))
   roots.push(root)
   return root
 }

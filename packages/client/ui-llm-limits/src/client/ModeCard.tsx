@@ -1,11 +1,11 @@
 /** Models page card choosing whether a conversation resumes after a provider limit. */
 import { useId } from 'react'
-import { SegmentedControl } from '@anotherharness/ah-client-ui-primitives'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
-import type { ConfigFormSnapshot } from '@anotherharness/ah-client-ui-settings/client'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import { LIMIT_RESUME_MODES } from '@anotherharness/ah-llm-limit-resume/client'
-import type { LimitResumeMode } from '@anotherharness/ah-llm-limit-resume/client'
+import { SegmentedControl } from '@squidharness/squid-client-ui-primitives'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
+import type { ConfigFormSnapshot } from '@squidharness/squid-client-ui-settings/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import { LIMIT_RESUME_MODES } from '@squidharness/squid-llm-limit-resume/client'
+import type { LimitResumeMode } from '@squidharness/squid-llm-limit-resume/client'
 import type { LimitResumeConfig, ModeMutation } from './mode-preference.ts'
 import css from './ModeCard.module.css'
 

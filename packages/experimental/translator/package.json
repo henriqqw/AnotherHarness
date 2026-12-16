@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-experimental-translator",
+  "name": "@squidharness/squid-experimental-translator",
   "description": "Machine translation with reusable Session results",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -32,37 +32,37 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-timeout": "workspace:*",
-    "@anotherharness/ah-util-values": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-persistence": "workspace:*",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-credentials": "workspace:*",
-    "@anotherharness/ah-launch-environment": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-timeout": "workspace:*",
+    "@squidharness/squid-util-values": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-persistence": "workspace:*",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-credentials": "workspace:*",
+    "@squidharness/squid-launch-environment": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-app-boot": "workspace:*",
-    "@anotherharness/ah-timeout": "workspace:*",
-    "@anotherharness/ah-util-values": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-persistence": "workspace:*",
-    "@anotherharness/ah-session-persistence-jsonl": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-credentials": "workspace:*",
-    "@anotherharness/ah-launch-environment": "workspace:*",
-    "@anotherharness/ah-llm-deepseek": "workspace:*",
-    "@anotherharness/ah-llm-deepseek-api-key": "workspace:*",
-    "@anotherharness/ah-llm-deepseek-account": "workspace:*",
-    "@anotherharness/ah-deepseek-account": "workspace:*",
-    "@anotherharness/ah-deepseek-llm-api-extensions": "workspace:*",
-    "@anotherharness/ah-session-log-deepseek": "workspace:*",
-    "@anotherharness/ah-session-query-sqlite": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-app-boot": "workspace:*",
+    "@squidharness/squid-timeout": "workspace:*",
+    "@squidharness/squid-util-values": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-persistence": "workspace:*",
+    "@squidharness/squid-session-persistence-jsonl": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-credentials": "workspace:*",
+    "@squidharness/squid-launch-environment": "workspace:*",
+    "@squidharness/squid-llm-deepseek": "workspace:*",
+    "@squidharness/squid-llm-deepseek-api-key": "workspace:*",
+    "@squidharness/squid-llm-deepseek-account": "workspace:*",
+    "@squidharness/squid-deepseek-account": "workspace:*",
+    "@squidharness/squid-deepseek-llm-api-extensions": "workspace:*",
+    "@squidharness/squid-session-log-deepseek": "workspace:*",
+    "@squidharness/squid-session-query-sqlite": "workspace:*"
   }
 }

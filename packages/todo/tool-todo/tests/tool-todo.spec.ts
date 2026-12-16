@@ -1,20 +1,20 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import { createUserMessage, ToolCallId } from '@anotherharness/ah-llm'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import { Session, SessionId, SessionLogOffset } from '@anotherharness/ah-session'
-import type { TodoItem } from '@anotherharness/ah-tool-todo'
-import { type Agent } from '@anotherharness/ah-agent'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import { createUserMessage, ToolCallId } from '@squidharness/squid-llm'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import { Session, SessionId, SessionLogOffset } from '@squidharness/squid-session'
+import type { TodoItem } from '@squidharness/squid-tool-todo'
+import { type Agent } from '@squidharness/squid-agent'
 
 import * as tool from '../src/index.ts'
 
 const testToolSignal = new AbortController().signal
 
 /**
- * Drives the REAL plugin body: mounts `ah-tool-todo` on a real `ToolRuntime`
+ * Drives the REAL plugin body: mounts `squid-tool-todo` on a real `ToolRuntime`
  * and invokes the registered `todo_write` tool through `ctx.tools.execute`,
  * with a fake parent Agent carrying a real `Session` — so the append the tool
  * makes is observable on a genuine session log (only the agent wrapper is a
@@ -52,7 +52,7 @@ function text(result: { content: { type: string; text?: string }[] }): string {
   return result.content.filter(b => b.type === 'text').map(b => b.text).join('')
 }
 
-describe('ah-tool-todo', () => {
+describe('squid-tool-todo', () => {
   it('registers a `todo_write` tool whose schema is an array of {content,status}', async () => {
     const ctx = await setup(true)
     const schema = ctx.tools.schemas().find(s => s.name === 'todo_write')

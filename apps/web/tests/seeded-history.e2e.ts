@@ -7,7 +7,7 @@
 // command-row surfaces: the seeded manual `/compact` lifecycle folds into its
 // checkpoint, an Access-chip pick later runs `/permission` on the host, and
 // `/feedback` pins its expandable correlation ids. The seed is a recorded
-// fixture under the same record discipline as every other: AH_SNAPSHOT=record drives the turn
+// fixture under the same record discipline as every other: SQUID_SNAPSHOT=record drives the turn
 // live through the composer (real read tool against seeded workspace files)
 // and harvests session.v3.jsonl; replay/refresh seed it cold and only render.
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
@@ -15,13 +15,13 @@ import { fileURLToPath } from 'node:url'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import { createLaunchEnvironmentSnapshot } from '@anotherharness/ah-launch-environment'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import type { ContentBlock, ContextFormed, Message, MessageSource } from '@anotherharness/ah-llm'
-import { deriveEventMessage, SessionId } from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import type { TokenMeter } from '@anotherharness/ah-token-meter'
-import type {} from '@anotherharness/ah-api-terminal-controller'
+import { createLaunchEnvironmentSnapshot } from '@squidharness/squid-launch-environment'
+import { createUserMessage } from '@squidharness/squid-llm'
+import type { ContentBlock, ContextFormed, Message, MessageSource } from '@squidharness/squid-llm'
+import { deriveEventMessage, SessionId } from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
+import type { TokenMeter } from '@squidharness/squid-token-meter'
+import type {} from '@squidharness/squid-api-terminal-controller'
 import { join } from 'node:path'
 import {
   acknowledgeReloadConnectionLoss, assertFixtureInventory, captureExpandedTurnProcessAria, captureStableAria,
@@ -31,7 +31,7 @@ import {
 } from './scaffold.ts'
 import { expandOwningTurnProcess, newEnglishPage, pinBrowserClock, pinHostClock, saveFailureShot, WEB_FIXTURE_TIME } from './support.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'fixture': { kind: 'fixture' } & ContextFormed
   }
@@ -758,8 +758,8 @@ describe('web e2e: seeded history renders through cold resume', () => {
 
   it.skipIf(MODE === 'record')('reports full feedback correlation ids in an expandable two-line row', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-seeded-feedback-row'))
-    const previousAhHome = process.env.AH_HOME
-    process.env.AH_HOME = scaffold.harnessHome
+    const previousSquidHome = process.env.SQUID_HOME
+    process.env.SQUID_HOME = scaffold.harnessHome
     try {
       const input = page.locator('[data-composer-input]').first()
       await input.fill('/feedback the diff view is unreadable')
@@ -792,8 +792,8 @@ describe('web e2e: seeded history renders through cold resume', () => {
         .split(userId).join('{{userId}}')
       await compareOrRefreshGolden(FEEDBACK_ROW_EXPECTED, snapshot, MODE)
     } finally {
-      if (previousAhHome === undefined) delete process.env.AH_HOME
-      else process.env.AH_HOME = previousAhHome
+      if (previousSquidHome === undefined) delete process.env.SQUID_HOME
+      else process.env.SQUID_HOME = previousSquidHome
     }
   }, 60_000)
 

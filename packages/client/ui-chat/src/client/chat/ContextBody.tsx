@@ -5,10 +5,10 @@
 // even when this UI version has never seen its producer.
 
 import type { ReactNode } from 'react'
-import { JsonBlock } from '@anotherharness/ah-client-ui-primitives'
+import { JsonBlock } from '@squidharness/squid-client-ui-primitives'
 import type { ChatViewSlotProps } from '../contract/slots.ts'
 import type { ContextMessageNode } from '../contract/snapshot.ts'
-import type { KnownContextForm } from '@anotherharness/ah-client-ui-conversation/client'
+import type { KnownContextForm } from '@squidharness/squid-client-ui-conversation/client'
 import css from './ContextBody.module.css'
 
 /** Model-facing text stays bounded at the disclosure, not at the producer. */

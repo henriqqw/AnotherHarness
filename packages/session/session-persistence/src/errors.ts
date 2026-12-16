@@ -3,11 +3,11 @@
  * including the format refusals shared by every backend: a stored log this
  * build cannot faithfully interpret is refused, never misread, and the
  * refusal points at the raw artifact when the backend keeps one per session.
- * @module @anotherharness/ah-session-persistence/errors
+ * @module @squidharness/squid-session-persistence/errors
  */
 
-import { SESSION_FORMAT_VERSION } from '@anotherharness/ah-session'
-import type { SessionId } from '@anotherharness/ah-session'
+import { SESSION_FORMAT_VERSION } from '@squidharness/squid-session'
+import type { SessionId } from '@squidharness/squid-session'
 
 /** The requested Session identity has no durable log visible to this caller. */
 export class SessionPersistenceNotFoundError extends Error {

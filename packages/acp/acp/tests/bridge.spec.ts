@@ -4,12 +4,12 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { AttachmentError } from '@anotherharness/ah-attachment'
-import { ToolCallId, type StreamChunk } from '@anotherharness/ah-llm'
-import { SESSION_FORMAT_VERSION, SessionId } from '@anotherharness/ah-session'
-import type { SessionHeader } from '@anotherharness/ah-session'
-import { SessionPersistenceRevision, type SessionPersistenceSnapshot } from '@anotherharness/ah-session-persistence'
-import { defineContentToolFixture } from '@anotherharness/ah-tools'
+import { AttachmentError } from '@squidharness/squid-attachment'
+import { ToolCallId, type StreamChunk } from '@squidharness/squid-llm'
+import { SESSION_FORMAT_VERSION, SessionId } from '@squidharness/squid-session'
+import type { SessionHeader } from '@squidharness/squid-session'
+import { SessionPersistenceRevision, type SessionPersistenceSnapshot } from '@squidharness/squid-session-persistence'
+import { defineContentToolFixture } from '@squidharness/squid-tools'
 import { makeBridgeHarness, textResponse, type BridgeHarness } from './harness.ts'
 import { startHttpMcpFixture } from '../../../mcp/mcp-client/tests/http-fixture.ts'
 
@@ -48,7 +48,7 @@ describe('automation-only ACP bridge', () => {
 
     expect(response).toEqual({
       protocolVersion: PROTOCOL_VERSION,
-      agentInfo: { name: 'another-harness-acp', version: '0.0.1' },
+      agentInfo: { name: 'squidharness-acp', version: '0.0.1' },
       agentCapabilities: {
         mcpCapabilities: { http: true },
         promptCapabilities: { image: false, audio: false, embeddedContext: false },
@@ -483,7 +483,7 @@ describe('automation-only ACP bridge', () => {
   })
 
   it('lists and resumes persisted sessions after an equivalent process restart', async () => {
-    const persistenceRoot = await mkdtemp(join(tmpdir(), 'ah-acp-restart-'))
+    const persistenceRoot = await mkdtemp(join(tmpdir(), 'squid-acp-restart-'))
     try {
       harness = await makeBridgeHarness({ persistenceRoot, script: [textResponse('before restart')] })
       await harness.client.initialize({ protocolVersion: PROTOCOL_VERSION, clientCapabilities: {} })

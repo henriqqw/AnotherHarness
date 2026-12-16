@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/cosmokit",
+  "name": "@squidharness/cosmokit",
   "description": "A collection of common utilities",
   "version": "1.8.6-alpha.1",
   "publishConfig": {

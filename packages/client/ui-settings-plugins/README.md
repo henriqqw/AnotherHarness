@@ -1,9 +1,9 @@
 ---
-description: "Built-in plugins settings section for the ah web client: the Settings navigation entry and the tab chrome that feature-owned tabs register into."
+description: "Built-in plugins settings section for the squid web client: the Settings navigation entry and the tab chrome that feature-owned tabs register into."
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-settings-plugins
+# @squidharness/squid-client-ui-settings-plugins
 
 English | [中文](README.zh.md)
 

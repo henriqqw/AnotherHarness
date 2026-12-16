@@ -1,6 +1,6 @@
 /**
  * The escalation vocabulary and choreography shared by every sandbox-enforcing
- * tool family (`@anotherharness/ah-tool-bash`, `@anotherharness/ah-tool-fs`): the
+ * tool family (`@squidharness/squid-tool-bash`, `@squidharness/squid-tool-fs`): the
  * strictly-wider ladder, the argument-pairing validation, the model-facing
  * denial/hint markers, and {@link approveEscalation} — the ordered fail-closed
  * sequence that resolves a `sandbox_permissions` request through a
@@ -13,10 +13,10 @@
  * hands the closure down, so this package never depends on the approval or
  * agent packages.
  *
- * @module ah-sandbox/escalation
+ * @module squid-sandbox/escalation
  */
 
-import { assertNever } from '@anotherharness/ah-util-values'
+import { assertNever } from '@squidharness/squid-util-values'
 import type { SandboxMode } from './index.ts'
 
 /**

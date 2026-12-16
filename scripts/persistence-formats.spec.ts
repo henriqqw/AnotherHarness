@@ -79,7 +79,7 @@ function saveReference(root: string, version: number, currentVersion: number, sn
 }
 
 function fixture(currentVersion = 3): string {
-  const root = mkdtempSync(join(tmpdir(), 'ah-persistence-formats-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid-persistence-formats-'))
   temporary.push(root)
   mkdirSync(join(root, 'packages/core/session/src'), { recursive: true })
   mkdirSync(join(root, 'docs/persistence-changes/historical-formats'), { recursive: true })

@@ -1,7 +1,7 @@
 /** File association reads shared by mounted controls using the same reader and target. */
 import { useCallback, useSyncExternalStore } from 'react'
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
-import type { SessionWorkspacePathApplication } from '@anotherharness/ah-api-session-controller/types'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
+import type { SessionWorkspacePathApplication } from '@squidharness/squid-api-session-controller/types'
 
 type Query = (target: string, signal: AbortSignal) => Promise<readonly SessionWorkspacePathApplication[] | null>
 interface Result {

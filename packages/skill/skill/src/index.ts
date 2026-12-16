@@ -3,20 +3,20 @@
  *
  * This package owns the Service Definition role of the skill capability seam.
  * Concrete
- * providers such as `@anotherharness/ah-skill-filesystem` decide where skills come
+ * providers such as `@squidharness/squid-skill-filesystem` decide where skills come
  * from; this service only merges provider catalogs, resolves the winning skill
  * for a name, and exposes the winning summaries and definitions to consumers.
  *
- * @module @anotherharness/ah-skill
+ * @module @squidharness/squid-skill
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-llm'
-import { assertNever } from '@anotherharness/ah-util-values'
-import { NamedEntries, ScopedLayers, scopeChainOf, scopeOf } from '@anotherharness/ah-scope'
-import type { ScopeKey, ScopeLayer } from '@anotherharness/ah-scope'
-import z from '@anotherharness/schemastery'
-import type Schema from '@anotherharness/schemastery'
+import { Context, Service } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-llm'
+import { assertNever } from '@squidharness/squid-util-values'
+import { NamedEntries, ScopedLayers, scopeChainOf, scopeOf } from '@squidharness/squid-scope'
+import type { ScopeKey, ScopeLayer } from '@squidharness/squid-scope'
+import z from '@squidharness/schemastery'
+import type Schema from '@squidharness/schemastery'
 import { isSkillName } from './name.ts'
 
 export { isSkillName } from './name.ts'
@@ -32,7 +32,7 @@ const RUNTIME_RANK = 250
 export const BUNDLED_SKILL_RANK = 600
 
 /** Origin bucket for a skill contribution. The value is prompt-visible metadata, not precedence by itself. */
-export type SkillSource = 'project-ah' | 'project-agents' | 'runtime' | 'user-ah' | 'user-agents' | 'custom' | 'bundled' | (string & {})
+export type SkillSource = 'project-squid' | 'project-agents' | 'runtime' | 'user-squid' | 'user-agents' | 'custom' | 'bundled' | (string & {})
 
 /** Optional provider-specific base used by loaded skill bodies to resolve relative resources. */
 export type SkillResourceBase =
@@ -146,7 +146,7 @@ export interface SkillInvocationSource {
   readonly form: 'instructions'
 }
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     /** A user-explicit skill invocation injected by the host. */
     'skill-invocation': SkillInvocationSource
@@ -275,7 +275,7 @@ export interface Config {
   readonly collectCacheMaxEntries?: number
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     skills: SkillRegistry
   }

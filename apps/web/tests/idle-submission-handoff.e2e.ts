@@ -5,12 +5,12 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, type Page } from 'playwright'
 import { expect, it, onTestFinished } from 'vitest'
-import type { InboxState } from '@anotherharness/ah-agent/types'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
-import { deriveReplayScript, parseSessionLog } from '@anotherharness/ah-llm-replay'
+import type { InboxState } from '@squidharness/squid-agent/types'
+import type { SessionEvent } from '@squidharness/squid-session/types'
+import { deriveReplayScript, parseSessionLog } from '@squidharness/squid-llm-replay'
 import {
   parseRemoteStreamClientMessage, parseRemoteStreamServerMessage,
-} from '@anotherharness/ah-api-gateway/stream-protocol'
+} from '@squidharness/squid-api-gateway/stream-protocol'
 import { launchWebScaffold, seedSession, watchConsole, webSnapshotMode } from './scaffold.ts'
 import { newEnglishPage } from './support.ts'
 
@@ -206,7 +206,7 @@ it.skipIf(webSnapshotMode() === 'record').each(['inbox-first', 'transcript-first
 
 it.skipIf(webSnapshotMode() === 'record').each(['ABC', 'ACB', 'BAC', 'BCA', 'CAB', 'CBA'])(
   'hands off three rapid submissions through all Turns in Host order %s', async (hostOrder) => {
-    const root = await mkdtemp(join(tmpdir(), 'ah-input-handoff-'))
+    const root = await mkdtemp(join(tmpdir(), 'squid-input-handoff-'))
     onTestFinished(() => rm(root, { recursive: true, force: true }))
     const releases = new Map(['A', 'B', 'C'].map(id => [id, Promise.withResolvers<undefined>()]))
     const blocked = new Set<string>()

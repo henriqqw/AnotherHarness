@@ -3,9 +3,9 @@ import { once } from 'node:events'
 import { mkdtemp, readdir, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { createConnection, type Socket } from 'node:net'
-import { Context } from '@anotherharness/cordis'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
+import { Context } from '@squidharness/cordis'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
 import { describe, expect, it, vi } from 'vitest'
 import { RemoteProcesses } from '../src/helper-processes.ts'
 import { authenticateStream } from '../src/stream-security.ts'
@@ -17,7 +17,7 @@ vi.mock('node:fs/promises', async (original) => {
 
 describe.skipIf(process.platform === 'win32')('SSH completed-process cleanup ownership', () => {
   it.each(['success', 'failure'] as const)('joins finalization after native %s while retaining the direct result', async (kind) => {
-    const root = await mkdtemp('/tmp/ah-ssh-final-')
+    const root = await mkdtemp('/tmp/squid-ssh-final-')
     const ctx = new Context()
     const filesystem = await ctx.plugin(LocalFileSystem, { cwd: root })
     const subprocess = await ctx.plugin(LocalSubprocessRuntime)

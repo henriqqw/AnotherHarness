@@ -1,12 +1,12 @@
 /** Keyed recorded-result rows sharing the compact detail body. */
 import { useMemo } from 'react'
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import {
   IconAgentPresetOutlineRegular, IconBranchOutlineRegular, IconChecklistOutlineRegular, IconClockOutlineRegular,
   IconCodeOutlineRegular, IconCordisPluginOutlineRegular, IconGoalOutlineRegular, IconSearchOutlineRegular,
   IconUsersOutlineRegular,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { PropsLocale } from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-primitives'
+import type { PropsLocale } from '@squidharness/squid-client-ui-slots'
 import type { ToolCallViewProps } from '../../contract/slots.ts'
 import { CONVERSATION_NS as NS } from '../../locale.ts'
 import { ToolRow } from '../components/ToolRow.tsx'

@@ -9,7 +9,7 @@
  */
 
 import { tmpdir } from 'node:os'
-import { Win32Error } from '@anotherharness/ah-win32-process'
+import { Win32Error } from '@squidharness/squid-win32-process'
 import { describe, expect, it, vi } from 'vitest'
 import type { Mock } from 'vitest'
 import koffi from 'koffi'

@@ -1,21 +1,21 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent, AgentStatus } from '@anotherharness/ah-agent'
-import CommandRuntime from '@anotherharness/ah-commands'
-import SessionStore, { foldSurface, Session, SessionId } from '@anotherharness/ah-session'
-import * as commandFeedback from '@anotherharness/ah-command-feedback'
-import type { FeedbackRecord } from '@anotherharness/ah-command-feedback/types'
-import { remoteMethods } from '@anotherharness/ah-typert-protocol'
-import { unsupportedInbox } from '@anotherharness/ah-agent-loop-testkit'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent, AgentStatus } from '@squidharness/squid-agent'
+import CommandRuntime from '@squidharness/squid-commands'
+import SessionStore, { foldSurface, Session, SessionId } from '@squidharness/squid-session'
+import * as commandFeedback from '@squidharness/squid-command-feedback'
+import type { FeedbackRecord } from '@squidharness/squid-command-feedback/types'
+import { remoteMethods } from '@squidharness/squid-typert-protocol'
+import { unsupportedInbox } from '@squidharness/squid-agent-loop-testkit'
 
 const { USER_ID, getOrCreateAnonymousUserId } = vi.hoisted(() => {
   const USER_ID = '01234567-89ab-4cde-8f01-23456789abcd'
   return { USER_ID, getOrCreateAnonymousUserId: vi.fn(() => USER_ID) }
 })
 
-vi.mock('@anotherharness/ah-anonymous-user-id', () => ({
+vi.mock('@squidharness/squid-anonymous-user-id', () => ({
   getOrCreateAnonymousUserId,
 }))
 
@@ -85,7 +85,7 @@ function feedbackTexts(session: Session): (string | undefined)[] {
   return feedbackRecords(session).map(record => record.text)
 }
 
-describe('@anotherharness/ah-command-feedback registration', () => {
+describe('@squidharness/squid-command-feedback registration', () => {
   it('registers one global command with Loader-safe exports and disposes it', async () => {
     const test = await harness()
     expect(commandFeedback.name).toBe('command-feedback')
@@ -95,7 +95,7 @@ describe('@anotherharness/ah-command-feedback registration', () => {
     expect(loader.unwrapExports(commandFeedback)).toBe(commandFeedback)
 
     expect(test.ctx.commands.list(test.agent)).toContainEqual({
-      definitionId: '@anotherharness/ah-command-feedback',
+      definitionId: '@squidharness/squid-command-feedback',
       name: 'feedback',
       description: 'Record feedback about this session',
       input: { hint: '<text>' },

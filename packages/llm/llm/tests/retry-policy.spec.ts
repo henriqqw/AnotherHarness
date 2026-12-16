@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import {
   resolveRetryPolicy,
   RetryPolicySchema,
-} from '@anotherharness/ah-llm'
-import type { RetryPolicyConfig } from '@anotherharness/ah-llm'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
+} from '@squidharness/squid-llm'
+import type { RetryPolicyConfig } from '@squidharness/squid-llm'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
 
 describe('provider retry policy', () => {
   it('resolves immutable normal defaults', () => {

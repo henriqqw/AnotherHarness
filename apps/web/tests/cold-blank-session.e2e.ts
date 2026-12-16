@@ -3,8 +3,8 @@
 import { fileURLToPath } from 'node:url'
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import { SESSION_FORMAT_VERSION, SessionId, SessionSeq } from '@anotherharness/ah-session'
+import { createUserMessage } from '@squidharness/squid-llm'
+import { SESSION_FORMAT_VERSION, SessionId, SessionSeq } from '@squidharness/squid-session'
 import {
   captureStableAria, compareOrRefreshGolden, launchWebScaffold,
   watchConsole, webSnapshotMode, type WebScaffold,

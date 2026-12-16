@@ -2,11 +2,11 @@ import { existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@anotherharness/cordis'
-import Group from '@anotherharness/cordis-plugin-group'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import { getAhRuntimeVersion, type ProfileContext } from '@anotherharness/ah-app-boot'
-import { createScope } from '@anotherharness/ah-scope'
+import { Context } from '@squidharness/cordis'
+import Group from '@squidharness/cordis-plugin-group'
+import Loader from '@squidharness/cordis-plugin-loader'
+import { getSquidRuntimeVersion, type ProfileContext } from '@squidharness/squid-app-boot'
+import { createScope } from '@squidharness/squid-scope'
 import { expect, it, onTestFinished } from 'vitest'
 import { harness, declare } from './harness.ts'
 import { auditRows, mountPreset, type PresetMount } from '../src/mount.ts'
@@ -103,14 +103,14 @@ it('reports grouped and conditional plugin rows from the activated tree', async 
 it('mounts a profile-denied row disabled and the same row active once exempted', async () => {
   const ctx = await harness()
   onTestFinished(() => ctx.fiber.dispose())
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'ah-preset-compat-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'squid-preset-compat-')))
   onTestFinished(() => { rmSync(dir, { recursive: true, force: true }) })
   const pluginDir = join(dir, 'plugin')
   mkdirSync(pluginDir, { recursive: true })
   const loaded = join(pluginDir, 'loaded.txt')
   writeFileSync(join(pluginDir, 'package.json'), JSON.stringify({
     name: 'incompatible-preset-plugin', version: '1.0.0', type: 'module', main: 'index.mjs',
-    peerDependencies: { '@anotherharness/ah': '<0.0.0' },
+    peerDependencies: { '@squidharness/squid': '<0.0.0' },
   }))
   writeFileSync(join(pluginDir, 'index.mjs'), [
     "import { writeFileSync } from 'node:fs'",
@@ -139,7 +139,7 @@ it('mounts a profile-denied row disabled and the same row active once exempted',
     scopes.push(deniedScope)
     mounts.push(await mountPreset(deniedScope.ctx, 'denied', [row]))
     loadedWhileDenied.push(existsSync(loaded))
-    writeFileSync(compatibilityPath, JSON.stringify({ 'incompatible-preset-plugin@1.0.0': [getAhRuntimeVersion()] }))
+    writeFileSync(compatibilityPath, JSON.stringify({ 'incompatible-preset-plugin@1.0.0': [getSquidRuntimeVersion()] }))
     const exemptedScope = createScope(owner, {})
     scopes.push(exemptedScope)
     mounts.push(await mountPreset(exemptedScope.ctx, 'exempted', [row]))

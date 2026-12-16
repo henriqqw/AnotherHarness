@@ -3,9 +3,9 @@ import { zstdDecompressSync } from 'node:zlib'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { runLoaderSmoke } from '@anotherharness/ah-loader-smoke'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import { scanZstdFrames } from '@anotherharness/ah-session-persistence-jsonl/src/zstd.js'
+import { runLoaderSmoke } from '@squidharness/squid-loader-smoke'
+import type { SessionEvent } from '@squidharness/squid-session'
+import { scanZstdFrames } from '@squidharness/squid-session-persistence-jsonl/src/zstd.js'
 
 const PRODUCTION_PROFILE_PROCESS_TIMEOUT_MS = 60_000
 const PRODUCTION_PROFILE_TEST_TIMEOUT_MS = PRODUCTION_PROFILE_PROCESS_TIMEOUT_MS + 15_000

@@ -2,29 +2,29 @@
  * Bridge for unmodified Claude Code command hooks on harness interception
  * extension points. It supports SessionStart, prompt/tool pre/post, Stop, and subagent
  * start/stop. It owns Claude payloads, environment, substitution, and decision
- * mapping; shared execution and parsing live in `ah-hook-protocol`.
+ * mapping; shared execution and parsing live in `squid-hook-protocol`.
  * `updatedInput` is logged and warned but not honored. Bespoke behavior should
  * use typed native plugins on the same extension points.
- * @module @anotherharness/ah-hooks-claude-code
+ * @module @squidharness/squid-hooks-claude-code
  */
 
-import type {} from '@anotherharness/ah-working-directory'
+import type {} from '@squidharness/squid-working-directory'
 import { readFileSync } from 'node:fs'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { Agent, PreStepDecision, TurnBoundaryProjection } from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-session-projection'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-declare module '@anotherharness/ah-llm' {
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { Agent, PreStepDecision, TurnBoundaryProjection } from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-session-projection'
+import { createUserMessage } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'hooks-claude-code': { kind: 'hooks-claude-code' } & ContextFormed
   }
 }
 
-import type { ContentBlock, MessageSource } from '@anotherharness/ah-llm'
-import type { UserMessage } from '@anotherharness/ah-session'
-import type { PostToolDecision, PreToolDecision, ToolExecution, ToolExecutionResult } from '@anotherharness/ah-tools'
+import type { ContentBlock, MessageSource } from '@squidharness/squid-llm'
+import type { UserMessage } from '@squidharness/squid-session'
+import type { PostToolDecision, PreToolDecision, ToolExecution, ToolExecutionResult } from '@squidharness/squid-tools'
 import {
   appendHookInvoked,
   appendHookResult,
@@ -36,10 +36,10 @@ import {
   selectHookGroups,
   type HookOutput,
   type MergedHookOutcome,
-} from '@anotherharness/ah-hook-protocol'
+} from '@squidharness/squid-hook-protocol'
 // Pulls in the declaration-merged subagent events and the identity pairing their
 // start/end edges.
-import type { SubagentRunId } from '@anotherharness/ah-subagent'
+import type { SubagentRunId } from '@squidharness/squid-subagent'
 import { parseClaudeCodeConfig, type ClaudeCodeHookConfig } from './config.ts'
 
 export const name = 'hooks-claude-code'

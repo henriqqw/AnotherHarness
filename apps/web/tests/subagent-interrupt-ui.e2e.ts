@@ -18,9 +18,9 @@ import { fileURLToPath } from 'node:url'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import type { SessionEvent, SessionId } from '@anotherharness/ah-session'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { SubagentPromptRequestId } from '@anotherharness/ah-subagent'
+import type { SessionEvent, SessionId } from '@squidharness/squid-session'
+import type { Agent } from '@squidharness/squid-agent'
+import type { SubagentPromptRequestId } from '@squidharness/squid-subagent'
 import {
   acknowledgeReloadConnectionLoss, assertFixtureInventory, captureStableAria, compareOrRefreshGolden,
   launchWebScaffold, readPersistedEvents, watchConsole, webSnapshotMode, type WebScaffold,
@@ -98,7 +98,7 @@ describe.skipIf(MODE === 'record')('web e2e: composer interrupt for a running co
   const apiCalls: string[] = []
 
   beforeAll(async () => {
-    sidecarRoot = await mkdtemp(join(tmpdir(), 'ah-web-subagent-interrupt-ui-'))
+    sidecarRoot = await mkdtemp(join(tmpdir(), 'squid-web-subagent-interrupt-ui-'))
     const readyFile = join(sidecarRoot, 'hang-ready')
     rearmedReadyFile = join(sidecarRoot, 'hang-rearmed-ready')
     // The child claims this whole-script replacement: the offline and online

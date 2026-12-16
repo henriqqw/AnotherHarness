@@ -1,15 +1,15 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import SessionStore, {
   Session,
   SessionId,
-} from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import type { SandboxMode } from '@anotherharness/ah-sandbox'
-import type { ApprovalPolicy } from '@anotherharness/ah-user-approval'
+} from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import type { SandboxMode } from '@squidharness/squid-sandbox'
+import type { ApprovalPolicy } from '@squidharness/squid-user-approval'
 import PermissionPresetService, {
   AUTO_PRESET, CUSTOM_PRESET,
-} from '@anotherharness/ah-permission-presets'
+} from '@squidharness/squid-permission-presets'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
 
 const configurations = new WeakMap<Context, Awaited<ReturnType<typeof liveConfig>>>()

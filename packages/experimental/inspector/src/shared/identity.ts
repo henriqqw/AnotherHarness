@@ -1,6 +1,6 @@
 /** Shared branded-identifier construction without assigning protocol ownership. */
 
-import type { Branded } from '@anotherharness/ah-brand'
+import type { Branded } from '@squidharness/squid-brand'
 
 /** String branded with one Inspector identity role. */
 export type InspectorId<Role extends string> = Branded<Role>

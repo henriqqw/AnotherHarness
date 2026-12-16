@@ -6,29 +6,29 @@
   en: ca7cbb3926c05868
   zh: 4b065e3871e38117
 /agent-note-prompt-variables-and-tool-guidance-ownership/problem:
-  en: 2a1dcb9790570602
-  zh: 010844a371bedd64
+  en: 9522b00a7c52e99c
+  zh: 81b9d8d3a83c696b
 /agent-note-prompt-variables-and-tool-guidance-ownership/decision:
   en: 8d3c456a97365869
   zh: 983421e09cc90d5e
 /agent-note-prompt-variables-and-tool-guidance-ownership/decision/assemble-context:
-  en: c67272d359b6412c
-  zh: 60ee2a32484c18ca
+  en: 3697c20079d6c5ed
+  zh: ad1b82d793df1d02
 /agent-note-prompt-variables-and-tool-guidance-ownership/decision/prompt-variables:
-  en: 9aff9d2745ccf531
-  zh: ede8a01dd7fc983c
+  en: c8ba2453e2cb136f
+  zh: ec0d1b4e686340e4
 /agent-note-prompt-variables-and-tool-guidance-ownership/decision/persona-as-the-order-0-section:
-  en: 0a851b412c6584d6
-  zh: 478e25b436f1a1a1
+  en: 913f584e5878aa05
+  zh: e8b3098138d96d6e
 /agent-note-prompt-variables-and-tool-guidance-ownership/decision/tool-guidance-ownership:
   en: 308c0d2ef4e41f56
   zh: d38f84a517da20df
 /agent-note-prompt-variables-and-tool-guidance-ownership/decision/the-subagent-conversation-history-descriptor:
-  en: 0dbda46e6d343a9d
-  zh: 475160e79cf00065
+  en: 61042118c0a2a19c
+  zh: 824d6f14683c6109
 /agent-note-prompt-variables-and-tool-guidance-ownership/alternatives-considered:
-  en: 185a79643aa2f0b5
-  zh: e444ab492f8b0899
+  en: dee1444dbfa91685
+  zh: 5d6ee6892c85f6ef
 /agent-note-prompt-variables-and-tool-guidance-ownership/out-of-scope:
   en: 06169acd6e002300
   zh: 605cf02f81df48bc

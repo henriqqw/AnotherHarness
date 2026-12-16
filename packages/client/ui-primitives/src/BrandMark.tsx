@@ -5,7 +5,7 @@ import type { IconProps } from './icons/props.ts'
 export const BRAND_MARK_ASPECT = BRAND_MARK_WIDTH / BRAND_MARK_HEIGHT
 
 /**
- * Render the AnotherHarness jellyfish mascot.
+ * Render the SQUID jellyfish mascot.
  * @param props.size - height in px (default 24; width keeps the artwork ratio).
  * @param props.className - extra class for layout placement.
  * @returns the mascot svg (aria-hidden; pair it with the product name for accessibility).

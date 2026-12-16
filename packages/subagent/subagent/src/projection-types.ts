@@ -1,10 +1,10 @@
 /**
  * Pure client-safe subagent projection vocabulary.
  *
- * @module @anotherharness/ah-subagent/projection-types
+ * @module @squidharness/squid-subagent/projection-types
  */
 
-import type { SessionId, SessionSeq } from '@anotherharness/ah-session/types'
+import type { SessionId, SessionSeq } from '@squidharness/squid-session/types'
 
 /** One current direct-child discovery row materialized from parent facts. */
 export type SubagentCatalogEntry =
@@ -66,7 +66,7 @@ export type SubagentIdentityProjection =
     seq: SessionSeq
   }
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionMap {
     /** Direct children in parent catalog event order, excluding fork-inherited facts. */
     subagentCatalog: SubagentCatalogEntry[]

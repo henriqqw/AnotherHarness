@@ -24,9 +24,9 @@ describe('Vitest jsdom compatibility', () => {
     if (process.allowedNodeEnvironmentFlags.has('--webstorage')) {
       expect(process.execArgv.filter(argument => argument === '--no-webstorage')).toHaveLength(1)
     }
-    localStorage.setItem('ah-vitest-storage-probe', 'available')
+    localStorage.setItem('squid-vitest-storage-probe', 'available')
 
-    expect(localStorage.getItem('ah-vitest-storage-probe')).toBe('available')
-    localStorage.removeItem('ah-vitest-storage-probe')
+    expect(localStorage.getItem('squid-vitest-storage-probe')).toBe('available')
+    localStorage.removeItem('squid-vitest-storage-probe')
   })
 })

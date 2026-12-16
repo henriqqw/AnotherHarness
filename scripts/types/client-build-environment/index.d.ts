@@ -2,6 +2,6 @@
 declare const process: {
   readonly env: {
     readonly NODE_ENV?: string
-    readonly [name: `AH_CLIENT_${string}`]: string | undefined
+    readonly [name: `SQUID_CLIENT_${string}`]: string | undefined
   }
 }

@@ -1,8 +1,8 @@
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
-import type { InjectFace, PropsLocale } from '@anotherharness/ah-client-ui-slots'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
+import type { InjectFace, PropsLocale } from '@squidharness/squid-client-ui-slots'
 import { APP_LABEL_KEY } from './applications.ts'
 import type { OpenInAppLaunchState } from './controller.ts'
-import type { ShortcutCatalogEntry } from '@anotherharness/ah-client-shortcuts/client'
+import type { ShortcutCatalogEntry } from '@squidharness/squid-client-shortcuts/client'
 import { NS } from './locales.ts'
 import { OpenTargetButton } from './OpenTargetButton.tsx'
 

@@ -5,11 +5,11 @@
  * operation, so a changed credential reaches the next operation without any
  * plugin restart, and configuration surfaces describe a reference without
  * ever seeing its value.
- * @module @anotherharness/ah-credentials
+ * @module @squidharness/squid-credentials
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import { brandString } from '@anotherharness/ah-brand'
+import { Context, Service } from '@squidharness/cordis'
+import { brandString } from '@squidharness/squid-brand'
 import type { CredentialInfo, CredentialKey, CredentialRecord, CredentialRef } from './types.ts'
 
 export type {
@@ -145,7 +145,7 @@ export interface CredentialRecordEntry {
   kind: CredentialRecord['kind']
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     credentials: CredentialProvider
   }

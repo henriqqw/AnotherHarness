@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-subprocess-local",
-  "description": "Local-subprocess implementation of the AnotherHarness subprocess seam",
+  "name": "@squidharness/squid-subprocess-local",
+  "description": "Local-subprocess implementation of the SQUID subprocess seam",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -42,20 +42,20 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/ah-timeout": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/squid-timeout": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/ah-lazy-require": "workspace:*",
-    "@anotherharness/ah-win32-process": "workspace:*",
+    "@squidharness/squid-lazy-require": "workspace:*",
+    "@squidharness/squid-win32-process": "workspace:*",
     "koffi": "3.1.1",
     "node-pty": "1.2.0-beta.15"
   },
   "devDependencies": {
-    "@anotherharness/ah-loader-smoke": "workspace:*",
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/ah-timeout": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-loader-smoke": "workspace:*",
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/squid-timeout": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

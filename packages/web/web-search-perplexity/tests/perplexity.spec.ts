@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createRequire } from 'node:module'
-import { Context } from '@anotherharness/cordis'
-import { userAgent } from '@anotherharness/ah-llm'
-import { TimeoutReason } from '@anotherharness/ah-timeout'
-import WebRuntime, { WebError } from '@anotherharness/ah-web'
+import { Context } from '@squidharness/cordis'
+import { userAgent } from '@squidharness/squid-llm'
+import { TimeoutReason } from '@squidharness/squid-timeout'
+import WebRuntime, { WebError } from '@squidharness/squid-web'
 import {
   PerplexitySearchProvider,
   PERPLEXITY_PROVIDER_ID,
-} from '@anotherharness/ah-web-search-perplexity'
-import * as perplexityPlugin from '@anotherharness/ah-web-search-perplexity'
+} from '@squidharness/squid-web-search-perplexity'
+import * as perplexityPlugin from '@squidharness/squid-web-search-perplexity'
 import { mapPerplexityResponse } from '../src/provider.ts'
 
 const options = { apiKey: 'pplx-key', baseURL: 'https://api.perplexity.test', model: 'sonar', maxTokens: 1024 }
@@ -21,7 +21,7 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-const { version: llmVersion } = createRequire(import.meta.url)('@anotherharness/ah-llm/package.json') as { version: string }
+const { version: llmVersion } = createRequire(import.meta.url)('@squidharness/squid-llm/package.json') as { version: string }
 
 /** Settle a search that must fail and return its WebError. */
 async function webErrorOf(search: Promise<unknown>): Promise<WebError> {
@@ -152,7 +152,7 @@ describe('PerplexitySearchProvider request mapping', () => {
     expect(init.signal).toBe(controller.signal)
   })
 
-  it('AC-5: sends the shared ah-llm attribution user-agent', async () => {
+  it('AC-5: sends the shared squid-llm attribution user-agent', async () => {
     const fetchMock = vi.fn(async () => jsonResponse({ citations: [] }))
     vi.stubGlobal('fetch', fetchMock)
     await new PerplexitySearchProvider(options).search({ query: 'q' })

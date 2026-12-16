@@ -10,13 +10,13 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import { createAssistantMessage, createUserMessage } from '@anotherharness/ah-llm'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import * as SessionTurnOutlinePlugin from '@anotherharness/ah-session-turn-outline'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import { createAssistantMessage, createUserMessage } from '@squidharness/squid-llm'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import * as SessionTurnOutlinePlugin from '@squidharness/squid-session-turn-outline'
 
 let root: string | undefined
 let context: Context | undefined
@@ -29,7 +29,7 @@ afterEach(async () => {
 })
 
 async function loadYaml(lines: readonly string[]): Promise<Context> {
-  root = await mkdtemp(join(tmpdir(), 'ah-session-turn-outline-loader-'))
+  root = await mkdtemp(join(tmpdir(), 'squid-session-turn-outline-loader-'))
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [...lines, ''].join('\n'))
 
@@ -38,9 +38,9 @@ async function loadYaml(lines: readonly string[]): Promise<Context> {
   await context.plugin(Loader)
   context.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@anotherharness/ah-session', SessionStore],
-    ['@anotherharness/ah-session-projection', SessionProjectionRegistry],
-    ['@anotherharness/ah-session-turn-outline', SessionTurnOutlinePlugin],
+    ['@squidharness/squid-session', SessionStore],
+    ['@squidharness/squid-session-projection', SessionProjectionRegistry],
+    ['@squidharness/squid-session-turn-outline', SessionTurnOutlinePlugin],
   ])
   context.loader.internal = {
     version: 'v2',
@@ -60,9 +60,9 @@ async function loadYaml(lines: readonly string[]): Promise<Context> {
 describe('real Loader composition', () => {
   it('loads the shipped session-turn-outline YAML shape and serves the outline', async () => {
     const loaded = await loadYaml([
-      "- name: '@anotherharness/ah-session'",
-      "- name: '@anotherharness/ah-session-projection'",
-      "- name: '@anotherharness/ah-session-turn-outline'",
+      "- name: '@squidharness/squid-session'",
+      "- name: '@squidharness/squid-session-projection'",
+      "- name: '@squidharness/squid-session-turn-outline'",
     ])
 
     const unloaded = [...loaded.loader.entries()]

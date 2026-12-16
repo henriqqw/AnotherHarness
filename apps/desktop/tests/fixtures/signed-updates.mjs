@@ -9,7 +9,7 @@ import { DesktopUpdateHttpExecutor } from '../../lib/types/update-http-executor.
 import { resolveWindowsUpdatePublisher } from '../../scripts/windows-sign.mjs'
 import { artifactDigest, createArtifactUpdateServer } from './artifact-update-server.mjs'
 
-const root = process.env.AH_SIGNED_UPDATE_TEST_ROOT
+const root = process.env.SQUID_SIGNED_UPDATE_TEST_ROOT
 assert.ok(root, 'Launcher must supply a private test root')
 app.setPath('userData', join(root, 'runtime', 'electron'))
 const { NsisUpdater } = updaterModule
@@ -17,14 +17,14 @@ const report = { cases: [], installerExecuted: false, passed: false }
 
 async function main() {
   await app.whenReady()
-  const publisher = resolveWindowsUpdatePublisher(process.env.AH_SIGNED_UPDATE_CERTIFICATE)
+  const publisher = resolveWindowsUpdatePublisher(process.env.SQUID_SIGNED_UPDATE_CERTIFICATE)
   const server = await createArtifactUpdateServer({
-    signed: process.env.AH_SIGNED_UPDATE_SIGNED,
-    unsigned: process.env.AH_SIGNED_UPDATE_UNSIGNED,
-    ...(process.env.AH_SIGNED_UPDATE_OLD ? {
-      old: process.env.AH_SIGNED_UPDATE_OLD,
-      oldBlockmap: `${process.env.AH_SIGNED_UPDATE_OLD}.blockmap`,
-      signedBlockmap: `${process.env.AH_SIGNED_UPDATE_SIGNED}.blockmap`,
+    signed: process.env.SQUID_SIGNED_UPDATE_SIGNED,
+    unsigned: process.env.SQUID_SIGNED_UPDATE_UNSIGNED,
+    ...(process.env.SQUID_SIGNED_UPDATE_OLD ? {
+      old: process.env.SQUID_SIGNED_UPDATE_OLD,
+      oldBlockmap: `${process.env.SQUID_SIGNED_UPDATE_OLD}.blockmap`,
+      signedBlockmap: `${process.env.SQUID_SIGNED_UPDATE_SIGNED}.blockmap`,
     } : {}),
   })
   report.inputs = server.artifacts

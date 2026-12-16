@@ -1,11 +1,11 @@
 /** Session-scoped Sidebar tab backed by the existing Chat and Session-log models. */
 
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-sidebar-right/client'
-import type {} from '@anotherharness/ah-client-ui-session/client'
-import type { SessionBinding } from '@anotherharness/ah-api-session-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-sidebar-right/client'
+import type {} from '@squidharness/squid-client-ui-session/client'
+import type { SessionBinding } from '@squidharness/squid-api-session-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { ChatNodeModel } from './chat-node/model.ts'
 import { SessionLogModel } from './session-log/model.ts'
 import { sessionLogChatTarget } from './session-log/chat-target.ts'
@@ -24,7 +24,7 @@ export function registerInspectorTab(ctx: Context): void {
   let disposed = false
   ctx.effect(() => () => { disposed = true; activePicker?.dispose() }, 'session-inspector: chat picker')
   const t = ctx.locale.bind(NS)
-  const id = '@anotherharness/ah-experimental-session-inspector'
+  const id = '@squidharness/squid-experimental-session-inspector'
   ctx.effect(() => ctx.sidebarRightTabs.register({
     id, kind: 'session-inspector-log', title: () => t('tab.title'),
     guide: [{ id: 'open', order: 60, title: () => t('tab.title'), description: () => t('tab.description') }],

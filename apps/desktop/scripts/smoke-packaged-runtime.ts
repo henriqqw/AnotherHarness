@@ -13,10 +13,10 @@ const target = resolveDesktopBuildTarget()
 const windows = target === 'win-x64'
 const artifacts = values.unsigned ? paths.unsignedArtifacts : paths.artifacts
 const application = windows ? join(artifacts, 'win-unpacked')
-  : join(artifacts, target === 'mac-arm64' ? 'mac-arm64' : 'mac', 'AnotherHarness.app', 'Contents')
+  : join(artifacts, target === 'mac-arm64' ? 'mac-arm64' : 'mac', 'SQUID.app', 'Contents')
 const resources = join(application, windows ? 'resources' : 'Resources')
-const executable = windows ? join(application, 'AnotherHarness.exe') : join(application, 'MacOS', 'AnotherHarness')
-const descriptor = await verifyDesktopRuntime(paths.ah, readDesktopRuntime(paths.ah).release.version,
+const executable = windows ? join(application, 'SQUID.exe') : join(application, 'MacOS', 'SQUID')
+const descriptor = await verifyDesktopRuntime(paths.squid, readDesktopRuntime(paths.squid).release.version,
   resolveDesktopPackageTarget(target))
 if (windows && !values.unsigned) await verifyWindowsCode(application)
-await smokePreparedRuntime(join(resources, 'app.asar', 'ah'), executable, join(resources, 'runtime'), descriptor)
+await smokePreparedRuntime(join(resources, 'app.asar', 'squid'), executable, join(resources, 'runtime'), descriptor)

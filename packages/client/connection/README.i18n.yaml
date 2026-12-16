@@ -5,33 +5,33 @@
 /:
   en: 13b131457d03a224
   zh: 6dedd0706d5ffc0a
-/anotherharness-ah-client-connection:
-  en: 64bf19e046a6afef
-  zh: 2bdfbec005f3a835
-/anotherharness-ah-client-connection/summary:
+/squidharness-squid-client-connection:
+  en: 0d64e2a1158015d0
+  zh: 937cb1ed51019853
+/squidharness-squid-client-connection/summary:
   en: a83b5e9fd1968062
   zh: ac68628e185a4bff
-/anotherharness-ah-client-connection/table-of-contents:
+/squidharness-squid-client-connection/table-of-contents:
   en: 18792bf2fb4f8030
   zh: 84c63acc7e0099ae
-/anotherharness-ah-client-connection/use-this-package:
-  en: 608b3c35c8ca3ef4
-  zh: 570421f2478ae574
-/anotherharness-ah-client-connection/browser-authentication-and-request-trust:
-  en: 407566fcd868b5b2
-  zh: 9000043b309a2b88
-/anotherharness-ah-client-connection/connection-generation:
-  en: 015b09b49489b8d7
-  zh: 6039d17920f6521f
-/anotherharness-ah-client-connection/model-experience:
+/squidharness-squid-client-connection/use-this-package:
+  en: 987e1ffe71110fbb
+  zh: 7a9be23565ad0fab
+/squidharness-squid-client-connection/browser-authentication-and-request-trust:
+  en: 9ca32a9cc6d028e3
+  zh: c65ca1cfdd794e7b
+/squidharness-squid-client-connection/connection-generation:
+  en: 029808f165722151
+  zh: 9334d95d30275331
+/squidharness-squid-client-connection/model-experience:
   en: 88bbc33fe9ae9df8
   zh: bfbab6d51b4abd40
-/anotherharness-ah-client-connection/model-experience/kv-cache-effect:
+/squidharness-squid-client-connection/model-experience/kv-cache-effect:
   en: ca75c51c89c2c9b0
   zh: de54f3467ef3b9be
-/anotherharness-ah-client-connection/known-limitations-and-deferred-work:
-  en: f07abaa4baf75119
-  zh: ad87e445e9a095f5
-/anotherharness-ah-client-connection/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-client-connection/known-limitations-and-deferred-work:
+  en: fa3b492651a32eb6
+  zh: c72c90d3cde73243
+/squidharness-squid-client-connection/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: e88aeb617ffb74ea

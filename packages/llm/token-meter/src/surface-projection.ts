@@ -12,13 +12,13 @@
  * armed claim folds with zero delta because bounded state cannot reconstruct
  * the replaced range; this preserves replay at the cost of possible drift.
  *
- * @module @anotherharness/ah-token-meter/surface-projection
+ * @module @squidharness/squid-token-meter/surface-projection
  */
 
-import { deriveEventMessage, isSurfaceEvent, SessionSeq } from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import { deriveEventMessage, isSurfaceEvent, SessionSeq } from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
 // Type-only: the `compaction/*` SessionEventMap merges (shadow-price events).
-import type {} from '@anotherharness/ah-compaction'
+import type {} from '@squidharness/squid-compaction'
 import { estimateMessage } from './estimate.ts'
 
 /**

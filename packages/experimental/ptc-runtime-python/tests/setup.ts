@@ -1,9 +1,9 @@
-import { Context } from '@anotherharness/cordis'
-import Sandbox from '@anotherharness/ah-sandbox-local'
-import SandboxPolicy from '@anotherharness/ah-sandbox-policy'
-import SessionProjections from '@anotherharness/ah-session-projection'
+import { Context } from '@squidharness/cordis'
+import Sandbox from '@squidharness/squid-sandbox-local'
+import SandboxPolicy from '@squidharness/squid-sandbox-policy'
+import SessionProjections from '@squidharness/squid-session-projection'
 import { onTestFinished } from 'vitest'
-import type { SandboxMode } from '@anotherharness/ah-sandbox'
+import type { SandboxMode } from '@squidharness/squid-sandbox'
 
 /** Mount the Python runtime's policy and confinement providers with owned teardown. */
 export async function createRuntimeContext(policy: { mode?: SandboxMode; workspaceRoot?: string } = {}): Promise<Context> {

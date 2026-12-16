@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import type { CodeFileType, FileType } from '@anotherharness/ah-client-ui-primitives'
+import type { CodeFileType, FileType } from '@squidharness/squid-client-ui-primitives'
 
 const css = readFileSync(fileURLToPath(new URL('../src/FileTypeIcon.module.css', import.meta.url)), 'utf8')
 
@@ -13,12 +13,12 @@ const TYPE_COLORS: Readonly<Record<TraditionalFileType, string>> = {
   excel: 'var(--dsw-static-green-500)',
   folder: 'var(--dsw-static-amber-400)',
   html: 'var(--dsw-static-azure-500)',
-  image: 'var(--ah-file-type-violet)',
+  image: 'var(--squid-file-type-violet)',
   markdown: 'var(--dsw-static-azure-500)',
   other: 'var(--dsw-static-neutral-bluish-300)',
   pdf: 'var(--dsw-static-red-600)',
   ppt: 'var(--dsw-static-amber-500)',
-  video: 'var(--ah-file-type-violet)',
+  video: 'var(--squid-file-type-violet)',
   word: 'var(--dsw-static-azure-450)',
 }
 
@@ -27,12 +27,12 @@ describe('FileTypeIcon.module.css', () => {
     '%s has its own default color',
     (type, color) => {
       const rule = css.match(new RegExp(`\\.${type}\\s*\\{([^}]*)\\}`))?.[1]
-      expect(rule).toContain(`--ah-file-type-default-color: ${color}`)
+      expect(rule).toContain(`--squid-file-type-default-color: ${color}`)
     },
   )
 
   it('keeps one caller override and the supplied violet in named variables', () => {
-    expect(css).toContain('color: var(--ah-file-type-icon-color, var(--ah-file-type-default-color))')
-    expect(css).toContain('--ah-file-type-violet: rgb(139, 118, 246)')
+    expect(css).toContain('color: var(--squid-file-type-icon-color, var(--squid-file-type-default-color))')
+    expect(css).toContain('--squid-file-type-violet: rgb(139, 118, 246)')
   })
 })

@@ -4,9 +4,9 @@
  * entry; this package only contributes the single occupant, so no SlotMap
  * merge lives here.
  */
-import type { RemoteResult } from '@anotherharness/ah-typert-protocol'
-import type { ModelSelection } from '@anotherharness/ah-api-remotes/client'
-import type { SnapshotStore } from '@anotherharness/ah-client-store'
+import type { RemoteResult } from '@squidharness/squid-typert-protocol'
+import type { ModelSelection } from '@squidharness/squid-api-remotes/client'
+import type { SnapshotStore } from '@squidharness/squid-client-store'
 import type { ModelDirectoryState } from './directory.ts'
 
 /** Injected business face of the composer model seat. */

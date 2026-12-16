@@ -4,13 +4,13 @@
  * is bounded by the probe timeout and degrades to fewer places on failure;
  * nothing touches the network, a network drive, a mounted volume, or a WSL
  * distribution's file system.
- * @module @anotherharness/ah-host-directory-picker-browse/places
+ * @module @squidharness/squid-host-directory-picker-browse/places
  */
 
 import { basename, posix } from 'node:path'
 import type {
   DirectoryHostKind, DirectoryPlace, DirectoryPlaceKind, DirectoryPlaces,
-} from '@anotherharness/ah-host-directory-picker'
+} from '@squidharness/squid-host-directory-picker'
 import type { WslDriveMount } from './wsl.ts'
 import {
   isDockerUtilityDistribution, parseAutomountRoot, parseDrvfsMounts, parseWslDefault, parseWslNames,

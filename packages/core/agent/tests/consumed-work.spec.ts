@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import { Session, SessionId } from '@anotherharness/ah-session'
-import type { TurnEndReason } from '@anotherharness/ah-session'
-import { foldConsumedWork } from '@anotherharness/ah-agent'
+import { createUserMessage } from '@squidharness/squid-llm'
+import { Session, SessionId } from '@squidharness/squid-session'
+import type { TurnEndReason } from '@squidharness/squid-session'
+import { foldConsumedWork } from '@squidharness/squid-agent'
 
 /** One pending message, as the inbox records it. */
 function message(text: string) {

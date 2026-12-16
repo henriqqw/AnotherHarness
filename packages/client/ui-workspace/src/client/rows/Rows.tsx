@@ -13,16 +13,16 @@
 import { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import clsx from 'clsx'
-import type { PropsRenderSlots } from '@anotherharness/ah-client-ui-slots'
+import type { PropsRenderSlots } from '@squidharness/squid-client-ui-slots'
 import {
   HoverCard, IconArchiveOutlineRegular, IconEditOutlineRegular,
   IconEllipsisOutlineRegular,
   IconNewChatOutlineRegular, IconPinFillRegular, IconTrashOutlineRegular,
   IconTriangleRightFillRegular, IconUnarchiveOutlineRegular, Menu, relativeTime, StateDot, Tooltip,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { ShortcutCatalogEntry } from '@anotherharness/ah-client-shortcuts/client'
-import type { StateDotState } from '@anotherharness/ah-client-ui-primitives'
-import { abbreviateHomePath } from '@anotherharness/ah-util-workspace-path'
+} from '@squidharness/squid-client-ui-primitives'
+import type { ShortcutCatalogEntry } from '@squidharness/squid-client-shortcuts/client'
+import type { StateDotState } from '@squidharness/squid-client-ui-primitives'
+import { abbreviateHomePath } from '@squidharness/squid-util-workspace-path'
 import type { MenuOpenState, WorkspaceBrowserProps } from '../contract/slots.ts'
 import type { GroupNode, SearchResultNode, SessionNode } from '../tree.ts'
 import css from './Rows.module.css'

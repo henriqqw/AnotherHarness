@@ -6,10 +6,10 @@
  * keeps is reported to the sink on every read, because that reference
  * outlives any chunk. Pure utility — no cordis, no timers retained past
  * settlement.
- * @module @anotherharness/ah-jobs-local/pump
+ * @module @squidharness/squid-jobs-local/pump
  */
 
-import type { JobAppendOptions, JobOutputSource } from '@anotherharness/ah-jobs'
+import type { JobAppendOptions, JobOutputSource } from '@squidharness/squid-jobs'
 
 /** One pump run; `done` resolves after the final post-settlement drain. */
 export interface PumpHandle {

@@ -4,8 +4,8 @@
  * reviews in one session keep their own choices; the bucket ends with the
  * tab record's signal.
  */
-import { defineStore, type EngineStoreHandle } from '@anotherharness/ah-client-store'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
+import { defineStore, type EngineStoreHandle } from '@squidharness/squid-client-store'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
 
 /** One review tab's choices. */
 export interface ReviewTabState {

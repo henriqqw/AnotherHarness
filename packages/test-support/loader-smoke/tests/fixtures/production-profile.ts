@@ -5,9 +5,9 @@ import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { homedir } from 'node:os'
-import type { Context } from '@anotherharness/cordis'
-import type { EntryOptions } from '@anotherharness/cordis-plugin-loader'
-import type { PatchOptions } from '@anotherharness/cordis-plugin-include'
+import type { Context } from '@squidharness/cordis'
+import type { EntryOptions } from '@squidharness/cordis-plugin-loader'
+import type { PatchOptions } from '@squidharness/cordis-plugin-include'
 import {
   boot,
   createRuntimeResolution,
@@ -16,7 +16,7 @@ import {
   PluginPackages,
   type ProfileContext,
   type ProfileLayer,
-} from '@anotherharness/ah-app-boot'
+} from '@squidharness/squid-app-boot'
 
 const installAnchor = fileURLToPath(new URL('../../../../../apps/cli/package.json', import.meta.url))
 
@@ -103,9 +103,9 @@ export async function bootProductionProfile(options: ProductionProfileOptions): 
       // The launcher's own profile facts, so profile-backed services activate as in production.
       const profileContext: ProfileContext = {
         name: options.profile, dir: profile.dir, patchPath: profile.patchPath, installAnchor,
-        cwd: process.cwd(), home: process.env['AH_HOME'] ?? join(homedir(), '.ah'),
+        cwd: process.cwd(), home: process.env['SQUID_HOME'] ?? join(homedir(), '.squid'),
         startedBundles: profile.layers.map(layer => layer.packageName),
-        overlays: overlays.flat(), telemetryDisabledEnv: process.env['AH_TELEMETRY_DISABLED'],
+        overlays: overlays.flat(), telemetryDisabledEnv: process.env['SQUID_TELEMETRY_DISABLED'],
       }
       ctx.provide('profileContext', profileContext)
       await ctx.plugin(PluginPackages, { resolution })

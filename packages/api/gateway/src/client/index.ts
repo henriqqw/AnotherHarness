@@ -4,13 +4,13 @@
  * participates in method lookup, invocation, or type exposure.
  */
 
-import { Service } from '@anotherharness/cordis'
-import { RemoteError, isRemoteUplinkItem, remoteErrorOf } from '@anotherharness/ah-typert-protocol'
+import { Service } from '@squidharness/cordis'
+import { RemoteError, isRemoteUplinkItem, remoteErrorOf } from '@squidharness/squid-typert-protocol'
 export type { TypertGatewayFaultDetails } from '../remote-error-codes.ts'
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type {
   ConnectionHandle,
-} from '@anotherharness/ah-client-connection/client'
+} from '@squidharness/squid-client-connection/client'
 import type {
   InvocationDescriptor,
   TypertClientEventListener,
@@ -22,7 +22,7 @@ import type {
   TypertDisposer,
   TypertRemoteContribution,
   TypertRemoteEvent,
-} from '@anotherharness/ah-typert-protocol'
+} from '@squidharness/squid-typert-protocol'
 import {
   ClientUplinkQueue,
   RemoteStreamCarrierError,
@@ -123,7 +123,7 @@ export interface RemoteHostFacts {
   readonly isLoopback: boolean
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Generated Remote namespaces selected by the Client assembly. */
     remote: ClientRemote
@@ -859,7 +859,7 @@ function rebuiltFailure(error: { code: string; message: string; details: object 
 }
 
 type MarkedConnectionStreamFailure = Error & {
-  readonly ahRemoteStreamFailure?:
+  readonly squidRemoteStreamFailure?:
     | { readonly kind: 'remote'; readonly code: string; readonly details: object }
     | { readonly kind: 'carrier' }
 }
@@ -870,7 +870,7 @@ async function *normalizeConnectionStream(source: AsyncIterable<unknown>): Async
     yield * source
   } catch (error) {
     if (!(error instanceof Error)) throw error
-    const marker = (error as MarkedConnectionStreamFailure).ahRemoteStreamFailure
+    const marker = (error as MarkedConnectionStreamFailure).squidRemoteStreamFailure
     if (marker?.kind === 'remote') {
       throw new RemoteError(marker.code as never, error.message, marker.details as never)
     }

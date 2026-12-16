@@ -3,14 +3,14 @@
  * preparation, input/token/time bounds, cancellation, exact auxiliary request
  * logging, and stream assembly. Title wording, length targets, reasoning
  * selection, and output interpretation belong to each provider.
- * @module @anotherharness/ah-session-title-llm
+ * @module @squidharness/squid-session-title-llm
  */
 
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { createUserMessage, BlockAssembler } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-declare module '@anotherharness/ah-llm' {
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { createUserMessage, BlockAssembler } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'ah-session-title-llm': { kind: 'ah-session-title-llm' } & ContextFormed
   }
@@ -23,15 +23,15 @@ import type {
   LlmResolvedModelInfo,
   Message,
   ReasoningEffortId,
-} from '@anotherharness/ah-llm'
-import { deadline, MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
-import { assertNever, deepFreeze } from '@anotherharness/ah-util-values'
-import type { SessionSeq } from '@anotherharness/ah-session'
-import { SessionTitleProviderId } from '@anotherharness/ah-session-title'
+} from '@squidharness/squid-llm'
+import { deadline, MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
+import { assertNever, deepFreeze } from '@squidharness/squid-util-values'
+import type { SessionSeq } from '@squidharness/squid-session'
+import { SessionTitleProviderId } from '@squidharness/squid-session-title'
 import type {
   SessionTitleModelIdentity,
   SessionTitleProviderRequest,
-} from '@anotherharness/ah-session-title'
+} from '@squidharness/squid-session-title'
 
 /** Exact model-visible request recorded before one auxiliary title dispatch. */
 export interface SessionTitleLlmRequestEventData {
@@ -51,7 +51,7 @@ export interface SessionTitleLlmRequestEventData {
   readonly reasoningEffort?: ReasoningEffortId
 }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /** Log-only pre-dispatch record of one session-title model request. */
     'session/title-llm-request': SessionTitleLlmRequestEventData

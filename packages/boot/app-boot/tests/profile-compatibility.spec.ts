@@ -3,16 +3,16 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync }
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, onTestFinished } from 'vitest'
-import { getAhRuntimeVersion } from '../src/index.ts'
+import { getSquidRuntimeVersion } from '../src/index.ts'
 import {
   PROFILE_COMPATIBILITY_FILENAME, isExactPluginVersion,
   readProfileCompatibility, readProfileVersionExemptions, setProfileVersionExemption, validatePluginVersionExemption,
 } from '../src/profile-compatibility.ts'
 
-const runtime = getAhRuntimeVersion()
+const runtime = getSquidRuntimeVersion()
 
 function profileFixture(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'ah-compatibility-'))
+  const dir = mkdtempSync(join(tmpdir(), 'squid-compatibility-'))
   onTestFinished(() => { rmSync(dir, { recursive: true, force: true }) })
   return dir
 }
@@ -90,7 +90,7 @@ it.each([
 it('requires explicit risk acknowledgement and the running runtime for a grant', async () => {
   const dir = profileFixture()
   await expect(setProfileVersionExemption(dir, 'plugin@1.0.0', runtime, true, false)).rejects.toThrow('crashes or data loss')
-  await expect(setProfileVersionExemption(dir, 'plugin@1.0.0', '9.9.9', true, true)).rejects.toThrow(`runs AH ${runtime}`)
+  await expect(setProfileVersionExemption(dir, 'plugin@1.0.0', '9.9.9', true, true)).rejects.toThrow(`runs SQUID ${runtime}`)
   expect(readProfileVersionExemptions(dir)).toEqual({})
 })
 

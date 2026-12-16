@@ -11,17 +11,17 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react'
 import clsx from 'clsx'
-import type { RemoteFailure } from '@anotherharness/ah-api-remotes/client'
+import type { RemoteFailure } from '@squidharness/squid-api-remotes/client'
 import type {
   PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore, TranslateNS,
-} from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-slots'
 import {
   FileTypeIcon, IconFolderCloseRegular, IconFolderOpenRegular, IconRefreshOutlineRegular, Tooltip, classifyFileType,
   IconPauseOutlineRegular, IconPlayOutlineRegular, PathLabel, IconEditOutlineRegular, IconBranchOutlineRegular,
-} from '@anotherharness/ah-client-ui-primitives'
-import { fileAddressFor } from '@anotherharness/ah-util-workspace-path'
-import type { WorkspaceDirectoryEntry, WorkspaceGitFileState } from '@anotherharness/ah-api-workspace-files/types'
-import type { SessionId } from '@anotherharness/ah-session/types'
+} from '@squidharness/squid-client-ui-primitives'
+import { fileAddressFor } from '@squidharness/squid-util-workspace-path'
+import type { WorkspaceDirectoryEntry, WorkspaceGitFileState } from '@squidharness/squid-api-workspace-files/types'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { childPath } from './face.ts'
 import type { FilesInjected } from './face.ts'
 import { parentOf as parentOfPath } from './operations.ts'

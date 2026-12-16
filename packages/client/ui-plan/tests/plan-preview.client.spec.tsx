@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi, type Mock } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { ConversationNodeAssembler, type TurnLocation } from '@anotherharness/ah-client-ui-conversation/client'
-import type { SessionLiveEventEntry } from '@anotherharness/ah-api-session-controller/client'
-import type { ChatNode, ChatSnapshot } from '@anotherharness/ah-client-ui-chat/client'
+import { ConversationNodeAssembler, type TurnLocation } from '@squidharness/squid-client-ui-conversation/client'
+import type { SessionLiveEventEntry } from '@squidharness/squid-api-session-controller/client'
+import type { ChatNode, ChatSnapshot } from '@squidharness/squid-client-ui-chat/client'
 import { keyedObservableHook } from '../../ui-renderer/src/client/bindings.tsx'
 import { ChatSnapshotBuilder, chatViewDefinition } from '../../ui-chat/src/client/conversation-nodes/chat-snapshot-builder.ts'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { en as commonEn } from '@anotherharness/ah-client-locale/src/locales/en.ts'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { en as commonEn } from '@squidharness/squid-client-locale/src/locales/en.ts'
 import { en, zh } from '../src/client/locales.ts'
 import { PlanCards, PlanReviewOpen } from '../src/client/PlanCard.tsx'
 import { PlanPreview, PlanTitle } from '../src/client/PlanPreview.tsx'
@@ -67,8 +67,8 @@ describe('submitted plan identity', () => {
       const child = { session: { kind: 'subagent' as const, parentSessionId: target.session.sessionId, childSessionId: 'child / 中文' as SessionId, mode }, callId: plan.callId }
       expect(parsePlanAddress(planAddress(child))).toEqual(child)
     }
-    for (const address of ['file:///plan.md', 'ah-resource://plan/s/c/extra', 'ah-resource://plan/s/%XX', 'ah-resource://plan/s/c?text=x',
-      'ah-resource://plan//c', 'ah-resource://plan/subagent/p/c/invalid/call', 'ah-resource://plan/subagent/p/c/one-shot']) {
+    for (const address of ['file:///plan.md', 'squid-resource://plan/s/c/extra', 'squid-resource://plan/s/%XX', 'squid-resource://plan/s/c?text=x',
+      'squid-resource://plan//c', 'squid-resource://plan/subagent/p/c/invalid/call', 'squid-resource://plan/subagent/p/c/one-shot']) {
       expect(parsePlanAddress(address)).toBeUndefined()
     }
   })

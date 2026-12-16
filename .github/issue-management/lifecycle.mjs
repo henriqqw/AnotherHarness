@@ -19,7 +19,7 @@ import {
   validateIssue,
 } from './rules.mjs'
 
-const AUDIT_MARKER = '<!-- ah-issue-policy -->'
+const AUDIT_MARKER = '<!-- squid-issue-policy -->'
 
 /**
  * Initialize every referenced Issue from a newly opened PR.

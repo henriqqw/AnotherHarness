@@ -7,20 +7,20 @@
  * stack — this suite is the fixture the migrated feature specs rely on.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { stubConfigForm } from '../src/config-form.ts'
 import { act, cleanup } from '@testing-library/react'
 import { useSyncExternalStore } from 'react'
-import { createSnapshotStore, defineStore } from '@anotherharness/ah-client-store'
-import { createScope, type SessionReference } from '@anotherharness/ah-api-session-controller/client'
-import type { WorkspaceId } from '@anotherharness/ah-api-workspace-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { createSnapshotStore, defineStore } from '@squidharness/squid-client-store'
+import { createScope, type SessionReference } from '@squidharness/squid-api-session-controller/client'
+import type { WorkspaceId } from '@squidharness/squid-api-workspace-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type {
   PropsRenderSlots, SessionStandardProps, SlotRendererHost,
-} from '@anotherharness/ah-client-ui-slots'
-import { SlotTestRuntime } from '@anotherharness/ah-client-test-runtime'
+} from '@squidharness/squid-client-ui-slots'
+import { SlotTestRuntime } from '@squidharness/squid-client-test-runtime'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface SlotMap {
     'trt.panel': { kind: 'single'; scope: 'root'; owner: { label?: string } }
     'trt.chat': { kind: 'single'; scope: 'session' }

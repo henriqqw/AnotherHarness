@@ -1,9 +1,9 @@
 /** Host registration for the browser locale preference. */
-import type {} from '@anotherharness/ah-settings'
+import type {} from '@squidharness/squid-settings'
 
-import type { Volatile, Context } from '@anotherharness/cordis'
+import type { Volatile, Context } from '@squidharness/cordis'
 
-import z from '@anotherharness/schemastery'
+import z from '@squidharness/schemastery'
 import { LOCALE_PREFERENCE_FIELD } from './locale-settings.ts'
 
 import { LocaleSettingsFields } from './locale-settings.ts'

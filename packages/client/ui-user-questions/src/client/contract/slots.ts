@@ -1,21 +1,21 @@
 /** Question composer props and one pending Remote waterfall response. */
-import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore } from '@anotherharness/ah-client-ui-slots'
+import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore } from '@squidharness/squid-client-ui-slots'
 // The client module declares the conversation.composer SlotMap entry required by PropsRuntime.
-import type { ToolCallId } from '@anotherharness/ah-llm/brand'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { ToolCallId } from '@squidharness/squid-llm/brand'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type {
   AskUserQuestionAnswer, AskUserQuestionAnswerItem, AskUserQuestionItem, UserQuestionState,
-} from '@anotherharness/ah-user-questions/types'
+} from '@squidharness/squid-user-questions/types'
 import type { createQuestionDraftStore } from '../draft-store.ts'
 
-declare module '@anotherharness/ah-client-ui-session/client' {
+declare module '@squidharness/squid-client-ui-session/client' {
   interface SessionPendingInteractionMap {
     /** Pending question or plan-review request. */
     question: PendingQuestion
   }
 }
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface SlotMap {
     /** Actions for the exact plan under review; approval remains with the question composer. */
     'conversation.plan-review.actions': { kind: 'list'; scope: 'session'; owner: { review: PlanReview; requestKey: PendingQuestion['key'] } }

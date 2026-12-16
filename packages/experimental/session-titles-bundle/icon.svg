@@ -1,9 +1,9 @@
 <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <path d="M18 7C24.6 7 29.5 11.4 29.5 17.2C29.5 23 24.6 27.4 18 27.4C16.4 27.4 14.9 27.1 13.5 26.6L8 29L9.4 24.2C7.6 22.4 6.5 20 6.5 17.2C6.5 11.4 11.4 7 18 7Z" fill="url(#ah-session-titles-gradient)" />
+  <path d="M18 7C24.6 7 29.5 11.4 29.5 17.2C29.5 23 24.6 27.4 18 27.4C16.4 27.4 14.9 27.1 13.5 26.6L8 29L9.4 24.2C7.6 22.4 6.5 20 6.5 17.2C6.5 11.4 11.4 7 18 7Z" fill="url(#squid-session-titles-gradient)" />
   <path d="M18 12.8V21.6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
   <path d="M13.6 17.2H22.4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
   <defs>
-    <linearGradient id="ah-session-titles-gradient" x1="7" y1="7" x2="29" y2="29" gradientUnits="userSpaceOnUse">
+    <linearGradient id="squid-session-titles-gradient" x1="7" y1="7" x2="29" y2="29" gradientUnits="userSpaceOnUse">
       <stop stop-color="#67C7FE" />
       <stop offset="1" stop-color="#3F77D8" />
     </linearGradient>

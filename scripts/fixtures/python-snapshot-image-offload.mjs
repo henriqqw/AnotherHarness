@@ -7,7 +7,7 @@ export const name = 'python-snapshot-image-offload'
 export const inject = ['attachments', 'agents', 'llm']
 
 /**
- * @param {import('@anotherharness/cordis').Context} ctx - Scenario-local host context.
+ * @param {import('@squidharness/cordis').Context} ctx - Scenario-local host context.
  * @param {{ parentSessionId: string }} config - The one session receiving the authored failure.
  */
 export function apply(ctx, config) {

@@ -29,16 +29,16 @@
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import type { CSSProperties, ReactNode, RefObject } from 'react'
-import type { ShortcutCatalogEntry } from '@anotherharness/ah-client-shortcuts/client'
-import { IconPanelLeftOutlineRegular, Tooltip } from '@anotherharness/ah-client-ui-primitives'
+import type { ShortcutCatalogEntry } from '@squidharness/squid-client-shortcuts/client'
+import { IconPanelLeftOutlineRegular, Tooltip } from '@squidharness/squid-client-ui-primitives'
 import type {
   HostObservable, InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore,
-} from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-slots'
 import type {} from '../contract/slots.ts'
-import type { DockIntents, DockMode, FloatRect, TabId, TabRecord, TabRenderer } from '@anotherharness/ah-client-ui-dockkit'
-import { canSplit, dockPaneIds, DockLayout, findPaneContentTab } from '@anotherharness/ah-client-ui-dockkit'
-import type { HalvesFit, LayoutState, PaneId } from '@anotherharness/ah-client-ui-dockkit'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { DockIntents, DockMode, FloatRect, TabId, TabRecord, TabRenderer } from '@squidharness/squid-client-ui-dockkit'
+import { canSplit, dockPaneIds, DockLayout, findPaneContentTab } from '@squidharness/squid-client-ui-dockkit'
+import type { HalvesFit, LayoutState, PaneId } from '@squidharness/squid-client-ui-dockkit'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { GUIDE_KIND, pageAddress } from '../contract/seed.ts'
 import { dockLabels } from '../labels.ts'
 import type { SidebarRightOpenTabOptions } from '../service.ts'
@@ -308,7 +308,7 @@ function SidebarPanel(panel: PanelProps & { width: number; panelRef: RefObject<H
       ref={panelRef}
       className={css.panel}
       style={{ width: fullscreen ? '100vw' : width,
-        '--ah-sidebar-width': fullscreen ? '100vw' : `${width}px` } as CSSProperties}
+        '--squid-sidebar-width': fullscreen ? '100vw' : `${width}px` } as CSSProperties}
       data-sidebar-right-session={sessionId}
       data-sidebar-right-panel={fullscreen ? 'fullscreen' : 'push'}
       data-sidebar-right-open={expanded || undefined}

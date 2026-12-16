@@ -1,10 +1,10 @@
 import { externalTestParent } from '../../../subagent/subagent/tests/external-activation-helpers.ts'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
-import { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-agent-instructions'
-import { compactCheckpointSource, CompactionId } from '@anotherharness/ah-compaction'
+import { provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
+import { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-agent-instructions'
+import { compactCheckpointSource, CompactionId } from '@squidharness/squid-compaction'
 import LlmRuntime, {
   createMessage,
   createSystemMessage,
@@ -16,34 +16,34 @@ import LlmRuntime, {
   type GenerateOptions,
   type StreamChunk,
   type ToolSchema,
-} from '@anotherharness/ah-llm'
+} from '@squidharness/squid-llm'
 import PermissionPresetService, {
   AUTO_PRESET,
   type Config as PermissionConfig,
-} from '@anotherharness/ah-permission-presets'
+} from '@squidharness/squid-permission-presets'
 import SessionStore, {
   SessionId,
   SessionLogOffset,
   type Session,
-} from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+} from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 import SubagentRuntime, {
   NO_START_CAPABILITIES,
   SUBAGENT_DESCRIPTOR_VERSION,
   type SubagentStartRequest,
-} from '@anotherharness/ah-subagent'
-import type {} from '@anotherharness/ah-shell'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import * as ToolSubagent from '@anotherharness/ah-tool-subagent'
+} from '@squidharness/squid-subagent'
+import type {} from '@squidharness/squid-shell'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import * as ToolSubagent from '@squidharness/squid-tool-subagent'
 import ToolRuntime, {
   defineContentToolFixture,
   RUN_CODE_NAME,
   TOOL_ABORTED_BEFORE_DISPATCH,
   type PreToolDecision,
   type ToolExecutionToken,
-} from '@anotherharness/ah-tools'
-import ApprovalService, { setApprovalPolicy, type ApprovalOutcome } from '@anotherharness/ah-user-approval'
-import * as AutoReview from '@anotherharness/ah-experimental-auto-review'
+} from '@squidharness/squid-tools'
+import ApprovalService, { setApprovalPolicy, type ApprovalOutcome } from '@squidharness/squid-user-approval'
+import * as AutoReview from '@squidharness/squid-experimental-auto-review'
 
 const EXPECTED_REVIEW_POLICY = `REVIEW_POLICY
 You are the final authorization reviewer for exactly one pending tool call. Your decision replaces human approval for this call. If you allow it, the call executes immediately with full host access and no later confirmation.

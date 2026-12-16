@@ -1,12 +1,12 @@
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, onTestFinished } from 'vitest'
-import LlmRuntime, { createUserMessage, LlmAdapter, ReasoningEffortId, ToolCallId } from '@anotherharness/ah-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@anotherharness/ah-llm'
-import SessionStore, { Session, SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import { turnBoundaryProjectionDefinition } from '@anotherharness/ah-agent-loop'
-import SessionTitleService, { type SessionTitleProvider } from '@anotherharness/ah-session-title'
-import * as providerPlugin from '@anotherharness/ah-session-title-first-prompt-llm'
+import LlmRuntime, { createUserMessage, LlmAdapter, ReasoningEffortId, ToolCallId } from '@squidharness/squid-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@squidharness/squid-llm'
+import SessionStore, { Session, SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import { turnBoundaryProjectionDefinition } from '@squidharness/squid-agent-loop'
+import SessionTitleService, { type SessionTitleProvider } from '@squidharness/squid-session-title'
+import * as providerPlugin from '@squidharness/squid-session-title-first-prompt-llm'
 
 class RecordingAdapter extends LlmAdapter {
   readonly requests: GenerateOptions[] = []

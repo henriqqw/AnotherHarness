@@ -1,6 +1,6 @@
 /**
  * Shared no-shell `execFile` runner for host-native OS integrations.
- * @module @anotherharness/ah-native-command/runner
+ * @module @squidharness/squid-native-command/runner
  */
 
 import { execFile } from 'node:child_process'

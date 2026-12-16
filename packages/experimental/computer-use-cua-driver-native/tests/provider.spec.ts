@@ -1,12 +1,12 @@
 /** Native SDK lifecycle and catalog behavior without desktop access. */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import ComputerUseRegistry from '@anotherharness/ah-computer-use'
-import { ComputerUseProviderName } from '@anotherharness/ah-computer-use/brand'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import { ToolCallId } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import ComputerUseRegistry from '@squidharness/squid-computer-use'
+import { ComputerUseProviderName } from '@squidharness/squid-computer-use/brand'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import { ToolCallId } from '@squidharness/squid-llm'
 import * as NativeProvider from '../src/index.ts'
 import { catalog, fixture, resetFixture } from './fixtures/cua-driver.ts'
 

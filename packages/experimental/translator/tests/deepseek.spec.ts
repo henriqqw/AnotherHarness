@@ -1,9 +1,9 @@
 /** Paid selection, independent native requests, audit-before-I/O and cancellation. */
-import { Context, FiberState } from '@anotherharness/cordis'
-import { ReasoningEffortId, createUserMessage, createAssistantMessage, type PreparedLlmCall } from '@anotherharness/ah-llm'
-import { Config as OfficialConfig } from '@anotherharness/ah-llm-deepseek-api-key'
-import { pluginRecordOf, SessionId } from '@anotherharness/ah-session'
-import { TimeoutReason } from '@anotherharness/ah-timeout'
+import { Context, FiberState } from '@squidharness/cordis'
+import { ReasoningEffortId, createUserMessage, createAssistantMessage, type PreparedLlmCall } from '@squidharness/squid-llm'
+import { Config as OfficialConfig } from '@squidharness/squid-llm-deepseek-api-key'
+import { pluginRecordOf, SessionId } from '@squidharness/squid-session'
+import { TimeoutReason } from '@squidharness/squid-timeout'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import Translator from '../src/index.ts'
 import { paidFixture, replyEvents, sse } from './paid-fixture.ts'
@@ -86,13 +86,13 @@ describe('native Flash translation', () => {
       const history = session.deriveMessages()
       for await (const _chunk of b.ctx.llm.stream({ provider: 'deepseek-official', model: 'deepseek-flash',
         reasoningEffort: ReasoningEffortId('off'), messages: history, sessionId: session.id })) { /* Native main request control. */ }
-      expect(b.requests[0]!.body).toHaveProperty('ah_session_log')
+      expect(b.requests[0]!.body).toHaveProperty('squid_session_log')
       expect(b.requests[0]!.sessionHeader).toBe(true)
       const accepted = session.snapshotEvents().filter(event => event.type === 'session-log-deepseek/delivery-accepted')
       expect(accepted).toHaveLength(1)
       expect(await b.translate(provider)).toBe('翻译结果')
       const request = b.requests[1]!
-      expect(request.body).not.toHaveProperty('ah_session_log')
+      expect(request.body).not.toHaveProperty('squid_session_log')
       expect(request.sessionHeader).toBe(false)
       expect(request.body.messages).toEqual([{ role: 'user', content: [{ type: 'text', text: 'Original paragraph' }] }])
       expect(JSON.stringify(request.body)).not.toContain('Private main input and tool context')
@@ -114,7 +114,7 @@ describe('native Flash translation', () => {
   })
 
   it('excludes pi-ai ownership, non-native settings paths, unregistered routes and inactive native rows', async () => {
-    const b = await paidFixture(cleanups, { officialName: '@anotherharness/ah-llm-pi-ai' })
+    const b = await paidFixture(cleanups, { officialName: '@squidharness/squid-llm-pi-ai' })
     expect(await b.ctx.translator.availableProviders()).toEqual(['bing', 'google', 'deepseek-account'])
     await expect(b.translate('deepseek-official')).rejects.toMatchObject({ code: 'TRANSLATION_UNAVAILABLE' })
     expect(b.requests).toEqual([])

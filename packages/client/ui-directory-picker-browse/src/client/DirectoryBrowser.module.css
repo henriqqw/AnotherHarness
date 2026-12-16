@@ -9,8 +9,8 @@
   container-type: inline-size;
   /* The card is an l2 surface and its panes scroll on it: rebind the
    * scrollbar indirection to the elevation pair here (ui-theme scrollbar.css). */
-  --ah-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
-  --ah-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
+  --squid-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
+  --squid-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
 }
 
 /* Card-scope wrapper hosting the dialog-wide key bindings; display:contents

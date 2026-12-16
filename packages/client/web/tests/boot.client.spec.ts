@@ -1,27 +1,27 @@
 // @vitest-environment jsdom
-import type { Context } from '@anotherharness/cordis'
-import * as modulesClient from '@anotherharness/ah-client-modules/client'
+import type { Context } from '@squidharness/cordis'
+import * as modulesClient from '@squidharness/squid-client-modules/client'
 import type {
-  ClientBundleRegistration, ClientModuleCreateOptions, ClientModuleLoaderTarget, AhWindow,
+  ClientBundleRegistration, ClientModuleCreateOptions, ClientModuleLoaderTarget, SquidWindow,
   WebBootEntry,
-} from '@anotherharness/ah-client-modules/client'
+} from '@squidharness/squid-client-modules/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AppWebEntry } from '../src/boot.ts'
 
-const MODULES_ID = '@anotherharness/ah-client-modules'
+const MODULES_ID = '@squidharness/squid-client-modules'
 const PROVIDER_CLIENT_ID = 'provider/client'
 const RUNTIME_CLIENT_ID = 'runtime/client'
-const win = globalThis as AhWindow
+const win = globalThis as SquidWindow
 const transportGlobal = globalThis as {
-  __AH_TRANSPORT__?: { loadBundle(url: string): Promise<void> }
+  __SQUID_TRANSPORT__?: { loadBundle(url: string): Promise<void> }
 }
 const moduleFace = modulesClient as Record<string, unknown>
 
 afterEach(() => {
   vi.restoreAllMocks()
-  delete win.__AH_BOOT__
+  delete win.__SQUID_BOOT__
   delete win.__ModuleLoader__
-  delete transportGlobal.__AH_TRANSPORT__
+  delete transportGlobal.__SQUID_TRANSPORT__
   document.body.innerHTML = ''
 })
 
@@ -66,7 +66,7 @@ describe('bootstrap failure rendering', () => {
     expect(failure).toHaveBeenCalledWith(new Error('web boot: window.__ModuleLoader__ bootstrap facade is missing'))
     expect(container.textContent).toContain('Loading plugins')
     expect(container.textContent).not.toContain('Failed to load plugins')
-    expect(container.querySelector('[data-ah-boot-spinner]')).not.toBeNull()
+    expect(container.querySelector('[data-squid-boot-spinner]')).not.toBeNull()
     await entry.dispose()
   })
 
@@ -75,7 +75,7 @@ describe('bootstrap failure rendering', () => {
     const container = document.createElement('div')
     document.body.append(container)
     const target = installFacade()
-    win.__AH_BOOT__ = {
+    win.__SQUID_BOOT__ = {
       rev: 'graph',
       entries: [{ id: 'broken', url: '/broken.js', rev: '1' }],
       batches: [{ phase: 'application', url: '/application.js', rev: '1', entries: ['broken'] }],
@@ -91,7 +91,7 @@ describe('bootstrap failure rendering', () => {
       if (carrier) {
         expect(report).toHaveBeenCalledOnce()
         expect(String(report.mock.calls[0]![0])).toContain('broken')
-        expect(container.querySelector('[data-ah-boot-spinner]')).not.toBeNull()
+        expect(container.querySelector('[data-squid-boot-spinner]')).not.toBeNull()
         expect(container.textContent).not.toContain('Failed to load plugins')
       } else {
         expect(report).not.toHaveBeenCalled()
@@ -119,15 +119,15 @@ describe('bootstrap failure rendering', () => {
   it('renders a malformed boot manifest', async () => {
     await expectBootFailure(() => {
       installFacade()
-      delete win.__AH_BOOT__
-    }, 'window.__AH_BOOT__ is missing or not an object')
+      delete win.__SQUID_BOOT__
+    }, 'window.__SQUID_BOOT__ is missing or not an object')
   })
 
   it('renders a module-system construction failure', async () => {
     await expectBootFailure(() => {
       installFacade()
       const duplicate = { id: 'duplicate', url: '/duplicate/client.js', rev: '1' }
-      win.__AH_BOOT__ = {
+      win.__SQUID_BOOT__ = {
         rev: 'graph',
         entries: [duplicate, duplicate],
         batches: [{ phase: 'application', url: '/batch.js', rev: 'batch', entries: ['duplicate'] }],
@@ -154,7 +154,7 @@ describe('plugin activation', () => {
       { id: 'renderer', url: '/renderer.js', rev: '1' },
     ]
     const applicationUrl = '/application.js'
-    win.__AH_BOOT__ = {
+    win.__SQUID_BOOT__ = {
       rev: 'graph',
       entries,
       batches: [{ phase: 'application', url: applicationUrl, rev: 'batch', entries: entries.map(row => row.id) }],
@@ -189,7 +189,7 @@ describe('plugin activation', () => {
         }),
       },
     ]
-    transportGlobal.__AH_TRANSPORT__ = {
+    transportGlobal.__SQUID_TRANSPORT__ = {
       loadBundle: async (url) => {
         loaded.push(url)
         if (url !== applicationUrl) throw new Error(`missing fixture batch ${url}`)
@@ -214,7 +214,7 @@ describe('plugin activation', () => {
       { id: MODULES_ID, url: '/modules.js', rev: '1' },
       { id: 'renderer', url: '/renderer.js', rev: '1' },
     ]
-    win.__AH_BOOT__ = {
+    win.__SQUID_BOOT__ = {
       rev: 'graph',
       entries,
       batches: [{
@@ -268,7 +268,7 @@ describe('plugin activation', () => {
 
 it('draws the shared boot page before Host injections and resumes without replacing the document', async () => {
   const gate = Promise.withResolvers<undefined>()
-  vi.stubGlobal('__AH_BOOT_READY__', gate)
+  vi.stubGlobal('__SQUID_BOOT_READY__', gate)
   const container = document.createElement('div')
   document.body.append(container)
   const create = vi.fn(() => { throw new Error('injections consumed') })
@@ -276,8 +276,8 @@ it('draws the shared boot page before Host injections and resumes without replac
   const entry = new AppWebEntry(container)
   const boot = entry.run()
   try {
-    const page = container.querySelector('[data-ah-boot]')
-    const spinner = container.querySelector('[data-ah-boot-spinner]')
+    const page = container.querySelector('[data-squid-boot]')
+    const spinner = container.querySelector('[data-squid-boot-spinner]')
     expect(spinner).not.toBeNull()
     await Promise.resolve()
     expect(create).not.toHaveBeenCalled()
@@ -286,7 +286,7 @@ it('draws the shared boot page before Host injections and resumes without replac
     gate.resolve(undefined)
     await boot
     expect(create).toHaveBeenCalledOnce()
-    expect(container.querySelector('[data-ah-boot]')).toBe(page)
+    expect(container.querySelector('[data-squid-boot]')).toBe(page)
     expect(container.textContent).toContain('injections consumed')
   } finally {
     gate.resolve(undefined)

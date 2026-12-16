@@ -7,18 +7,18 @@ import type { ServerResponse, IncomingMessage } from 'node:http'
 import { mkdtempSync, rmSync, statSync, unlinkSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import { Context } from '@anotherharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import { Context } from '@squidharness/cordis'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { ClientArtifactBaseline, ClientModuleRegistry, WebBootGraph } from '@anotherharness/ah-client-modules'
-import type { WebRoute, WebServer } from '@anotherharness/ah-host-webserver'
+import type { ClientArtifactBaseline, ClientModuleRegistry, WebBootGraph } from '@squidharness/squid-client-modules'
+import type { WebRoute, WebServer } from '@squidharness/squid-host-webserver'
 import { apply, Config, EVENTS_ENDPOINT, inject } from '../src/index.ts'
 
 const POLL_MS = 20
 
 let dir: string
 
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'ah-hmr-')) })
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'squid-hmr-')) })
 afterEach(() => { rmSync(dir, { recursive: true, force: true }) })
 
 /**

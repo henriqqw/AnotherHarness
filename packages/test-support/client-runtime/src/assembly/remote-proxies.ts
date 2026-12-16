@@ -10,16 +10,16 @@
  * throw (`gateway/internal`, or `gateway/cancelled` once the caller's signal
  * aborted), so product code that never awaits a rejection sees none; stream
  * items and failures pass through as the stream yields them.
- * @module @anotherharness/ah-client-test-runtime/src/assembly/remote-proxies
+ * @module @squidharness/squid-client-test-runtime/src/assembly/remote-proxies
  */
-import type { Context } from '@anotherharness/cordis'
-import { cancelledFailure, carrierFailure } from '@anotherharness/ah-api-gateway/client'
-import type { ConnectionHandle } from '@anotherharness/ah-client-connection/client'
-import type { RemoteMock } from '@anotherharness/ah-remote-mock'
+import type { Context } from '@squidharness/cordis'
+import { cancelledFailure, carrierFailure } from '@squidharness/squid-api-gateway/client'
+import type { ConnectionHandle } from '@squidharness/squid-client-connection/client'
+import type { RemoteMock } from '@squidharness/squid-remote-mock'
 import type { ClientPluginModule } from './roster.ts'
 
 /** The assembly row the proxies stand in for; its generated clients exist only in built `lib/`. */
-export const REMOTES_PACKAGE = '@anotherharness/ah-api-remotes'
+export const REMOTES_PACKAGE = '@squidharness/squid-api-remotes'
 
 const PREFIX = 'remote.'
 

@@ -6,25 +6,25 @@
  * regression that `read` keeps its text-only contract.
  */
 
-import { provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
+import { provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import { PtcRuntime } from '@anotherharness/ah-ptc-runtime'
-import type { PtcRunRequest, PtcRunResult } from '@anotherharness/ah-ptc-runtime'
-import { ToolCallId, LlmAdapter, LlmRuntime } from '@anotherharness/ah-llm'
-import type { GenerateOptions, LlmModelInfo, LlmResolvedModelInfo, Message, StreamChunk } from '@anotherharness/ah-llm'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { RUN_CODE_NAME } from '@anotherharness/ah-tools'
-import type { Config as ToolConfig } from '@anotherharness/ah-tools'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import * as FsPolicy from '@anotherharness/ah-fs-observation-policy'
-import LocalAttachmentStore from '@anotherharness/ah-attachment-local'
-import { AttachmentError, AttachmentId, AttachmentStore } from '@anotherharness/ah-attachment'
-import type { ImageAttachmentLimits, ImageAttachmentRef, SaveImageAttachment, StoredImageAttachment } from '@anotherharness/ah-attachment'
-import * as ToolFs from '@anotherharness/ah-tool-fs'
+import { Context } from '@squidharness/cordis'
+import { PtcRuntime } from '@squidharness/squid-ptc-runtime'
+import type { PtcRunRequest, PtcRunResult } from '@squidharness/squid-ptc-runtime'
+import { ToolCallId, LlmAdapter, LlmRuntime } from '@squidharness/squid-llm'
+import type { GenerateOptions, LlmModelInfo, LlmResolvedModelInfo, Message, StreamChunk } from '@squidharness/squid-llm'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { RUN_CODE_NAME } from '@squidharness/squid-tools'
+import type { Config as ToolConfig } from '@squidharness/squid-tools'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import * as FsPolicy from '@squidharness/squid-fs-observation-policy'
+import LocalAttachmentStore from '@squidharness/squid-attachment-local'
+import { AttachmentError, AttachmentId, AttachmentStore } from '@squidharness/squid-attachment'
+import type { ImageAttachmentLimits, ImageAttachmentRef, SaveImageAttachment, StoredImageAttachment } from '@squidharness/squid-attachment'
+import * as ToolFs from '@squidharness/squid-tool-fs'
 import {
   applyReadImageTool,
   formatImageReadOutput,
@@ -72,7 +72,7 @@ class CatalogAdapter extends LlmAdapter {
 
 /** In-process PTC mode seam fake that invokes the real registry bindings. */
 class FakeRuntime extends PtcRuntime {
-  resolve(request: import('@anotherharness/ah-ptc-runtime').PtcRunRequest): import('@anotherharness/ah-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
+  resolve(request: import('@squidharness/squid-ptc-runtime').PtcRunRequest): import('@squidharness/squid-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
 
   readonly language = 'typescript'
   readonly isolation = 'fake'
@@ -87,8 +87,8 @@ let dir: string
 let home: string
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'ah-read-image-'))
-  home = await mkdtemp(join(tmpdir(), 'ah-read-image-home-'))
+  dir = await mkdtemp(join(tmpdir(), 'squid-read-image-'))
+  home = await mkdtemp(join(tmpdir(), 'squid-read-image-home-'))
 })
 afterEach(async () => {
   await rm(dir, { recursive: true, force: true })
@@ -115,7 +115,7 @@ async function setup(options: SetupOptions = {}) {
   await ctx.plugin(LocalFileSystem, { cwd: dir })
   await ctx.plugin(FsPolicy)
   if (options.attachments !== false) {
-    await ctx.plugin(LocalAttachmentStore, { ahHome: home, ...options.storeConfig })
+    await ctx.plugin(LocalAttachmentStore, { squidHome: home, ...options.storeConfig })
   }
   if (options.llm !== false) {
     await ctx.plugin(LlmRuntime)
@@ -477,7 +477,7 @@ describe('strict image-modality gate', () => {
     const result = await readImage(ctx, { file_path: 'red.png' }, agentOn(model))
     expect(result.isError).toBe(true)
     expect(text(result)).toContain('does not declare image input')
-    expect(text(result)).toContain('ah-llm-vision-bridge')
+    expect(text(result)).toContain('squid-llm-vision-bridge')
   })
 
   it('describes the image through the vision bridge on a text-only route and offloads the stored image', async () => {
@@ -809,7 +809,7 @@ describe('registration surface', () => {
     await ctx.plugin(ToolRuntime, { mode: 'native' })
     await ctx.plugin(LocalFileSystem, { cwd: dir })
     await ctx.plugin(FsPolicy)
-    const attachmentsFiber = await ctx.plugin(LocalAttachmentStore, { ahHome: home })
+    const attachmentsFiber = await ctx.plugin(LocalAttachmentStore, { squidHome: home })
     const toolFsFiber = await ctx.plugin(ToolFs)
     const names = () => ctx.tools.schemas().map(schema => schema.name).sort()
     expect(names()).toEqual(['edit', 'read', 'read_image', 'write'])
@@ -820,7 +820,7 @@ describe('registration surface', () => {
     expect(names()).toEqual(['edit', 'read', 'write'])
 
     // Remounting the store restores the conditional registration.
-    const remounted = await ctx.plugin(LocalAttachmentStore, { ahHome: home })
+    const remounted = await ctx.plugin(LocalAttachmentStore, { squidHome: home })
     expect(names()).toEqual(['edit', 'read', 'read_image', 'write'])
 
     // Disposing the whole plugin withdraws every tool, read_image included.

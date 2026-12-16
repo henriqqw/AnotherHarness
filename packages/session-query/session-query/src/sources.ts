@@ -1,6 +1,6 @@
 /** Shared immutable-header checks for logical session source observers. */
 
-import type { SessionHeader } from '@anotherharness/ah-session'
+import type { SessionHeader } from '@squidharness/squid-session'
 import { SessionQueryError } from './config.ts'
 
 /**

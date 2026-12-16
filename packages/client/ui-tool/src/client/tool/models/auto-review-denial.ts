@@ -1,4 +1,4 @@
-import type { TranslateNS } from '@anotherharness/ah-client-ui-slots'
+import type { TranslateNS } from '@squidharness/squid-client-ui-slots'
 import type { AutoReviewDenial } from './tool-call-model.ts'
 
 /** Localized copy that replaces ordinary failed-call output for an Auto denial. */

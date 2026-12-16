@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-command-feedback",
+  "name": "@squidharness/squid-command-feedback",
   "description": "Log-only session feedback: the record event, the sessionFeedback Host Remote, and the human-facing slash command",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -44,25 +44,25 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-commands": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-anonymous-user-id": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-typert-protocol": "workspace:*"
+    "@squidharness/squid-commands": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-anonymous-user-id": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-typert-protocol": "workspace:*"
   },
   "dependencies": {
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-agent-loop-testkit": "workspace:*",
-    "@anotherharness/ah-commands": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-anonymous-user-id": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-typert-protocol": "workspace:*"
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-agent-loop-testkit": "workspace:*",
+    "@squidharness/squid-commands": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-anonymous-user-id": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-typert-protocol": "workspace:*"
   }
 }

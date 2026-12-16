@@ -1,15 +1,15 @@
 /** Session-addressed, cold-readable skill catalog Remote. */
 
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-agent-preset-registry/types'
-import { SessionQueryError } from '@anotherharness/ah-session-query'
-import { isUserInvocable } from '@anotherharness/ah-skill'
-import type {} from '@anotherharness/ah-working-directory'
-import type { ScopeKey } from '@anotherharness/ah-scope'
-import { Remote, RemoteError, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-agent-preset-registry/types'
+import { SessionQueryError } from '@squidharness/squid-session-query'
+import { isUserInvocable } from '@squidharness/squid-skill'
+import type {} from '@squidharness/squid-working-directory'
+import type { ScopeKey } from '@squidharness/squid-scope'
+import { Remote, RemoteError, TypertRemoteService } from '@squidharness/squid-typert-protocol'
 import type { SkillListRequest, SkillListValue } from './types.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Host owner of the Session-addressed `skills` Remote namespace. */
     sessionSkillCatalog: SessionSkillCatalog
@@ -67,7 +67,7 @@ export class SessionSkillCatalog extends TypertRemoteService {
     if (skillRegistry === undefined) {
       throw new RemoteError(
         'gateway/internal',
-        'skill registry is absent: neither this session\'s agent preset nor the host composition mounts @anotherharness/ah-skill',
+        'skill registry is absent: neither this session\'s agent preset nor the host composition mounts @squidharness/squid-skill',
         {},
       )
     }

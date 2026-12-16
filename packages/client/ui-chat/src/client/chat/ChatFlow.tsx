@@ -1,7 +1,7 @@
 /** Ordered Chat rows, local echoes, and running status share the flow slot's parent. */
 import { memo, useCallback } from 'react'
-import type { RenderMessageImages } from '@anotherharness/ah-client-ui-conversation/client'
-import { assertNever } from '@anotherharness/ah-util-values'
+import type { RenderMessageImages } from '@squidharness/squid-client-ui-conversation/client'
+import { assertNever } from '@squidharness/squid-util-values'
 import type { ChatFlowSlotProps } from '../contract/slots.ts'
 import { ChatNodeSeat } from './ChatNodeSeat.tsx'
 import { ChatGroupSeat } from './ChatGroupSeat.tsx'

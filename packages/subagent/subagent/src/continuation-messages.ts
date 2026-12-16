@@ -1,13 +1,13 @@
 /**
  * Model-visible messages owned by continuable-subagent orchestration.
  *
- * @module @anotherharness/ah-subagent/continuation-messages
+ * @module @squidharness/squid-subagent/continuation-messages
  */
 
-import type { Agent } from '@anotherharness/ah-agent'
-import { boundContextSummary, createUserMessage } from '@anotherharness/ah-llm'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import type { SessionId } from '@anotherharness/ah-session'
+import type { Agent } from '@squidharness/squid-agent'
+import { boundContextSummary, createUserMessage } from '@squidharness/squid-llm'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import type { SessionId } from '@squidharness/squid-session'
 import type { SubagentResult } from './types.ts'
 
 /** Durable attribution for one model-authored message between Agents. */
@@ -36,7 +36,7 @@ export interface SubagentSettledMessageSource {
   readonly senderSessionId: SessionId
 }
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'agent-message': AgentMessageSource
     'subagent-settled': SubagentSettledMessageSource

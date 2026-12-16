@@ -1,4 +1,4 @@
-import { notifySubscribers } from '@anotherharness/ah-client-store'
+import { notifySubscribers } from '@squidharness/squid-client-store'
 
 /**
  * Batches structural updates in microtasks and stream updates by animation

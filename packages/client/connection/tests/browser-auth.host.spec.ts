@@ -2,7 +2,7 @@
 
 import { createHmac } from 'node:crypto'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { CredentialProvider } from '@anotherharness/ah-credentials'
+import type { CredentialProvider } from '@squidharness/squid-credentials'
 import { BrowserAuth } from '../src/browser-auth.ts'
 import type { ConnectionIndexRequest, ConnectionIndexResponse } from '../src/rpc.ts'
 import { RecordCredentials } from './browser-credentials.ts'
@@ -171,9 +171,9 @@ describe('BrowserAuth', () => {
 
   it('preserves the caller authority and mount while adding only this process token', async () => {
     const auth = await createAuth(new RecordCredentials())
-    const mounted = new URL(auth.authenticatedUrl('https://gateway.example/tools/ah/'))
+    const mounted = new URL(auth.authenticatedUrl('https://gateway.example/tools/squid/'))
     expect(mounted.origin).toBe('https://gateway.example')
-    expect(mounted.pathname).toBe('/tools/ah/')
+    expect(mounted.pathname).toBe('/tools/squid/')
     expect([...mounted.searchParams.keys()]).toEqual(['token'])
 
     const loopback = new URL(auth.authenticatedUrl('http://127.0.0.1:3080/'))
@@ -215,7 +215,7 @@ describe('BrowserAuth', () => {
       })
       expect(denied.state.body).toBe(candidate.method === 'HEAD'
         ? undefined
-        : 'ah web authentication required; reopen the URL printed by ah web.\n')
+        : 'squid web authentication required; reopen the URL printed by squid web.\n')
     }
   })
 

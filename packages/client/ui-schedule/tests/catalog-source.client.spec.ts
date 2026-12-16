@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
-import type { ScheduleDeleteResult, ScheduleId, ScheduleRecord } from '@anotherharness/ah-schedule/client'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
+import type { ScheduleDeleteResult, ScheduleId, ScheduleRecord } from '@squidharness/squid-schedule/client'
 import { createCatalogSource } from '../src/client/catalog-source.ts'
 
 const id = 'reminder' as ScheduleId

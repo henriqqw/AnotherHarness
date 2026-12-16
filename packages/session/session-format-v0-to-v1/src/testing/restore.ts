@@ -1,9 +1,9 @@
-import { createSessionFormatCatalog } from '@anotherharness/ah-session-format'
+import { createSessionFormatCatalog } from '@squidharness/squid-session-format'
 import type {
   SessionFormatArtifact,
   SessionFormatCurrentEncoder,
   SessionFormatRecovery,
-} from '@anotherharness/ah-session-format'
+} from '@squidharness/squid-session-format'
 import { releasedV0SessionFormatCodec, releasedV1SessionFormatCodec } from '../codec.ts'
 import { sessionFormatV0ToV1 } from '../migration.ts'
 import { assertReleasedV1Header } from '../validation.ts'

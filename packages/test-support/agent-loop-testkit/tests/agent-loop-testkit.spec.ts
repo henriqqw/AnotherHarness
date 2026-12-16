@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { mkdtemp, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import FsLocal from '@anotherharness/ah-fs-local'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import { Session, SessionId, SessionSeq } from '@anotherharness/ah-session'
-import { renderPrompt } from '@anotherharness/ah-system-prompt'
+import { Context } from '@squidharness/cordis'
+import FsLocal from '@squidharness/squid-fs-local'
+import { createUserMessage } from '@squidharness/squid-llm'
+import { Session, SessionId, SessionSeq } from '@squidharness/squid-session'
+import { renderPrompt } from '@squidharness/squid-system-prompt'
 import {
   createInboxStub,
   mountAgentLoopTestDependencies,
@@ -18,7 +18,7 @@ function message(text: string) {
   return createUserMessage({ content: [{ type: 'text', text }], source: { kind: 'user' } })
 }
 
-describe('ah-agent-loop-testkit', () => {
+describe('squid-agent-loop-testkit', () => {
   it('rejects mutations through an unsupported Agent stub Inbox', () => {
     const inbox = unsupportedInbox()
 

@@ -2,7 +2,7 @@
 # so llm-fallback logs `llm/combo` and the same step continues on the second
 # entry. The default model selects the combo instead of a concrete route.
 - id: llm-fallback
-  name: '@anotherharness/ah-llm-fallback'
+  name: '@squidharness/squid-llm-fallback'
   config:
     combos:
       - id: work
@@ -14,7 +14,7 @@
             model: deepseek-v4-pro
 
 - id: agent-default-model
-  name: '@anotherharness/ah-agent-default-model'
+  name: '@squidharness/squid-agent-default-model'
   config:
     provider: combo
     model: work

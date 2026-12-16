@@ -1,18 +1,18 @@
 /** Client owner for forwarded Remote Event subscriptions and deliveries. */
 
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type {
   ConnectionGenerationSource,
   ConnectionHostInfo,
   ConnectionHandle,
-} from '@anotherharness/ah-client-connection/client'
+} from '@squidharness/squid-client-connection/client'
 import type {
   TypertClientEventListener,
   TypertOwnedValue,
   TypertRemoteEvent,
-} from '@anotherharness/ah-typert-protocol'
-import { isRemoteJsonValue, isTypertOwnedValue } from '@anotherharness/ah-typert-protocol'
-import { randomUUID } from '@anotherharness/ah-util-crypto'
+} from '@squidharness/squid-typert-protocol'
+import { isRemoteJsonValue, isTypertOwnedValue } from '@squidharness/squid-typert-protocol'
+import { randomUUID } from '@squidharness/squid-util-crypto'
 import {
   REMOTE_EVENT_RESULT_ENDPOINT,
   REMOTE_EVENT_STREAM_ENDPOINT,

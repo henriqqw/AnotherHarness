@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-session-title-all-prompts-llm",
-  "description": "All-user-messages LLM provider plugin for AnotherHarness session titles",
+  "name": "@squidharness/squid-session-title-all-prompts-llm",
+  "description": "All-user-messages LLM provider plugin for SQUID session titles",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -23,23 +23,23 @@
   "files": ["lib/index.js", "lib/types/**/*.d.ts"],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-title": "workspace:*",
-    "@anotherharness/ah-session-title-llm": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-title": "workspace:*",
+    "@squidharness/squid-session-title-llm": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/ah-util-values": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/squid-util-values": "workspace:*",
+    "@squidharness/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-title": "workspace:*",
-    "@anotherharness/ah-session-title-llm": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-agent-loop": "workspace:*"
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-title": "workspace:*",
+    "@squidharness/squid-session-title-llm": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-agent-loop": "workspace:*"
   }
 }

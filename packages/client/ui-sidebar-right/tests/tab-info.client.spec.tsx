@@ -2,17 +2,17 @@
 /** Tab information refuses readers whose committed record and navigation binding disagree. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, renderHook } from '@testing-library/react'
-import { bindSnapshotSelector } from '@anotherharness/ah-client-test-runtime'
-import { keyedObservableHook } from '@anotherharness/ah-client-ui-renderer/src/client/bindings.tsx'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
+import { bindSnapshotSelector } from '@squidharness/squid-client-test-runtime'
+import { keyedObservableHook } from '@squidharness/squid-client-ui-renderer/src/client/bindings.tsx'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
 import type { UseSidebarRightTabInfo } from '../src/client/contract/slots.ts'
 import { createSidebarRightStore } from '../src/client/stores.ts'
 import { TabDomain, type TabOccurrence } from '../src/client/tab-domain.ts'
 import { tabInfoFactory, type TabHookContext } from '../src/client/tab-info.ts'
 
 const SESSION = 's-info' as SessionId
-const ADDRESS = 'ah-resource://file/session/s-info/a.txt'
+const ADDRESS = 'squid-resource://file/session/s-info/a.txt'
 const domains: TabDomain[] = []
 
 afterEach(() => {

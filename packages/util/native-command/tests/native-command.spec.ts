@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { runNativeCommand } from '@anotherharness/ah-native-command'
+import { runNativeCommand } from '@squidharness/squid-native-command'
 
 const node = process.execPath
 
@@ -25,7 +25,7 @@ describe('runNativeCommand', () => {
 
   it('rejects a missing executable with the spawn ENOENT code', async () => {
     const failure = await runNativeCommand(
-      'ah-definitely-missing-command',
+      'squid-definitely-missing-command',
       [],
       new AbortController().signal, 'hidden',
     ).then(() => { throw new Error('unexpected resolve') }, (error: unknown) => error)

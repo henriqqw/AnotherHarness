@@ -5,12 +5,12 @@
  * summary, and deliveries from `present`; never from presentation data or
  * the closing prose.
  */
-import { isAbsoluteWorkspacePath } from '@anotherharness/ah-util-workspace-path'
-import { isAppendSurfaceEvent } from '@anotherharness/ah-session/surface'
-import type { TurnTailOwnerProps } from '@anotherharness/ah-client-ui-chat/client'
-import type { ConversationNodeDefinition } from '@anotherharness/ah-client-ui-conversation/client'
-import type { MarkdownFileMentions } from '@anotherharness/ah-client-ui-primitives'
-import type { PresentedFile } from '@anotherharness/ah-tool-present/types'
+import { isAbsoluteWorkspacePath } from '@squidharness/squid-util-workspace-path'
+import { isAppendSurfaceEvent } from '@squidharness/squid-session/surface'
+import type { TurnTailOwnerProps } from '@squidharness/squid-client-ui-chat/client'
+import type { ConversationNodeDefinition } from '@squidharness/squid-client-ui-conversation/client'
+import type { MarkdownFileMentions } from '@squidharness/squid-client-ui-primitives'
+import type { PresentedFile } from '@squidharness/squid-tool-present/types'
 import { isChangesEvent } from '../changes.ts'
 import { basename, isPresentedData, isPresentedFile } from '../presented.ts'
 
@@ -38,7 +38,7 @@ export interface DeliverablesTurnData {
   readonly changes?: ChangesTurnData
 }
 
-declare module '@anotherharness/ah-client-ui-conversation/client' {
+declare module '@squidharness/squid-client-ui-conversation/client' {
   interface ConversationTurnDataMap {
     /** Successful mutation paths, recorded changed files, and deliveries accumulated in this Turn. */
     deliverables: DeliverablesTurnData

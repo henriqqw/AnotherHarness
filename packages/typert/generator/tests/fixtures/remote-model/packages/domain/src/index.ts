@@ -1,4 +1,4 @@
-import type { TypertContext, TypertLookup } from '@anotherharness/ah-typert-protocol'
+import type { TypertContext, TypertLookup } from '@squidharness/squid-typert-protocol'
 import type { AgentId } from './types.ts'
 
 /** Host-only live Agent object. */
@@ -6,7 +6,7 @@ export class Agent {
   constructor(readonly id: AgentId) {}
 }
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface TypertLookupMap {
     agent: TypertLookup<Agent, AgentId>
   }

@@ -4,18 +4,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type {
   NodeKey, RenderEntry,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type { InboxState } from '@anotherharness/ah-agent/types'
-import type { PendingSubmission } from '@anotherharness/ah-api-session-controller/client'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type { InboxState } from '@squidharness/squid-agent/types'
+import type { PendingSubmission } from '@squidharness/squid-api-session-controller/client'
 import {
   Button, IconChevronDownOutlineRegular, MarkdownDelegateProvider, Modal,
-} from '@anotherharness/ah-client-ui-primitives'
+} from '@squidharness/squid-client-ui-primitives'
 import type { ChatFlowHookContext, ChatViewSlotProps, OpenFileOptions } from '../contract/slots.ts'
 import type { ChatSnapshot } from '../contract/snapshot.ts'
 import { TurnNavigator } from './TurnNavigator.tsx'
 import { mergeTurnRailItems } from './turn-rail-items.ts'
 import { useChatScroll } from './use-chat-scroll.ts'
-import { fileMediaUrl, resolveWorkspacePath } from '@anotherharness/ah-util-workspace-path'
+import { fileMediaUrl, resolveWorkspacePath } from '@squidharness/squid-util-workspace-path'
 import css from './ChatView.module.css'
 
 /** Host/OS refusal text for the file-open dialog; empty throws keep a locale fallback. */

@@ -1,8 +1,8 @@
 /** Interpreted retired content must fail before migration publication or recoverable native-tail suppression. */
-import { Context } from '@anotherharness/cordis'
-import { SessionId } from '@anotherharness/ah-session'
-import { SessionFormatUnsupportedError, SessionPersistenceCorruptionError } from '@anotherharness/ah-session-persistence'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
+import { Context } from '@squidharness/cordis'
+import { SessionId } from '@squidharness/squid-session'
+import { SessionFormatUnsupportedError, SessionPersistenceCorruptionError } from '@squidharness/squid-session-persistence'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
@@ -17,7 +17,7 @@ const modes = (['none', 'zstd'] as const).flatMap(compression =>
 
 describe.each(modes)('retired content in JSONL ($compression, $access)', ({ compression, access }) => {
   async function stored(version: 3 | 4, opaque: boolean, corruptPrefix: boolean) {
-    const root = await mkdtemp(join(tmpdir(), 'ah-retired-content-'))
+    const root = await mkdtemp(join(tmpdir(), 'squid-retired-content-'))
     const ctx = new Context()
     onTestFinished(async () => {
       try { await ctx.fiber.dispose() } finally { await rm(root, { recursive: true, force: true }) }

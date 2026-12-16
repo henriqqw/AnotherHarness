@@ -1,19 +1,19 @@
 /**
- * OpenTelemetry Service Provider for the AnotherHarness telemetry capability.
+ * OpenTelemetry Service Provider for the SQUID telemetry capability.
  *
  * Authorizes feedback-bounded capture and hands complete event strings to the
  * Session-log reporter. This plugin owns resource identity and an outer
  * shutdown deadline; the reporter owns byte-bounded SDK delivery.
  *
- * @module @anotherharness/ah-session-telemetry-otel
+ * @module @squidharness/squid-session-telemetry-otel
  */
 
 import { createRequire } from 'node:module'
-import z from '@anotherharness/schemastery'
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-command-feedback'
-import type {} from '@anotherharness/ah-message-feedback'
-import { Session, type SessionEvent } from '@anotherharness/ah-session'
+import z from '@squidharness/schemastery'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-command-feedback'
+import type {} from '@squidharness/squid-message-feedback'
+import { Session, type SessionEvent } from '@squidharness/squid-session'
 import {
   SessionTelemetryBackend,
   SessionTelemetryCoordinator,
@@ -21,10 +21,10 @@ import {
   type SessionTelemetryRecord,
   type SessionTelemetrySeverity,
   type SessionTelemetrySharingStatus,
-} from '@anotherharness/ah-session-telemetry'
-import { APP_IDENTITY } from '@anotherharness/ah-llm'
-import { getOrCreateAnonymousUserId } from '@anotherharness/ah-anonymous-user-id'
-import type { LogExporterOptions, SessionLogProcessorOptions, SessionLogReporter } from '@anotherharness/ah-otel'
+} from '@squidharness/squid-session-telemetry'
+import { APP_IDENTITY } from '@squidharness/squid-llm'
+import { getOrCreateAnonymousUserId } from '@squidharness/squid-anonymous-user-id'
+import type { LogExporterOptions, SessionLogProcessorOptions, SessionLogReporter } from '@squidharness/squid-otel'
 import { SeverityNumber } from '@opentelemetry/api-logs'
 
 /** Session-sharing policy selected by {@link Config.mode}. */
@@ -188,7 +188,7 @@ export class OpenTelemetrySessionBackend extends SessionTelemetryBackend {
     this.shutdownTimeoutMillis = shutdownTimeoutMillis
     const { version } = createRequire(import.meta.url)('../package.json') as { version: string }
     const reporter = ctx.otel.createSessionLogReporter({
-      scope: { name: '@anotherharness/ah-session-telemetry-otel', version },
+      scope: { name: '@squidharness/squid-session-telemetry-otel', version },
       exporter: { ...config.exporter, url },
       ...(config.processor === undefined ? {} : { processor: config.processor }),
       ...(config.maxRequestBytes === undefined ? {} : { maxRequestBytes: config.maxRequestBytes }),

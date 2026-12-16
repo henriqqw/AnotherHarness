@@ -1,10 +1,10 @@
 /** Browser attachment plugin: fills conversation's composer and image slots. */
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-client-ui-chat/client'
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-tool/client'
-import type {} from '@anotherharness/ah-client-ui-trajectory/client'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-client-ui-chat/client'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-tool/client'
+import type {} from '@squidharness/squid-client-ui-trajectory/client'
 import { ComposerAttachments } from './ComposerAttachments.tsx'
 import { MessageImages } from './MessageImages.tsx'
 

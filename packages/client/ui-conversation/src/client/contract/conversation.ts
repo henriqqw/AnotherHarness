@@ -1,5 +1,5 @@
-import type { SessionEventLike } from '@anotherharness/ah-api-session-controller/client'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
+import type { SessionEventLike } from '@squidharness/squid-api-session-controller/client'
+import type { SessionEvent } from '@squidharness/squid-session/types'
 import type {
   ConversationGroupData, ConversationGroupedView, ConversationGroupInput,
 } from './groups.ts'

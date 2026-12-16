@@ -1,10 +1,10 @@
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type {
   ConversationMatch, ConversationNodeContext, ConversationNodeDefinition, StartedToolCall,
   ToolResultNode,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type {} from '@anotherharness/ah-tools/types'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type {} from '@squidharness/squid-tools/types'
+import { PartialArguments } from '@squidharness/squid-util-values'
 import { trajectoryNode } from './trajectory-definition-common.ts'
 
 /* jscpd:ignore-start -- Target-owned Definitions intentionally keep their event

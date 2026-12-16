@@ -1,7 +1,7 @@
 /** Session-local object references used by the Chat Inspector's detail tree. */
 
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
 
 /**
  * Inspector-owned coordinates read from DOM attributes or Chat's string-keyed snapshots.

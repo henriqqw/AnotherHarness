@@ -1,11 +1,11 @@
 /** Event-level policy tests; no filesystem provider is needed because the plugin performs no I/O. */
 
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { FsTargetKey, FsVersion } from '@anotherharness/ah-fs'
-import type { FsObservation, FsTarget, FsWriteIntent } from '@anotherharness/ah-fs'
-import * as FsPolicy from '@anotherharness/ah-fs-observation-policy'
-import type { FsObservationActor } from '@anotherharness/ah-fs-observation-policy'
+import { Context } from '@squidharness/cordis'
+import { FsTargetKey, FsVersion } from '@squidharness/squid-fs'
+import type { FsObservation, FsTarget, FsWriteIntent } from '@squidharness/squid-fs'
+import * as FsPolicy from '@squidharness/squid-fs-observation-policy'
+import type { FsObservationActor } from '@squidharness/squid-fs-observation-policy'
 
 function target(path: string): FsTarget {
   return { targetKey: FsTargetKey(path), displayPath: path }

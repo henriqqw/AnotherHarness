@@ -1,11 +1,11 @@
-import { provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
+import { provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
 /** The Node compatibility matrix runs this complete source-entry smoke. */
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import SubagentRuntime from '@anotherharness/ah-subagent'
-import type { SandboxMode } from '@anotherharness/ah-sandbox'
+import { Context } from '@squidharness/cordis'
+import SubagentRuntime from '@squidharness/squid-subagent'
+import type { SandboxMode } from '@squidharness/squid-sandbox'
 import PtcWorkflowEngine from '../src/index.ts'
 import { fakeParent, mountPtcRuntime } from './setup.ts'
 

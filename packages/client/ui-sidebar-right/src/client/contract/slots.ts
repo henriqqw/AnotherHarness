@@ -20,19 +20,19 @@
  * registering into one already depends on it for the declaration. The types
  * therefore live with their declarer.
  */
-import type { ShortcutCatalogEntry } from '@anotherharness/ah-client-shortcuts/client'
-import type {} from '@anotherharness/ah-client-ui-slots'
-import type { RightbarOwnerProps } from '@anotherharness/ah-client-ui-layout/client'
+import type { ShortcutCatalogEntry } from '@squidharness/squid-client-shortcuts/client'
+import type {} from '@squidharness/squid-client-ui-slots'
+import type { RightbarOwnerProps } from '@squidharness/squid-client-ui-layout/client'
 // The locale plugin's own merge carries the shared `common` vocabulary that the
 // lookup chain consults after this namespace misses.
-import type {} from '@anotherharness/ah-client-locale/client'
-import type { PaneId, TabId, TabRecord } from '@anotherharness/ah-client-ui-dockkit'
-import type { SlotHookFactory } from '@anotherharness/ah-client-ui-slots'
+import type {} from '@squidharness/squid-client-locale/client'
+import type { PaneId, TabId, TabRecord } from '@squidharness/squid-client-ui-dockkit'
+import type { SlotHookFactory } from '@squidharness/squid-client-ui-slots'
 import type { TabHookContext } from '../tab-info.ts'
 import type { SidebarRightKey } from '../locales.ts'
 import type { SidebarRightNavigationParams, SidebarRightResourceParams, SidebarRightTabParamsFor } from './params.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Right-Sidebar chrome, docking-kit vocabulary, and guide copy. */
     sidebarRight: SidebarRightKey
@@ -146,7 +146,7 @@ export interface SidebarRightTabActions {
   bindCommands(commands: SidebarRightTabCommands): () => void
   /**
    * Open a resource from this tab; see `ISidebarRight.openResource`.
-   * @param address - a `ah-resource://` address.
+   * @param address - a `squid-resource://` address.
    * @param options - placement and the resource's navigation parameters.
    */
   openResource(address: string, options?: SidebarRightTabPlacement & { readonly params?: SidebarRightResourceParams }): void

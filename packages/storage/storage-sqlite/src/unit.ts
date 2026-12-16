@@ -4,12 +4,12 @@
  * `unit_globals` table. Each primitive is a single statement, so atomicity
  * comes from SQLite itself — no explicit transactions, and no write queue
  * (write ordering is the caller's responsibility per the KV contract).
- * @module @anotherharness/ah-storage-sqlite/unit
+ * @module @squidharness/squid-storage-sqlite/unit
  */
 
 import type { DatabaseSync, StatementSync } from 'node:sqlite'
-import { StorageError } from '@anotherharness/ah-storage'
-import type { KvUnit, KvUnitDescriptor } from '@anotherharness/ah-storage'
+import { StorageError } from '@squidharness/squid-storage'
+import type { KvUnit, KvUnitDescriptor } from '@squidharness/squid-storage'
 import { recordTableName } from './schema.ts'
 
 /** Prepared statements for one declared table. */

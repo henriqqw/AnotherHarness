@@ -34,12 +34,12 @@
  * forwards the seats' reports; callers use the service's navigation methods.
  */
 import { sidebarTargetFromElement, type SidebarRightTarget } from './focus.ts'
-import { randomUUID } from '@anotherharness/ah-util-crypto'
-import { createSnapshotStore, type ObservableSnapshot } from '@anotherharness/ah-client-store'
-import type { FloatRect, PaneId, TabId, TabRecord } from '@anotherharness/ah-client-ui-dockkit'
-import { activeDockPaneId, canSplit, findContentTab, findPaneContentTab, dockPaneIds, findTabPane, getPane } from '@anotherharness/ah-client-ui-dockkit'
-import type { BoundActions } from '@anotherharness/ah-client-ui-slots'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { randomUUID } from '@squidharness/squid-util-crypto'
+import { createSnapshotStore, type ObservableSnapshot } from '@squidharness/squid-client-store'
+import type { FloatRect, PaneId, TabId, TabRecord } from '@squidharness/squid-client-ui-dockkit'
+import { activeDockPaneId, canSplit, findContentTab, findPaneContentTab, dockPaneIds, findTabPane, getPane } from '@squidharness/squid-client-ui-dockkit'
+import type { BoundActions } from '@squidharness/squid-client-ui-slots'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type { SidebarRightNavigationParams, SidebarRightResourceParams, SidebarRightTabParamsFor } from './contract/params.ts'
 import { pageAddress } from './contract/seed.ts'
 import type { SidebarRightTabClaim, SidebarRightTabRegistry } from './tab-registry.ts'
@@ -177,7 +177,7 @@ export interface SidebarRightOpenTabOptions<K extends string = string> extends S
 }
 
 /** The scheme every resource address carries; anything else is not a resource this face opens. */
-const RESOURCE_SCHEME = 'ah-resource://'
+const RESOURCE_SCHEME = 'squid-resource://'
 
 /** Synchronous close/replacement hook; resource owners retain any background cleanup. */
 export type SidebarRightCloseHandler = (sessionId: SessionId, tab: TabRecord) => void
@@ -207,10 +207,10 @@ export interface ISidebarRight {
    * Without `options.kind` the registry ranks the types whose globs and
    * `canOpen` accept the address and the best band wins; with it, that kind's
    * type in force opens the address (its `canOpen` still applies). An address
-   * outside `ah-resource://`, or one no type will open, is a wiring mistake,
+   * outside `squid-resource://`, or one no type will open, is a wiring mistake,
    * not a user error, so it throws. The column expands in the same step,
    * because content the user cannot see is not opened.
-   * @param address - a `ah-resource://<type>/…` address.
+   * @param address - a `squid-resource://<type>/…` address.
    * @param options - placement, the opening type, and navigation parameters.
    */
   openResource(address: string, options?: SidebarRightOpenResourceOptions): void
@@ -339,7 +339,7 @@ export class SidebarRightController implements ISidebarRight {
 
   /**
    * Open a resource: claim it, place it, reveal the column, record the navigation.
-   * @param address - a `ah-resource://<type>/…` address.
+   * @param address - a `squid-resource://<type>/…` address.
    * @param options - placement, the opening type, and navigation parameters.
    */
   openResource(address: string, options: SidebarRightOpenResourceOptions = {}): void {
@@ -362,7 +362,7 @@ export class SidebarRightController implements ISidebarRight {
    * for a session whose store was never adopted or whose adoption was released.
    * Not part of `ISidebarRight`: the Tab domain's path.
    * @param sessionId - the session the acting tab is in.
-   * @param address - a `ah-resource://<type>/…` address.
+   * @param address - a `squid-resource://<type>/…` address.
    * @param options - placement, the opening type, and navigation parameters.
    */
   openResourceIn(sessionId: SessionId, address: string, options: SidebarRightOpenResourceOptions = {}): void {

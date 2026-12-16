@@ -1,3 +1,3 @@
-import { Group } from '@anotherharness/cordis-plugin-loader'
+import { Group } from '@squidharness/cordis-plugin-loader'
 
 export default Group

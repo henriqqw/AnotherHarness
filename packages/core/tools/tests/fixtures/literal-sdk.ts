@@ -1,7 +1,7 @@
 /** Tool documentation containing literal template syntax for recorded PTC replay. */
 
-import type { Context } from '@anotherharness/cordis'
-import { defineTool } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import { defineTool } from '@squidharness/squid-tools'
 
 export const name = 'literal-sdk'
 export const inject = ['tools']

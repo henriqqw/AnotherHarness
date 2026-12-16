@@ -1,19 +1,19 @@
 // Web e2e scenario: generic file upload round trip. A real chromium picks a
 // file through the composer paperclip input; the upload RPC stores the exact
-// bytes below the scaffold's isolated AH_HOME, the prompt cites the staged
+// bytes below the scaffold's isolated SQUID_HOME, the prompt cites the staged
 // reference, request assembly projects the file block to handle text, and the
 // model (replayed or live) reads the saved copy with the REAL read tool. The
 // content-addressed store makes the saved path identical across record and
 // replay once the workspace cwd is tokenized, so the recorded read arguments
 // replay verbatim against a freshly re-uploaded object.
-// Record: AH_SNAPSHOT=record rewrites session.v3.jsonl, then a keyless
-// AH_SNAPSHOT=refresh regenerates ui.expected.md.
+// Record: SQUID_SNAPSHOT=record rewrites session.v3.jsonl, then a keyless
+// SQUID_SNAPSHOT=refresh regenerates ui.expected.md.
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed, vi } from 'vitest'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import type { SessionEvent } from '@squidharness/squid-session'
 import {
   acknowledgeReloadConnectionLoss, assertFixtureInventory, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts,
   launchWebScaffold, recordFixture, watchConsole, webSnapshotMode, type WebScaffold,

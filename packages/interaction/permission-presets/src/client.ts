@@ -4,7 +4,7 @@
  * (repo discipline), so `./client` projects the same single-source content
  * `./types` serves to host consumers — zero duplication.
  *
- * @module @anotherharness/ah-permission-presets/client
+ * @module @squidharness/squid-permission-presets/client
  */
 
 export type * from './types.ts'

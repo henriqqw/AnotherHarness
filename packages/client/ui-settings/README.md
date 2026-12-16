@@ -1,9 +1,9 @@
 ---
-description: "Settings domain base plugin: shared configuration forms, schema service, and the canonical settings slot-type contract for the ah web client."
+description: "Settings domain base plugin: shared configuration forms, schema service, and the canonical settings slot-type contract for the squid web client."
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-settings
+# @squidharness/squid-client-ui-settings
 
 English | [中文](README.zh.md)
 

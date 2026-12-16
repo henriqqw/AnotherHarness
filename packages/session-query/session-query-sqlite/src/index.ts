@@ -1,20 +1,20 @@
 /**
  * Concrete session-query service with SQLite FTS5 over the live-preferred corpus.
  *
- * @module @anotherharness/ah-session-query-sqlite
+ * @module @squidharness/squid-session-query-sqlite
  */
 
 import { createHash, randomUUID } from 'node:crypto'
-import { SESSION_FORMAT_VERSION, SessionSeq } from '@anotherharness/ah-session'
+import { SESSION_FORMAT_VERSION, SessionSeq } from '@squidharness/squid-session'
 import type { DatabaseSync } from 'node:sqlite'
-import { Context, Service, type Fiber } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { Session, SessionEvent, SessionHeader, SessionId, SessionLogOffset } from '@anotherharness/ah-session'
-import type SessionPersistence from '@anotherharness/ah-session-persistence'
+import { Context, Service, type Fiber } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { Session, SessionEvent, SessionHeader, SessionId, SessionLogOffset } from '@squidharness/squid-session'
+import type SessionPersistence from '@squidharness/squid-session-persistence'
 import type {
   SessionPersistenceRevision,
   SessionPersistenceSnapshot,
-} from '@anotherharness/ah-session-persistence'
+} from '@squidharness/squid-session-persistence'
 import SessionQueryEngine, {
   SESSION_QUERY_DEFAULT_PERSISTED_INSPECT_CONCURRENCY,
   SESSION_QUERY_DEFAULT_PREPARED_SESSION_CACHE_SIZE,
@@ -24,7 +24,7 @@ import SessionQueryEngine, {
   assertSessionHeadersCompatible,
   buildSessionEventSearchDocuments,
   readColdSessionLog,
-} from '@anotherharness/ah-session-query'
+} from '@squidharness/squid-session-query'
 import type {
   Config as SessionQueryConfig,
   SessionEventSearchDocument,
@@ -36,7 +36,7 @@ import type {
   SessionSearchCursor as SessionSearchCursorValue,
   SessionSearchPage,
   SessionSearchRequest,
-} from '@anotherharness/ah-session-query'
+} from '@squidharness/squid-session-query'
 import {
   type JournalMode,
   openSearchDatabase,
@@ -68,7 +68,7 @@ export {
 /** Boot-context slot for a launcher-owned absolute path to this process's derived query index. */
 export const SESSION_QUERY_SQLITE_PATH_KEY = 'launcherSessionQueryPath'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Launcher-owned absolute path to this process's disposable derived query index. */
     launcherSessionQueryPath?: string

@@ -1,8 +1,8 @@
 /** PDF page presentation; binary content and tab information come from the document owner. */
 import { useCallback, useEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react'
-import { Button } from '@anotherharness/ah-client-ui-primitives'
-import type { PropsLocale, PropsStore } from '@anotherharness/ah-client-ui-slots'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
+import { Button } from '@squidharness/squid-client-ui-primitives'
+import type { PropsLocale, PropsStore } from '@squidharness/squid-client-ui-slots'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
 import type { DocumentPreviewProps } from '../document/contract.ts'
 import type { PdfStore, PdfView } from './store.ts'
 import { renderPdfPage, type PdfDocument } from './document.ts'

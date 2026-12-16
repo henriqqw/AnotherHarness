@@ -2,7 +2,7 @@
 description: "Prebuilt Landlock launcher and POSIX flock addons for Linux arm64."
 kind: "package-library"
 ---
-# @anotherharness/node-addon-system-linux-arm64
+# @squidharness/node-addon-system-linux-arm64
 
 English | [中文](README.zh.md)
 

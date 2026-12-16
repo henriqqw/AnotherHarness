@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from 'vitest'
-import { SlotTestRuntime } from '@anotherharness/ah-client-test-runtime'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
+import { SlotTestRuntime } from '@squidharness/squid-client-test-runtime'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
 import { SidebarSessionView } from '../src/client/session-view.ts'
 import { SidebarSessionViews } from '../src/client/session-views.ts'
 

@@ -1,16 +1,16 @@
 /**
- * Named wire types for the AnotherHarness SDK runtime protocol: its
+ * Named wire types for the SQUID SDK runtime protocol: its
  * request/result pairs and server-to-client notification payloads
  * exchanged over the newline-delimited JSON-RPC stdio transport. The server
- * plugin (`@anotherharness/ah-sdk-jsonrpc-server`) and SDK clients share these shapes;
- * `serverInfo.name` stays the wire-stable `another-harness-sdk-runtime`.
+ * plugin (`@squidharness/squid-sdk-jsonrpc-server`) and SDK clients share these shapes;
+ * `serverInfo.name` stays the wire-stable `squidharness-sdk-runtime`.
  *
- * @module @anotherharness/ah-sdk-protocol/types
+ * @module @squidharness/squid-sdk-protocol/types
  */
 
-import type { ContentBlock, ReasoningEffortId } from '@anotherharness/ah-llm'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import type { SubagentStopReason } from '@anotherharness/ah-subagent'
+import type { ContentBlock, ReasoningEffortId } from '@squidharness/squid-llm'
+import type { SessionEvent } from '@squidharness/squid-session'
+import type { SubagentStopReason } from '@squidharness/squid-subagent'
 
 /** Parameters for the process-wide SDK handshake. */
 export interface InitializeParams {
@@ -28,7 +28,7 @@ export interface InitializeParams {
 
 /** Wire-stable server identity returned by initialization. */
 export interface InitializeResult {
-  /** Wire-stable server identity (`another-harness-sdk-runtime`) and version. */
+  /** Wire-stable server identity (`squidharness-sdk-runtime`) and version. */
   serverInfo: { name: string; version: string }
 }
 

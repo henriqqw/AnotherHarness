@@ -2,13 +2,13 @@ import { cp, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import AgentRegistry from '@anotherharness/ah-agent'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import SkillRegistry from '@anotherharness/ah-skill'
-import ToolRuntime from '@anotherharness/ah-tools'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import AgentRegistry from '@squidharness/squid-agent'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import SkillRegistry from '@squidharness/squid-skill'
+import ToolRuntime from '@squidharness/squid-tools'
 import { expect, it } from 'vitest'
 import * as desktopOffice from '../src/office.ts'
 
@@ -42,7 +42,7 @@ it('loads Desktop Office CLI paths and removes them on disposal', async () => {
       '- name: agents', '- name: systemPrompt', '- name: tools', '- name: skills', '- name: office',
       '  config:', `    source: ${JSON.stringify(join(root, 'runtime', 'primary-runtime'))}`,
       `    root: ${JSON.stringify(join(root, 'installed'))}`,
-      `    runtimeDir: ${JSON.stringify(join(root, 'ah'))}`, '',
+      `    runtimeDir: ${JSON.stringify(join(root, 'squid'))}`, '',
     ].join('\n'))
     await ctx.loader.create({ name: 'cordis:include', config: { path: pathToFileURL(config).href } })
     await ctx.loader.await()

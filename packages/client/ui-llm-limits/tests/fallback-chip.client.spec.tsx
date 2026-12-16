@@ -3,8 +3,8 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
 import type { ComponentProps } from 'react'
-import type { ModelCatalog } from '@anotherharness/ah-api-session-controller/types'
-import type { ComboId, LlmFallbackView } from '@anotherharness/ah-llm-fallback/types'
+import type { ModelCatalog } from '@squidharness/squid-api-session-controller/types'
+import type { ComboId, LlmFallbackView } from '@squidharness/squid-llm-fallback/types'
 import { FallbackChip } from '../src/client/FallbackChip.tsx'
 import { en, zh } from '../src/client/locales.ts'
 

@@ -1,7 +1,7 @@
 /** Saved delivery queries use task storage, never Session history or Agent activation. */
-import type { Context } from '@anotherharness/cordis'
-import { SessionId } from '@anotherharness/ah-session'
-import { MessageId } from '@anotherharness/ah-llm/brand'
+import type { Context } from '@squidharness/cordis'
+import { SessionId } from '@squidharness/squid-session'
+import { MessageId } from '@squidharness/squid-llm/brand'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { ScheduleId, ScheduleInputError, createAfterScheduleRecord } from '../src/domain.ts'
 import { scheduleDomain, type ScheduleTask } from '../src/storage.ts'

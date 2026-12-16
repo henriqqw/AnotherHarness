@@ -2,13 +2,13 @@
  * The SDK profile's command-line and stdin-lifetime provider. A successful
  * parse publishes {@link SDK_APP_STARTUP_SERVICE}; the JSON-RPC server waits
  * for that service, so help starts no transport.
- * @module @anotherharness/ah-sdk-app
+ * @module @squidharness/squid-sdk-app
  */
 
 import { Command } from 'commander'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { exitOnStdinEnd, parseCmdline } from '@anotherharness/ah-cmdline'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { exitOnStdinEnd, parseCmdline } from '@squidharness/squid-cmdline'
 
 /** Stable Cordis plugin name. */
 export const name = 'sdk-app-startup'
@@ -37,12 +37,12 @@ export const Config: z<Config> = z.object({
  */
 function sdkCommand(profile: string): Command {
   return new Command()
-    .name(`ah --profile ${profile}`)
-    .description('Serve AnotherHarness SDK clients over stdio JSON-RPC.')
+    .name(`squid --profile ${profile}`)
+    .description('Serve SQUID SDK clients over stdio JSON-RPC.')
     .helpOption('-h, --help', 'show this help')
     .addHelpText('after', `
 Example:
-  ah --profile ${profile}     serve one SDK runtime until its client disconnects
+  squid --profile ${profile}     serve one SDK runtime until its client disconnects
 `)
 }
 

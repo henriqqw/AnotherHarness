@@ -20,8 +20,8 @@ describe('SidebarRoot.module.css quiet column', () => {
     expect(rule).not.toBeNull()
     const declarations = (rule![1] ?? '').split(';').map(part => part.trim()).filter(Boolean).sort()
     expect(declarations).toEqual([
-      '--ah-scrollbar-thumb-hover: transparent',
-      '--ah-scrollbar-thumb: transparent',
+      '--squid-scrollbar-thumb-hover: transparent',
+      '--squid-scrollbar-thumb: transparent',
     ].sort())
   })
 

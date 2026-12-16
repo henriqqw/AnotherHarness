@@ -7,23 +7,23 @@
  * SlotRegistry.
  */
 import { renderFileActions } from './file-actions.tsx'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { Context } from '@anotherharness/cordis'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { Context } from '@squidharness/cordis'
 import { cleanup, fireEvent, render, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { SessionLiveEventEntry, SessionListState } from '@anotherharness/ah-api-session-controller/client'
+import type { SessionLiveEventEntry, SessionListState } from '@squidharness/squid-api-session-controller/client'
 import {
   ConversationNodeAssembler, UiConversation,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 import type {
   ConversationLocationDataSource, ConversationLocationDataStore, ConversationMatch, ConversationNodeDefinition,
   ConversationStartMatch, ConversationTimelineSnapshot, ConversationTurnDataMap, ConversationViewDefinition,
   ConversationViewNode, TurnLocation,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import { apply as applyLocale, inject as localeInject } from '@anotherharness/ah-client-locale/client'
-import type { ChatFileMentions, TurnTailOwnerProps } from '@anotherharness/ah-client-ui-chat/client'
-import { makeTranslate, stubConfigForm } from '@anotherharness/ah-client-test-runtime'
+} from '@squidharness/squid-client-ui-conversation/client'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import { apply as applyLocale, inject as localeInject } from '@squidharness/squid-client-locale/client'
+import type { ChatFileMentions, TurnTailOwnerProps } from '@squidharness/squid-client-ui-chat/client'
+import { makeTranslate, stubConfigForm } from '@squidharness/squid-client-test-runtime'
 import { Deliverables, DeliverablesTail, selectDeliverables, type DeliverablesInjected } from '../src/client/Deliverables.tsx'
 import type { ReviewInjected } from '../src/client/ReviewTab.tsx'
 import { ChangesDiffStore } from '../src/client/changes-diff.ts'
@@ -36,8 +36,8 @@ import {
 } from '../src/client/turn-deliverables.ts'
 import { apply, inject } from '../src/client/index.ts'
 import { en, zh } from '../src/client/locales.ts'
-import { SessionId } from '@anotherharness/ah-session/types'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
+import { SessionId } from '@squidharness/squid-session/types'
+import type { SessionEvent } from '@squidharness/squid-session/types'
 
 function openProps(controller = new PresentedOpenController(), summaries = new ChangesSummaryStore()) {
   controller.host.set({ name: 'desktop', available: true, fileManager: 'finder' })
@@ -863,9 +863,9 @@ describe('plugin registration', () => {
     expect(entry).toBeDefined()
     expect(ctx.slots.entries('tool.call.toolview')).toHaveLength(1)
     expect(entry?.inject).toBeDefined()
-    expect(registered).toMatchObject({ kind: 'changes-review', patterns: ['ah-resource://changes-review/**'] })
+    expect(registered).toMatchObject({ kind: 'changes-review', patterns: ['squid-resource://changes-review/**'] })
     const [tabEntry] = ctx.slots.entries('sidebar.right.pane.tab')
-    expect(tabEntry?.options.key).toBe('@anotherharness/ah-client-ui-deliverables')
+    expect(tabEntry?.options.key).toBe('@squidharness/squid-client-ui-deliverables')
 
     // The prose face is live while the plugin is: a produced turn yields a
     // resolver whose matches open through the owner-supplied opener.
@@ -917,8 +917,8 @@ describe('plugin registration', () => {
     await face.openChanged(SessionId('child-session'), 5, 0)
     expect(face.hooks.presentedOpen.getSnapshot()['api/changes.open?sessionId=child-session&seq=5&index=0']).toBe('opened')
     face.openChangesReview({ sessionId: SessionId('child-session'), seq: 5, turn: 3 }, 1)
-    expect(openResource).toHaveBeenCalledWith('ah-resource://changes-review/session/child-session/5/3', { params: { index: 1 } })
-    expect((registered as { title(address: string): string }).title('ah-resource://changes-review/session/child-session/5/3')).toBe('Review · turn 3')
+    expect(openResource).toHaveBeenCalledWith('squid-resource://changes-review/session/child-session/5/3', { params: { index: 1 } })
+    expect((registered as { title(address: string): string }).title('squid-resource://changes-review/session/child-session/5/3')).toBe('Review · turn 3')
     const tabFace = tabEntry!.inject!(SessionId('child-session') as never) as unknown as ReviewInjected
     fetcher.mockResolvedValueOnce(Response.json({ turn: 3, files: [], total: 0, added: 0, deleted: 0 }))
     await tabFace.loadChangesSummary(SessionId('child-session'), 6)

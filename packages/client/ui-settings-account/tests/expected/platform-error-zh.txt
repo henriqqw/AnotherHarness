@@ -1,1 +1,1 @@
-返回 AnotherHarness操作未完成，请重试重试
+返回 SQUID操作未完成，请重试重试

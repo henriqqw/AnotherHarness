@@ -29,8 +29,8 @@
 }
 
 .panel {
-  --ah-dockkit-dock-layer: 10;
-  --ah-dockkit-float-layer: 60;
+  --squid-dockkit-dock-layer: 10;
+  --squid-dockkit-float-layer: 60;
   position: absolute;
   top: 0;
   right: 0;
@@ -46,7 +46,7 @@
 .panel :global([data-dockkit-host='dock']),
 .panel :global([data-dockkit-empty]),
 .panel :global([data-dockkit-divider]) {
-  transform: translateX(var(--ah-sidebar-width));
+  transform: translateX(var(--squid-sidebar-width));
   visibility: hidden;
   transition:
     transform var(--ds-transition-duration-slow) var(--ds-ease-in-out),
@@ -62,7 +62,7 @@
 }
 
 .panel[data-sidebar-right-panel='fullscreen'] {
-  --ah-dockkit-dock-layer: 40;
+  --squid-dockkit-dock-layer: 40;
 }
 
 /* No whole-box subtraction here: Electron drag regions are window geometry,
@@ -73,11 +73,11 @@
 
 /* Windows keeps caption controls above fullscreen file and terminal panels. */
 :global([data-windows-titlebar]) .panel[data-sidebar-right-panel='fullscreen'] {
-  max-width: calc(100vw - var(--ah-windows-sidebar-width));
+  max-width: calc(100vw - var(--squid-windows-sidebar-width));
 }
 
 :global([data-windows-titlebar]) .panel[data-sidebar-right-panel='fullscreen'] :global([data-dockkit-column='0'][data-dockkit-pane]) {
-  border-radius: var(--ah-windows-content-radius) 0 0 0;
+  border-radius: var(--squid-windows-content-radius) 0 0 0;
   corner-shape: round;
 }
 
@@ -88,17 +88,17 @@
 :global([data-platform='darwin']) .panel[data-sidebar-right-panel='fullscreen'] :global([data-dockkit-host='dock'][data-dockkit-column='0']) {
   /* Lights end near x 68; 88 leaves the same 20px of air the conversation
      header's leading controls keep after them (ui-sidebar HeaderLeadingControls). */
-  --ah-dockkit-strip-inline-start: 88px;
+  --squid-dockkit-strip-inline-start: 88px;
 }
 
 :global([data-platform='darwin']) .panel[data-sidebar-right-panel='fullscreen'] :global([data-dockkit-host='dock'][data-dockkit-column='1']) {
-  --ah-dockkit-strip-inline-start: 10px;
+  --squid-dockkit-strip-inline-start: 10px;
 }
 
 /* Window fullscreen hides the traffic lights (html[data-fullscreen], desktop
    preload); the first pane's strip keeps only the ordinary inset. */
 :global([data-platform='darwin'][data-fullscreen]) .panel[data-sidebar-right-panel='fullscreen'] :global([data-dockkit-host='dock'][data-dockkit-column='0']) {
-  --ah-dockkit-strip-inline-start: 10px;
+  --squid-dockkit-strip-inline-start: 10px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -151,7 +151,7 @@
   margin: 0;
   padding: 12px;
   color: var(--dsw-alias-label-tertiary);
-  font-size: var(--ah-content-font-size-secondary, 13px);
+  font-size: var(--squid-content-font-size-secondary, 13px);
 }
 
 /* Keep the title's icon and text in dockkit's flex row while retaining occurrence markers. */

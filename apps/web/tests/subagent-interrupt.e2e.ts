@@ -11,8 +11,8 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { SessionId as sessionId, type SessionId } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-agent'
+import { SessionId as sessionId, type SessionId } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-agent'
 import { launchWebScaffold, readPersistedEvents, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 
 const MODE = webSnapshotMode()
@@ -78,7 +78,7 @@ describe.skipIf(MODE === 'record')('web e2e: subagents/interruptByParent over th
   let childId: SessionId
 
   beforeAll(async () => {
-    sidecarRoot = await mkdtemp(join(tmpdir(), 'ah-web-subagent-interrupt-'))
+    sidecarRoot = await mkdtemp(join(tmpdir(), 'squid-web-subagent-interrupt-'))
     readyFile = join(sidecarRoot, 'hang-ready')
     // Whole-script replacement: the child's three model calls are the hang
     // (turn 1, interrupted), the parked follow-up's turn, and the waking turn.

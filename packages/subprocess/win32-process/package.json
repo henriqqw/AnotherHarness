@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-win32-process",
+  "name": "@squidharness/squid-win32-process",
   "description": "Shared low-level Win32 process, stdio, and Job Object primitives",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -27,13 +27,13 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/ah-lazy-require": "workspace:*",
+    "@squidharness/squid-lazy-require": "workspace:*",
     "koffi": "3.1.1"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   }
 }

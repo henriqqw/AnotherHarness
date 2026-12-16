@@ -1,8 +1,8 @@
 import { access, readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { Context } from '@anotherharness/cordis'
-import { SubprocessExecutableNotFoundError } from '@anotherharness/ah-subprocess'
+import type { Context } from '@squidharness/cordis'
+import { SubprocessExecutableNotFoundError } from '@squidharness/squid-subprocess'
 import { contents, filterCommand, git, harness, repository, testAgent } from './harness.ts'
 
 let ctx: Context | undefined

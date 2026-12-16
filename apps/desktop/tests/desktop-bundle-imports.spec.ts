@@ -12,7 +12,7 @@ import {
 } from '../scripts/desktop-bundle-imports.mjs'
 
 const MAIN: BundleImportPolicy = {
-  packages: new Set(['electron', 'electron-updater', '@anotherharness/ah-api-gateway']),
+  packages: new Set(['electron', 'electron-updater', '@squidharness/squid-api-gateway']),
   nodeBuiltins: true,
 }
 const PRELOAD: BundleImportPolicy = { packages: new Set(['electron', 'events', 'timers', 'url']), nodeBuiltins: false }
@@ -20,13 +20,13 @@ const PRELOAD: BundleImportPolicy = { packages: new Set(['electron', 'events', '
 describe('desktop bundle imports', () => {
   it('names the package behind a bare specifier', () => {
     expect(importPackageName('electron-updater/out/electronHttpExecutor.js')).toBe('electron-updater')
-    expect(importPackageName('@anotherharness/ah-api-gateway/stream-protocol')).toBe('@anotherharness/ah-api-gateway')
+    expect(importPackageName('@squidharness/squid-api-gateway/stream-protocol')).toBe('@squidharness/squid-api-gateway')
     expect(importPackageName('ws')).toBe('ws')
   })
 
   it('tells external specifiers from bundled and virtual module ids', () => {
     expect(isBareSpecifier('electron')).toBe(true)
-    expect(isBareSpecifier('@anotherharness/ah-home-paths')).toBe(true)
+    expect(isBareSpecifier('@squidharness/squid-home-paths')).toBe(true)
     expect(isBareSpecifier('node:fs')).toBe(true)
     expect(isBareSpecifier('./helper.js')).toBe(false)
     expect(isBareSpecifier(join(tmpdir(), 'lib', 'index.js'))).toBe(false)
@@ -39,7 +39,7 @@ describe('desktop bundle imports', () => {
       'crypto',
       'electron',
       'electron-updater/out/electronHttpExecutor.js',
-      '@anotherharness/ah-api-gateway/stream-protocol',
+      '@squidharness/squid-api-gateway/stream-protocol',
     ], MAIN)).toEqual([])
   })
 
@@ -49,20 +49,20 @@ describe('desktop bundle imports', () => {
 
   it('reports each specifier the packaged application cannot resolve once, in import order', () => {
     expect(unpackagedImports([
-      '@anotherharness/ah-home-paths',
+      '@squidharness/squid-home-paths',
       'ws',
-      '@anotherharness/ah-home-paths',
+      '@squidharness/squid-home-paths',
       'electron',
-    ], MAIN)).toEqual(['@anotherharness/ah-home-paths', 'ws'])
+    ], MAIN)).toEqual(['@squidharness/squid-home-paths', 'ws'])
   })
 })
 
 describe('packaged imports plugin', () => {
-  const root = mkdtempSync(join(tmpdir(), 'ah-desktop-bundle-imports-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid-desktop-bundle-imports-'))
   const entries = {
-    static: ['import { app } from "electron";', 'import { resolveAhHome } from "@anotherharness/ah-home-paths";', 'export const home = resolveAhHome(app);'],
-    dynamic: ['import { app } from "electron";', 'export const home = () => import("@anotherharness/ah-home-paths").then(m => m.resolveAhHome(app));'],
-    require: ['import { app } from "electron";', 'export const home = () => require("@anotherharness/ah-home-paths").resolveAhHome(app);'],
+    static: ['import { app } from "electron";', 'import { resolveSquidHome } from "@squidharness/squid-home-paths";', 'export const home = resolveSquidHome(app);'],
+    dynamic: ['import { app } from "electron";', 'export const home = () => import("@squidharness/squid-home-paths").then(m => m.resolveSquidHome(app));'],
+    require: ['import { app } from "electron";', 'export const home = () => require("@squidharness/squid-home-paths").resolveSquidHome(app);'],
     builtin: ['import { contextBridge } from "electron";', 'import { readFileSync } from "node:fs";', 'contextBridge.exposeInMainWorld("x", readFileSync);'],
   } as const
   for (const [name, lines] of Object.entries(entries)) writeFileSync(join(root, `${name}.js`), lines.join('\n'))
@@ -86,7 +86,7 @@ describe('packaged imports plugin', () => {
     }
   }
 
-  const unshipped = /imports @anotherharness\/ah-home-paths, which the packaged application does not ship/u
+  const unshipped = /imports @squidharness\/squid-home-paths, which the packaged application does not ship/u
 
   it('fails the bundle whose static import the packaged application does not ship', async () => {
     await expect(generate('static', { ...MAIN, packages: new Set(['electron']) })).rejects.toThrow(unshipped)
@@ -110,7 +110,7 @@ describe('packaged imports plugin', () => {
   })
 
   it('passes the bundles whose external imports are all packaged', async () => {
-    const policy = { ...MAIN, packages: new Set(['electron', '@anotherharness/ah-home-paths']) }
+    const policy = { ...MAIN, packages: new Set(['electron', '@squidharness/squid-home-paths']) }
     for (const entry of ['static', 'dynamic'] as const) {
       const output = await generate(entry, policy)
       expect(output.output.map(chunk => chunk.fileName)).toEqual([`${entry}.js`])

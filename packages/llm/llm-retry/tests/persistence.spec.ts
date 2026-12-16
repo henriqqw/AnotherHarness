@@ -2,10 +2,10 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import { RetryId } from '@anotherharness/ah-llm-retry'
+import { Context } from '@squidharness/cordis'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import { RetryId } from '@squidharness/squid-llm-retry'
 import type {} from '../src/index.ts'
 
 const dirs: string[] = []
@@ -17,7 +17,7 @@ afterEach(async () => {
 async function backend(): Promise<Context> {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
-  const root = await mkdtemp(join(tmpdir(), 'ah-llm-retry-jsonl-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-llm-retry-jsonl-'))
   dirs.push(root)
   await ctx.plugin(JsonlSessionPersistence, { root })
   return ctx

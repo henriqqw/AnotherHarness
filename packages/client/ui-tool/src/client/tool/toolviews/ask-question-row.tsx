@@ -1,12 +1,12 @@
 import { useCallback } from 'react'
-import { IconQuestionOutlineRegular } from '@anotherharness/ah-client-ui-primitives'
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-agent/types'
-import type { InjectFace, PropsLocale } from '@anotherharness/ah-client-ui-slots'
+import { IconQuestionOutlineRegular } from '@squidharness/squid-client-ui-primitives'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-agent/types'
+import type { InjectFace, PropsLocale } from '@squidharness/squid-client-ui-slots'
 // Also merges the userQuestions key into SessionProjectionMap for useProjection.
 import type {
   AskUserQuestionAnswerItem, AskUserQuestionItem, AskUserQuestionOption,
-} from '@anotherharness/ah-user-questions/types'
+} from '@squidharness/squid-user-questions/types'
 import type { ToolCallViewProps, UserQuestionRecord } from '../../contract/slots.ts'
 import type { AskQuestionCardModel } from '../models/ask-question-card-model.ts'
 import { singleResultText } from '../models/raw-tool-call.ts'

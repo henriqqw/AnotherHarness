@@ -1,8 +1,8 @@
 /** General Settings control for shared developer-tool visibility and previews. */
 import { useState } from 'react'
-import { Switch } from '@anotherharness/ah-client-ui-primitives'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import { Switch } from '@squidharness/squid-client-ui-primitives'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import css from './DeveloperToolsRow.module.css'
 
 /** Accepted setting and ordered mutation supplied by the settings owner. */

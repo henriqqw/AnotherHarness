@@ -1,13 +1,13 @@
 /** TestClient without a DOM: the api roster boots and connects; mount is refused; flush degrades to a microtask flush. */
-import type { ClientTransportHooks } from '@anotherharness/ah-client-connection/client'
-import { RemoteMock } from '@anotherharness/ah-remote-mock'
+import type { ClientTransportHooks } from '@squidharness/squid-client-connection/client'
+import { RemoteMock } from '@squidharness/squid-remote-mock'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { TestClient, remoteDefaultResponses, webApp } from '../src/assembly/index.ts'
 
 /** The Gateway client and what it injects: the Typert registry and the Connection. */
-const API_ROSTER = webApp.closure(['@anotherharness/ah-api-gateway'])
-const TYPERT_ONLY = webApp.pick(['@anotherharness/ah-typert-registry'])
-const globals = globalThis as { __AH_TRANSPORT__?: ClientTransportHooks }
+const API_ROSTER = webApp.closure(['@squidharness/squid-api-gateway'])
+const TYPERT_ONLY = webApp.pick(['@squidharness/squid-typert-registry'])
+const globals = globalThis as { __SQUID_TRANSPORT__?: ClientTransportHooks }
 
 describe('TestClient (node environment)', () => {
   it('boots the api roster, connects, and flushes without a DOM', async () => {
@@ -33,14 +33,14 @@ describe('TestClient (node environment)', () => {
       try { await dispose() } finally { await client.dispose() }
     })
     await expect(client.dispose()).rejects.toThrow('teardown boom')
-    expect(globals.__AH_TRANSPORT__).toBeUndefined()
+    expect(globals.__SQUID_TRANSPORT__).toBeUndefined()
     expect(mock.log.streams('$events').map(stream => stream.state)).toEqual(['cancelled'])
     await client.dispose() // idempotent after a failed teardown
   })
 
   it('rethrows a row that fails to apply and lets the next client boot', async () => {
     const failing = { apply(): void { throw new Error('apply boom') } }
-    await expect(TestClient.start({ roster: TYPERT_ONLY, provide: { '@anotherharness/ah-typert-registry': failing } }, RemoteMock.create()))
+    await expect(TestClient.start({ roster: TYPERT_ONLY, provide: { '@squidharness/squid-typert-registry': failing } }, RemoteMock.create()))
       .rejects.toThrow(/apply boom|typert-registry/)
     const mock = RemoteMock.create().load(remoteDefaultResponses)
     const client = await TestClient.start({ roster: API_ROSTER }, mock)
@@ -49,9 +49,9 @@ describe('TestClient (node environment)', () => {
   })
 
   it('refuses a provide entry for the api-remotes row, whose services are the proxies', async () => {
-    const roster = webApp.closure(['@anotherharness/ah-api-remotes'])
-    await expect(TestClient.start({ roster, provide: { '@anotherharness/ah-api-remotes': { apply() {} } } }, RemoteMock.create()))
-      .rejects.toThrow('@anotherharness/ah-api-remotes cannot be provided; its remote.<ns> services are the tier\'s proxies')
+    const roster = webApp.closure(['@squidharness/squid-api-remotes'])
+    await expect(TestClient.start({ roster, provide: { '@squidharness/squid-api-remotes': { apply() {} } } }, RemoteMock.create()))
+      .rejects.toThrow('@squidharness/squid-api-remotes cannot be provided; its remote.<ns> services are the tier\'s proxies')
   })
 
   it('reports unmatched requests alongside a failed teardown instead of hiding them', async () => {
@@ -68,7 +68,7 @@ describe('TestClient (node environment)', () => {
     })
     await mock.dispatch('nowhere/call', []).catch(() => undefined)
     await expect(client.dispose()).rejects.toThrow(/nowhere\/call \(unary\)[\s\S]*also failed to dispose: teardown boom/)
-    expect(globals.__AH_TRANSPORT__).toBeUndefined()
+    expect(globals.__SQUID_TRANSPORT__).toBeUndefined()
     expect(mock.log.streams('$events').map(stream => stream.state)).toEqual(['cancelled'])
   })
 
@@ -78,7 +78,7 @@ describe('TestClient (node environment)', () => {
     const first = client.dispose()
     const second = client.dispose()
     await second
-    expect(globals.__AH_TRANSPORT__).toBeUndefined()
+    expect(globals.__SQUID_TRANSPORT__).toBeUndefined()
     await first
   })
 
@@ -94,13 +94,13 @@ describe('TestClient (node environment)', () => {
 
   it('skips readiness on request and leaves a pre-existing page transport untouched', async () => {
     const previous: ClientTransportHooks = { fetch: () => Promise.reject(new Error('unused')) }
-    globals.__AH_TRANSPORT__ = previous
-    onTestFinished(() => { delete globals.__AH_TRANSPORT__ })
+    globals.__SQUID_TRANSPORT__ = previous
+    onTestFinished(() => { delete globals.__SQUID_TRANSPORT__ })
     const client = await TestClient.start({ roster: TYPERT_ONLY }, RemoteMock.create(), { awaitConnected: false })
-    expect(globals.__AH_TRANSPORT__).toBe(previous)
+    expect(globals.__SQUID_TRANSPORT__).toBe(previous)
     expect(client.ctx.get('typert')).toBeDefined()
     expect(() => client.connection).toThrow('provides no `connection` service')
     await client.dispose()
-    expect(globals.__AH_TRANSPORT__).toBe(previous)
+    expect(globals.__SQUID_TRANSPORT__).toBe(previous)
   })
 })

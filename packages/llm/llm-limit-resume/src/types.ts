@@ -1,17 +1,17 @@
 /**
- * Browser-safe contracts of `ah-llm-limit-resume`: the two Session events,
+ * Browser-safe contracts of `squid-llm-limit-resume`: the two Session events,
  * the `llmLimitResume` projection, the Remote shapes, and the settings the
  * shared eligibility rule reads.
- * @module @anotherharness/ah-llm-limit-resume/types
+ * @module @squidharness/squid-llm-limit-resume/types
  */
-import type { LlmFailure } from '@anotherharness/ah-llm/types'
-import type { ScheduleId } from '@anotherharness/ah-schedule/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { LlmFailure } from '@squidharness/squid-llm/types'
+import type { ScheduleId } from '@squidharness/squid-schedule/client'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type { LimitResumeId } from './brand.ts'
 
 export type { LimitResumeId }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /** Durable, non-surface record of one resume scheduled for a provider-reported reset time. */
     'llm/limit-resume-scheduled': LimitResumeScheduledEventData
@@ -20,7 +20,7 @@ declare module '@anotherharness/ah-session/types' {
   }
 }
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     /** Latest turn's provider-limit failure and the resume logged for it. */
     llmLimitResume: LlmLimitResumeState
@@ -32,7 +32,7 @@ declare module '@anotherharness/ah-session-projection/types' {
   }
 }
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** The requested turn cannot receive a resume. */
     'limit-resume/not-eligible': { readonly reason: LimitResumeIneligibleReason }

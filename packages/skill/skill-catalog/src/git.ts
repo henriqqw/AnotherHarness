@@ -3,9 +3,9 @@
  * environment, bounded output, deadlines, and the streamed tree listing.
  */
 import { homedir } from 'node:os'
-import type { Context } from '@anotherharness/cordis'
-import type { SubprocessOutcome } from '@anotherharness/ah-subprocess'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
+import type { Context } from '@squidharness/cordis'
+import type { SubprocessOutcome } from '@squidharness/squid-subprocess'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
 import type { TreeSpecials } from './bundle.ts'
 import type { GitProtocol } from './types.ts'
 

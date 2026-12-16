@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
-import type { JobsSnapshot, JobView, ObservedJob } from '@anotherharness/ah-api-job-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { JobsSnapshot, JobView, ObservedJob } from '@squidharness/squid-api-job-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
 import {
   IconChevronDownOutlineRegular, IconStopFillRegular, StateDot, TerminalBlock, useAnchoredPosition, useDismissOnOutsidePointer,
   type StateDotState, type TerminalBlockLabels,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime, TranslateNS } from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRuntime, TranslateNS } from '@squidharness/squid-client-ui-slots'
 import { NS } from './locales.ts'
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
 import css from './JobListAction.module.css'
 
 /** Registration-side business face for the job list. */

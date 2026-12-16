@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-fs-ssh",
+  "name": "@squidharness/squid-fs-ssh",
   "description": "Filesystem provider over the shared POSIX SSH helper",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -27,21 +27,21 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-ssh": "workspace:*",
-    "@anotherharness/ah-fs": "workspace:*",
-    "@anotherharness/ah-sandbox": "workspace:*",
-    "@anotherharness/ah-sandbox-policy": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-ssh": "workspace:*",
+    "@squidharness/squid-fs": "workspace:*",
+    "@squidharness/squid-sandbox": "workspace:*",
+    "@squidharness/squid-sandbox-policy": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/schemastery": "workspace:~",
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-ssh": "workspace:*",
-    "@anotherharness/ah-fs": "workspace:*",
-    "@anotherharness/ah-sandbox": "workspace:*",
-    "@anotherharness/ah-sandbox-policy": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-ssh": "workspace:*",
+    "@squidharness/squid-fs": "workspace:*",
+    "@squidharness/squid-sandbox": "workspace:*",
+    "@squidharness/squid-sandbox-policy": "workspace:*"
   }
 }

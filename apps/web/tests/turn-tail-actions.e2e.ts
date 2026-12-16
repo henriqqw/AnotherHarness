@@ -14,8 +14,8 @@ import { join } from 'node:path'
 import type { Browser, Locator, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterEach, describe, expect, it, onTestFailed, vi } from 'vitest'
-import type { ReplayOverrideDoc } from '@anotherharness/ah-llm-replay'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import type { ReplayOverrideDoc } from '@squidharness/squid-llm-replay'
+import type { SessionEvent } from '@squidharness/squid-session'
 import {
   acknowledgeReloadConnectionLoss, assertFixtureInventory, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts,
   launchWebScaffold, recordFixture, watchConsole, webSnapshotMode, type WebScaffold,
@@ -96,7 +96,7 @@ describe('web e2e: assistant IconActions wait for the turn to end', () => {
     }
     let overridePath: string | undefined
     if (buildOverride !== undefined) {
-      sidecarDir = await mkdtemp(join(tmpdir(), 'ah-web-e2e-sidecar-'))
+      sidecarDir = await mkdtemp(join(tmpdir(), 'squid-web-e2e-sidecar-'))
       overridePath = join(sidecarDir, 'replay.override.json')
       await writeFile(overridePath, JSON.stringify(buildOverride(sidecarDir)))
     }

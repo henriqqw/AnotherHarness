@@ -5,12 +5,12 @@ import {
 import {
   DisclosureRow, IconChevronRightOutlineRegular, StateDot,
   type DisclosureRowProps, type StateDotState,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type { SessionListState, SessionTarget } from '@anotherharness/ah-api-session-controller/client'
-import { shallowEqual } from '@anotherharness/ah-client-store'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { SessionStatusSnapshot } from '@anotherharness/ah-client-ui-session/client'
+} from '@squidharness/squid-client-ui-primitives'
+import type { PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type { SessionListState, SessionTarget } from '@squidharness/squid-api-session-controller/client'
+import { shallowEqual } from '@squidharness/squid-client-store'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { SessionStatusSnapshot } from '@squidharness/squid-client-ui-session/client'
 import type { WorkflowRunKey } from './locales.ts'
 import type {
   WorkflowRunMemberData, WorkflowRunPhaseData, WorkflowRunStatus,

@@ -6,17 +6,17 @@
  * SearXNG aggregates dozens of engines (Google, Bing, DuckDuckGo, GitHub,
  * arXiv, Wikipedia…) in parallel and deduplicates results by URL.
  *
- * @module @anotherharness/ah-web-search-searxng/provider
+ * @module @squidharness/squid-web-search-searxng/provider
  */
 
 import { z } from 'zod'
-import { WebError } from '@anotherharness/ah-web'
+import { WebError } from '@squidharness/squid-web'
 import type {
   WebSearchProvider,
   WebSearchRequest,
   WebSearchResult,
   WebSearchSource,
-} from '@anotherharness/ah-web'
+} from '@squidharness/squid-web'
 import type { SearXNGResponse, SearXNGResult } from './types.ts'
 
 /** Stable provider id registered on `ctx.web`. */
@@ -207,7 +207,7 @@ function firstIssue(error: z.ZodError): string {
  * `fetch` and the body read reject with the signal's own reason, which is a
  * `DOMException` named `AbortError` only when the signal was aborted without a
  * reason: `Agent.cancel()` passes an `AgentCancelCause`, and the tool-call
- * timeout policy passes an `ah-timeout` `TimeoutReason`. The signal's state
+ * timeout policy passes an `squid-timeout` `TimeoutReason`. The signal's state
  * therefore decides, not the rejection's type: any rejection while the signal is
  * aborted is a cancellation, and any other stays a provider failure.
  *

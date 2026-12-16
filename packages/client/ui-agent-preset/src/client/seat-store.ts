@@ -10,12 +10,12 @@
  * Host-effective default again.
  */
 
-import type { Context as ClientContext } from '@anotherharness/cordis'
+import type { Context as ClientContext } from '@squidharness/cordis'
 // Type-only: pulls the ctx.remote merge into this program.
-import type {} from '@anotherharness/ah-api-remotes/client'
-import type { SessionSummary } from '@anotherharness/ah-api-session-controller/client'
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
-import type {} from '@anotherharness/ah-agent-preset-registry/types'
+import type {} from '@squidharness/squid-api-remotes/client'
+import type { SessionSummary } from '@squidharness/squid-api-session-controller/client'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
+import type {} from '@squidharness/squid-agent-preset-registry/types'
 import { presetOptions, readRoster } from './settings-store.ts'
 import type { AgentPresetOption } from './settings-store.ts'
 

@@ -4,10 +4,10 @@ import { existsSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import type { Context, Plugin } from '@anotherharness/cordis'
-import type {} from '@anotherharness/cordis-plugin-loader'
-import type { WebBootGraph } from '@anotherharness/ah-client-modules/client'
-import type {} from '@anotherharness/ah-client-modules'
+import type { Context, Plugin } from '@squidharness/cordis'
+import type {} from '@squidharness/cordis-plugin-loader'
+import type { WebBootGraph } from '@squidharness/squid-client-modules/client'
+import type {} from '@squidharness/squid-client-modules'
 
 /** Observed Loader entries, registered plugin instances, loaded modules, and delivered Client entries. */
 export interface RuntimeRoster {

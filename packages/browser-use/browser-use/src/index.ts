@@ -1,12 +1,12 @@
 /**
  * Exclusive named registration for the browser-use capability.
- * @module @anotherharness/ah-browser-use
+ * @module @squidharness/squid-browser-use
  */
 
-import { Context, Service } from '@anotherharness/cordis'
+import { Context, Service } from '@squidharness/cordis'
 import type { BrowserUseProviderName } from './brand.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     browserUse: BrowserUseRegistry
   }

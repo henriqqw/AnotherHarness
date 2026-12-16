@@ -1,8 +1,8 @@
 /** Parent adapter that fails if the composition-only Loader test starts a turn. */
 
-import type { Context } from '@anotherharness/cordis'
-import type { GenerateOptions, StreamChunk } from '@anotherharness/ah-llm'
-import { LlmAdapter } from '@anotherharness/ah-llm'
+import type { Context } from '@squidharness/cordis'
+import type { GenerateOptions, StreamChunk } from '@squidharness/squid-llm'
+import { LlmAdapter } from '@squidharness/squid-llm'
 
 class CompositionOnlyAdapter extends LlmAdapter {
   async * stream(_options: GenerateOptions): AsyncIterable<StreamChunk> {

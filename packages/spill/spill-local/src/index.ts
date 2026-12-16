@@ -1,20 +1,20 @@
 /**
  * `LocalSpillStore`: the host-filesystem implementation of the
- * `@anotherharness/ah-spill` storage seam. Persists oversized text to a
+ * `@squidharness/squid-spill` storage seam. Persists oversized text to a
  * private, session-scoped file (see `./store.ts` for the traversal-safe naming
  * and exclusive owner-only write) and returns a path locator plus local
  * read/grep retrieval guidance. After activation it runs one best-effort
  * startup sweep that reclaims spill files older than `cleanupPeriodDays`.
  *
- * @module @anotherharness/ah-spill-local
+ * @module @squidharness/squid-spill-local
  */
 
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { resolve } from 'node:path'
 import { tmpdir } from 'node:os'
-import z from '@anotherharness/schemastery'
-import { SpillLocator, SpillStore } from '@anotherharness/ah-spill'
-import type { SaveTextSpill, SpillRef } from '@anotherharness/ah-spill'
+import z from '@squidharness/schemastery'
+import { SpillLocator, SpillStore } from '@squidharness/squid-spill'
+import type { SaveTextSpill, SpillRef } from '@squidharness/squid-spill'
 import { gatherSweepRoots, sweepSpillRoots } from './cleanup.ts'
 import type { SweepRoot, WarnFn } from './cleanup.ts'
 import { privateRoot, saveTextFile } from './store.ts'
@@ -118,7 +118,7 @@ export class LocalSpillStore extends SpillStore {
 
   /**
    * The roots the startup sweep covers: each discovered prior-default
-   * `ah-spill-*` temp root (see {@link discoverDefaultRoots}), pruned when
+   * `squid-spill-*` temp root (see {@link discoverDefaultRoots}), pruned when
    * emptied, plus the active/configured root, which is never itself pruned while
    * the live process may write into it. Empty session directories are pruned in
    * every root. Filesystem identity de-duplicates aliases before the active root
@@ -135,7 +135,7 @@ export class LocalSpillStore extends SpillStore {
   }
 
   /**
-   * The directory scanned for prior default `ah-spill-*` roots — the OS tmpdir,
+   * The directory scanned for prior default `squid-spill-*` roots — the OS tmpdir,
    * where {@link privateRoot} creates them (accumulation only happens there). A
    * test overrides this to point discovery at an isolated fixture instead of the
    * real tmpdir; it is a test seam, not a deployment knob.

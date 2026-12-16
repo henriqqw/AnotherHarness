@@ -1,15 +1,15 @@
 /** Optional Remote contribution and reasoning-slot registration lifecycle. */
-import type { Context } from '@anotherharness/cordis'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type {} from '@anotherharness/ah-api-remotes/client'
-import type {} from '@anotherharness/ah-client-locale/client'
-import type {} from '@anotherharness/ah-client-ui-chat/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-settings/client'
-import type {} from '@anotherharness/ah-client-ui-plugin-manager/client'
-import type {} from '@anotherharness/ah-experimental-client-ui-cot-translation/remote'
-import type { RemoteResult, TypertRemoteContribution } from '@anotherharness/ah-typert-protocol'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import type { Context } from '@squidharness/cordis'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type {} from '@squidharness/squid-api-remotes/client'
+import type {} from '@squidharness/squid-client-locale/client'
+import type {} from '@squidharness/squid-client-ui-chat/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-settings/client'
+import type {} from '@squidharness/squid-client-ui-plugin-manager/client'
+import type {} from '@squidharness/squid-experimental-client-ui-cot-translation/remote'
+import type { RemoteResult, TypertRemoteContribution } from '@squidharness/squid-typert-protocol'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import type { CotTranslationPreferences, CotTranslationSnapshot } from '../preferences.ts'
 import { TranslationBody, type TranslationBodyInjected } from './TranslationBody.tsx'
 import { TranslationSettings } from './TranslationSettings.tsx'
@@ -103,7 +103,7 @@ async function registerUi(ctx: Context, lifetime: AbortController): Promise<void
     inject: injected,
   }, TranslationBody))
   ctx.slots.inject('plugins.bundle.config', () => ctx.slots.register({
-    name: 'plugins.bundle.config', key: '@anotherharness/ah-experimental-cot-translation-bundle', locale: NS,
+    name: 'plugins.bundle.config', key: '@squidharness/squid-experimental-cot-translation-bundle', locale: NS,
     inject: () => {
       const face = form.inject()
       return { ...face, hooks: { ...face.hooks, availableProviders }, refreshProviders: invalidate }

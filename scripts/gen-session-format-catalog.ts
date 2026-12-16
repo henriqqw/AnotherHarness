@@ -38,7 +38,7 @@ interface RawManifest {
   readonly dependencies?: Readonly<Record<string, unknown>>
   readonly peerDependencies?: Readonly<Record<string, unknown>>
   readonly devDependencies?: Readonly<Record<string, unknown>>
-  readonly ah?: {
+  readonly squid?: {
     readonly sessionFormatMigration?: Readonly<Record<string, unknown>>
   }
 }
@@ -87,9 +87,9 @@ export function collectSessionFormatMigrations(
   for (const discovered of globSync('packages/session/session-format-v*-to-v*/package.json', { cwd: scanRoot }).sort()) {
     const rel = discovered.replaceAll('\\', '/')
     const manifest = readJson(resolve(scanRoot, rel))
-    const metadata = manifest.ah?.sessionFormatMigration
+    const metadata = manifest.squid?.sessionFormatMigration
     if (metadata === undefined) {
-      throw new Error(`gen-session-format-catalog: ${rel} lacks ah.sessionFormatMigration`)
+      throw new Error(`gen-session-format-catalog: ${rel} lacks squid.sessionFormatMigration`)
     }
     const allowed: ReadonlySet<string> = new Set<keyof SessionFormatMigrationDeclaration>([
       'from', 'to', 'export', 'migration', 'sourceCodec', 'targetCodec',
@@ -101,7 +101,7 @@ export function collectSessionFormatMigrations(
     const from = safeVersion(metadata['from'], `${rel} from`)
     const to = safeVersion(metadata['to'], `${rel} to`)
     if (to !== from + 1) throw new Error(`gen-session-format-catalog: ${rel} must declare adjacent v${from}->v${from + 1}`)
-    const expectedPackageName = `@anotherharness/ah-session-format-v${from}-to-v${to}`
+    const expectedPackageName = `@squidharness/squid-session-format-v${from}-to-v${to}`
     if (packageName !== expectedPackageName) {
       throw new Error(`gen-session-format-catalog: ${rel} name must be ${expectedPackageName}`)
     }
@@ -134,11 +134,11 @@ export function collectSessionFormatMigrations(
     throw new Error(`gen-session-format-catalog: migration inventory does not end exactly at current v${currentVersion}`)
   }
   const catalog = readJson(resolve(scanRoot, 'packages/session/session-format-catalog/package.json'))
-  if (catalog.dependencies?.['@anotherharness/ah-session'] !== undefined
-    || catalog.peerDependencies?.['@anotherharness/ah-session'] === undefined
-    || catalog.devDependencies?.['@anotherharness/ah-session'] === undefined) {
+  if (catalog.dependencies?.['@squidharness/squid-session'] !== undefined
+    || catalog.peerDependencies?.['@squidharness/squid-session'] === undefined
+    || catalog.devDependencies?.['@squidharness/squid-session'] === undefined) {
     throw new Error(
-      'gen-session-format-catalog: catalog must share @anotherharness/ah-session through peer + dev dependencies',
+      'gen-session-format-catalog: catalog must share @squidharness/squid-session through peer + dev dependencies',
     )
   }
   for (const [index, declaration] of declarations.entries()) {
@@ -201,9 +201,9 @@ export function renderSessionFormatCatalog(
     ' * The direct imports make historical readability independent of mounted plugins.',
     ' */',
     '',
-    "import { KNOWN_SESSION_EVENT_TYPES } from '@anotherharness/ah-session'",
-    "import { createSessionFormatCatalog } from '@anotherharness/ah-session-format'",
-    "import type { SessionFormatCatalogOptions } from '@anotherharness/ah-session-format'",
+    "import { KNOWN_SESSION_EVENT_TYPES } from '@squidharness/squid-session'",
+    "import { createSessionFormatCatalog } from '@squidharness/squid-session-format'",
+    "import type { SessionFormatCatalogOptions } from '@squidharness/squid-session-format'",
     "import { validateInstalledCurrentSessionArtifact, validateInstalledCurrentSessionHeader } from './current.ts'",
     ...imports,
     '',

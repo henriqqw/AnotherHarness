@@ -5,8 +5,8 @@
  * hero draw, and the cube the body's icon-less capsules fall back to.
  */
 import type { ReactNode } from 'react'
-import type { IconProps } from '@anotherharness/ah-client-ui-primitives'
-import type { PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import type { IconProps } from '@squidharness/squid-client-ui-primitives'
+import type { PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import css from './GuideBody.module.css'
 
 /**

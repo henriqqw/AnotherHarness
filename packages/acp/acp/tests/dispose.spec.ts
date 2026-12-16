@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { PROTOCOL_VERSION } from '@agentclientprotocol/sdk'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { StreamChunk } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
+import type { Agent } from '@squidharness/squid-agent'
+import type { StreamChunk } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
 import { makeBridgeHarness, type BridgeHarness } from './harness.ts'
 
 describe('ACP connection ownership', () => {

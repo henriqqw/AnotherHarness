@@ -1,5 +1,5 @@
 /** Installed release version in General Settings for Web and Desktop. */
-import type { PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import type { PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import css from './CurrentVersionRow.module.css'
 
 /**
@@ -8,7 +8,7 @@ import css from './CurrentVersionRow.module.css'
  * @returns the current release label, or nothing when build metadata is absent.
  */
 export function CurrentVersionRow({ t }: PropsRuntime<'settings.general.item'> & PropsLocale<'settings'>) {
-  const version = process.env.AH_CLIENT_VERSION
+  const version = process.env.SQUID_CLIENT_VERSION
   if (version === undefined) return null
   return <div className={css.row}>{t('general.currentVersion', { version })}</div>
 }

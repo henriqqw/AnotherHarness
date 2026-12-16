@@ -5,54 +5,54 @@
 /:
   en: 02791b7ff9ec3da8
   zh: 52c107e5f5ebc3b8
-/anotherharness-ah-session-usage:
-  en: c8b7bab37afa94b9
-  zh: 860f0004d2e21584
-/anotherharness-ah-session-usage/summary:
+/squidharness-squid-session-usage:
+  en: d4dbb97cfc5d6a36
+  zh: 8a0a40bd726d8ccb
+/squidharness-squid-session-usage/summary:
   en: 3bd58782b414ae38
   zh: ecdc45e5dbbdadd2
-/anotherharness-ah-session-usage/table-of-contents:
+/squidharness-squid-session-usage/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-session-usage/use-this-package:
+/squidharness-squid-session-usage/use-this-package:
   en: a2d40befbbe36675
   zh: 3b0d928410331e9a
-/anotherharness-ah-session-usage/use-this-package/composition:
+/squidharness-squid-session-usage/use-this-package/composition:
   en: cbc584b3f364ff7a
   zh: abc5a230b2370069
-/anotherharness-ah-session-usage/use-this-package/the-summary:
+/squidharness-squid-session-usage/use-this-package/the-summary:
   en: 192bc16edb1855a2
   zh: 770414e207f34c29
-/anotherharness-ah-session-usage/use-this-package/failures-and-recovery:
+/squidharness-squid-session-usage/use-this-package/failures-and-recovery:
   en: 15129eb263e36520
   zh: 689310b7c936abc1
-/anotherharness-ah-session-usage/understand-the-implementation:
+/squidharness-squid-session-usage/understand-the-implementation:
   en: 42b15ac6321706aa
   zh: 4ed0861911abaf5d
-/anotherharness-ah-session-usage/understand-the-implementation/design-concept:
+/squidharness-squid-session-usage/understand-the-implementation/design-concept:
   en: 8882e52a4d491e06
   zh: 15b47a27834a125e
-/anotherharness-ah-session-usage/understand-the-implementation/source-map:
+/squidharness-squid-session-usage/understand-the-implementation/source-map:
   en: f7c54bfc4407d8dd
   zh: 11393dc36ad3a300
-/anotherharness-ah-session-usage/understand-the-implementation/read-ladder:
+/squidharness-squid-session-usage/understand-the-implementation/read-ladder:
   en: e64813235fb7554b
   zh: bc62205e50218e7c
-/anotherharness-ah-session-usage/understand-the-implementation/fold-rules:
+/squidharness-squid-session-usage/understand-the-implementation/fold-rules:
   en: 9c6ddfb8caef6702
   zh: ba13f39f38b5bbdf
-/anotherharness-ah-session-usage/further-exploration:
+/squidharness-squid-session-usage/further-exploration:
   en: 892532503641f0b4
   zh: 2ac4d6427c69dc1c
-/anotherharness-ah-session-usage/model-experience:
+/squidharness-squid-session-usage/model-experience:
   en: dcd4023ea2578164
   zh: d6fddbf666a48054
-/anotherharness-ah-session-usage/model-experience/kv-cache-effect:
+/squidharness-squid-session-usage/model-experience/kv-cache-effect:
   en: 47f982e326fe77fd
   zh: c2241315dc0c89c9
-/anotherharness-ah-session-usage/known-limitations-and-deferred-work:
+/squidharness-squid-session-usage/known-limitations-and-deferred-work:
   en: 6bed6333ba262fa2
   zh: 31ddf730da6da1be
-/anotherharness-ah-session-usage/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-session-usage/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

@@ -1,12 +1,12 @@
 import { mountWorkingDirectoryFixture } from '../../../subagent/subagent/tests/working-directory-fixture.ts'
-import { createUserMessage, type StreamChunk } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
+import { createUserMessage, type StreamChunk } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { PROTOCOL_VERSION } from '@agentclientprotocol/sdk'
-import { SessionId } from '@anotherharness/ah-session'
+import { SessionId } from '@squidharness/squid-session'
 import { setImmediate } from 'node:timers/promises'
-import SubagentRuntime, { NO_START_CAPABILITIES } from '@anotherharness/ah-subagent'
-import { defineContentToolFixture } from '@anotherharness/ah-tools'
+import SubagentRuntime, { NO_START_CAPABILITIES } from '@squidharness/squid-subagent'
+import { defineContentToolFixture } from '@squidharness/squid-tools'
 import { toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import {
   errorResponse,
@@ -16,7 +16,7 @@ import {
   type BridgeHarness,
 } from './harness.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { fileURLToPath } from 'node:url'
-import { LspConnection } from '@anotherharness/ah-lsp-stdio'
-import type { ConnectionWriter } from '@anotherharness/ah-lsp-stdio/src/connection.ts'
-import { scrubbedParentEnv } from '@anotherharness/ah-subprocess'
-import { spawnSubprocess } from '@anotherharness/ah-subprocess-local/src/spawn.ts'
+import { LspConnection } from '@squidharness/squid-lsp-stdio'
+import type { ConnectionWriter } from '@squidharness/squid-lsp-stdio/src/connection.ts'
+import { scrubbedParentEnv } from '@squidharness/squid-subprocess'
+import { spawnSubprocess } from '@squidharness/squid-subprocess-local/src/spawn.ts'
 
 const fixtureServer = fileURLToPath(new URL('./fixture-server.ts', import.meta.url))
 
@@ -50,11 +50,11 @@ describe('LspConnection', () => {
     expect(result).toMatchObject({ capabilities: { hoverProvider: true } })
   })
 
-  it('forwards explicit AH_* env entries to the child', async () => {
-    // A configured AH_* fact must reach the child: the seam scrubs only the
+  it('forwards explicit SQUID_* env entries to the child', async () => {
+    // A configured SQUID_* fact must reach the child: the seam scrubs only the
     // ambient namespace, and the explicit entry merges after that scrub. The
     // fixture echoes the named variable back as hover text.
-    const conn = connect({ LSP_FAKE_ECHO_ENV: 'AH_LSP_TEST_FACT', AH_LSP_TEST_FACT: 'managed' })
+    const conn = connect({ LSP_FAKE_ECHO_ENV: 'SQUID_LSP_TEST_FACT', SQUID_LSP_TEST_FACT: 'managed' })
     await conn.request('initialize', { capabilities: {} })
     expect(await conn.request('textDocument/hover', {})).toEqual({ contents: 'managed' })
   })

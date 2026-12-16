@@ -4,9 +4,9 @@ import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises'
 import { homedir, tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { DirectoryPickerError } from '@anotherharness/ah-host-directory-picker'
-import type { DirectoryPickerBrowseCapability } from '@anotherharness/ah-host-directory-picker'
+import { Context } from '@squidharness/cordis'
+import { DirectoryPickerError } from '@squidharness/squid-host-directory-picker'
+import type { DirectoryPickerBrowseCapability } from '@squidharness/squid-host-directory-picker'
 import BrowseDirectoryPicker, { boundedInsert, fullyQualified, hostTranslationFacts, listWithin, raceAbort } from '../src/index.ts'
 import type { ListingCandidate } from '../src/index.ts'
 
@@ -15,7 +15,7 @@ let capability: DirectoryPickerBrowseCapability
 let dispose: () => Promise<void>
 
 beforeAll(async () => {
-  root = await mkdtemp(join(tmpdir(), 'ah-browse-'))
+  root = await mkdtemp(join(tmpdir(), 'squid-browse-'))
   await mkdir(join(root, 'projects'))
   await mkdir(join(root, 'projects', 'harness'))
   await mkdir(join(root, '.hidden-dir'))

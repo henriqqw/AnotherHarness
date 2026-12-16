@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { SessionFormatEvent, SessionFormatJsonObject, SessionFormatJsonValue } from '@anotherharness/ah-session-format'
+import type { SessionFormatEvent, SessionFormatJsonObject, SessionFormatJsonValue } from '@squidharness/squid-session-format'
 import { mapEventMessages, rewritePluginSource, rewriteV3MessageSource } from '../src/sources.ts'
 
 function event(type: string, data: SessionFormatJsonObject): SessionFormatEvent {
@@ -57,8 +57,8 @@ describe('rewritePluginSource', () => {
   it('rewrites renamed and role-sensitive producers, dropping the plugin field', () => {
     expect(rewritePluginSource({ kind: 'plugin', plugin: 'tools-ptc' }, 1, 'user')).toEqual({ kind: 'ptc-mode' })
     expect(rewritePluginSource({ kind: 'plugin', plugin: 'tools-code-mode' }, 1, 'user')).toEqual({ kind: 'ptc-mode' })
-    expect(rewritePluginSource({ kind: 'plugin', plugin: '@anotherharness/ah-system-prompt' }, 1, 'system')).toEqual({ kind: 'system-prompt' })
-    expect(rewritePluginSource({ kind: 'plugin', plugin: '@anotherharness/ah-system-prompt' }, 1, 'user')).toEqual({ kind: 'runtime-context' })
+    expect(rewritePluginSource({ kind: 'plugin', plugin: '@squidharness/squid-system-prompt' }, 1, 'system')).toEqual({ kind: 'system-prompt' })
+    expect(rewritePluginSource({ kind: 'plugin', plugin: '@squidharness/squid-system-prompt' }, 1, 'user')).toEqual({ kind: 'runtime-context' })
     expect(rewritePluginSource({ kind: 'plugin', plugin: 'external', extra: true }, 1, 'user')).toEqual({ kind: 'plugin:external', extra: true })
   })
 
@@ -67,6 +67,13 @@ describe('rewritePluginSource', () => {
     expect(rewritePluginSource({ kind: 'plugin', plugin: '@deepseek-ai/dsh-system-prompt' }, 1, 'user')).toEqual({ kind: 'runtime-context' })
     expect(rewritePluginSource({ kind: 'plugin', plugin: 'dsh-compaction-basic' }, 1, 'user')).toEqual({ kind: 'compact-basic' })
     expect(rewritePluginSource({ kind: 'plugin', plugin: 'dsh-session-title-llm' }, 1, 'user')).toEqual({ kind: 'dsh-session-title-llm' })
+  })
+
+  it('maps plugin identities released V3 logs recorded before the SQUID rename', () => {
+    expect(rewritePluginSource({ kind: 'plugin', plugin: '@anotherharness/ah-system-prompt' }, 1, 'system')).toEqual({ kind: 'system-prompt' })
+    expect(rewritePluginSource({ kind: 'plugin', plugin: '@anotherharness/ah-system-prompt' }, 1, 'user')).toEqual({ kind: 'runtime-context' })
+    expect(rewritePluginSource({ kind: 'plugin', plugin: 'ah-compaction-basic' }, 1, 'user')).toEqual({ kind: 'compact-basic' })
+    expect(rewritePluginSource({ kind: 'plugin', plugin: 'ah-session-title-llm' }, 1, 'user')).toEqual({ kind: 'ah-session-title-llm' })
   })
 
   it('refuses a plugin field that is not a string', () => {
@@ -83,7 +90,7 @@ describe('rewritePluginSource', () => {
     expect(rewritePluginSource({ kind: 'plugin', plugin: 'agent-instructions', form: 'instructions', changes: [] }, 3, 'user'))
       .toEqual({ kind: 'agent-instructions', form: 'instructions', changes: [] })
     expect(rewritePluginSource({ kind: 'plugin', plugin: 'tool-jobs' }, 3, 'user')).toEqual({ kind: 'tool-jobs' })
-    expect(rewritePluginSource({ kind: 'plugin', plugin: '@anotherharness/ah-system-prompt' }, 3, 'system')).toEqual({ kind: 'system-prompt' })
+    expect(rewritePluginSource({ kind: 'plugin', plugin: '@squidharness/squid-system-prompt' }, 3, 'system')).toEqual({ kind: 'system-prompt' })
   })
 })
 

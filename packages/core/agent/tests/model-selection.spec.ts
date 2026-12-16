@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
+import { Context } from '@squidharness/cordis'
+import SystemPrompt from '@squidharness/squid-system-prompt'
 import {
   agentEvents,
   installModelSelection,
@@ -16,8 +16,8 @@ import LlmRuntime, {
   type LlmProviderInfo,
   type StreamChunk,
   type UserMessage,
-} from '@anotherharness/ah-llm'
-import { Session, SessionId } from '@anotherharness/ah-session'
+} from '@squidharness/squid-llm'
+import { Session, SessionId } from '@squidharness/squid-session'
 
 const SIGNAL = new AbortController().signal
 const INPUT = createUserMessage({

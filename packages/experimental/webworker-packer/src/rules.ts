@@ -65,9 +65,9 @@ export const PAGE_ASSETS: readonly string[] = [
  * `worker-host.ts`.
  */
 export const IMAGE_ENTRY_SEEDS: readonly string[] = [
-  '@anotherharness/ah-app-boot',
-  '@anotherharness/ah-cmdline',
-  '@anotherharness/cordis',
-  '@anotherharness/cordis-plugin-include',
+  '@squidharness/squid-app-boot',
+  '@squidharness/squid-cmdline',
+  '@squidharness/cordis',
+  '@squidharness/cordis-plugin-include',
   'js-yaml',
 ]

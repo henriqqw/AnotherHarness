@@ -75,13 +75,13 @@ describe('MarkdownText local-path images', () => {
   })
 
   it('accepts only the Desktop file route from a local image resolver', () => {
-    const src = 'ah-app://app/api/file?path=%2Ftmp%2Fgraph.png'
+    const src = 'squid-app://app/api/file?path=%2Ftmp%2Fgraph.png'
     const view = render(<MarkdownText text={LOCAL_IMAGE} streaming pathImages={{ resolve: () => src }} />)
     expect(view.container.querySelector('img')).toBeNull()
     view.rerender(<MarkdownText text={LOCAL_IMAGE} pathImages={{ resolve: () => src }} />)
     expect(view.getByRole('img').getAttribute('src')).toBe(src)
-    for (const result of ['ah-app://shell/api/file?path=x', 'ah-app://app/assets/image.png',
-      'ah-app://app/api/file-other?path=x', 'ah-app://app.example/api/file?path=x']) {
+    for (const result of ['squid-app://shell/api/file?path=x', 'squid-app://app/assets/image.png',
+      'squid-app://app/api/file-other?path=x', 'squid-app://app.example/api/file?path=x']) {
       view.rerender(<MarkdownText text={LOCAL_IMAGE} pathImages={{ resolve: () => result }} />)
       expect(view.container.querySelector('img')).toBeNull()
     }

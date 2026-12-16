@@ -1,7 +1,7 @@
 /** Filesystem ownership for the Electron-managed desktop installation. */
 
 import { join } from 'node:path'
-import { resolveAhHome } from '@anotherharness/ah-home-paths'
+import { resolveSquidHome } from '@squidharness/squid-home-paths'
 
 /** Stable desktop installation paths under the shared Harness home. */
 export interface DesktopPaths {
@@ -11,12 +11,12 @@ export interface DesktopPaths {
 
 /**
  * Resolve every Electron-owned path without changing the shared data roots.
- * @param ahHome - Harness home shared with npm-installed ah.
+ * @param squidHome - Harness home shared with npm-installed squid.
  * @returns immutable desktop path set.
  */
-export function resolveDesktopPaths(ahHome: string = resolveAhHome()): DesktopPaths {
+export function resolveDesktopPaths(squidHome: string = resolveSquidHome()): DesktopPaths {
   return {
-    profile: join(ahHome, 'profiles', 'desktop'),
-    lock: join(ahHome, 'profiles', 'desktop', 'lock'),
+    profile: join(squidHome, 'profiles', 'desktop'),
+    lock: join(squidHome, 'profiles', 'desktop', 'lock'),
   }
 }

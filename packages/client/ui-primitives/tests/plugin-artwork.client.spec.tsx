@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import {
   GuideArtworkBrowser, GuideArtworkFiles,
   PluginArtworkDefault, PluginArtworkLoop, PluginArtworkSearch, PluginArtworkSubagent, PluginArtworkTerminal,
-} from '@anotherharness/ah-client-ui-primitives'
+} from '@squidharness/squid-client-ui-primitives'
 
 afterEach(cleanup)
 

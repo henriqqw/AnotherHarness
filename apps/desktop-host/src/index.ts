@@ -2,12 +2,12 @@
 
 import { delimiter, join } from 'node:path'
 import { inspect } from 'node:util'
-import { loadLayeredEnv, loadProfileDirectory, reportSkippedBundles } from '@anotherharness/ah-app-boot'
-import { runProfile } from '@anotherharness/ah/profile-boot'
-import type {} from '@anotherharness/ah-client-connection'
-import type {} from '@anotherharness/ah-host-webserver'
-import type {} from '@anotherharness/ah-deepseek-account'
-import { resolveAhHome } from '@anotherharness/ah-home-paths'
+import { loadLayeredEnv, loadProfileDirectory, reportSkippedBundles } from '@squidharness/squid-app-boot'
+import { runProfile } from '@squidharness/squid/profile-boot'
+import type {} from '@squidharness/squid-client-connection'
+import type {} from '@squidharness/squid-host-webserver'
+import type {} from '@squidharness/squid-deepseek-account'
+import { resolveSquidHome } from '@squidharness/squid-home-paths'
 import * as desktopOffice from './office.ts'
 
 import { installDesktopUpdateTaskControl } from './update-tasks.ts'
@@ -19,11 +19,11 @@ async function main(): Promise<void> {
   const runtimeDir = process.argv[2] as string
   const projectDir = process.argv[3] as string
   installOfficeEngineResolution(runtimeDir)
-  const installAnchor = join(runtimeDir, 'node_modules', '@anotherharness', 'ah', 'package.json')
-  const profile = loadProfileDirectory('ah', projectDir, installAnchor)
-  reportSkippedBundles('ah', profile)
+  const installAnchor = join(runtimeDir, 'node_modules', '@squidharness', 'squid', 'package.json')
+  const profile = loadProfileDirectory('squid', projectDir, installAnchor)
+  reportSkippedBundles('squid', profile)
   const application = runProfile({
-    environment: loadLayeredEnv('ah'),
+    environment: loadLayeredEnv('squid'),
     profile: 'desktop',
     resolvedProfile: { profile, installAnchor },
     patchFiles: [],
@@ -34,7 +34,7 @@ async function main(): Promise<void> {
         args: ['--expose-internals', process.argv[5]],
         env: {
           ELECTRON_RUN_AS_NODE: '1',
-          AH_DESKTOP_NODE_EXECUTABLE: process.execPath,
+          SQUID_DESKTOP_NODE_EXECUTABLE: process.execPath,
           PATH: `${process.argv[6] ?? ''}${delimiter}${process.env.PATH ?? ''}`,
         },
       },
@@ -95,7 +95,7 @@ async function main(): Promise<void> {
   await ctx.plugin(desktopOffice, {
     runtimeDir,
     source: process.argv[4] ?? join(runtimeDir, '..', 'runtime', 'primary-runtime'),
-    root: join(resolveAhHome(), 'ah-runtimes', 'ah-primary-runtime'),
+    root: join(resolveSquidHome(), 'squid-runtimes', 'squid-primary-runtime'),
   })
   installPlatformSessionPublisher(ctx, (session) => {
     if (process.connected) process.send?.({ type: 'platform-session', session })

@@ -1,13 +1,13 @@
 /**
  * Model-facing UTF-8 read. It performs one provider stat for type, routing, and observed version,
  * streams large or size-unknown files, renders a bounded window, then emits the observation.
- * @module @anotherharness/ah-tool-fs/src/read
+ * @module @squidharness/squid-tool-fs/src/read
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { defineTool } from '@anotherharness/ah-tools'
-import type { GenericCallView, ReadResultView, ToolResult } from '@anotherharness/ah-tools'
-import type {} from '@anotherharness/ah-fs'
+import type { Context } from '@squidharness/cordis'
+import { defineTool } from '@squidharness/squid-tools'
+import type { GenericCallView, ReadResultView, ToolResult } from '@squidharness/squid-tools'
+import type {} from '@squidharness/squid-fs'
 import { buildWindow, formatReadOutput, langFromPath, readMetaFromMeta } from './read-render.ts'
 import { resolveRegularReadTarget } from './read-target.ts'
 

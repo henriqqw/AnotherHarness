@@ -6,22 +6,22 @@
  *
  * Per-session storage follows the client service pattern (InputTriggerService /
  * CommandUiRuntime): a lazy service-internal map whose entry is deleted by the
- * owning scope's disposer. The host `ah-scope` ScopedLayers registry does
+ * owning scope's disposer. The host `squid-scope` ScopedLayers registry does
  * does not belong here: it derives scope from the host carrier mechanism
  * (object-keyed), while client scopes tag contexts with branded SessionId
  * strings, and it models global+shadow named registries — this is a
  * per-session singleton with no global layer to merge.
  */
-import type {} from '@anotherharness/ah-client-product-analytics/client'
-import { Service } from '@anotherharness/cordis'
-import type { Context } from '@anotherharness/cordis'
-import type { SessionBinding } from '@anotherharness/ah-api-session-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { WeakMapWithValues } from '@anotherharness/ah-util-values'
+import type {} from '@squidharness/squid-client-product-analytics/client'
+import { Service } from '@squidharness/cordis'
+import type { Context } from '@squidharness/cordis'
+import type { SessionBinding } from '@squidharness/squid-api-session-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { WeakMapWithValues } from '@squidharness/squid-util-values'
 import { ModelCatalogDirectory } from './catalog.ts'
 import { ModelDirectory } from './directory.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     modelDirectories: ModelDirectoryResolver
   }

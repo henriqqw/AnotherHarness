@@ -10,12 +10,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import * as SessionStatsPlugin from '@anotherharness/ah-session-stats'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import * as SessionStatsPlugin from '@squidharness/squid-session-stats'
 
 let root: string | undefined
 let context: Context | undefined
@@ -28,7 +28,7 @@ afterEach(async () => {
 })
 
 async function loadYaml(lines: readonly string[]): Promise<Context> {
-  root = await mkdtemp(join(tmpdir(), 'ah-session-stats-loader-'))
+  root = await mkdtemp(join(tmpdir(), 'squid-session-stats-loader-'))
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [...lines, ''].join('\n'))
 
@@ -37,9 +37,9 @@ async function loadYaml(lines: readonly string[]): Promise<Context> {
   await context.plugin(Loader)
   context.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@anotherharness/ah-session', SessionStore],
-    ['@anotherharness/ah-session-projection', SessionProjectionRegistry],
-    ['@anotherharness/ah-session-stats', SessionStatsPlugin],
+    ['@squidharness/squid-session', SessionStore],
+    ['@squidharness/squid-session-projection', SessionProjectionRegistry],
+    ['@squidharness/squid-session-stats', SessionStatsPlugin],
   ])
   context.loader.internal = {
     version: 'v2',
@@ -59,9 +59,9 @@ async function loadYaml(lines: readonly string[]): Promise<Context> {
 describe('real Loader composition', () => {
   it('loads the shipped session-stats YAML shape and serves whole-log counts', async () => {
     const loaded = await loadYaml([
-      "- name: '@anotherharness/ah-session'",
-      "- name: '@anotherharness/ah-session-projection'",
-      "- name: '@anotherharness/ah-session-stats'",
+      "- name: '@squidharness/squid-session'",
+      "- name: '@squidharness/squid-session-projection'",
+      "- name: '@squidharness/squid-session-stats'",
     ])
 
     const unloaded = [...loaded.loader.entries()]

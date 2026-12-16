@@ -12,8 +12,8 @@ import { join } from 'node:path'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterEach, describe, expect, it, onTestFailed } from 'vitest'
-import { deriveReplayScript, parseSessionLog, type ReplayEntry } from '@anotherharness/ah-llm-replay'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import { deriveReplayScript, parseSessionLog, type ReplayEntry } from '@squidharness/squid-llm-replay'
+import type { SessionEvent } from '@squidharness/squid-session'
 import {
   captureStableAria, compareOrRefreshGolden,
   launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold,
@@ -67,7 +67,7 @@ describe('web e2e: queued image submission', () => {
   })
 
   it.skipIf(MODE === 'record')('queues a text-plus-image submission with a thumbnail and delivers it as the next turn', async () => {
-    overrideDir = await mkdtemp(join(tmpdir(), 'ah-web-queued-image-'))
+    overrideDir = await mkdtemp(join(tmpdir(), 'squid-web-queued-image-'))
     const readyFile = join(overrideDir, '.hang-ready')
     const overridePath = join(overrideDir, 'replay.override.json')
     const recorded = deriveReplayScript(parseSessionLog(await readFile(FIXTURE, 'utf8')))

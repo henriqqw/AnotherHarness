@@ -2,7 +2,7 @@
 description: "Browser approval UI that answers Host permission requests through the scoped interaction path."
 kind: "package-reference"
 ---
-# @anotherharness/ah-client-ui-approval
+# @squidharness/squid-client-ui-approval
 
 English | [中文](README.zh.md)
 

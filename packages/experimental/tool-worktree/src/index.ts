@@ -1,8 +1,8 @@
 /** Model tool for creating and entering a new Git worktree through the shared runtime. */
 
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-experimental-worktree'
-import { defineTool } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-experimental-worktree'
+import { defineTool } from '@squidharness/squid-tools'
 
 /** Cordis plugin name. */
 export const name = 'tool-worktree'

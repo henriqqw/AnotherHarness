@@ -1,11 +1,11 @@
 /**
  * Compiler-independent Typert protocol shared by business packages, generated
  * Remote artifacts, the Host Gateway, and Client API implementations.
- * @module @anotherharness/ah-typert-protocol/types
+ * @module @squidharness/squid-typert-protocol/types
  */
 
-import type { Context, Events } from '@anotherharness/cordis'
-import type { Branded } from '@anotherharness/ah-brand'
+import type { Context, Events } from '@squidharness/cordis'
+import type { Branded } from '@squidharness/squid-brand'
 import type { TypertOwnedValue } from './owned-value.ts'
 
 declare const LOOKUP_HOST: unique symbol
@@ -689,7 +689,7 @@ export interface TypertRegistryContract {
   readonly contexts: TypertContextRegistry
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     typert: TypertRegistryContract
     /**

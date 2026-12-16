@@ -1,8 +1,8 @@
 /** React-free live view of one agent PTY session, read-only until the user takes over. */
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
-import { RemoteStreamCarrierError, type ClientRemote, type RemoteStream } from '@anotherharness/ah-api-gateway/client'
-import { RemoteError, remoteErrorOf, type RemoteResult } from '@anotherharness/ah-typert-protocol'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
+import { RemoteStreamCarrierError, type ClientRemote, type RemoteStream } from '@squidharness/squid-api-gateway/client'
+import { RemoteError, remoteErrorOf, type RemoteResult } from '@squidharness/squid-typert-protocol'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type { TerminalFrame } from '../types.ts'
 import type { TerminalRemote, TerminalScreenModel, TerminalViewState } from './model.ts'
 

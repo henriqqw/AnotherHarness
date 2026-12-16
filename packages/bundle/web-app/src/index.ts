@@ -1,6 +1,6 @@
 /**
- * @anotherharness/ah-web-app — the browser-surface bundle's runtime glue plugin
- * plus the bundle patch (`cordis.patch.yml`, declared by the `ah.bundle.patch`
+ * @squidharness/squid-web-app — the browser-surface bundle's runtime glue plugin
+ * plus the bundle patch (`cordis.patch.yml`, declared by the `squid.bundle.patch`
  * manifest field). The plugin owns the browser-surface glue: it resolves
  * the built frontend dist (workspace knowledge of this bundle, never user
  * config), mounts the `frontend-static` fallback owner over it, registers the
@@ -9,7 +9,7 @@
  * advertised `publicUrl` replaces the published bind-address URL. Non-loopback
  * HTTP binds trigger an exposure warning. App command-line values arrive
  * through the `webStartup` service expressions in the bundle patch.
- * @module @anotherharness/ah-web-app
+ * @module @squidharness/squid-web-app
  */
 
 import { spawn, type ChildProcess } from 'node:child_process'
@@ -17,22 +17,22 @@ import { createRequire } from 'node:module'
 import { isIP } from 'node:net'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { addHarnessSourceSection, auditStartupEntries } from '@anotherharness/ah-app-boot'
-import type {} from '@anotherharness/ah-client-connection'
-import * as FrontendStatic from '@anotherharness/ah-host-frontend-static'
-import { isLoopbackHost, normalizeBindAddress } from '@anotherharness/ah-host-webserver'
-import { launchedThroughSsh, launchEnvironmentOf } from '@anotherharness/ah-launch-environment'
-import { scrubbedParentEnv } from '@anotherharness/ah-subprocess'
-import type {} from '@anotherharness/cordis-plugin-loader'
-import type {} from '@anotherharness/ah-shell-env'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { addHarnessSourceSection, auditStartupEntries } from '@squidharness/squid-app-boot'
+import type {} from '@squidharness/squid-client-connection'
+import * as FrontendStatic from '@squidharness/squid-host-frontend-static'
+import { isLoopbackHost, normalizeBindAddress } from '@squidharness/squid-host-webserver'
+import { launchedThroughSsh, launchEnvironmentOf } from '@squidharness/squid-launch-environment'
+import { scrubbedParentEnv } from '@squidharness/squid-subprocess'
+import type {} from '@squidharness/cordis-plugin-loader'
+import type {} from '@squidharness/squid-shell-env'
 import { parsePublicUrl } from './public-url.ts'
 
 /** Stable Cordis plugin name. */
 export const name = 'web-app'
 
-/** This ah installation's root, from either this package's source or built entry. */
+/** This squid installation's root, from either this package's source or built entry. */
 const SOURCE_ROOT = fileURLToPath(new URL('../../../..', import.meta.url))
 const ANNOUNCED_ROOTS = new WeakSet<Context>()
 
@@ -47,14 +47,14 @@ export interface Config {
   printUrl: boolean
   /**
    * Register the model-visible surface context (the `app:web-surface` prompt
-   * section and the `AH_WEB_URL` bash variable). A one-shot non-interactive
+   * section and the `SQUID_WEB_URL` bash variable). A one-shot non-interactive
    * layer can turn it off when its user is not in the GUI, so the
    * orientation text would be false.
    */
   surfaceContext: boolean
   /**
    * Canonical HTTP(S) root to advertise in the printed and opened URL,
-   * `AH_WEB_URL`, and the web-surface orientation, e.g.
+   * `SQUID_WEB_URL`, and the web-surface orientation, e.g.
    * `https://app.example/ui/`, normalized to end in `/`. Configures no routing
    * or authentication; see [public deployments](../README.md#public-deployments).
    * Absent or YAML `null` advertises the bind-address URL.
@@ -70,7 +70,7 @@ export const Config: z<Config> = z.object({
 })
 
 /** Environment variable naming the advertised URL of this Web GUI. */
-const AH_WEB_URL = 'AH_WEB_URL' as const
+const SQUID_WEB_URL = 'SQUID_WEB_URL' as const
 
 const BROWSER_OPENER_MODULE = import.meta.resolve('open')
 
@@ -148,17 +148,17 @@ function appRootUrl(ctx: Context, publicUrl: string | undefined): string {
   return localWebUrl(ctx)
 }
 
-/** Model-visible orientation and acceptance boundary for sessions created through `ah web`. */
+/** Model-visible orientation and acceptance boundary for sessions created through `squid web`. */
 function webSurfacePrompt(webUrl: string): string {
   const updateContract = 'The client-plugin HMR receiver is active, but client-plugin changes reload without a refresh only while '
     + '`pnpm run dev:web` is also running from this same checkout to rebuild their bundles; verify that watcher before promising automatic updates. '
     + 'Every other change — the apps/web shell and plain packages — requires rebuilding the affected Web artifacts and verifying this existing URL after a page refresh. '
-  return `You are interacting with the user through the AnotherHarness Web GUI at ${webUrl}. `
+  return `You are interacting with the user through the SQUID Web GUI at ${webUrl}. `
     + 'When the user refers to "this page", "this GUI", or "this app" without naming another target, they mean this GUI. '
     + 'The browser provides no implicit DOM, route, or screenshot context. '
     + updateContract
     + 'Starting another server does not update this GUI. '
-    + 'The apps/web Vite entry builds the shell but is not a standalone application because only ah web injects window.__AH_BOOT__. '
+    + 'The apps/web Vite entry builds the shell but is not a standalone application because only squid web injects window.__SQUID_BOOT__. '
     + 'Do not start a replacement server unless the user asks; if one is needed, use a managed background job and verify its exact URL.'
 }
 
@@ -172,10 +172,10 @@ function webSurfacePrompt(webUrl: string): string {
 function resolveDistIndex(): string {
   const require = createRequire(import.meta.url)
   try {
-    return join(dirname(require.resolve('@anotherharness/ah-web-frontend/package.json')), 'dist', 'index.html')
+    return join(dirname(require.resolve('@squidharness/squid-web-frontend/package.json')), 'dist', 'index.html')
   } catch {
     /* v8 ignore next 2 -- reachable only when the frontend package is absent from the checkout */
-    throw new Error('web-app: @anotherharness/ah-web-frontend is not resolvable from this composition')
+    throw new Error('web-app: @squidharness/squid-web-frontend is not resolvable from this composition')
   }
 }
 
@@ -239,7 +239,7 @@ export function apply(ctx: Context, config: Config): void {
   const boundHost = ctx.webServer.host
   if (publicUrl === undefined) advertisedBindHost(boundHost)
   if (ctx.webServer.protocol === 'http:' && !isLoopbackHost(boundHost)) {
-    console.warn(`ah web: listening on ${boundHost} over plain HTTP; restrict this port to a trusted proxy or network`)
+    console.warn(`squid web: listening on ${boundHost} over plain HTTP; restrict this port to a trusted proxy or network`)
   }
   // The bind URL belongs to this host. Under SSH, the operator reaches it
   // through a local forwarding address that this process cannot derive.
@@ -258,9 +258,9 @@ export function apply(ctx: Context, config: Config): void {
       runtimeCtx.shellEnv.register({
         name: 'web-runtime',
         variables: {
-          [AH_WEB_URL]: { description: 'Advertised URL of the AnotherHarness Web GUI serving this session.' },
+          [SQUID_WEB_URL]: { description: 'Advertised URL of the SQUID Web GUI serving this session.' },
         },
-        resolve: () => ({ [AH_WEB_URL]: appRootUrl(runtimeCtx, publicUrl) }),
+        resolve: () => ({ [SQUID_WEB_URL]: appRootUrl(runtimeCtx, publicUrl) }),
       })
     })
   }
@@ -277,13 +277,13 @@ export function apply(ctx: Context, config: Config): void {
         const authenticatedUrl = connectionCtx.connection.authenticatedUrl(webUrl)
         ANNOUNCED_ROOTS.add(connectionCtx.root)
         if (config.printUrl) {
-          console.log(`ah web: ${authenticatedUrl}`)
+          console.log(`squid web: ${authenticatedUrl}`)
         }
         if (handoffBrowser) {
-          console.log('ah web: opening the default browser; pass --no-open to disable')
+          console.log('squid web: opening the default browser; pass --no-open to disable')
           void internals.openBrowser(authenticatedUrl).catch((error: unknown) => {
             const reason = error instanceof Error ? error.message : String(error)
-            console.error(`web-app: could not open the default browser because ${reason}; use the ah web URL printed at startup`)
+            console.error(`web-app: could not open the default browser because ${reason}; use the squid web URL printed at startup`)
           })
         }
       }
@@ -294,7 +294,7 @@ export function apply(ctx: Context, config: Config): void {
       if (settled === undefined) announceReady()
       else {
         void settled.then(async () => {
-          await auditStartupEntries(connectionCtx.root, 'ah web', () => {})
+          await auditStartupEntries(connectionCtx.root, 'squid web', () => {})
           // The tree can be disposed while the boot was in flight (early
           // SIGTERM); a URL line or browser tab for a dead server would only
           // mislead, and reading torn-down services would turn a clean shutdown

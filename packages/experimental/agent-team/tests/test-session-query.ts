@@ -1,9 +1,9 @@
 /** Minimal concrete Session query for Agent Team continuation tests. */
 
-import { SessionLogOffset } from '@anotherharness/ah-session'
-import type { SessionEvent, SessionHeader, SessionId } from '@anotherharness/ah-session'
-import SessionQueryEngine from '@anotherharness/ah-session-query'
-import type { SessionObservation, SessionObservationOptions } from '@anotherharness/ah-session-query'
+import { SessionLogOffset } from '@squidharness/squid-session'
+import type { SessionEvent, SessionHeader, SessionId } from '@squidharness/squid-session'
+import SessionQueryEngine from '@squidharness/squid-session-query'
+import type { SessionObservation, SessionObservationOptions } from '@squidharness/squid-session-query'
 
 /** Undisposable immutable cut over one session's header and events. */
 function cut(

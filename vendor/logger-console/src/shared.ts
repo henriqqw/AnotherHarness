@@ -1,6 +1,6 @@
-import { Context, Exporter, Formatter, Logger, Message } from '@anotherharness/cordis'
-import { Time } from '@anotherharness/cosmokit'
-import z from '@anotherharness/schemastery'
+import { Context, Exporter, Formatter, Logger, Message } from '@squidharness/cordis'
+import { Time } from '@squidharness/cosmokit'
+import z from '@squidharness/schemastery'
 
 /** Terminal color support level compatible with supports-color. */
 export type ColorSupportLevel = 0 | 1 | 2 | 3

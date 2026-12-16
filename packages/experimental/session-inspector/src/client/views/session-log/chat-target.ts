@@ -1,7 +1,7 @@
 /** Original log coordinates submitted for target-owned Chat reveal. */
 
-import type { SessionEventLike } from '@anotherharness/ah-api-session-controller/client'
-import type { StreamChunk } from '@anotherharness/ah-llm'
+import type { SessionEventLike } from '@squidharness/squid-api-session-controller/client'
+import type { StreamChunk } from '@squidharness/squid-llm'
 import type { InspectorChatTarget } from '../objects.ts'
 
 /** Original owning event and, for an Assistant child row, its selected stream chunk. */

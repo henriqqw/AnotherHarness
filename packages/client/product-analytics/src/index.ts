@@ -1,13 +1,13 @@
 /** Desktop-only analytics RPC and live compaction collection. */
-import { type Context, type Volatile } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { Remote, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
-import type {} from '@anotherharness/ah-host-product-telemetry-otel'
-import type {} from '@anotherharness/ah-deepseek-account'
-import type {} from '@anotherharness/ah-settings'
-import type {} from '@anotherharness/cordis-plugin-loader'
-import type {} from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-compaction/types'
+import { type Context, type Volatile } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { Remote, TypertRemoteService } from '@squidharness/squid-typert-protocol'
+import type {} from '@squidharness/squid-host-product-telemetry-otel'
+import type {} from '@squidharness/squid-deepseek-account'
+import type {} from '@squidharness/squid-settings'
+import type {} from '@squidharness/cordis-plugin-loader'
+import type {} from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-compaction/types'
 import type { ProductEvent } from './events.ts'
 
 /** Application-owned collection policy; no user settings surface. */
@@ -18,7 +18,7 @@ export interface Config {
   appVersion?: string
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     productAnalytics: ProductAnalytics
   }

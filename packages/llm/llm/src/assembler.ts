@@ -3,11 +3,11 @@
  * algorithm used by the agent loop to build an assistant message from a chunk
  * stream while logging the raw chunks for replay fidelity.
  *
- * @module @anotherharness/ah-llm/assembler
+ * @module @squidharness/squid-llm/assembler
  */
 
-import { brandString } from '@anotherharness/ah-brand'
-import { assertNever } from '@anotherharness/ah-util-values'
+import { brandString } from '@squidharness/squid-brand'
+import { assertNever } from '@squidharness/squid-util-values'
 import type { ToolCallId } from './brand.ts'
 import { createAssistantMessage } from './message.ts'
 import type { AssistantMessage, ModelMessageSource } from './message.ts'

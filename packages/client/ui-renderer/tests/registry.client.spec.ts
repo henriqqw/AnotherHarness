@@ -5,15 +5,15 @@
  * contract (double install / not installed / non-root key), store instance
  * resolution and lifecycle on the ledger axis, and the entry-unload cascade.
  */
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, vi } from 'vitest'
 import type { FC } from 'react'
-import { StaleAuthorizationError } from '@anotherharness/ah-client-ui-slots'
-import type { ScopedStandardSourceBinding, SlotRendererHost } from '@anotherharness/ah-client-ui-slots'
+import { StaleAuthorizationError } from '@squidharness/squid-client-ui-slots'
+import type { ScopedStandardSourceBinding, SlotRendererHost } from '@squidharness/squid-client-ui-slots'
 import { SlotRegistry } from '../src/client/registry.ts'
 
 // Test-only slot keys (merged so the typed entries/spec faces accept them).
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface SlotMap {
     't.host': { kind: 'single'; scope: 'root' }
     't.maybe': { kind: 'single'; scope: 'session-maybe' }

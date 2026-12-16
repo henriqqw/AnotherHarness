@@ -50,7 +50,7 @@ jobs:
 
       - uses: actions/download-artifact@v8.0.1
         with:
-          pattern: another_harness_*
+          pattern: squidharness_*
           path: dist
           merge-multiple: true
 
@@ -70,8 +70,8 @@ jobs:
           VERSION: ${{ steps.compatibility-version.outputs.version }}
         run: |
           python -m pip install \
-            "dist/another_harness_sdk-$VERSION-py3-none-any.whl" \
-            "dist/another_harness_runtime_bin-$VERSION-py3-none-manylinux_2_28_x86_64.whl"
+            "dist/squidharness_sdk-$VERSION-py3-none-any.whl" \
+            "dist/squidharness_runtime_bin-$VERSION-py3-none-manylinux_2_28_x86_64.whl"
           python scripts/smoke-python-runtime.py --scenario sdk-default
           python scripts/smoke-python-runtime.py --scenario sdk-mcp
 
@@ -136,7 +136,7 @@ jobs:
 
       - uses: actions/download-artifact@v8.0.1
         with:
-          pattern: another_harness_*
+          pattern: squidharness_*
           path: dist
           merge-multiple: true
 
@@ -148,12 +148,12 @@ jobs:
           expected="$(mktemp)"
           actual="$(mktemp)"
           printf '%s\n' \
-            "another_harness_runtime_bin-$VERSION-py3-none-macosx_14_0_arm64.whl" \
-            "another_harness_runtime_bin-$VERSION-py3-none-macosx_14_0_x86_64.whl" \
-            "another_harness_runtime_bin-$VERSION-py3-none-manylinux_2_28_aarch64.whl" \
-            "another_harness_runtime_bin-$VERSION-py3-none-manylinux_2_28_x86_64.whl" \
-            "another_harness_runtime_bin-$VERSION-py3-none-win_amd64.whl" \
-            "another_harness_sdk-$VERSION-py3-none-any.whl" > "$expected"
+            "squidharness_runtime_bin-$VERSION-py3-none-macosx_14_0_arm64.whl" \
+            "squidharness_runtime_bin-$VERSION-py3-none-macosx_14_0_x86_64.whl" \
+            "squidharness_runtime_bin-$VERSION-py3-none-manylinux_2_28_aarch64.whl" \
+            "squidharness_runtime_bin-$VERSION-py3-none-manylinux_2_28_x86_64.whl" \
+            "squidharness_runtime_bin-$VERSION-py3-none-win_amd64.whl" \
+            "squidharness_sdk-$VERSION-py3-none-any.whl" > "$expected"
           find dist -maxdepth 1 -type f -name '*.whl' -exec basename {} \; | sort > "$actual"
           diff -u "$expected" "$actual"
           while IFS= read -r wheel; do
@@ -204,7 +204,7 @@ jobs:
       - name: Select runtime wheels
         run: |
           mkdir -p dist/runtime
-          mv dist/another_harness_runtime_bin-*.whl dist/runtime/
+          mv dist/squidharness_runtime_bin-*.whl dist/runtime/
 
       - name: Publish runtime wheels
         uses: pypa/gh-action-pypi-publish@release/v1
@@ -239,7 +239,7 @@ jobs:
       - name: Select SDK wheel
         run: |
           mkdir -p dist/sdk
-          mv dist/another_harness_sdk-*.whl dist/sdk/
+          mv dist/squidharness_sdk-*.whl dist/sdk/
 
       - name: Publish SDK wheel
         uses: pypa/gh-action-pypi-publish@release/v1

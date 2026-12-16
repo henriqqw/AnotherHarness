@@ -8,14 +8,14 @@ Set-StrictMode -Version Latest
 $planPath = (Resolve-Path -LiteralPath $Plan).Path
 $spec = Get-Content -LiteralPath $planPath -Raw -Encoding UTF8 | ConvertFrom-Json
 if ($spec.schemaVersion -ne 1 -or $spec.runId -cnotmatch '^[a-f0-9]{24}$' -or
-    $spec.ruleName -cne "AH-Update-Qualification-$($spec.runId)" -or
+    $spec.ruleName -cne "SQUID-Update-Qualification-$($spec.runId)" -or
     $spec.sha512Hex -cnotmatch '^[A-F0-9]{128}$' -or
     $spec.executable -notmatch '^[A-Za-z]:\\' -or
-    [IO.Path]::GetFileName($spec.executable) -cne "AH Update Test $($spec.runId).exe" -or
+    [IO.Path]::GetFileName($spec.executable) -cne "SQUID Update Test $($spec.runId).exe" -or
     [IO.Path]::GetFullPath($spec.executable) -cne $spec.executable) {
     throw 'Invalid test-only network plan; no network changes were made.'
 }
-$owner = "ah-update-qualification:$($spec.runId):$($spec.sha512Hex)"
+$owner = "squid-update-qualification:$($spec.runId):$($spec.sha512Hex)"
 $recordParent = Join-Path (Split-Path -Parent $planPath) 'records'
 [IO.Directory]::CreateDirectory($recordParent) | Out-Null
 $record = Join-Path $recordParent ([Guid]::NewGuid().ToString('N'))

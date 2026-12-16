@@ -1,9 +1,9 @@
 ---
-description: "ah Web 客户端中用于工作区文件的 CodeMirror 6 代码编辑器：在右侧 Sidebar 预览中编辑并保存，支持 VS Code 快捷键、带版本保护的保存、冲突处理和语言服务器导航。"
+description: "squid Web 客户端中用于工作区文件的 CodeMirror 6 代码编辑器：在右侧 Sidebar 预览中编辑并保存，支持 VS Code 快捷键、带版本保护的保存、冲突处理和语言服务器导航。"
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-code-editor
+# @squidharness/squid-client-ui-code-editor
 
 [English](README.md) | 中文
 
@@ -24,7 +24,7 @@ kind: "package-reference"
 <a id="what-it-registers"></a>
 ## 注册了什么
 
-- **两个文档渲染器**，注册在 [`ctx.documentPreviews`](../ui-sidebar-documentpreview/README.zh.md) 上：`@anotherharness/ah-client-ui-code-editor` 位于 `extension` 档，用于源代码和文本文件，因此默认打开，只读代码预览作为**代码**留在查看器菜单中；`…/alternative` 位于 `builtin` 档，用于有渲染视图的文件（Markdown、HTML、CSV、notebook、SVG），渲染视图仍为默认，并在旁边提供**编辑器**。超过 1 MiB 的文件会被拒绝，并提示使用**代码**。两者都延迟加载渲染器：CodeMirror 及其语法在首次打开时随 `client.EditorBody.js` 分块到达。
+- **两个文档渲染器**，注册在 [`ctx.documentPreviews`](../ui-sidebar-documentpreview/README.zh.md) 上：`@squidharness/squid-client-ui-code-editor` 位于 `extension` 档，用于源代码和文本文件，因此默认打开，只读代码预览作为**代码**留在查看器菜单中；`…/alternative` 位于 `builtin` 档，用于有渲染视图的文件（Markdown、HTML、CSV、notebook、SVG），渲染视图仍为默认，并在旁边提供**编辑器**。超过 1 MiB 的文件会被拒绝，并提示使用**代码**。两者都延迟加载渲染器：CodeMirror 及其语法在首次打开时随 `client.EditorBody.js` 分块到达。
 - **一个关闭守卫**，通过 `ctx.sidebarRight.registerCloseGuard` 作用于 `text` 标签页类型：关闭文件有未保存更改的标签页时，标签页保留并打开“保存 / 不保存 / 取消”对话框，该对话框以 `codeEditor.close-prompt` 注册在 `shell.overlay` 中。
 - **一个监听器**，监听 [`ui-sidebar-files`](../ui-sidebar-files/README.zh.md) 发出的 `workspace-file/moved`：重命名后，草稿移到新地址，标签页在新地址重新打开；删除后，标签页关闭，有未保存更改时先询问。
 - **一个 `beforeunload` 守卫**，在有未保存草稿时生效。

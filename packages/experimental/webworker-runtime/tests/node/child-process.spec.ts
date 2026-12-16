@@ -13,25 +13,25 @@
  * liveness through it, and on a test host those pids belong to real processes.
  */
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { MemoryVfs } from '@anotherharness/ah-experimental-webworker-runtime/src/storage/memory.ts'
-import { setActiveVfs } from '@anotherharness/ah-experimental-webworker-runtime/src/storage/active.ts'
-import { spawn, spawnSync } from '@anotherharness/ah-experimental-webworker-runtime/src/node/builtin_modules/implemented/child_process.ts'
+import { MemoryVfs } from '@squidharness/squid-experimental-webworker-runtime/src/storage/memory.ts'
+import { setActiveVfs } from '@squidharness/squid-experimental-webworker-runtime/src/storage/active.ts'
+import { spawn, spawnSync } from '@squidharness/squid-experimental-webworker-runtime/src/node/builtin_modules/implemented/child_process.ts'
 import {
   LAUNCHER_FAILURE_EXIT, grantArgs, launcherPath, probe,
-} from '@anotherharness/node-addon-system/landlock-run'
-import { processAlive, signalProcess } from '@anotherharness/ah-experimental-webworker-runtime/src/node/process-table.ts'
-import { hostFileSystem } from '@anotherharness/ah-experimental-webworker-runtime/src/shell/fs-access.ts'
+} from '@squidharness/node-addon-system/landlock-run'
+import { processAlive, signalProcess } from '@squidharness/squid-experimental-webworker-runtime/src/node/process-table.ts'
+import { hostFileSystem } from '@squidharness/squid-experimental-webworker-runtime/src/shell/fs-access.ts'
 import {
   LANDLOCK_EXECUTABLE, landlockFileSystem, parseLandlockArguments,
-} from '@anotherharness/ah-experimental-webworker-runtime/src/shell/process/landlock.ts'
-import { spawnSubprocess } from '@anotherharness/ah-subprocess-local/src/spawn.ts'
+} from '@squidharness/squid-experimental-webworker-runtime/src/shell/process/landlock.ts'
+import { spawnSubprocess } from '@squidharness/squid-subprocess-local/src/spawn.ts'
 
 vi.mock('node:child_process', async () =>
-  await import('@anotherharness/ah-experimental-webworker-runtime/src/node/builtin_modules/implemented/child_process.ts'))
+  await import('@squidharness/squid-experimental-webworker-runtime/src/node/builtin_modules/implemented/child_process.ts'))
 
-const WORKSPACE = '/ah/workspace'
-const HOME = '/ah/home'
-const TMP = '/ah/tmp'
+const WORKSPACE = '/squid/workspace'
+const HOME = '/squid/home'
+const TMP = '/squid/tmp'
 
 let vfs: MemoryVfs
 
@@ -128,10 +128,10 @@ it('keeps the native Landlock package API and CLI failure contract', async () =>
     stderr: 'landlock-run: usage error: --rw requires a path\n',
     code: 125,
   })
-  const missingGrant = spawn(launcherPath(), ['--rw', '/ah/missing', '--', 'touch', `${WORKSPACE}/never`], { cwd: WORKSPACE })
+  const missingGrant = spawn(launcherPath(), ['--rw', '/squid/missing', '--', 'touch', `${WORKSPACE}/never`], { cwd: WORKSPACE })
   expect(await collect(missingGrant)).toEqual({
     stdout: '',
-    stderr: 'landlock-run: cannot open rule path: /ah/missing: No such file or directory\n',
+    stderr: 'landlock-run: cannot open rule path: /squid/missing: No such file or directory\n',
     code: 125,
   })
   expect(vfs.existsSync(`${WORKSPACE}/never`)).toBe(false)

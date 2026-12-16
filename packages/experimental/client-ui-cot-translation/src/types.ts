@@ -1,6 +1,6 @@
 /** Browser-safe translation preferences and Remote metadata. */
-import type {} from '@anotherharness/ah-typert-protocol'
-import type { TranslationProvider } from '@anotherharness/ah-experimental-translator/types'
+import type {} from '@squidharness/squid-typert-protocol'
+import type { TranslationProvider } from '@squidharness/squid-experimental-translator/types'
 
 /** Translation choices; auto targets the active browser UI language. */
 export interface CotTranslationPreferences {
@@ -20,7 +20,7 @@ export interface CotTranslationSnapshot {
   availableProviders: readonly TranslationProvider[]
 }
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** Provider or input failure, without original text or response details. */
     'cotTranslation/failed': Record<string, never>

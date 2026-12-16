@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
 /** Frame interactions with a real store and explicitly driven browser measurements. */
-import type { GlobalStandardProps, RenderOpts } from '@anotherharness/ah-client-ui-slots'
-import { bindSnapshotSelector } from '@anotherharness/ah-client-test-runtime'
+import type { GlobalStandardProps, RenderOpts } from '@squidharness/squid-client-ui-slots'
+import { bindSnapshotSelector } from '@squidharness/squid-client-test-runtime'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, render } from '@testing-library/react'
 import { AppFrame } from '../src/client/AppFrame.tsx'
 import type { AppFrameProps } from '../src/client/AppFrame.tsx'
 import type { MainPanelId, RightbarOwnerProps, SidebarOwnerProps } from '../src/client/index.ts'
 import { createLayoutStore } from '../src/client/stores.ts'
-import type { WorkspaceSnapshot } from '@anotherharness/ah-api-workspace-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { WorkspaceSnapshot } from '@squidharness/squid-api-workspace-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
 
 const useResource = (() => ({ status: 'none' as const, value: undefined, failure: undefined })) as GlobalStandardProps['useResource']
 let selectedSession: SessionId | undefined
@@ -99,7 +99,7 @@ function mountFrame(windowWidth = frameWidth) {
       useSessionRetainInfo={() => undefined}
       useResource={useResource}
       useWorkspaces={sel => sel(workspaceState)}
-      t={key => key === 'brand.localBuild' ? 'AH Local Build' : key}
+      t={key => key === 'brand.localBuild' ? 'SQUID Local Build' : key}
     />
   )
   const utils = render(element())
@@ -149,7 +149,7 @@ beforeEach(() => {
   observers = []
   animationFrames = new Map()
   nextFrame = 1
-  vi.stubEnv('AH_CLIENT_TITLE', undefined)
+  vi.stubEnv('SQUID_CLIENT_TITLE', undefined)
   vi.stubGlobal('ResizeObserver', ResizeObserverStub)
   vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
     const id = nextFrame++
@@ -185,11 +185,11 @@ afterEach(() => {
 describe('AppFrame', () => {
   it('localizes the product title without a configured build title', () => {
     mountFrame()
-    expect(document.title).toBe('AH Local Build')
+    expect(document.title).toBe('SQUID Local Build')
   })
 
   it('follows the selected durable Session title', () => {
-    vi.stubEnv('AH_CLIENT_TITLE', 'Product')
+    vi.stubEnv('SQUID_CLIENT_TITLE', 'Product')
     selectedSessionTitle = 'First'
     const { rerenderFrame } = mountFrame()
     expect(document.title).toBe('First — Product')
@@ -284,7 +284,7 @@ describe('AppFrame', () => {
       expect(instance.getSnapshot().layoutInfo).toBe(layoutInfo)
       expect(tracks(frame)).toEqual([280, 0])
       expect(selectedSession).toBe(sessionId)
-      expect(document.title).toBe(panelId === null ? 'Session title — AH Local Build' : 'AH Local Build')
+      expect(document.title).toBe(panelId === null ? 'Session title — SQUID Local Build' : 'SQUID Local Build')
     }
   })
 })

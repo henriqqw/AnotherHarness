@@ -3,15 +3,15 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import LlmRuntime from '@anotherharness/ah-llm'
-import SessionStore from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import TokenMeter from '@anotherharness/ah-token-meter'
-import BasicCompactionEngine from '@anotherharness/ah-compaction-basic'
-import ToolResultPruner from '@anotherharness/ah-compaction-tool-result-pruner'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import LlmRuntime from '@squidharness/squid-llm'
+import SessionStore from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import TokenMeter from '@squidharness/squid-token-meter'
+import BasicCompactionEngine from '@squidharness/squid-compaction-basic'
+import ToolResultPruner from '@squidharness/squid-compaction-tool-result-pruner'
 
 let root: string | undefined
 let context: Context | undefined
@@ -24,7 +24,7 @@ afterEach(async () => {
 })
 
 async function loadYaml(lines: readonly string[]): Promise<Context> {
-  root = await mkdtemp(join(tmpdir(), 'ah-token-meter-loader-'))
+  root = await mkdtemp(join(tmpdir(), 'squid-token-meter-loader-'))
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [...lines, ''].join('\n'))
 
@@ -33,12 +33,12 @@ async function loadYaml(lines: readonly string[]): Promise<Context> {
   await context.plugin(Loader)
   context.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@anotherharness/ah-llm', LlmRuntime],
-    ['@anotherharness/ah-session', SessionStore],
-    ['@anotherharness/ah-session-projection', SessionProjectionRegistry],
-    ['@anotherharness/ah-token-meter', TokenMeter],
-    ['@anotherharness/ah-compaction-tool-result-pruner', ToolResultPruner],
-    ['@anotherharness/ah-compaction-basic', BasicCompactionEngine],
+    ['@squidharness/squid-llm', LlmRuntime],
+    ['@squidharness/squid-session', SessionStore],
+    ['@squidharness/squid-session-projection', SessionProjectionRegistry],
+    ['@squidharness/squid-token-meter', TokenMeter],
+    ['@squidharness/squid-compaction-tool-result-pruner', ToolResultPruner],
+    ['@squidharness/squid-compaction-basic', BasicCompactionEngine],
   ])
   context.loader.internal = {
     version: 'v2',
@@ -58,16 +58,16 @@ async function loadYaml(lines: readonly string[]): Promise<Context> {
 describe('real Loader composition', () => {
   it('loads the shipped token-meter, pruning, and compaction-basic YAML order', async () => {
     const loaded = await loadYaml([
-      "- name: '@anotherharness/ah-llm'",
-      "- name: '@anotherharness/ah-session'",
-      "- name: '@anotherharness/ah-session-projection'",
-      "- name: '@anotherharness/ah-token-meter'",
-      "- name: '@anotherharness/ah-compaction-tool-result-pruner'",
+      "- name: '@squidharness/squid-llm'",
+      "- name: '@squidharness/squid-session'",
+      "- name: '@squidharness/squid-session-projection'",
+      "- name: '@squidharness/squid-token-meter'",
+      "- name: '@squidharness/squid-compaction-tool-result-pruner'",
       '  config:',
       '    thresholdChars: 100',
       '    headChars: 20',
       '    tailChars: 10',
-      "- name: '@anotherharness/ah-compaction-basic'",
+      "- name: '@squidharness/squid-compaction-basic'",
       '  config:',
       '    thresholdRatio: 0.5',
       '    headroomTokens: 4000',

@@ -3,7 +3,7 @@ CLAUDE.local.md
 .env.*
 !*.example
 /.private/
-/.ah/
+/.squid/
 .claude/settings.local.json
 .mcp.local.json
 *.pem
@@ -43,14 +43,14 @@ mise.toml
 dist-exe/
 /dist/
 apps/desktop/.desktop-build/
-python/sdk-runtime/src/another_harness_runtime/runtime/
+python/sdk-runtime/src/squidharness_runtime/runtime/
 python/**/__pycache__/
 python/**/.pytest_cache/
 packages/**/__pycache__/
 apps/web/dist/
 .artifacts/
-.ah-build/
-.ah-report/
+.squid-build/
+.squid-report/
 .playwright-mcp/
 .orig
 .worktrees/

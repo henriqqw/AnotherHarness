@@ -1,15 +1,15 @@
-import { createUserMessage } from '@anotherharness/ah-llm'
+import { createUserMessage } from '@squidharness/squid-llm'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import LlmRuntime from '@anotherharness/ah-llm'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { defineContentToolFixture } from '@anotherharness/ah-tools'
-import AgentRegistry, { type Agent } from '@anotherharness/ah-agent'
+import { Context } from '@squidharness/cordis'
+import LlmRuntime from '@squidharness/squid-llm'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { defineContentToolFixture } from '@squidharness/squid-tools'
+import AgentRegistry, { type Agent } from '@squidharness/squid-agent'
 
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import * as LlmDeepSeek from '@anotherharness/ah-llm-deepseek-api-key'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import * as LlmDeepSeek from '@squidharness/squid-llm-deepseek-api-key'
 
 /**
  * With-key proof that log-derived requests translate into real provider cache hits: a

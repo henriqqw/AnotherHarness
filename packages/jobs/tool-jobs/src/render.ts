@@ -3,10 +3,10 @@
  * shell tools have always shown it (stdout, then one marked stderr section),
  * the `[status: …]` line, and the public job projection the tool schemas
  * expose.
- * @module @anotherharness/ah-tool-jobs/render
+ * @module @squidharness/squid-tool-jobs/render
  */
 
-import type { JobChunk, JobView } from '@anotherharness/ah-jobs/view'
+import type { JobChunk, JobView } from '@squidharness/squid-jobs/view'
 
 /** Job state safe for model-authored programs; ownership and offsets are omitted. */
 export interface PublicJobSnapshot {

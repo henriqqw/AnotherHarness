@@ -1,4 +1,4 @@
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import base from '../styles/base.css?inline'
 import cornerShape from '../styles/corner-shape.css?inline'
 import designPlatform from '../styles/design-platform.css?inline'
@@ -8,7 +8,7 @@ import scrollbar from '../styles/scrollbar.css?inline'
 import gradientShadowText from '../styles/gradient-shadow-text.css?inline'
 import shiki from '../styles/shiki.css?inline'
 
-const PLUGIN_ID = '@anotherharness/ah-client-ui-theme'
+const PLUGIN_ID = '@squidharness/squid-client-ui-theme'
 
 const STYLES = [
   ['base.css', base],

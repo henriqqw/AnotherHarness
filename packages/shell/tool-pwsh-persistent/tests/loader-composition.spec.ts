@@ -1,29 +1,29 @@
 import { spawnSync } from 'node:child_process'
-import { provideWorkingDirectoryFixture, unsupportedInbox } from '@anotherharness/ah-agent-loop-testkit'
+import { provideWorkingDirectoryFixture, unsupportedInbox } from '@squidharness/squid-agent-loop-testkit'
 import { mkdtemp, realpath, rm, writeFile } from 'node:fs/promises'
 import { release, tmpdir, version } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, onTestFailed, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import { SESSION_FORMAT_VERSION, Session, SessionId } from '@anotherharness/ah-session'
-import AgentRegistry from '@anotherharness/ah-agent'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import type { Agent } from '@anotherharness/ah-agent'
-import TerminalSessionService from '@anotherharness/ah-terminal'
-import type { TerminalWaitReason } from '@anotherharness/ah-terminal'
-import * as TerminalBash from '@anotherharness/ah-terminal-bash'
-import SandboxProvider from '@anotherharness/ah-sandbox'
-import type { ConfinedArgv, SandboxPolicy } from '@anotherharness/ah-sandbox'
-import SandboxPolicyService from '@anotherharness/ah-sandbox-policy'
-import LocalSubprocessService from '@anotherharness/ah-subprocess-local'
-import { resolvePwshPath } from '@anotherharness/ah-pwsh-local/src/resolve.ts'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRegistry from '@anotherharness/ah-tools'
-import * as ToolPwshPersistent from '@anotherharness/ah-tool-pwsh-persistent'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import { ToolCallId } from '@squidharness/squid-llm'
+import { SESSION_FORMAT_VERSION, Session, SessionId } from '@squidharness/squid-session'
+import AgentRegistry from '@squidharness/squid-agent'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import type { Agent } from '@squidharness/squid-agent'
+import TerminalSessionService from '@squidharness/squid-terminal'
+import type { TerminalWaitReason } from '@squidharness/squid-terminal'
+import * as TerminalBash from '@squidharness/squid-terminal-bash'
+import SandboxProvider from '@squidharness/squid-sandbox'
+import type { ConfinedArgv, SandboxPolicy } from '@squidharness/squid-sandbox'
+import SandboxPolicyService from '@squidharness/squid-sandbox-policy'
+import LocalSubprocessService from '@squidharness/squid-subprocess-local'
+import { resolvePwshPath } from '@squidharness/squid-pwsh-local/src/resolve.ts'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRegistry from '@squidharness/squid-tools'
+import * as ToolPwshPersistent from '@squidharness/squid-tool-pwsh-persistent'
 import { ReadinessTimeline, TIMELINE_HEADER } from './readiness-timeline.ts'
 
 const pwshPath = resolvePwshPath()
@@ -104,21 +104,21 @@ function text(result: { content: { type: string; text?: string }[] }): string {
 
 describe.skipIf(!hasPwsh)('persistent pwsh through a real cordis.yml Loader composition', () => {
   it('preserves cwd and environment across calls', async () => {
-    root = await realpath(await mkdtemp(join(tmpdir(), 'ah-persistent-pwsh-loader-')))
+    root = await realpath(await mkdtemp(join(tmpdir(), 'squid-persistent-pwsh-loader-')))
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
-      "- name: '@anotherharness/ah-agent'",
-      "- name: '@anotherharness/ah-system-prompt'",
-      "- name: '@anotherharness/ah-tools'",
-      "- name: '@anotherharness/ah-terminal'",
-      "- name: '@anotherharness/ah-test-sandbox'",
-      "- name: '@anotherharness/ah-session-projection'",
-      "- name: '@anotherharness/ah-sandbox-policy'",
+      "- name: '@squidharness/squid-agent'",
+      "- name: '@squidharness/squid-system-prompt'",
+      "- name: '@squidharness/squid-tools'",
+      "- name: '@squidharness/squid-terminal'",
+      "- name: '@squidharness/squid-test-sandbox'",
+      "- name: '@squidharness/squid-session-projection'",
+      "- name: '@squidharness/squid-sandbox-policy'",
       '  config:',
       '    mode: danger-full-access',
       `    workspaceRoot: ${JSON.stringify(root)}`,
-      "- name: '@anotherharness/ah-subprocess-local'",
-      "- name: '@anotherharness/ah-terminal-bash'",
+      "- name: '@squidharness/squid-subprocess-local'",
+      "- name: '@squidharness/squid-terminal-bash'",
       '  config:',
       '    shellDialect: pwsh',
       '    pollIntervalMs: 10',
@@ -135,13 +135,13 @@ describe.skipIf(!hasPwsh)('persistent pwsh through a real cordis.yml Loader comp
       // PSReadLine + Defender) inside the tool deadline; a 60s bound on the
       // fully loaded self-hosted Windows pool is exceeded often enough to
       // reset the session mid-test (2026-09-01, two runs ~62s each). 300s
-      // matches the ah-tool-pwsh-persistent product default; the
-      // ah-terminal-bash value bounds one send plus the complete startup
+      // matches the squid-tool-pwsh-persistent product default; the
+      // squid-terminal-bash value bounds one send plus the complete startup
       // sequence, so it covers the same cold start (its 30s product default
       // would not).
       '    timeoutMs: 300000',
       '    disposeGraceMs: 500',
-      "- name: '@anotherharness/ah-tool-pwsh-persistent'",
+      "- name: '@squidharness/squid-tool-pwsh-persistent'",
       '  config:',
       '    timeoutMs: 300000',
       '',
@@ -154,16 +154,16 @@ describe.skipIf(!hasPwsh)('persistent pwsh through a real cordis.yml Loader comp
     await context.plugin(Loader)
     context.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@anotherharness/ah-agent', AgentRegistry],
-      ['@anotherharness/ah-system-prompt', SystemPrompt],
-      ['@anotherharness/ah-tools', ToolRegistry],
-      ['@anotherharness/ah-terminal', TerminalSessionService],
-      ['@anotherharness/ah-test-sandbox', PassthroughSandbox],
-      ['@anotherharness/ah-session-projection', SessionProjectionRegistry],
-      ['@anotherharness/ah-sandbox-policy', SandboxPolicyService],
-      ['@anotherharness/ah-subprocess-local', LocalSubprocessService],
-      ['@anotherharness/ah-terminal-bash', TerminalBash],
-      ['@anotherharness/ah-tool-pwsh-persistent', ToolPwshPersistent],
+      ['@squidharness/squid-agent', AgentRegistry],
+      ['@squidharness/squid-system-prompt', SystemPrompt],
+      ['@squidharness/squid-tools', ToolRegistry],
+      ['@squidharness/squid-terminal', TerminalSessionService],
+      ['@squidharness/squid-test-sandbox', PassthroughSandbox],
+      ['@squidharness/squid-session-projection', SessionProjectionRegistry],
+      ['@squidharness/squid-sandbox-policy', SandboxPolicyService],
+      ['@squidharness/squid-subprocess-local', LocalSubprocessService],
+      ['@squidharness/squid-terminal-bash', TerminalBash],
+      ['@squidharness/squid-tool-pwsh-persistent', ToolPwshPersistent],
     ])
     context.loader.internal = {
       version: 'v2',
@@ -227,14 +227,14 @@ describe.skipIf(!hasPwsh)('persistent pwsh through a real cordis.yml Loader comp
     await execute('state', '$env:KEEP = "loader"; New-Item -ItemType Directory -Force -Path nested | Out-Null; Set-Location nested')
     const observed = text(await execute('observe', 'Write-Output "cwd=$PWD keep=$env:KEEP"'))
     expect(observed).toContain(`cwd=${join(root, 'nested')} keep=loader`)
-    expect(observed).not.toContain('AH_PERSISTENT_PWSH')
+    expect(observed).not.toContain('SQUID_PERSISTENT_PWSH')
 
     const multiline = text(await execute(
       'multiline',
       '$value = "line one"\nWrite-Output "${value}:it\'s fine"',
     ))
     expect(multiline).toBe("line one:it's fine")
-    expect(multiline).not.toContain('AH_PERSISTENT_PWSH')
+    expect(multiline).not.toContain('SQUID_PERSISTENT_PWSH')
 
     const hereString = text(await execute(
       'here-string',

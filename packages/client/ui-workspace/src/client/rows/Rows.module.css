@@ -5,7 +5,7 @@
   gap: 6px;
   border-radius: var(--dsw-radius-md);
   padding: 0 8px;
-  padding-inline-start: calc(8px + var(--ah-workspace-indent, 0px));
+  padding-inline-start: calc(8px + var(--squid-workspace-indent, 0px));
   cursor: pointer;
   user-select: none;
   color: var(--dsw-alias-label-primary);
@@ -27,7 +27,7 @@
   border-inline-start: 2px solid var(--dsw-alias-brand-marker);
   border-start-start-radius: 0;
   border-end-start-radius: 0;
-  padding-inline-start: calc(6px + var(--ah-workspace-indent, 0px));
+  padding-inline-start: calc(6px + var(--squid-workspace-indent, 0px));
   font-weight: 600;
 }
 

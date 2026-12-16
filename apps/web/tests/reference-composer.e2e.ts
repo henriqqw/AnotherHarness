@@ -8,16 +8,16 @@ import { join } from 'node:path'
 import type { Browser, Locator, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import { abbreviateHomePath } from '@anotherharness/ah-util-workspace-path'
+import { createUserMessage } from '@squidharness/squid-llm'
+import { abbreviateHomePath } from '@squidharness/squid-util-workspace-path'
 import {
   SESSION_FORMAT_VERSION,
   Session,
   SessionId,
   SessionSeq,
-} from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-session-reference/types'
-import type {} from '@anotherharness/ah-session-title'
+} from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-session-reference/types'
+import type {} from '@squidharness/squid-session-title'
 import {
   assertFixtureInventory,
   captureStableAria,

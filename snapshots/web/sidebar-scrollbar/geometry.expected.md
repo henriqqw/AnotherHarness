@@ -2,15 +2,15 @@
 
 ## Light palette
 
-- --ah-scrollbar-thumb, pointer outside the sidebar: rgba(0, 0, 0, 0)
+- --squid-scrollbar-thumb, pointer outside the sidebar: rgba(0, 0, 0, 0)
 - scrollbar-gutter: stable
 - ::-webkit-scrollbar width: 5px
 - ::-webkit-scrollbar-track background: rgba(0, 0, 0, 0)
 - scrollbar-width: auto
 - scrollbar-color: auto
-- ::-webkit-scrollbar-thumb:hover declarations: var(--ah-scrollbar-thumb-hover)
-- --ah-scrollbar-thumb, pointer over the list: rgb(229, 229, 229)
-- --ah-scrollbar-thumb-hover, pointer over the list: rgb(212, 212, 212)
+- ::-webkit-scrollbar-thumb:hover declarations: var(--squid-scrollbar-thumb-hover)
+- --squid-scrollbar-thumb, pointer over the list: rgb(229, 229, 229)
+- --squid-scrollbar-thumb-hover, pointer over the list: rgb(212, 212, 212)
 - list overflows: true
 - reserved band: 5px
 - scrollbar inset from the sidebar edge: 2px
@@ -21,15 +21,15 @@
 
 ## Dark palette
 
-- --ah-scrollbar-thumb, pointer outside the sidebar: rgba(0, 0, 0, 0)
+- --squid-scrollbar-thumb, pointer outside the sidebar: rgba(0, 0, 0, 0)
 - scrollbar-gutter: stable
 - ::-webkit-scrollbar width: 5px
 - ::-webkit-scrollbar-track background: rgba(0, 0, 0, 0)
 - scrollbar-width: auto
 - scrollbar-color: auto
-- ::-webkit-scrollbar-thumb:hover declarations: var(--ah-scrollbar-thumb-hover)
-- --ah-scrollbar-thumb, pointer over the list: rgb(84, 85, 87)
-- --ah-scrollbar-thumb-hover, pointer over the list: rgb(101, 103, 107)
+- ::-webkit-scrollbar-thumb:hover declarations: var(--squid-scrollbar-thumb-hover)
+- --squid-scrollbar-thumb, pointer over the list: rgb(84, 85, 87)
+- --squid-scrollbar-thumb-hover, pointer over the list: rgb(101, 103, 107)
 - list overflows: true
 - reserved band: 5px
 - scrollbar inset from the sidebar edge: 2px

@@ -4,24 +4,24 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry from '@anotherharness/ah-agent'
-import SessionStore, { SESSION_FORMAT_VERSION, SessionId, SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
-import type { SessionHeader } from '@anotherharness/ah-session'
-import type { SessionPersistenceSnapshot } from '@anotherharness/ah-session-persistence'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry from '@squidharness/squid-agent'
+import SessionStore, { SESSION_FORMAT_VERSION, SessionId, SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
+import type { SessionHeader } from '@squidharness/squid-session'
+import type { SessionPersistenceSnapshot } from '@squidharness/squid-session-persistence'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 import SessionProjectionCache, {
   checkpointRecord,
   projectionCacheDomainSpec,
   type CheckpointRecord,
-} from '@anotherharness/ah-session-projection-cache'
-import { titleProjectionDefinition } from '@anotherharness/ah-session-title'
-import Storage from '@anotherharness/ah-storage'
-import * as StorageDomain from '@anotherharness/ah-storage-domain'
-import * as StorageJson from '@anotherharness/ah-storage-json'
-import { subagentCatalogProjectionDefinition } from '@anotherharness/ah-subagent/src/catalog.ts'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
+} from '@squidharness/squid-session-projection-cache'
+import { titleProjectionDefinition } from '@squidharness/squid-session-title'
+import Storage from '@squidharness/squid-storage'
+import * as StorageDomain from '@squidharness/squid-storage-domain'
+import * as StorageJson from '@squidharness/squid-storage-json'
+import { subagentCatalogProjectionDefinition } from '@squidharness/squid-subagent/src/catalog.ts'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
 import { createSessionTestController } from './test-remote.ts'
 
 const contexts: Context[] = []
@@ -42,7 +42,7 @@ afterEach(async () => {
 })
 
 async function harness(withPersistence = true) {
-  const root = await mkdtemp(join(tmpdir(), 'ah-projection-discovery-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-projection-discovery-'))
   roots.push(root)
   const ctx = new Context()
   contexts.push(ctx)

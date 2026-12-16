@@ -1,11 +1,11 @@
 /** Agent Teams service façade over roster, messaging, task, and runtime lifecycle owners. */
 
-import { Context, Service } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { Agent } from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-session-persistence'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import { steerHostSubagentPrompt } from '@anotherharness/ah-subagent/internal'
+import { Context, Service } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { Agent } from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-session-persistence'
+import { createUserMessage } from '@squidharness/squid-llm'
+import { steerHostSubagentPrompt } from '@squidharness/squid-subagent/internal'
 import { TeamActivity } from './activity.ts'
 import { errorMessage, TeamError } from './error.ts'
 import { TeamJournal } from './journal.ts'
@@ -33,7 +33,7 @@ export type { TeamMembership } from './roster.ts'
 export { TeamId, TeamMessageId, TeamTaskId } from './types.ts'
 export { TeamError } from './error.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     agentTeams: TeamService
   }

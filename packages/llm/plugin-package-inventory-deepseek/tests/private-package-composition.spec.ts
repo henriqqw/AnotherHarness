@@ -4,11 +4,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, expect, it } from 'vitest'
-import { Context, FiberState } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import AgentRegistry from '@anotherharness/ah-agent'
-import DeepSeekLlmApiExtensionRegistry from '@anotherharness/ah-deepseek-llm-api-extensions'
+import { Context, FiberState } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import AgentRegistry from '@squidharness/squid-agent'
+import DeepSeekLlmApiExtensionRegistry from '@squidharness/squid-deepseek-llm-api-extensions'
 import * as PluginInventory from '../src/index.ts'
 
 let root: string | undefined
@@ -25,7 +25,7 @@ afterEach(async () => {
 })
 
 it.each([true, false])('reports an unversioned package by name alongside a versioned sibling (private=%s)', async (isPrivate) => {
-  root = await mkdtemp(join(tmpdir(), 'ah-private-package-composition-'))
+  root = await mkdtemp(join(tmpdir(), 'squid-private-package-composition-'))
   const parent = join(root, 'inspector')
   const privateDir = join(parent, 'skill')
   const siblingDir = join(parent, 'sibling')
@@ -68,7 +68,7 @@ it.each([true, false])('reports an unversioned package by name alongside a versi
   })
   expect(prepared.fields).toMatchInlineSnapshot(`
     {
-      "ah_plugin_packages": {
+      "squid_plugin_packages": {
         "packages": [
           {
             "name": "inspector-sibling",

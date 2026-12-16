@@ -11,9 +11,9 @@
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { Win32Error } from '@anotherharness/ah-win32-process'
-import { ERROR_BROKEN_PIPE } from '@anotherharness/ah-win32-process/src/abi.ts'
-import { processInformationType } from '@anotherharness/ah-win32-process/src/ffi.ts'
+import { Win32Error } from '@squidharness/squid-win32-process'
+import { ERROR_BROKEN_PIPE } from '@squidharness/squid-win32-process/src/abi.ts'
+import { processInformationType } from '@squidharness/squid-win32-process/src/ffi.ts'
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import koffi from 'koffi'
 
@@ -56,7 +56,7 @@ afterAll(() => {
 })
 
 function scratch(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'ah-acl-index-'))
+  const dir = mkdtempSync(join(tmpdir(), 'squid-acl-index-'))
   scratchDirs.push(dir)
   return dir
 }

@@ -1,11 +1,11 @@
 import { expect, it } from 'vitest'
 import { desktopUpdateErrorSummary, presentDesktopUpdate } from '../src/update-presentation.ts'
 import { en, zh } from '../src/locale.ts'
-import type { DesktopUpdateState, AhDesktopProductApi } from '../src/ipc.ts'
-import type { DesktopUpdateBridge } from '@anotherharness/ah-client-ui-settings-general/types'
+import type { DesktopUpdateState, SquidDesktopProductApi } from '../src/ipc.ts'
+import type { DesktopUpdateBridge } from '@squidharness/squid-client-ui-settings-general/types'
 
 it('keeps the Electron preload assignable to the product consumer', () => {
-  const assign = (bridge: AhDesktopProductApi['updates']): DesktopUpdateBridge => bridge
+  const assign = (bridge: SquidDesktopProductApi['updates']): DesktopUpdateBridge => bridge
   expect(assign).toBeTypeOf('function')
 })
 

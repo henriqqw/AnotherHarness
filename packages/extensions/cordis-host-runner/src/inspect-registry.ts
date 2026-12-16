@@ -1,12 +1,12 @@
 /** Host registry for model-visible, read-only Cordis capability queries. */
 
-import { Service } from '@anotherharness/cordis'
-import type { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-api-gateway'
-import { snapshotJsonValue, type JsonValue } from '@anotherharness/ah-util-values'
-import { assertSupportedJsonSchema, validateJsonSchemaValue } from '@anotherharness/ah-tools'
-import type { JsonSchemaNode } from '@anotherharness/ah-tools'
+import { Service } from '@squidharness/cordis'
+import type { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-api-gateway'
+import { snapshotJsonValue, type JsonValue } from '@squidharness/squid-util-values'
+import { assertSupportedJsonSchema, validateJsonSchemaValue } from '@squidharness/squid-tools'
+import type { JsonSchemaNode } from '@squidharness/squid-tools'
 import type {
   CordisInspectMethodManifest, CordisInspectPlatform, CordisInspectProviderManifest,
   CordisInspectProviderView, CordisInspectQueryRequest, CordisInspectQueryResolution,
@@ -36,7 +36,7 @@ interface PendingClientQuery {
   settle(resolution: CordisInspectQueryResolution): void
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Host registry for Cordis inspect providers and Client manifest/query routing. */
     cordisInspect: CordisInspectRegistryService

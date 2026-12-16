@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { makeTranslate, RemoteError, sessionSnapshot } from '@anotherharness/ah-client-test-runtime'
+import { makeTranslate, RemoteError, sessionSnapshot } from '@squidharness/squid-client-test-runtime'
 import type {
   SessionListState, SessionSummary, SessionSnapshot,
-} from '@anotherharness/ah-api-session-controller/client'
-import type { SubagentAddress, SubagentCatalogEntry } from '@anotherharness/ah-subagent/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { SessionStatusSnapshot } from '@anotherharness/ah-client-ui-session/client'
+} from '@squidharness/squid-api-session-controller/client'
+import type { SubagentAddress, SubagentCatalogEntry } from '@squidharness/squid-subagent/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { SessionStatusSnapshot } from '@squidharness/squid-client-ui-session/client'
 import {
   SubagentCatalogAction, SubagentHeaderLineage,
   type SubagentCatalogActionProps, type SubagentHeaderLineageProps,

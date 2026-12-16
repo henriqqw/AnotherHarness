@@ -2,25 +2,25 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import { Session, SessionId } from '@anotherharness/ah-session'
-import { SESSION_FORMAT_VERSION } from '@anotherharness/ah-session/types'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { TOOL_ABORTED } from '@anotherharness/ah-tools'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import { provideWorkingDirectoryFixture, unsupportedInbox } from '@anotherharness/ah-agent-loop-testkit'
-import LocalJobRegistry from '@anotherharness/ah-jobs-local'
-import type { JobId } from '@anotherharness/ah-jobs'
-import * as ToolTasks from '@anotherharness/ah-tool-jobs'
-import type { ShellExecution, ShellProcess } from '@anotherharness/ah-shell'
-import { LocalBashExecutor } from '@anotherharness/ah-bash-local'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import * as ToolBash from '@anotherharness/ah-tool-bash'
+import { Context } from '@squidharness/cordis'
+import { ToolCallId } from '@squidharness/squid-llm'
+import { Session, SessionId } from '@squidharness/squid-session'
+import { SESSION_FORMAT_VERSION } from '@squidharness/squid-session/types'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { TOOL_ABORTED } from '@squidharness/squid-tools'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import { provideWorkingDirectoryFixture, unsupportedInbox } from '@squidharness/squid-agent-loop-testkit'
+import LocalJobRegistry from '@squidharness/squid-jobs-local'
+import type { JobId } from '@squidharness/squid-jobs'
+import * as ToolTasks from '@squidharness/squid-tool-jobs'
+import type { ShellExecution, ShellProcess } from '@squidharness/squid-shell'
+import { LocalBashExecutor } from '@squidharness/squid-bash-local'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import * as ToolBash from '@squidharness/squid-tool-bash'
 import { processSources, ringDelta } from '../src/background.ts'
 import { renderPromoted } from '../src/render.ts'
-import * as BashEnvPlugin from '@anotherharness/ah-shell-env'
+import * as BashEnvPlugin from '@squidharness/squid-shell-env'
 
 // Readiness polling stays on wall time while a test controls the execution deadline.
 const pollingTimeout = setTimeout
@@ -29,7 +29,7 @@ const pollingTimeout = setTimeout
 const silentReader = { readFrom: (fromByte: number) => ({ text: '', nextOffset: fromByte, lossy: false }) }
 
 const testToolSignal = new AbortController().signal
-const spillDir = mkdtempSync(join(tmpdir(), 'ah-tool-bash-background-spec-'))
+const spillDir = mkdtempSync(join(tmpdir(), 'squid-tool-bash-background-spec-'))
 
 /** Job harness with a fast registry pump for tests. */
 async function setup() {
@@ -119,7 +119,7 @@ describe('background bash output', () => {
     const started = await call(ctx, {
       command: 'true',
       description: 'test command',
-      workdir: '/nonexistent-ah',
+      workdir: '/nonexistent-squid',
       run_in_background: true,
     })
     expect(text(started)).toMatch(/^started background job bash-\d+$/)

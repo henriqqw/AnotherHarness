@@ -1,14 +1,14 @@
 /**
  * Session-visible workspace instruction state and dynamic reconciliation.
  *
- * @module @anotherharness/ah-agent-instructions/state
+ * @module @squidharness/squid-agent-instructions/state
  */
 
-import type { Agent } from '@anotherharness/ah-agent'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import type { Message } from '@anotherharness/ah-llm'
-import type { Session, UserMessage } from '@anotherharness/ah-session'
-import type { FileSystem, FsVersion } from '@anotherharness/ah-fs'
+import type { Agent } from '@squidharness/squid-agent'
+import { createUserMessage } from '@squidharness/squid-llm'
+import type { Message } from '@squidharness/squid-llm'
+import type { Session, UserMessage } from '@squidharness/squid-session'
+import type { FileSystem, FsVersion } from '@squidharness/squid-fs'
 import type { ResolvedConfig } from './config.ts'
 import { instructionContentSha1, trimmedInstructionDigest } from './digest.ts'
 import {
@@ -48,7 +48,7 @@ export interface AgentInstructionSource {
   changes: AgentInstructionChange[]
 }
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'agent-instructions': AgentInstructionSource
   }

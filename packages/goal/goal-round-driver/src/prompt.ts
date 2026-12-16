@@ -1,7 +1,7 @@
 /** Model-visible continuation prompt for one same-session goal round. */
 
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import type { GoalView } from '@anotherharness/ah-goal'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import type { GoalView } from '@squidharness/squid-goal'
 
 /**
  * Render the complete goal-round instruction retained in session history.

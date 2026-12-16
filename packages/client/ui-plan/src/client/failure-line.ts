@@ -1,6 +1,6 @@
 /** Localized plan-owned failures and unmodified external diagnostics. */
-import type { RemoteFailure } from '@anotherharness/ah-typert-protocol'
-import type { TranslateNS } from '@anotherharness/ah-client-locale/client'
+import type { RemoteFailure } from '@squidharness/squid-typert-protocol'
+import type { TranslateNS } from '@squidharness/squid-client-locale/client'
 
 /**
  * Explain a failed plan read in the current locale.

@@ -1,7 +1,7 @@
 /** Plan text and resource identities derived from logged native or PTC calls. */
-import type { ToolCallId } from '@anotherharness/ah-llm/brand'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { SessionAddress } from '@anotherharness/ah-api-session-controller/types'
+import type { ToolCallId } from '@squidharness/squid-llm/brand'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { SessionAddress } from '@squidharness/squid-api-session-controller/types'
 
 /** Complete Markdown and the heading displayed by a plan preview. */
 export interface PlanDocument {
@@ -57,7 +57,7 @@ export function planAddress(target: PlanAddress): string {
   const parts = session.kind === 'session'
     ? [session.sessionId, callId]
     : ['subagent', session.parentSessionId, session.childSessionId, session.mode, callId]
-  return `ah-resource://plan/${parts.map(encodeURIComponent).join('/')}`
+  return `squid-resource://plan/${parts.map(encodeURIComponent).join('/')}`
 }
 
 /**
@@ -66,7 +66,7 @@ export function planAddress(target: PlanAddress): string {
  * @returns the decoded identity, or undefined for an unsupported address.
  */
 export function parsePlanAddress(address: string): PlanAddress | undefined {
-  const match = /^ah-resource:\/\/plan\/([^?#]+)$/.exec(address)
+  const match = /^squid-resource:\/\/plan\/([^?#]+)$/.exec(address)
   if (match === null) return undefined
   try {
     const parts = (match[1] as string).split('/').map(decodeURIComponent)

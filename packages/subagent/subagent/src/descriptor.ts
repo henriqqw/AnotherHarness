@@ -18,15 +18,15 @@
  * durable descriptor, so it neither restores the prior budget nor inherits
  * the parent's current one; the resumed route's defaults apply instead.
  *
- * @module @anotherharness/ah-subagent/descriptor
+ * @module @squidharness/squid-subagent/descriptor
  */
 
-import { snapshotJsonValue } from '@anotherharness/ah-util-values'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import type { ReasoningEffortId } from '@anotherharness/ah-llm'
-import type { ToolRestriction } from '@anotherharness/ah-tools'
+import { snapshotJsonValue } from '@squidharness/squid-util-values'
+import type { SessionEvent } from '@squidharness/squid-session'
+import type { ReasoningEffortId } from '@squidharness/squid-llm'
+import type { ToolRestriction } from '@squidharness/squid-tools'
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /**
      * Durable identity and lifecycle mode of a session-backed subagent child,

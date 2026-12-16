@@ -18,31 +18,31 @@
  *
  * See packages/plan/plan-mode/README.md.
  *
- * @module @anotherharness/ah-plan-mode
+ * @module @squidharness/squid-plan-mode
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import { brandString } from '@anotherharness/ah-brand'
+import { Context, Service } from '@squidharness/cordis'
+import { brandString } from '@squidharness/squid-brand'
 import { z as zod } from 'zod'
 import type { ZodType } from 'zod'
-import type { Agent, PreStepDecision } from '@anotherharness/ah-agent'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import type { Session, UserMessage } from '@anotherharness/ah-session'
-import { defineTool } from '@anotherharness/ah-tools'
-import { UserQuestionError, type AskUserQuestionAnswer } from '@anotherharness/ah-user-questions'
-import type { CommandDefinitionId, CommandId } from '@anotherharness/ah-commands'
-import type {} from '@anotherharness/ah-session-projection'
-import type { ProjectionDefinition } from '@anotherharness/ah-session-projection'
+import type { Agent, PreStepDecision } from '@squidharness/squid-agent'
+import { createUserMessage } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import type { Session, UserMessage } from '@squidharness/squid-session'
+import { defineTool } from '@squidharness/squid-tools'
+import { UserQuestionError, type AskUserQuestionAnswer } from '@squidharness/squid-user-questions'
+import type { CommandDefinitionId, CommandId } from '@squidharness/squid-commands'
+import type {} from '@squidharness/squid-session-projection'
+import type { ProjectionDefinition } from '@squidharness/squid-session-projection'
 import type { PlanProjection, PlanUnitState } from './types.ts'
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'plan-mode': { kind: 'plan-mode' } & ContextFormed
   }
 }
 export type * from './types.ts'
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /**
      * Whether plan mode is in force from this point on: log-only, non-surface,
@@ -53,7 +53,7 @@ declare module '@anotherharness/ah-session/types' {
   }
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     planMode: PlanModeController
   }
@@ -204,14 +204,14 @@ export class PlanModeController extends Service {
       try {
         this.onBoundary(agent.session)
       } catch (error) {
-        ctx.logger.warn('ah-plan-mode: failed to append selected plan mode at step start: %o', error)
+        ctx.logger.warn('squid-plan-mode: failed to append selected plan mode at step start: %o', error)
         return decision
       }
       return !pending.narrate || narration === undefined
         ? decision
         : { ...decision, messages: [...decision.messages, narration] }
     })
-    ctx.effect(() => () => { disposed = true }, 'ah-plan-mode: close service lifetime')
+    ctx.effect(() => () => { disposed = true }, 'squid-plan-mode: close service lifetime')
 
     ctx.systemPrompt.section({
       name: 'plan:policy',
@@ -228,7 +228,7 @@ export class PlanModeController extends Service {
     // The command child activates only when a command registry is composed.
     ctx.inject(['commands'], (commandCtx) => {
       commandCtx.commands.register({
-        definitionId: brandString<CommandDefinitionId>('@anotherharness/ah-plan-mode'),
+        definitionId: brandString<CommandDefinitionId>('@squidharness/squid-plan-mode'),
         name: 'plan',
         description: 'Enter or leave plan mode',
         input: { hint: '[off|message]', attachments: true },

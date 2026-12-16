@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 /** InputHub restores drafts before views and follows Session-owned lexicon subscriptions. */
 import { randomUUID } from 'node:crypto'
-import { Context, Service } from '@anotherharness/cordis'
-import type { SessionReference } from '@anotherharness/ah-api-session-controller/client'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { makeTranslate, TestSessions } from '@anotherharness/ah-client-test-runtime'
-import { SessionId } from '@anotherharness/ah-session/types'
+import { Context, Service } from '@squidharness/cordis'
+import type { SessionReference } from '@squidharness/squid-api-session-controller/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { makeTranslate, TestSessions } from '@squidharness/squid-client-test-runtime'
+import { SessionId } from '@squidharness/squid-session/types'
 import { $nodesOfType } from 'lexical'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import type { DraftSnapshot } from '../src/client/contract/draft-editor.ts'
@@ -27,7 +27,7 @@ const saved: DraftSnapshot = {
 
 async function storedSession(draft: unknown) {
   const id = SessionId(`draft-hub-${randomUUID()}`)
-  const key = `ah.conversation.${id}`
+  const key = `squid.conversation.${id}`
   const previous = localStorage.getItem(key)
   onTestFinished(() => {
     if (previous === null) localStorage.removeItem(key)

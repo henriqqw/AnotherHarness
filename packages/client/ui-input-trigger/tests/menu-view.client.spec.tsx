@@ -9,13 +9,13 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { zh as commonZh } from '@anotherharness/ah-client-locale/src/locales/zh.ts'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { zh as commonZh } from '@squidharness/squid-client-locale/src/locales/zh.ts'
 import { zh } from '../src/client/locales.ts'
 import type {
   InputTriggerCrumb, MenuState, TriggerHit,
-} from '@anotherharness/ah-client-ui-input-trigger/client'
+} from '@squidharness/squid-client-ui-input-trigger/client'
 import { MenuView } from '../src/client/MenuView.tsx'
 
 const hit: TriggerHit = {

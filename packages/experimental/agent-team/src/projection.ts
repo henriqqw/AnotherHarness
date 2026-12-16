@@ -1,10 +1,10 @@
 /** Team state projected incrementally from committed Session events, with a durable-only client view. */
 
 import { z } from 'zod'
-import { brandString } from '@anotherharness/ah-brand'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import type { SessionEvent, SessionEventMap, SessionId } from '@anotherharness/ah-session'
-import type { ProjectionDefinition } from '@anotherharness/ah-session-projection'
+import { brandString } from '@squidharness/squid-brand'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import type { SessionEvent, SessionEventMap, SessionId } from '@squidharness/squid-session'
+import type { ProjectionDefinition } from '@squidharness/squid-session-projection'
 import type {
   TeamId,
   TeamMemberProjection,
@@ -158,7 +158,7 @@ export interface TeamProjectionState extends TeamState {
   readonly failure?: string
 }
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     agentTeam: TeamProjectionState
   }

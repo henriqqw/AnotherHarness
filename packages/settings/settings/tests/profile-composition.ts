@@ -2,13 +2,13 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import yaml from 'js-yaml'
-import type { Context } from '@anotherharness/cordis'
-import { entryListSchema } from '@anotherharness/cordis-plugin-include'
-import type { EntryOptions } from '@anotherharness/cordis-plugin-loader'
-import Timer from '@anotherharness/cordis-plugin-timer'
-import { initProfile, mountRootInclude, readProfilePatches, type ProfileContext } from '@anotherharness/ah-app-boot'
-import Hmr from '@anotherharness/ah-hmr'
-import ConfigEditor from '@anotherharness/ah-config-editor'
+import type { Context } from '@squidharness/cordis'
+import { entryListSchema } from '@squidharness/cordis-plugin-include'
+import type { EntryOptions } from '@squidharness/cordis-plugin-loader'
+import Timer from '@squidharness/cordis-plugin-timer'
+import { initProfile, mountRootInclude, readProfilePatches, type ProfileContext } from '@squidharness/squid-app-boot'
+import Hmr from '@squidharness/squid-hmr'
+import ConfigEditor from '@squidharness/squid-config-editor'
 import Settings from '../src/index.ts'
 
 /** Attach the profile runtime to an initialized Loader with a source-module importer. */
@@ -18,9 +18,9 @@ export async function profileComposition(ctx: Context, home: string, baseFile: s
   const bundle = join(dir, 'node_modules', 'test-profile-bundle')
   await mkdir(bundle, { recursive: true })
   await writeFile(join(home, 'package.json'), '{"name":"test-installation"}\n')
-  await writeFile(join(bundle, 'package.json'), JSON.stringify({ name: 'test-profile-bundle', version: '1.0.0', ah: { bundle: { patch: 'cordis.patch.yml' } } }))
+  await writeFile(join(bundle, 'package.json'), JSON.stringify({ name: 'test-profile-bundle', version: '1.0.0', squid: { bundle: { patch: 'cordis.patch.yml' } } }))
   const rows = yaml.load(await readFile(baseFile, 'utf8'), { schema: entryListSchema }) as EntryOptions[]
-  for (const row of rows) row.id ??= row.name.replace('@anotherharness/ah-', '')
+  for (const row of rows) row.id ??= row.name.replace('@squidharness/squid-', '')
   await writeFile(join(bundle, 'cordis.patch.yml'), yaml.dump([{ insert: rows }], { schema: entryListSchema }))
   await writeFile(join(dir, 'cordis.yml'), '[]\n')
   const profile: ProfileContext = {

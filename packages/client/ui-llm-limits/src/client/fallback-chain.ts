@@ -1,6 +1,6 @@
 /** The fallback chain as the Models page edits it: catalog checks and ordered writes. */
-import type { ModelCatalog } from '@anotherharness/ah-api-session-controller/types'
-import type { FallbackRoute } from '@anotherharness/ah-llm-fallback/types'
+import type { ModelCatalog } from '@squidharness/squid-api-session-controller/types'
+import type { FallbackRoute } from '@squidharness/squid-llm-fallback/types'
 import { FieldPreference } from './field-preference.ts'
 
 /** The `llm-fallback` fields the browser reads and writes. */

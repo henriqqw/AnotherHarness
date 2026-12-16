@@ -4,14 +4,14 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import LocalAttachmentStore from '@anotherharness/ah-attachment-local'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@anotherharness/ah-agent-loop-testkit'
-import ComputerUseRegistry from '@anotherharness/ah-computer-use'
-import { LlmAdapter, ToolCallId } from '@anotherharness/ah-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
-import type { ToolExecution } from '@anotherharness/ah-tools'
+import { Context } from '@squidharness/cordis'
+import LocalAttachmentStore from '@squidharness/squid-attachment-local'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@squidharness/squid-agent-loop-testkit'
+import ComputerUseRegistry from '@squidharness/squid-computer-use'
+import { LlmAdapter, ToolCallId } from '@squidharness/squid-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
+import type { ToolExecution } from '@squidharness/squid-tools'
 import * as NativeProvider from '../src/index.ts'
 import { fixture, resetFixture } from './fixtures/cua-driver.ts'
 
@@ -25,8 +25,8 @@ beforeEach(async () => {
   ctx = new Context()
   await mountAgentLoopTestDependencies(ctx)
   await ctx.plugin(ComputerUseRegistry)
-  root = await mkdtemp(join(tmpdir(), 'ah-native-cancellation-'))
-  await ctx.plugin(LocalAttachmentStore, { ahHome: root })
+  root = await mkdtemp(join(tmpdir(), 'squid-native-cancellation-'))
+  await ctx.plugin(LocalAttachmentStore, { squidHome: root })
 })
 
 afterEach(async () => {

@@ -1,22 +1,22 @@
 /**
  * Dynamic Cordis Plugin service: immutable package definitions, one active run
  * per Plugin, human-approved Client activation, and Host/Client invocation.
- * @module @anotherharness/ah-cordis-host-runner
+ * @module @squidharness/squid-cordis-host-runner
  */
 
-import { Context } from '@anotherharness/cordis'
-import type { Fiber } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { Agent } from '@anotherharness/ah-agent'
-import { createUserMessage } from '@anotherharness/ah-llm'
-declare module '@anotherharness/ah-llm' {
+import { Context } from '@squidharness/cordis'
+import type { Fiber } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { Agent } from '@squidharness/squid-agent'
+import { createUserMessage } from '@squidharness/squid-llm'
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'cordis-host-runner': { kind: 'cordis-host-runner' }
   }
 }
 
-import { TypertRemoteService, Remote } from '@anotherharness/ah-typert-protocol'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+import { TypertRemoteService, Remote } from '@squidharness/squid-typert-protocol'
+import type { JsonValue } from '@squidharness/squid-util-values'
 import { isPlugin, normalizeHandler } from './guard.ts'
 import { CordisInspectRegistryService } from './inspect-registry.ts'
 import { missingServices, startHostHalf } from './lifecycle.ts'
@@ -92,7 +92,7 @@ export {
   brandCordisDynamicPluginRunId as CordisDynamicPluginRunId,
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Process-local dynamic Plugin registry and lifecycle service. */
     dynamicCordisRunner: DynamicCordisRunnerService
@@ -1261,7 +1261,7 @@ function missingFor(ctx: Context, run: DynamicCordisRun): string[] {
 }
 
 function missingPluginMessage(id: CordisDynamicPluginId): string {
-  return `no dynamic plugin "${id}" in this process — it may have been removed or lost on AH restart`
+  return `no dynamic plugin "${id}" in this process — it may have been removed or lost on SQUID restart`
 }
 
 function errorDetails(error: unknown): CordisErrorDetails {

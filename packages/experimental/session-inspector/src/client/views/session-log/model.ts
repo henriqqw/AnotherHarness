@@ -1,10 +1,10 @@
 /** Incremental raw Session rows with lossless Assistant stream children. */
 
-import type { SessionEventSource, SessionEventWindow, SessionEventLikeEntry } from '@anotherharness/ah-api-session-controller/client'
-import { createSnapshotStore, type ObservableSnapshot, type SnapshotStore } from '@anotherharness/ah-client-store'
-import { expandAssistantStream, type AssistantStreamRecord, type TimedStreamChunk } from '@anotherharness/ah-llm/assistant-stream'
-import type { StreamChunk } from '@anotherharness/ah-llm'
-import type { SessionSeq } from '@anotherharness/ah-session/types'
+import type { SessionEventSource, SessionEventWindow, SessionEventLikeEntry } from '@squidharness/squid-api-session-controller/client'
+import { createSnapshotStore, type ObservableSnapshot, type SnapshotStore } from '@squidharness/squid-client-store'
+import { expandAssistantStream, type AssistantStreamRecord, type TimedStreamChunk } from '@squidharness/squid-llm/assistant-stream'
+import type { StreamChunk } from '@squidharness/squid-llm'
+import type { SessionSeq } from '@squidharness/squid-session/types'
 import type { InspectorRecord, InspectorRow } from '../table-model.ts'
 import { AssistantLogStream } from './stream.ts'
 import { SessionLogGroups } from './groups.ts'

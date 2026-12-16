@@ -2,11 +2,11 @@
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { AssistantStreamAccumulator } from '@anotherharness/ah-llm/assistant-stream'
-import { MessageId, ToolCallId } from '@anotherharness/ah-llm'
-import type { ContentBlock, StreamChunk } from '@anotherharness/ah-llm'
-import { SESSION_FORMAT_VERSION, SessionId } from '@anotherharness/ah-session'
-import type { SessionEvent, SessionEventMap, SessionEventType, SessionHeader } from '@anotherharness/ah-session'
+import { AssistantStreamAccumulator } from '@squidharness/squid-llm/assistant-stream'
+import { MessageId, ToolCallId } from '@squidharness/squid-llm'
+import type { ContentBlock, StreamChunk } from '@squidharness/squid-llm'
+import { SESSION_FORMAT_VERSION, SessionId } from '@squidharness/squid-session'
+import type { SessionEvent, SessionEventMap, SessionEventType, SessionHeader } from '@squidharness/squid-session'
 import {
   eventLines,
   generationLogPath,

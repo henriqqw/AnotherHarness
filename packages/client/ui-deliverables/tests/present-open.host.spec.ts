@@ -2,15 +2,15 @@
 import { mkdtemp, rm, readFile, writeFile, mkdir, realpath, symlink, unlink } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { LocalFileSystem } from '@anotherharness/ah-fs-local'
-import { WorkspaceFiles } from '@anotherharness/ah-api-workspace-files'
-import { Context } from '@anotherharness/cordis'
-import { HostConnectionService } from '@anotherharness/ah-client-connection'
-import type { BrowserAuth } from '@anotherharness/ah-client-connection/src/browser-auth.ts'
-import { SessionId } from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import { SessionQueryError } from '@anotherharness/ah-session-query'
-import type { SessionEventReadRequest } from '@anotherharness/ah-session-query'
+import { LocalFileSystem } from '@squidharness/squid-fs-local'
+import { WorkspaceFiles } from '@squidharness/squid-api-workspace-files'
+import { Context } from '@squidharness/cordis'
+import { HostConnectionService } from '@squidharness/squid-client-connection'
+import type { BrowserAuth } from '@squidharness/squid-client-connection/src/browser-auth.ts'
+import { SessionId } from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
+import { SessionQueryError } from '@squidharness/squid-session-query'
+import type { SessionEventReadRequest } from '@squidharness/squid-session-query'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { registerPresentOpen } from '../src/present-open.ts'
 import { presentedFileUrl, PRESENT_OPEN_PATH } from '../src/presented.ts'
@@ -23,7 +23,7 @@ afterEach(async () => {
 })
 
 async function fixture() {
-  const root = await mkdtemp(join(tmpdir(), 'ah-present-open-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-present-open-'))
   cleanups.push(() => rm(root, { recursive: true, force: true }))
   const cwd = join(root, 'workspace')
   await mkdir(cwd)

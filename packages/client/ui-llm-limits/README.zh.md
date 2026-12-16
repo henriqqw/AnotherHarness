@@ -3,7 +3,7 @@ description: "选择对话在提供方限额后是否继续，并在失败的轮
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-llm-limits
+# @squidharness/squid-client-ui-llm-limits
 
 [English](README.md) | 中文
 
@@ -37,10 +37,10 @@ Web bundle 将本配套插件与宿主 [`llm-limit-resume`](../../llm/llm-limit-
 
 ```yaml
 - id: ui-llm-limits
-  name: '@anotherharness/ah-client-ui-llm-limits'
+  name: '@squidharness/squid-client-ui-llm-limits'
 ```
 
-模式卡片只通过共享配置表单修改宿主插件的 `mode` 字段。它显示宿主已接受的值，并立即保存每次选择；保存被拒绝或失败时保留已接受的模式并显示错误。只读客户端和尚未加载的表单无法修改它。其他字段仍在配置文件中，[配置目录](../../../docs/config-catalog.zh.md#anotherharnessah-llm-limit-resume)列出了这些字段。
+模式卡片只通过共享配置表单修改宿主插件的 `mode` 字段。它显示宿主已接受的值，并立即保存每次选择；保存被拒绝或失败时保留已接受的模式并显示错误。只读客户端和尚未加载的表单无法修改它。其他字段仍在配置文件中，[配置目录](../../../docs/config-catalog.zh.md#squidharnesssquid-llm-limit-resume)列出了这些字段。
 
 ### 继续操作
 
@@ -68,7 +68,7 @@ Web bundle 将本配套插件与宿主 [`llm-limit-resume`](../../llm/llm-limit-
 
 ### 设计理念
 
-继续相关的条目在 `configForms.whileServed(['llm-limit-resume'])` 内注册，备用模型相关的条目在 `configForms.whileServed(['llm-fallback'])` 内注册。命名空间被提供，说明对应的宿主插件、其 Remote 和投影都已挂载，因此没有该插件的宿主不会显示它的任何控件。模式卡片是一个 `settings.models.footer` 条目；`ModePreference` 串行化写入，不发布乐观值。操作是一个会话作用域的 `conversation.chat.turn-error-actions` 条目，其 `inject` 把会话 id 绑定到两个 Remote 调用中。组件通过 `useProjection('llmLimitResume')` 读取视图，用 `formatTime` 所有者属性格式化时间，并从浏览器安全的 `@anotherharness/ah-llm-limit-resume/client` 通道导入规则，客户端 bundle 会内联该通道。备用模型卡片是第二个 `settings.models.footer` 条目：它用会话 Remote 的模型目录检查回退链的每个条目，并通过 `FieldPreference` 写入整个 `chain`。标签是一个 `conversation.composer.dock` 条目，读取 `useProjection('llmFallback')`。
+继续相关的条目在 `configForms.whileServed(['llm-limit-resume'])` 内注册，备用模型相关的条目在 `configForms.whileServed(['llm-fallback'])` 内注册。命名空间被提供，说明对应的宿主插件、其 Remote 和投影都已挂载，因此没有该插件的宿主不会显示它的任何控件。模式卡片是一个 `settings.models.footer` 条目；`ModePreference` 串行化写入，不发布乐观值。操作是一个会话作用域的 `conversation.chat.turn-error-actions` 条目，其 `inject` 把会话 id 绑定到两个 Remote 调用中。组件通过 `useProjection('llmLimitResume')` 读取视图，用 `formatTime` 所有者属性格式化时间，并从浏览器安全的 `@squidharness/squid-llm-limit-resume/client` 通道导入规则，客户端 bundle 会内联该通道。备用模型卡片是第二个 `settings.models.footer` 条目：它用会话 Remote 的模型目录检查回退链的每个条目，并通过 `FieldPreference` 写入整个 `chain`。标签是一个 `conversation.composer.dock` 条目，读取 `useProjection('llmFallback')`。
 
 ### 源码地图
 

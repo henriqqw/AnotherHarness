@@ -1,6 +1,6 @@
 /** Strict JSON validation for SSH helper requests and remote observations. */
 import { z } from 'zod'
-import type { Branded } from '@anotherharness/ah-brand'
+import type { Branded } from '@squidharness/squid-brand'
 import { SSH_PROTOCOL_VERSION } from './protocol.ts'
 
 /** Identity of one prepared or running process in its owning SSH helper. */

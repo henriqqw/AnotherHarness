@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-session-title-first-prompt-llm",
-  "description": "First-message LLM provider plugin for AnotherHarness session titles",
+  "name": "@squidharness/squid-session-title-first-prompt-llm",
+  "description": "First-message LLM provider plugin for SQUID session titles",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -23,28 +23,28 @@
   "files": ["lib/index.js", "lib/types/**/*.d.ts"],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-title": "workspace:*",
-    "@anotherharness/ah-session-title-llm": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-title": "workspace:*",
+    "@squidharness/squid-session-title-llm": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/ah-util-values": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/squid-util-values": "workspace:*",
+    "@squidharness/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-llm-deepseek": "workspace:*",
-    "@anotherharness/ah-llm-deepseek-api-key": "workspace:*",
-    "@anotherharness/ah-llm-pi-ai": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-title": "workspace:*",
-    "@anotherharness/ah-session-title-llm": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-agent-loop": "workspace:*"
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-llm-deepseek": "workspace:*",
+    "@squidharness/squid-llm-deepseek-api-key": "workspace:*",
+    "@squidharness/squid-llm-pi-ai": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-title": "workspace:*",
+    "@squidharness/squid-session-title-llm": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-agent-loop": "workspace:*"
   }
 }

@@ -3,8 +3,8 @@
 import { useSyncExternalStore } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
 import { ImageBody, imageMediaType, type ImageBodyProps } from '../src/client/image/ImageBody.tsx'
 import { en } from '../src/client/image/locales.ts'
 import { createZoomStore, type ZoomState } from '../src/client/zoom/store.ts'
@@ -43,7 +43,7 @@ function props(path = 'asset.png', data: Uint8Array<ArrayBuffer> = new Uint8Arra
     return selector(useSyncExternalStore(subscribe, snapshot))
   }
   return {
-    resourceAddress: `ah-resource://file/session/image/${path}`,
+    resourceAddress: `squid-resource://file/session/image/${path}`,
     content: { kind: 'bytes', data },
     wrap: false,
     sessionId: 'image' as SessionId,

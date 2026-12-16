@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { SessionFormatEventCollector } from '@anotherharness/ah-session-format'
+import { SessionFormatEventCollector } from '@squidharness/squid-session-format'
 import type {
   SessionFormatArtifact,
   SessionFormatArtifactDecoder,
   SessionFormatEvent,
   SessionFormatJsonObject,
   SessionFormatRecovery,
-} from '@anotherharness/ah-session-format'
-import { decodeSeqRanges as decodeCurrentSeqRanges } from '@anotherharness/ah-session'
-import { releasedV2SessionFormatCodec } from '@anotherharness/ah-session-format-v1-to-v2'
+} from '@squidharness/squid-session-format'
+import { decodeSeqRanges as decodeCurrentSeqRanges } from '@squidharness/squid-session'
+import { releasedV2SessionFormatCodec } from '@squidharness/squid-session-format-v1-to-v2'
 
 const minimalPhysicalHeader = {
   type: 'session', version: 2, id: 'codec', createdAt: 1, isSeeded: false, delegationDepth: 0,

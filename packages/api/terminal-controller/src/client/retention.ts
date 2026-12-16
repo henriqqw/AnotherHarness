@@ -1,7 +1,7 @@
 /** One reconnecting window hold, shared by all occurrences of a terminal. */
-import type { ClientRemote, RemoteStream } from '@anotherharness/ah-api-gateway/client'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { ClientRemote, RemoteStream } from '@squidharness/squid-api-gateway/client'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type { TerminalRetentionFrame, WebTerminalId } from '../types.ts'
 import type { TerminalRemote } from './model.ts'
 

@@ -3,7 +3,7 @@
  * limited to the fields the provider validates and reads. Types only: the
  * provider checks every body against them before mapping it.
  * SearXNG docs: https://searxng.github.io/searxng/dev/search_api.html
- * @module @anotherharness/ah-web-search-searxng/types
+ * @module @squidharness/squid-web-search-searxng/types
  */
 
 /**

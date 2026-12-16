@@ -1,6 +1,6 @@
 /** Shared presentation and actions for the two Host-owned Subagent settings sections. */
 
-import type { SettingsFormShell } from '@anotherharness/ah-client-ui-primitives'
+import type { SettingsFormShell } from '@squidharness/squid-client-ui-primitives'
 import type { SubagentLimitsCardFace, SubagentLimitsCardState } from './subagent-limits-card-controller.ts'
 import type {
   SubagentModelSelectionCardFace, SubagentModelSelectionCardState,

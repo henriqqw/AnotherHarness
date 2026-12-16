@@ -1,10 +1,10 @@
 /** Goal activation observable that orders Remote reads and live activation events. */
 
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
-import type { HostObservable } from '@anotherharness/ah-client-ui-slots'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
+import type { HostObservable } from '@squidharness/squid-client-ui-slots'
 import type {
   GoalActivationChanged, GoalProjection, GoalRef, GoalView,
-} from '@anotherharness/ah-goal/client'
+} from '@squidharness/squid-goal/client'
 import type { GoalActivationSnapshot } from './slots.ts'
 
 /** Live inputs for one Session's goal activation source. */

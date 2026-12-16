@@ -1,5 +1,5 @@
 /** The fork action: one `sidebar.workspaces.session.menu.item` row. */
-import { IconBranchOutlineRegular, MenuItemButton } from '@anotherharness/ah-client-ui-primitives'
+import { IconBranchOutlineRegular, MenuItemButton } from '@squidharness/squid-client-ui-primitives'
 import type { ForkSessionInjected, SessionMenuItemProps } from '../contract/slots.ts'
 
 /**

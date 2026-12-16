@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-session-telemetry-otel",
+  "name": "@squidharness/squid-session-telemetry-otel",
   "description": "Feedback-authorized Session logs over byte-bounded OpenTelemetry HTTP requests",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -28,35 +28,35 @@
   "license": "MIT",
   "dependencies": {
     "@opentelemetry/api-logs": "^0.222.0",
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@anotherharness/ah-command-feedback": "workspace:*",
-    "@anotherharness/ah-message-feedback": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-telemetry": "workspace:*",
-    "@anotherharness/ah-anonymous-user-id": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-otel": "workspace:*"
+    "@squidharness/squid-command-feedback": "workspace:*",
+    "@squidharness/squid-message-feedback": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-telemetry": "workspace:*",
+    "@squidharness/squid-anonymous-user-id": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-otel": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis-plugin-logger-console": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-app-boot": "workspace:*",
-    "@anotherharness/ah-bash-local": "workspace:*",
-    "@anotherharness/ah-command-feedback": "workspace:*",
-    "@anotherharness/ah-message-feedback": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-loader-smoke": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-checkpoint-policy": "workspace:*",
-    "@anotherharness/ah-session-persistence-jsonl": "workspace:*",
-    "@anotherharness/ah-session-telemetry": "workspace:*",
-    "@anotherharness/ah-subprocess-local": "workspace:*",
-    "@anotherharness/ah-anonymous-user-id": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-http-proxy": "workspace:*",
-    "@anotherharness/ah-otel": "workspace:*"
+    "@squidharness/cordis-plugin-logger-console": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-app-boot": "workspace:*",
+    "@squidharness/squid-bash-local": "workspace:*",
+    "@squidharness/squid-command-feedback": "workspace:*",
+    "@squidharness/squid-message-feedback": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-loader-smoke": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-checkpoint-policy": "workspace:*",
+    "@squidharness/squid-session-persistence-jsonl": "workspace:*",
+    "@squidharness/squid-session-telemetry": "workspace:*",
+    "@squidharness/squid-subprocess-local": "workspace:*",
+    "@squidharness/squid-anonymous-user-id": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-http-proxy": "workspace:*",
+    "@squidharness/squid-otel": "workspace:*"
   }
 }

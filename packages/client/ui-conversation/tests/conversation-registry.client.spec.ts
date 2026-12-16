@@ -1,21 +1,21 @@
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { SessionSeq } from '@anotherharness/ah-session/types'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { createAssistantMessage, LlmAttemptId } from '@anotherharness/ah-llm'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { SessionSeq } from '@squidharness/squid-session/types'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { createAssistantMessage, LlmAttemptId } from '@squidharness/squid-llm'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import {
   createScope, MutableSessionEventSource,
-} from '@anotherharness/ah-api-session-controller/client'
+} from '@squidharness/squid-api-session-controller/client'
 import type {
   ISessions, SessionBinding, SessionEventLike, SessionFace, SessionListState, SessionSnapshot,
-} from '@anotherharness/ah-api-session-controller/client'
+} from '@squidharness/squid-api-session-controller/client'
 import {
   ConversationEventRegistry, ConversationNodeAssembler, ConversationViewRegistry, UiConversation,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 import type {
   ConversationNodeDefinition, ConversationViewDefinition, ConversationViewNode,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 
 const SESSION_ID = 'resident' as SessionId
 

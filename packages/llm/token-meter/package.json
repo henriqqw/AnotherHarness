@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-token-meter",
-  "description": "Replay-aware token measurement service (ctx.tokenMeter) for the AnotherHarness",
+  "name": "@squidharness/squid-token-meter",
+  "description": "Replay-aware token measurement service (ctx.tokenMeter) for the SQUID",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -36,26 +36,26 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-compaction": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-llm-retry": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-compaction-image-offload": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-compaction": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-llm-retry": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-compaction-image-offload": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/ah-util-values": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/squid-util-values": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-compaction": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-llm-retry": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-compaction-image-offload": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-compaction": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-llm-retry": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-compaction-image-offload": "workspace:*"
   }
 }

@@ -1,5 +1,5 @@
 /**
- * The bundle's substance is its patch file: the `ah.bundle.patch` manifest
+ * The bundle's substance is its patch file: the `squid.bundle.patch` manifest
  * field must name a real, parseable patch list.
  */
 
@@ -8,21 +8,21 @@ import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import * as yaml from 'js-yaml'
-import { entryListSchema } from '@anotherharness/cordis-plugin-include'
-import { evaluate } from '@anotherharness/cordis-plugin-loader'
+import { entryListSchema } from '@squidharness/cordis-plugin-include'
+import { evaluate } from '@squidharness/cordis-plugin-loader'
 
-describe('ah-base bundle', () => {
-  it('declares a parseable patch list through the ah.bundle.patch manifest field', () => {
+describe('squid-base bundle', () => {
+  it('declares a parseable patch list through the squid.bundle.patch manifest field', () => {
     const root = fileURLToPath(new URL('..', import.meta.url))
     const manifest = JSON.parse(
       readFileSync(resolve(root, 'package.json'), 'utf8'),
     ) as {
       dependencies?: Record<string, string>
-      ah?: { bundle?: { patch?: string } }
+      squid?: { bundle?: { patch?: string } }
     }
-    expect(manifest.ah?.bundle?.patch).toBe('./cordis.patch.yml')
+    expect(manifest.squid?.bundle?.patch).toBe('./cordis.patch.yml')
     const parsed = yaml.load(
-      readFileSync(resolve(root, manifest.ah!.bundle!.patch!), 'utf8'),
+      readFileSync(resolve(root, manifest.squid!.bundle!.patch!), 'utf8'),
       { schema: entryListSchema },
     )
     expect(Array.isArray(parsed)).toBe(true)
@@ -36,8 +36,8 @@ describe('ah-base bundle', () => {
     for (const id of ['otel', 'session-telemetry-otel', 'session-log-deepseek', 'plugin-package-inventory-deepseek']) {
       expect(rows.find(row => row.id === id)).toBeUndefined()
     }
-    expect(manifest.dependencies).not.toHaveProperty('@anotherharness/ah-session-telemetry-otel')
-    expect(manifest.dependencies).not.toHaveProperty('@anotherharness/ah-session-log-deepseek')
+    expect(manifest.dependencies).not.toHaveProperty('@squidharness/squid-session-telemetry-otel')
+    expect(manifest.dependencies).not.toHaveProperty('@squidharness/squid-session-log-deepseek')
     expect(rows.find(row => row.id === 'hmr')).toMatchObject({
       config: { root: [] },
     })
@@ -46,12 +46,12 @@ describe('ah-base bundle', () => {
     expect(rows.find(row => row.id === 'web')?.config).toMatchObject({ fetchProvider: 'http' })
     expect(rows.find(row => row.id === 'web-fetch-http')).toBeDefined()
     expect(rows.find(row => row.id === 'tool-web')?.config).toMatchObject({ fetch: true })
-    expect(manifest.dependencies).not.toHaveProperty('@anotherharness/ah-subagent-codex')
-    expect(manifest.dependencies).not.toHaveProperty('@anotherharness/ah-subagent-claude-code')
-    expect(manifest.dependencies).toHaveProperty('@anotherharness/ah-web-fetch-http')
+    expect(manifest.dependencies).not.toHaveProperty('@squidharness/squid-subagent-codex')
+    expect(manifest.dependencies).not.toHaveProperty('@squidharness/squid-subagent-claude-code')
+    expect(manifest.dependencies).toHaveProperty('@squidharness/squid-web-fetch-http')
     // Spec llm/0002: fallback ships inert; the chain is empty unless the user lists routes.
-    expect(rows.find(row => row.id === 'llm-fallback')).toEqual({ id: 'llm-fallback', name: '@anotherharness/ah-llm-fallback' })
-    expect(manifest.dependencies).toHaveProperty('@anotherharness/ah-llm-fallback')
+    expect(rows.find(row => row.id === 'llm-fallback')).toEqual({ id: 'llm-fallback', name: '@squidharness/squid-llm-fallback' })
+    expect(manifest.dependencies).toHaveProperty('@squidharness/squid-llm-fallback')
   })
 
   it('gates each shell stack by platform with a symmetric disabled expression', () => {

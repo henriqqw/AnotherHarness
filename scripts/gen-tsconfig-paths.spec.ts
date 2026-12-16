@@ -16,29 +16,29 @@ describe('generated tsconfig package aliases', () => {
   it('maps each package to its own source directory', () => {
     const aliases = collectPackageAliases()
     expect(aliases.length).toBeGreaterThan(100)
-    const session = aliases.find(alias => alias.specifier === '@anotherharness/ah-session')
+    const session = aliases.find(alias => alias.specifier === '@squidharness/squid-session')
     expect(session).toEqual({
-      specifier: '@anotherharness/ah-session',
+      specifier: '@squidharness/squid-session',
       source: './packages/core/session/src',
     })
     // Sorted, so a package added anywhere lands in a stable spot in the diff.
     expect([...aliases].sort((a, b) => a.specifier.localeCompare(b.specifier))).toEqual(aliases)
     // Only packages named after their directory: the rest carry hand-written
     // aliases, because the removed wildcards could never have resolved them.
-    expect(aliases.some(alias => alias.specifier === '@anotherharness/ah-typert-protocol')).toBe(false)
+    expect(aliases.some(alias => alias.specifier === '@squidharness/squid-typert-protocol')).toBe(false)
   })
 
   it('yields to a hand-written alias and closes without a trailing comma', () => {
     const aliases = [
-      { specifier: '@anotherharness/ah-a', source: './packages/g/a/src' },
-      { specifier: '@anotherharness/ah-b', source: './packages/g/b/src' },
-      { specifier: '@anotherharness/ah-c', source: './packages/g/c/src' },
+      { specifier: '@squidharness/squid-a', source: './packages/g/a/src' },
+      { specifier: '@squidharness/squid-b', source: './packages/g/b/src' },
+      { specifier: '@squidharness/squid-c', source: './packages/g/c/src' },
     ]
-    const body = renderAliases(aliases, new Set(['@anotherharness/ah-a']))
+    const body = renderAliases(aliases, new Set(['@squidharness/squid-a']))
 
     expect(body).toBe([
-      '      "@anotherharness/ah-b": ["./packages/g/b/src"]',
-      '      "@anotherharness/ah-c": ["./packages/g/c/src"]',
+      '      "@squidharness/squid-b": ["./packages/g/b/src"]',
+      '      "@squidharness/squid-c": ["./packages/g/c/src"]',
     ].join(',\n'))
     expect(body.endsWith(',')).toBe(false)
   })
@@ -70,11 +70,11 @@ describe('generated tsconfig package aliases', () => {
     // directory is skipped by the generator, so without this check it would
     // resolve through the workspace symlink to built lib/types instead.
     expect(uncoveredPackages(
-      ['@anotherharness/ah-a', '@anotherharness/ah-b'],
-      new Set(['@anotherharness/ah-a']),
-    )).toEqual(['@anotherharness/ah-b'])
+      ['@squidharness/squid-a', '@squidharness/squid-b'],
+      new Set(['@squidharness/squid-a']),
+    )).toEqual(['@squidharness/squid-b'])
 
-    expect(uncoveredPackages(['@anotherharness/ah-a'], new Set(['@anotherharness/ah-a']))).toEqual([])
+    expect(uncoveredPackages(['@squidharness/squid-a'], new Set(['@squidharness/squid-a']))).toEqual([])
   })
 
   it('covers every workspace package in the committed config', () => {
@@ -82,7 +82,7 @@ describe('generated tsconfig package aliases', () => {
     // Includes the packages the generator skips because their name does not
     // match their directory: those carry hand-written aliases.
     const names = collectPackageNames()
-    expect(names).toContain('@anotherharness/ah-typert-protocol')
+    expect(names).toContain('@squidharness/squid-typert-protocol')
     expect(uncoveredPackages(names, mappedSpecifiers(config))).toEqual([])
   })
 
@@ -91,6 +91,6 @@ describe('generated tsconfig package aliases', () => {
     // A wildcard lists one candidate per group, so resolving a package late in
     // the list costs a filesystem probe — and under tsx a decorated module
     // error — for every group before it.
-    expect(config).not.toContain('"@anotherharness/ah-*":')
+    expect(config).not.toContain('"@squidharness/squid-*":')
   })
 })

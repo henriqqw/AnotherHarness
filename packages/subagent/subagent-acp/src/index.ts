@@ -4,18 +4,18 @@
  * the subagent service supplies the captured child working directory. This plugin uses
  * named exports only; a default would hide its
  * loader metadata (see `docs/postmortem/0001-acp-default-export-drops-inject.md`).
- * @module @anotherharness/ah-subagent-acp
+ * @module @squidharness/squid-subagent-acp
  */
 
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
 import type {
   ResolvedSubagentStartRequest,
   SubagentCapabilities,
   SubagentProvider,
-} from '@anotherharness/ah-subagent'
-import { assertUsableCwd } from '@anotherharness/ah-subagent'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
+} from '@squidharness/squid-subagent'
+import { assertUsableCwd } from '@squidharness/squid-subagent'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
 import { acpConfigurationFailure, type AcpRunSpec, DEFAULT_DISPOSE_EOF_GRACE_MS, DEFAULT_DISPOSE_GRACE_MS, type PermissionPolicy, startAcpRun } from './run.ts'
 
 export const name = 'subagent-acp'

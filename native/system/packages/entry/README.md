@@ -2,7 +2,7 @@
 description: "JavaScript entry for the prebuilt Landlock launcher and asynchronous POSIX flock."
 kind: "package-library"
 ---
-# @anotherharness/node-addon-system
+# @squidharness/node-addon-system
 
 English | [中文](README.zh.md)
 

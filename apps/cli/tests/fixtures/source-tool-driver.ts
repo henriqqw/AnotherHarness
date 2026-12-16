@@ -1,12 +1,12 @@
 /** Source-profile tool-dispatch evidence from the real Agent and Node module cache. */
 
 import { randomUUID } from 'node:crypto'
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/cordis-plugin-loader'
-import type {} from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-cmdline'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import { SessionId, type SessionEvent } from '@anotherharness/ah-session'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/cordis-plugin-loader'
+import type {} from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-cmdline'
+import { createUserMessage } from '@squidharness/squid-llm'
+import { SessionId, type SessionEvent } from '@squidharness/squid-session'
 
 /** Observations from one isolated Agent's run through the shipped headless profile. */
 export interface SourceToolEvidence {
@@ -55,7 +55,7 @@ export function apply(ctx: Context, config: { cwd: string }): void {
         errors,
         events,
       }
-      process.stdout.write(`AH_SOURCE_TOOL_RESULT ${JSON.stringify(evidence)}\n`)
+      process.stdout.write(`SQUID_SOURCE_TOOL_RESULT ${JSON.stringify(evidence)}\n`)
     } finally {
       await handle.dispose()
     }

@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-plan-mode",
+  "name": "@squidharness/squid-plan-mode",
   "description": "Logged per-agent plan mode with deployment guidance, a direct slash command, and a user-reviewed exit",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -36,37 +36,37 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-commands": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/ah-user-questions": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-commands": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/squid-user-questions": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "peerDependenciesMeta": {
-    "@anotherharness/ah-commands": {
+    "@squidharness/squid-commands": {
       "optional": true
     }
   },
   "dependencies": {
-    "@anotherharness/ah-brand": "workspace:*",
+    "@squidharness/squid-brand": "workspace:*",
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-agent-loop": "workspace:*",
-    "@anotherharness/ah-ptc-runtime": "workspace:*",
-    "@anotherharness/ah-commands": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/ah-user-questions": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-agent-loop-testkit": "workspace:*"
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-agent-loop": "workspace:*",
+    "@squidharness/squid-ptc-runtime": "workspace:*",
+    "@squidharness/squid-commands": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/squid-user-questions": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-agent-loop-testkit": "workspace:*"
   }
 }

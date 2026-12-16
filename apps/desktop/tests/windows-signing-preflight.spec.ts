@@ -53,11 +53,11 @@ async function fixture() {
   await mkdir(dirname(compiler), { recursive: true })
   await writeFile(compiler, 'inert compiler')
   const environment = { SystemRoot: root,
-    AH_DESKTOP_WINDOWS_CER_FILE: join(root, 'public.cer'),
-    AH_DESKTOP_WINDOWS_SIGNTOOL: join(root, 'signtool.exe'),
-    AH_DESKTOP_WINDOWS_KEY_CONTAINER: 'fixture-container', AH_DESKTOP_WINDOWS_TOKEN_PIN: 'fixture-pin' }
-  await writeFile(environment.AH_DESKTOP_WINDOWS_CER_FILE, 'inert certificate')
-  await writeFile(environment.AH_DESKTOP_WINDOWS_SIGNTOOL, 'inert signer')
+    SQUID_DESKTOP_WINDOWS_CER_FILE: join(root, 'public.cer'),
+    SQUID_DESKTOP_WINDOWS_SIGNTOOL: join(root, 'signtool.exe'),
+    SQUID_DESKTOP_WINDOWS_KEY_CONTAINER: 'fixture-container', SQUID_DESKTOP_WINDOWS_TOKEN_PIN: 'fixture-pin' }
+  await writeFile(environment.SQUID_DESKTOP_WINDOWS_CER_FILE, 'inert certificate')
+  await writeFile(environment.SQUID_DESKTOP_WINDOWS_SIGNTOOL, 'inert signer')
   const sequence: string[] = []
   const compile = vi.fn(async (_compiler: string, _source: string, output: string) => {
     sequence.push('compile'); await writeFile(output, 'inert unsigned probe')
@@ -91,9 +91,9 @@ it.each(['interlock', 'fatal', 'compiler', 'certificate', 'signTool', 'pin', 'au
     await writeFile(join(options.stateDirectory, 'attempt.json'), 'retained attempt')
   } else if (failure === 'fatal') await writeFile(join(options.runDirectory, 'fatal.json'), 'failed')
   else if (failure === 'compiler') await rm(options.compiler)
-  else if (failure === 'certificate') await rm(options.environment.AH_DESKTOP_WINDOWS_CER_FILE)
-  else if (failure === 'signTool') await rm(options.environment.AH_DESKTOP_WINDOWS_SIGNTOOL)
-  else if (failure === 'pin') options.environment.AH_DESKTOP_WINDOWS_TOKEN_PIN = ''
+  else if (failure === 'certificate') await rm(options.environment.SQUID_DESKTOP_WINDOWS_CER_FILE)
+  else if (failure === 'signTool') await rm(options.environment.SQUID_DESKTOP_WINDOWS_SIGNTOOL)
+  else if (failure === 'pin') options.environment.SQUID_DESKTOP_WINDOWS_TOKEN_PIN = ''
   else {
     await rm(join(options.runDirectory, 'events.jsonl'))
     await mkdir(join(options.runDirectory, 'events.jsonl'))

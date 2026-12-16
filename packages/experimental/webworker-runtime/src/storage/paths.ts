@@ -5,19 +5,19 @@
  */
 
 /** Virtual filesystem root; `process.cwd()` and every absolute path start here. */
-export const AH_ROOT = '/ah'
+export const SQUID_ROOT = '/squid'
 
-/** `$AH_HOME`: durable-state directory inside the image. */
-export const AH_HOME = `${AH_ROOT}/home`
+/** `$SQUID_HOME`: durable-state directory inside the image. */
+export const SQUID_HOME = `${SQUID_ROOT}/home`
 
 /** Flat, symlink-free package tree resolved by the worker module loader. */
-export const AH_NODE_MODULES = `${AH_ROOT}/node_modules`
+export const SQUID_NODE_MODULES = `${SQUID_ROOT}/node_modules`
 
 /** Directory holding the composed cordis.yml. */
-export const AH_CONFIG = `${AH_ROOT}/config`
+export const SQUID_CONFIG = `${SQUID_ROOT}/config`
 
 /** Default (empty) workspace directory. */
-export const AH_WORKSPACE = `${AH_ROOT}/workspace`
+export const SQUID_WORKSPACE = `${SQUID_ROOT}/workspace`
 
 /** Temporary directory reported by `os.tmpdir()`. */
-export const AH_TMP = `${AH_ROOT}/tmp`
+export const SQUID_TMP = `${SQUID_ROOT}/tmp`

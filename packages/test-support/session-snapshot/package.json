@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-session-snapshot",
+  "name": "@squidharness/squid-session-snapshot",
   "description": "Session-log snapshot core with an ACP protocol adapter, expected-output normalization, and fixture invariants",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -28,32 +28,32 @@
   "license": "MIT",
   "dependencies": {
     "@agentclientprotocol/sdk": "1.4.0",
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/ah-llm-replay": "workspace:*",
-    "@anotherharness/ah-loader-smoke": "workspace:*",
-    "@anotherharness/ah-session-format": "workspace:*",
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/squid-llm-replay": "workspace:*",
+    "@squidharness/squid-loader-smoke": "workspace:*",
+    "@squidharness/squid-session-format": "workspace:*",
     "js-yaml": "^4.3.2",
     "vitest": "^4.1.11"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-http-proxy": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-http-proxy": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-agent-loop": "workspace:*",
-    "@anotherharness/ah-compaction": "workspace:*",
-    "@anotherharness/ah-fs": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-sandbox": "workspace:*",
-    "@anotherharness/ah-sandbox-policy": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-subagent": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/ah-user-questions": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-agent-loop": "workspace:*",
+    "@squidharness/squid-compaction": "workspace:*",
+    "@squidharness/squid-fs": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-sandbox": "workspace:*",
+    "@squidharness/squid-sandbox-policy": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-subagent": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/squid-user-questions": "workspace:*",
     "@types/js-yaml": "^4.0.9",
-    "@anotherharness/ah-http-proxy": "workspace:*"
+    "@squidharness/squid-http-proxy": "workspace:*"
   }
 }

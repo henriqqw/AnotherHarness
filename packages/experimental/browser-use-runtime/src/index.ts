@@ -4,8 +4,8 @@
  * @module
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
+import type { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
 
 /** One provider-owned browser or connection and its quiescent cleanup. */
 export interface OwnedSessionResource<T> {

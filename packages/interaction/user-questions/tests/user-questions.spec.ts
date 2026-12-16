@@ -1,15 +1,15 @@
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry, { agentEvents, type Agent } from '@anotherharness/ah-agent'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry, { agentEvents, type Agent } from '@squidharness/squid-agent'
 import UserQuestionService, {
   TIMED_WAIT_PARAMETER,
   UserQuestionError,
   type AskUserQuestionAnswer,
   type AskUserQuestionRequest,
-} from '@anotherharness/ah-user-questions'
-import { createToolResultMessage, createUserMessage, ToolCallId, type ToolSchema, type UserMessage } from '@anotherharness/ah-llm'
-import { Session, SessionId, TOOL_OUTCOME_UNKNOWN } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+} from '@squidharness/squid-user-questions'
+import { createToolResultMessage, createUserMessage, ToolCallId, type ToolSchema, type UserMessage } from '@squidharness/squid-llm'
+import { Session, SessionId, TOOL_OUTCOME_UNKNOWN } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 
 interface QuestionAnswerer {
   ask(request: AskUserQuestionRequest): Promise<AskUserQuestionAnswer>

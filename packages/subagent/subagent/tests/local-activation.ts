@@ -4,9 +4,9 @@ import { randomUUID } from 'node:crypto'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { Context } from '@anotherharness/cordis'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import { type ContinuableCreateSpec, type SubagentStartRequest } from '@anotherharness/ah-subagent'
+import type { Context } from '@squidharness/cordis'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import { type ContinuableCreateSpec, type SubagentStartRequest } from '@squidharness/squid-subagent'
 import { onTestFinished } from 'vitest'
 
 /**
@@ -15,7 +15,7 @@ import { onTestFinished } from 'vitest'
  */
 export async function mountLocalActivations(ctx: Context): Promise<void> {
   await mountWorkingDirectoryFixture(ctx)
-  const root = await mkdtemp(join(tmpdir(), 'ah-local-activation-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-local-activation-'))
   onTestFinished(async () => {
     await ctx.fiber.dispose()
     await rm(root, { recursive: true, force: true })

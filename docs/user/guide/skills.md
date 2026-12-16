@@ -38,14 +38,14 @@ If the skill's files change while the review is open, the install is refused and
 
 The **Installed** tab lists each installed skill with its source, commit, and install time. Turn the **Enable** switch off to hide a skill from agents and from the `/` list while keeping its files; turn it on to bring it back. **View** shows the installed files as plain text with their sizes and hashes. **Remove** asks for confirmation and then deletes only the installed copy. The search field filters the open tab by name and description.
 
-Installed skills are copies managed by the app. To change one, copy it into `~/.ah/skills`, your own skills folder, and edit it there.
+Installed skills are copies managed by the app. To change one, copy it into `~/.squid/skills`, your own skills folder, and edit it there.
 
 <a id="warnings"></a>
 ## Warnings on installed skills
 
 **Modified on disk** means a file of the installed copy was changed, added, or deleted, or a link appeared. The skill is withheld from agents until its files match the review again: reinstall it from its source, or remove it.
 
-A shadow line means another skill with the same name wins in the named view: **every agent** for skills every agent sees, or an agent preset's name, for example a skill in `~/.ah/skills` found by that preset. To use the installed skill in that view, remove or rename the other skill.
+A shadow line means another skill with the same name wins in the named view: **every agent** for skills every agent sees, or an agent preset's name, for example a skill in `~/.squid/skills` found by that preset. To use the installed skill in that view, remove or rename the other skill.
 
 <a id="updates-and-network"></a>
 ## Updates and network use

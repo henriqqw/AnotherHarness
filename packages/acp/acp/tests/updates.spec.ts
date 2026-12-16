@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { Context } from '@anotherharness/cordis'
-import { ToolCallId, MessageId } from '@anotherharness/ah-llm'
-import { SessionSeq, type Session, type SessionEvent } from '@anotherharness/ah-session'
+import type { Context } from '@squidharness/cordis'
+import { ToolCallId, MessageId } from '@squidharness/squid-llm'
+import { SessionSeq, type Session, type SessionEvent } from '@squidharness/squid-session'
 import { assistantUpdates, toolCallUpdate, toolResultUpdate } from '../src/updates.ts'
 
 /** Minimal committed assistant event for pure update projection tests. */

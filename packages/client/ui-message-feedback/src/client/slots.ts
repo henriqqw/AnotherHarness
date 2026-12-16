@@ -5,15 +5,15 @@
  * only contributes entries, so no SlotMap merge lives here. Live state
  * arrives through the `hooks` compartment (the framework standard kit binds
  * `feedback` into `useFeedback` and `dialog` into `useDialog`).
- * @module @anotherharness/ah-client-ui-message-feedback/client/slots
+ * @module @squidharness/squid-client-ui-message-feedback/client/slots
  */
 
 import type {
   HostObservable, InjectFace, PropsLocale, PropsRuntime,
-} from '@anotherharness/ah-client-ui-slots'
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
-import type { MessageId } from '@anotherharness/ah-api-remotes/client'
-import type { MessageFeedbackItem, MessageFeedbackRating } from '@anotherharness/ah-message-feedback/types'
+} from '@squidharness/squid-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
+import type { MessageId } from '@squidharness/squid-api-remotes/client'
+import type { MessageFeedbackItem, MessageFeedbackRating } from '@squidharness/squid-message-feedback/types'
 // Type-only: pulls this package's LocaleNamespaceMap merge (the 'feedback' seat).
 import type {} from './locales.ts'
 import type { MessageFeedbackActionResult, MessageFeedbackView } from './controller.ts'

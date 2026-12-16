@@ -2,27 +2,27 @@ param([string]$Script, [string]$Plan, [string]$Case)
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.UTF8Encoding]::new()
 $spec = Get-Content -LiteralPath $Plan -Raw -Encoding UTF8 | ConvertFrom-Json
-$global:ahNetworkRules = @()
-$global:ahNetworkCreated = 0
-$global:ahNetworkRemoved = 0
-function Get-NetFirewallRule { param($PolicyStore) return $global:ahNetworkRules }
+$global:squidNetworkRules = @()
+$global:squidNetworkCreated = 0
+$global:squidNetworkRemoved = 0
+function Get-NetFirewallRule { param($PolicyStore) return $global:squidNetworkRules }
 function Get-NetFirewallApplicationFilter {
     param([Parameter(ValueFromPipeline = $true)]$InputObject)
     process { return [pscustomobject]@{ Program = $InputObject.Program } }
 }
 function New-NetFirewallRule {
     param($Name, $DisplayName, $Description, $Direction, $Program, $Action, $Profile, $Enabled, $PolicyStore)
-    $global:ahNetworkCreated++
+    $global:squidNetworkCreated++
     if ($Case -eq 'creation-failure') { throw 'inert creation failure' }
-    $global:ahNetworkRules = @([pscustomobject]@{ Name = $Name; Description = $Description; Direction = $Direction;
+    $global:squidNetworkRules = @([pscustomobject]@{ Name = $Name; Description = $Description; Direction = $Direction;
         Program = $Program; Action = $Action; Enabled = $Enabled; Profile = $Profile; PolicyStore = $PolicyStore })
-    return $global:ahNetworkRules
+    return $global:squidNetworkRules
 }
 function Remove-NetFirewallRule {
     param([Parameter(ValueFromPipeline = $true)]$InputObject)
     process {
-        $global:ahNetworkRemoved++
-        if ($Case -ne 'restore-failure') { $global:ahNetworkRules = @() }
+        $global:squidNetworkRemoved++
+        if ($Case -ne 'restore-failure') { $global:squidNetworkRules = @() }
     }
 }
 function Read-Host {
@@ -33,12 +33,12 @@ function Read-Host {
     return "BLOCK $($spec.runId)"
 }
 if ($Case -in @('existing', 'foreign', 'restore', 'restore-failure', 'restore-declined', 'status')) {
-    $global:ahNetworkRules = @([pscustomobject]@{ Name = $spec.ruleName; Direction = 'Outbound'; Action = 'Block';
-        Program = $spec.executable; Enabled = 'True'; Description = "ah-update-qualification:$($spec.runId):$($spec.sha512Hex)" })
-    if ($Case -eq 'foreign') { $global:ahNetworkRules[0].Program = 'C:\not-the-test-application.exe' }
+    $global:squidNetworkRules = @([pscustomobject]@{ Name = $spec.ruleName; Direction = 'Outbound'; Action = 'Block';
+        Program = $spec.executable; Enabled = 'True'; Description = "squid-update-qualification:$($spec.runId):$($spec.sha512Hex)" })
+    if ($Case -eq 'foreign') { $global:squidNetworkRules[0].Program = 'C:\not-the-test-application.exe' }
 }
 $action = if ($Case -like 'restore*') { 'Restore' } elseif ($Case -eq 'status') { 'Status' } else { 'Block' }
 $failure = $null
 try { & $Script -Plan $Plan -Action $action } catch { $failure = $_.Exception.Message }
-@{ failure = $failure; created = $global:ahNetworkCreated; removed = $global:ahNetworkRemoved;
-    remaining = $global:ahNetworkRules.Count } | ConvertTo-Json -Compress
+@{ failure = $failure; created = $global:squidNetworkCreated; removed = $global:squidNetworkRemoved;
+    remaining = $global:squidNetworkRules.Count } | ConvertTo-Json -Compress

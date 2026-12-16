@@ -1,11 +1,11 @@
 /** Running-state ownership across the real Controller catalog and UI status source. */
 import { expect, vi } from 'vitest'
-import { ok } from '@anotherharness/ah-remote-mock'
-import { createClientTest, webApp } from '@anotherharness/ah-client-test-runtime/src/assembly/index.ts'
-import { SESSION_FORMAT_VERSION, type SessionId } from '@anotherharness/ah-session/types'
-import type { SessionFollowFrame } from '@anotherharness/ah-api-session-controller/types'
+import { ok } from '@squidharness/squid-remote-mock'
+import { createClientTest, webApp } from '@squidharness/squid-client-test-runtime/src/assembly/index.ts'
+import { SESSION_FORMAT_VERSION, type SessionId } from '@squidharness/squid-session/types'
+import type { SessionFollowFrame } from '@squidharness/squid-api-session-controller/types'
 
-const it = createClientTest({ roster: webApp.closure(['@anotherharness/ah-client-ui-session']) })
+const it = createClientTest({ roster: webApp.closure(['@squidharness/squid-client-ui-session']) })
 const parentId = 'status-parent' as SessionId
 const childId = 'status-child' as SessionId
 

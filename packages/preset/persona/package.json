@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-persona",
-  "description": "Composition-authored deployment persona section for the AnotherHarness",
+  "name": "@squidharness/squid-persona",
+  "description": "Composition-authored deployment persona section for the SQUID",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -27,15 +27,15 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-scope": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-scope": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

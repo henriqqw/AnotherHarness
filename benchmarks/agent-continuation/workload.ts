@@ -1,10 +1,10 @@
 /** Reviewed synthetic tool history shared by continuation and child-catalog measurements. */
 
-import { AssistantStreamAccumulator } from '@anotherharness/ah-llm/assistant-stream'
-import { MessageId, ToolCallId } from '@anotherharness/ah-llm'
-import type { ContentBlock, StreamChunk } from '@anotherharness/ah-llm'
-import { Session, SessionId } from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import { AssistantStreamAccumulator } from '@squidharness/squid-llm/assistant-stream'
+import { MessageId, ToolCallId } from '@squidharness/squid-llm'
+import type { ContentBlock, StreamChunk } from '@squidharness/squid-llm'
+import { Session, SessionId } from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
 
 /** Workload dimensions, independent of environment and recorded user material. */
 export const WORKLOAD = {

@@ -1,6 +1,6 @@
 /**
  * Error vocabulary for the storage hub and its backends.
- * @module @anotherharness/ah-storage/src/error
+ * @module @squidharness/squid-storage/src/error
  */
 
 /** Discriminant codes carried by every {@link StorageError}. */

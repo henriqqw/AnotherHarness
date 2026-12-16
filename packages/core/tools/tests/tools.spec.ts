@@ -1,22 +1,22 @@
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import LlmRuntime, { createUserMessage, ToolCallId, HarnessError, type ContentBlock  } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import SessionStore, { Session, SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import AgentRegistry, { type Agent } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import ApprovalService, { type ApprovalOutcome, type ApprovalRequest } from '@anotherharness/ah-user-approval'
+import { Context } from '@squidharness/cordis'
+import LlmRuntime, { createUserMessage, ToolCallId, HarnessError, type ContentBlock  } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import SessionStore, { Session, SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import AgentRegistry, { type Agent } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import ApprovalService, { type ApprovalOutcome, type ApprovalRequest } from '@squidharness/squid-user-approval'
 import ToolRuntime, {
   defineContentToolFixture, defineTool, JsonSchemaError, parameterSchemaSpecToJsonSchema, validateArgs, ToolArgsError, ToolNotFoundError,
   TOOL_ABORTED, TOOL_ABORTED_BEFORE_DISPATCH,
   type InferArgs, type ParameterSchemaSpec, type PreToolDecision, type PostToolDecision,
   type JsonSchemaNode, type ToolDefinition, type ToolDispatchExecution, type ToolExecutionResult, type ToolExecutionToken,
-} from '@anotherharness/ah-tools'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-tools'
+import type { JsonValue } from '@squidharness/squid-util-values'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'blocker': { kind: 'blocker' } & ContextFormed
     'child': { kind: 'child' } & ContextFormed
@@ -735,7 +735,7 @@ describe('ToolRuntime', () => {
   })
 
   it('ToolNotFoundError carries a stable message and code', async () => {
-    const { HarnessError } = await import('@anotherharness/ah-llm')
+    const { HarnessError } = await import('@squidharness/squid-llm')
     const err = new ToolNotFoundError('ghost')
     expect(err).toBeInstanceOf(HarnessError)
     expect(err.name).toBe('ToolNotFoundError')
@@ -2741,7 +2741,7 @@ describe('defineTool validation (the runtime-validation Agent Note, part 1)', ()
   })
 
   it('a tool throwing a HarnessError surfaces its name and code', async () => {
-    const { HarnessError } = await import('@anotherharness/ah-llm')
+    const { HarnessError } = await import('@squidharness/squid-llm')
     const ctx = await setup()
     ctx.tools.register({
       ...echoTool,

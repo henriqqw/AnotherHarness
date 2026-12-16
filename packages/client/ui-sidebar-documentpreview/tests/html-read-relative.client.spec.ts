@@ -1,11 +1,11 @@
 /** HTML URL decoding stays local; workspace reads leave path resolution and authorization to the Host. */
 import { describe, expect, it, vi } from 'vitest'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
-import { sessionFileAddress } from '@anotherharness/ah-util-workspace-path'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
+import { sessionFileAddress } from '@squidharness/squid-util-workspace-path'
 import { createReadHtmlRelative } from '../src/client/html/read-relative.ts'
 import type { ReadHtmlRelated } from '../src/client/html/read-relative.ts'
 
-const ADDRESS = 'ah-resource://file/session/html/sub/index.html'
+const ADDRESS = 'squid-resource://file/session/html/sub/index.html'
 
 describe('HTML relative file reader', () => {
   it('decodes a relative URL once and preserves the returned bytes', async () => {

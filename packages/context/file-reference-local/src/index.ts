@@ -1,18 +1,18 @@
 /**
  * Local-filesystem implementation of `ctx.fileReferences`.
  *
- * @module @anotherharness/ah-file-reference-local
+ * @module @squidharness/squid-file-reference-local
  */
 
-import type {} from '@anotherharness/ah-working-directory'
-import { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { Agent } from '@anotherharness/ah-agent'
+import type {} from '@squidharness/squid-working-directory'
+import { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { Agent } from '@squidharness/squid-agent'
 import FileReferenceService, {
   FILE_REFERENCE_PROMPT,
   type FileReferenceCandidate,
-} from '@anotherharness/ah-file-reference'
-import type {} from '@anotherharness/ah-tools'
+} from '@squidharness/squid-file-reference'
+import type {} from '@squidharness/squid-tools'
 import {
   DEFAULT_FILE_SEARCH_EXCLUDED_DIRECTORIES,
   DEFAULT_FILE_SEARCH_MAX_ENTRIES,
@@ -28,8 +28,8 @@ export {
   WorkspaceFileSearch,
 } from './search.ts'
 export type { FileSearchConfig } from './search.ts'
-export { FILE_REFERENCE_PROMPT } from '@anotherharness/ah-file-reference'
-export { activeAtToken, formatFileMention } from '@anotherharness/ah-file-reference/grammar'
+export { FILE_REFERENCE_PROMPT } from '@squidharness/squid-file-reference'
+export { activeAtToken, formatFileMention } from '@squidharness/squid-file-reference/grammar'
 
 /** Local file-reference discovery configuration. */
 export interface Config {

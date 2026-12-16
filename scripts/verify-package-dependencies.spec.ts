@@ -24,7 +24,7 @@ import {
   type WorkspacePackageManifest,
 } from './verify-package-dependencies.ts'
 
-const CORDIS = '@anotherharness/cordis'
+const CORDIS = '@squidharness/cordis'
 const roots: string[] = []
 
 afterEach(() => {
@@ -63,26 +63,26 @@ function facts(manifest: PackageDependencyManifest): PackageDependencyFacts {
     manifest,
     workspaceNames: new Set([
       CORDIS,
-      '@anotherharness/ah-runtime',
-      '@anotherharness/ah-types',
-      '@anotherharness/ah-stale',
-      '@anotherharness/schemastery',
+      '@squidharness/squid-runtime',
+      '@squidharness/squid-types',
+      '@squidharness/squid-stale',
+      '@squidharness/schemastery',
     ]),
     allSourceUses: new Map([
-      ['@anotherharness/ah-runtime', ['packages/core/probe/src/index.ts']],
-      ['@anotherharness/ah-types', ['packages/core/probe/src/types.ts']],
+      ['@squidharness/squid-runtime', ['packages/core/probe/src/index.ts']],
+      ['@squidharness/squid-types', ['packages/core/probe/src/types.ts']],
     ]),
     hostRuntimeSourceUses: new Map([
-      ['@anotherharness/ah-runtime', ['packages/core/probe/src/index.ts']],
+      ['@squidharness/squid-runtime', ['packages/core/probe/src/index.ts']],
     ]),
     hostRuntimeExportUses: [{
-      packageName: '@anotherharness/ah-runtime',
-      specifier: '@anotherharness/ah-runtime',
+      packageName: '@squidharness/squid-runtime',
+      specifier: '@squidharness/squid-runtime',
       exportName: 'runtimeValue',
       sourcePath: 'packages/core/probe/src/index.ts',
       line: 1,
       column: 10,
-      sourceLine: "import { runtimeValue } from '@anotherharness/ah-runtime'",
+      sourceLine: "import { runtimeValue } from '@squidharness/squid-runtime'",
     }],
     peerRequiredHostDependencies: new Set(),
     configurationOnlyDevDependencies: new Set(),
@@ -95,7 +95,7 @@ function sourceFacts(
   manifest: Partial<PackageDependencyManifest> = {},
   role: PackageDependencyRole = 'client-host',
 ): PackageDependencyFacts {
-  const root = mkdtempSync(join(tmpdir(), 'ah-dependency-source-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid-dependency-source-'))
   roots.push(root)
   const subject = pkg('@f/probe', 'packages/g/probe/package.json', manifest)
   for (const [path, source] of Object.entries(files)) {
@@ -107,14 +107,14 @@ function sourceFacts(
 }
 
 function generatedHostFixture(mode: 'schema' | 'object'): { root: string; manifestPath: string; source: string } {
-  const root = mkdtempSync(join(tmpdir(), 'ah-generated-host-dependencies-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid-generated-host-dependencies-'))
   roots.push(root)
   const manifestPath = 'packages/client/probe/package.json'
   const source = `/** @typert ${mode} */\nexport interface Payload { value: string }\n`
   const manifest = {
     name: '@fixture/generated',
     type: 'module',
-    ah: { client: {} },
+    squid: { client: {} },
     exports: {
       '.': { types: './lib/types/index.d.ts', default: './lib/index.js' },
       './typert': { types: './lib/typert.host.d.ts', default: './lib/typert.host.js' },
@@ -183,54 +183,54 @@ function hostRuntimeFixture(): {
 describe('package dependency scope', () => {
   it('keeps the measured Host relay roster explicit', () => {
     expect(PACKAGE_DEPENDENCY_POLICY.clientFaceExclude).toEqual([
-      '@anotherharness/ah-api-session-controller',
-      '@anotherharness/ah-api-workspace-controller',
+      '@squidharness/squid-api-session-controller',
+      '@squidharness/squid-api-workspace-controller',
     ])
     expect(PACKAGE_DEPENDENCY_POLICY.hostPackages).toEqual([
-      '@anotherharness/ah-llm',
-      '@anotherharness/ah-session',
+      '@squidharness/squid-llm',
+      '@squidharness/squid-session',
     ])
     expect(PACKAGE_DEPENDENCY_POLICY.requiredServicePeers).toEqual({
-      '@anotherharness/ah-api-terminal-controller': ['@anotherharness/ah-subprocess'],
+      '@squidharness/squid-api-terminal-controller': ['@squidharness/squid-subprocess'],
     })
     expect(PACKAGE_DEPENDENCY_POLICY.configurationOnlyDevDependencies).toEqual({
-      '@anotherharness/ah-client-locale': ['@anotherharness/ah-api-remotes'],
-      '@anotherharness/ah-client-ui-conversation': [
-        '@anotherharness/ah-api-remotes',
-        '@anotherharness/ah-client-ui-workspace',
+      '@squidharness/squid-client-locale': ['@squidharness/squid-api-remotes'],
+      '@squidharness/squid-client-ui-conversation': [
+        '@squidharness/squid-api-remotes',
+        '@squidharness/squid-client-ui-workspace',
       ],
-      '@anotherharness/ah-client-ui-model-selection': ['@anotherharness/ah-client-ui-input-trigger'],
-      '@anotherharness/ah-client-ui-sidebar': ['@anotherharness/ah-client-ui-workspace'],
-      '@anotherharness/ah-client-ui-subagent': ['@anotherharness/ah-client-ui-input-trigger'],
-      '@anotherharness/ah-client-ui-theme': ['@anotherharness/ah-api-remotes'],
-      '@anotherharness/ah-client-ui-tool': ['@anotherharness/ah-api-remotes'],
+      '@squidharness/squid-client-ui-model-selection': ['@squidharness/squid-client-ui-input-trigger'],
+      '@squidharness/squid-client-ui-sidebar': ['@squidharness/squid-client-ui-workspace'],
+      '@squidharness/squid-client-ui-subagent': ['@squidharness/squid-client-ui-input-trigger'],
+      '@squidharness/squid-client-ui-theme': ['@squidharness/squid-api-remotes'],
+      '@squidharness/squid-client-ui-tool': ['@squidharness/squid-api-remotes'],
     })
     expect(PACKAGE_DEPENDENCY_POLICY.duplicateSafePackages).toEqual([
-      '@anotherharness/ah-brand',
-      '@anotherharness/ah-lazy-require',
-      '@anotherharness/ah-typert-protocol',
-      '@anotherharness/ah-util-code-language',
-      '@anotherharness/ah-util-crypto',
-      '@anotherharness/ah-util-values',
+      '@squidharness/squid-brand',
+      '@squidharness/squid-lazy-require',
+      '@squidharness/squid-typert-protocol',
+      '@squidharness/squid-util-code-language',
+      '@squidharness/squid-util-crypto',
+      '@squidharness/squid-util-values',
     ])
-    expect(PACKAGE_DEPENDENCY_POLICY.safeHostDependencyExports['@anotherharness/ah-deque']).toEqual(['Deque'])
-    expect(PACKAGE_DEPENDENCY_POLICY.safeHostDependencyExports['@anotherharness/schemastery']).toEqual(['default'])
-    expect(PACKAGE_DEPENDENCY_POLICY.safeHostDependencyExports['@anotherharness/ah-session/types']).toBeUndefined()
-    expect(PACKAGE_DEPENDENCY_POLICY.safeHostDependencyExports['@anotherharness/ah-typert-protocol']).toBeUndefined()
-    expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@anotherharness/ah-scope']).toEqual([
+    expect(PACKAGE_DEPENDENCY_POLICY.safeHostDependencyExports['@squidharness/squid-deque']).toEqual(['Deque'])
+    expect(PACKAGE_DEPENDENCY_POLICY.safeHostDependencyExports['@squidharness/schemastery']).toEqual(['default'])
+    expect(PACKAGE_DEPENDENCY_POLICY.safeHostDependencyExports['@squidharness/squid-session/types']).toBeUndefined()
+    expect(PACKAGE_DEPENDENCY_POLICY.safeHostDependencyExports['@squidharness/squid-typert-protocol']).toBeUndefined()
+    expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@squidharness/squid-scope']).toEqual([
       'carrierKeyOf', 'createScope', 'scopeOf', 'scopeTarget',
     ])
-    expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@anotherharness/ah-typert-protocol']).toBeUndefined()
+    expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@squidharness/squid-typert-protocol']).toBeUndefined()
   })
 
-  it('discovers the Client directory, ah.client declarations, and configured Host packages', () => {
+  it('discovers the Client directory, squid.client declarations, and configured Host packages', () => {
     const packages = [
       pkg('@f/static', 'packages/client/static/package.json'),
-      pkg('@f/dynamic-client', 'packages/client/dynamic/package.json', { ah: { client: {} } }),
-      pkg('@f/dual', 'packages/api/dual/package.json', { ah: { client: {} } }),
+      pkg('@f/dynamic-client', 'packages/client/dynamic/package.json', { squid: { client: {} } }),
+      pkg('@f/dual', 'packages/api/dual/package.json', { squid: { client: {} } }),
       pkg('@f/export-only', 'packages/api/export-only/package.json', { exports: { './client': './lib/client.js' } }),
       pkg('@f/forced-client', 'packages/api/forced/package.json'),
-      pkg('@f/excluded', 'packages/api/excluded/package.json', { ah: { client: {} } }),
+      pkg('@f/excluded', 'packages/api/excluded/package.json', { squid: { client: {} } }),
       pkg('@f/host', 'packages/core/host/package.json'),
     ]
 
@@ -253,7 +253,7 @@ describe('package dependency scope', () => {
   it('rejects stale, redundant, overlapping, and unknown configuration', () => {
     const packages = [
       pkg('@f/client', 'packages/client/client/package.json'),
-      pkg('@f/dual', 'packages/api/dual/package.json', { ah: { client: {} } }),
+      pkg('@f/dual', 'packages/api/dual/package.json', { squid: { client: {} } }),
       pkg('@f/host', 'packages/core/host/package.json'),
     ]
     const found = discoverPackageDependencyScope(packages, policy({
@@ -266,7 +266,7 @@ describe('package dependency scope', () => {
       expect.stringContaining('clientFaceInclude redundantly names automatically discovered package @f/dual'),
       expect.stringContaining('@f/host appears in both clientFaceInclude and clientFaceExclude'),
       expect.stringContaining('clientFaceExclude cannot exempt packages/client package @f/client'),
-      expect.stringContaining('clientFaceExclude names @f/host, which declares no ah.client entry'),
+      expect.stringContaining('clientFaceExclude names @f/host, which declares no squid.client entry'),
       expect.stringContaining('hostPackages redundantly names Client-faced package @f/dual'),
       expect.stringContaining('unknown release package @f/missing'),
     ]))
@@ -419,8 +419,8 @@ describe('face-aware source classification', () => {
 
     expect([...subject.hostRuntimeSourceUses]).toEqual([])
     expect([...expectedPackageDependencies(subject)].map(([name, rule]) => [name, rule.section]).sort()).toEqual([
-      [CORDIS, 'peer-dev'],
       ['@browser/kit', 'devDependencies'],
+      [CORDIS, 'peer-dev'],
       ['augmented', 'devDependencies'],
       ['hidden-value', 'devDependencies'],
       ['host-types', 'devDependencies'],
@@ -545,7 +545,7 @@ describe('face-aware source classification', () => {
   })
 
   it('fails when a managed Host package has no Host entry', () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-package-missing-host-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-package-missing-host-'))
     roots.push(root)
     const subject = pkg('@f/host', 'packages/g/host/package.json')
 
@@ -554,10 +554,10 @@ describe('face-aware source classification', () => {
   })
 
   it('classifies Host values, required services, and Client build inputs separately', () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-package-faces-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-package-faces-'))
     roots.push(root)
     const subject = pkg('@f/dual', 'packages/g/dual/package.json', {
-      ah: { client: { inject: ['@f/injected'] } },
+      squid: { client: { inject: ['@f/injected'] } },
     })
     const files = {
       'packages/g/dual/src/index.ts': [
@@ -629,16 +629,14 @@ describe('face-aware source classification', () => {
       "export * from '@f/star'",
       "void import('@f/dynamic')",
       "void require('@f/required')",
-      "import { createLazyRequire as lazy } from '@anotherharness/ah-lazy-require'",
-      "import * as lazyModule from '@anotherharness/ah-lazy-require'",
+      "import { createLazyRequire as lazy } from '@squidharness/squid-lazy-require'",
+      "import * as lazyModule from '@squidharness/squid-lazy-require'",
       "void lazy('@f/lazy', import.meta.url)",
       "void lazyModule.createLazyRequire('@f/lazy-namespace', import.meta.url)",
       'void defaultValue; void local; void namespace',
     ].join('\n')
     const uses = collectRuntimeSourceExportUses('probe.ts', source)
     expect(uses.map(({ specifier, exportName }) => ({ specifier, exportName }))).toEqual([
-      { specifier: '@anotherharness/ah-lazy-require', exportName: '*' },
-      { specifier: '@anotherharness/ah-lazy-require', exportName: 'createLazyRequire' },
       { specifier: '@f/dynamic', exportName: '*' },
       { specifier: '@f/effect', exportName: '(side effect)' },
       { specifier: '@f/lazy', exportName: '*' },
@@ -649,6 +647,8 @@ describe('face-aware source classification', () => {
       { specifier: '@f/root', exportName: 'default' },
       { specifier: '@f/root', exportName: 'value' },
       { specifier: '@f/star', exportName: '*' },
+      { specifier: '@squidharness/squid-lazy-require', exportName: '*' },
+      { specifier: '@squidharness/squid-lazy-require', exportName: 'createLazyRequire' },
     ])
     expect(uses.find(use => use.specifier === '@f/root' && use.exportName === 'value')).toMatchObject({
       line: 1,
@@ -733,10 +733,10 @@ describe('dependency sections', () => {
   })
 
   it('validates every third-party range before writing any manifest in a repair batch', () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-dependency-batch-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-dependency-batch-'))
     roots.push(root)
-    const valid = { ...facts({ name: '@anotherharness/ah-first' }), manifestPath: 'first.json' }
-    const base = facts({ name: '@anotherharness/ah-second' })
+    const valid = { ...facts({ name: '@squidharness/squid-first' }), manifestPath: 'first.json' }
+    const base = facts({ name: '@squidharness/squid-second' })
     const invalid: PackageDependencyFacts = {
       ...base,
       manifestPath: 'second.json',
@@ -759,9 +759,9 @@ describe('dependency sections', () => {
 
   it('moves browser-only third-party imports to development dependencies without changing their ranges', () => {
     const manifest: PackageDependencyManifest = {
-      name: '@anotherharness/ah-probe',
-      dependencies: { '@anotherharness/ah-runtime': 'workspace:*', external: '^1.2.3' },
-      devDependencies: { [CORDIS]: 'workspace:~', '@anotherharness/ah-types': 'workspace:*' },
+      name: '@squidharness/squid-probe',
+      dependencies: { '@squidharness/squid-runtime': 'workspace:*', external: '^1.2.3' },
+      devDependencies: { [CORDIS]: 'workspace:~', '@squidharness/squid-types': 'workspace:*' },
       peerDependencies: { [CORDIS]: 'workspace:~' },
     }
     const base = facts(manifest)
@@ -786,15 +786,15 @@ describe('dependency sections', () => {
 
   it('does not leak repository configuration into captured dependency facts', () => {
     const manifest: PackageDependencyManifest = {
-      name: '@anotherharness/ah-client-locale',
-      dependencies: { '@anotherharness/ah-runtime': 'workspace:*' },
-      devDependencies: { [CORDIS]: 'workspace:~', '@anotherharness/ah-types': 'workspace:*' },
+      name: '@squidharness/squid-client-locale',
+      dependencies: { '@squidharness/squid-runtime': 'workspace:*' },
+      devDependencies: { [CORDIS]: 'workspace:~', '@squidharness/squid-types': 'workspace:*' },
       peerDependencies: { [CORDIS]: 'workspace:~' },
     }
     const base = facts(manifest)
     const subject: PackageDependencyFacts = {
       ...base,
-      workspaceNames: new Set([...base.workspaceNames, '@anotherharness/ah-api-remotes']),
+      workspaceNames: new Set([...base.workspaceNames, '@squidharness/squid-api-remotes']),
     }
 
     expect(collectPackageDependencyViolations({
@@ -804,15 +804,15 @@ describe('dependency sections', () => {
 
   it('requires non-workspace Host runtime imports in dependencies', () => {
     const manifest: PackageDependencyManifest = {
-      name: '@anotherharness/ah-probe',
-      dependencies: { '@anotherharness/ah-runtime': 'workspace:*' },
-      devDependencies: { [CORDIS]: 'workspace:~', '@anotherharness/ah-types': 'workspace:*', external: '^1.0.0' },
+      name: '@squidharness/squid-probe',
+      dependencies: { '@squidharness/squid-runtime': 'workspace:*' },
+      devDependencies: { [CORDIS]: 'workspace:~', '@squidharness/squid-types': 'workspace:*', external: '^1.0.0' },
       peerDependencies: { [CORDIS]: 'workspace:~' },
     }
     const subject: PackageDependencyFacts = {
       ...facts(manifest),
       hostRuntimeSourceUses: new Map([
-        ['@anotherharness/ah-runtime', ['packages/core/probe/src/index.ts']],
+        ['@squidharness/squid-runtime', ['packages/core/probe/src/index.ts']],
         ['external', ['packages/core/probe/src/index.ts']],
       ]),
       allSourceUses: new Map([
@@ -844,14 +844,14 @@ describe('dependency sections', () => {
 
   it('accepts Host dependencies, development-only inputs, and shared Cordis', () => {
     const manifest: PackageDependencyManifest = {
-      name: '@anotherharness/ah-probe',
+      name: '@squidharness/squid-probe',
       dependencies: {
-        '@anotherharness/ah-runtime': 'workspace:*',
-        '@anotherharness/schemastery': 'workspace:~',
+        '@squidharness/squid-runtime': 'workspace:*',
+        '@squidharness/schemastery': 'workspace:~',
         external: '^1.0.0',
       },
       devDependencies: {
-        '@anotherharness/ah-types': 'workspace:*',
+        '@squidharness/squid-types': 'workspace:*',
         [CORDIS]: 'workspace:~',
       },
       peerDependencies: { [CORDIS]: 'workspace:~' },
@@ -862,20 +862,20 @@ describe('dependency sections', () => {
   })
 
   it('lists managed Host runtime dependencies for fix review', () => {
-    const subject = facts({ name: '@anotherharness/ah-probe' })
+    const subject = facts({ name: '@squidharness/squid-probe' })
     expect(formatManagedRuntimeDependencies({
       facts: [subject], packages: [], policyViolations: [], workspaceNames: subject.workspaceNames,
     })).toEqual([
       'verify-package-dependencies: 1 managed Host runtime edge(s) remain in dependencies across 1 package(s):',
-      '  @anotherharness/ah-probe -> @anotherharness/ah-runtime: @anotherharness/ah-runtime#runtimeValue',
+      '  @squidharness/squid-probe -> @squidharness/squid-runtime: @squidharness/squid-runtime#runtimeValue',
     ])
   })
 
   it('reports an unapproved Host runtime export without rewriting its dependency section', () => {
     const manifest: PackageDependencyManifest = {
-      name: '@anotherharness/ah-probe',
-      dependencies: { '@anotherharness/ah-runtime': 'workspace:*' },
-      devDependencies: { [CORDIS]: 'workspace:~', '@anotherharness/ah-types': 'workspace:*' },
+      name: '@squidharness/squid-probe',
+      dependencies: { '@squidharness/squid-runtime': 'workspace:*' },
+      devDependencies: { [CORDIS]: 'workspace:~', '@squidharness/squid-types': 'workspace:*' },
       peerDependencies: { [CORDIS]: 'workspace:~' },
     }
     const subject = facts(manifest)
@@ -889,23 +889,23 @@ describe('dependency sections', () => {
     }
 
     expect(safetyViolations).toEqual([
-      'packages/core/probe/src/index.ts:1:10: @anotherharness/ah-runtime#runtimeValue is not classified as '
-      + 'safe or peer-required — import { runtimeValue } from \'@anotherharness/ah-runtime\'',
+      'packages/core/probe/src/index.ts:1:10: @squidharness/squid-runtime#runtimeValue is not classified as '
+      + 'safe or peer-required — import { runtimeValue } from \'@squidharness/squid-runtime\'',
     ])
     expect(fixPackageDependencies('/unused', state)).toEqual([])
-    expect(manifest.dependencies).toEqual({ '@anotherharness/ah-runtime': 'workspace:*' })
+    expect(manifest.dependencies).toEqual({ '@squidharness/squid-runtime': 'workspace:*' })
   })
 
   it('keeps an edge as a peer when one imported export requires shared identity', () => {
     const manifest: PackageDependencyManifest = {
-      name: '@anotherharness/ah-probe',
-      dependencies: { '@anotherharness/ah-runtime': 'workspace:*' },
-      devDependencies: { [CORDIS]: 'workspace:~', '@anotherharness/ah-types': 'workspace:*' },
+      name: '@squidharness/squid-probe',
+      dependencies: { '@squidharness/squid-runtime': 'workspace:*' },
+      devDependencies: { [CORDIS]: 'workspace:~', '@squidharness/squid-types': 'workspace:*' },
       peerDependencies: { [CORDIS]: 'workspace:~' },
     }
     const subject: PackageDependencyFacts = {
       ...facts(manifest),
-      peerRequiredHostDependencies: new Set(['@anotherharness/ah-runtime']),
+      peerRequiredHostDependencies: new Set(['@squidharness/squid-runtime']),
     }
     expect(collectHostDependencyExportPolicyViolations(
       [subject],
@@ -913,7 +913,7 @@ describe('dependency sections', () => {
       {
         safeHostDependencyExports: {},
         peerRequiredHostExports: {
-          '@anotherharness/ah-runtime': ['runtimeValue'],
+          '@squidharness/squid-runtime': ['runtimeValue'],
         },
       },
     )).toEqual([])
@@ -922,28 +922,28 @@ describe('dependency sections', () => {
     expect(manifest.dependencies).toBeUndefined()
     expect(manifest.peerDependencies).toMatchObject({
       [CORDIS]: 'workspace:~',
-      '@anotherharness/ah-runtime': 'workspace:*',
+      '@squidharness/squid-runtime': 'workspace:*',
     })
     expect(manifest.devDependencies).toMatchObject({
       [CORDIS]: 'workspace:~',
-      '@anotherharness/ah-runtime': 'workspace:*',
+      '@squidharness/squid-runtime': 'workspace:*',
     })
     expect(formatPeerRequiredRuntimeDependencies({
       facts: [subject], packages: [], policyViolations: [], workspaceNames: subject.workspaceNames,
     })).toEqual([
       'verify-package-dependencies: 1 Host runtime edge(s) remain in peerDependencies for shared exports or required services across 1 package(s):',
-      '  @anotherharness/ah-probe -> @anotherharness/ah-runtime: @anotherharness/ah-runtime#runtimeValue',
+      '  @squidharness/squid-probe -> @squidharness/squid-runtime: @squidharness/squid-runtime#runtimeValue',
     ])
   })
 
   it('requires both peer and development declarations for a service without a value import', () => {
-    const dependency = '@anotherharness/ah-runtime'
+    const dependency = '@squidharness/squid-runtime'
     const manifest: PackageDependencyManifest = {
-      name: '@anotherharness/ah-probe',
+      name: '@squidharness/squid-probe',
       devDependencies: {
         [CORDIS]: 'workspace:~',
         [dependency]: 'workspace:*',
-        '@anotherharness/ah-types': 'workspace:*',
+        '@squidharness/squid-types': 'workspace:*',
       },
       peerDependencies: { [CORDIS]: 'workspace:~' },
     }
@@ -979,39 +979,39 @@ describe('dependency sections', () => {
 
   it('reports wrong sections, workspace ranges, and stale peer metadata', () => {
     const manifest: PackageDependencyManifest = {
-      name: '@anotherharness/ah-probe',
-      dependencies: { '@anotherharness/ah-types': 'workspace:^' },
-      devDependencies: { [CORDIS]: 'workspace:~', '@anotherharness/ah-runtime': 'workspace:*' },
-      peerDependencies: { [CORDIS]: 'workspace:*', '@anotherharness/ah-runtime': 'workspace:*' },
-      peerDependenciesMeta: { '@anotherharness/ah-missing': { optional: true } },
+      name: '@squidharness/squid-probe',
+      dependencies: { '@squidharness/squid-types': 'workspace:^' },
+      devDependencies: { [CORDIS]: 'workspace:~', '@squidharness/squid-runtime': 'workspace:*' },
+      peerDependencies: { [CORDIS]: 'workspace:*', '@squidharness/squid-runtime': 'workspace:*' },
+      peerDependenciesMeta: { '@squidharness/squid-missing': { optional: true } },
     }
     const state = {
       facts: [facts(manifest)], packages: [], policyViolations: [], workspaceNames: facts(manifest).workspaceNames,
     }
     const violations = collectPackageDependencyViolations(state)
     expect(violations).toEqual(expect.arrayContaining([
-      expect.stringContaining('@anotherharness/ah-runtime'),
-      expect.stringContaining('@anotherharness/ah-types'),
+      expect.stringContaining('@squidharness/squid-runtime'),
+      expect.stringContaining('@squidharness/squid-types'),
       expect.stringContaining(`${CORDIS} must be matching peerDependencies + devDependencies`),
-      expect.stringContaining('dependencies.@anotherharness/ah-types must use workspace:*'),
-      expect.stringContaining('peerDependenciesMeta.@anotherharness/ah-missing has no matching'),
+      expect.stringContaining('dependencies.@squidharness/squid-types must use workspace:*'),
+      expect.stringContaining('peerDependenciesMeta.@squidharness/squid-missing has no matching'),
     ]))
   })
 
   it('repairs owned relationships without changing unrelated dependencies', () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-package-dependencies-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-package-dependencies-'))
     roots.push(root)
     const manifestPath = 'package.json'
     const manifest: PackageDependencyManifest = {
-      name: '@anotherharness/ah-probe',
-      dependencies: { '@anotherharness/schemastery': 'workspace:*', external: '^1.0.0' },
-      devDependencies: { [CORDIS]: 'workspace:~', '@anotherharness/ah-runtime': 'workspace:*' },
+      name: '@squidharness/squid-probe',
+      dependencies: { '@squidharness/schemastery': 'workspace:*', external: '^1.0.0' },
+      devDependencies: { [CORDIS]: 'workspace:~', '@squidharness/squid-runtime': 'workspace:*' },
       peerDependencies: {
         [CORDIS]: 'workspace:~',
-        '@anotherharness/ah-runtime': 'workspace:*',
-        '@anotherharness/ah-stale': 'workspace:*',
+        '@squidharness/squid-runtime': 'workspace:*',
+        '@squidharness/squid-stale': 'workspace:*',
       },
-      peerDependenciesMeta: { '@anotherharness/ah-stale': { optional: true } },
+      peerDependenciesMeta: { '@squidharness/squid-stale': { optional: true } },
     }
     writeFileSync(join(root, manifestPath), `${JSON.stringify(manifest, null, 2)}\n`)
     const subject = { ...facts(manifest), manifestPath }
@@ -1020,14 +1020,14 @@ describe('dependency sections', () => {
     expect(fixPackageDependencies(root, state)).toEqual([manifestPath])
     const fixed = JSON.parse(readFileSync(join(root, manifestPath), 'utf8')) as PackageDependencyManifest
     expect(fixed.dependencies).toEqual({
-      '@anotherharness/schemastery': 'workspace:~',
+      '@squidharness/schemastery': 'workspace:~',
       external: '^1.0.0',
-      '@anotherharness/ah-runtime': 'workspace:*',
+      '@squidharness/squid-runtime': 'workspace:*',
     })
     expect(fixed.devDependencies).toEqual({
       [CORDIS]: 'workspace:~',
-      '@anotherharness/ah-types': 'workspace:*',
-      '@anotherharness/ah-stale': 'workspace:*',
+      '@squidharness/squid-types': 'workspace:*',
+      '@squidharness/squid-stale': 'workspace:*',
     })
     expect(fixed.peerDependencies).toEqual({ [CORDIS]: 'workspace:~' })
     expect(fixed.peerDependenciesMeta).toBeUndefined()
@@ -1035,12 +1035,12 @@ describe('dependency sections', () => {
 
   it('repairs an in-memory manifest for benchmark simulation', () => {
     const manifest: PackageDependencyManifest = {
-      name: '@anotherharness/ah-probe',
-      peerDependencies: { [CORDIS]: 'workspace:~', '@anotherharness/ah-runtime': 'workspace:*' },
-      devDependencies: { [CORDIS]: 'workspace:~', '@anotherharness/ah-runtime': 'workspace:*' },
+      name: '@squidharness/squid-probe',
+      peerDependencies: { [CORDIS]: 'workspace:~', '@squidharness/squid-runtime': 'workspace:*' },
+      devDependencies: { [CORDIS]: 'workspace:~', '@squidharness/squid-runtime': 'workspace:*' },
     }
     repairPackageDependencyManifest(facts(manifest))
-    expect(manifest.dependencies).toEqual({ '@anotherharness/ah-runtime': 'workspace:*' })
+    expect(manifest.dependencies).toEqual({ '@squidharness/squid-runtime': 'workspace:*' })
     expect(manifest.peerDependencies).toEqual({ [CORDIS]: 'workspace:~' })
   })
 })

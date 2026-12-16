@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import SystemPrompt, { renderPrompt } from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import McpResources from '@anotherharness/ah-mcp-resources'
-import { createScope } from '@anotherharness/ah-scope'
+import { Context } from '@squidharness/cordis'
+import SystemPrompt, { renderPrompt } from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import { ToolCallId } from '@squidharness/squid-llm'
+import McpResources from '@squidharness/squid-mcp-resources'
+import { createScope } from '@squidharness/squid-scope'
 import { registerServerContext } from '../src/server-context.ts'
 
 const roots: Context[] = []

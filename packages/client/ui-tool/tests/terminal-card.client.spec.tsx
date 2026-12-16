@@ -1,26 +1,26 @@
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { useDisclosure } from '@anotherharness/ah-client-ui-chat/src/client/chat/use-disclosure.ts'
+import { useDisclosure } from '@squidharness/squid-client-ui-chat/src/client/chat/use-disclosure.ts'
 import { cleanup, fireEvent, render } from '@testing-library/react'
-import { bindSnapshotSelector } from '@anotherharness/ah-client-test-runtime'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { StartedToolCall, ToolResultNode } from '@anotherharness/ah-client-ui-chat/client'
-import type { SessionListState } from '@anotherharness/ah-api-session-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { en as commonEn } from '@anotherharness/ah-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@anotherharness/ah-client-locale/src/locales/zh.ts'
+import { bindSnapshotSelector } from '@squidharness/squid-client-test-runtime'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { StartedToolCall, ToolResultNode } from '@squidharness/squid-client-ui-chat/client'
+import type { SessionListState } from '@squidharness/squid-api-session-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { en as commonEn } from '@squidharness/squid-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@squidharness/squid-client-locale/src/locales/zh.ts'
 import {
   localizeTerminalCardModel, terminalCardModel, terminalFailed,
 } from '../src/client/tool/models/terminal-card-model.ts'
 import { GenericToolCard, type GenericToolCardProps } from '../src/client/tool/toolviews/GenericToolCard.tsx'
 import { BashRow, liveJobs } from '../src/client/tool/toolviews/bash-sample.tsx'
 import { LIVE_OUTPUT_LINES, outputTail } from '../src/client/tool/toolviews/live-shell-output.tsx'
-import type { JobsSnapshot } from '@anotherharness/ah-api-job-controller/client'
-import type { Context } from '@anotherharness/cordis'
-import { en, zh } from '@anotherharness/ah-client-ui-conversation/src/client/locales.ts'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+import type { JobsSnapshot } from '@squidharness/squid-api-job-controller/client'
+import type { Context } from '@squidharness/cordis'
+import { en, zh } from '@squidharness/squid-client-ui-conversation/src/client/locales.ts'
+import { PartialArguments } from '@squidharness/squid-util-values'
 
 type BashRowProps = Parameters<typeof BashRow>[0]
 
@@ -594,7 +594,7 @@ describe('BashRow terminal card', () => {
   })
 
   it.each([undefined, 'dispatch-parent'])('expands a background launch and its acknowledgement without reporting a job exit (parent: %s)', (parentCallId) => {
-    const command = 'pnpm --filter @anotherharness/ah-client-ui-tool run build --watch --verbose'
+    const command = 'pnpm --filter @squidharness/squid-client-ui-tool run build --watch --verbose'
     const args = { command, description: 'Wait', run_in_background: true }
     const argsRaw = JSON.stringify(args)
     const inspect = vi.fn()

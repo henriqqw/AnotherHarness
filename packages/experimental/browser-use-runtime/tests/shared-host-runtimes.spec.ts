@@ -1,7 +1,7 @@
 /**
- * A profile installs this package from npm beside the ah installation, so the
+ * A profile installs this package from npm beside the squid installation, so the
  * host runtimes it mounts must resolve to the installation's single module
- * instance. `ah-scope` mints its scope-tag symbol and `ah-mcp-client` keeps
+ * instance. `squid-scope` mints its scope-tag symbol and `squid-mcp-client` keeps
  * its live `serverName` reservations per module instance.
  *
  * A dependency edge installs a second copy instead. That copy's `createScope`
@@ -22,7 +22,7 @@ interface Manifest {
 const manifestPath = fileURLToPath(new URL('../package.json', import.meta.url))
 
 /** Host runtimes whose module-local state must not be duplicated. */
-const SHARED_HOST_RUNTIMES = ['@anotherharness/ah-mcp-client', '@anotherharness/ah-scope'] as const
+const SHARED_HOST_RUNTIMES = ['@squidharness/squid-mcp-client', '@squidharness/squid-scope'] as const
 
 describe('profile installs share the installation host runtime instances', () => {
   it('declares every identity-bearing host runtime as a peer, never a dependency', async () => {

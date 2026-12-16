@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { SessionId } from '@anotherharness/ah-session'
-import { SessionSearchCursor, type SessionQueryErrorCode } from '@anotherharness/ah-session-query'
+import { SessionId } from '@squidharness/squid-session'
+import { SessionSearchCursor, type SessionQueryErrorCode } from '@squidharness/squid-session-query'
 import {
   buildEventWhere,
   buildSessionWhere,

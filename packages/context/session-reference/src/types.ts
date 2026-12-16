@@ -2,12 +2,12 @@
  * Public session-reference request, candidate, and preparation records.
  * Imports stay on type-only subpaths so generated Remote clients can consume
  * this module without Host runtime code.
- * @module @anotherharness/ah-session-reference/types
+ * @module @squidharness/squid-session-reference/types
  */
 
-import type { UserMessage } from '@anotherharness/ah-llm/message'
-import type { ContentBlock } from '@anotherharness/ah-llm/types'
-import type { OptionalSessionSeq, SessionId } from '@anotherharness/ah-session/types'
+import type { UserMessage } from '@squidharness/squid-llm/message'
+import type { ContentBlock } from '@squidharness/squid-llm/types'
+import type { OptionalSessionSeq, SessionId } from '@squidharness/squid-session/types'
 
 /** Durable source session, cited event seqs, and snapshot facts for prepared cross-session context. */
 export interface SessionReferenceSource {
@@ -31,7 +31,7 @@ export interface SessionReferenceSource {
   }[]
 }
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'session-reference': SessionReferenceSource
   }
@@ -67,7 +67,7 @@ export interface SessionReferenceCandidate {
 
 /** One discovery candidate carrying its canonical prompt mention. */
 export interface SessionReferenceMentionCandidate extends SessionReferenceCandidate {
-  /** Canonical `@[label](ah-session:…)` mention serialized into the prompt draft. */
+  /** Canonical `@[label](squid-session:…)` mention serialized into the prompt draft. */
   mention: string
 }
 

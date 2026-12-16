@@ -1,9 +1,9 @@
 /** Indexed recorded todo predecessors for root and nested Tool calls. */
-import type {} from '@anotherharness/ah-tools/types'
-import type { Context } from '@anotherharness/cordis'
+import type {} from '@squidharness/squid-tools/types'
+import type { Context } from '@squidharness/cordis'
 import type {
   ConversationNodeDefinition, ConversationViewDefinition, ConversationViewNode, TodoItem,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 
 /** The durable list preceding one Tool invocation; absent before the first loaded write. */
 export interface TodoBaseline {
@@ -16,7 +16,7 @@ export interface TodoHistory {
   get(callId: string): TodoBaseline | undefined
 }
 
-declare module '@anotherharness/ah-client-ui-conversation/client' {
+declare module '@squidharness/squid-client-ui-conversation/client' {
   interface ConversationViewSnapshotMap {
     /** Recorded todo lists preceding each loaded todo call. */
     'tool-todo-history': TodoHistory

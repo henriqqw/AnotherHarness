@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-commands",
-  "description": "Plugin-owned human command registry for AnotherHarness UIs",
+  "name": "@squidharness/squid-commands",
+  "description": "Plugin-owned human command registry for SQUID UIs",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -48,27 +48,27 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-attachment": "workspace:*",
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-scope": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-attachment": "workspace:*",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-scope": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/ah-util-crypto": "workspace:*",
+    "@squidharness/squid-util-crypto": "workspace:*",
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-attachment": "workspace:*",
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-scope": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-attachment": "workspace:*",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-scope": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

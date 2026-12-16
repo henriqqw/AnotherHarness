@@ -1,6 +1,6 @@
 /** Plugin inventory from declared configuration or an activated revision. */
-import { FiberState } from '@anotherharness/cordis'
-import { isJsExpr, type EntryTree } from '@anotherharness/cordis-plugin-loader'
+import { FiberState } from '@squidharness/cordis'
+import { isJsExpr, type EntryTree } from '@squidharness/cordis-plugin-loader'
 import { entryListProblem } from './definition.ts'
 
 /**

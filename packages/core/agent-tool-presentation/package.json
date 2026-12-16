@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-agent-tool-presentation",
+  "name": "@squidharness/squid-agent-tool-presentation",
   "description": "Agent-plane presentation selector: composes one agent's tools as PTC mode or native tool calls",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -27,19 +27,19 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-ptc-runtime": "workspace:*",
-    "@anotherharness/ah-scope": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-ptc-runtime": "workspace:*",
+    "@squidharness/squid-scope": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

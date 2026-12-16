@@ -1,6 +1,6 @@
 /** Shared provider display order and labels for the composer and command model pickers. */
 
-import type { TranslateNS } from '@anotherharness/ah-client-ui-slots'
+import type { TranslateNS } from '@squidharness/squid-client-ui-slots'
 
 /** Provider route under which llm-fallback lists the user's model combos. */
 export const COMBO_PROVIDER = 'combo'

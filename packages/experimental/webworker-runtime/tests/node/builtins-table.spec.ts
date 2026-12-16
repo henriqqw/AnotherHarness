@@ -21,9 +21,9 @@ import { MemoryVfs } from '../../src/storage/memory.ts'
 /** A loader over an empty image: every specifier below resolves from the table. */
 function loaderRequire(): WorkerRequire {
   const vfs = new MemoryVfs()
-  vfs.seedDirectory('/ah')
-  const loader = new WorkerModuleLoader({ vfs, root: '/ah', staticModules: createNodeBuiltins() })
-  return loader.createRequire('/ah/')
+  vfs.seedDirectory('/squid')
+  const loader = new WorkerModuleLoader({ vfs, root: '/squid', staticModules: createNodeBuiltins() })
+  return loader.createRequire('/squid/')
 }
 
 describe('the replacement table', () => {
@@ -62,16 +62,16 @@ describe('the replacement table', () => {
 describe('module identity through the loader', () => {
   it('exposes async and synchronous resolution through the Cordis internal seam', async () => {
     const vfs = new MemoryVfs()
-    vfs.seedDirectory('/ah/node_modules/example')
-    vfs.writeFileSync('/ah/node_modules/example/package.json', JSON.stringify({ main: 'index.js' }))
-    vfs.writeFileSync('/ah/node_modules/example/index.js', 'module.exports = {}\n')
-    const loader = new WorkerModuleLoader({ vfs, root: '/ah', staticModules: createNodeBuiltins() })
+    vfs.seedDirectory('/squid/node_modules/example')
+    vfs.writeFileSync('/squid/node_modules/example/package.json', JSON.stringify({ main: 'index.js' }))
+    vfs.writeFileSync('/squid/node_modules/example/index.js', 'module.exports = {}\n')
+    const loader = new WorkerModuleLoader({ vfs, root: '/squid', staticModules: createNodeBuiltins() })
 
-    expect(loader.internal.resolveSync('example', 'file:///ah/app.js')).toEqual({
+    expect(loader.internal.resolveSync('example', 'file:///squid/app.js')).toEqual({
       format: 'commonjs',
-      url: 'file:///ah/node_modules/example/index.js',
+      url: 'file:///squid/node_modules/example/index.js',
     })
-    await expect(loader.internal.resolve('node:fs', 'file:///ah/app.js')).resolves.toEqual({
+    await expect(loader.internal.resolve('node:fs', 'file:///squid/app.js')).resolves.toEqual({
       format: 'builtin',
       url: 'node:fs',
     })
@@ -134,7 +134,7 @@ describe('module identity through the loader', () => {
     const require = loaderRequire()
     expect(require.resolve.paths('node:fs')).toBeNull()
     expect(require.resolve.paths('node:dns')).toBeNull()
-    expect(require.resolve.paths('workspace-package')).toEqual(['/ah/node_modules'])
-    expect(require.resolve.paths('./local.js')).toEqual(['/ah'])
+    expect(require.resolve.paths('workspace-package')).toEqual(['/squid/node_modules'])
+    expect(require.resolve.paths('./local.js')).toEqual(['/squid'])
   })
 })

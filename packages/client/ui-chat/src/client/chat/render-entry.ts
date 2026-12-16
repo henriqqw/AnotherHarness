@@ -1,6 +1,6 @@
 /** Stable React identities for the two grouping reference kinds. */
-import type { RenderEntry } from '@anotherharness/ah-client-ui-conversation/client'
-import { assertNever } from '@anotherharness/ah-util-values'
+import type { RenderEntry } from '@squidharness/squid-client-ui-conversation/client'
+import { assertNever } from '@squidharness/squid-util-values'
 
 /**
  * Identify a rendering position independently of presentation mode.

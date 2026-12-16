@@ -14,4 +14,4 @@ export type {
   StoreHandle,
   StoreInstance,
   StoreSpec,
-} from '@anotherharness/ah-client-store'
+} from '@squidharness/squid-client-store'

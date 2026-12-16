@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-tool-fs",
-  "description": "Model-facing filesystem tools (read, write, edit) over the AnotherHarness filesystem seam (ctx.fs)",
+  "name": "@squidharness/squid-tool-fs",
+  "description": "Model-facing filesystem tools (read, write, edit) over the SQUID filesystem seam (ctx.fs)",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -28,49 +28,49 @@
   "license": "MIT",
   "dependencies": {
     "diff": "^9.0.0",
-    "@anotherharness/schemastery": "workspace:~",
-    "@anotherharness/ah-util-code-language": "workspace:*"
+    "@squidharness/schemastery": "workspace:~",
+    "@squidharness/squid-util-code-language": "workspace:*"
   },
   "peerDependencies": {
-    "@anotherharness/ah-attachment": "workspace:*",
-    "@anotherharness/ah-fs": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-sandbox": "workspace:*",
-    "@anotherharness/ah-sandbox-policy": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/ah-user-approval": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-working-directory": "workspace:*",
-    "@anotherharness/ah-llm-vision-bridge": "workspace:*"
+    "@squidharness/squid-attachment": "workspace:*",
+    "@squidharness/squid-fs": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-sandbox": "workspace:*",
+    "@squidharness/squid-sandbox-policy": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/squid-user-approval": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-working-directory": "workspace:*",
+    "@squidharness/squid-llm-vision-bridge": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-agent-loop": "workspace:*",
-    "@anotherharness/ah-agent-loop-testkit": "workspace:*",
-    "@anotherharness/ah-attachment": "workspace:*",
-    "@anotherharness/ah-fs": "workspace:*",
-    "@anotherharness/ah-fs-local": "workspace:*",
-    "@anotherharness/ah-fs-observation-policy": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-llm-deepseek": "workspace:*",
-    "@anotherharness/ah-llm-deepseek-api-key": "workspace:*",
-    "@anotherharness/ah-sandbox": "workspace:*",
-    "@anotherharness/ah-sandbox-policy": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/ah-user-approval": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-scope": "workspace:*",
-    "@anotherharness/ah-ptc-runtime": "workspace:*",
-    "@anotherharness/ah-working-directory": "workspace:*",
-    "@anotherharness/ah-llm-vision-bridge": "workspace:*"
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-agent-loop": "workspace:*",
+    "@squidharness/squid-agent-loop-testkit": "workspace:*",
+    "@squidharness/squid-attachment": "workspace:*",
+    "@squidharness/squid-fs": "workspace:*",
+    "@squidharness/squid-fs-local": "workspace:*",
+    "@squidharness/squid-fs-observation-policy": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-llm-deepseek": "workspace:*",
+    "@squidharness/squid-llm-deepseek-api-key": "workspace:*",
+    "@squidharness/squid-sandbox": "workspace:*",
+    "@squidharness/squid-sandbox-policy": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/squid-user-approval": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-scope": "workspace:*",
+    "@squidharness/squid-ptc-runtime": "workspace:*",
+    "@squidharness/squid-working-directory": "workspace:*",
+    "@squidharness/squid-llm-vision-bridge": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@anotherharness/ah-llm-vision-bridge": {
+    "@squidharness/squid-llm-vision-bridge": {
       "optional": true
     }
   }

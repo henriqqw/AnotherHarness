@@ -1,4 +1,4 @@
-import { TypertRemoteService, Remote, RemoteScope } from '@anotherharness/ah-typert-protocol'
+import { TypertRemoteService, Remote, RemoteScope } from '@squidharness/squid-typert-protocol'
 import type { Agent } from '@fixture/domain'
 import type {
   CreateGoalRequest,

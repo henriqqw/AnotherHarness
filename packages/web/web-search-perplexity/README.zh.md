@@ -3,13 +3,13 @@ description: "ctx.web 的 Perplexity 搜索提供方：部署方如何挂载 Ope
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-web-search-perplexity
+# @squidharness/squid-web-search-perplexity
 
 [English](README.md) | 中文
 
 ## 概述
 
-有了 `ah-web-search-perplexity`，harness 可以通过 Perplexity 搜索 web，一次调用同时获得模型生成的答案与可引用来源。当部署持有 Perplexity API 密钥、并希望获得生成答案时选择它。Perplexity 没有结果数量控制，因此返回的来源会在事后被截断到请求的上限。Perplexity 省略结构化结果元数据时，来源回退为只含 URL 的引用。面向模型的 `web_search` 工具位于 `ah-tool-web`。
+有了 `squid-web-search-perplexity`，harness 可以通过 Perplexity 搜索 web，一次调用同时获得模型生成的答案与可引用来源。当部署持有 Perplexity API 密钥、并希望获得生成答案时选择它。Perplexity 没有结果数量控制，因此返回的来源会在事后被截断到请求的上限。Perplexity 省略结构化结果元数据时，来源回退为只含 URL 的引用。面向模型的 `web_search` 工具位于 `squid-tool-web`。
 
 ## 目录
 
@@ -36,8 +36,8 @@ kind: "package-reference"
 加载 web 服务与本提供方；API 密钥回退到启动环境中的 `$PERPLEXITY_API_KEY`，其余设置都有安全默认值。
 
 ```yaml
-- name: '@anotherharness/ah-web'
-- name: '@anotherharness/ah-web-search-perplexity'
+- name: '@squidharness/squid-web'
+- name: '@squidharness/squid-web-search-perplexity'
   config:
     apiKey: !!js process.env.PERPLEXITY_API_KEY
 ```
@@ -50,7 +50,7 @@ kind: "package-reference"
 | `maxTokens` | `1024` | 生成答案 token 上限（`max_tokens`）；必须是正整数 |
 | `searchRecency` | （未设置） | 以 `search_recency_filter` 发送的新近程度窗口：`day`、`week`、`month` 或 `year`。未设置时不发送过滤条件 |
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#anotherharnessah-web-search-perplexity)是每个受支持字段及其 JSDoc 的穷尽式真源。
+生成的[配置目录](../../../docs/config-catalog.zh.md#squidharnesssquid-web-search-perplexity)是每个受支持字段及其 JSDoc 的穷尽式真源。
 
 ### 搜索返回什么
 
@@ -58,7 +58,7 @@ kind: "package-reference"
 
 ### 失败与恢复
 
-提供方失败——HTTP 错误、网络失败、响应体无法解析或结构不符——以 `WebError` `WEB_PROVIDER_ERROR` 呈现。取消（即调用方的信号在请求或响应体读取进行期间中止）以 `WEB_ABORTED` 呈现，无论信号携带什么原因，该原因（例如 `ah-timeout` 的 `TimeoutReason`）都会成为错误的 `cause`。HTTP 重定向会在访问 `Location` 指向的目标之前被拒绝，并以 `WEB_PROVIDER_ERROR` 呈现。调用方根据错误码进行路由；面向模型的 `web_search` 工具会在自己的错误包装层内把失败呈现给模型。
+提供方失败——HTTP 错误、网络失败、响应体无法解析或结构不符——以 `WebError` `WEB_PROVIDER_ERROR` 呈现。取消（即调用方的信号在请求或响应体读取进行期间中止）以 `WEB_ABORTED` 呈现，无论信号携带什么原因，该原因（例如 `squid-timeout` 的 `TimeoutReason`）都会成为错误的 `cause`。HTTP 重定向会在访问 `Location` 指向的目标之前被拒绝，并以 `WEB_PROVIDER_ERROR` 呈现。调用方根据错误码进行路由；面向模型的 `web_search` 工具会在自己的错误包装层内把失败呈现给模型。
 
 -----
 
@@ -87,7 +87,7 @@ kind: "package-reference"
 
 ### 请求与映射流程
 
-`search()` 以 `redirect: 'error'` 把查询连同模型、token 上限与可选新近程度过滤条件 POST 到 `{baseURL}/chat/completions`。请求携带来自 `ah-llm` 的 `attributionHeaders()` 的应用归属 `user-agent`，即 LLM 适配器发送的值。响应的 `content` 变为 `content`；存在 `search_results[]` 时它变为 `sources[]`，否则每个 `citations[]` 条目变为只含 URL 的来源；服务在返回路径上应用最终的 `maxResults` 上限。调用方的信号已中止时，请求或响应体读取的拒绝会变为 `WEB_ABORTED`，并以信号的原因作为 `cause`，因为信号携带原因时 `fetch` 以该原因拒绝，而不是以 `AbortError` 拒绝；其余情况变为 `WEB_PROVIDER_ERROR`。
+`search()` 以 `redirect: 'error'` 把查询连同模型、token 上限与可选新近程度过滤条件 POST 到 `{baseURL}/chat/completions`。请求携带来自 `squid-llm` 的 `attributionHeaders()` 的应用归属 `user-agent`，即 LLM 适配器发送的值。响应的 `content` 变为 `content`；存在 `search_results[]` 时它变为 `sources[]`，否则每个 `citations[]` 条目变为只含 URL 的来源；服务在返回路径上应用最终的 `maxResults` 上限。调用方的信号已中止时，请求或响应体读取的拒绝会变为 `WEB_ABORTED`，并以信号的原因作为 `cause`，因为信号携带原因时 `fetch` 以该原因拒绝，而不是以 `AbortError` 拒绝；其余情况变为 `WEB_PROVIDER_ERROR`。
 
 </details>
 
@@ -100,9 +100,9 @@ kind: "package-reference"
 
 - [web 子系统](../../../docs/subsystems/web.zh.md)——穷尽式的搜索请求／结果词汇与错误码。
 - [web 包映射](../README.zh.md)——六包家族与各角色。
-- [ah-web](../web/README.zh.md)——本提供方注册进入的 web 服务。
-- [ah-tool-web](../tool-web/README.zh.md)——渲染本提供方来源的面向模型 `web_search` 工具。
-- [生成配置目录](../../../docs/config-catalog.zh.md#anotherharnessah-web-search-perplexity)——每个受支持配置字段及其源声明。
+- [squid-web](../web/README.zh.md)——本提供方注册进入的 web 服务。
+- [squid-tool-web](../tool-web/README.zh.md)——渲染本提供方来源的面向模型 `web_search` 工具。
+- [生成配置目录](../../../docs/config-catalog.zh.md#squidharnesssquid-web-search-perplexity)——每个受支持配置字段及其源声明。
 - [web 能力 seam 决策](../../../.agents/notes/implemented/architecture/2026-06-24-web-capability-seam.zh.md)——搜索与抓取为何共用一项提供方选择服务。
 
 -----
@@ -128,7 +128,7 @@ kind: "package-reference"
 
 #### 模型看到的内容
 
-通过 `ah-tool-web`，会话模型会看到生成答案及结构化结果元数据，或只含 URL 的引用。该提供方确切的错误消息为 `Perplexity search aborted`、`Perplexity search request failed: <error>` 和 `Perplexity returned an unprocessable response body: <error>`；HTTP 失败保留提供方消息。错误包装层属于消费方。
+通过 `squid-tool-web`，会话模型会看到生成答案及结构化结果元数据，或只含 URL 的引用。该提供方确切的错误消息为 `Perplexity search aborted`、`Perplexity search request failed: <error>` 和 `Perplexity returned an unprocessable response body: <error>`；HTTP 失败保留提供方消息。错误包装层属于消费方。
 
 #### Token 影响
 

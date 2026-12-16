@@ -11,26 +11,26 @@
  * workspace is not the current one. A session is dated from the Host session
  * list, so the `@` menu and the session list never disagree about its age.
  *
- * @module @anotherharness/ah-client-ui-reference/client
+ * @module @squidharness/squid-client-ui-reference/client
  */
 // Type-only: pulls the generated Remote API and ctx.remote merge through the Client assembly boundary.
-import type {} from '@anotherharness/ah-api-remotes/client'
+import type {} from '@squidharness/squid-api-remotes/client'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@anotherharness/ah-client-locale/client'
-import type {} from '@anotherharness/ah-client-ui-sidebar-right/client'
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type { ISessions } from '@anotherharness/ah-api-session-controller/client'
-import { relativeTime } from '@anotherharness/ah-client-ui-primitives'
+import type {} from '@squidharness/squid-client-locale/client'
+import type {} from '@squidharness/squid-client-ui-sidebar-right/client'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type { ISessions } from '@squidharness/squid-api-session-controller/client'
+import { relativeTime } from '@squidharness/squid-client-ui-primitives'
 import type {
   ClientSessionContext, InputTriggerCrumb, InputTriggerServiceContract, InputTriggerSource,
-} from '@anotherharness/ah-client-ui-input-trigger/client'
-import { formatFileMention } from '@anotherharness/ah-file-reference/grammar'
-import type { FileReferenceCandidate } from '@anotherharness/ah-file-reference/types'
-import type { SessionReferenceMentionCandidate } from '@anotherharness/ah-session-reference/types'
-import { abbreviateHomePath, fileAddressFor } from '@anotherharness/ah-util-workspace-path'
+} from '@squidharness/squid-client-ui-input-trigger/client'
+import { formatFileMention } from '@squidharness/squid-file-reference/grammar'
+import type { FileReferenceCandidate } from '@squidharness/squid-file-reference/types'
+import type { SessionReferenceMentionCandidate } from '@squidharness/squid-session-reference/types'
+import { abbreviateHomePath, fileAddressFor } from '@squidharness/squid-util-workspace-path'
 import { en, NS, zh, type ReferenceKey } from './locales.ts'
 
-declare module '@anotherharness/ah-api-session-controller/client' {
+declare module '@squidharness/squid-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     /** File and Session candidates waiting for initial history and their RPC results. */
     referenceCandidates: unknown

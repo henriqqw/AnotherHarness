@@ -1,6 +1,6 @@
 /** Synthetic usage summaries for the section's specs; no figure comes from a real machine. */
 
-import type { UsageHeatmapDay, UsageModelRow, UsageSummary, UsageTotals } from '@anotherharness/ah-session-usage/client'
+import type { UsageHeatmapDay, UsageModelRow, UsageSummary, UsageTotals } from '@squidharness/squid-session-usage/client'
 
 /**
  * Counters with every field zero unless overridden.

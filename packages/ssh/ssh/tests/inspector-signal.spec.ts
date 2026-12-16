@@ -3,8 +3,8 @@ import { spawn, spawnSync } from 'node:child_process'
 import { once } from 'node:events'
 import { mkdtemp, realpath, rm } from 'node:fs/promises'
 import { createInterface } from 'node:readline'
-import { Context } from '@anotherharness/cordis'
-import { LocalSandboxProvider } from '@anotherharness/ah-sandbox-local'
+import { Context } from '@squidharness/cordis'
+import { LocalSandboxProvider } from '@squidharness/squid-sandbox-local'
 import { describe, expect, it } from 'vitest'
 
 // This fixture has no credentials, application state, or descendants. Port zero
@@ -17,7 +17,7 @@ process.stdout.write('ready\\n');
 
 describe.skipIf(process.platform !== 'darwin')('SSH helper inspector signal hardening', () => {
   it.each([false, true])('observes actual debugger activation with SIGUSR1 disabled=%s', async (disabled) => {
-    const root = await realpath(await mkdtemp('/tmp/ah-ssh-inspector-'))
+    const root = await realpath(await mkdtemp('/tmp/squid-ssh-inspector-'))
     const ctx = new Context()
     const sandbox = await ctx.plugin(LocalSandboxProvider)
     const child = spawn(process.execPath, [...(disabled ? ['--disable-sigusr1'] : []), '--inspect-port=0', '-e', fixture], {

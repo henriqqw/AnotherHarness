@@ -1,18 +1,18 @@
 import { chmod, mkdtemp, mkdir, rm, stat, symlink, utimes, writeFile } from 'node:fs/promises'
-import { provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
+import { provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { tmpdir } from 'node:os'
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import * as AgentInstructions from '@anotherharness/ah-agent-instructions'
-import LlmRuntime, { createUserMessage, ToolCallId, type Message, type MessageSource, type StreamChunk } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import SessionStore, { SessionId, SessionSeq, type SessionEvent, type SurfaceIntent, type UserMessage } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import AgentRegistry, { agentEvents, type Agent } from '@anotherharness/ah-agent'
-import AgentLoop, { turnBoundaryProjectionDefinition } from '@anotherharness/ah-agent-loop'
-import { FileSystem, FsTargetKey, FsVersion } from '@anotherharness/ah-fs'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import * as AgentInstructions from '@squidharness/squid-agent-instructions'
+import LlmRuntime, { createUserMessage, ToolCallId, type Message, type MessageSource, type StreamChunk } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import SessionStore, { SessionId, SessionSeq, type SessionEvent, type SurfaceIntent, type UserMessage } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import AgentRegistry, { agentEvents, type Agent } from '@squidharness/squid-agent'
+import AgentLoop, { turnBoundaryProjectionDefinition } from '@squidharness/squid-agent-loop'
+import { FileSystem, FsTargetKey, FsVersion } from '@squidharness/squid-fs'
 import type {
   FsDirEntry,
   FsEditOutcome,
@@ -22,20 +22,20 @@ import type {
   FsTarget,
   FsWriteIntent,
   FsWriteOutcome,
-} from '@anotherharness/ah-fs'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { defineContentToolFixture } from '@anotherharness/ah-tools'
+} from '@squidharness/squid-fs'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { defineContentToolFixture } from '@squidharness/squid-tools'
 import type {
   ToolExecution,
   ToolExecutionToken,
-} from '@anotherharness/ah-tools'
-import * as ToolFs from '@anotherharness/ah-tool-fs'
+} from '@squidharness/squid-tools'
+import * as ToolFs from '@squidharness/squid-tool-fs'
 import {
   discoverBaselineInstructionFiles,
   loadBaselineInstructions,
   renderAgentInstructions,
-} from '@anotherharness/ah-agent-instructions'
+} from '@squidharness/squid-agent-instructions'
 import {
   applyInstructionVersionUpdates,
   baselineInstructionState,
@@ -48,9 +48,9 @@ import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent
 import {
   mountAgentLoopTestDependencies,
   mountAgentLoopTestHarness,
-} from '@anotherharness/ah-agent-loop-testkit'
+} from '@squidharness/squid-agent-loop-testkit'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'downstream': { kind: 'downstream' } & ContextFormed
     'other': { kind: 'other' } & ContextFormed
@@ -76,10 +76,10 @@ const isolatedAgentLoop = await mountAgentLoopTestHarness(isolatedInboxCtx)
 let nextStubSession = 1
 // The shared agents root defaults to the developer's real ~/.agents, whose
 // AGENTS.md would otherwise join every discovery result. Tests that exercise
-// that root pin `AH_AGENTS_HOME`; the rest read this absent root.
-const absentAgentsHome = await mkdtemp(join(tmpdir(), 'ah-absent-agents-'))
+// that root pin `SQUID_AGENTS_HOME`; the rest read this absent root.
+const absentAgentsHome = await mkdtemp(join(tmpdir(), 'squid-absent-agents-'))
 beforeEach(() => {
-  vi.stubEnv('AH_AGENTS_HOME', absentAgentsHome)
+  vi.stubEnv('SQUID_AGENTS_HOME', absentAgentsHome)
 })
 afterAll(async () => {
   await isolatedInboxCtx.fiber.dispose()
@@ -95,7 +95,7 @@ function claimInbox(agent: Agent, target: 'next-turn' | 'next-step'): UserMessag
 const requestTimeoutMs = process.platform === 'win32' ? 5_000 : 1_000
 
 async function tempRepo(): Promise<string> {
-  return mkdtemp(join(tmpdir(), 'ah-workspace-context-'))
+  return mkdtemp(join(tmpdir(), 'squid-workspace-context-'))
 }
 
 async function write(path: string, content: string): Promise<void> {
@@ -106,15 +106,15 @@ async function write(path: string, content: string): Promise<void> {
 /**
  * Pin the harness home for the current test; the plugin resolves it from the
  * process environment and ignores row configuration.
- * @param home - absolute harness home that `$AH_HOME` names.
+ * @param home - absolute harness home that `$SQUID_HOME` names.
  */
 function pinHarnessHome(home: string): void {
-  vi.stubEnv('AH_HOME', home)
+  vi.stubEnv('SQUID_HOME', home)
 }
 
 /** Pin the shared agents root for the current test; the plugin resolves it from the process environment. */
 function pinAgentsHome(home: string): void {
-  vi.stubEnv('AH_AGENTS_HOME', home)
+  vi.stubEnv('SQUID_AGENTS_HOME', home)
 }
 
 class RecordingFileSystem extends FileSystem {
@@ -406,7 +406,7 @@ describe('workspace context instruction discovery', () => {
       const files = await discoverBaselineInstructionFiles({ cwd })
 
       expect(files.map(file => file.displayPath)).toEqual([
-        '$AH_HOME/AGENTS.md',
+        '$SQUID_HOME/AGENTS.md',
         'AGENTS.md',
         'CLAUDE.md',
         join('packages', 'CLAUDE.md'),
@@ -689,11 +689,11 @@ describe('workspace context instruction discovery', () => {
   it('uses the default harness home and cwd itself as root when no project marker exists', async () => {
     const root = await tempRepo()
     const emptyHome = await tempRepo()
-    // Isolate the default-home fallback: blank AH_HOME is treated as unset, and
-    // the home dirs point at an empty dir so the default ~/.ah holds no global
+    // Isolate the default-home fallback: blank SQUID_HOME is treated as unset, and
+    // the home dirs point at an empty dir so the default ~/.squid holds no global
     // scope. Windows homedir() reads USERPROFILE (not HOME), so both must be
-    // stubbed or a real ~/.ah/AGENTS.md would otherwise leak in.
-    vi.stubEnv('AH_HOME', '')
+    // stubbed or a real ~/.squid/AGENTS.md would otherwise leak in.
+    vi.stubEnv('SQUID_HOME', '')
     vi.stubEnv('HOME', emptyHome)
     if (process.platform === 'win32') vi.stubEnv('USERPROFILE', emptyHome)
     try {
@@ -722,10 +722,10 @@ describe('workspace context instruction discovery', () => {
       await write(join(envHome, 'AGENTS.md'), 'environment rule')
       pinHarnessHome(envHome)
 
-      const files = await discoverBaselineInstructionFiles({ cwd: root, ahHome: ownerHome })
-      const loaded = await loadBaselineInstructions({ cwd: root, ahHome: ownerHome, maxBytes: 65536 })
+      const files = await discoverBaselineInstructionFiles({ cwd: root, squidHome: ownerHome })
+      const loaded = await loadBaselineInstructions({ cwd: root, squidHome: ownerHome, maxBytes: 65536 })
 
-      expect(files).toEqual([{ absolutePath: join(ownerHome, 'AGENTS.md'), displayPath: '$AH_HOME/AGENTS.md' }])
+      expect(files).toEqual([{ absolutePath: join(ownerHome, 'AGENTS.md'), displayPath: '$SQUID_HOME/AGENTS.md' }])
       expect(loaded?.text).toContain('owner-resolved rule')
       expect(loaded?.text).not.toContain('environment rule')
     } finally {
@@ -736,16 +736,16 @@ describe('workspace context instruction discovery', () => {
     }
   })
 
-  it('honors AH_HOME from the process environment', async () => {
+  it('honors SQUID_HOME from the process environment', async () => {
     const root = await tempRepo()
     const envHome = await tempRepo()
     try {
       await write(join(envHome, 'AGENTS.md'), 'env global rule')
-      vi.stubEnv('AH_HOME', envHome)
+      vi.stubEnv('SQUID_HOME', envHome)
 
       const files = await discoverBaselineInstructionFiles({ cwd: root })
 
-      expect(files).toEqual([{ absolutePath: join(envHome, 'AGENTS.md'), displayPath: '$AH_HOME/AGENTS.md' }])
+      expect(files).toEqual([{ absolutePath: join(envHome, 'AGENTS.md'), displayPath: '$SQUID_HOME/AGENTS.md' }])
     } finally {
       vi.unstubAllEnvs()
       await rm(root, { recursive: true, force: true })
@@ -753,18 +753,18 @@ describe('workspace context instruction discovery', () => {
     }
   })
 
-  it('honors AH_AGENTS_HOME from the process environment', async () => {
+  it('honors SQUID_AGENTS_HOME from the process environment', async () => {
     const root = await tempRepo()
     const emptyHome = await tempRepo()
     const envAgents = await tempRepo()
     try {
       await write(join(envAgents, 'AGENTS.md'), 'env shared rule')
-      vi.stubEnv('AH_AGENTS_HOME', envAgents)
+      vi.stubEnv('SQUID_AGENTS_HOME', envAgents)
 
       pinHarnessHome(emptyHome)
       const files = await discoverBaselineInstructionFiles({ cwd: root })
 
-      expect(files).toEqual([{ absolutePath: join(envAgents, 'AGENTS.md'), displayPath: '$AH_AGENTS_HOME/AGENTS.md' }])
+      expect(files).toEqual([{ absolutePath: join(envAgents, 'AGENTS.md'), displayPath: '$SQUID_AGENTS_HOME/AGENTS.md' }])
     } finally {
       vi.unstubAllEnvs()
       await rm(root, { recursive: true, force: true })
@@ -787,8 +787,8 @@ describe('workspace context instruction discovery', () => {
       const loaded = await loadBaselineInstructions({ cwd: root, maxBytes: 65536 })
       const text = loaded?.text ?? ''
 
-      expect(text).toContain('Instructions from: $AH_HOME/AGENTS.md\n\nharness home rule')
-      expect(text).toContain('Instructions from: $AH_AGENTS_HOME/AGENTS.md\n\nshared agents rule')
+      expect(text).toContain('Instructions from: $SQUID_HOME/AGENTS.md\n\nharness home rule')
+      expect(text).toContain('Instructions from: $SQUID_AGENTS_HOME/AGENTS.md\n\nshared agents rule')
       expect(text.indexOf('harness home rule')).toBeLessThan(text.indexOf('shared agents rule'))
     } finally {
       vi.unstubAllEnvs()
@@ -806,11 +806,11 @@ describe('workspace context instruction discovery', () => {
 
       // A set environment variable would override the homedir default and
       // relabel the root, so both homes must fall back to the stubbed OS home.
-      vi.stubEnv('AH_HOME', '')
-      vi.stubEnv('AH_AGENTS_HOME', '')
+      vi.stubEnv('SQUID_HOME', '')
+      vi.stubEnv('SQUID_AGENTS_HOME', '')
       vi.resetModules()
       vi.doMock('node:os', () => ({ homedir: () => home }))
-      const isolated = await import('@anotherharness/ah-agent-instructions')
+      const isolated = await import('@squidharness/squid-agent-instructions')
       const files = await isolated.discoverBaselineInstructionFiles({ cwd: root })
 
       expect(files.map(file => file.displayPath)).toEqual(['~/.agents/AGENTS.md'])
@@ -823,20 +823,20 @@ describe('workspace context instruction discovery', () => {
     }
   })
 
-  it('labels the default AH home as ~/.ah when HOME points at the configured default', async () => {
+  it('labels the default SQUID home as ~/.squid when HOME points at the configured default', async () => {
     const root = await tempRepo()
     const home = await tempRepo()
     try {
-      await write(join(home, '.ah/AGENTS.md'), 'global default rule')
+      await write(join(home, '.squid/AGENTS.md'), 'global default rule')
 
-      // A set AH_HOME would override the homedir default and relabel the home.
-      vi.stubEnv('AH_HOME', '')
+      // A set SQUID_HOME would override the homedir default and relabel the home.
+      vi.stubEnv('SQUID_HOME', '')
       vi.resetModules()
       vi.doMock('node:os', () => ({ homedir: () => home }))
-      const isolated = await import('@anotherharness/ah-agent-instructions')
+      const isolated = await import('@squidharness/squid-agent-instructions')
       const files = await isolated.discoverBaselineInstructionFiles({ cwd: root })
 
-      expect(files.map(file => file.displayPath)).toEqual(['~/.ah/AGENTS.md'])
+      expect(files.map(file => file.displayPath)).toEqual(['~/.squid/AGENTS.md'])
     } finally {
       vi.unstubAllEnvs()
       vi.doUnmock('node:os')
@@ -846,19 +846,19 @@ describe('workspace context instruction discovery', () => {
     }
   })
 
-  it('expands a ~/.ah AH_HOME to the operating-system home directory', async () => {
+  it('expands a ~/.squid SQUID_HOME to the operating-system home directory', async () => {
     const root = await tempRepo()
     const home = await tempRepo()
     try {
-      await write(join(home, '.ah/AGENTS.md'), 'global tilde rule')
+      await write(join(home, '.squid/AGENTS.md'), 'global tilde rule')
 
       vi.resetModules()
       vi.doMock('node:os', () => ({ homedir: () => home }))
-      const isolated = await import('@anotherharness/ah-agent-instructions')
-      pinHarnessHome('~/.ah')
+      const isolated = await import('@squidharness/squid-agent-instructions')
+      pinHarnessHome('~/.squid')
       const files = await isolated.discoverBaselineInstructionFiles({ cwd: root })
 
-      expect(files).toEqual([{ absolutePath: join(home, '.ah/AGENTS.md'), displayPath: '~/.ah/AGENTS.md' }])
+      expect(files).toEqual([{ absolutePath: join(home, '.squid/AGENTS.md'), displayPath: '~/.squid/AGENTS.md' }])
     } finally {
       vi.unstubAllEnvs()
       vi.doUnmock('node:os')
@@ -868,7 +868,7 @@ describe('workspace context instruction discovery', () => {
     }
   })
 
-  it('deduplicates user-global instructions when AH_HOME points at the project root', async () => {
+  it('deduplicates user-global instructions when SQUID_HOME points at the project root', async () => {
     const root = await tempRepo()
     try {
       await mkdir(join(root, '.git'), { recursive: true })
@@ -877,7 +877,7 @@ describe('workspace context instruction discovery', () => {
       pinHarnessHome(root)
       const files = await discoverBaselineInstructionFiles({ cwd: root })
 
-      expect(files).toEqual([{ absolutePath: join(root, 'AGENTS.md'), displayPath: '$AH_HOME/AGENTS.md' }])
+      expect(files).toEqual([{ absolutePath: join(root, 'AGENTS.md'), displayPath: '$SQUID_HOME/AGENTS.md' }])
     } finally {
       vi.unstubAllEnvs()
       await rm(root, { recursive: true, force: true })
@@ -1203,7 +1203,7 @@ describe('workspace context request injection', () => {
       await write(join(rowHome, 'AGENTS.md'), 'stale row instruction')
       pinHarnessHome(processHome)
       // Schemastery retains unknown row keys, so the actual plugin must ignore them.
-      const rowConfig = { maxBytes: 65536, ahHome: rowHome, agentsHome: rowHome }
+      const rowConfig = { maxBytes: 65536, squidHome: rowHome, agentsHome: rowHome }
       await mountAgentInstructions(ctx, rowConfig)
       const agent = await stubAgent(root)
 
@@ -1465,7 +1465,7 @@ describe('workspace context request injection', () => {
       const contexts = original.session.snapshotEvents().filter(event => event.type === 'user/message'
         && event.data.source.kind === 'agent-instructions')
       expect(contexts).toHaveLength(1)
-      expect(derivedText(original)).toContain('omitted $AH_HOME/AGENTS.md')
+      expect(derivedText(original)).toContain('omitted $SQUID_HOME/AGENTS.md')
       expect(derivedText(original)).not.toContain('global instruction')
       await syncAgentInstructions(ctx, original)
       await syncAgentInstructions(ctx, original)
@@ -2060,7 +2060,7 @@ describe('workspace context request injection', () => {
         kind: 'agent-instructions',
         changes: [{ action: 'remove', scope: sk(AGENTS_GLOBAL_DIRECTORY, USER_GLOBAL_FILE) }],
       })
-      expect(blocksText(pending?.content)).toContain('Instructions removed: $AH_AGENTS_HOME/AGENTS.md')
+      expect(blocksText(pending?.content)).toContain('Instructions removed: $SQUID_AGENTS_HOME/AGENTS.md')
     } finally {
       vi.unstubAllEnvs()
       await rm(root, { recursive: true, force: true })
@@ -2087,7 +2087,7 @@ describe('workspace context request injection', () => {
       await syncAgentInstructions(ctx, agent)
 
       const text = blocksText((await agentInstructionsOf(agent))?.content)
-      expect(text).toContain('Additional instructions from: $AH_AGENTS_HOME/AGENTS.md')
+      expect(text).toContain('Additional instructions from: $SQUID_AGENTS_HOME/AGENTS.md')
       expect(text).toContain('These user-global instructions apply to all work.')
       expect(text).toContain('shared delta rule')
       expect(text).not.toContain(AGENTS_GLOBAL_DIRECTORY)
@@ -2126,7 +2126,7 @@ describe('workspace context request injection', () => {
         await composeBaselinePrefix(ctx, agent)
 
         expect(derivedText(agent).match(/shared global rule/g)).toHaveLength(1)
-        expect(derivedText(agent)).not.toContain('$AH_AGENTS_HOME/AGENTS.md')
+        expect(derivedText(agent)).not.toContain('$SQUID_AGENTS_HOME/AGENTS.md')
         await syncAgentInstructions(ctx, agent)
         expect(agent.inbox.nextStep.filter(message => message.source.kind === 'agent-instructions')).toEqual([])
 
@@ -2152,14 +2152,14 @@ describe('workspace context request injection', () => {
             {
               action: winner === 'edit' ? 'replace' : 'remove',
               scope: sk(USER_GLOBAL_DIRECTORY, USER_GLOBAL_FILE),
-              path: '$AH_HOME/AGENTS.md',
+              path: '$SQUID_HOME/AGENTS.md',
             },
-            { action: 'set', scope: sk(AGENTS_GLOBAL_DIRECTORY, USER_GLOBAL_FILE), path: '$AH_AGENTS_HOME/AGENTS.md' },
+            { action: 'set', scope: sk(AGENTS_GLOBAL_DIRECTORY, USER_GLOBAL_FILE), path: '$SQUID_AGENTS_HOME/AGENTS.md' },
           ],
         })
         const recoveredText = blocksText(pending[0]?.content)
-        expect(recoveredText).toContain(`${winner === 'edit' ? 'Updated instructions from:' : 'Instructions removed:'} $AH_HOME/AGENTS.md`)
-        expect(recoveredText).toContain('Additional instructions from: $AH_AGENTS_HOME/AGENTS.md')
+        expect(recoveredText).toContain(`${winner === 'edit' ? 'Updated instructions from:' : 'Instructions removed:'} $SQUID_HOME/AGENTS.md`)
+        expect(recoveredText).toContain('Additional instructions from: $SQUID_AGENTS_HOME/AGENTS.md')
         expect(recoveredText).toContain('These user-global instructions apply to all work.')
         expect(recoveredText.match(/shared global rule/g)).toHaveLength(1)
         if (winner === 'edit') expect(recoveredText).toContain('new harness rule')
@@ -2227,8 +2227,8 @@ describe('workspace context request injection', () => {
           { action: 'set', scope: sk(AGENTS_GLOBAL_DIRECTORY, USER_GLOBAL_FILE) },
         ],
       })
-      expect(blocksText(recovered.content)).toContain('Updated instructions from: $AH_HOME/AGENTS.md')
-      expect(blocksText(recovered.content)).toContain('Additional instructions from: $AH_AGENTS_HOME/AGENTS.md')
+      expect(blocksText(recovered.content)).toContain('Updated instructions from: $SQUID_HOME/AGENTS.md')
+      expect(blocksText(recovered.content)).toContain('Additional instructions from: $SQUID_AGENTS_HOME/AGENTS.md')
       expect(blocksText(recovered.content)).not.toContain('Additional instructions from: AGENTS.md')
       await appendAdditionalContexts(ctx, agent)
       await syncAgentInstructions(ctx, agent)
@@ -2256,7 +2256,7 @@ describe('workspace context request injection', () => {
       const agent = await stubAgent(root)
       const baseline = baselineInstructionState([{
         absolutePath: harnessPath,
-        displayPath: '$AH_HOME/AGENTS.md',
+        displayPath: '$SQUID_HOME/AGENTS.md',
         content: 'shared global rule',
         version: FsVersion('harness-v1'),
       }])
@@ -2287,8 +2287,8 @@ describe('workspace context request injection', () => {
       expect(recovered?.context.source).toMatchObject({
         kind: 'agent-instructions',
         changes: [
-          { action: 'replace', scope: sk(USER_GLOBAL_DIRECTORY, USER_GLOBAL_FILE), path: '$AH_HOME/AGENTS.md' },
-          { action: 'set', scope: sk(AGENTS_GLOBAL_DIRECTORY, USER_GLOBAL_FILE), path: '$AH_AGENTS_HOME/AGENTS.md' },
+          { action: 'replace', scope: sk(USER_GLOBAL_DIRECTORY, USER_GLOBAL_FILE), path: '$SQUID_HOME/AGENTS.md' },
+          { action: 'set', scope: sk(AGENTS_GLOBAL_DIRECTORY, USER_GLOBAL_FILE), path: '$SQUID_AGENTS_HOME/AGENTS.md' },
         ],
       })
       expect(blocksText(recovered?.context.content)).toContain('These user-global instructions apply to all work.')
@@ -2322,8 +2322,8 @@ describe('workspace context request injection', () => {
       await syncAgentInstructions(ctx, agent)
 
       const text = blocksText((await agentInstructionsOf(agent))?.content)
-      expect(text).toContain('Instructions removed: $AH_HOME/AGENTS.md')
-      expect(text).toContain('Additional instructions from: $AH_AGENTS_HOME/AGENTS.md')
+      expect(text).toContain('Instructions removed: $SQUID_HOME/AGENTS.md')
+      expect(text).toContain('Additional instructions from: $SQUID_AGENTS_HOME/AGENTS.md')
       expect(text).toContain('shared global rule')
       expect(text).not.toContain('agents-global')
     } finally {
@@ -2400,8 +2400,8 @@ describe('workspace context request injection', () => {
         await mountAgentInstructionsPlugin(ctx, { maxBytes: 65536 })
         const agent = await stubAgent(root)
         await composeBaselinePrefix(ctx, agent)
-        expect(derivedText(agent)).toContain('Instructions from: $AH_HOME/AGENTS.md')
-        expect(derivedText(agent)).toContain('Instructions from: $AH_AGENTS_HOME/AGENTS.md')
+        expect(derivedText(agent)).toContain('Instructions from: $SQUID_HOME/AGENTS.md')
+        expect(derivedText(agent)).toContain('Instructions from: $SQUID_AGENTS_HOME/AGENTS.md')
 
         if (formation === 'shared-edited') {
           fs.entries.set(sharedPath, { type: 'file', content: duplicateText, version: FsVersion('shared-v2') })
@@ -2413,9 +2413,9 @@ describe('workspace context request injection', () => {
         expect(removal.source.changes).toContainEqual({
           action: 'remove',
           scope: sk(AGENTS_GLOBAL_DIRECTORY, USER_GLOBAL_FILE),
-          path: '$AH_AGENTS_HOME/AGENTS.md',
+          path: '$SQUID_AGENTS_HOME/AGENTS.md',
         })
-        expect(blocksText(removal.content)).toContain('Instructions removed: $AH_AGENTS_HOME/AGENTS.md')
+        expect(blocksText(removal.content)).toContain('Instructions removed: $SQUID_AGENTS_HOME/AGENTS.md')
         await appendAdditionalContexts(ctx, agent)
 
         fs.readTargets.length = 0
@@ -2436,13 +2436,13 @@ describe('workspace context request injection', () => {
             {
               action: winner === 'edit' ? 'replace' : 'remove',
               scope: sk(USER_GLOBAL_DIRECTORY, USER_GLOBAL_FILE),
-              path: '$AH_HOME/AGENTS.md',
+              path: '$SQUID_HOME/AGENTS.md',
             },
-            { action: 'set', scope: sk(AGENTS_GLOBAL_DIRECTORY, USER_GLOBAL_FILE), path: '$AH_AGENTS_HOME/AGENTS.md' },
+            { action: 'set', scope: sk(AGENTS_GLOBAL_DIRECTORY, USER_GLOBAL_FILE), path: '$SQUID_AGENTS_HOME/AGENTS.md' },
           ],
         })
         const promotedText = blocksText(promotion.content)
-        expect(promotedText).toContain('Additional instructions from: $AH_AGENTS_HOME/AGENTS.md')
+        expect(promotedText).toContain('Additional instructions from: $SQUID_AGENTS_HOME/AGENTS.md')
         expect(promotedText).toContain('These user-global instructions apply to all work.')
         expect(promotedText.match(/global rule B/g)).toHaveLength(1)
         expect(fs.readTargets.filter(path => path === sharedPath)).toHaveLength(1)
@@ -2891,8 +2891,8 @@ describe('workspace context request injection', () => {
 
       const text = derivedText(agent)
       expect(text.match(/shared global rule/g)).toHaveLength(1)
-      expect(text).toContain('Instructions from: $AH_HOME/AGENTS.md')
-      expect(text).not.toContain('Instructions from: $AH_AGENTS_HOME/AGENTS.md')
+      expect(text).toContain('Instructions from: $SQUID_HOME/AGENTS.md')
+      expect(text).not.toContain('Instructions from: $SQUID_AGENTS_HOME/AGENTS.md')
     } finally {
       vi.unstubAllEnvs()
       await rm(root, { recursive: true, force: true })
@@ -3484,7 +3484,7 @@ describe('workspace context request injection', () => {
     }
   })
 
-  it('labels a custom AH_HOME as $AH_HOME instead of pretending it is ~/.ah', async () => {
+  it('labels a custom SQUID_HOME as $SQUID_HOME instead of pretending it is ~/.squid', async () => {
     const root = await tempRepo()
     const home = await tempRepo()
     try {
@@ -3492,7 +3492,7 @@ describe('workspace context request injection', () => {
       pinHarnessHome(home)
       const files = await discoverBaselineInstructionFiles({ cwd: root })
 
-      expect(files.map(file => file.displayPath)).toEqual(['$AH_HOME/AGENTS.md'])
+      expect(files.map(file => file.displayPath)).toEqual(['$SQUID_HOME/AGENTS.md'])
     } finally {
       vi.unstubAllEnvs()
       await rm(root, { recursive: true, force: true })
@@ -3519,7 +3519,7 @@ describe('workspace context request injection', () => {
           },
         }
       })
-      const isolated = await import('@anotherharness/ah-agent-instructions')
+      const isolated = await import('@squidharness/squid-agent-instructions')
       pinHarnessHome(home)
       await isolated.loadBaselineInstructions({ cwd: root, maxBytes: 65536 })
       observedStats.clear()
@@ -3555,7 +3555,7 @@ describe('workspace context request injection', () => {
           },
         }
       })
-      const isolated = await import('@anotherharness/ah-agent-instructions')
+      const isolated = await import('@squidharness/squid-agent-instructions')
 
       pinHarnessHome(home)
       const rendered = await isolated.loadBaselineInstructions({ cwd: root, maxBytes: 65536 })
@@ -3594,7 +3594,7 @@ describe('workspace context request injection', () => {
           },
         }
       })
-      const isolated = await import('@anotherharness/ah-agent-instructions')
+      const isolated = await import('@squidharness/squid-agent-instructions')
 
       pinHarnessHome(home)
       await expect(isolated.loadBaselineInstructions({ cwd, maxBytes: 65536 }))

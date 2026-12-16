@@ -4,7 +4,7 @@
 
 ![SquidHarness：面向 AI 智能体的模块化智能]
 
-SquidHarness（`ah`）是一个开源 agent harness（智能体框架），采用**一切皆插件**的架构，由 [Cordis](https://github.com/cordiverse/cordis) 驱动，其设计见论文 [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512)。
+SquidHarness（`squid`）是一个开源 agent harness（智能体框架），采用**一切皆插件**的架构，由 [Cordis](https://github.com/cordiverse/cordis) 驱动，其设计见论文 [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512)。
 
 SquidHarness 基于 DeepSeek AI 的 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)，依据 MIT 许可证使用。本项目是独立项目，与 DeepSeek 无隶属关系，也未获其背书。
 
@@ -31,10 +31,10 @@ git clone https://github.com/henriqqw/SquidHarness.git
 cd SquidHarness
 pnpm install
 pnpm run build
-pnpm ah web
+pnpm squid web
 ```
 
-`pnpm run build` 准备仓库构建产物。`pnpm ah web` 直接使用这些产物而不重新构建，并在 `http://127.0.0.1:3080` 启动 Web UI。传入 `--no-open` 可只启动服务而不打开浏览器。参见 [Web UI 指南](docs/user/guide/index.zh.md)。
+`pnpm run build` 准备仓库构建产物。`pnpm squid web` 直接使用这些产物而不重新构建，并在 `http://127.0.0.1:3080` 启动 Web UI。传入 `--no-open` 可只启动服务而不打开浏览器。参见 [Web UI 指南](docs/user/guide/index.zh.md)。
 
 ### 模型凭据
 

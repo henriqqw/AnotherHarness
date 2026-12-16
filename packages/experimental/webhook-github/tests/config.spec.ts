@@ -1,4 +1,4 @@
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { apply, type Config } from '../src/index.ts'
 
@@ -23,7 +23,7 @@ function harness(): { ctx: Context; register: ReturnType<typeof vi.fn>; remove: 
 const valid = {
   source: 'primary',
   path: '/github',
-  secretEnv: 'AH_GITHUB_WEBHOOK_SECRET',
+  secretEnv: 'SQUID_GITHUB_WEBHOOK_SECRET',
   maxBodyBytes: 1024,
 } satisfies Config
 

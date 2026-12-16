@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/attachment.md
 /durable-attachments:
-  en: ed06fbd998f18e9d
-  zh: 0de2f4ddacc677ac
+  en: b20a98e784435f97
+  zh: 241d7a13fd3b2bee
 /durable-attachments/identity-and-verified-metadata:
   en: 3ddfd5100061dc6a
   zh: 3eedb90c8813d015

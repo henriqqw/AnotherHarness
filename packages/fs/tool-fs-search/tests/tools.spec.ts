@@ -10,22 +10,22 @@
  * Real-`rg` behavior is pinned separately in integration.spec.ts.
  */
 
-import { provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
+import { provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createScope, type Scope } from '@anotherharness/ah-scope'
+import { Context } from '@squidharness/cordis'
+import { createScope, type Scope } from '@squidharness/squid-scope'
 import { join, sep } from 'node:path'
-import { createUserMessage, ToolCallId } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import SystemPrompt, { renderPrompt } from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { TOOL_ABORTED_BEFORE_DISPATCH, type ToolExecution, type ToolExecutionToken } from '@anotherharness/ah-tools'
-import { SubprocessRuntime } from '@anotherharness/ah-subprocess'
-import type { SubprocessCollectedOutputs, SubprocessHandle, SubprocessOutcome, SubprocessOutputRead, SubprocessOutputReader, SubprocessSpawnSpec } from '@anotherharness/ah-subprocess'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
+import { createUserMessage, ToolCallId } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import SystemPrompt, { renderPrompt } from '@squidharness/squid-system-prompt'
+import ToolRuntime, { TOOL_ABORTED_BEFORE_DISPATCH, type ToolExecution, type ToolExecutionToken } from '@squidharness/squid-tools'
+import { SubprocessRuntime } from '@squidharness/squid-subprocess'
+import type { SubprocessCollectedOutputs, SubprocessHandle, SubprocessOutcome, SubprocessOutputRead, SubprocessOutputReader, SubprocessSpawnSpec } from '@squidharness/squid-subprocess'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
 import { rgPath } from '@vscode/ripgrep'
-import { SpillLocator, SpillStore } from '@anotherharness/ah-spill'
-import type { SaveTextSpill, SpillRef } from '@anotherharness/ah-spill'
-import * as ToolFsSearch from '@anotherharness/ah-tool-fs-search'
+import { SpillLocator, SpillStore } from '@squidharness/squid-spill'
+import type { SaveTextSpill, SpillRef } from '@squidharness/squid-spill'
+import * as ToolFsSearch from '@squidharness/squid-tool-fs-search'
 import {
   buildGlobCommand,
   buildGrepCommand,
@@ -40,9 +40,9 @@ import {
   runRipgrep,
   sampleAcrossTopLevel,
   toWorkdirRelative,
-} from '@anotherharness/ah-tool-fs-search'
+} from '@squidharness/squid-tool-fs-search'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }
@@ -1281,5 +1281,5 @@ describe('scope-aware search guidance', () => {
 
 /** Preserve the default persona and exact section separators in the oracle. */
 function withPersona(...sections: string[]): string {
-  return ['You are an AI agent powered by AnotherHarness.', ...sections].join('\n\n')
+  return ['You are an AI agent powered by SQUID.', ...sections].join('\n\n')
 }

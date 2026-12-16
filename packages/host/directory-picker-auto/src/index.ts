@@ -9,16 +9,16 @@
  * config-row's would be and one resolved choice still swaps both faces;
  * pinning an interaction remains composing that pair directly instead of this
  * row.
- * @module @anotherharness/ah-host-directory-picker-auto
+ * @module @squidharness/squid-host-directory-picker-auto
  */
 
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 // Empty type imports carry the `connection`, `loader`, and `webServer` Context
 // merges for the reads below.
-import type {} from '@anotherharness/cordis-plugin-loader'
-import type {} from '@anotherharness/ah-client-connection'
-import type {} from '@anotherharness/ah-host-webserver'
-import { launchedThroughSsh, launchEnvironmentOf } from '@anotherharness/ah-launch-environment'
+import type {} from '@squidharness/cordis-plugin-loader'
+import type {} from '@squidharness/squid-client-connection'
+import type {} from '@squidharness/squid-host-webserver'
+import { launchedThroughSsh, launchEnvironmentOf } from '@squidharness/squid-launch-environment'
 import { canExecute, hasLinuxChooserBinary } from './probe.ts'
 import type { DirectoryPickerBackendKind } from './resolve.ts'
 import { resolveDirectoryPickerBackend } from './resolve.ts'
@@ -43,8 +43,8 @@ export const inject = ['webServer', 'connection', 'loader']
  * app composing this chooser to declare both values as dependencies.
  */
 export const BACKEND_PACKAGES: Record<DirectoryPickerBackendKind, string> = {
-  native: '@anotherharness/ah-host-directory-picker-native',
-  browse: '@anotherharness/ah-host-directory-picker-browse',
+  native: '@squidharness/squid-host-directory-picker-native',
+  browse: '@squidharness/squid-host-directory-picker-browse',
 }
 
 /**
@@ -55,8 +55,8 @@ export const BACKEND_PACKAGES: Record<DirectoryPickerBackendKind, string> = {
  * program, so no import of them exists on this side.
  */
 export const SURFACE_PACKAGES: Record<DirectoryPickerBackendKind, string> = {
-  native: '@anotherharness/ah-client-ui-directory-picker-native',
-  browse: '@anotherharness/ah-client-ui-directory-picker-browse',
+  native: '@squidharness/squid-client-ui-directory-picker-native',
+  browse: '@squidharness/squid-client-ui-directory-picker-browse',
 }
 
 /**

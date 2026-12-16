@@ -2,21 +2,21 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/proposed/simplification/2026-09-19-config-only-hmr.md
-/agent-note-limit-ah-hmr-to-live-profile-configuration:
-  en: 911dbae92f5116a8
-  zh: c53e77ece7d09035
-/agent-note-limit-ah-hmr-to-live-profile-configuration/problem:
-  en: 77051ae0cdb035b4
-  zh: 78deb291219d7e15
-/agent-note-limit-ah-hmr-to-live-profile-configuration/proposal:
-  en: 2eec893a4ae13c9c
-  zh: 69138250e41915df
-/agent-note-limit-ah-hmr-to-live-profile-configuration/alternatives-considered:
-  en: a990754aeaa403e8
-  zh: cd020a3f47a04b89
-/agent-note-limit-ah-hmr-to-live-profile-configuration/acceptance-criteria:
+/agent-note-limit-squid-hmr-to-live-profile-configuration:
+  en: 3ed79d27ccac8385
+  zh: a6b7cd689094ee16
+/agent-note-limit-squid-hmr-to-live-profile-configuration/problem:
+  en: d78b7812d03c1ee7
+  zh: 1ce243fb03f5935d
+/agent-note-limit-squid-hmr-to-live-profile-configuration/proposal:
+  en: ecaa478fe7b8d869
+  zh: df5e47dc1b8bdeaf
+/agent-note-limit-squid-hmr-to-live-profile-configuration/alternatives-considered:
+  en: 205468968d822fe4
+  zh: d4dd438c0608abfa
+/agent-note-limit-squid-hmr-to-live-profile-configuration/acceptance-criteria:
   en: ea1dbf4681f60fcf
   zh: fa7b9f7888bfc24f
-/agent-note-limit-ah-hmr-to-live-profile-configuration/risks:
+/agent-note-limit-squid-hmr-to-live-profile-configuration/risks:
   en: de00ca4e66cff7d0
   zh: fb82e77bd554c1f6

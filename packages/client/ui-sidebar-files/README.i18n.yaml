@@ -3,32 +3,32 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-sidebar-files/README.md
 /:
-  en: d7c3957be4c08888
-  zh: 7b8b70fc0e085166
-/anotherharness-ah-client-ui-sidebar-files:
-  en: 23cc4b6af31ce6c0
-  zh: 42485f25e5371aeb
-/anotherharness-ah-client-ui-sidebar-files/summary:
+  en: 61a2a1aa4cb78f51
+  zh: 13575293a011945a
+/squidharness-squid-client-ui-sidebar-files:
+  en: 8d1c3ec4f791f3de
+  zh: d515c05348b595ee
+/squidharness-squid-client-ui-sidebar-files/summary:
   en: 1605ae92aee5c231
   zh: ad519ddb9e338892
-/anotherharness-ah-client-ui-sidebar-files/table-of-contents:
+/squidharness-squid-client-ui-sidebar-files/table-of-contents:
   en: 9411fb4809692e09
   zh: dd13990d39c5be7f
-/anotherharness-ah-client-ui-sidebar-files/what-it-registers:
-  en: 64697a758541bb43
-  zh: be16ca4debabfff3
-/anotherharness-ah-client-ui-sidebar-files/the-tree:
-  en: e8371aca164a0e64
-  zh: d3bdaf2dc72ce176
-/anotherharness-ah-client-ui-sidebar-files/model-experience:
+/squidharness-squid-client-ui-sidebar-files/what-it-registers:
+  en: 1bb410b21b8cb3eb
+  zh: 30b67881118a9609
+/squidharness-squid-client-ui-sidebar-files/the-tree:
+  en: 161e0000f4ab7e20
+  zh: 7a3e85f4257c23f6
+/squidharness-squid-client-ui-sidebar-files/model-experience:
   en: a18a43f6842f1371
   zh: 69f2a2b35f06dfc7
-/anotherharness-ah-client-ui-sidebar-files/model-experience/kv-cache-effect:
+/squidharness-squid-client-ui-sidebar-files/model-experience/kv-cache-effect:
   en: 5a6febb45089991a
   zh: b17ed755fd098b83
-/anotherharness-ah-client-ui-sidebar-files/known-limitations-and-deferred-work:
+/squidharness-squid-client-ui-sidebar-files/known-limitations-and-deferred-work:
   en: 558698d72845c8d4
   zh: 947ba9b1b1769254
-/anotherharness-ah-client-ui-sidebar-files/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-client-ui-sidebar-files/known-limitations-and-deferred-work/dev-note:
   en: d8b51fb935f38650
   zh: fee9d330ecf8ec0e

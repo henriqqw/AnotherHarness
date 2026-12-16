@@ -21,14 +21,14 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import picomatch from 'picomatch'
-import { FiberState } from '@anotherharness/cordis'
-import { createNodeBuiltins, REPLACED_PREFIXES } from '@anotherharness/ah-experimental-webworker-runtime/src/node/builtins.ts'
+import { FiberState } from '@squidharness/cordis'
+import { createNodeBuiltins, REPLACED_PREFIXES } from '@squidharness/squid-experimental-webworker-runtime/src/node/builtins.ts'
 import {
   setActiveModuleLoader, WorkerModuleLoader,
-} from '@anotherharness/ah-experimental-webworker-runtime/src/module-system/module-loader.ts'
-import { inflateImage } from '@anotherharness/ah-experimental-webworker-runtime/src/storage/image-gzip.ts'
-import { loadVfsImage } from '@anotherharness/ah-experimental-webworker-runtime/src/storage/memory.ts'
-import { setActiveVfs } from '@anotherharness/ah-experimental-webworker-runtime/src/storage/active.ts'
+} from '@squidharness/squid-experimental-webworker-runtime/src/module-system/module-loader.ts'
+import { inflateImage } from '@squidharness/squid-experimental-webworker-runtime/src/storage/image-gzip.ts'
+import { loadVfsImage } from '@squidharness/squid-experimental-webworker-runtime/src/storage/memory.ts'
+import { setActiveVfs } from '@squidharness/squid-experimental-webworker-runtime/src/storage/active.ts'
 import { indexWorkspacePackages, previewFixtures } from '../src/repository.ts'
 import { DEFAULT_ROOT, MANIFEST_PATH, packVfsImage, packVfsOverlay } from '../src/pack.ts'
 import { PAGE_ASSETS } from '../src/rules.ts'
@@ -36,11 +36,11 @@ import { PAGE_ASSETS } from '../src/rules.ts'
 const repoRoot = fileURLToPath(new URL('../../../../', import.meta.url))
 
 /** A leaf workspace package: real build output, no dependencies to drag in. */
-const SUBJECT = '@anotherharness/ah-timeout'
-const LANDLOCK = '@anotherharness/node-addon-system'
+const SUBJECT = '@squidharness/squid-timeout'
+const LANDLOCK = '@squidharness/node-addon-system'
 const LANDLOCK_ENTRY = `${LANDLOCK}/landlock-run`
-const PLUGIN_INVENTORY = '@anotherharness/ah-plugin-package-inventory-deepseek'
-const WEB_SERVER = '@anotherharness/ah-host-webserver'
+const PLUGIN_INVENTORY = '@squidharness/squid-plugin-package-inventory-deepseek'
+const WEB_SERVER = '@squidharness/squid-host-webserver'
 
 const workspaces = indexWorkspacePackages(repoRoot)
 
@@ -320,7 +320,7 @@ const archive = async (): Promise<Uint8Array> =>
       },
       deepseekLlmApiExtensions: {
         register: (field: string, contribution: { readonly prepare: Prepare }): void => {
-          expect(field).toBe('ah_plugin_packages')
+          expect(field).toBe('squid_plugin_packages')
           prepare = contribution.prepare
         },
       },

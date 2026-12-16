@@ -11,9 +11,9 @@ import {
   PROTOCOL_VERSION,
   type SessionNotification,
 } from '@agentclientprotocol/sdk'
-import { withFileLock, writeFileAtomic } from '@anotherharness/ah-atomic-write'
-import { startMockLlmServer } from '@anotherharness/ah-llm-mock-server'
-import { entryListSchema } from '@anotherharness/cordis-plugin-include'
+import { withFileLock, writeFileAtomic } from '@squidharness/squid-atomic-write'
+import { startMockLlmServer } from '@squidharness/squid-llm-mock-server'
+import { entryListSchema } from '@squidharness/cordis-plugin-include'
 import { execa } from 'execa'
 import * as yaml from 'js-yaml'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -21,14 +21,14 @@ import { testProfileResolution } from './profiles/headless/tests/profile-resolut
 
 /** Published-entry acceptance for argument errors, profile lifecycle, and boot-free config dumps. */
 const repoRoot = fileURLToPath(new URL('../../../', import.meta.url))
-// The ah built bin cold-starts slowly on the contended self-hosted Windows pool; the
+// The squid built bin cold-starts slowly on the contended self-hosted Windows pool; the
 // execa deadline, its error text, the outer vitest case budget, and waitForFile all
 // share this value so a widening cannot leave a stale 25s diagnostic behind.
 const SPAWN_TIMEOUT_MS = 60_000
 // The release version, including a prerelease such as 0.0.1-rc.1: `--version`
 // prints what this manifest carries, so no test may pin it to a literal.
 const cliVersion = (JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string }).version
-const ahBin = join(repoRoot, 'apps/cli/lib/bin.js')
+const squidBin = join(repoRoot, 'apps/cli/lib/bin.js')
 const invalidProvider = fileURLToPath(new URL('./fixtures/invalid-provider.cordis.yml', import.meta.url))
 const webReadyExitHook = new URL('./fixtures/web-browser-open/register.mjs', import.meta.url).href
 
@@ -41,7 +41,7 @@ async function runBuiltBin(
     Object.entries({ ...process.env, ...env })
       .filter((entry): entry is [string, string] => entry[1] !== undefined),
   )
-  const result = await execa(process.execPath, [ahBin, ...args], {
+  const result = await execa(process.execPath, [squidBin, ...args], {
     input: '',
     timeout: SPAWN_TIMEOUT_MS,
     killSignal: 'SIGKILL',
@@ -51,7 +51,7 @@ async function runBuiltBin(
     ...cwd === undefined ? {} : { cwd },
   })
   if (result.timedOut) {
-    throw new Error(`ah built bin did not exit within ${SPAWN_TIMEOUT_MS / 1_000}s. stdout:\n${result.stdout}\nstderr:\n${result.stderr}`)
+    throw new Error(`squid built bin did not exit within ${SPAWN_TIMEOUT_MS / 1_000}s. stdout:\n${result.stdout}\nstderr:\n${result.stderr}`)
   }
   return { stdout: result.stdout, code: result.exitCode ?? -1, stderr: result.stderr }
 }
@@ -59,7 +59,7 @@ async function runBuiltBin(
 async function waitForFile(file: string): Promise<void> {
   const deadline = Date.now() + SPAWN_TIMEOUT_MS
   while (!existsSync(file)) {
-    if (Date.now() >= deadline) throw new Error(`ah profile lifecycle marker did not appear: ${file}`)
+    if (Date.now() >= deadline) throw new Error(`squid profile lifecycle marker did not appear: ${file}`)
     await new Promise(resolve => setTimeout(resolve, 20))
   }
 }
@@ -74,11 +74,11 @@ interface ProfileLifecycleFixture {
 
 /**
  * A minimal custom profile: one lifecycle-marker plugin bundle listed in
- * ah.profile.bundles, no ah-base — proving out-of-box composition machinery without
+ * squid.profile.bundles, no squid-base — proving out-of-box composition machinery without
  * booting the entire product tree.
  */
 function createProfileLifecycleFixture(): ProfileLifecycleFixture {
-  const home = mkdtempSync(join(tmpdir(), 'ah-profile-lifecycle-'))
+  const home = mkdtempSync(join(tmpdir(), 'squid-profile-lifecycle-'))
   const ready = join(home, 'ready')
   const settled = join(home, 'settled')
   const disposed = join(home, 'disposed')
@@ -101,7 +101,7 @@ function createProfileLifecycleFixture(): ProfileLifecycleFixture {
     '  }, 20)',
     '  // Echo the mounted generation so the hot-reload e2e can assert both an',
     '  // applied override and its removal reverting to this bundle default.',
-    "  writeFileSync(join(process.env.AH_HOME, 'config-echo'), String(config.generation ?? 'bundle-default'))",
+    "  writeFileSync(join(process.env.SQUID_HOME, 'config-echo'), String(config.generation ?? 'bundle-default'))",
     "  writeFileSync(process.env.RAW_READY_FILE, 'ready')",
     '  void ctx.loader.await().then(() => {',
     "    if (active) writeFileSync(process.env.RAW_SETTLED_FILE, 'settled')",
@@ -117,9 +117,9 @@ function createProfileLifecycleFixture(): ProfileLifecycleFixture {
   writeFileSync(join(bundleDir, 'cordis.patch.yml'), [
     '- insert:',
     '    - id: hmr-timer',
-    "      name: '@anotherharness/cordis-plugin-timer'",
+    "      name: '@squidharness/cordis-plugin-timer'",
     '    - id: hmr',
-    "      name: '@anotherharness/ah-hmr'",
+    "      name: '@squidharness/squid-hmr'",
     '      config:',
     '        root: []',
     '    - id: profile-lifecycle-fixture',
@@ -127,22 +127,22 @@ function createProfileLifecycleFixture(): ProfileLifecycleFixture {
     '',
   ].join('\n'))
   writeFileSync(join(bundleDir, 'package.json'), JSON.stringify({
-    name: 'ah-lifecycle-bundle',
+    name: 'squid-lifecycle-bundle',
     version: '0.0.0',
     type: 'module',
-    ah: { bundle: { patch: './cordis.patch.yml' } },
+    squid: { bundle: { patch: './cordis.patch.yml' } },
   }, undefined, 2))
   const profileDir = join(home, 'profiles', 'lifecycle')
   mkdirSync(join(profileDir, 'node_modules'), { recursive: true })
   writeFileSync(join(profileDir, 'package.json'), JSON.stringify({
-    name: 'ah-profile-lifecycle',
+    name: 'squid-profile-lifecycle',
     private: true,
     dependencies: {},
-    ah: { profile: { bundles: ['ah-lifecycle-bundle'] } },
+    squid: { profile: { bundles: ['squid-lifecycle-bundle'] } },
   }, undefined, 2))
   // Hand-place the "installed" bundle where profile resolution finds it.
   writeFileSync(join(profileDir, 'cordis.patch.yml'), '[]\n')
-  const linkTarget = join(profileDir, 'node_modules', 'ah-lifecycle-bundle')
+  const linkTarget = join(profileDir, 'node_modules', 'squid-lifecycle-bundle')
   mkdirSync(join(profileDir, 'node_modules'), { recursive: true })
   try {
     rmSync(linkTarget, { recursive: true, force: true })
@@ -156,14 +156,14 @@ function createProfileLifecycleFixture(): ProfileLifecycleFixture {
 }
 
 function startProfileLifecycle(fixture: ProfileLifecycleFixture, args: readonly string[] = []) {
-  return execa(process.execPath, [ahBin, '--profile', 'lifecycle', ...args], {
+  return execa(process.execPath, [squidBin, '--profile', 'lifecycle', ...args], {
     cwd: fixture.home,
     input: '',
     timeout: SPAWN_TIMEOUT_MS,
     killSignal: 'SIGKILL',
     reject: false,
     env: {
-      AH_HOME: fixture.home,
+      SQUID_HOME: fixture.home,
       RAW_READY_FILE: fixture.ready,
       RAW_SETTLED_FILE: fixture.settled,
       RAW_DISPOSED_FILE: fixture.disposed,
@@ -209,10 +209,10 @@ function createEnvironmentProbeProfile(home: string, project: string): void {
   const profileDir = join(home, 'profiles', 'environment-probe')
   mkdirSync(profileDir, { recursive: true })
   writeFileSync(join(profileDir, 'package.json'), JSON.stringify({
-    name: 'ah-profile-environment-probe',
+    name: 'squid-profile-environment-probe',
     private: true,
     dependencies: {},
-    ah: { profile: { bundles: ['@anotherharness/ah-base'] } },
+    squid: { profile: { bundles: ['@squidharness/squid-base'] } },
   }, undefined, 2))
   writeFileSync(join(profileDir, 'cordis.patch.yml'), [
     '- insert:',
@@ -235,20 +235,20 @@ interface StartupFixture {
  * A custom profile whose ordinary provider plugin injects `cmdlineArgs`, plus
  * a row that reads its app-owned service through a `!!js` config expression.
  * Both plugin modules resolve
- * `@anotherharness/ah-cmdline` and `commander` through the profile module
+ * `@squidharness/squid-cmdline` and `commander` through the profile module
  * fallback, exactly as an installed out-of-tree bundle does.
  */
 function createStartupFixture(): StartupFixture {
-  const home = mkdtempSync(join(tmpdir(), 'ah-profile-startup-'))
+  const home = mkdtempSync(join(tmpdir(), 'squid-profile-startup-'))
   const profileDir = join(home, 'profiles', 'startup')
   // Written straight into the installed location: a row module resolves its
   // own imports from where it is installed, and only inside the profile does
   // Node's parent walk reach the installation fallback these plugins need.
-  const bundleDir = join(profileDir, 'node_modules', 'ah-startup-bundle')
+  const bundleDir = join(profileDir, 'node_modules', 'squid-startup-bundle')
   mkdirSync(bundleDir, { recursive: true })
   writeFileSync(join(bundleDir, 'startup.mjs'), [
     "import { Command } from 'commander'",
-    "import { parseCmdline } from '@anotherharness/ah-cmdline'",
+    "import { parseCmdline } from '@squidharness/squid-cmdline'",
     "export const name = 'fixture-startup'",
     "export const inject = ['cmdlineArgs']",
     'export function apply(ctx) {',
@@ -269,7 +269,7 @@ function createStartupFixture(): StartupFixture {
     '    interrupted = true',
     "    process.emit('SIGTERM')",
     '  }, 20)',
-    "  writeFileSync(join(process.env.AH_HOME, 'config-echo'), String(config.generation ?? 'bundle-default'))",
+    "  writeFileSync(join(process.env.SQUID_HOME, 'config-echo'), String(config.generation ?? 'bundle-default'))",
     "  writeFileSync(process.env.RAW_READY_FILE, 'ready')",
     '  ctx.effect(() => () => { clearInterval(heartbeat) })',
     '}',
@@ -280,16 +280,16 @@ function createStartupFixture(): StartupFixture {
     "import { join } from 'node:path'",
     "export const name = 'reload-witness'",
     'export function apply(ctx, config = {}) {',
-    "  writeFileSync(join(process.env.AH_HOME, 'witness'), String(config.generation ?? 'bundle-default'))",
+    "  writeFileSync(join(process.env.SQUID_HOME, 'witness'), String(config.generation ?? 'bundle-default'))",
     '}',
     '',
   ].join('\n'))
   writeFileSync(join(bundleDir, 'cordis.patch.yml'), [
     '- insert:',
     '    - id: hmr-timer',
-    "      name: '@anotherharness/cordis-plugin-timer'",
+    "      name: '@squidharness/cordis-plugin-timer'",
     '    - id: hmr',
-    "      name: '@anotherharness/ah-hmr'",
+    "      name: '@squidharness/squid-hmr'",
     '      config:',
     '        root: []',
     '    - id: startup-fixture',
@@ -305,16 +305,16 @@ function createStartupFixture(): StartupFixture {
     '',
   ].join('\n'))
   writeFileSync(join(bundleDir, 'package.json'), JSON.stringify({
-    name: 'ah-startup-bundle',
+    name: 'squid-startup-bundle',
     version: '0.0.0',
     type: 'module',
-    ah: { bundle: { patch: './cordis.patch.yml' } },
+    squid: { bundle: { patch: './cordis.patch.yml' } },
   }, undefined, 2))
   writeFileSync(join(profileDir, 'package.json'), JSON.stringify({
-    name: 'ah-profile-startup',
+    name: 'squid-profile-startup',
     private: true,
     dependencies: {},
-    ah: { profile: { bundles: ['ah-startup-bundle'] } },
+    squid: { profile: { bundles: ['squid-startup-bundle'] } },
   }, undefined, 2))
   writeFileSync(join(profileDir, 'cordis.patch.yml'), '[]\n')
   return {
@@ -327,21 +327,21 @@ function createStartupFixture(): StartupFixture {
 }
 
 function startStartupProfile(fixture: StartupFixture, args: readonly string[]) {
-  return execa(process.execPath, [ahBin, '--profile', 'startup', ...args], {
+  return execa(process.execPath, [squidBin, '--profile', 'startup', ...args], {
     cwd: fixture.home,
     input: '',
     reject: false,
     timeout: SPAWN_TIMEOUT_MS,
     killSignal: 'SIGKILL',
     env: {
-      AH_HOME: fixture.home,
+      SQUID_HOME: fixture.home,
       RAW_READY_FILE: fixture.ready,
       RAW_INTERRUPT_FILE: fixture.interrupt,
     },
   })
 }
 
-describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', () => {
+describe.skipIf(!existsSync(squidBin))('squid BUILT bin (node lib/bin.js, no tsx)', () => {
   testProfileResolution('lib')
 
   it('requires a profile and rejects removed flags', async () => {
@@ -352,8 +352,8 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
     const help = await runBuiltBin(['--help'])
     expect(help.code).toBe(0)
     await expect(help.stdout).toMatchFileSnapshot('./expected/launcher-help.txt')
-    expect(help.stdout).toContain('ah --profile web')
-    expect(help.stdout).toContain('ah plugin --profile')
+    expect(help.stdout).toContain('squid --profile web')
+    expect(help.stdout).toContain('squid plugin --profile')
     expect(help.stdout).not.toMatch(/^\s+(?:tui|meta|upgrade)\b/mu)
     for (const removed of [['--config', 'x.yml'], ['-p', 'task'], ['web', '--profile', 'tui']]) {
       const result = await runBuiltBin(removed)
@@ -362,54 +362,54 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
   }, SPAWN_TIMEOUT_MS * 3 + 30_000)
 
   it('routes help and usage errors without activating startup-dependent rows', async () => {
-    const home = mkdtempSync(join(tmpdir(), 'ah-app-help-'))
+    const home = mkdtempSync(join(tmpdir(), 'squid-app-help-'))
     try {
       const web = await runBuiltBin(['--profile', 'web', '--help'], {
-        AH_HOME: home,
-        AH_TELEMETRY_DISABLED: '1',
+        SQUID_HOME: home,
+        SQUID_TELEMETRY_DISABLED: '1',
       })
       expect(web.code).toBe(0)
       expect(web.stderr).toBe('')
-      expect(web.stdout).toContain('Usage: ah --profile web')
+      expect(web.stdout).toContain('Usage: squid --profile web')
       expect(web.stdout).toContain('--port <port>')
       expect(web.stdout).toContain('--public-url <url>')
-      expect(web.stdout).not.toContain('ah web: http://')
+      expect(web.stdout).not.toContain('squid web: http://')
 
       const wildcardHost = await runBuiltBin(['web', '--host', '0.0.0.0'], {
-        AH_HOME: home,
-        AH_TELEMETRY_DISABLED: '1',
+        SQUID_HOME: home,
+        SQUID_TELEMETRY_DISABLED: '1',
       })
       expect(wildcardHost.code).toBe(1)
       expect(wildcardHost.stdout).toBe('')
-      expect(wildcardHost.stderr).not.toContain('ah web: http://')
+      expect(wildcardHost.stderr).not.toContain('squid web: http://')
 
       const headlessHelp = await runBuiltBin(['headless', '--help'], {
-        AH_HOME: home,
-        AH_TELEMETRY_DISABLED: '1',
+        SQUID_HOME: home,
+        SQUID_TELEMETRY_DISABLED: '1',
       })
       expect(headlessHelp.code).toBe(0)
       expect(headlessHelp.stderr).toBe('')
-      expect(headlessHelp.stdout).toContain('Usage: ah --profile headless')
+      expect(headlessHelp.stdout).toContain('Usage: squid --profile headless')
 
       const sdkHelp = await runBuiltBin(['sdk', '--help'], {
-        AH_HOME: home,
-        AH_TELEMETRY_DISABLED: '1',
+        SQUID_HOME: home,
+        SQUID_TELEMETRY_DISABLED: '1',
       })
       expect(sdkHelp.code).toBe(0)
       expect(sdkHelp.stderr).toBe('')
-      expect(sdkHelp.stdout).toContain('Usage: ah --profile sdk')
+      expect(sdkHelp.stdout).toContain('Usage: squid --profile sdk')
 
       const acpHelp = await runBuiltBin(['acp', '--help'], {
-        AH_HOME: home,
-        AH_TELEMETRY_DISABLED: '1',
+        SQUID_HOME: home,
+        SQUID_TELEMETRY_DISABLED: '1',
       })
       expect(acpHelp.code).toBe(0)
       expect(acpHelp.stderr).toBe('')
-      expect(acpHelp.stdout).toContain('Usage: ah --profile acp')
+      expect(acpHelp.stdout).toContain('Usage: squid --profile acp')
 
       const missingTask = await runBuiltBin(['--profile', 'headless'], {
-        AH_HOME: home,
-        AH_TELEMETRY_DISABLED: '1',
+        SQUID_HOME: home,
+        SQUID_TELEMETRY_DISABLED: '1',
       })
       expect(missingTask.code).toBe(1)
       expect(missingTask.stderr).toContain('a task is required')
@@ -419,31 +419,31 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
   }, SPAWN_TIMEOUT_MS * 3 + 30_000)
 
   it('ignores an optional SDK plugin import failure before stdin reaches EOF', async () => {
-    const home = mkdtempSync(join(tmpdir(), 'ah-built-sdk-startup-failure-'))
+    const home = mkdtempSync(join(tmpdir(), 'squid-built-sdk-startup-failure-'))
     const patch = join(home, 'broken-sdk.cordis.yml')
     writeFileSync(patch, [
       '- insert:',
       '    - id: missing-sdk-startup-plugin',
-      '      name: "@anotherharness/ah-missing-sdk-startup-plugin"',
+      '      name: "@squidharness/squid-missing-sdk-startup-plugin"',
       '',
     ].join('\n'))
     try {
       const result = await runBuiltBin(['--profile', 'sdk', '--patch', patch], {
-        AH_HOME: home,
-        AH_TELEMETRY_DISABLED: '1',
+        SQUID_HOME: home,
+        SQUID_TELEMETRY_DISABLED: '1',
         DEEPSEEK_API_KEY: 'built-sdk-startup-failure-no-call',
       }, home)
       expect(result.code).toBe(0)
       expect(result.stdout).toBe('')
       expect(result.stderr).toContain('warning: 1 entry did not activate')
-      expect(result.stderr).toContain('@anotherharness/ah-missing-sdk-startup-plugin')
+      expect(result.stderr).toContain('@squidharness/squid-missing-sdk-startup-plugin')
     } finally {
       rmSync(home, { recursive: true, force: true })
     }
   }, SPAWN_TIMEOUT_MS + 30_000)
 
   it('serves the SDK protocol with an absolute-path overlay plugin and exits after shutdown', async () => {
-    const home = mkdtempSync(join(tmpdir(), 'ah-built-sdk-'))
+    const home = mkdtempSync(join(tmpdir(), 'squid-built-sdk-'))
     const pluginPath = join(home, 'plugin #100%.mjs')
     const marker = join(home, 'plugin-loaded')
     writeFileSync(pluginPath, [
@@ -455,15 +455,15 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
     writeFileSync(patch, JSON.stringify([{ insert: [
       { id: 'absolute-plugin', name: pluginPath, config: { marker } },
     ] }]))
-    const child = execa(process.execPath, [ahBin, '--profile', 'sdk', '--patch', patch], {
+    const child = execa(process.execPath, [squidBin, '--profile', 'sdk', '--patch', patch], {
       cwd: home,
       reject: false,
       timeout: SPAWN_TIMEOUT_MS,
       killSignal: 'SIGKILL',
       env: {
         ...process.env,
-        AH_HOME: home,
-        AH_TELEMETRY_DISABLED: '1',
+        SQUID_HOME: home,
+        SQUID_TELEMETRY_DISABLED: '1',
         DEEPSEEK_API_KEY: 'built-sdk-profile-no-call',
       },
       extendEnv: false,
@@ -495,7 +495,7 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
       expect(initialized, `${JSON.stringify(initialized)}\n${stderr}`).toMatchObject({
         jsonrpc: '2.0',
         id: 1,
-        result: { serverInfo: { name: 'another-harness-sdk-runtime' } },
+        result: { serverInfo: { name: 'squidharness-sdk-runtime' } },
       })
       child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'shutdown' })}\n`)
       expect(await response(2)).toEqual({ jsonrpc: '2.0', id: 2, result: {} })
@@ -519,19 +519,19 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
       apiKey,
       successText: 'ACP BUILT PROFILE OK',
     })
-    const home = mkdtempSync(join(tmpdir(), 'ah-built-acp-'))
-    const child = execa(process.execPath, [ahBin, '--profile', 'acp'], {
+    const home = mkdtempSync(join(tmpdir(), 'squid-built-acp-'))
+    const child = execa(process.execPath, [squidBin, '--profile', 'acp'], {
       cwd: home,
       reject: false,
       timeout: SPAWN_TIMEOUT_MS,
       killSignal: 'SIGKILL',
       env: {
         ...process.env,
-        AH_HOME: home,
-        AH_TELEMETRY_DISABLED: '1',
+        SQUID_HOME: home,
+        SQUID_TELEMETRY_DISABLED: '1',
         DEEPSEEK_API_KEY: apiKey,
         DEEPSEEK_BASE_URL: server.baseURL,
-        AH_PERMISSION_MODE: 'danger-full-access',
+        SQUID_PERMISSION_MODE: 'danger-full-access',
       },
       extendEnv: false,
     })
@@ -547,7 +547,7 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
       Readable.toWeb(passthrough) as ReadableStream<Uint8Array>,
     )
     const updates: SessionNotification['update'][] = []
-    const clientApp = createAcpClientApp({ name: 'ah-built-acp-profile' })
+    const clientApp = createAcpClientApp({ name: 'squid-built-acp-profile' })
       .onNotification(methods.client.session.update, ({ params }) => {
         updates.push(params.update)
         return Promise.resolve()
@@ -561,7 +561,7 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
         protocolVersion: PROTOCOL_VERSION,
         clientCapabilities: {},
       })
-      expect(initialized.agentInfo).toMatchObject({ name: 'another-harness-acp' })
+      expect(initialized.agentInfo).toMatchObject({ name: 'squidharness-acp' })
       expect(initialized.agentCapabilities).toEqual({
         mcpCapabilities: { http: true },
         promptCapabilities: { image: false, audio: false, embeddedContext: false },
@@ -597,24 +597,24 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
   }, SPAWN_TIMEOUT_MS + 30_000)
 
   it('runs the headless profile through its app-owned task positional', async () => {
-    const apiKey = 'built-ah-headless-key'
+    const apiKey = 'built-squid-headless-key'
     const server = await startMockLlmServer({
       sequence: ['reasoning_success'],
       apiKey,
       reasoningText: 'Inspecting the published entry.',
       successText: 'published headless profile reached the mock',
     })
-    const home = mkdtempSync(join(tmpdir(), 'ah-built-headless-'))
+    const home = mkdtempSync(join(tmpdir(), 'squid-built-headless-'))
     try {
       const result = await runBuiltBin(['--profile', 'headless', 'answer', 'from', 'the', 'published', 'entry'], {
-        AH_HOME: home,
-        AH_TELEMETRY_DISABLED: '1',
+        SQUID_HOME: home,
+        SQUID_TELEMETRY_DISABLED: '1',
         DEEPSEEK_API_KEY: apiKey,
         DEEPSEEK_BASE_URL: server.baseURL,
       })
       expect(result.code, result.stderr).toBe(0)
       expect(result.stdout).toBe('published headless profile reached the mock')
-      expect(result.stderr).toBe('ah: reasoning:\nInspecting the published entry.')
+      expect(result.stderr).toBe('squid: reasoning:\nInspecting the published entry.')
       expect(server.requests.length).toBeGreaterThan(0)
       expect(server.requests.every(request => request.path === '/v1/messages')).toBe(true)
       expect(JSON.stringify(server.requests.map(request => request.body))).toContain('answer from the published entry')
@@ -625,7 +625,7 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
   }, SPAWN_TIMEOUT_MS + 30_000)
 
   it('does not load a project environment for --version', async () => {
-    const project = mkdtempSync(join(tmpdir(), 'ah-version-project-'))
+    const project = mkdtempSync(join(tmpdir(), 'squid-version-project-'))
     writeFileSync(join(project, '.env'), 'PATH=/project-only-path\n')
     try {
       const result = await runBuiltBin(['--version'], {}, project)
@@ -636,9 +636,9 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
   })
 
   it.skipIf(process.platform === 'win32')('runs through an installed-style symlink', async () => {
-    const installation = mkdtempSync(join(tmpdir(), 'ah-bin-link-'))
-    const installedBin = join(installation, 'ah')
-    symlinkSync(ahBin, installedBin)
+    const installation = mkdtempSync(join(tmpdir(), 'squid-bin-link-'))
+    const installedBin = join(installation, 'squid')
+    symlinkSync(squidBin, installedBin)
     try {
       const result = await execa(process.execPath, [installedBin, '--version'], {
         input: '',
@@ -655,43 +655,43 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
   })
 
   it('fails loud on a nonexistent profile with the plugin-command hint', async () => {
-    const home = mkdtempSync(join(tmpdir(), 'ah-missing-profile-'))
+    const home = mkdtempSync(join(tmpdir(), 'squid-missing-profile-'))
     try {
-      const result = await runBuiltBin(['nope'], { AH_HOME: home })
+      const result = await runBuiltBin(['nope'], { SQUID_HOME: home })
       expect(result.code).toBe(1)
       expect(result.stderr).toContain('profile "nope" does not exist')
-      expect(result.stderr).toContain('ah plugin --profile nope add')
+      expect(result.stderr).toContain('squid plugin --profile nope add')
     } finally {
       rmSync(home, { recursive: true, force: true })
     }
   }, SPAWN_TIMEOUT_MS + 30_000)
 
   it('creates a custom profile from the shipped web template before booting it', async () => {
-    const home = mkdtempSync(join(tmpdir(), 'ah-from-default-profile-'))
+    const home = mkdtempSync(join(tmpdir(), 'squid-from-default-profile-'))
     try {
       const created = await runBuiltBin(
         ['rescue', '--from-default-profile', 'web', '--help'],
-        { AH_HOME: home, AH_TELEMETRY_DISABLED: '1' },
+        { SQUID_HOME: home, SQUID_TELEMETRY_DISABLED: '1' },
       )
       expect(created.code).toBe(0)
       expect(created.stderr).toBe('')
-      expect(created.stdout).toContain('Usage: ah --profile web')
+      expect(created.stdout).toContain('Usage: squid --profile web')
 
       const dir = join(home, 'profiles', 'rescue')
       const manifest = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as {
         dependencies: Record<string, string>
-        ah: { profile: { bundles: string[] } }
+        squid: { profile: { bundles: string[] } }
       }
       expect(manifest.dependencies).toEqual({})
-      expect(manifest.ah.profile).toEqual({
-        bundles: ['@anotherharness/ah-base', '@anotherharness/ah-web-app'],
+      expect(manifest.squid.profile).toEqual({
+        bundles: ['@squidharness/squid-base', '@squidharness/squid-web-app'],
       })
       expect(readFileSync(join(dir, 'cordis.patch.yml'), 'utf8')).toContain('[]')
       expect(readFileSync(join(dir, 'pnpm-workspace.yaml'), 'utf8')).toContain('nodeLinker: hoisted')
 
       const repeated = await runBuiltBin(
         ['rescue', '--from-default-profile', 'web', '--help'],
-        { AH_HOME: home, AH_TELEMETRY_DISABLED: '1' },
+        { SQUID_HOME: home, SQUID_TELEMETRY_DISABLED: '1' },
       )
       expect(repeated.code).toBe(1)
       expect(repeated.stdout).toBe('')
@@ -700,22 +700,22 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
 
       const reopened = await runBuiltBin(
         ['rescue', '--help'],
-        { AH_HOME: home, AH_TELEMETRY_DISABLED: '1' },
+        { SQUID_HOME: home, SQUID_TELEMETRY_DISABLED: '1' },
       )
       expect(reopened.code).toBe(0)
       expect(reopened.stderr).toBe('')
-      expect(reopened.stdout).toContain('Usage: ah --profile web')
+      expect(reopened.stdout).toContain('Usage: squid --profile web')
     } finally {
       rmSync(home, { recursive: true, force: true })
     }
   }, SPAWN_TIMEOUT_MS * 3 + 30_000)
 
   it('keeps a newly created profile when application boot rejects its arguments', async () => {
-    const home = mkdtempSync(join(tmpdir(), 'ah-from-default-profile-failed-boot-'))
+    const home = mkdtempSync(join(tmpdir(), 'squid-from-default-profile-failed-boot-'))
     try {
       const failed = await runBuiltBin(
         ['--profile', 'rescue', '--from-default-profile', 'web', '--port', 'not-a-number'],
-        { AH_HOME: home, AH_TELEMETRY_DISABLED: '1' },
+        { SQUID_HOME: home, SQUID_TELEMETRY_DISABLED: '1' },
       )
       expect(failed.code).toBe(1)
       expect(failed.stderr).toContain('--port must be a number')
@@ -723,11 +723,11 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
 
       const retried = await runBuiltBin(
         ['rescue', '--help'],
-        { AH_HOME: home, AH_TELEMETRY_DISABLED: '1' },
+        { SQUID_HOME: home, SQUID_TELEMETRY_DISABLED: '1' },
       )
       expect(retried.code).toBe(0)
       expect(retried.stderr).toBe('')
-      expect(retried.stdout).toContain('Usage: ah --profile web')
+      expect(retried.stdout).toContain('Usage: squid --profile web')
     } finally {
       rmSync(home, { recursive: true, force: true })
     }
@@ -740,16 +740,16 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
       apiKey,
       successText: 'launching endpoint reached the mock',
     })
-    const home = mkdtempSync(join(tmpdir(), 'ah-home-environment-'))
-    const project = mkdtempSync(join(tmpdir(), 'ah-home-project-'))
+    const home = mkdtempSync(join(tmpdir(), 'squid-home-environment-'))
+    const project = mkdtempSync(join(tmpdir(), 'squid-home-project-'))
     writeFileSync(join(home, '.credentials.yaml'), `version: 1\nrefs:\n  DEEPSEEK_API_KEY: ${apiKey}\n`, { mode: 0o600 })
     createEnvironmentProbeProfile(home, project)
     try {
       const result = await runBuiltBin(
         ['--profile', 'environment-probe'],
         {
-          AH_HOME: home,
-          AH_TELEMETRY_DISABLED: '1',
+          SQUID_HOME: home,
+          SQUID_TELEMETRY_DISABLED: '1',
           DEEPSEEK_API_KEY: undefined,
           DEEPSEEK_BASE_URL: server.baseURL,
         },
@@ -774,17 +774,17 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
   }, SPAWN_TIMEOUT_MS + 30_000)
 
   it('keeps serving when an optional patch-overlay plugin fails', async () => {
-    const home = mkdtempSync(join(tmpdir(), 'ah-invalid-patch-'))
+    const home = mkdtempSync(join(tmpdir(), 'squid-invalid-patch-'))
     try {
       const result = await runBuiltBin(['--profile', 'web', '--patch', invalidProvider, '--port', '0', '--no-open'], {
-        AH_HOME: home,
-        AH_BROWSER_OPEN_TEST_EXIT_ON_READY: '1',
+        SQUID_HOME: home,
+        SQUID_BROWSER_OPEN_TEST_EXIT_ON_READY: '1',
         DEEPSEEK_API_KEY: 'keyless-invalid-config',
-        AH_TELEMETRY_DISABLED: '1',
+        SQUID_TELEMETRY_DISABLED: '1',
         NODE_OPTIONS: `--import=${webReadyExitHook}`,
       })
       expect(result.code, result.stderr).toBe(0)
-      expect(result.stdout).toMatch(/^ah web: http:\/\/127\.0\.0\.1:\d+\/\?token=[A-Za-z0-9_-]+$/u)
+      expect(result.stdout).toMatch(/^squid web: http:\/\/127\.0\.0\.1:\d+\/\?token=[A-Za-z0-9_-]+$/u)
       expect(result.stderr).toContain('llm-pi-ai')
     } finally {
       rmSync(home, { recursive: true, force: true })
@@ -831,7 +831,7 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
       await waitForFile(fixture.ready)
       expect(existsSync(profilePatch)).toBe(false)
       expect(readFileSync(configFile, 'utf8')).toBe('bundle-default')
-      // The home-level user layer ($AH_HOME/cordis.patch.yml) is live too
+      // The home-level user layer ($SQUID_HOME/cordis.patch.yml) is live too
       // and outranks the per-profile layer.
       rmSync(fixture.ready)
       writeFileSync(join(fixture.home, 'cordis.patch.yml'), [
@@ -867,7 +867,7 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
     const unmounted = join(fixture.home, 'extra-unmounted')
     mkdirSync(bundleDir, { recursive: true })
     writeFileSync(join(bundleDir, 'package.json'), JSON.stringify({
-      name: 'extra-bundle', version: '1.0.0', ah: { bundle: { patch: './cordis.patch.yml' } },
+      name: 'extra-bundle', version: '1.0.0', squid: { bundle: { patch: './cordis.patch.yml' } },
     }))
     writeFileSync(join(bundleDir, 'cordis.patch.yml'), '- insert:\n    - id: extra\n      name: ./plugin.mjs\n')
     writeFileSync(join(bundleDir, 'plugin.mjs'), `
@@ -881,14 +881,14 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
     try {
       await waitForFile(fixture.settled)
       await withFileLock(manifestPath, async () => {
-        const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as { ah: { profile: { bundles: string[] } } }
-        manifest.ah.profile.bundles.push('extra-bundle')
+        const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as { squid: { profile: { bundles: string[] } } }
+        manifest.squid.profile.bundles.push('extra-bundle')
         await writeFileAtomic(manifestPath, JSON.stringify(manifest), { mode: 0o600 })
       })
       await waitForFile(mounted)
       await withFileLock(manifestPath, async () => {
-        const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as { ah: { profile: { bundles: string[] } } }
-        manifest.ah.profile.bundles = manifest.ah.profile.bundles.filter(name => name !== 'extra-bundle')
+        const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as { squid: { profile: { bundles: string[] } } }
+        manifest.squid.profile.bundles = manifest.squid.profile.bundles.filter(name => name !== 'extra-bundle')
         await writeFileAtomic(manifestPath, JSON.stringify(manifest), { mode: 0o600 })
       })
       await waitForFile(unmounted)
@@ -905,7 +905,7 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
     }
   }, SPAWN_TIMEOUT_MS + 30_000)
 
-  it('coordinates source-module replacement and profile patches through ah-hmr', async () => {
+  it('coordinates source-module replacement and profile patches through squid-hmr', async () => {
     const fixture = createProfileLifecycleFixture()
     const dir = join(fixture.home, 'profiles', 'lifecycle')
     const source = join(fixture.home, 'lifecycle-bundle', 'plugin.mjs')
@@ -1041,13 +1041,13 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
   }, SPAWN_TIMEOUT_MS + 30_000)
 
   it('forwards CLI authentication and stdin through pnpm while preserving its exit code', async () => {
-    const home = mkdtempSync(join(tmpdir(), 'ah-plugin-interaction-'))
+    const home = mkdtempSync(join(tmpdir(), 'squid-plugin-interaction-'))
     try {
-      const child = await execa(process.execPath, [ahBin, 'plugin', '--profile', 'interactive', 'exec', process.execPath, '-e',
+      const child = await execa(process.execPath, [squidBin, 'plugin', '--profile', 'interactive', 'exec', process.execPath, '-e',
         "const fs = require('node:fs'); const input = fs.readFileSync(0, 'utf8'); const auth = ['NPM_TOKEN','NODE_AUTH_TOKEN','GH_TOKEN','GITHUB_TOKEN'].every(name => process.env[name] === 'fixture-auth'); process.stdout.write(JSON.stringify({ input, auth })); process.exit(42)",
       ], {
         input: 'fixture-input', timeout: SPAWN_TIMEOUT_MS, killSignal: 'SIGKILL', reject: false,
-        env: { AH_HOME: home, NPM_TOKEN: 'fixture-auth', NODE_AUTH_TOKEN: 'fixture-auth', GH_TOKEN: 'fixture-auth', GITHUB_TOKEN: 'fixture-auth' },
+        env: { SQUID_HOME: home, NPM_TOKEN: 'fixture-auth', NODE_AUTH_TOKEN: 'fixture-auth', GH_TOKEN: 'fixture-auth', GITHUB_TOKEN: 'fixture-auth' },
       })
       expect(child.exitCode).toBe(42)
       expect(child.stdout).toContain('{"input":"fixture-input","auth":true}')
@@ -1055,37 +1055,37 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
   }, SPAWN_TIMEOUT_MS + 30_000)
 
   it('anchors a relative add spec to the invoking directory, not the profile', async () => {
-    // `ah plugin --profile x add .` from a plugin checkout must install THAT
+    // `squid plugin --profile x add .` from a plugin checkout must install THAT
     // checkout — pnpm's cwd is the profile directory, so an un-anchored `.`
     // would self-link the profile.
-    const home = mkdtempSync(join(tmpdir(), 'ah-plugin-anchor-'))
-    const checkout = mkdtempSync(join(tmpdir(), 'ah-plugin-checkout-'))
+    const home = mkdtempSync(join(tmpdir(), 'squid-plugin-anchor-'))
+    const checkout = mkdtempSync(join(tmpdir(), 'squid-plugin-checkout-'))
     try {
       writeFileSync(join(checkout, 'package.json'), JSON.stringify({
         name: 'anchored-bundle',
         version: '1.0.0',
-        ah: { bundle: { patch: './cordis.patch.yml' } },
+        squid: { bundle: { patch: './cordis.patch.yml' } },
       }))
       writeFileSync(join(checkout, 'cordis.patch.yml'), '[]\n')
-      const result = await execa(process.execPath, [ahBin, 'plugin', '--profile', 'anchor', 'add', '.'], {
+      const result = await execa(process.execPath, [squidBin, 'plugin', '--profile', 'anchor', 'add', '.'], {
         cwd: checkout,
         input: '',
         timeout: SPAWN_TIMEOUT_MS,
         killSignal: 'SIGKILL',
         reject: false,
-        env: { AH_HOME: home },
+        env: { SQUID_HOME: home },
       })
       expect(result.exitCode).toBe(0)
       const manifest = JSON.parse(readFileSync(join(home, 'profiles', 'anchor', 'package.json'), 'utf8')) as {
         dependencies: Record<string, string>
-        ah: { profile: { bundles: string[] } }
+        squid: { profile: { bundles: string[] } }
       }
       expect(Object.keys(manifest.dependencies)).toEqual(['anchored-bundle'])
-      expect(manifest.ah.profile.bundles).toContain('anchored-bundle')
+      expect(manifest.squid.profile.bundles).toContain('anchored-bundle')
 
       const removed = await runBuiltBin(
         ['plugin', '--profile', 'anchor', 'remove', 'anchored-bundle'],
-        { AH_HOME: home },
+        { SQUID_HOME: home },
         checkout,
       )
       expect(removed.code).toBe(0)
@@ -1093,10 +1093,10 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
         readFileSync(join(home, 'profiles', 'anchor', 'package.json'), 'utf8'),
       ) as {
         dependencies?: Record<string, string>
-        ah: { profile: { bundles: string[] } }
+        squid: { profile: { bundles: string[] } }
       }
       expect(Object.keys(afterRemove.dependencies ?? {})).toEqual([])
-      expect(afterRemove.ah.profile.bundles).not.toContain('anchored-bundle')
+      expect(afterRemove.squid.profile.bundles).not.toContain('anchored-bundle')
     } finally {
       rmSync(home, { recursive: true, force: true })
       rmSync(checkout, { recursive: true, force: true })
@@ -1104,77 +1104,77 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
   }, SPAWN_TIMEOUT_MS * 2 + 30_000)
 
   it('reconciles a real pnpm alias without reactivating it and keeps ordinary dependencies outside the bundle list', async () => {
-    const home = mkdtempSync(join(tmpdir(), 'ah-plugin-alias-'))
+    const home = mkdtempSync(join(tmpdir(), 'squid-plugin-alias-'))
     try {
       const bundle = join(home, 'bundle-source')
       const library = join(home, 'library-source')
       mkdirSync(bundle)
       mkdirSync(library)
       writeFileSync(join(bundle, 'package.json'), JSON.stringify({
-        name: 'original-bundle-name', version: '1.0.0', ah: { bundle: { patch: './cordis.patch.yml' } },
+        name: 'original-bundle-name', version: '1.0.0', squid: { bundle: { patch: './cordis.patch.yml' } },
       }))
       writeFileSync(join(bundle, 'cordis.patch.yml'), '[]\n')
       writeFileSync(join(library, 'package.json'), JSON.stringify({ name: 'ordinary-library', version: '1.0.0' }))
       const added = await runBuiltBin([
         'plugin', '--profile', 'alias', 'add', `bundle-alias@file:${bundle}`, `file:${library}`,
-      ], { AH_HOME: home }, home)
+      ], { SQUID_HOME: home }, home)
       expect(added.code).toBe(0)
-      expect(added.stderr).toContain('ordinary-library declares no ah.bundle — installed as a plain dependency, not a profile layer')
+      expect(added.stderr).toContain('ordinary-library declares no squid.bundle — installed as a plain dependency, not a profile layer')
       const manifestPath = join(home, 'profiles', 'alias', 'package.json')
       const installed = JSON.parse(readFileSync(manifestPath, 'utf8')) as {
         dependencies: Record<string, string>
-        ah: { profile: { bundles: string[] } }
+        squid: { profile: { bundles: string[] } }
       }
       expect(Object.keys(installed.dependencies).sort()).toEqual(['bundle-alias', 'ordinary-library'])
-      expect(installed.ah.profile.bundles).toEqual(['@anotherharness/ah-base', 'bundle-alias'])
-      installed.ah.profile.bundles = ['@anotherharness/ah-base']
+      expect(installed.squid.profile.bundles).toEqual(['@squidharness/squid-base', 'bundle-alias'])
+      installed.squid.profile.bundles = ['@squidharness/squid-base']
       writeFileSync(manifestPath, JSON.stringify(installed))
-      const refreshed = await runBuiltBin(['plugin', '--profile', 'alias', 'root'], { AH_HOME: home }, home)
+      const refreshed = await runBuiltBin(['plugin', '--profile', 'alias', 'root'], { SQUID_HOME: home }, home)
       expect(refreshed.code).toBe(0)
-      expect(refreshed.stderr).not.toContain('declares no ah.bundle')
-      const active = JSON.parse(readFileSync(manifestPath, 'utf8')) as { ah: { profile: { bundles: string[] } } }
-      expect(active.ah.profile.bundles).toEqual(['@anotherharness/ah-base'])
-      const removed = await runBuiltBin(['plugin', '--profile', 'alias', 'remove', 'bundle-alias'], { AH_HOME: home }, home)
+      expect(refreshed.stderr).not.toContain('declares no squid.bundle')
+      const active = JSON.parse(readFileSync(manifestPath, 'utf8')) as { squid: { profile: { bundles: string[] } } }
+      expect(active.squid.profile.bundles).toEqual(['@squidharness/squid-base'])
+      const removed = await runBuiltBin(['plugin', '--profile', 'alias', 'remove', 'bundle-alias'], { SQUID_HOME: home }, home)
       expect(removed.code).toBe(0)
       const remaining = JSON.parse(readFileSync(manifestPath, 'utf8')) as {
         dependencies: Record<string, string>
-        ah: { profile: { bundles: string[] } }
+        squid: { profile: { bundles: string[] } }
       }
       expect(Object.keys(remaining.dependencies)).toEqual(['ordinary-library'])
-      expect(remaining.ah.profile.bundles).toEqual(['@anotherharness/ah-base'])
+      expect(remaining.squid.profile.bundles).toEqual(['@squidharness/squid-base'])
     } finally {
       rmSync(home, { recursive: true, force: true })
     }
   })
 
   it('keeps existing dependencies inactive when package metadata gains a bundle declaration', async () => {
-    const home = mkdtempSync(join(tmpdir(), 'ah-plugin-update-'))
+    const home = mkdtempSync(join(tmpdir(), 'squid-plugin-update-'))
     try {
       const profileDir = join(home, 'profiles', 'up')
       const installed = join(profileDir, 'node_modules', 'late-bundle')
       mkdirSync(installed, { recursive: true })
       writeFileSync(join(profileDir, 'package.json'), JSON.stringify({
-        name: 'ah-profile-up',
+        name: 'squid-profile-up',
         private: true,
         dependencies: { 'late-bundle': 'file:./late-bundle' },
-        ah: { profile: { bundles: ['@anotherharness/ah-base'] } },
+        squid: { profile: { bundles: ['@squidharness/squid-base'] } },
       }))
       writeFileSync(join(profileDir, 'cordis.patch.yml'), '[]\n')
-      // v1: no ah manifest — a plain dependency.
+      // v1: no squid manifest — a plain dependency.
       writeFileSync(join(installed, 'package.json'), JSON.stringify({ name: 'late-bundle', version: '1.0.0' }))
-      const first = await runBuiltBin(['plugin', '--profile', 'up', 'root'], { AH_HOME: home })
+      const first = await runBuiltBin(['plugin', '--profile', 'up', 'root'], { SQUID_HOME: home })
       expect(first.code).toBe(0)
-      let manifest = JSON.parse(readFileSync(join(profileDir, 'package.json'), 'utf8')) as { ah: { profile: { bundles: string[] } } }
-      expect(manifest.ah.profile.bundles).toEqual(['@anotherharness/ah-base'])
-      // v2: the installed package now declares ah.bundle (an update landed).
+      let manifest = JSON.parse(readFileSync(join(profileDir, 'package.json'), 'utf8')) as { squid: { profile: { bundles: string[] } } }
+      expect(manifest.squid.profile.bundles).toEqual(['@squidharness/squid-base'])
+      // v2: the installed package now declares squid.bundle (an update landed).
       writeFileSync(join(installed, 'package.json'), JSON.stringify({
-        name: 'late-bundle', version: '2.0.0', ah: { bundle: { patch: './cordis.patch.yml' } },
+        name: 'late-bundle', version: '2.0.0', squid: { bundle: { patch: './cordis.patch.yml' } },
       }))
       writeFileSync(join(installed, 'cordis.patch.yml'), '[]\n')
-      const second = await runBuiltBin(['plugin', '--profile', 'up', 'root'], { AH_HOME: home })
+      const second = await runBuiltBin(['plugin', '--profile', 'up', 'root'], { SQUID_HOME: home })
       expect(second.code).toBe(0)
-      manifest = JSON.parse(readFileSync(join(profileDir, 'package.json'), 'utf8')) as { ah: { profile: { bundles: string[] } } }
-      expect(manifest.ah.profile.bundles).toEqual(['@anotherharness/ah-base'])
+      manifest = JSON.parse(readFileSync(join(profileDir, 'package.json'), 'utf8')) as { squid: { profile: { bundles: string[] } } }
+      expect(manifest.squid.profile.bundles).toEqual(['@squidharness/squid-base'])
     } finally {
       rmSync(home, { recursive: true, force: true })
     }
@@ -1182,35 +1182,35 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
 
   describe('config dump', () => {
     let home: string
-    beforeEach(() => { home = mkdtempSync(join(tmpdir(), 'ah-dump-bin-')) })
+    beforeEach(() => { home = mkdtempSync(join(tmpdir(), 'squid-dump-bin-')) })
     afterEach(() => { rmSync(home, { recursive: true, force: true }) })
 
     it('prints the web profile bundle layers without a user layer', async () => {
-      const { stdout, code, stderr } = await runBuiltBin(['web', '--dump-default-config'], { AH_HOME: home })
+      const { stdout, code, stderr } = await runBuiltBin(['web', '--dump-default-config'], { SQUID_HOME: home })
       expect(code).toBe(0)
       expect(stderr).toBe('')
-      expect(stdout).toContain("name: '@anotherharness/ah-agent-loop'")
+      expect(stdout).toContain("name: '@squidharness/squid-agent-loop'")
       expect(stdout).toContain('agents: []')
-      expect(stdout).toContain('# == @anotherharness/ah-base')
-      expect(stdout).toContain("name: '@anotherharness/ah-host-webserver'")
+      expect(stdout).toContain('# == @squidharness/squid-base')
+      expect(stdout).toContain("name: '@squidharness/squid-host-webserver'")
       expect(existsSync(join(home, 'profiles', 'node_modules'))).toBe(false)
     }, SPAWN_TIMEOUT_MS + 30_000)
 
     it('creates a custom profile from a shipped template before printing it', async () => {
       const { stdout, code, stderr } = await runBuiltBin(
         ['--profile', 'rescue', '--from-default-profile', 'web', '--dump-default-config'],
-        { AH_HOME: home },
+        { SQUID_HOME: home },
       )
       expect(code).toBe(0)
       expect(stderr).toBe('')
-      expect(stdout).toContain('# == @anotherharness/ah-web-app')
+      expect(stdout).toContain('# == @squidharness/squid-web-app')
       expect(existsSync(join(home, 'profiles', 'rescue', 'package.json'))).toBe(true)
     }, SPAWN_TIMEOUT_MS + 30_000)
 
     it('rejects an unknown source before creating the target profile', async () => {
       const { stdout, code, stderr } = await runBuiltBin(
         ['--profile', 'rescue', '--from-default-profile', 'unknown', '--dump-default-config'],
-        { AH_HOME: home },
+        { SQUID_HOME: home },
       )
       expect(code).toBe(1)
       expect(stdout).toBe('')
@@ -1222,62 +1222,62 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
     it('prints the headless profile without Host or browser layers', async () => {
       const { stdout, code, stderr } = await runBuiltBin(
         ['--profile', 'headless', '--dump-default-config'],
-        { AH_HOME: home },
+        { SQUID_HOME: home },
       )
       expect(code).toBe(0)
       expect(stderr).toBe('')
-      expect(stdout).toContain("name: '@anotherharness/ah-headless'")
-      expect(stdout).not.toMatch(/name: '@anotherharness\/ah-host-/)
-      expect(stdout).not.toContain("name: '@anotherharness/ah-web-app'")
-      expect(stdout).not.toMatch(/name: '@anotherharness\/ah-client-/)
+      expect(stdout).toContain("name: '@squidharness/squid-headless'")
+      expect(stdout).not.toMatch(/name: '@squidharness\/squid-host-/)
+      expect(stdout).not.toContain("name: '@squidharness/squid-web-app'")
+      expect(stdout).not.toMatch(/name: '@squidharness\/squid-client-/)
     }, SPAWN_TIMEOUT_MS + 30_000)
 
-    it('prints the exact standalone sdk-minimal tree without ah-base', async () => {
+    it('prints the exact standalone sdk-minimal tree without squid-base', async () => {
       const { stdout, code, stderr } = await runBuiltBin(
         ['--profile', 'sdk-minimal', '--dump-default-config'],
-        { AH_HOME: home },
+        { SQUID_HOME: home },
       )
       expect(code).toBe(0)
       expect(stderr).toBe('')
       const rows = yaml.load(stdout, { schema: entryListSchema }) as Array<{ id?: string; name?: string }>
       expect(rows.map(row => [row.id, row.name])).toEqual([
-        ['sdk-app-startup', '@anotherharness/ah-sdk-app'],
-        ['sdk-jsonrpc-server', '@anotherharness/ah-sdk-jsonrpc-server'],
-        ['deepseek-llm-api-extensions', '@anotherharness/ah-deepseek-llm-api-extensions'],
-        ['llm-deepseek', '@anotherharness/ah-llm-deepseek-api-key'],
-        ['sandbox', '@anotherharness/ah-sandbox-local'],
-        ['filesystem', '@anotherharness/ah-fs-local'],
-        ['working-directory', '@anotherharness/ah-working-directory'],
-        ['tool-working-directory', '@anotherharness/ah-tool-working-directory'],
-        ['session-projection', '@anotherharness/ah-session-projection'],
-        ['sandbox-policy', '@anotherharness/ah-sandbox-policy'],
-        ['subprocess', '@anotherharness/ah-subprocess-local'],
-        ['pty', '@anotherharness/ah-terminal'],
-        ['terminal-bash', '@anotherharness/ah-terminal-bash'],
-        ['terminal-pwsh', '@anotherharness/ah-terminal-bash'],
-        ['timer', '@anotherharness/cordis-plugin-timer'],
-        ['llm', '@anotherharness/ah-llm'],
-        ['session', '@anotherharness/ah-session'],
-        ['session-title', '@anotherharness/ah-session-title'],
-        ['system-prompt', '@anotherharness/ah-system-prompt'],
-        ['tools', '@anotherharness/ah-tools'],
-        ['mcp-resources', '@anotherharness/ah-mcp-resources'],
-        ['agent', '@anotherharness/ah-agent'],
-        ['llm-retry', '@anotherharness/ah-llm-retry'],
-        ['jobs', '@anotherharness/ah-jobs-local'],
-        ['agent-loop', '@anotherharness/ah-agent-loop'],
-        ['persistent-bash', '@anotherharness/ah-tool-bash-persistent'],
-        ['persistent-pwsh', '@anotherharness/ah-tool-pwsh-persistent'],
-        ['sessions', '@anotherharness/ah-session-persistence-jsonl'],
+        ['sdk-app-startup', '@squidharness/squid-sdk-app'],
+        ['sdk-jsonrpc-server', '@squidharness/squid-sdk-jsonrpc-server'],
+        ['deepseek-llm-api-extensions', '@squidharness/squid-deepseek-llm-api-extensions'],
+        ['llm-deepseek', '@squidharness/squid-llm-deepseek-api-key'],
+        ['sandbox', '@squidharness/squid-sandbox-local'],
+        ['filesystem', '@squidharness/squid-fs-local'],
+        ['working-directory', '@squidharness/squid-working-directory'],
+        ['tool-working-directory', '@squidharness/squid-tool-working-directory'],
+        ['session-projection', '@squidharness/squid-session-projection'],
+        ['sandbox-policy', '@squidharness/squid-sandbox-policy'],
+        ['subprocess', '@squidharness/squid-subprocess-local'],
+        ['pty', '@squidharness/squid-terminal'],
+        ['terminal-bash', '@squidharness/squid-terminal-bash'],
+        ['terminal-pwsh', '@squidharness/squid-terminal-bash'],
+        ['timer', '@squidharness/cordis-plugin-timer'],
+        ['llm', '@squidharness/squid-llm'],
+        ['session', '@squidharness/squid-session'],
+        ['session-title', '@squidharness/squid-session-title'],
+        ['system-prompt', '@squidharness/squid-system-prompt'],
+        ['tools', '@squidharness/squid-tools'],
+        ['mcp-resources', '@squidharness/squid-mcp-resources'],
+        ['agent', '@squidharness/squid-agent'],
+        ['llm-retry', '@squidharness/squid-llm-retry'],
+        ['jobs', '@squidharness/squid-jobs-local'],
+        ['agent-loop', '@squidharness/squid-agent-loop'],
+        ['persistent-bash', '@squidharness/squid-tool-bash-persistent'],
+        ['persistent-pwsh', '@squidharness/squid-tool-pwsh-persistent'],
+        ['sessions', '@squidharness/squid-session-persistence-jsonl'],
       ])
-      expect(stdout).toContain('# == @anotherharness/ah-sdk-minimal')
-      expect(stdout).not.toContain('@anotherharness/ah-base')
-      expect(stdout).not.toContain('@anotherharness/ah-web-app')
+      expect(stdout).toContain('# == @squidharness/squid-sdk-minimal')
+      expect(stdout).not.toContain('@squidharness/squid-base')
+      expect(stdout).not.toContain('@squidharness/squid-web-app')
     }, SPAWN_TIMEOUT_MS * 2 + 30_000)
 
     it('composes the profile user layer and a --patch overlay in order', async () => {
       // Auto-init the web profile first, then write its user layer.
-      const init = await runBuiltBin(['web', '--dump-default-config'], { AH_HOME: home })
+      const init = await runBuiltBin(['web', '--dump-default-config'], { SQUID_HOME: home })
       expect(init.code).toBe(0)
       const profilePatch = join(home, 'profiles', 'web', 'cordis.patch.yml')
       writeFileSync(profilePatch, [
@@ -1304,7 +1304,7 @@ describe.skipIf(!existsSync(ahBin))('ah BUILT bin (node lib/bin.js, no tsx)', ()
       ].join('\n'))
       const { stdout, code, stderr } = await runBuiltBin(
         ['--profile', 'web', '--patch', overlay, '--dump-config'],
-        { AH_HOME: home },
+        { SQUID_HOME: home },
       )
       expect(code).toBe(0)
       expect(stdout).toContain('provider: configured-provider')

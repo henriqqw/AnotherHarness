@@ -1,8 +1,8 @@
 /** Pure terminal-card derivation from raw Tool call and result fields. @module */
-import type { TerminalBlockLabels, TerminalBlockProps } from '@anotherharness/ah-client-ui-primitives'
-import type { TranslateNS } from '@anotherharness/ah-client-ui-slots'
-import { isAbsoluteWorkspacePath, resolveWorkspacePath } from '@anotherharness/ah-util-workspace-path'
-import { hasSpillNotice } from '@anotherharness/ah-spill-policy/notice'
+import type { TerminalBlockLabels, TerminalBlockProps } from '@squidharness/squid-client-ui-primitives'
+import type { TranslateNS } from '@squidharness/squid-client-ui-slots'
+import { isAbsoluteWorkspacePath, resolveWorkspacePath } from '@squidharness/squid-util-workspace-path'
+import { hasSpillNotice } from '@squidharness/squid-spill-policy/notice'
 import type { ToolCallBlock } from './tool-call-model.ts'
 import { parsedToolCall, singleResultText } from './raw-tool-call.ts'
 import { recordedAbsolutePath } from './recorded-path.ts'
@@ -195,7 +195,7 @@ function shellCall(name: string, args: Record<string, unknown>): ShellCall | nul
   // sandbox mode, which only the Host knows, and a rejected call settles as an
   // error result on the generic body.
   if (description === undefined) {
-    // Standard ah-tool-bash and ah-tool-pwsh schemas require `description`;
+    // Standard squid-tool-bash and squid-tool-pwsh schemas require `description`;
     // persistent shell providers omit it. Their parameter roots stay open, so
     // unrelated fields do not change their running-card behavior.
     return { kind: 'shell', command, description: undefined, workdir: undefined, persistent: true, background: false }
@@ -272,7 +272,7 @@ function terminalSendCall(name: string, args: Record<string, unknown>): Terminal
 }
 
 /**
- * Parse the marker literals owned by `@anotherharness/ah-shell/render` without
+ * Parse the marker literals owned by `@squidharness/squid-shell/render` without
  * importing that Host-only package into the Client dependency graph.
  * @param text - rendered shell result text.
  * @returns output with a trailing exit-code or signal marker extracted.

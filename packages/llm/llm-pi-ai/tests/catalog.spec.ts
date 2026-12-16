@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import LlmRuntime, { createUserMessage, ReasoningEffortId } from '@anotherharness/ah-llm'
-import type { StreamChunk } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import LlmRuntime, { createUserMessage, ReasoningEffortId } from '@squidharness/squid-llm'
+import type { StreamChunk } from '@squidharness/squid-llm'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
 const configurations = new WeakMap<Context, Awaited<ReturnType<typeof liveConfig>>>()
-import * as LlmPiAi from '@anotherharness/ah-llm-pi-ai'
-import { PiAiAdapter } from '@anotherharness/ah-llm-pi-ai'
-import type { ContextFormed } from '@anotherharness/ah-llm'
+import * as LlmPiAi from '@squidharness/squid-llm-pi-ai'
+import { PiAiAdapter } from '@squidharness/squid-llm-pi-ai'
+import type { ContextFormed } from '@squidharness/squid-llm'
 import { getAllBuiltinModels, getBuiltinModels, getBuiltinProviders } from '@earendil-works/pi-ai/providers/all'
 import { AssistantMessageEventStream } from '@earendil-works/pi-ai/utils/event-stream'
 import { normalizeContext } from '@earendil-works/pi-ai/utils/transcript'
@@ -19,7 +19,7 @@ import { assemble } from './assemble.ts'
 import { memoryAuth } from './auth-double.ts'
 import { closeMockServers, mockServer, textEvents } from './mock-server.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

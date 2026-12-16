@@ -1,13 +1,13 @@
-import { Context } from '@anotherharness/cordis'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import SessionStore, { SessionLogOffset, SessionSeq, SESSION_FORMAT_VERSION, SessionId } from '@anotherharness/ah-session'
-import type { SessionEvent, SessionHeader, SessionId as SessionIdType } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import { createUserMessage } from '@squidharness/squid-llm'
+import SessionStore, { SessionLogOffset, SessionSeq, SESSION_FORMAT_VERSION, SessionId } from '@squidharness/squid-session'
+import type { SessionEvent, SessionHeader, SessionId as SessionIdType } from '@squidharness/squid-session'
 import SessionPersistence, {
   SessionPersistenceCorruptionError,
   SessionPersistenceNotFoundError,
   SessionPersistenceRevision,
   SessionReadOnlyError,
-} from '@anotherharness/ah-session-persistence'
+} from '@squidharness/squid-session-persistence'
 import type {
   SessionAccess,
   SessionHandle,
@@ -15,8 +15,8 @@ import type {
   SessionHandleReadResult,
   SessionPersistenceSnapshot,
   SessionPersistenceStatOptions,
-} from '@anotherharness/ah-session-persistence'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+} from '@squidharness/squid-session-persistence'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 import { describe, expect, it, vi } from 'vitest'
 import { SessionObservationReader } from '../src/observation.ts'
 

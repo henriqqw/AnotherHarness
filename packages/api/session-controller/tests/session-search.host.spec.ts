@@ -5,18 +5,18 @@
  */
 
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry from '@anotherharness/ah-agent'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import SessionStore, { SESSION_FORMAT_VERSION, SessionSeq } from '@anotherharness/ah-session'
-import type { SessionHeader, SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry from '@squidharness/squid-agent'
+import { createUserMessage } from '@squidharness/squid-llm'
+import SessionStore, { SESSION_FORMAT_VERSION, SessionSeq } from '@squidharness/squid-session'
+import type { SessionHeader, SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 import {
   SessionQueryEngine,
   SessionQueryError,
   type SessionSearchHit,
   type SessionSearchRequest,
-} from '@anotherharness/ah-session-query'
+} from '@squidharness/squid-session-query'
 import { createSessionTestRemote, testSessionPersistence } from './test-remote.ts'
 import { ApiSessionList } from '../src/list.ts'
 

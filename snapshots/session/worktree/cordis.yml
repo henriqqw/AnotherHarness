@@ -1,5 +1,5 @@
 - insert:
     - id: worktree
-      name: '@anotherharness/ah-experimental-worktree'
+      name: '@squidharness/squid-experimental-worktree'
     - id: tool-worktree
-      name: '@anotherharness/ah-experimental-tool-worktree'
+      name: '@squidharness/squid-experimental-tool-worktree'

@@ -4,26 +4,26 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { performance } from 'node:perf_hooks'
 import { scheduler } from 'node:timers/promises'
-import { Context } from '@anotherharness/cordis'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import { agentPresetProjectionDefinition } from '@anotherharness/ah-agent-preset-registry'
-import SessionController from '@anotherharness/ah-api-session-controller'
-import { currentSessionMessageProjections } from '@anotherharness/ah-session-format-catalog/message-projections'
-import { Session, SessionLogOffset } from '@anotherharness/ah-session'
-import type { SessionId } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import SessionProjectionCache, { checkpointRecord, projectionCacheDomainSpec } from '@anotherharness/ah-session-projection-cache'
-import type { CheckpointRecord } from '@anotherharness/ah-session-projection-cache'
-import SqliteSessionQueryEngine from '@anotherharness/ah-session-query-sqlite'
-import * as SessionStatsPlugin from '@anotherharness/ah-session-stats'
-import SessionTitleService from '@anotherharness/ah-session-title'
-import * as SessionTurnOutlinePlugin from '@anotherharness/ah-session-turn-outline'
-import Storage from '@anotherharness/ah-storage'
-import * as StorageDomain from '@anotherharness/ah-storage-domain'
-import type { KvTable } from '@anotherharness/ah-storage-domain'
-import * as StorageJson from '@anotherharness/ah-storage-json'
-import TokenMeter from '@anotherharness/ah-token-meter'
+import { Context } from '@squidharness/cordis'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import { agentPresetProjectionDefinition } from '@squidharness/squid-agent-preset-registry'
+import SessionController from '@squidharness/squid-api-session-controller'
+import { currentSessionMessageProjections } from '@squidharness/squid-session-format-catalog/message-projections'
+import { Session, SessionLogOffset } from '@squidharness/squid-session'
+import type { SessionId } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import SessionProjectionCache, { checkpointRecord, projectionCacheDomainSpec } from '@squidharness/squid-session-projection-cache'
+import type { CheckpointRecord } from '@squidharness/squid-session-projection-cache'
+import SqliteSessionQueryEngine from '@squidharness/squid-session-query-sqlite'
+import * as SessionStatsPlugin from '@squidharness/squid-session-stats'
+import SessionTitleService from '@squidharness/squid-session-title'
+import * as SessionTurnOutlinePlugin from '@squidharness/squid-session-turn-outline'
+import Storage from '@squidharness/squid-storage'
+import * as StorageDomain from '@squidharness/squid-storage-domain'
+import type { KvTable } from '@squidharness/squid-storage-domain'
+import * as StorageJson from '@squidharness/squid-storage-json'
+import TokenMeter from '@squidharness/squid-token-meter'
 import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
 import { serializeRecord } from '../../packages/storage/storage-json/src/format.ts'
 import { ANCHOR_COUNT } from './corpus-shape.ts'
@@ -353,10 +353,10 @@ async function measureFork(root: string, ranks: readonly number[]): Promise<Fork
 }
 
 assertBuiltBenchmarkRuntime(import.meta.url, Object.fromEntries([
-  '@anotherharness/ah-api-session-controller',
-  '@anotherharness/ah-session-persistence-jsonl',
-  '@anotherharness/ah-session-query-sqlite',
-  '@anotherharness/ah-session-projection-cache',
+  '@squidharness/squid-api-session-controller',
+  '@squidharness/squid-session-persistence-jsonl',
+  '@squidharness/squid-session-query-sqlite',
+  '@squidharness/squid-session-projection-cache',
 ].map(name => [name, import.meta.resolve(name)])))
 
 const USAGE = 'usage: session-corpus.worker.js <root> <anchors anchors...|seed name count|list count|search|fork ranks...>'

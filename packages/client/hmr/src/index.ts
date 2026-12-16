@@ -9,11 +9,11 @@
  */
 import { statSync } from 'node:fs'
 import type { ServerResponse } from 'node:http'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
 // Type imports carry the clientModules/webServer Context merges.
-import type { ClientArtifactBaseline } from '@anotherharness/ah-client-modules'
-import type {} from '@anotherharness/ah-host-webserver'
+import type { ClientArtifactBaseline } from '@squidharness/squid-client-modules'
+import type {} from '@squidharness/squid-host-webserver'
 import type { PluginsEventFrame } from './events.ts'
 import { EVENTS_ENDPOINT } from './events.ts'
 

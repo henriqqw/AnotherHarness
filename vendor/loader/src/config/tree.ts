@@ -1,5 +1,5 @@
-import { composeError, Context } from '@anotherharness/cordis'
-import { isNonNullable, type Dict } from '@anotherharness/cosmokit'
+import { composeError, Context } from '@squidharness/cordis'
+import { isNonNullable, type Dict } from '@squidharness/cosmokit'
 import { Entry, type EntryOptions } from './entry.ts'
 import { EntryGroup } from './group.ts'
 

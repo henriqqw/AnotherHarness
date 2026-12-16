@@ -2,16 +2,16 @@
  * Provider-routed model-request retry policy on the agent loop's request
  * recovery extension point. Each scheduled retry is durable before its cancellable wait.
  *
- * @module @anotherharness/ah-llm-retry
+ * @module @squidharness/squid-llm-retry
  */
 
 import { randomUUID } from 'node:crypto'
-import type { Context, Events } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
+import type { Context, Events } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
 import { z as zod } from 'zod'
-import type { Agent, RequestErrorAction } from '@anotherharness/ah-agent'
-import type { LlmFailure, ResolvedRetryPolicy } from '@anotherharness/ah-llm'
-import type {} from '@anotherharness/ah-session-projection'
+import type { Agent, RequestErrorAction } from '@squidharness/squid-agent'
+import type { LlmFailure, ResolvedRetryPolicy } from '@squidharness/squid-llm'
+import type {} from '@squidharness/squid-session-projection'
 import { RetryId } from './brand.ts'
 import type { LlmRetryEventData } from './types.ts'
 
@@ -113,7 +113,7 @@ const llmRetryStateSchema: zod.ZodType<LlmRetryState> = zod.record(zod.string(),
   retry: zod.number().int().nonnegative(),
   retryId: zod.string(),
 })) as unknown as zod.ZodType<LlmRetryState>
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     /** Retry state for the current step by provider and policy. */
     llmRetry: LlmRetryState

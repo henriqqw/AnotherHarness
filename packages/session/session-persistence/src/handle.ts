@@ -1,10 +1,10 @@
 /**
  * The per-session storage handle: one open channel onto a stored session's
  * append-only event log, returned by `SessionPersistence.create`/`open`.
- * @module @anotherharness/ah-session-persistence/handle
+ * @module @squidharness/squid-session-persistence/handle
  */
 
-import type { SessionEvent, SessionHeader, SessionId, SessionLogOffset, SessionSeedEventState } from '@anotherharness/ah-session'
+import type { SessionEvent, SessionHeader, SessionId, SessionLogOffset, SessionSeedEventState } from '@squidharness/squid-session'
 
 /**
  * Log access granted by an open. `write` is read-write: the session's single

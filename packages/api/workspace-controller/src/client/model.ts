@@ -1,9 +1,9 @@
 /** Client-side Workspace state model shared by Remote transport and UI projection. */
 
-import { notifySubscribers } from '@anotherharness/ah-client-store'
-import type {} from '@anotherharness/ah-api-workspace-controller/remote'
-import { isRemoteFailure } from '@anotherharness/ah-api-gateway/client'
-import type { RemoteFailure, RemoteResult, TypertClientRemote } from '@anotherharness/ah-typert-protocol'
+import { notifySubscribers } from '@squidharness/squid-client-store'
+import type {} from '@squidharness/squid-api-workspace-controller/remote'
+import { isRemoteFailure } from '@squidharness/squid-api-gateway/client'
+import type { RemoteFailure, RemoteResult, TypertClientRemote } from '@squidharness/squid-typert-protocol'
 import type {
   WorkspaceArchiveSessionRequest,
   WorkspaceArchiveValue,

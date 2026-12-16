@@ -1,9 +1,9 @@
 /** One PTY, a bounded terminal emulator and its detachable browser followers. */
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
 import type { Terminal as HeadlessTerminal } from '@xterm/headless'
 import type { SerializeAddon as Serializer } from '@xterm/addon-serialize'
-import type { SubprocessTerminalHandle } from '@anotherharness/ah-subprocess'
-import { createLazyRequire } from '@anotherharness/ah-lazy-require'
+import type { SubprocessTerminalHandle } from '@squidharness/squid-subprocess'
+import { createLazyRequire } from '@squidharness/squid-lazy-require'
 import { TerminalFollower } from './stream.ts'
 import { TerminalRetention, type TerminalRetentionPolicy } from './retention.ts'
 import type { TerminalAttachmentId, TerminalFrame, TerminalRetentionFrame, WebTerminalInfo } from './types.ts'

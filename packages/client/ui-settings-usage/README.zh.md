@@ -1,9 +1,9 @@
 ---
-description: "ah Web 客户端设置中的用量页：来自 Host usage Remote 的本地 token 总量、每日热力图、连续天数和按模型的效率。"
+description: "squid Web 客户端设置中的用量页：来自 Host usage Remote 的本地 token 总量、每日热力图、连续天数和按模型的效率。"
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-settings-usage
+# @squidharness/squid-client-ui-settings-usage
 
 [English](README.md) | 中文
 

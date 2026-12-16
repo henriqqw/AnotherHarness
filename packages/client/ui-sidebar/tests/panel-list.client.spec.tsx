@@ -1,19 +1,19 @@
 // @vitest-environment jsdom
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 /** Global panel rows and DOM focus through the production slot renderer. */
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, waitFor, within } from '@testing-library/react'
-import { SlotTestRuntime } from '@anotherharness/ah-client-test-runtime'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { en as commonEn } from '@anotherharness/ah-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@anotherharness/ah-client-locale/src/locales/zh.ts'
-import { IconGlobeOutlineRegular } from '@anotherharness/ah-client-ui-primitives'
-import type { ILayout, MainPanelId } from '@anotherharness/ah-client-ui-layout/client'
-import type { PropsRenderSlots, PropsRuntime, SlotLabel } from '@anotherharness/ah-client-ui-slots'
+import { SlotTestRuntime } from '@squidharness/squid-client-test-runtime'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { en as commonEn } from '@squidharness/squid-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@squidharness/squid-client-locale/src/locales/zh.ts'
+import { IconGlobeOutlineRegular } from '@squidharness/squid-client-ui-primitives'
+import type { ILayout, MainPanelId } from '@squidharness/squid-client-ui-layout/client'
+import type { PropsRenderSlots, PropsRuntime, SlotLabel } from '@squidharness/squid-client-ui-slots'
 import { apply, inject } from '../src/client/index.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     'sidebar-panel-test': 'alpha'
   }

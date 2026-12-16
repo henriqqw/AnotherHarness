@@ -1,5 +1,5 @@
 /** Root-scoped main occupant; Session binding belongs to its Conversation child. */
-import type { PropsRenderSlots, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import type { PropsRenderSlots, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import type {} from '../contract/slots.ts'
 
 /**

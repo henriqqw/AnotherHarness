@@ -2,7 +2,7 @@
  * Pure protocol translation for the local host: what the server's capabilities allow, and how its
  * `Location`/`LocationLink`/`Hover` payloads normalize into the seam's closed result unions. No I/O
  * or process state — every function here is a pure transform, which the fake-stdio tests pin exactly.
- * @module @anotherharness/ah-lsp-stdio/translate
+ * @module @squidharness/squid-lsp-stdio/translate
  */
 
 import type {
@@ -10,9 +10,9 @@ import type {
   LspLocation,
   LspOperation,
   LspRange,
-} from '@anotherharness/ah-lsp'
-import { LspError } from '@anotherharness/ah-lsp'
-import { assertNever } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-lsp'
+import { LspError } from '@squidharness/squid-lsp'
+import { assertNever } from '@squidharness/squid-util-values'
 import type {
   WireHover,
   WireLocation,

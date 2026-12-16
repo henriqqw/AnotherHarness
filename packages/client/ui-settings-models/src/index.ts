@@ -1,7 +1,7 @@
 /** Host configuration and page bootstrap for Models credential onboarding. */
 
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-host-webserver'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-host-webserver'
 import { type Config, ONBOARDING_CONFIG_GLOBAL } from './onboarding-config.ts'
 
 export { Config } from './onboarding-config.ts'

@@ -7,10 +7,10 @@ import {
   IconTrashOutlineRegular,
   useAnchoredPosition,
   useDismissOnOutsidePointer,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
-import type { ScheduleId } from '@anotherharness/ah-schedule/client'
+} from '@squidharness/squid-client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
+import type { ScheduleId } from '@squidharness/squid-schedule/client'
 import type { CatalogInjected } from './catalog-source.ts'
 import { NS } from './locales.ts'
 import {

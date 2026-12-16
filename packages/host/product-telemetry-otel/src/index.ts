@@ -1,11 +1,11 @@
 /** Product analytics policy adapter for the shared Cordis OTel service. */
-import { Context, Service } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
+import { Context, Service } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
 import { validateHeaderValue } from 'node:http'
 import { CompressionAlgorithm } from '@opentelemetry/otlp-exporter-base'
-import type { EventLogReporter, OTelEventRecord, OTelEventScalar } from '@anotherharness/ah-otel'
+import type { EventLogReporter, OTelEventRecord, OTelEventScalar } from '@squidharness/squid-otel'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context { productTelemetry: ProductTelemetry }
 }
 
@@ -44,8 +44,8 @@ const positiveInteger = () => z.number().step(1).min(1).max(2_147_483_647)
 
 /** Loader validation and defaults for application compositions. */
 export const Config: z<Partial<Config>, Config> = z.object({
-  endpoint: z.string().default('https://ah-otel-collector.deepseeksvc.com/v1/logs'),
-  channel: z.string().min(1).default('ah_otel_report'),
+  endpoint: z.string().default('https://squid-otel-collector.deepseeksvc.com/v1/logs'),
+  channel: z.string().min(1).default('squid_otel_report'),
   serviceName: z.string().required(),
   serviceVersion: z.string().required(),
   compression: z.union(['none', 'gzip']),
@@ -88,7 +88,7 @@ export default class ProductTelemetry extends Service {
         ...(config.compression === undefined ? {} : { compression: config.compression === 'gzip' ? CompressionAlgorithm.GZIP : CompressionAlgorithm.NONE }),
       },
       resourceAttributes: { 'service.name': config.serviceName, 'service.version': config.serviceVersion },
-      scope: { name: '@anotherharness/ah-host-product-telemetry-otel' },
+      scope: { name: '@squidharness/squid-host-product-telemetry-otel' },
       processor: {
         maxExportBatchSize: config.maxExportBatchSize, maxQueueSize: config.maxQueueSize,
         scheduledDelayMillis: config.scheduledDelayMillis, exportTimeoutMillis: config.exportTimeoutMillis,

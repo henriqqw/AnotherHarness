@@ -1,19 +1,19 @@
 /** Root-fiber shutdown drains buffered session events durably (both mount orders). */
 
 import { describe, expect, it, afterEach } from 'vitest'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import LlmRuntime from '@anotherharness/ah-llm'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import AgentRegistry, { type Agent } from '@anotherharness/ah-agent'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import AgentLoop from '@anotherharness/ah-agent-loop'
+import { createUserMessage } from '@squidharness/squid-llm'
+import LlmRuntime from '@squidharness/squid-llm'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import AgentRegistry, { type Agent } from '@squidharness/squid-agent'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import AgentLoop from '@squidharness/squid-agent-loop'
 import { MockAdapter, textResponse } from './mock-adapter.ts'
 
 const dirs: string[] = []
@@ -28,7 +28,7 @@ function waitForIdle(ctx: Context, agent: Agent): Promise<void> {
 }
 
 async function mount(order: 'backend-first' | 'loop-first'): Promise<{ ctx: Context; root: string }> {
-  const root = await mkdtemp(join(tmpdir(), 'ah-shutdown-drain-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-shutdown-drain-'))
   dirs.push(root)
   const ctx = new Context()
   await ctx.plugin(LlmRuntime)

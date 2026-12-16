@@ -1,5 +1,5 @@
 /** Terminal profiles: detected shells of the execution environment plus configured entries, modeled on VS Code terminal profiles. */
-import type { SubprocessRuntime } from '@anotherharness/ah-subprocess'
+import type { SubprocessRuntime } from '@squidharness/squid-subprocess'
 import type { TerminalProfile, TerminalProfileIcon, TerminalShell } from './types.ts'
 
 /** A user-defined profile from the controller configuration. */
@@ -28,7 +28,7 @@ export const GIT_BASH_PATHS = [
 ] as const
 
 const POSIX_SHELL_KINDS = ['bash', 'zsh', 'fish', 'pwsh'] as const
-const PROBE_MARKER = '@@ah-terminal-probe@@'
+const PROBE_MARKER = '@@squid-terminal-probe@@'
 
 function executableName(path: string): string {
   return path.slice(Math.max(path.lastIndexOf('/'), path.lastIndexOf('\\')) + 1)

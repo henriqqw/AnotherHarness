@@ -2,12 +2,12 @@
 /** Guide shell discovery, direct launch and cancellation stay within the entry lifetime. */
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import type { TerminalLaunchShells } from '@anotherharness/ah-api-terminal-controller/client'
-import type { GlobalStandardProps, SessionStandardProps } from '@anotherharness/ah-client-ui-slots'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { PaneId, TabId } from '@anotherharness/ah-client-ui-dockkit'
-import type { ShortcutCommandId, ShortcutCatalogEntry } from '@anotherharness/ah-client-shortcuts/client'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import type { TerminalLaunchShells } from '@squidharness/squid-api-terminal-controller/client'
+import type { GlobalStandardProps, SessionStandardProps } from '@squidharness/squid-client-ui-slots'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { PaneId, TabId } from '@squidharness/squid-client-ui-dockkit'
+import type { ShortcutCommandId, ShortcutCatalogEntry } from '@squidharness/squid-client-shortcuts/client'
 import { TerminalGuide, type TerminalGuideProps } from '../src/client/TerminalGuide.tsx'
 import { en } from '../src/client/locales.ts'
 

@@ -1,11 +1,11 @@
 /** Host registry-response probing for the plugin installation dialog. */
 
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
-import { Remote, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
+import { Remote, TypertRemoteService } from '@squidharness/squid-typert-protocol'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     pluginRegistryProbe: PluginRegistryProbe
   }

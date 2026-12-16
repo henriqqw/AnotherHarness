@@ -23,18 +23,18 @@
 
 import { posix, win32 } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type {} from '@anotherharness/ah-fs'
-import type { LspLocation, LspQueryResult } from '@anotherharness/ah-lsp'
-import type {} from '@anotherharness/ah-workspace-changes'
-import type { FsDirEntry, FsInfo, FsPathInfo, FsTarget, FsVersion } from '@anotherharness/ah-fs'
-import type { SandboxExecutionPolicy } from '@anotherharness/ah-sandbox'
-import type {} from '@anotherharness/ah-sandbox-policy'
-import type {} from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-session-persistence'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { Remote, RemoteError, TypertRemoteService, type TypertLookup } from '@anotherharness/ah-typert-protocol'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type {} from '@squidharness/squid-fs'
+import type { LspLocation, LspQueryResult } from '@squidharness/squid-lsp'
+import type {} from '@squidharness/squid-workspace-changes'
+import type { FsDirEntry, FsInfo, FsPathInfo, FsTarget, FsVersion } from '@squidharness/squid-fs'
+import type { SandboxExecutionPolicy } from '@squidharness/squid-sandbox'
+import type {} from '@squidharness/squid-sandbox-policy'
+import type {} from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-session-persistence'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { Remote, RemoteError, TypertRemoteService, type TypertLookup } from '@squidharness/squid-typert-protocol'
 import { WorkspaceChangeFeed } from './changes.ts'
 import type {
   WorkspaceByteRange,
@@ -55,7 +55,7 @@ import type {
 
 export type * from './types.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Host owner of the `workspaceFiles` Remote namespace. */
     workspaceFiles: WorkspaceFiles
@@ -70,7 +70,7 @@ export interface WorkspaceFileScope {
   readonly workspaceRoot: string
 }
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface TypertLookupMap {
     /** Resolve a Session id to its workspace root without loading its event body or activating an Agent. */
     workspaceFileScope: TypertLookup<WorkspaceFileScope, SessionId>
@@ -229,8 +229,8 @@ export class WorkspaceFiles extends TypertRemoteService {
       scope.typert.lookups.register('workspaceFileScope', {
         parameter: 'workspaceFileScope',
         wire: 'workspaceFileScopeId',
-        hostTypeSymbol: '@anotherharness/ah-api-workspace-files#WorkspaceFileScope',
-        wireTypeSymbol: '@anotherharness/ah-session/types#SessionId',
+        hostTypeSymbol: '@squidharness/squid-api-workspace-files#WorkspaceFileScope',
+        wireTypeSymbol: '@squidharness/squid-session/types#SessionId',
         resolve: async (sessionId) => {
           const live = scope.sessions.get(sessionId)?.header
           const stored = live === undefined
@@ -756,7 +756,7 @@ export class WorkspaceFiles extends TypertRemoteService {
 
 /**
  * The backend's non-text refusal, recognized by its code alone: the error class
- * belongs to whichever `ah-fs` instance the provider loaded, so no class
+ * belongs to whichever `squid-fs` instance the provider loaded, so no class
  * identity is shared across the package boundary.
  */
 function isNotTextRefusal(error: unknown): boolean {

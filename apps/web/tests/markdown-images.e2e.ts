@@ -6,13 +6,13 @@ import { fileURLToPath } from 'node:url'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import { createMessage, createUserMessage } from '@anotherharness/ah-llm'
+import { createMessage, createUserMessage } from '@squidharness/squid-llm'
 import {
   SESSION_FORMAT_VERSION,
   Session,
   SessionId,
-} from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-session-title'
+} from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-session-title'
 import {
   assertFixtureInventory,
   captureStableAria,
@@ -294,7 +294,7 @@ describe('web e2e: Markdown image rendering', () => {
     for (const windows of [true, false]) {
       await page.evaluate((value) => {
         document.documentElement.toggleAttribute('data-windows-titlebar', value)
-        document.documentElement.style.setProperty('--ah-windows-titlebar-height', value ? '40px' : '')
+        document.documentElement.style.setProperty('--squid-windows-titlebar-height', value ? '40px' : '')
       }, windows)
       // The Windows caption stays unpainted and the close control sits below it.
       expect((await lightboxMask.boundingBox())?.y).toBe(windows ? 40 : 0)

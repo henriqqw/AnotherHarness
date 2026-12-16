@@ -1,10 +1,10 @@
 /** Shared projection of the live LLM registry into the browser model catalog. */
 
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import { credentialRef } from '@anotherharness/ah-credentials'
-import type {} from '@anotherharness/ah-settings'
-import type { LlmModelInfo } from '@anotherharness/ah-llm'
-import type { Context } from '@anotherharness/cordis'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import { credentialRef } from '@squidharness/squid-credentials'
+import type {} from '@squidharness/squid-settings'
+import type { LlmModelInfo } from '@squidharness/squid-llm'
+import type { Context } from '@squidharness/cordis'
 import type {
   ModelCatalog,
   ModelReasoning,

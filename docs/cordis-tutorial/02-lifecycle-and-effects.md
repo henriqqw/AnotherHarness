@@ -11,7 +11,7 @@ For a resource Cordis does not already manage — a timer, a connection, a watch
 Create `lifecycle.ts` in `tmp/cordis-tutorial`:
 
 ```ts
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 
 export const name = 'lifecycle-demo'
 
@@ -95,4 +95,4 @@ One ordering caveat: disposers start in reverse registration order, but multiple
 
 Next: [Services](03-services.md) — how plugins share capabilities.
 
-[![](https://img.shields.io/badge/powered_by-ah-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/henriqqw/AnotherHarness)
+[![](https://img.shields.io/badge/powered_by-squid-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/henriqqw/AnotherHarness)

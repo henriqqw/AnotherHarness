@@ -1,8 +1,8 @@
 - insert:
     - id: subagent-claude-code
-      name: '@anotherharness/ah-subagent-claude-code'
+      name: '@squidharness/squid-subagent-claude-code'
     - id: tool-subagent-claude-code
-      name: '@anotherharness/ah-tool-subagent'
+      name: '@squidharness/squid-tool-subagent'
       config:
         provider: claude-code
         toolName: subagent_claude_code

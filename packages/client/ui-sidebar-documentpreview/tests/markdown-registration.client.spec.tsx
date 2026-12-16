@@ -2,11 +2,11 @@
 /** Markdown metadata, deferred slot registration, localization, and unload through the real renderer. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, waitFor } from '@testing-library/react'
-import { apply as resourcesApply, inject as resourcesInject } from '@anotherharness/ah-client-resources/src/client/index.ts'
-import { SlotTestRuntime } from '@anotherharness/ah-client-test-runtime'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import type { UseSidebarRightTabInfo } from '@anotherharness/ah-client-ui-sidebar-right/client'
-import { SessionId } from '@anotherharness/ah-session/types'
+import { apply as resourcesApply, inject as resourcesInject } from '@squidharness/squid-client-resources/src/client/index.ts'
+import { SlotTestRuntime } from '@squidharness/squid-client-test-runtime'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import type { UseSidebarRightTabInfo } from '@squidharness/squid-client-ui-sidebar-right/client'
+import { SessionId } from '@squidharness/squid-session/types'
 import { DocumentPreviewRegistry } from '../src/client/document/registry.ts'
 import { documentTabInfoFactory } from '../src/client/document/contract.ts'
 import { apply, MARKDOWN_BODY_ID, markdownDefinition } from '../src/client/markdown/index.ts'
@@ -65,7 +65,7 @@ describe('Markdown implementation registration', () => {
     }, ({ renderSlot, SessionProvider }) => (
       <SessionProvider session={reference}>
         {renderSlot('sidebar.right.tab.document', {
-          resourceAddress: 'ah-resource://file/session/markdown-registration/notes.md',
+          resourceAddress: 'squid-resource://file/session/markdown-registration/notes.md',
           content: { kind: 'text', text: '# Notes\n\n```ts\nconst value = 1\n```\n\n![diagram](images/a.png)', pages: [], eof: true },
           wrap: false,
           scrollportRef: vi.fn(),

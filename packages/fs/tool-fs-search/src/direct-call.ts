@@ -1,8 +1,8 @@
-/** Shared top-level-call post-policy selection for search result spill. @module ah-tool-fs-search/direct-call */
+/** Shared top-level-call post-policy selection for search result spill. @module squid-tool-fs-search/direct-call */
 
-import type { Context } from '@anotherharness/cordis'
-import type { PostToolDecision, ToolDefinition, ToolExecution, ToolExecutionResult } from '@anotherharness/ah-tools'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+import type { Context } from '@squidharness/cordis'
+import type { PostToolDecision, ToolDefinition, ToolExecution, ToolExecutionResult } from '@squidharness/squid-tools'
+import type { JsonValue } from '@squidharness/squid-util-values'
 
 /**
  * Return the accepted canonical value only when this tool still owns a direct

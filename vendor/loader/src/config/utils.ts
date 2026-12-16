@@ -1,4 +1,4 @@
-import { valueMap } from '@anotherharness/cosmokit'
+import { valueMap } from '@squidharness/cosmokit'
 
 // eslint-disable-next-line no-new-func
 /** Evaluate a JavaScript expression against a loader context scope. */

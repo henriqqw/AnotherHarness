@@ -3,7 +3,7 @@ description: "Workspace entity registry (ctx.workspaceRegistry) for hosts choosi
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-workspace
+# @squidharness/squid-workspace
 
 English | [中文](README.zh.md)
 
@@ -36,14 +36,14 @@ Use it when the product shows a persistent workspace surface — a sidebar, sess
 The package needs a session store, a session persistence backend, and the storage rows that keep its records. A minimal composition:
 
 ```yaml
-- name: '@anotherharness/ah-session'
-- name: '@anotherharness/ah-session-persistence-jsonl'
-- name: '@anotherharness/ah-storage'
-- name: '@anotherharness/ah-storage-json'
-- name: '@anotherharness/ah-storage-domain'
+- name: '@squidharness/squid-session'
+- name: '@squidharness/squid-session-persistence-jsonl'
+- name: '@squidharness/squid-storage'
+- name: '@squidharness/squid-storage-json'
+- name: '@squidharness/squid-storage-domain'
   config:
     backend: json
-- name: '@anotherharness/ah-workspace'
+- name: '@squidharness/squid-workspace'
 ```
 
 With these rows mounted, creating a project shows up in the list immediately and survives a restart; the first start also groups existing sessions by the directory they ran in. If a required peer is missing, the workspace feature stays unavailable until it is mounted.

@@ -12,10 +12,10 @@ import { scrubWindowsSigningEnvironment } from './windows-sign.mjs'
  * @returns {string} Absolute local cache path; relative, network, device and alternate-stream paths are rejected.
  */
 export function resolveWindowsSignatureCacheDirectory(environment) {
-  const path = environment.AH_DESKTOP_WINDOWS_SIGNATURE_CACHE_DIR
-    ?? win32.join(homedir(), '.ah-desktop-signing', 'signature-cache', 'v1')
+  const path = environment.SQUID_DESKTOP_WINDOWS_SIGNATURE_CACHE_DIR
+    ?? win32.join(homedir(), '.squid-desktop-signing', 'signature-cache', 'v1')
   if (!/^[a-z]:[\\/]/iu.test(path) || path.slice(2).includes(':') || /[\0\r\n]/u.test(path)) {
-    throw new Error('AH_DESKTOP_WINDOWS_SIGNATURE_CACHE_DIR must be an absolute local drive directory')
+    throw new Error('SQUID_DESKTOP_WINDOWS_SIGNATURE_CACHE_DIR must be an absolute local drive directory')
   }
   return win32.resolve(path)
 }
@@ -33,6 +33,6 @@ export async function prepareWindowsSignatureCacheDirectory(path, existingSource
     ...(existingSource ? ['-ExistingSource'] : []),
   ], { env: scrubWindowsSigningEnvironment(process.env), windowsHide: true, timeout: 60_000 })
   if ((await realpath(path)).toLowerCase() !== resolve(path).toLowerCase()) {
-    throw new Error('Signature cache directory is redirected; configure AH_DESKTOP_WINDOWS_SIGNATURE_CACHE_DIR outside redirected storage')
+    throw new Error('Signature cache directory is redirected; configure SQUID_DESKTOP_WINDOWS_SIGNATURE_CACHE_DIR outside redirected storage')
   }
 }

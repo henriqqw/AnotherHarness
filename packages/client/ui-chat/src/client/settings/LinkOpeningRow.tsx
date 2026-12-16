@@ -1,6 +1,6 @@
 /** General Settings row for Chat HTTP(S) link destinations. */
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import type { LinkOpening } from '../../chat-settings.ts'
 import { PreferenceRow } from './PreferenceRow.tsx'
 

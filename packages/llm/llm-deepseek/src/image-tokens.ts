@@ -8,11 +8,11 @@
  * configuration has no alignment pad and no aspect-ratio clamp. Actual usage
  * remains authoritative.
  *
- * @module ah-llm-deepseek/image-tokens
+ * @module squid-llm-deepseek/image-tokens
  */
 
-import { longEdgeDimensions } from '@anotherharness/ah-attachment'
-import type { ProjectedDimensions } from '@anotherharness/ah-attachment'
+import { longEdgeDimensions } from '@squidharness/squid-attachment'
+import type { ProjectedDimensions } from '@squidharness/squid-attachment'
 /** Vision patch edge in pixels. */
 const PATCH_SIZE = 14
 /** Per-axis patch-to-token downsampling ratio. */

@@ -1,22 +1,22 @@
 /** Web subagent catalog, navigation, and addressed-session composer owner. */
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type { SubagentAddress } from '@anotherharness/ah-subagent/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { ComposerChainProps } from '@anotherharness/ah-client-ui-conversation/client'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type { SubagentAddress } from '@squidharness/squid-subagent/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { ComposerChainProps } from '@squidharness/squid-client-ui-conversation/client'
 import { SubagentCatalogAction, SubagentHeaderLineage, type SubagentCatalogInjected } from './SubagentHeaderLineage.tsx'
 import {
   SubagentReadOnlyComposer, type SubagentReadOnlyMatch,
 } from './SubagentReadOnlyComposer.tsx'
 import { registerSidebarChat, subagentChatAddress } from './sidebar-chat/index.tsx'
-import type {} from '@anotherharness/ah-client-locale/client'
-import type {} from '@anotherharness/ah-client-ui-chat/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-session/client'
-import type {} from '@anotherharness/ah-client-ui-sidebar-right/client'
-import type {} from '@anotherharness/ah-client-ui-workspace/client'
+import type {} from '@squidharness/squid-client-locale/client'
+import type {} from '@squidharness/squid-client-ui-chat/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-session/client'
+import type {} from '@squidharness/squid-client-ui-sidebar-right/client'
+import type {} from '@squidharness/squid-client-ui-workspace/client'
 import { en, NS, zh, type SubagentKey } from './locales.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Subagent catalog and read-only composer copy. */
     'subagent': SubagentKey

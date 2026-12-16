@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { Session, SessionId } from '@anotherharness/ah-session'
-import { appendHookInvoked, appendHookResult, summarizeStderr, type HookOutput } from '@anotherharness/ah-hook-protocol'
+import { Session, SessionId } from '@squidharness/squid-session'
+import { appendHookInvoked, appendHookResult, summarizeStderr, type HookOutput } from '@squidharness/squid-hook-protocol'
 
 /** A {@link HookOutput} with the required stream fields defaulted. */
 function output(over: Partial<HookOutput> = {}): HookOutput {

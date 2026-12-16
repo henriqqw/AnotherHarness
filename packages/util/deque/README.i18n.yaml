@@ -5,42 +5,42 @@
 /:
   en: d0d9e1665b0ea874
   zh: 6a8366be71b5d6d9
-/anotherharness-ah-deque:
-  en: af7da3d4585b7b0a
-  zh: 500aa253d522c1ee
-/anotherharness-ah-deque/summary:
-  en: 82f04384fef7a47c
-  zh: 397a368d2f577852
-/anotherharness-ah-deque/table-of-contents:
+/squidharness-squid-deque:
+  en: 83b180725c6bf249
+  zh: cc1d02dd9884ac12
+/squidharness-squid-deque/summary:
+  en: a1d86a97b083ccec
+  zh: c4ade3038e2b037b
+/squidharness-squid-deque/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-deque/use-this-package:
+/squidharness-squid-deque/use-this-package:
   en: bbff250eba0f1b89
   zh: 0a618f05cc88ee2b
-/anotherharness-ah-deque/use-this-package/when-to-use-it:
+/squidharness-squid-deque/use-this-package/when-to-use-it:
   en: e9c6c998f8d0542a
   zh: edc2133eaf273054
-/anotherharness-ah-deque/use-this-package/entry-point:
+/squidharness-squid-deque/use-this-package/entry-point:
   en: 3e3fca15c9656d45
   zh: 43e70c7381fc21f9
-/anotherharness-ah-deque/understand-the-implementation:
+/squidharness-squid-deque/understand-the-implementation:
   en: 1439df275cf4305f
   zh: 09fb7ae6048c065c
-/anotherharness-ah-deque/understand-the-implementation/source-map:
+/squidharness-squid-deque/understand-the-implementation/source-map:
   en: 6444d79a894f4251
   zh: e13d851b2f691f6c
-/anotherharness-ah-deque/further-exploration:
+/squidharness-squid-deque/further-exploration:
   en: d229a9c501a66d0f
   zh: eea52a323c51c569
-/anotherharness-ah-deque/model-experience:
+/squidharness-squid-deque/model-experience:
   en: 8347ed3429dab61e
   zh: c634a286fa463342
-/anotherharness-ah-deque/model-experience/kv-cache-effect:
+/squidharness-squid-deque/model-experience/kv-cache-effect:
   en: e7ba08477bf22c4e
   zh: f365439c69beb722
-/anotherharness-ah-deque/known-limitations-and-deferred-work:
+/squidharness-squid-deque/known-limitations-and-deferred-work:
   en: ade2165d7c740ba7
   zh: 05296ebd057e9beb
-/anotherharness-ah-deque/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-deque/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

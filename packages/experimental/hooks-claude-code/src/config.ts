@@ -3,10 +3,10 @@
  * Only command hooks run; other hook types are returned as skipped so the
  * bridge can warn. Plugin-root and project-directory substitutions are applied
  * to commands at parse time.
- * @module @anotherharness/ah-hooks-claude-code/config
+ * @module @squidharness/squid-hooks-claude-code/config
  */
 
-import { matcherDiagnostic, type MatcherGroup } from '@anotherharness/ah-hook-protocol'
+import { matcherDiagnostic, type MatcherGroup } from '@squidharness/squid-hook-protocol'
 
 const CLAUDE_EVENTS = [
   'SessionStart',

@@ -1,8 +1,8 @@
 /** Preset roster, the new-task default and the read-only composition viewer for the settings section. */
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-api-remotes/client'
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
-import type { AgentPresetRow } from '@anotherharness/ah-agent-preset-registry/types'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-api-remotes/client'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
+import type { AgentPresetRow } from '@squidharness/squid-agent-preset-registry/types'
 import { AGENT_PRESET_SETTINGS_NS, requiresCodingTools, writeDefaultPreset } from './settings-store.ts'
 
 /** The read-only composition viewer over one preset. */

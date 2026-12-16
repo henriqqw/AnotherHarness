@@ -43,7 +43,7 @@ vi.mock('node:fs/promises', async (importOriginal) => {
 
 describe('skill catalog POSIX file modes', () => {
   it('AC-5: the reviewed executable bits reach the managed copy, and a changed bit marks the skill modified', async () => {
-    const folder = scratch('ah-skill-catalog-local-')
+    const folder = scratch('squid-skill-catalog-local-')
     writeTree(folder, { 'tool/SKILL.md': skillText('tool'), 'tool/run': 'echo hi\n', 'tool/notes.md': 'Notes.\n' })
     modes.executable.add(resolve(folder, 'tool', 'run'))
     const { catalog, ctx, root } = await catalogHarness({ config: { sources: [{ id: 'mine', kind: 'local', path: folder }] } })
@@ -62,7 +62,7 @@ describe('skill catalog POSIX file modes', () => {
   })
 
   it('AC-11: a FIFO or other special file makes the bundle invalid, and preview refuses it', async () => {
-    const folder = scratch('ah-skill-catalog-local-')
+    const folder = scratch('squid-skill-catalog-local-')
     writeTree(folder, { 'piped/SKILL.md': skillText('piped'), 'piped/queue': '', 'fine/SKILL.md': skillText('fine') })
     modes.fifo.add(resolve(folder, 'piped', 'queue'))
     const { catalog } = await catalogHarness({ config: { sources: [{ id: 'mine', kind: 'local', path: folder }] } })

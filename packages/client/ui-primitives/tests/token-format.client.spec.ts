@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   compactTokenCount, formatCacheHitPercent, tokenDigitGroups, tokensPerSecondText,
-} from '@anotherharness/ah-client-ui-primitives'
+} from '@squidharness/squid-client-ui-primitives'
 
 describe('compactTokenCount', () => {
   it('keeps counts under a thousand as exact units', () => {

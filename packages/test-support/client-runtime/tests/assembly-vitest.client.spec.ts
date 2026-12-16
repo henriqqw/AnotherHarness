@@ -1,10 +1,10 @@
 /** Native fixture cleanup remains active after assertion failure and without a started client. */
 import { afterAll, describe, expect } from 'vitest'
-import { ok } from '@anotherharness/ah-remote-mock'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { ok } from '@squidharness/squid-remote-mock'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { createClientTest, webApp, type TestClient } from '../src/assembly/index.ts'
 
-const test = createClientTest({ roster: webApp.closure(['@anotherharness/ah-api-gateway']) })
+const test = createClientTest({ roster: webApp.closure(['@squidharness/squid-api-gateway']) })
 const clients: TestClient[] = []
 const expired: (() => Promise<TestClient>)[] = []
 
@@ -17,7 +17,7 @@ afterAll(async () => {
   for (const start of expired) {
     await expect(start()).rejects.toThrow('after its test fixture closed')
   }
-  expect('__AH_TRANSPORT__' in globalThis).toBe(false)
+  expect('__SQUID_TRANSPORT__' in globalThis).toBe(false)
 })
 
 describe('createClientTest', () => {
@@ -46,7 +46,7 @@ describe('createClientTest', () => {
   test('does not boot an unused start fixture', ({ mock, start }) => {
     expired.push(start)
     expect(mock.log.streams()).toEqual([])
-    expect('__AH_TRANSPORT__' in globalThis).toBe(false)
+    expect('__SQUID_TRANSPORT__' in globalThis).toBe(false)
   })
 
   test('owns a fresh mock when only the mock fixture is requested', ({ mock }) => {
@@ -56,9 +56,9 @@ describe('createClientTest', () => {
   })
 })
 
-const missingConnection = createClientTest({ roster: webApp.pick(['@anotherharness/ah-typert-registry']) })
+const missingConnection = createClientTest({ roster: webApp.pick(['@squidharness/squid-typert-registry']) })
 missingConnection('keeps a rejected startup with its caller and releases its globals', async ({ start }) => {
   expired.push(start)
   await expect(start()).rejects.toThrow('provides no `connection` service')
-  expect('__AH_TRANSPORT__' in globalThis).toBe(false)
+  expect('__SQUID_TRANSPORT__' in globalThis).toBe(false)
 })

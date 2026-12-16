@@ -1,5 +1,5 @@
 /** Desktop gestures use live focus, modal state, and verified embedding ownership. */
-import { modalSelector } from '@anotherharness/ah-client-ui-primitives'
+import { modalSelector } from '@squidharness/squid-client-ui-primitives'
 import type { DesktopKeyboardApi, ShortcutConfigSnapshot } from '../protocol.ts'
 import type { ShortcutRegistry } from './registry.ts'
 

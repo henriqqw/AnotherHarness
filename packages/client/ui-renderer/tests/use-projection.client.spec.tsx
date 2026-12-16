@@ -10,14 +10,14 @@
  */
 import { describe, expect, it } from 'vitest'
 import { act, render } from '@testing-library/react'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { useSyncExternalStore } from 'react'
-import type { SessionReference } from '@anotherharness/ah-api-session-controller/client'
-import type { SessionProviderComponent, StoredEntry } from '@anotherharness/ah-client-ui-slots'
-import type {} from '@anotherharness/ah-client-ui-session/client'
+import type { SessionReference } from '@squidharness/squid-api-session-controller/client'
+import type { SessionProviderComponent, StoredEntry } from '@squidharness/squid-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-session/client'
 import type {
   ScopedStandardSourceBinding, SlotRendererHost, SlotScopeAdapter, StandardSourceBinding,
-} from '@anotherharness/ah-client-ui-renderer/client'
+} from '@squidharness/squid-client-ui-renderer/client'
 import { createSlotRenderer } from '../src/client/scoped-slots.tsx'
 
 type SessionBinding = ScopedStandardSourceBinding

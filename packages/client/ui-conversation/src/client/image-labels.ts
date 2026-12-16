@@ -1,7 +1,7 @@
 /** Attachment error and limit copy owned by the conversation input flow. */
 
-import type { ImageAttachmentLimits } from '@anotherharness/ah-attachment'
-import type { Translate } from '@anotherharness/ah-client-ui-slots'
+import type { ImageAttachmentLimits } from '@squidharness/squid-attachment'
+import type { Translate } from '@squidharness/squid-client-ui-slots'
 import type { ConversationKey } from './locales.ts'
 
 /**

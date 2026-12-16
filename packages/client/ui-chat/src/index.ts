@@ -1,9 +1,9 @@
 /** Host registration for browser Chat preferences. */
-import type {} from '@anotherharness/ah-settings'
+import type {} from '@squidharness/squid-settings'
 
-import type { Volatile, Context } from '@anotherharness/cordis'
+import type { Volatile, Context } from '@squidharness/cordis'
 import type { ChatSettings, LinkOpening, PerformanceUsageMode } from './chat-settings.ts'
-import z from '@anotherharness/schemastery'
+import z from '@squidharness/schemastery'
 import { TRANSCRIPT_VIEW_FIELD } from './chat-settings.ts'
 
 import { ChatSettingsFields } from './chat-settings.ts'

@@ -1,6 +1,6 @@
 /** Document view state belongs to tab records, including while their bodies are hidden. */
-import type { Context } from '@anotherharness/cordis'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
+import type { Context } from '@squidharness/cordis'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
 
 /**
  * Release retained view state on tab closure or plugin disposal.

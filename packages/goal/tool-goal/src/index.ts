@@ -1,23 +1,23 @@
 /**
  * Model-facing `get_goal`, `create_goal`, and `update_goal` tools over the
  * persisted same-session goal domain.
- * @module @anotherharness/ah-tool-goal
+ * @module @squidharness/squid-tool-goal
  */
 
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { GoalId } from '@anotherharness/ah-goal'
-import type { GoalRef, GoalView } from '@anotherharness/ah-goal'
-import { boundContextSummary, createUserMessage, HarnessError } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-declare module '@anotherharness/ah-llm' {
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { GoalId } from '@squidharness/squid-goal'
+import type { GoalRef, GoalView } from '@squidharness/squid-goal'
+import { boundContextSummary, createUserMessage, HarnessError } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'tool-goal': { kind: 'tool-goal' } & ContextFormed
   }
 }
 
-import { defineTool } from '@anotherharness/ah-tools'
-import type { GenericCallView } from '@anotherharness/ah-tools'
+import { defineTool } from '@squidharness/squid-tools'
+import type { GenericCallView } from '@squidharness/squid-tools'
 import {
   completionAuthority,
   goalToolExecution,

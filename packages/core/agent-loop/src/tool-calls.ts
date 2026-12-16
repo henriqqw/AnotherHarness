@@ -8,14 +8,14 @@
  * Abort records synthetic error results for skipped calls so replay stays
  * valid. A terminal scheduler failure rejects after draining; the owning step
  * records conservative recovery results before closing.
- * @module ah-agent-loop/tool-calls
+ * @module squid-agent-loop/tool-calls
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { createToolResultMessage, type ToolCallBlock } from '@anotherharness/ah-llm'
-import type { Session, SessionSeq, UserMessage } from '@anotherharness/ah-session'
-import { TOOL_ABORTED_BEFORE_DISPATCH, TOOL_RUNTIME_SCHEDULER, type ToolExecutionInput, type ToolExecutionMode, type ToolExecutionResult, type ToolRunContext } from '@anotherharness/ah-tools'
-import { assertNever } from '@anotherharness/ah-util-values'
+import type { Context } from '@squidharness/cordis'
+import { createToolResultMessage, type ToolCallBlock } from '@squidharness/squid-llm'
+import type { Session, SessionSeq, UserMessage } from '@squidharness/squid-session'
+import { TOOL_ABORTED_BEFORE_DISPATCH, TOOL_RUNTIME_SCHEDULER, type ToolExecutionInput, type ToolExecutionMode, type ToolExecutionResult, type ToolRunContext } from '@squidharness/squid-tools'
+import { assertNever } from '@squidharness/squid-util-values'
 
 /** One tool call after argument parsing, ready to schedule. */
 interface PlannedCall {

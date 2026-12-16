@@ -1,7 +1,7 @@
 /** Late-reply conversation node: source matching and payload projection. */
 import { describe, expect, it } from 'vitest'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { SessionSeq } from '@anotherharness/ah-session'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { SessionSeq } from '@squidharness/squid-session'
 import { messageDefinition } from '../../ui-chat/src/client/conversation-nodes/message.ts'
 import { en } from '../src/client/locales.ts'
 import type { QuestionReplyData } from '../src/client/question-reply.ts'

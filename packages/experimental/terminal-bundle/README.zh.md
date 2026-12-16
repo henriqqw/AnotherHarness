@@ -3,7 +3,7 @@ description: "让 shell 进程在多次工具调用之间保持运行。"
 kind: "package-bundle"
 ---
 
-# @anotherharness/ah-experimental-terminal-bundle
+# @squidharness/squid-experimental-terminal-bundle
 
 [English](README.md) | 中文
 

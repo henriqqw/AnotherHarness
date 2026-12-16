@@ -1,17 +1,17 @@
 import { useEffect, useId, useMemo, useState, type ReactNode } from 'react'
-import type { ClientEntryState } from '@anotherharness/ah-client-modules/client'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
-import type { PluginInventorySnapshot } from '@anotherharness/ah-api-remotes/client'
-import type { LocalizedText } from '@anotherharness/ah-package-manifest'
+import type { ClientEntryState } from '@squidharness/squid-client-modules/client'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
+import type { PluginInventorySnapshot } from '@squidharness/squid-api-remotes/client'
+import type { LocalizedText } from '@squidharness/squid-package-manifest'
 import {
   IconChevronDownOutlineRegular,
   IconSearchOutlineRegular,
   Menu,
   StateDot,
   Tag,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { StateDotState, TagTone } from '@anotherharness/ah-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-primitives'
+import type { StateDotState, TagTone } from '@squidharness/squid-client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import type { PluginInventoryLocaleKey } from './locales.ts'
 import css from './PluginInventorySettingsTab.module.css'
 
@@ -72,7 +72,7 @@ function moduleShortName(moduleName: string): string {
   return unscoped
     .replace(/^cordis:/, '')
     .replace(/^cordis-plugin-/, '')
-    .replace(/^ah-(?:host-|client-)?/, '')
+    .replace(/^squid-(?:host-|client-)?/, '')
 }
 
 /** Display an entry identity without the composition-only `include:` marker. */

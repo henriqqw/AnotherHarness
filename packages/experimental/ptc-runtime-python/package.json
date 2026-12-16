@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-experimental-ptc-runtime-python",
-  "description": "CPython subprocess implementation of the AnotherHarness PTC execution seam",
+  "name": "@squidharness/squid-experimental-ptc-runtime-python",
+  "description": "CPython subprocess implementation of the SQUID PTC execution seam",
   "version": "0.2.1-alpha.2",
   "repository": {
     "type": "git",
@@ -24,26 +24,26 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-ptc-runtime": "workspace:*",
-    "@anotherharness/ah-timeout": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-util-values": "workspace:*",
-    "@anotherharness/ah-sandbox": "workspace:*",
-    "@anotherharness/ah-sandbox-policy": "workspace:*"
+    "@squidharness/squid-ptc-runtime": "workspace:*",
+    "@squidharness/squid-timeout": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-util-values": "workspace:*",
+    "@squidharness/squid-sandbox": "workspace:*",
+    "@squidharness/squid-sandbox-policy": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/ah-ptc-runtime": "workspace:*",
-    "@anotherharness/ah-timeout": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-util-values": "workspace:*",
-    "@anotherharness/ah-sandbox": "workspace:*",
-    "@anotherharness/ah-sandbox-policy": "workspace:*",
-    "@anotherharness/ah-sandbox-local": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*"
+    "@squidharness/squid-ptc-runtime": "workspace:*",
+    "@squidharness/squid-timeout": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-util-values": "workspace:*",
+    "@squidharness/squid-sandbox": "workspace:*",
+    "@squidharness/squid-sandbox-policy": "workspace:*",
+    "@squidharness/squid-sandbox-local": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-session": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "publishConfig": {
     "access": "public"

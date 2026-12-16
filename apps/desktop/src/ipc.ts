@@ -1,36 +1,36 @@
 /** Typed preload operations exposed only by the Electron shell. */
 
-import type { DesktopKeyboardApi, DesktopShortcutsApi } from '@anotherharness/ah-client-shortcuts/protocol'
+import type { DesktopKeyboardApi, DesktopShortcutsApi } from '@squidharness/squid-client-shortcuts/protocol'
 import type { IpcMainInvokeEvent } from 'electron'
-import type { DesktopBrowserBridge } from '@anotherharness/ah-client-ui-sidebar-browser/types'
+import type { DesktopBrowserBridge } from '@squidharness/squid-client-ui-sidebar-browser/types'
 
 /** IPC channel names kept private to the desktop application bundle. */
 export const DESKTOP_IPC = {
-  shortcutsInput: 'ah-desktop:shortcuts-input',
-  shortcutsCloseWindow: 'ah-desktop:shortcuts-close-window',
-  shortcutsGet: 'ah-desktop:shortcuts-get',
-  shortcutsEdit: 'ah-desktop:shortcuts-edit',
-  shortcutsChanged: 'ah-desktop:shortcuts-changed',
-  shortcutsRecording: 'ah-desktop:shortcuts-recording',
-  boot: 'ah-desktop:boot',
-  enterWorkspace: 'ah-desktop:enter-workspace',
-  onboardingActive: 'ah-desktop:onboarding-active',
-  onboardingApiKey: 'ah-desktop:onboarding-api-key',
-  bootFailed: 'ah-desktop:boot-failed',
-  browserAcquire: 'ah-desktop:browser-acquire',
-  browserRelease: 'ah-desktop:browser-release',
-  browserOpenRequested: 'ah-desktop:browser-open-requested',
-  directoryPick: 'ah-desktop:directory-pick',
-  deviceInfo: 'ah-desktop:device-info',
-  localeBootstrap: 'ah-desktop:locale-bootstrap',
-  localeChanged: 'ah-desktop:locale-changed',
-  updatesStatus: 'ah-desktop:updates-status',
-  updatesOpen: 'ah-desktop:updates-open',
-  updatesPresentation: 'ah-desktop:updates-presentation',
-  nativeThemeSet: 'ah-desktop:native-theme-set',
-  windowFullscreen: 'ah-desktop:window-fullscreen',
-  windowsAppearance: 'ah-desktop:windows-appearance',
-  windowsMenu: 'ah-desktop:windows-menu',
+  shortcutsInput: 'squid-desktop:shortcuts-input',
+  shortcutsCloseWindow: 'squid-desktop:shortcuts-close-window',
+  shortcutsGet: 'squid-desktop:shortcuts-get',
+  shortcutsEdit: 'squid-desktop:shortcuts-edit',
+  shortcutsChanged: 'squid-desktop:shortcuts-changed',
+  shortcutsRecording: 'squid-desktop:shortcuts-recording',
+  boot: 'squid-desktop:boot',
+  enterWorkspace: 'squid-desktop:enter-workspace',
+  onboardingActive: 'squid-desktop:onboarding-active',
+  onboardingApiKey: 'squid-desktop:onboarding-api-key',
+  bootFailed: 'squid-desktop:boot-failed',
+  browserAcquire: 'squid-desktop:browser-acquire',
+  browserRelease: 'squid-desktop:browser-release',
+  browserOpenRequested: 'squid-desktop:browser-open-requested',
+  directoryPick: 'squid-desktop:directory-pick',
+  deviceInfo: 'squid-desktop:device-info',
+  localeBootstrap: 'squid-desktop:locale-bootstrap',
+  localeChanged: 'squid-desktop:locale-changed',
+  updatesStatus: 'squid-desktop:updates-status',
+  updatesOpen: 'squid-desktop:updates-open',
+  updatesPresentation: 'squid-desktop:updates-presentation',
+  nativeThemeSet: 'squid-desktop:native-theme-set',
+  windowFullscreen: 'squid-desktop:window-fullscreen',
+  windowsAppearance: 'squid-desktop:windows-appearance',
+  windowsMenu: 'squid-desktop:windows-menu',
 } as const
 
 /** Desktop release update state rendered by desktop-owned UI. */
@@ -69,7 +69,7 @@ export interface DesktopUpdatePresentation {
 }
 
 /** Product documents cannot supply update versions, package URLs, or installation authorization. */
-export interface AhDesktopProductApi {
+export interface SquidDesktopProductApi {
   readonly protocolVersion: 1
   readonly browser: DesktopBrowserBridge
   readonly keyboard: DesktopKeyboardApi
@@ -87,7 +87,7 @@ export interface AhDesktopProductApi {
 }
 
 /** Scheme of Desktop-owned application documents. */
-export const SCHEME = 'ah-app'
+export const SCHEME = 'squid-app'
 
 /**
  * Reject IPC outside the allowed Desktop document origins.
@@ -96,9 +96,9 @@ export const SCHEME = 'ah-app'
  */
 export function assertDesktopSender(event: IpcMainInvokeEvent, hostnames: readonly string[]): void {
   const senderFrame = event.senderFrame
-  if (senderFrame === null) throw new Error('ah desktop: rejected IPC without a sender frame')
+  if (senderFrame === null) throw new Error('squid desktop: rejected IPC without a sender frame')
   const url = new URL(senderFrame.url)
   if (url.protocol !== `${SCHEME}:` || !hostnames.includes(url.hostname)) {
-    throw new Error('ah desktop: rejected IPC from an unowned renderer')
+    throw new Error('squid desktop: rejected IPC from an unowned renderer')
   }
 }

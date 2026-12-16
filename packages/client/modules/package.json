@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-client-modules",
-  "description": "Client module system, dual-face: node half composes the __AH_BOOT__ entry graph (incremental ah.client scan, bundle route, index tap, webPlugins service); browser half is the lazy-CJS module table the vendored cordis Loader consumes as its internal seam",
+  "name": "@squidharness/squid-client-modules",
+  "description": "Client module system, dual-face: node half composes the __SQUID_BOOT__ entry graph (incremental squid.client scan, bundle route, index tap, webPlugins service); browser half is the lazy-CJS module table the vendored cordis Loader consumes as its internal seam",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -25,7 +25,7 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
-  "ah": {
+  "squid": {
     "client": {
       "platform": "web",
       "inject": [],
@@ -38,11 +38,11 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-host-webserver": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-package-manifest": "workspace:*",
-    "@anotherharness/ah-client-store": "workspace:*"
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-host-webserver": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-package-manifest": "workspace:*",
+    "@squidharness/squid-client-store": "workspace:*"
   },
   "files": [
     "lib/index.js",
@@ -50,6 +50,6 @@
     "lib/types/**/*.d.ts"
   ],
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   }
 }

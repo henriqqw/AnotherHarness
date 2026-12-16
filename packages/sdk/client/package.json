@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-sdk-client",
-  "description": "TypeScript client SDK for driving an AnotherHarness runtime subprocess over stdio JSON-RPC: the AnotherHarness high-level turns API and the lower-level HarnessClient",
+  "name": "@squidharness/squid-sdk-client",
+  "description": "TypeScript client SDK for driving an SQUID runtime subprocess over stdio JSON-RPC: the SQUID high-level turns API and the lower-level HarnessClient",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -26,19 +26,19 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah": "workspace:*"
+    "@squidharness/squid": "workspace:*"
   },
   "peerDependencies": {
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-sdk-protocol": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-sdk-protocol": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-sdk-protocol": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-experimental-translator": "workspace:*"
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-sdk-protocol": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-experimental-translator": "workspace:*"
   }
 }

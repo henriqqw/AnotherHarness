@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { SessionId } from '@anotherharness/ah-session'
-import { JobId, JobRegistry } from '@anotherharness/ah-jobs'
-import type { JobEvents, JobOutputRead, JobRead, JobSpec, JobStatus, JobView } from '@anotherharness/ah-jobs'
-import type { SessionActivity } from '@anotherharness/ah-workspace'
+import { Context } from '@squidharness/cordis'
+import { SessionId } from '@squidharness/squid-session'
+import { JobId, JobRegistry } from '@squidharness/squid-jobs'
+import type { JobEvents, JobOutputRead, JobRead, JobSpec, JobStatus, JobView } from '@squidharness/squid-jobs'
+import type { SessionActivity } from '@squidharness/squid-workspace'
 
 interface Row {
   readonly id: string

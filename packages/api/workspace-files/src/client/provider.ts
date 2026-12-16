@@ -3,11 +3,11 @@
  * `RemoteResult` frames.
  *
  * An address names the file in one of two scopes. A `session` address,
- * `ah-resource://file/session/<sessionId>/<path>`, carries an absolute path or one
+ * `squid-resource://file/session/<sessionId>/<path>`, carries an absolute path or one
  * relative to that Session's workspace root: the Host receives the path as-is and
  * resolves it against the root it holds. Only the Host's `stat.absolutePath`
  * selects the change-feed key; no Client Session summary is needed.
- * An `absolute` address, `ah-resource://file/absolute/<path>`, carries no
+ * An `absolute` address, `squid-resource://file/absolute/<path>`, carries no
  * Session and cannot authorize a Host call. An address neither scope
  * resolves yields one failure frame — `workspace-file/unsupported-address` for
  * a string outside the grammar, `workspace-file/unknown-workspace` when the
@@ -21,11 +21,11 @@
  * the stream: the next write stats again. One {@link ChangeFeed}
  * serves every open file of the Client.
  */
-import type { ResourceProvider } from '@anotherharness/ah-client-resources/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import type { RemoteResult } from '@anotherharness/ah-typert-protocol'
-import { parseFileAddress } from '@anotherharness/ah-util-workspace-path'
+import type { ResourceProvider } from '@squidharness/squid-client-resources/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import type { RemoteResult } from '@squidharness/squid-typert-protocol'
+import { parseFileAddress } from '@squidharness/squid-util-workspace-path'
 import type { WorkspaceFileStat } from '../types.ts'
 import type { ChangeFeed } from './change-feed.ts'
 import type { WorkspaceFilesRemote } from './remote.ts'
@@ -135,7 +135,7 @@ function resolve(address: string): RemoteResult<HostFile> {
 function unsupportedAddress(address: string): RemoteError<'workspace-file/unsupported-address'> {
   return new RemoteError(
     'workspace-file/unsupported-address',
-    `${address} is not a ah-resource://file/session/<sessionId>/<path> or ah-resource://file/absolute/<path> address`,
+    `${address} is not a squid-resource://file/session/<sessionId>/<path> or squid-resource://file/absolute/<path> address`,
     { address },
   )
 }
@@ -148,7 +148,7 @@ function unsupportedAddress(address: string): RemoteError<'workspace-file/unsupp
 function unknownWorkspace(address: string): RemoteError<'workspace-file/unknown-workspace'> {
   return new RemoteError(
     'workspace-file/unknown-workspace',
-    `${address} requires a ah-resource://file/session/<sessionId>/<path> address`,
+    `${address} requires a squid-resource://file/session/<sessionId>/<path> address`,
     { address },
   )
 }

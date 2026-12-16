@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-subprocess-ssh",
+  "name": "@squidharness/squid-subprocess-ssh",
   "description": "Subprocess and terminal provider over the shared POSIX SSH helper",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -27,19 +27,19 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-ssh": "workspace:*",
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/ah-subprocess-local": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-ssh": "workspace:*",
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/squid-subprocess-local": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/schemastery": "workspace:~",
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-ssh": "workspace:*",
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/ah-subprocess-local": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-ssh": "workspace:*",
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/squid-subprocess-local": "workspace:*"
   }
 }

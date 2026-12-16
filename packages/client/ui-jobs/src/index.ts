@@ -2,7 +2,7 @@
  * Node half of the background-job list plugin. The browser half in
  * `src/client/` owns every contribution; this entry exists so the package
  * appears as an ordinary Loader row.
- * @module @anotherharness/ah-client-ui-jobs
+ * @module @squidharness/squid-client-ui-jobs
  */
 
 /** Loader-visible no-op body; the browser half carries the feature. */

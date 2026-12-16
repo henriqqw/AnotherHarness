@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/session.md
 /sessions:
-  en: e0a207d7a1018b4d
-  zh: 95d1f16228fcb0a9
+  en: d0360ba7ba993c1a
+  zh: f7f8cbee6b569e53
 /sessions/sessioneventmap-the-event-vocabulary:
-  en: 413a2b18298d67ae
-  zh: 24744b336a5f8b0f
+  en: a055f8074b406282
+  zh: 0bba22ef9badac79
 /sessions/sessioneventmap-the-event-vocabulary/the-request-header-event-request-header:
   en: abf5870ec2470962
   zh: 97557951a14962d5
@@ -27,8 +27,8 @@
   en: 8fcc967516a13692
   zh: d3978d3b8d02c566
 /sessions/surface-types/surfaceintent-the-parameter-to-session-append:
-  en: cd7da7e9f8c9d7fc
-  zh: d2843feb3f8ed748
+  en: e756275f0337c239
+  zh: 3677153e988b0a50
 /sessions/surface-types/plugin-owned-message-projections:
   en: 61e240a51207c8e7
   zh: 8fd4c49b4abbe8f3
@@ -45,8 +45,8 @@
   en: 45d1a9ee6d610ac5
   zh: 79c061252fde4ceb
 /sessions/live-session-fork-api:
-  en: 5312fcccab6a91bb
-  zh: dce2c611bdb528ce
+  en: 38a82ad75bd8e81e
+  zh: 0d7ef5bb3fac8b4d
 /sessions/why-a-turn-ended-turnendreasonmap:
   en: 50c0158dd6ac62d7
   zh: 7be2232106d7f965
@@ -57,8 +57,8 @@
   en: 63b4059793255ca3
   zh: 6bc7891c320249f4
 /sessions/plugin-contributed-log-only-events:
-  en: 30f71550ebd1c678
-  zh: cc25bd93405dd867
+  en: 64cdb60a75b5a644
+  zh: 2c39d69dfe9867cc
 /sessions/plugin-contributed-log-only-events/plugin-records:
   en: 0e8f569db754133b
   zh: 41e8abf1f16911d2

@@ -28,9 +28,9 @@ import { BundleInputIsolation, physicalBundleInput } from '../../scripts/bundle-
  * (which requires @tsdown/css). The suffix matters: tsdown's guard matches ids
  * ending in `.css`, so the virtual id must not.
  */
-const CSS_VIRTUAL_PREFIX = '\0ah-css:'
-const GLOBAL_CSS_VIRTUAL_PREFIX = '\0ah-global-css:'
-const INLINE_CSS_VIRTUAL_PREFIX = '\0ah-inline-css:'
+const CSS_VIRTUAL_PREFIX = '\0squid-css:'
+const GLOBAL_CSS_VIRTUAL_PREFIX = '\0squid-global-css:'
+const INLINE_CSS_VIRTUAL_PREFIX = '\0squid-inline-css:'
 const CSS_VIRTUAL_SUFFIX = '.mjs'
 const INLINE_CSS_QUERY = '?inline'
 
@@ -59,21 +59,21 @@ function styleInjectionModule(
 /**
  * Contract layers and pure folds a client bundle may inline: browser-safe
  * values with no runtime identity to share (no Symbol/instanceof/singleton state).
- * Everything else under @anotherharness/* is either a module-table entry
+ * Everything else under @squidharness/* is either a module-table entry
  * (external) or a leak the purity gate rejects.
  */
-export const INLINE_SAFE = /^(?:@anotherharness\/ah-(?:file-reference|session|llm|tools|brand|deque|output-retention|typert-protocol|util-crypto|util-values|util-workspace-path)(?:\/|$)|@anotherharness\/ah-token-meter\/client$|@anotherharness\/ah-llm-limit-resume\/client$|@anotherharness\/ah-native-command\/types$|@anotherharness\/ah-host-open-in-app\/shared$|@anotherharness\/ah-plugin-manager\/registry$|@anotherharness\/ah-agent-preset-registry\/display$|@anotherharness\/ah-api-workspace-controller\/default-workspace$|@anotherharness\/ah-spill-policy\/notice$)/
+export const INLINE_SAFE = /^(?:@squidharness\/squid-(?:file-reference|session|llm|tools|brand|deque|output-retention|typert-protocol|util-crypto|util-values|util-workspace-path)(?:\/|$)|@squidharness\/squid-token-meter\/client$|@squidharness\/squid-llm-limit-resume\/client$|@squidharness\/squid-native-command\/types$|@squidharness\/squid-host-open-in-app\/shared$|@squidharness\/squid-plugin-manager\/registry$|@squidharness\/squid-agent-preset-registry\/display$|@squidharness\/squid-api-workspace-controller\/default-workspace$|@squidharness\/squid-spill-policy\/notice$)/
 
 /**
- * Vendored framework libraries: rescoped into @anotherharness, so the gate below
+ * Vendored framework libraries: rescoped into @squidharness, so the gate below
  * would read them as plugin packages. They carry no cross-plugin runtime
  * identity to share — the framework itself is a requested module-table row
  * (external), while these are ordinary libraries a browser bundle inlines.
  */
-const VENDORED_LIBRARY = /^@anotherharness\/(cosmokit|schemastery)(\/|$)/
+const VENDORED_LIBRARY = /^@squidharness\/(cosmokit|schemastery)(\/|$)/
 
 /** Generated descriptor/codec contribution with no shared runtime identity. */
-const GENERATED_REMOTE = /^@anotherharness\/ah-[a-z0-9]+(?:-[a-z0-9]+)*\/remote$/
+const GENERATED_REMOTE = /^@squidharness\/squid-[a-z0-9]+(?:-[a-z0-9]+)*\/remote$/
 
 /**
  * Workspace mode replaces an empty config array with the root defaults. A
@@ -113,7 +113,7 @@ export function clientBundle(
 ): BuildFaceConfig {
   const lib = clientLibraryConfig(id, libEntry, options.lib)
   return ({ env }) => {
-    const face = buildFace(env?.AH_BUILD_FACE)
+    const face = buildFace(env?.SQUID_BUILD_FACE)
     const clientEntry = face === undefined ? 'src/client/index.ts' : 'lib/types/client/index.js'
     const client = clientConfig(id, clientEntry, options.clientBanner)
     const node = [lib, ...(options.companions ?? [])]
@@ -192,7 +192,7 @@ export function clientLibrary(id: string, libEntry: readonly string[]): BuildFac
  * @returns ENV-selected tsdown config for the Client build face.
  */
 export function clientOnly(configs: readonly UserConfig[]): BuildFaceConfig {
-  return ({ env }) => buildFace(env?.AH_BUILD_FACE) === 'host'
+  return ({ env }) => buildFace(env?.SQUID_BUILD_FACE) === 'host'
     ? [SKIP_WORKSPACE_BUILD]
     : [...configs]
 }
@@ -214,7 +214,7 @@ type BuildFaceConfig = (inlineConfig: Pick<UserConfig, 'env'>) => UserConfig[]
 
 function buildFace(value: unknown): BuildFace {
   if (value === undefined || value === 'host' || value === 'client') return value
-  throw new Error(`tsdown: --env.AH_BUILD_FACE must be host or client, received ${String(value)}`)
+  throw new Error(`tsdown: --env.SQUID_BUILD_FACE must be host or client, received ${String(value)}`)
 }
 
 function clientLibraryConfig(
@@ -294,7 +294,7 @@ function staticLinkedConfig(id: string, entry: string, outputName = basename(ent
     }, tscSourceMapPlugin(), isolation.plugin, {
       // Contract 4. The import survives verbatim and the sheet lands beside the
       // JavaScript, so the shell's CSS Modules pipeline sees a real stylesheet.
-      name: 'ah-css-asset',
+      name: 'squid-css-asset',
       async resolveId(this: AssetEmitter, source: string, importer: string | undefined) {
         if (!source.endsWith('.css') || importer === undefined) return null
         const { file, fileName } = stylesheetAsset(source, importer)
@@ -337,7 +337,7 @@ interface WorkspaceManifest {
   readonly dependencies?: Record<string, string>
   readonly peerDependencies?: Record<string, string>
   readonly optionalDependencies?: Record<string, string>
-  readonly ah?: { readonly client?: { readonly external?: unknown } }
+  readonly squid?: { readonly client?: { readonly external?: unknown } }
 }
 
 const manifestCache = new Map<string, WorkspaceManifest>()
@@ -389,11 +389,11 @@ function productionExternals(id: string): readonly RegExp[] {
 }
 
 /**
- * Module-table specifiers one `ah.client` declaration requests. Matching is
+ * Module-table specifiers one `squid.client` declaration requests. Matching is
  * exact, never normalized: a package declares the specifier its own code
  * imports, and the loader keys static entries the same way.
  * @param subject - package name, used in diagnostics.
- * @param declaration - the package's `ah.client` object.
+ * @param declaration - the package's `squid.client` object.
  * @returns the requested specifiers, empty when the package declares none.
  * @throws {Error} when `external` is not a string array.
  */
@@ -401,12 +401,12 @@ export function requestedExternals(
   subject: string,
   declaration: { readonly external?: unknown },
 ): ReadonlySet<string> {
-  return new Set(optionalStringArray(subject, 'ah.client.external', declaration.external) ?? [])
+  return new Set(optionalStringArray(subject, 'squid.client.external', declaration.external) ?? [])
 }
 
 /**
  * Module-table specifiers one package requests. The shell baseline is implicit
- * for every dynamic bundle; `ah.client.external` only adds package-specific
+ * for every dynamic bundle; `squid.client.external` only adds package-specific
  * dynamic rows or subpaths.
  * @param id - package name, as spelled at the preset call site.
  * @returns the baseline plus the package's explicit requests.
@@ -417,7 +417,7 @@ function clientExternals(id: string): ReadonlySet<string> {
   const externals = new Set([
     ...PLATFORM_MODULES,
     ...PRELOADED_CLIENT_EXTERNALS,
-    ...requestedExternals(id, workspaceManifest(id).ah?.client ?? {}),
+    ...requestedExternals(id, workspaceManifest(id).squid?.client ?? {}),
   ])
   clientExternalCache.set(id, externals)
   return externals
@@ -436,7 +436,7 @@ function matchesSpecifier(patterns: readonly RegExp[], specifier: string): boole
 /** Render package-local dynamic imports through the Client module loader's asynchronous operation. */
 function asyncChunkRequirePlugin(): TsdownPlugin {
   return {
-    name: 'ah-client-async-chunk-require',
+    name: 'squid-client-async-chunk-require',
     renderChunk(code, chunk, outputOptions) {
       if (outputOptions.format !== 'cjs') return null
       const transformed = new Rolldown.RolldownMagicString(code)
@@ -527,24 +527,24 @@ function clientConfig(id: string, entry: string, clientBanner?: (fileName: strin
     plugins: [{
       // Bundle purity gate (build-time mirror of the module-edge rules): the
       // baseline and package-specific requests stay external, inline-safe wire layers
-      // inline, and every other @anotherharness value import is a build error — a
+      // inline, and every other @squidharness value import is a build error — a
       // cross-plugin value import either inlines a duplicate runtime instance
       // or requires a specifier the module table cannot answer for this package.
       // Cross-plugin collaboration goes through cordis services instead.
-      name: 'ah-client-bundle-purity',
+      name: 'squid-client-bundle-purity',
       resolveId(source: string) {
-        if (!source.startsWith('@anotherharness/')) return null
+        if (!source.startsWith('@squidharness/')) return null
         if (isRequested(source)) return null // requested module-table row: external wins
         if (VENDORED_LIBRARY.test(source)) return null // vendored library: inline, no shared identity
         if (INLINE_SAFE.test(source) || GENERATED_REMOTE.test(source)) return null // wire contribution: inline is the point
         throw new Error(
-          `client bundle purity: "${source}" is not in the default client externals or ${id}'s ah.client.external, an inline-safe wire layer, or a generated /remote contribution — `
+          `client bundle purity: "${source}" is not in the default client externals or ${id}'s squid.client.external, an inline-safe wire layer, or a generated /remote contribution — `
           + 'cross-plugin value imports are forbidden; declare a non-default module request or collaborate through cordis services '
           + '(type-only imports are erased and never reach this gate)',
         )
       },
     }, tscSourceMapPlugin(), asyncChunkRequirePlugin(), isolation.plugin, {
-      name: 'ah-css-modules-inline',
+      name: 'squid-css-modules-inline',
       resolveId(source: string, importer: string | undefined) {
         if (!source.endsWith('.module.css')) return null
         const abs = importer !== undefined ? sourceAssetPath(source, importer) : source
@@ -569,7 +569,7 @@ function clientConfig(id: string, entry: string, clientBanner?: (fileName: strin
         return styleInjectionModule(id, fileId, code.toString(), classMap)
       },
     }, {
-      name: 'ah-css-text-inline',
+      name: 'squid-css-text-inline',
       resolveId(source: string, importer: string | undefined) {
         if (!source.endsWith(`.css${INLINE_CSS_QUERY}`)) return null
         const stylesheet = source.slice(0, -INLINE_CSS_QUERY.length)
@@ -585,7 +585,7 @@ function clientConfig(id: string, entry: string, clientBanner?: (fileName: strin
         return `export default ${JSON.stringify(code.toString())};`
       },
     }, {
-      name: 'ah-css-global-inline',
+      name: 'squid-css-global-inline',
       resolveId(source: string, importer: string | undefined) {
         if (!source.endsWith('.css') || source.endsWith('.module.css')) return null
         const abs = importer !== undefined ? sourceAssetPath(source, importer) : source
@@ -634,7 +634,7 @@ function clientInputIsolation(id: string): {
   const inputs = new BundleInputIsolation(REPOSITORY_ROOT, `client bundle isolation (${id})`)
   return {
     plugin: {
-      name: 'ah-client-input-isolation',
+      name: 'squid-client-input-isolation',
       buildStart() { inputs.reset() },
       generateBundle(_options, bundle) {
         if (experimental) return
@@ -682,7 +682,7 @@ function clientInputFile(id: string): string {
 /** Chain tsc's emitted maps into any Client bundle that consumes `lib/types`. */
 function tscSourceMapPlugin() {
   return {
-    name: 'ah-tsc-sourcemap',
+    name: 'squid-tsc-sourcemap',
     async load(id: string) {
       if (!id.includes(TYPES_MARKER) || !id.endsWith('.js') || !existsSync(`${id}.map`)) return null
       const code = await readFile(id, 'utf8')
@@ -715,7 +715,7 @@ function tscSourceMapPlugin() {
 const TYPES_MARKER = `${sep}lib${sep}types${sep}`
 
 /** Plugin name carrying contract 1, and the marker that identifies a statically linked config. */
-const STATIC_LINKED_PLUGIN = 'ah-static-linked-external'
+const STATIC_LINKED_PLUGIN = 'squid-static-linked-external'
 
 /** Path segment a package's sources hang under, and the root emitted assets mirror. */
 const SOURCE_MARKER = `${sep}src${sep}`

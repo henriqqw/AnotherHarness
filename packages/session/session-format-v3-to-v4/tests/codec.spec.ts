@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { SessionFormatEventCollector } from '@anotherharness/ah-session-format'
-import type { SessionFormatEvent, SessionFormatJsonObject } from '@anotherharness/ah-session-format'
-import { sessionFormatCatalog } from '@anotherharness/ah-session-format-catalog'
-import { releasedV2SessionFormatCodec } from '@anotherharness/ah-session-format-v2-to-v3'
+import { SessionFormatEventCollector } from '@squidharness/squid-session-format'
+import type { SessionFormatEvent, SessionFormatJsonObject } from '@squidharness/squid-session-format'
+import { sessionFormatCatalog } from '@squidharness/squid-session-format-catalog'
+import { releasedV2SessionFormatCodec } from '@squidharness/squid-session-format-v2-to-v3'
 import { assertReleasedV4Header, assertV4RowAdmission, releasedV4SessionFormatCodec, restoreReleasedV4Artifact } from '../src/index.ts'
 
 const header = { version: 4, id: 'parent', createdAt: 1, isSeeded: false, delegationDepth: 0 }

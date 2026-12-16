@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest'
 import { browserUrl, requestPlatform } from '../src/protocol.ts'
 
-it.each(['/ah/authorize', '/ah/authorized'])('maps %s to the configured development origin and preserves query bytes', (path) => {
+it.each(['/squid/authorize', '/squid/authorized'])('maps %s to the configured development origin and preserves query bytes', (path) => {
   const origin = 'http://localhost:8081'
   const query = '?authorize_id=fixture&value=a%2Fb&value=two+words&empty='
   const url = `https://platform.deepseek.com${path}${query}`
@@ -27,7 +27,7 @@ it('reports business failure codes without credentials or response messages', as
       { code_verifier: 'request-secret' }, new AbortController().signal,
       { Cookie: 'cookie-secret' })).rejects.toThrow('account: protocol')
     const logged = JSON.stringify(output.mock.calls)
-    expect(logged).toContain('/auth-api/v0/ah/auth_init')
+    expect(logged).toContain('/auth-api/v0/squid/auth_init')
     expect(logged).toContain('40123')
     expect(logged).toContain('200')
     for (const secret of ['response-secret', 'private-message', 'request-secret', 'cookie-secret']) {
@@ -79,13 +79,13 @@ it('reports browser URL rejection rules without exposing the destination', () =>
   const output = vi.spyOn(console, 'info').mockImplementation(() => undefined)
   try {
     expect(() => browserUrl('https://private.example/wrong?code=private-code',
-      'https://platform.deepseek.com', '/ah/authorize')).toThrow('account: protocol')
+      'https://platform.deepseek.com', '/squid/authorize')).toThrow('account: protocol')
     expect(output).toHaveBeenCalledWith('[deepseek-account] browser URL rejected', {
-      path: '/ah/authorize', originMismatch: true, pathMismatch: true,
+      path: '/squid/authorize', originMismatch: true, pathMismatch: true,
       hasCredentials: false, hasFragment: false,
     })
     expect(() => browserUrl('private-invalid-url', 'https://platform.deepseek.com',
-      '/ah/authorize')).toThrow('account: protocol')
+      '/squid/authorize')).toThrow('account: protocol')
     expect(JSON.stringify(output.mock.calls)).not.toContain('private-')
   } finally {
     output.mockRestore()

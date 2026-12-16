@@ -4,19 +4,19 @@
  * `ctx.settings`, owned by the class below; and `credentials`, mounted from
  * here as its own plugin.
  *
- * @module @anotherharness/ah-api-settings-controller
+ * @module @squidharness/squid-api-settings-controller
  */
 
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import {
   openNativeTextFile,
-} from '@anotherharness/ah-native-command'
-import type { SettingsDescriptor, SettingsPathOp, SettingsForms } from '@anotherharness/ah-settings'
+} from '@squidharness/squid-native-command'
+import type { SettingsDescriptor, SettingsPathOp, SettingsForms } from '@squidharness/squid-settings'
 import type {
   SettingsDescribeValue, SettingsNamespaceView, SettingsPathOpView,
-} from '@anotherharness/ah-settings/types'
-import { Remote, RemoteError, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-settings/types'
+import { Remote, RemoteError, TypertRemoteService } from '@squidharness/squid-typert-protocol'
+import type { JsonValue } from '@squidharness/squid-util-values'
 import { z } from 'zod'
 import { CredentialsController } from './credentials.ts'
 import type { SettingsDocumentOpenValue } from './types.ts'
@@ -59,7 +59,7 @@ function namespaceView(descriptor: SettingsDescriptor): SettingsNamespaceView {
   }
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Host owner of the `settings` Remote namespace. */
     settingsController: SettingsController
@@ -218,7 +218,7 @@ export class SettingsController extends TypertRemoteService {
     if (settings === undefined) {
       throw new RemoteError(
         'gateway/internal',
-        'settings service is absent: mount @anotherharness/ah-settings with @anotherharness/ah-config-editor in the profile composition',
+        'settings service is absent: mount @squidharness/squid-settings with @squidharness/squid-config-editor in the profile composition',
         {},
       )
     }

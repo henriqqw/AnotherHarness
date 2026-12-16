@@ -1,16 +1,16 @@
 /**
  * Image descriptions from a configured image-capable model, so text-only
  * model routes can still receive what the user's images show.
- * @module @anotherharness/ah-llm-vision-bridge
+ * @module @squidharness/squid-llm-vision-bridge
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { BlockAssembler, LlmError } from '@anotherharness/ah-llm'
-import type { RequestMessage } from '@anotherharness/ah-llm'
-import type { ImageAttachmentRef } from '@anotherharness/ah-attachment'
+import { Context, Service } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { BlockAssembler, LlmError } from '@squidharness/squid-llm'
+import type { RequestMessage } from '@squidharness/squid-llm'
+import type { ImageAttachmentRef } from '@squidharness/squid-attachment'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     visionBridge: VisionBridge
   }

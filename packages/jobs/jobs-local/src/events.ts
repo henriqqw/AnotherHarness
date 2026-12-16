@@ -1,14 +1,14 @@
 /**
  * Event routing for the local registry: subscriptions file by filter, and
  * every commit dispatches once to each matching listener with containment.
- * @module @anotherharness/ah-jobs-local/events
+ * @module @squidharness/squid-jobs-local/events
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import { AnonymousEntries, ScopedLayers, scopeOf } from '@anotherharness/ah-scope'
-import type { ScopeLayer } from '@anotherharness/ah-scope'
-import type { JobEvent, JobEventFilter, JobEventListener } from '@anotherharness/ah-jobs'
+import type { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import { AnonymousEntries, ScopedLayers, scopeOf } from '@squidharness/squid-scope'
+import type { ScopeLayer } from '@squidharness/squid-scope'
+import type { JobEvent, JobEventFilter, JobEventListener } from '@squidharness/squid-jobs'
 
 /** One registered listener and the filter it declared. */
 interface Subscription {

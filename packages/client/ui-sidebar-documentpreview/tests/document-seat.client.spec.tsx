@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
 /** Document extension registration and dispatch through the production Sidebar and Slot renderer. */
 import { byteResult } from './fixtures.client.ts'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, screen, waitFor } from '@testing-library/react'
-import { SlotTestRuntime } from '@anotherharness/ah-client-test-runtime'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { absoluteFileAddress, sessionFileAddress } from '@anotherharness/ah-util-workspace-path'
-import { apply as resourcesApply, inject as resourcesInject } from '@anotherharness/ah-client-resources/src/client/index.ts'
-import { apply as sidebarApply, inject as sidebarInject } from '@anotherharness/ah-client-ui-sidebar-right/src/client/index.ts'
+import { SlotTestRuntime } from '@squidharness/squid-client-test-runtime'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { absoluteFileAddress, sessionFileAddress } from '@squidharness/squid-util-workspace-path'
+import { apply as resourcesApply, inject as resourcesInject } from '@squidharness/squid-client-resources/src/client/index.ts'
+import { apply as sidebarApply, inject as sidebarInject } from '@squidharness/squid-client-ui-sidebar-right/src/client/index.ts'
 import { apply, inject } from '../src/client/index.ts'
 import type { DocumentPreviewProps } from '../src/client/document/contract.ts'
 import type { DocumentLoadMode } from '../src/client/document/registry.ts'
@@ -68,7 +68,7 @@ async function boot() {
   await rt.mount({ inject: [...inject], apply })
   const view = rt.renderSlot('rightbar', { width: 600, viewportWidth: 1440, canShow: true })
   const open = (name: string): void => {
-    act(() => { rt.ctx.sidebarRight.openResource('ah-resource://file/session/documents/' + name) })
+    act(() => { rt.ctx.sidebarRight.openResource('squid-resource://file/session/documents/' + name) })
   }
   const register = (id: string, loading: DocumentLoadMode, priority: 'builtin' | 'extension') => rt.ctx.effect(() => {
     const removeDefinition = rt.ctx.documentPreviews.register({ id, extensions: ['md'], priority, title: () => id, loading, wrap: loading === 'text-pages' })

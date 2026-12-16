@@ -10,17 +10,17 @@
  */
 
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createAssistantMessage, createUserMessage } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import SessionStore, { SessionId, SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
-import type { Session, SessionEvent } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import * as SessionTurnOutlinePlugin from '@anotherharness/ah-session-turn-outline'
-import { turnOutlineProjectionDefinition } from '@anotherharness/ah-session-turn-outline/src/projection.ts'
-import type { TurnOutlineEntry, TurnOutlineState } from '@anotherharness/ah-session-turn-outline/types'
+import { Context } from '@squidharness/cordis'
+import { createAssistantMessage, createUserMessage } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import SessionStore, { SessionId, SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
+import type { Session, SessionEvent } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import * as SessionTurnOutlinePlugin from '@squidharness/squid-session-turn-outline'
+import { turnOutlineProjectionDefinition } from '@squidharness/squid-session-turn-outline/src/projection.ts'
+import type { TurnOutlineEntry, TurnOutlineState } from '@squidharness/squid-session-turn-outline/types'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test-injector': { kind: 'test-injector' } & ContextFormed
   }

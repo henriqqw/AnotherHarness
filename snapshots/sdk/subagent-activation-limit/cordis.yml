@@ -1,5 +1,5 @@
 - id: subagent
-  name: '@anotherharness/ah-subagent'
+  name: '@squidharness/squid-subagent'
   config:
     maxActiveSubagents: 8
 

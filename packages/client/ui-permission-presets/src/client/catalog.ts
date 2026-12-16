@@ -1,9 +1,9 @@
 /** Identity-stable process permission catalog shared by both selection surfaces. */
 
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type { ConnectionHandle } from '@anotherharness/ah-client-connection/client'
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
-import type { PermissionCatalog } from '@anotherharness/ah-permission-presets/client'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type { ConnectionHandle } from '@squidharness/squid-client-connection/client'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
+import type { PermissionCatalog } from '@squidharness/squid-permission-presets/client'
 
 /** Observable complete catalog for the current Host generation. */
 export interface PermissionCatalogState {

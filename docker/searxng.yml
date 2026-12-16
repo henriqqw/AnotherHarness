@@ -1,10 +1,10 @@
-# SearXNG — self-hosted meta search engine for AnotherHarness
+# SearXNG — self-hosted meta search engine for SQUID
 #
 # Start:  docker compose -f docker/searxng.yml up -d
 # Stop:   docker compose -f docker/searxng.yml down
 # Logs:   docker compose -f docker/searxng.yml logs -f
 #
-# To route web_search here, launch ah with AH_WEB_SEARCH_PROVIDER=searxng,
+# To route web_search here, launch squid with SQUID_WEB_SEARCH_PROVIDER=searxng,
 # exported or set in a .env file. The provider queries http://127.0.0.1:8888
 # unless SEARXNG_BASE_URL names another instance. Without the variable,
 # web_search keeps using DeepSeek.
@@ -12,7 +12,7 @@
 services:
   searxng:
     image: searxng/searxng:latest
-    container_name: ah-searxng
+    container_name: squid-searxng
     restart: unless-stopped
     ports:
       - "127.0.0.1:8888:8080"

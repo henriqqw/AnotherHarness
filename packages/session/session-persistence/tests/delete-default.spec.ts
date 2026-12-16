@@ -1,7 +1,7 @@
 /** Spec session/0001: backends without deletion report it unsupported. */
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { SessionId } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import { SessionId } from '@squidharness/squid-session'
 import { SessionPersistence } from '../src/index.ts'
 
 // Only the inherited default is under test; the abstract storage methods stay unimplemented.

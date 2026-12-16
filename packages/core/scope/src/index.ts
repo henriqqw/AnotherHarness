@@ -2,11 +2,11 @@
  * Scoped-context primitive: mint a Cordis context that tags registrations with
  * an opaque identity and build routing-only event carriers for that identity.
  *
- * @module @anotherharness/ah-scope
+ * @module @squidharness/squid-scope
  */
 
-import type { Context, Fiber } from '@anotherharness/cordis'
-import { Context as CordisContext } from '@anotherharness/cordis'
+import type { Context, Fiber } from '@squidharness/cordis'
+import { Context as CordisContext } from '@squidharness/cordis'
 
 export { AnonymousEntries, NamedEntries, ScopedLayers } from './store.ts'
 export type { ScopeLayer } from './store.ts'
@@ -15,7 +15,7 @@ export type { ScopeLayer } from './store.ts'
 export type ScopeKey = object
 
 /** Context tag written by {@link createScope}. */
-const kScope = Symbol('ah.scope')
+const kScope = Symbol('squid.scope')
 
 declare const ScopedBrand: unique symbol
 
@@ -53,7 +53,7 @@ export interface ScopeParentBinding {
 /** Cycle-checked write shared by the bind and every rebind. */
 function linkScopeParent(key: ScopeKey, parent: ScopeKey): void {
   for (let cursor: ScopeKey | undefined = parent; cursor !== undefined; cursor = scopeParents.get(cursor)) {
-    if (cursor === key) throw new Error('ah-scope: scope parent link would form a cycle')
+    if (cursor === key) throw new Error('squid-scope: scope parent link would form a cycle')
   }
   scopeParents.set(key, parent)
 }
@@ -71,7 +71,7 @@ function linkScopeParent(key: ScopeKey, parent: ScopeKey): void {
  */
 export function bindScopeParent(key: ScopeKey, parent: ScopeKey): ScopeParentBinding {
   if (scopeParents.has(key)) {
-    throw new Error('ah-scope: scope key is already bound to a parent; re-linking requires the binding returned by the original bind')
+    throw new Error('squid-scope: scope key is already bound to a parent; re-linking requires the binding returned by the original bind')
   }
   linkScopeParent(key, parent)
   return {

@@ -6,6 +6,6 @@ head:
       content: 0; url=./guide/quickstart
 ---
 
-# AnotherHarness
+# SQUID
 
 English | [中文](index.zh.md)

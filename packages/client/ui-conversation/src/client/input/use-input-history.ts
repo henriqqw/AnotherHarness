@@ -3,7 +3,7 @@
  * Persisted to sessionStorage so history survives HMR reloads.
  */
 const MAX_HISTORY = 100
-const SESSION_KEY = 'ah-input-history'
+const SESSION_KEY = 'squid-input-history'
 
 /** Submitted composer drafts, recalled newest first while the caret allows shell-style navigation. */
 export class InputHistory {

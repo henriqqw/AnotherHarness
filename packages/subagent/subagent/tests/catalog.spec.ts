@@ -1,15 +1,15 @@
 import { describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
-import { Context } from '@anotherharness/cordis'
-import SessionStore from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+import { Context } from '@squidharness/cordis'
+import SessionStore from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 import {
   SessionLogOffset,
   SessionSeq,
   SESSION_FORMAT_VERSION,
   SessionId,
-} from '@anotherharness/ah-session'
-import type { SessionEvent, SessionHeader } from '@anotherharness/ah-session'
+} from '@squidharness/squid-session'
+import type { SessionEvent, SessionHeader } from '@squidharness/squid-session'
 import {
   establishExternalCatalogChild,
   subagentCatalogProjectionDefinition,

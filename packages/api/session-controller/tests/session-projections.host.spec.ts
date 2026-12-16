@@ -11,26 +11,26 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { z } from 'zod'
-import AgentRegistry from '@anotherharness/ah-agent'
-import { AttachmentStore } from '@anotherharness/ah-attachment'
-import { agentPresetProjectionDefinition } from '@anotherharness/ah-agent-preset-registry'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import SessionStore, { SESSION_FORMAT_VERSION, SessionId, SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
-import type { Session, SessionEvent, SessionHeader, UserMessage } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import type { ProjectionDefinition } from '@anotherharness/ah-session-projection'
-import SessionProjectionCache, { projectionCacheDomainSpec } from '@anotherharness/ah-session-projection-cache'
-import { titleProjectionDefinition } from '@anotherharness/ah-session-title'
-import Storage from '@anotherharness/ah-storage'
-import * as StorageDomain from '@anotherharness/ah-storage-domain'
-import * as StorageJson from '@anotherharness/ah-storage-json'
-import type { SessionControlFrame, SessionFollowFrame } from '@anotherharness/ah-api-session-controller/types'
+import AgentRegistry from '@squidharness/squid-agent'
+import { AttachmentStore } from '@squidharness/squid-attachment'
+import { agentPresetProjectionDefinition } from '@squidharness/squid-agent-preset-registry'
+import { createUserMessage } from '@squidharness/squid-llm'
+import SessionStore, { SESSION_FORMAT_VERSION, SessionId, SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
+import type { Session, SessionEvent, SessionHeader, UserMessage } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import type { ProjectionDefinition } from '@squidharness/squid-session-projection'
+import SessionProjectionCache, { projectionCacheDomainSpec } from '@squidharness/squid-session-projection-cache'
+import { titleProjectionDefinition } from '@squidharness/squid-session-title'
+import Storage from '@squidharness/squid-storage'
+import * as StorageDomain from '@squidharness/squid-storage-domain'
+import * as StorageJson from '@squidharness/squid-storage-json'
+import type { SessionControlFrame, SessionFollowFrame } from '@squidharness/squid-api-session-controller/types'
 import {
   mountAgentLoopTestDependencies,
   mountAgentLoopTestHarness,
-} from '@anotherharness/ah-agent-loop-testkit'
+} from '@squidharness/squid-agent-loop-testkit'
 import { createSessionTestRemote, testSessionPersistence, type TestSessionRemote } from './test-remote.ts'
 
 const ownedContexts = new Set<Context>()
@@ -40,7 +40,7 @@ afterEach(async () => {
 })
 let nextHarnessSession = 1
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     'test/last-user': LastUserState
     'test/internal-count': number
@@ -571,7 +571,7 @@ describe('session.list projections column', () => {
   })
 
   it('keeps persisted host-only state out of a cold session.list response', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'ah-api-projcache-'))
+    const root = await mkdtemp(join(tmpdir(), 'squid-api-projcache-'))
     const ctx = new Context()
     try {
       await ctx.plugin(Storage)
@@ -624,7 +624,7 @@ describe('session.list projections column', () => {
   })
 
   it('lists a forked Session\'s cached title after a Host restart without opening its body', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'ah-api-projcache-'))
+    const root = await mkdtemp(join(tmpdir(), 'squid-api-projcache-'))
     const id = SessionId('session-cold-fork')
     /** One Host process over `root`: storage stack, registry with the title unit, and the cache. */
     const boot = async (): Promise<Context> => {

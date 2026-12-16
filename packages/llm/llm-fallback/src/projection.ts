@@ -3,13 +3,13 @@
  * fallback episode, the serving combo entry, and per-route cooldowns folded
  * from `llm/fallback`, `llm/combo`, and explicit `model/selection` events.
  *
- * @module @anotherharness/ah-llm-fallback/projection
+ * @module @squidharness/squid-llm-fallback/projection
  */
 
 import { z } from 'zod'
-import { ReasoningEffortId } from '@anotherharness/ah-llm/brand'
-import type { ProjectionDefinition } from '@anotherharness/ah-session-projection'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import { ReasoningEffortId } from '@squidharness/squid-llm/brand'
+import type { ProjectionDefinition } from '@squidharness/squid-session-projection'
+import type { SessionEvent } from '@squidharness/squid-session'
 import { ComboId, FallbackId } from './brand.ts'
 import { routeKey } from './policy.ts'
 import type { ComboView, FallbackRoute, FallbackSkip, LlmComboEventData, LlmFallbackView } from './types.ts'
@@ -36,7 +36,7 @@ export interface LlmFallbackState {
   cooldowns: Record<string, number>
 }
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     /** Fallback episode, serving combo entry, and route cooldowns of one Session. */
     llmFallback: LlmFallbackState

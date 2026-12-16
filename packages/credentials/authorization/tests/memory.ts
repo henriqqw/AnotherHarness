@@ -1,4 +1,4 @@
-import { CredentialProvider } from '@anotherharness/ah-credentials'
+import { CredentialProvider } from '@squidharness/squid-credentials'
 import type {
   CredentialInfo,
   CredentialKey,
@@ -7,7 +7,7 @@ import type {
   CredentialRecordInfo,
   CredentialRef,
   ResolvedCredential,
-} from '@anotherharness/ah-credentials'
+} from '@squidharness/squid-credentials'
 
 /**
  * In-memory credentials provider for the authorization suite. Only the record

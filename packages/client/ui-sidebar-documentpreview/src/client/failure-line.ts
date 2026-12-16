@@ -5,8 +5,8 @@
  * this reader does not name fall to the generic line carrying the carrier's
  * message.
  */
-import type { RemoteFailure } from '@anotherharness/ah-api-remotes/client'
-import type { TranslateNS } from '@anotherharness/ah-client-locale/client'
+import type { RemoteFailure } from '@squidharness/squid-api-remotes/client'
+import type { TranslateNS } from '@squidharness/squid-client-locale/client'
 
 /** Render a byte count the way a person reads one. */
 function humanBytes(bytes: number): string {

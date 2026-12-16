@@ -1,9 +1,9 @@
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { Session, SessionId } from '@anotherharness/ah-session'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import TerminalSessionService, { TerminalBackendCleanupError, TerminalError, TerminalSessionId } from '@anotherharness/ah-terminal'
+import { Context } from '@squidharness/cordis'
+import { Session, SessionId } from '@squidharness/squid-session'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import TerminalSessionService, { TerminalBackendCleanupError, TerminalError, TerminalSessionId } from '@squidharness/squid-terminal'
 import type {
   TerminalBackend,
   TerminalBackendSession,
@@ -13,8 +13,8 @@ import type {
   TerminalSessionId as TerminalSessionIdType,
   TerminalSessionStatus,
   TerminalSignal,
-} from '@anotherharness/ah-terminal'
-import { unsupportedInbox } from '@anotherharness/ah-agent-loop-testkit'
+} from '@squidharness/squid-terminal'
+import { unsupportedInbox } from '@squidharness/squid-agent-loop-testkit'
 
 const agentScopeDisposers = new WeakMap<Agent, () => Promise<void>>()
 const ptyServiceDisposers = new WeakMap<Context, () => Promise<void>>()

@@ -6,18 +6,18 @@
  * user roots, parses YAML frontmatter, and loads bodies through `ctx.fs` when a
  * filesystem service is present.
  *
- * @module @anotherharness/ah-skill-filesystem
+ * @module @squidharness/squid-skill-filesystem
  */
 
 import { access, lstat, readdir, readFile, realpath, stat } from 'node:fs/promises'
 import { unwatchFile, watchFile, type Stats } from 'node:fs'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import chokidar from 'chokidar'
-import z from '@anotherharness/schemastery'
-import type Schema from '@anotherharness/schemastery'
-import type { FileSystem, FsDirEntry, FsTarget } from '@anotherharness/ah-fs'
-import { canonicalizeWatchPath, resolveAgentsHome, resolveAhHome } from '@anotherharness/ah-home-paths'
+import z from '@squidharness/schemastery'
+import type Schema from '@squidharness/schemastery'
+import type { FileSystem, FsDirEntry, FsTarget } from '@squidharness/squid-fs'
+import { canonicalizeWatchPath, resolveAgentsHome, resolveSquidHome } from '@squidharness/squid-home-paths'
 import {
   BUNDLED_SKILL_RANK,
   parseSkillMarkdown,
@@ -29,12 +29,12 @@ import {
   type SkillProviderControl,
   type SkillProviderObservation,
   type SkillSource,
-} from '@anotherharness/ah-skill'
+} from '@squidharness/squid-skill'
 
-const PROJECT_AH_RANK = 100
+const PROJECT_SQUID_RANK = 100
 const PROJECT_AGENTS_RANK = 200
 const CUSTOM_RANK = 300
-const USER_AH_RANK = 400
+const USER_SQUID_RANK = 400
 const USER_AGENTS_RANK = 500
 const DEFAULT_WATCH_STABILITY_THRESHOLD_MS = 200
 const DEFAULT_WATCH_POLL_INTERVAL_MS = 100
@@ -49,9 +49,9 @@ export interface Config {
   providerName?: string
   /** Whether project and user roots are included around custom roots. */
   includeDefaultRoots?: boolean
-  /** AnotherHarness config root. Defaults to `$AH_HOME` or `~/.ah`. */
-  ahHome?: string
-  /** Shared agent config root. Defaults to `$AH_AGENTS_HOME` or `~/.agents`. */
+  /** SQUID config root. Defaults to `$SQUID_HOME` or `~/.squid`. */
+  squidHome?: string
+  /** Shared agent config root. Defaults to `$SQUID_AGENTS_HOME` or `~/.agents`. */
   agentsHome?: string
   /** Additional skill roots scanned after project roots and before user roots. */
   customSkillDirs?: string[]
@@ -67,14 +67,14 @@ export interface Config {
   watchMaxProjects?: number
   /** Whether watched symbolic links follow their target files. */
   watchFollowSymlinks?: boolean
-  /** Bundled skill root; defaults to `$AH_BUNDLED_SKILL_DIR` when default roots are included, otherwise mounts none. */
+  /** Bundled skill root; defaults to `$SQUID_BUNDLED_SKILL_DIR` when default roots are included, otherwise mounts none. */
   bundledSkillDir?: string
 }
 
 export const Config: Schema<Config> = z.object({
   providerName: z.string().min(1).default('filesystem'),
   includeDefaultRoots: z.boolean().default(true),
-  ahHome: z.string(),
+  squidHome: z.string(),
   agentsHome: z.string(),
   customSkillDirs: z.array(z.string()).default([]),
   watch: z.boolean().default(true),
@@ -142,7 +142,7 @@ export function apply(ctx: Context, config: Config = {}): void {
 export class FileSystemSkillProvider implements SkillProvider {
   readonly name: string
   private readonly includeDefaultRoots: boolean
-  private readonly ahHome: string
+  private readonly squidHome: string
   private readonly agentsHome: string
   private readonly customSkillDirs: string[]
   private readonly watchManager: SkillWatchManager
@@ -156,7 +156,7 @@ export class FileSystemSkillProvider implements SkillProvider {
   ) {
     this.name = config.providerName ?? 'filesystem'
     this.includeDefaultRoots = config.includeDefaultRoots ?? true
-    this.ahHome = resolveAhHome(config.ahHome)
+    this.squidHome = resolveSquidHome(config.squidHome)
     this.agentsHome = resolveAgentsHome(config.agentsHome)
     this.customSkillDirs = (config.customSkillDirs ?? []).map(root => resolve(root))
     this.watchManager = new SkillWatchManager(ctx, control.invalidate, resolveWatchConfig(config))
@@ -165,7 +165,7 @@ export class FileSystemSkillProvider implements SkillProvider {
     // must see only its explicit roots, or every such provider would
     // re-discover the app's bundled skills under its own provider name.
     const bundledSkillDir = config.bundledSkillDir
-      ?? (this.includeDefaultRoots ? process.env.AH_BUNDLED_SKILL_DIR : undefined)
+      ?? (this.includeDefaultRoots ? process.env.SQUID_BUNDLED_SKILL_DIR : undefined)
     this.bundledSkillDir = bundledSkillDir === undefined ? undefined : resolve(bundledSkillDir)
   }
 
@@ -239,14 +239,14 @@ export class FileSystemSkillProvider implements SkillProvider {
     if (this.includeDefaultRoots && cwd !== undefined) {
       const projectRoot = await findProjectRoot(resolve(cwd), optionalFileSystem(this.ctx))
       roots.push(
-        { path: join(projectRoot, '.ah/skills'), source: 'project-ah', rank: PROJECT_AH_RANK, projectRoot },
+        { path: join(projectRoot, '.squid/skills'), source: 'project-squid', rank: PROJECT_SQUID_RANK, projectRoot },
         { path: join(projectRoot, '.agents/skills'), source: 'project-agents', rank: PROJECT_AGENTS_RANK, projectRoot },
       )
     }
     roots.push(...this.customSkillDirs.map(path => ({ path, source: 'custom' as const, rank: CUSTOM_RANK })))
     if (this.includeDefaultRoots) {
       roots.push(
-        { path: join(this.ahHome, 'skills'), source: 'user-ah', rank: USER_AH_RANK, skipSystem: true },
+        { path: join(this.squidHome, 'skills'), source: 'user-squid', rank: USER_SQUID_RANK, skipSystem: true },
         { path: join(this.agentsHome, 'skills'), source: 'user-agents', rank: USER_AGENTS_RANK },
       )
     }

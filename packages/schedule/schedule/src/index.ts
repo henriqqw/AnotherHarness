@@ -1,12 +1,12 @@
 /** Host-wide durable reminders and shared human/model management. */
 import { randomUUID } from 'node:crypto'
-import z from '@anotherharness/schemastery'
-import { Context, Service } from '@anotherharness/cordis'
-import { TypertRemoteService, Remote } from '@anotherharness/ah-typert-protocol'
-import type { Domain } from '@anotherharness/ah-storage-domain'
-import { delegationDepthOf } from '@anotherharness/ah-subagent'
-import type { SessionId } from '@anotherharness/ah-session'
-import type { SessionActivity } from '@anotherharness/ah-workspace'
+import z from '@squidharness/schemastery'
+import { Context, Service } from '@squidharness/cordis'
+import { TypertRemoteService, Remote } from '@squidharness/squid-typert-protocol'
+import type { Domain } from '@squidharness/squid-storage-domain'
+import { delegationDepthOf } from '@squidharness/squid-subagent'
+import type { SessionId } from '@squidharness/squid-session'
+import type { SessionActivity } from '@squidharness/squid-workspace'
 import { ScheduleRuntime } from './runtime.ts'
 import { scheduleDomain } from './storage.ts'
 import { deliveryHistoryPage } from './delivery-history.ts'
@@ -61,7 +61,7 @@ export {
 } from './domain.ts'
 
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Durable Host-wide reminder management. */
     schedule: ScheduleService

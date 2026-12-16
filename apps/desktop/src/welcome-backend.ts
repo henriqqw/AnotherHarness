@@ -1,4 +1,4 @@
-import type { ProductEvent } from '@anotherharness/ah-client-product-analytics/types'
+import type { ProductEvent } from '@squidharness/squid-client-product-analytics/types'
 /** Native welcome operations using the shared Web authentication and RPC APIs. */
 
 import { randomUUID } from 'node:crypto'

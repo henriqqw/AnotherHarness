@@ -5,13 +5,13 @@
  * Under the `ask` approval policy a reviewer denial asks the user; under
  * `never` it is final.
  *
- * @module @anotherharness/ah-experimental-auto-review
+ * @module @squidharness/squid-experimental-auto-review
  */
 
-import type {} from '@anotherharness/ah-working-directory'
-import type { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-agent-instructions'
+import type {} from '@squidharness/squid-working-directory'
+import type { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-agent-instructions'
 import {
   BlockAssembler,
   type ContentBlock,
@@ -20,17 +20,17 @@ import {
   type StreamChunk,
   type ToolCallId,
   type ToolSchema,
-} from '@anotherharness/ah-llm'
-import { deepFreeze } from '@anotherharness/ah-util-values'
-import { AUTO_PRESET } from '@anotherharness/ah-permission-presets'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-subagent'
-import type {} from '@anotherharness/ah-user-approval'
+} from '@squidharness/squid-llm'
+import { deepFreeze } from '@squidharness/squid-util-values'
+import { AUTO_PRESET } from '@squidharness/squid-permission-presets'
+import type { SessionEvent } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-subagent'
+import type {} from '@squidharness/squid-user-approval'
 import {
   RUN_CODE_NAME,
   type PreToolDecision,
   type ToolExecution,
-} from '@anotherharness/ah-tools'
+} from '@squidharness/squid-tools'
 
 /** Structured error name persisted for every final reviewer denial. */
 const AUTO_REVIEW_DENIED_ERROR_NAME = 'AutoReviewDeniedError'

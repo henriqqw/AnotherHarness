@@ -8,11 +8,11 @@ This note partially supersedes [Bounded recovery for transient LLM request failu
 
 ## Problem
 
-When the selected model answers with a rate or quota limit, the turn fails even when the user holds working credentials for another provider. `ah-llm-retry` recovers only the same route: normal mode gives up on a non-retryable code, an exhausted budget, or a provider delay above its cap, and `QUOTA` and `ACCOUNT_QUOTA` are not retryable by default. The bounded recovery note rejected failover because no consumer needed it; a user who lists the routes is that consumer.
+When the selected model answers with a rate or quota limit, the turn fails even when the user holds working credentials for another provider. `squid-llm-retry` recovers only the same route: normal mode gives up on a non-retryable code, an exhausted budget, or a provider delay above its cap, and `QUOTA` and `ACCOUNT_QUOTA` are not retryable by default. The bounded recovery note rejected failover because no consumer needed it; a user who lists the routes is that consumer.
 
 ## Decision
 
-`@anotherharness/ah-llm-fallback` is a base-bundle function plugin with an empty default chain, so it ships inert.
+`@squidharness/squid-llm-fallback` is a base-bundle function plugin with an empty default chain, so it ships inert.
 
 - **Only listed routes, only configured codes.** The user lists exact `{ provider, model, reasoningEffort? }` routes in order and the failure codes that start a fallback. The plugin never discovers, ranks, or chooses another route.
 - **Same turn, same step.** On `agent/request-error` the plugin asks downstream listeners first, keeps a downstream `retry`, and defers entirely to an `always`-mode route. Otherwise it cools the failed route, walks the chain, skips entries that are cooling or already failed in this step, unroutable, smaller than the projected context, or text-only while the request sends image bytes, and returns `retry` on the first remaining entry.

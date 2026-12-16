@@ -5,54 +5,54 @@
 /:
   en: c9eac4288ae5293a
   zh: fb718ad3c2da3e49
-/anotherharness-ah-lsp-stdio:
-  en: f509bf2b436ecb13
-  zh: 3cecdef3cf214866
-/anotherharness-ah-lsp-stdio/summary:
-  en: 01b7b6b090c21561
-  zh: 34dac6dcc9ff9c23
-/anotherharness-ah-lsp-stdio/table-of-contents:
+/squidharness-squid-lsp-stdio:
+  en: 3a002b9df70130b5
+  zh: 904ce8f48bdeaed5
+/squidharness-squid-lsp-stdio/summary:
+  en: 0c9e00a64ee6bac0
+  zh: eac35fcf7c8159de
+/squidharness-squid-lsp-stdio/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-lsp-stdio/use-this-package:
-  en: 4f3871896432f37b
-  zh: a497b0f3ddb2a740
-/anotherharness-ah-lsp-stdio/use-this-package/minimal-configuration:
-  en: b2f821f47cace9fe
-  zh: 2097caf18d7ce878
-/anotherharness-ah-lsp-stdio/use-this-package/what-a-query-does:
+/squidharness-squid-lsp-stdio/use-this-package:
+  en: c9105b28ab69f43f
+  zh: a8163ef3f238d98c
+/squidharness-squid-lsp-stdio/use-this-package/minimal-configuration:
+  en: 009713d470d0251b
+  zh: 7f6a412edee1229f
+/squidharness-squid-lsp-stdio/use-this-package/what-a-query-does:
   en: 41363baf8fdba020
   zh: d1a6193b1aa813ba
-/anotherharness-ah-lsp-stdio/use-this-package/observable-success-and-failures:
+/squidharness-squid-lsp-stdio/use-this-package/observable-success-and-failures:
   en: 57f3a82c014af107
   zh: 770fc617c1ab0eab
-/anotherharness-ah-lsp-stdio/use-this-package/security-boundary:
+/squidharness-squid-lsp-stdio/use-this-package/security-boundary:
   en: f1f7fef771bcaa6d
   zh: f11dcf771a6fecfc
-/anotherharness-ah-lsp-stdio/understand-the-implementation:
+/squidharness-squid-lsp-stdio/understand-the-implementation:
   en: 8a5efa64f5b12f88
   zh: 451548c05c045c22
-/anotherharness-ah-lsp-stdio/understand-the-implementation/design-philosophy:
+/squidharness-squid-lsp-stdio/understand-the-implementation/design-philosophy:
   en: 7e5e63f993a287f2
   zh: a5a01b22551e5d46
-/anotherharness-ah-lsp-stdio/understand-the-implementation/source-map:
+/squidharness-squid-lsp-stdio/understand-the-implementation/source-map:
   en: 601baa446f830c66
   zh: 8aaebaaae7081c82
-/anotherharness-ah-lsp-stdio/understand-the-implementation/protocol-behavior:
+/squidharness-squid-lsp-stdio/understand-the-implementation/protocol-behavior:
   en: 0f9bac88ad9448b8
   zh: f5d3a2e61a596003
-/anotherharness-ah-lsp-stdio/further-exploration:
-  en: 94459c558e124644
-  zh: 845924a9be723207
-/anotherharness-ah-lsp-stdio/model-experience:
-  en: 406cb1227552556d
-  zh: c2ce6351eb2285b4
-/anotherharness-ah-lsp-stdio/model-experience/kv-cache-effect:
-  en: 829d77713b5fed5c
-  zh: 0ce500537689a0cf
-/anotherharness-ah-lsp-stdio/known-limitations-and-deferred-work:
+/squidharness-squid-lsp-stdio/further-exploration:
+  en: 8f608f53c34f12d5
+  zh: 1124f1f4ec6bfa6a
+/squidharness-squid-lsp-stdio/model-experience:
+  en: 2803d9937214b96b
+  zh: 0e58868c2dfa5475
+/squidharness-squid-lsp-stdio/model-experience/kv-cache-effect:
+  en: 2255f5d0e7592bc0
+  zh: 2d56f96a31197bfb
+/squidharness-squid-lsp-stdio/known-limitations-and-deferred-work:
   en: dc4fc5797b3b2d38
   zh: f04e4159ce280218
-/anotherharness-ah-lsp-stdio/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-lsp-stdio/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

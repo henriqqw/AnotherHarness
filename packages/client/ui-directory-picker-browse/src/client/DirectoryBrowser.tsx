@@ -18,9 +18,9 @@ import clsx from 'clsx'
 import {
   Button, IconCheckOutlineRegular, IconChevronLeftOutlineRegular, IconChevronRightOutlineRegular, IconChevronUpOutlineRegular,
   IconEditOutlineRegular, IconSearchOutlineRegular, Modal, Tooltip,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { DirectoryEntry, DirectoryListing, DirectoryPlace, DirectoryPlaces } from '@anotherharness/ah-api-remotes/client'
-import type { Translate } from '@anotherharness/ah-client-locale/client'
+} from '@squidharness/squid-client-ui-primitives'
+import type { DirectoryEntry, DirectoryListing, DirectoryPlace, DirectoryPlaces } from '@squidharness/squid-api-remotes/client'
+import type { Translate } from '@squidharness/squid-client-locale/client'
 import { FolderGlyph, NewFolderGlyph, PlaceGlyph, RecentGlyph } from './icons.tsx'
 import css from './DirectoryBrowser.module.css'
 

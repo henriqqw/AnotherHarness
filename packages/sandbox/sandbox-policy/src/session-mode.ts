@@ -15,13 +15,13 @@
  * filesystem alike), so it lives here in the policy package rather than in any
  * one capability's seam.
  *
- * @module ah-sandbox-policy/session-mode
+ * @module squid-sandbox-policy/session-mode
  */
 
-import type { Session } from '@anotherharness/ah-session'
-import type { SandboxMode } from '@anotherharness/ah-sandbox'
+import type { Session } from '@squidharness/squid-session'
+import type { SandboxMode } from '@squidharness/squid-sandbox'
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /**
      * The session's sandbox mode was switched — log-only (like `approval/*`;

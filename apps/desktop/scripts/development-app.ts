@@ -28,7 +28,7 @@ export function prepareDevelopmentApp(options: DevelopmentAppOptions): string {
   const source = dirname(dirname(dirname(options.electron)))
   const bundle = join(options.directory, 'Harness Dev.app')
   const executable = join(bundle, 'Contents', 'MacOS', 'HarnessDev')
-  const stamp = join(bundle, 'Contents', 'Resources', 'ah-development.json')
+  const stamp = join(bundle, 'Contents', 'Resources', 'squid-development.json')
   const launcher = developmentLauncher(options, bundle)
   const identity = JSON.stringify({ ...options, launcher, plist: readFileSync(join(source, 'Contents', 'Info.plist'), 'utf8') })
   if (!existsSync(stamp) || readFileSync(stamp, 'utf8') !== identity) {
@@ -40,7 +40,7 @@ export function prepareDevelopmentApp(options: DevelopmentAppOptions): string {
       CFBundleName: 'Harness Dev',
       CFBundleDisplayName: 'Harness Dev',
       CFBundleExecutable: 'HarnessDev',
-      CFBundleURLTypes: [{ CFBundleURLName: 'AnotherHarness', CFBundleURLSchemes: ['ah'], CFBundleTypeRole: 'Viewer' }],
+      CFBundleURLTypes: [{ CFBundleURLName: 'SQUID', CFBundleURLSchemes: ['squid'], CFBundleTypeRole: 'Viewer' }],
     }
     for (const [key, value] of Object.entries(values)) {
       execFileSync('/usr/bin/plutil', ['-replace', key, '-json', JSON.stringify(value), plist])
@@ -61,10 +61,10 @@ export function prepareDevelopmentApp(options: DevelopmentAppOptions): string {
  */
 export function developmentLauncher(options: DevelopmentAppOptions, bundle: string): string {
   const environment = {
-    AH_HOME: options.home,
-    AH_DESKTOP_DEV_APP: '1',
-    AH_DESKTOP_HOST_INSPECT_PORT: String(options.hostPort),
-    AH_DESKTOP_OPEN_DEVTOOLS: options.openDevtools,
+    SQUID_HOME: options.home,
+    SQUID_DESKTOP_DEV_APP: '1',
+    SQUID_DESKTOP_HOST_INSPECT_PORT: String(options.hostPort),
+    SQUID_DESKTOP_OPEN_DEVTOOLS: options.openDevtools,
     ELECTRON_ENABLE_LOGGING: '1',
   }
   const args = [

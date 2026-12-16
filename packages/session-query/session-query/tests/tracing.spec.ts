@@ -1,25 +1,25 @@
-import { createUserMessage, createMessage } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
+import { createUserMessage, createMessage } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import SessionStore, { SessionLogOffset, SessionSeq, SESSION_FORMAT_VERSION, SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import type { Session, SessionEvent, SessionHeader, SessionId as SessionIdType } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import SessionStore, { SessionLogOffset, SessionSeq, SESSION_FORMAT_VERSION, SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import type { Session, SessionEvent, SessionHeader, SessionId as SessionIdType } from '@squidharness/squid-session'
 import SessionPersistence, {
   SessionPersistenceNotFoundError,
   SessionPersistenceRevision,
   SessionReadOnlyError,
-} from '@anotherharness/ah-session-persistence'
+} from '@squidharness/squid-session-persistence'
 import type {
   SessionAccess,
   SessionHandle,
   SessionHandleReadResult,
   SessionPersistenceSnapshot,
-} from '@anotherharness/ah-session-persistence'
-import { type SessionQueryErrorCode } from '@anotherharness/ah-session-query'
+} from '@squidharness/squid-session-persistence'
+import { type SessionQueryErrorCode } from '@squidharness/squid-session-query'
 import { TestSessionQueryEngine } from './test-service.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

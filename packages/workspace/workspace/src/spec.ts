@@ -2,13 +2,13 @@
  * The workspace domain declaration: record schema and the `defineDomain` spec
  * the registry opens. The zod schema validates the shipped format at the
  * durability boundary and is the direct source of a future RPC wire projection.
- * @module @anotherharness/ah-workspace/src/spec
+ * @module @squidharness/squid-workspace/src/spec
  */
 
 import { z } from 'zod'
-import { brandString } from '@anotherharness/ah-brand'
-import type { SessionId } from '@anotherharness/ah-session'
-import { defineDomain, domainTable } from '@anotherharness/ah-storage-domain'
+import { brandString } from '@squidharness/squid-brand'
+import type { SessionId } from '@squidharness/squid-session'
+import { defineDomain, domainTable } from '@squidharness/squid-storage-domain'
 import type { WorkspaceId } from './types.ts'
 
 /** Workspace id schema at the durable boundary; branding has no runtime representation. */

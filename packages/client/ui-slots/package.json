@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-client-ui-slots",
+  "name": "@squidharness/squid-client-ui-slots",
   "description": "Slot registry pure core: typed ordinary Slots and reusable Component Factories, derived props, Store seats, and renderer installation",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -23,15 +23,15 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "@anotherharness/ah-client-store": "workspace:*",
+    "@squidharness/squid-client-store": "workspace:*",
     "@types/react": "~18.3.1",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "files": [
     "lib/index.js",
     "lib/types/**/*.d.ts"
   ],
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   }
 }

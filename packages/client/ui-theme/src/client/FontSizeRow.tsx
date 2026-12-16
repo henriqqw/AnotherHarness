@@ -8,10 +8,10 @@
  */
 import {
   IconChevronDownOutlineRegular, IconChevronUpOutlineRegular,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { PropsLocale, PropsRuntime, PropsStore } from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-primitives'
+import type { PropsLocale, PropsRuntime, PropsStore } from '@squidharness/squid-client-ui-slots'
 import { FONT_SIZE_SPECS, type FontRole } from '../theme-settings.ts'
-import type {} from '@anotherharness/ah-client-ui-settings/client'
+import type {} from '@squidharness/squid-client-ui-settings/client'
 import type { createFontRowStore } from './settings-store.ts'
 import css from './FontSizeRow.module.css'
 

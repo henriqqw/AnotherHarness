@@ -1,11 +1,11 @@
-import { Context } from '@anotherharness/cordis'
-import type { GenerateOptions, StreamChunk } from '@anotherharness/ah-llm'
-import { LlmError } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import type { GenerateOptions, StreamChunk } from '@squidharness/squid-llm'
+import { LlmError } from '@squidharness/squid-llm'
 import { describe, expect, it } from 'vitest'
 import VisionBridge, {
   DEFAULT_INSTRUCTION, DEFAULT_MAX_TOKENS, describedImageText,
 } from '../src/index.ts'
-import type { ImageAttachmentRef } from '@anotherharness/ah-attachment'
+import type { ImageAttachmentRef } from '@squidharness/squid-attachment'
 
 const image: ImageAttachmentRef = {
   attachmentId: 'img-1', mediaType: 'image/png', bytes: 4, width: 2, height: 2,

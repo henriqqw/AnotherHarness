@@ -1,6 +1,6 @@
 /** Account sign-out confirmation with the current task impact. */
 import { useState } from 'react'
-import { Button, IconCloseOutlineRegular, Modal } from '@anotherharness/ah-client-ui-primitives'
+import { Button, IconCloseOutlineRegular, Modal } from '@squidharness/squid-client-ui-primitives'
 import type { AccountKey } from './locales.ts'
 import css from './SignInDialog.module.css'
 

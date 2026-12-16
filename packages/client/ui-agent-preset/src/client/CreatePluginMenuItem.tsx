@@ -1,9 +1,9 @@
 /** Create a plugin through the existing Creator flow from the Add plugin menu. */
 import { useEffect } from 'react'
-import type { SnapshotStore } from '@anotherharness/ah-client-store'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type {} from '@anotherharness/ah-client-ui-plugin-manager/client'
-import { IconAgentPresetOutlineRegular, MenuItemButton } from '@anotherharness/ah-client-ui-primitives'
+import type { SnapshotStore } from '@squidharness/squid-client-store'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-plugin-manager/client'
+import { IconAgentPresetOutlineRegular, MenuItemButton } from '@squidharness/squid-client-ui-primitives'
 import type { AgentPresetSettingsState } from './settings-store.ts'
 import css from './CreatePluginMenuItem.module.css'
 

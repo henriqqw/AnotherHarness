@@ -4,17 +4,17 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
 import * as yaml from 'js-yaml'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include, { entryListSchema } from '@anotherharness/cordis-plugin-include'
-import AgentRegistry, { installModelSelection } from '@anotherharness/ah-agent'
-import type { ModelSelectionRef } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import LlmRuntime from '@anotherharness/ah-llm'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include, { entryListSchema } from '@squidharness/cordis-plugin-include'
+import AgentRegistry, { installModelSelection } from '@squidharness/squid-agent'
+import type { ModelSelectionRef } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import LlmRuntime from '@squidharness/squid-llm'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
 import * as fallback from '../src/index.ts'
 import { comboEvents, fallbackEvents, rateLimit, ScriptedAdapter, text, turn } from './harness.ts'
 
@@ -57,7 +57,7 @@ async function shippedRow(): Promise<Record<string, unknown>> {
 }
 
 async function load(lines: readonly string[]): Promise<Context> {
-  root = await mkdtemp(join(tmpdir(), 'ah-llm-fallback-loader-'))
+  root = await mkdtemp(join(tmpdir(), 'squid-llm-fallback-loader-'))
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [...lines, ''].join('\n'))
   const ctx = context = new Context()
@@ -65,14 +65,14 @@ async function load(lines: readonly string[]): Promise<Context> {
   await ctx.plugin(Loader)
   ctx.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@anotherharness/ah-llm', LlmRuntime],
-    ['@anotherharness/ah-session', SessionStore],
-    ['@anotherharness/ah-session-projection', SessionProjectionRegistry],
-    ['@anotherharness/ah-system-prompt', SystemPrompt],
-    ['@anotherharness/ah-tools', ToolRuntime],
-    ['@anotherharness/ah-agent', AgentRegistry],
-    ['@anotherharness/ah-llm-fallback', fallback],
-    ['@anotherharness/ah-agent-loop', AgentLoop],
+    ['@squidharness/squid-llm', LlmRuntime],
+    ['@squidharness/squid-session', SessionStore],
+    ['@squidharness/squid-session-projection', SessionProjectionRegistry],
+    ['@squidharness/squid-system-prompt', SystemPrompt],
+    ['@squidharness/squid-tools', ToolRuntime],
+    ['@squidharness/squid-agent', AgentRegistry],
+    ['@squidharness/squid-llm-fallback', fallback],
+    ['@squidharness/squid-agent-loop', AgentLoop],
     ['route-observer', routeObserver],
   ])
   ctx.loader.internal = {
@@ -91,15 +91,15 @@ describe('llm-fallback Loader composition', () => {
   it('mounts the shipped base row inert', async () => {
     const row = await shippedRow()
     const ctx = await load([
-      '- name: \'@anotherharness/ah-llm\'',
-      '- name: \'@anotherharness/ah-session\'',
-      '- name: \'@anotherharness/ah-session-projection\'',
-      '- name: \'@anotherharness/ah-system-prompt\'',
-      '- name: \'@anotherharness/ah-tools\'',
-      '- name: \'@anotherharness/ah-agent\'',
+      '- name: \'@squidharness/squid-llm\'',
+      '- name: \'@squidharness/squid-session\'',
+      '- name: \'@squidharness/squid-session-projection\'',
+      '- name: \'@squidharness/squid-system-prompt\'',
+      '- name: \'@squidharness/squid-tools\'',
+      '- name: \'@squidharness/squid-agent\'',
       `- id: ${String(row.id)}`,
       `  name: '${String(row.name)}'`,
-      '- name: \'@anotherharness/ah-agent-loop\'',
+      '- name: \'@squidharness/squid-agent-loop\'',
       '  config: { agents: [] }',
     ])
     const adapter = new ScriptedAdapter([rateLimit()])
@@ -113,17 +113,17 @@ describe('llm-fallback Loader composition', () => {
 
   it('runs its prepended listeners outside model selection installed on a later agent', async () => {
     const ctx = await load([
-      '- name: \'@anotherharness/ah-llm\'',
-      '- name: \'@anotherharness/ah-session\'',
-      '- name: \'@anotherharness/ah-session-projection\'',
-      '- name: \'@anotherharness/ah-system-prompt\'',
-      '- name: \'@anotherharness/ah-tools\'',
-      '- name: \'@anotherharness/ah-agent\'',
+      '- name: \'@squidharness/squid-llm\'',
+      '- name: \'@squidharness/squid-session\'',
+      '- name: \'@squidharness/squid-session-projection\'',
+      '- name: \'@squidharness/squid-system-prompt\'',
+      '- name: \'@squidharness/squid-tools\'',
+      '- name: \'@squidharness/squid-agent\'',
       '- id: llm-fallback',
-      '  name: \'@anotherharness/ah-llm-fallback\'',
+      '  name: \'@squidharness/squid-llm-fallback\'',
       '  config:',
       '    chain: [{ provider: f, model: fm }]',
-      '- name: \'@anotherharness/ah-agent-loop\'',
+      '- name: \'@squidharness/squid-agent-loop\'',
       '  config: { agents: [] }',
     ])
     ctx.systemPrompt.section({ name: 'route', order: 0, text: 'route={{provider}}/{{model}}' })
@@ -147,18 +147,18 @@ describe('llm-fallback Loader composition', () => {
 
   it('gives a later prepended observer such as session-reference a route that resolves to a combo entry', async () => {
     const ctx = await load([
-      '- name: \'@anotherharness/ah-llm\'',
-      '- name: \'@anotherharness/ah-session\'',
-      '- name: \'@anotherharness/ah-session-projection\'',
-      '- name: \'@anotherharness/ah-system-prompt\'',
-      '- name: \'@anotherharness/ah-tools\'',
-      '- name: \'@anotherharness/ah-agent\'',
+      '- name: \'@squidharness/squid-llm\'',
+      '- name: \'@squidharness/squid-session\'',
+      '- name: \'@squidharness/squid-session-projection\'',
+      '- name: \'@squidharness/squid-system-prompt\'',
+      '- name: \'@squidharness/squid-tools\'',
+      '- name: \'@squidharness/squid-agent\'',
       '- id: llm-fallback',
-      '  name: \'@anotherharness/ah-llm-fallback\'',
+      '  name: \'@squidharness/squid-llm-fallback\'',
       '  config:',
       '    combos: [{ id: work, name: Work, entries: [{ provider: p, model: a }, { provider: f, model: b }] }]',
       '- name: route-observer',
-      '- name: \'@anotherharness/ah-agent-loop\'',
+      '- name: \'@squidharness/squid-agent-loop\'',
       '  config: { agents: [] }',
     ])
     const adapter = new ScriptedAdapter([text('on a')])

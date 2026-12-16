@@ -28,20 +28,20 @@
  * per-Session source.
  */
 
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-client-locale/client'
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-session/client'
-import type {} from '@anotherharness/ah-client-ui-sidebar/client'
-import type {} from '@anotherharness/ah-client-ui-sidebar-right/client'
-import type {} from '@anotherharness/ah-client-ui-tool/client'
-import type {} from '@anotherharness/ah-client-ui-workspace/client'
-import type { MainPanelId } from '@anotherharness/ah-client-ui-layout/client'
-import type {} from '@anotherharness/ah-api-remotes/client'
-import type {} from '@anotherharness/ah-client-connection/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { ScheduleCatalogEntry, ScheduleDeliveryHistoryRequest, ScheduleId, ScheduleUpdateRequest } from '@anotherharness/ah-schedule/client'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-client-locale/client'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-session/client'
+import type {} from '@squidharness/squid-client-ui-sidebar/client'
+import type {} from '@squidharness/squid-client-ui-sidebar-right/client'
+import type {} from '@squidharness/squid-client-ui-tool/client'
+import type {} from '@squidharness/squid-client-ui-workspace/client'
+import type { MainPanelId } from '@squidharness/squid-client-ui-layout/client'
+import type {} from '@squidharness/squid-api-remotes/client'
+import type {} from '@squidharness/squid-client-connection/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { ScheduleCatalogEntry, ScheduleDeliveryHistoryRequest, ScheduleId, ScheduleUpdateRequest } from '@squidharness/squid-schedule/client'
 import { createCatalogSource, type CatalogDeleteOutcome, type CatalogInjected } from './catalog-source.ts'
 import { createDeleteToastSource, ScheduleDeleteToast } from './DeleteToast.tsx'
 import { SCHEDULE_TASK_ID, SCHEDULE_TASK_KIND, scheduleTaskDefinition } from './definition.ts'
@@ -64,7 +64,7 @@ import { en as managerEn, zh as managerZh, type TaskManagerKey } from './task-ma
 const MANAGER_NS = 'schedule.manager'
 const PANEL_ID = 'schedules' as MainPanelId
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Active Schedule catalog copy. */
     'schedule.catalog': ScheduleCatalogKey

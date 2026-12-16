@@ -1,7 +1,7 @@
 /** Client-safe configuration form views and change notifications. */
 
-import type { Branded } from '@anotherharness/ah-brand'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+import type { Branded } from '@squidharness/squid-brand'
+import type { JsonValue } from '@squidharness/squid-util-values'
 
 /** Nominal id of one profile plugin entry. */
 export type SettingsNamespace = Branded<'SettingsNamespace'>
@@ -63,7 +63,7 @@ export interface SettingsDescribeValue {
   namespaces: SettingsNamespaceView[]
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /**
      * One profile entry's form values, availability, or page policy changed.

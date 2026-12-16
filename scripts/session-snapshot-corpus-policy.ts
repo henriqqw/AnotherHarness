@@ -1,7 +1,7 @@
 /** Retained V3 replay inputs, current-writer fixtures, and bounded older migration coverage. */
 
-import { SESSION_FORMAT_VERSION } from '@anotherharness/ah-session'
-import type { SnapshotSessionFormatManifest } from '@anotherharness/ah-session-snapshot'
+import { SESSION_FORMAT_VERSION } from '@squidharness/squid-session'
+import type { SnapshotSessionFormatManifest } from '@squidharness/squid-session-snapshot'
 
 /** One owning scenario's selected parent and child generations. */
 export interface SnapshotCorpusScenarioGenerations {

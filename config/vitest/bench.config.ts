@@ -5,7 +5,7 @@ import { standardDecoratorPlugin, vitestExecArgv } from './shared.ts'
 
 /**
  * CI performance gate. Node CPU cases use compiled plain-Node workers under
- * `benchmarks/.ah-build/`; browser cases drive built Client artifacts through
+ * `benchmarks/.squid-build/`; browser cases drive built Client artifacts through
  * the shared shipped-composition Web scaffold.
  * Files run one at a time so a measurement never shares the CPU with another
  * benchmark.
@@ -17,7 +17,7 @@ export default defineConfig({
   test: {
     execArgv: vitestExecArgv,
     setupFiles: ['./scripts/test-proxy-environment.ts'],
-    // Clears recorded timings before the run and renders benchmarks/.ah-report/report.html after it.
+    // Clears recorded timings before the run and renders benchmarks/.squid-report/report.html after it.
     globalSetup: ['./benchmarks/support/scaling-report.ts'],
     include: [
       'benchmarks/**/*.bench.ts',

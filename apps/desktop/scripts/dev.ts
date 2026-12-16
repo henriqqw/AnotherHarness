@@ -60,25 +60,25 @@ async function launchElectron(): Promise<void> {
   const require = createRequire(import.meta.url)
   const electron: unknown = require('electron')
   if (typeof electron !== 'string') throw new Error('desktop development: electron executable is unavailable')
-  const mainPort = debugPort('AH_DESKTOP_MAIN_INSPECT_PORT', 9229)
-  const rendererPort = debugPort('AH_DESKTOP_RENDERER_DEBUG_PORT', 9222)
-  const hostPort = debugPort('AH_DESKTOP_HOST_INSPECT_PORT', 9230)
-  const home = resolve(process.env.AH_HOME ?? join(DEVELOPMENT_ROOT, 'home'))
-  const userData = resolve(process.env.AH_DESKTOP_USER_DATA_DIR ?? join(DEVELOPMENT_ROOT, 'electron-user-data'))
+  const mainPort = debugPort('SQUID_DESKTOP_MAIN_INSPECT_PORT', 9229)
+  const rendererPort = debugPort('SQUID_DESKTOP_RENDERER_DEBUG_PORT', 9222)
+  const hostPort = debugPort('SQUID_DESKTOP_HOST_INSPECT_PORT', 9230)
+  const home = resolve(process.env.SQUID_HOME ?? join(DEVELOPMENT_ROOT, 'home'))
+  const userData = resolve(process.env.SQUID_DESKTOP_USER_DATA_DIR ?? join(DEVELOPMENT_ROOT, 'electron-user-data'))
   const environment: NodeJS.ProcessEnv = {
     ...process.env,
-    AH_HOME: home,
-    AH_DESKTOP_PRIMARY_RUNTIME_DIR: process.env.AH_DESKTOP_PRIMARY_RUNTIME_DIR ?? developmentRuntimeDirectory(),
-    AH_DESKTOP_HOST_INSPECT_PORT: String(hostPort),
-    AH_DESKTOP_OPEN_DEVTOOLS: process.env.AH_DESKTOP_OPEN_DEVTOOLS ?? '1',
+    SQUID_HOME: home,
+    SQUID_DESKTOP_PRIMARY_RUNTIME_DIR: process.env.SQUID_DESKTOP_PRIMARY_RUNTIME_DIR ?? developmentRuntimeDirectory(),
+    SQUID_DESKTOP_HOST_INSPECT_PORT: String(hostPort),
+    SQUID_DESKTOP_OPEN_DEVTOOLS: process.env.SQUID_DESKTOP_OPEN_DEVTOOLS ?? '1',
     ELECTRON_ENABLE_LOGGING: process.env.ELECTRON_ENABLE_LOGGING ?? '1',
   }
-  console.log(`desktop development: AH_HOME=${home}`)
+  console.log(`desktop development: SQUID_HOME=${home}`)
   console.log(`desktop development: userData=${userData}`)
   console.log(`desktop development: inspectors main=${String(mainPort)}, renderer=${String(rendererPort)}, host=${String(hostPort)}`)
   if (process.platform === 'darwin') {
     const executable = prepareDevelopmentApp({ electron, appRoot: APP_ROOT, directory: DEVELOPMENT_ROOT, home, userData,
-      mainPort, rendererPort, hostPort, openDevtools: environment.AH_DESKTOP_OPEN_DEVTOOLS! })
+      mainPort, rendererPort, hostPort, openDevtools: environment.SQUID_DESKTOP_OPEN_DEVTOOLS! })
     await run(executable, [], APP_ROOT, environment)
     return
   }

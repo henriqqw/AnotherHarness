@@ -1,7 +1,7 @@
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import sharp from 'sharp'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -29,9 +29,9 @@ afterEach(async () => {
 
 describe('request image verification', () => {
   it('rejects an encoded request whose decoded facts disagree with the encoder result', async () => {
-    const ahHome = await mkdtemp(join(tmpdir(), 'ah-request-verification-'))
-    homes.push(ahHome)
-    const attachments = new LocalAttachmentStore(new Context(), { ahHome })
+    const squidHome = await mkdtemp(join(tmpdir(), 'squid-request-verification-'))
+    homes.push(squidHome)
+    const attachments = new LocalAttachmentStore(new Context(), { squidHome })
     const source = new Uint8Array(await sharp({
       create: { width: 64, height: 32, channels: 3, background: { r: 12, g: 34, b: 56 } },
     }).png().toBuffer())

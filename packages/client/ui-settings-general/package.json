@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-client-ui-settings-general",
+  "name": "@squidharness/squid-client-ui-settings-general",
   "description": "Settings ownerless-copy and product onboarding plugin: the General section, shell trigger/header chrome content, settings dictionaries, and the versioned welcome notice",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -28,15 +28,15 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
-  "ah": {
+  "squid": {
     "client": {
       "inject": [
-        "@anotherharness/ah-client-ui-settings",
-        "@anotherharness/ah-client-locale",
-        "@anotherharness/ah-client-connection",
-        "@anotherharness/ah-api-remotes",
-        "@anotherharness/ah-client-ui-sidebar",
-        "@anotherharness/ah-client-shortcuts"
+        "@squidharness/squid-client-ui-settings",
+        "@squidharness/squid-client-locale",
+        "@squidharness/squid-client-connection",
+        "@squidharness/squid-api-remotes",
+        "@squidharness/squid-client-ui-sidebar",
+        "@squidharness/squid-client-shortcuts"
       ],
       "platform": "web"
     }
@@ -47,32 +47,32 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-api-remotes": "workspace:*",
-    "@anotherharness/ah-client-connection": "workspace:*",
-    "@anotherharness/ah-client-locale": "workspace:*",
-    "@anotherharness/ah-client-store": "workspace:*",
-    "@anotherharness/ah-client-test-runtime": "workspace:*",
-    "@anotherharness/ah-client-ui-primitives": "workspace:*",
-    "@anotherharness/ah-client-ui-renderer": "workspace:*",
-    "@anotherharness/ah-client-ui-session": "workspace:*",
-    "@anotherharness/ah-client-ui-settings": "workspace:*",
-    "@anotherharness/ah-client-ui-sidebar": "workspace:*",
-    "@anotherharness/ah-client-ui-slots": "workspace:*",
-    "@anotherharness/ah-remote-mock": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-api-remotes": "workspace:*",
+    "@squidharness/squid-client-connection": "workspace:*",
+    "@squidharness/squid-client-locale": "workspace:*",
+    "@squidharness/squid-client-store": "workspace:*",
+    "@squidharness/squid-client-test-runtime": "workspace:*",
+    "@squidharness/squid-client-ui-primitives": "workspace:*",
+    "@squidharness/squid-client-ui-renderer": "workspace:*",
+    "@squidharness/squid-client-ui-session": "workspace:*",
+    "@squidharness/squid-client-ui-settings": "workspace:*",
+    "@squidharness/squid-client-ui-sidebar": "workspace:*",
+    "@squidharness/squid-client-ui-slots": "workspace:*",
+    "@squidharness/squid-remote-mock": "workspace:*",
     "@types/react": "~18.3.1",
     "@types/react-dom": "~18.3.0",
     "clsx": "^2.0.0",
     "react": "^18.2.0",
-    "@anotherharness/ah-settings": "workspace:*",
+    "@squidharness/squid-settings": "workspace:*",
     "react-dom": "^18.2.0",
-    "@anotherharness/ah-client-shortcuts": "workspace:*"
+    "@squidharness/squid-client-shortcuts": "workspace:*"
   },
   "files": [
     "lib/index.js",

@@ -1,9 +1,9 @@
 /** Client scope generations route local events independently of Host Agent residency. */
-import { Context as CordisContext } from '@anotherharness/cordis'
-import type { Context, Fiber } from '@anotherharness/cordis'
-import type { ClientRemote } from '@anotherharness/ah-api-gateway/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { TypertRemoteScopeApi } from '@anotherharness/ah-typert-protocol'
+import { Context as CordisContext } from '@squidharness/cordis'
+import type { Context, Fiber } from '@squidharness/cordis'
+import type { ClientRemote } from '@squidharness/squid-api-gateway/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { TypertRemoteScopeApi } from '@squidharness/squid-typert-protocol'
 
 /** Client Cordis Context carrying one Agent identity and its scoped Remote namespaces. */
 export type AgentContext = Omit<Context, 'remote'> & {
@@ -11,7 +11,7 @@ export type AgentContext = Omit<Context, 'remote'> & {
 }
 
 /** Context tag written by {@link createScope}. */
-const kScope = Symbol('ah.client.scope')
+const kScope = Symbol('squid.client.scope')
 
 interface ScopeIdentity {
   readonly sessionId: SessionId

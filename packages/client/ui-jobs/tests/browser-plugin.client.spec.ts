@@ -3,14 +3,14 @@
  * registrations against the real SlotRegistry (with fiber teardown proving
  * removal — HMR safety), and the inert node entry.
  */
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { Context } from '@anotherharness/cordis'
-import { JobId } from '@anotherharness/ah-jobs/brand'
-import { SessionId } from '@anotherharness/ah-session/types'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { Context } from '@squidharness/cordis'
+import { JobId } from '@squidharness/squid-jobs/brand'
+import { SessionId } from '@squidharness/squid-session/types'
 import { describe, expect, it } from 'vitest'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import { stubConfigForm } from '@anotherharness/ah-client-test-runtime'
-import { apply as applyLocale, inject as localeInject } from '@anotherharness/ah-client-locale/client'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import { stubConfigForm } from '@squidharness/squid-client-test-runtime'
+import { apply as applyLocale, inject as localeInject } from '@squidharness/squid-client-locale/client'
 import { apply, inject } from '../src/client/index.ts'
 import type { JobListInjected } from '../src/client/JobListAction.tsx'
 import { apply as applyNode } from '../src/index.ts'

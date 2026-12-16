@@ -1,7 +1,7 @@
 /** Pure task-view derivation shared by the task board and the client projection. */
 
-import { brandString } from '@anotherharness/ah-brand'
-import type { SessionId } from '@anotherharness/ah-session'
+import { brandString } from '@squidharness/squid-brand'
+import type { SessionId } from '@squidharness/squid-session'
 import type { TeamState } from './projection.ts'
 import type { TeamTaskSnapshot, TeamTaskView } from './types.ts'
 

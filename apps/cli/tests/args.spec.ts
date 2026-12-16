@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { parseAhArgs } from '../src/args.ts'
+import { parseSquidArgs } from '../src/args.ts'
 
-const parse = (argv: string[], manageDesktopProfile = false) => parseAhArgs(argv, '1.2.3', manageDesktopProfile)
+const parse = (argv: string[], manageDesktopProfile = false) => parseSquidArgs(argv, '1.2.3', manageDesktopProfile)
 
 /** Capture the process exit code while muting Commander's output. */
 function exitCode(argv: string[], manageDesktopProfile = false): number {
@@ -20,7 +20,7 @@ function exitCode(argv: string[], manageDesktopProfile = false): number {
 
 afterEach(() => { vi.restoreAllMocks() })
 
-describe('parseAhArgs', () => {
+describe('parseSquidArgs', () => {
   it('routes profile boots and shorthand, handing the rest to the app', () => {
     expect(parse(['--profile', 'tui'])).toEqual({ mode: 'profile', profile: 'tui', patches: [], args: [] })
     expect(parse(['--profile', 'tui', '--patch', 'a.yml', '--patch', 'b.yml']))
@@ -115,8 +115,8 @@ describe('parseAhArgs', () => {
       .toEqual({ mode: 'plugin', profile: 'tui', args: ['add', 'turtle-ui'] })
     expect(parse(['plugin', '--profile', 'tui', 'remove', 'turtle-ui']))
       .toEqual({ mode: 'plugin', profile: 'tui', args: ['remove', 'turtle-ui'] })
-    expect(parse(['plugin', '--profile', 'tui', 'why', '@anotherharness/cordis']))
-      .toEqual({ mode: 'plugin', profile: 'tui', args: ['why', '@anotherharness/cordis'] })
+    expect(parse(['plugin', '--profile', 'tui', 'why', '@squidharness/cordis']))
+      .toEqual({ mode: 'plugin', profile: 'tui', args: ['why', '@squidharness/cordis'] })
     // Unknown pnpm flags forward verbatim.
     expect(parse(['plugin', '--profile', 'tui', 'add', '--save-dev', 'x']))
       .toEqual({ mode: 'plugin', profile: 'tui', args: ['add', '--save-dev', 'x'] })
@@ -138,7 +138,7 @@ describe('parseAhArgs', () => {
   ])('prints the plugin forwarder help for %j', (...argv: string[]) => {
     const stdout = vi.spyOn(process.stdout, 'write').mockReturnValue(true)
     expect(exitCode(argv)).toBe(0)
-    expect(stdout.mock.calls.map(([chunk]) => String(chunk)).join('')).toContain('Usage: ah plugin [options] [args...]')
+    expect(stdout.mock.calls.map(([chunk]) => String(chunk)).join('')).toContain('Usage: squid plugin [options] [args...]')
   })
 
   it.each(['desktop', 'Desktop', 'DESKTOP'])('permits installed Desktop plugin commands for %s', (profile) => {

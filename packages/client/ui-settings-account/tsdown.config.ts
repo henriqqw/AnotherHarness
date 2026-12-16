@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const bundle = clientBundle('@anotherharness/ah-client-ui-settings-account', ['lib/types/index.js'])
+const bundle = clientBundle('@squidharness/squid-client-ui-settings-account', ['lib/types/index.js'])
 
 export default ((options) => bundle(options).map(config => ({
   ...config,

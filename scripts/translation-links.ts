@@ -324,6 +324,7 @@ export function normalizeTranslationMarkdownLinks(
   visitResolvedDocumentLinks(markdown, context, skipTargets, (_node, destination, resolved) => {
     replacements.push(replacementFor(
       destination,
+      // The marker text feeds recorded pairing hashes; it keeps its pre-SQUID spelling so released records stay valid.
       `ah-translation-target:${resolved.pair.source}${resolved.suffix}`,
     ))
   }, tree)

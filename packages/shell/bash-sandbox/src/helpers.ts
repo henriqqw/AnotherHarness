@@ -1,7 +1,7 @@
 /** Shell-result projection over shared sandbox diagnostics. */
-import type { ShellRunResult } from '@anotherharness/ah-shell'
-import { matchesSignature } from '@anotherharness/ah-sandbox'
-export { isRunnerSpawnFailure, classifyRunnerFailure, matchesSignature } from '@anotherharness/ah-sandbox'
+import type { ShellRunResult } from '@squidharness/squid-shell'
+import { matchesSignature } from '@squidharness/squid-sandbox'
+export { isRunnerSpawnFailure, classifyRunnerFailure, matchesSignature } from '@squidharness/squid-sandbox'
 
 /**
  * Classify a failed run against the selected backend's denial dialect.

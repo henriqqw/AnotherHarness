@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import z from '@anotherharness/schemastery'
+import z from '@squidharness/schemastery'
 import { redactSecrets } from '../src/index.ts'
 
 const Profile = z.object({

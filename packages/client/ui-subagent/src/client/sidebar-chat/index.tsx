@@ -1,24 +1,24 @@
 /** Right-Sidebar presentation of an existing subagent Conversation. */
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type {
   ISessions, SessionReference,
-} from '@anotherharness/ah-api-session-controller/client'
-import type { ResourceProvider } from '@anotherharness/ah-client-resources/client'
-import type { ConversationViewsProps } from '@anotherharness/ah-client-ui-conversation/client'
-import type { SidebarRightTabDefinition } from '@anotherharness/ah-client-ui-sidebar-right/client'
+} from '@squidharness/squid-api-session-controller/client'
+import type { ResourceProvider } from '@squidharness/squid-client-resources/client'
+import type { ConversationViewsProps } from '@squidharness/squid-client-ui-conversation/client'
+import type { SidebarRightTabDefinition } from '@squidharness/squid-client-ui-sidebar-right/client'
 import type {
   PropsRenderFactories, PropsRenderSlots, PropsRuntime, TranslateNS,
-} from '@anotherharness/ah-client-ui-slots'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { SubagentAddress } from '@anotherharness/ah-subagent/client'
+} from '@squidharness/squid-client-ui-slots'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { SubagentAddress } from '@squidharness/squid-subagent/client'
 import type { NS } from '../locales.ts'
 import css from './SidebarChat.module.css'
 
 /** Stable implementation identity for the Sidebar tab body. */
-export const SUBAGENT_CHAT_ID = '@anotherharness/ah-client-ui-subagent'
+export const SUBAGENT_CHAT_ID = '@squidharness/squid-client-ui-subagent'
 
 /** Resource-address prefix for an embedded Session chat. */
-export const SUBAGENT_CHAT_ADDRESS = 'ah-resource://subagentchat/session/'
+export const SUBAGENT_CHAT_ADDRESS = 'squid-resource://subagentchat/session/'
 
 /** Value retained by one live chat resource occurrence. */
 export interface SubagentChatResource {
@@ -26,13 +26,13 @@ export interface SubagentChatResource {
   readonly reference: SessionReference
 }
 
-declare module '@anotherharness/ah-api-session-controller/client' {
+declare module '@squidharness/squid-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     sidebarChat: unknown
   }
 }
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface ResourceProtocolMap {
     subagentchat: SubagentChatResource
   }
@@ -68,7 +68,7 @@ export function parseSubagentChatAddress(value: string): SubagentAddress | undef
   } catch (_invalidUrl) {
     return undefined
   }
-  if (url.protocol !== 'ah-resource:' || url.hostname.toLowerCase() !== 'subagentchat') return undefined
+  if (url.protocol !== 'squid-resource:' || url.hostname.toLowerCase() !== 'subagentchat') return undefined
   const parts = url.pathname.split('/').filter(Boolean)
   if (parts.length !== 2 || parts[0] !== 'session') return undefined
   const parentSessionId = url.searchParams.get('parent')

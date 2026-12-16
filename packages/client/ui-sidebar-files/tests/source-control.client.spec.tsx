@@ -2,9 +2,9 @@
 /** Source-control decorations, the changed-files list, and Show file location in the Files tree. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent } from '@testing-library/react'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
-import type { WorkspaceGitStatus } from '@anotherharness/ah-api-workspace-files/types'
-import { fileAddressFor } from '@anotherharness/ah-util-workspace-path'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
+import type { WorkspaceGitStatus } from '@squidharness/squid-api-workspace-files/types'
+import { fileAddressFor } from '@squidharness/squid-util-workspace-path'
 import type { DirLevel } from '../src/client/store.ts'
 import { zh } from '../src/client/locales.ts'
 import { decorate, NO_DECORATIONS, readDecorations, slashPath, type WorkspaceGitStatusRemote } from '../src/client/git-status.ts'

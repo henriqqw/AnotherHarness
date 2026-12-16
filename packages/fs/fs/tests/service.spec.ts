@@ -1,13 +1,13 @@
 /**
  * Tests for the filesystem Service Definition: registration, duplicate-service
  * behavior, disposal, and the branded id factories. The provider primitives and
- * policy live in `ah-fs-local` and `ah-fs-observation-policy`; this seam owns only the
+ * policy live in `squid-fs-local` and `squid-fs-observation-policy`; this seam owns only the
  * abstract service contract, so a minimal fake backend exercises it.
  */
 
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { FileSystem, FsError, FsTargetKey, FsVersion } from '@anotherharness/ah-fs'
+import { Context } from '@squidharness/cordis'
+import { FileSystem, FsError, FsTargetKey, FsVersion } from '@squidharness/squid-fs'
 import type {
   FsDirEntry,
   FsEditOutcome,
@@ -17,7 +17,7 @@ import type {
   FsTarget,
   FsWriteIntent,
   FsWriteOutcome,
-} from '@anotherharness/ah-fs'
+} from '@squidharness/squid-fs'
 
 /** A minimal in-memory fake implementing the provider primitives. */
 class FakeFileSystem extends FileSystem {

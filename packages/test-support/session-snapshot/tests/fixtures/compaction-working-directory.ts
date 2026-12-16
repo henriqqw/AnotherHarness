@@ -1,6 +1,6 @@
 /** Fixed POSIX directory context for synthetic compaction pressure recordings. */
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-agent'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-agent'
 
 /** Stable Loader identity. */
 export const name = 'compaction-working-directory'

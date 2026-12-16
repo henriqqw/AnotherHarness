@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-tool-jobs",
+  "name": "@squidharness/squid-tool-jobs",
   "description": "Model-facing background job control tools (job_output, job_list, job_kill) over the ctx.jobs registry",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -27,26 +27,26 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-output-retention": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-jobs": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-output-retention": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-jobs": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-output-retention": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-jobs": "workspace:*",
-    "@anotherharness/ah-jobs-local": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-output-retention": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-jobs": "workspace:*",
+    "@squidharness/squid-jobs-local": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

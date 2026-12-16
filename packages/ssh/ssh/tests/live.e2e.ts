@@ -4,25 +4,25 @@ import { readFileSync } from 'node:fs'
 import { once } from 'node:events'
 import type { ChildProcess } from 'node:child_process'
 import { setTimeout as delay } from 'node:timers/promises'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { NodePtcRuntime } from '@anotherharness/ah-ptc-runtime-node'
-import Lsp from '@anotherharness/ah-lsp'
-import * as LspStdio from '@anotherharness/ah-lsp-stdio'
-import { SessionProjectionRegistry } from '@anotherharness/ah-session-projection'
-import { SandboxPolicyService } from '@anotherharness/ah-sandbox-policy'
-import { SshFileSystem } from '@anotherharness/ah-fs-ssh'
-import { SshSubprocessRuntime } from '@anotherharness/ah-subprocess-ssh'
-import { SshSandboxProvider } from '@anotherharness/ah-sandbox-ssh'
-import type { SandboxPolicy } from '@anotherharness/ah-sandbox'
-import type { SubprocessHandle } from '@anotherharness/ah-subprocess'
+import { NodePtcRuntime } from '@squidharness/squid-ptc-runtime-node'
+import Lsp from '@squidharness/squid-lsp'
+import * as LspStdio from '@squidharness/squid-lsp-stdio'
+import { SessionProjectionRegistry } from '@squidharness/squid-session-projection'
+import { SandboxPolicyService } from '@squidharness/squid-sandbox-policy'
+import { SshFileSystem } from '@squidharness/squid-fs-ssh'
+import { SshSubprocessRuntime } from '@squidharness/squid-subprocess-ssh'
+import { SshSandboxProvider } from '@squidharness/squid-sandbox-ssh'
+import type { SandboxPolicy } from '@squidharness/squid-sandbox'
+import type { SubprocessHandle } from '@squidharness/squid-subprocess'
 import { SshConnection, type Config } from '../src/index.ts'
 import { doneSchema, preparedSchema } from '../src/schemas.ts'
 
-const configPath = process.env.AH_SSH_TEST_CONFIG
-const bootstrap = process.env.AH_SSH_TEST_BOOTSTRAP
-const languageServer = process.env.AH_SSH_TEST_LSP
+const configPath = process.env.SQUID_SSH_TEST_CONFIG
+const bootstrap = process.env.SQUID_SSH_TEST_BOOTSTRAP
+const languageServer = process.env.SQUID_SSH_TEST_LSP
 const enabled = configPath !== undefined && process.platform !== 'win32'
 
 async function setup() {
@@ -72,7 +72,7 @@ describe.skipIf(!enabled)('POSIX SSH runtime acceptance', () => {
         stdio: { stdin: 'ignore', stdout: 'pipe', stderr: 'pipe', control: 'pipe' },
       }, preparedSchema)
       const endpoint = prepared.streams.control!
-      const attack = "let connected=false,secure=false;const s=require('node:tls').connect({path:process.argv[1],ciphers:'PSK-AES256-GCM-SHA384',minVersion:'TLSv1.2',maxVersion:'TLSv1.2',pskCallback:()=>({identity:'ah-stream',psk:Buffer.alloc(32)}),checkServerIdentity:()=>undefined});s.on('connect',()=>{connected=true});s.on('secureConnect',()=>{secure=true});s.on('error',()=>{});s.on('close',()=>process.stdout.write(JSON.stringify({connected,secure})));"
+      const attack = "let connected=false,secure=false;const s=require('node:tls').connect({path:process.argv[1],ciphers:'PSK-AES256-GCM-SHA384',minVersion:'TLSv1.2',maxVersion:'TLSv1.2',pskCallback:()=>({identity:'squid-stream',psk:Buffer.alloc(32)}),checkServerIdentity:()=>undefined});s.on('connect',()=>{connected=true});s.on('secureConnect',()=>{secure=true});s.on('error',()=>{});s.on('close',()=>process.stdout.write(JSON.stringify({connected,secure})));"
       const attacker = test.ctx.subprocess.spawn({
         argv: (await test.ctx.sandbox.confine([test.hello.executable, '-e', attack, endpoint.path], {
           mode: 'read-only', workspaceRoot: test.root,
@@ -157,7 +157,7 @@ describe.skipIf(!enabled)('POSIX SSH runtime acceptance', () => {
       expect(['EROFS', 'EPERM', 'EACCES']).toContain(facts.denied)
       if (test.hello.platform === 'linux') {
         expect(facts.pid).toBe(2)
-        expect(facts.cgroup).toMatch(/ah-subprocess-[^\n]+\.scope/)
+        expect(facts.cgroup).toMatch(/squid-subprocess-[^\n]+\.scope/)
       }
     } finally { await removeOwned(test) }
   }, 60_000)
@@ -221,7 +221,7 @@ describe.skipIf(!enabled)('POSIX SSH runtime acceptance', () => {
       })
       const [bytes] = await once(handle.stdout!, 'data') as [Buffer]
       const scope = `/sys/fs/cgroup${Buffer.from(bytes).toString().trim().split('::')[1]}`
-      expect(scope).toMatch(/ah-subprocess-[^\n]+\.scope$/)
+      expect(scope).toMatch(/squid-subprocess-[^\n]+\.scope$/)
       const scopeTarget = await observer.ctx.fs.resolve(scope)
       expect(await observer.ctx.fs.stat(scopeTarget)).toBeDefined()
       const sshChild = Reflect.get(victim.ctx.ssh, 'child') as ChildProcess

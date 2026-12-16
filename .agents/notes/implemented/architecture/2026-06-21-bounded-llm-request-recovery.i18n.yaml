@@ -6,23 +6,23 @@
   en: e70c9aac1fcddf5f
   zh: b4400453c43d00e3
 /agent-note-bounded-recovery-for-transient-llm-request-failures/problem:
-  en: 772a8599fb24c99b
-  zh: ac46503dac774cff
+  en: 922b670494eded65
+  zh: a4c4212faabe9b80
 /agent-note-bounded-recovery-for-transient-llm-request-failures/decision:
   en: a15c7c13f167e5ac
   zh: 63bcc2ef60c2f344
 /agent-note-bounded-recovery-for-transient-llm-request-failures/decision/preserve-failure-facts-without-embedding-policy:
-  en: 710ffc8965fe98f8
-  zh: c998f7f4f1e4d543
+  en: 781bf87004a7c3d5
+  zh: 64fa8f4833d71944
 /agent-note-bounded-recovery-for-transient-llm-request-failures/decision/put-retry-policy-on-the-existing-failed-step-extension-point:
-  en: 8e31c1f1cab7f8a1
-  zh: eca999670d216606
+  en: a67badc72d352e9c
+  zh: 7c499aa3eb56923c
 /agent-note-bounded-recovery-for-transient-llm-request-failures/decision/make-one-layer-own-visible-attempts:
   en: 57dbdd385f48bb3e
   zh: 5e15463fae4be582
 /agent-note-bounded-recovery-for-transient-llm-request-failures/decision/bound-stalled-streams-where-they-can-be-stopped:
-  en: e4ca2fe403c3fa1a
-  zh: bda7b8941df4e2ac
+  en: 1e913a60e3040441
+  zh: 822f2eea1b7c9d0b
 /agent-note-bounded-recovery-for-transient-llm-request-failures/decision/keep-attempts-separate-in-the-existing-log:
   en: 8f57db4bfd6e1c22
   zh: 67ac62217bb68570
@@ -30,11 +30,11 @@
   en: d98548839c9686df
   zh: f8c71fdf4126bfa2
 /agent-note-bounded-recovery-for-transient-llm-request-failures/alternatives-considered:
-  en: c3ab9975a0991a73
-  zh: c983529a33f9f92a
+  en: 24d9dcd5b7f87b03
+  zh: 116557cc22b5fd98
 /agent-note-bounded-recovery-for-transient-llm-request-failures/verification:
-  en: af12c638df31ea74
-  zh: 500651d169de48aa
+  en: 2d6fe39746cf5613
+  zh: 795d93b8972d18d9
 /agent-note-bounded-recovery-for-transient-llm-request-failures/consequences:
   en: 08659e8606455ada
   zh: 862080f8df5f28ec

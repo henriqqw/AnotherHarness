@@ -1,11 +1,11 @@
 /** Direct Messages transport with one cancellable lifecycle per model request. */
 
-import { attributionHeaders, LlmAdapter, LlmError } from '@anotherharness/ah-llm'
+import { attributionHeaders, LlmAdapter, LlmError } from '@squidharness/squid-llm'
 import type {
   GenerateOptions, ImageAttachmentAccessResolver, LlmHealthRequest, PreparedAdapterCall, StreamChunk,
-} from '@anotherharness/ah-llm'
-import type { DeepSeekLlmApiJson } from '@anotherharness/ah-deepseek-llm-api-extensions'
-import { idleWatchdog, timeoutOf } from '@anotherharness/ah-timeout'
+} from '@squidharness/squid-llm'
+import type { DeepSeekLlmApiJson } from '@squidharness/squid-deepseek-llm-api-extensions'
+import { idleWatchdog, timeoutOf } from '@squidharness/squid-timeout'
 import { modelInfo } from './model-info.ts'
 import type { DeepSeekAdapterOptions, DeepSeekConnectionOptions as Connection } from './types.ts'
 import { DeepSeekFileStore } from './file-store.ts'
@@ -135,8 +135,8 @@ export class DeepSeekAdapter<C extends Connection = Connection> extends LlmAdapt
             ...auth.headers,
             'anthropic-version': '2023-06-01',
             ...betas.length === 0 ? {} : { 'anthropic-beta': betas.join(',') },
-            ...options.sessionId === undefined ? {} : { 'x-another-harness-session-id': String(options.sessionId) },
-            ...options.purpose === 'compaction' ? { 'x-another-harness-compact': '1' } : {},
+            ...options.sessionId === undefined ? {} : { 'x-squidharness-session-id': String(options.sessionId) },
+            ...options.purpose === 'compaction' ? { 'x-squidharness-compact': '1' } : {},
           },
         })
         if (!response.ok) {

@@ -3,11 +3,11 @@
  * conversion, workspace-grouped location rendering with `file:`-URI resolution, complete-result
  * capping, and UI presentation. No I/O — a UI may call the presenter on live streaming and on
  * replay, so it depends only on the tool arguments.
- * @module @anotherharness/ah-tool-lsp/render
+ * @module @squidharness/squid-tool-lsp/render
  */
 
-import type { GenericCallView } from '@anotherharness/ah-tools'
-import type { LspHover, LspLocation, LspOperation, LspPosition } from '@anotherharness/ah-lsp'
+import type { GenericCallView } from '@squidharness/squid-tools'
+import type { LspHover, LspLocation, LspOperation, LspPosition } from '@squidharness/squid-lsp'
 import { posix, win32 } from 'node:path'
 import { fileURLToPath } from 'node:url'
 

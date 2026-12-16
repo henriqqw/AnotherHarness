@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { bindSnapshotSelector, makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { ShortcutCatalogEntry, ShortcutCommandId, ShortcutFixedCatalogEntry } from '@anotherharness/ah-client-shortcuts/client'
+import { bindSnapshotSelector, makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { ShortcutCatalogEntry, ShortcutCommandId, ShortcutFixedCatalogEntry } from '@squidharness/squid-client-shortcuts/client'
 import { ShortcutReference, ShortcutsRow } from '../src/client/Reference.tsx'
 import { createShortcutsStore } from '../src/client/store.ts'
 import { en, zh } from '../src/client/locales.ts'
-import { initialShortcutConfig, bindingIssue, normalizeBinding, presentBinding } from '@anotherharness/ah-client-shortcuts/protocol'
-import type { ShortcutConfigSnapshot } from '@anotherharness/ah-client-shortcuts/protocol'
+import { initialShortcutConfig, bindingIssue, normalizeBinding, presentBinding } from '@squidharness/squid-client-shortcuts/protocol'
+import type { ShortcutConfigSnapshot } from '@squidharness/squid-client-shortcuts/protocol'
 import { ShortcutRegistry } from '../../shortcuts/src/client/registry.ts'
 import { apply as hostApply } from '../src/index.ts'
 import { fixedCommands } from '../src/client/fixed.ts'
@@ -143,7 +143,7 @@ it('saves individual edits and disables changes when configuration cannot be rea
   await screen.findByText(en.saved)
   expect(screen.getAllByRole('dialog')).toHaveLength(1)
   act(() => { config.set({ ...config.getSnapshot(), status: 'unreadable', error: null }) })
-  expect(screen.getByRole('alert').textContent).toContain('this site’s localStorage entry ah.keybindings.v1')
+  expect(screen.getByRole('alert').textContent).toContain('this site’s localStorage entry squid.keybindings.v1')
   expect(screen.getByRole('alert').textContent).toContain('Check access permissions, then reload the page.')
   expect(screen.getByRole('alert').textContent).toContain(en['using-defaults'])
   act(() => { config.set({ ...config.getSnapshot(), error: 'future', usingDefaults: false }) })
@@ -253,7 +253,7 @@ it.each((['web', 'desktop'] as const).flatMap(runtime => (['invalid', 'future'] 
   act(() => { f.config.set({ ...f.config.getSnapshot(), status: 'unreadable', error, usingDefaults: false,
     document: { schemaVersion: 1, profiles: { [`${runtime}:macos`]: { 'settings.open': null } } } }) })
   const text = screen.getByRole('alert').textContent
-  expect(text).toContain(runtime === 'web' ? 'ah.keybindings.v1' : 'userData/keybindings.json')
+  expect(text).toContain(runtime === 'web' ? 'squid.keybindings.v1' : 'userData/keybindings.json')
   expect(text).toContain(error === 'future'
     ? dictionary === en ? 'Upgrade Harness' : '升级 Harness'
     : dictionary === en ? 'Back up and repair' : '先备份并修复')

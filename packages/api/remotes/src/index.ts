@@ -1,34 +1,34 @@
 /** Host BFF entry and Loader shell for the Remote contribution assembly. */
 
 import { homedir } from 'node:os'
-import type { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
+import type { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
 import type {
   TypertRemoteEventDispatch,
   TypertRemoteEventInvocation,
   TypertRemoteEventOutcome,
   TypertRemoteEventSource,
-} from '@anotherharness/ah-api-gateway'
-import { Deque } from '@anotherharness/ah-deque'
-import { carrierKeyOf } from '@anotherharness/ah-scope'
-import { isJsonValue, type JsonValue } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-api-gateway'
+import { Deque } from '@squidharness/squid-deque'
+import { carrierKeyOf } from '@squidharness/squid-scope'
+import { isJsonValue, type JsonValue } from '@squidharness/squid-util-values'
 import { API_REMOTE_FORWARDED_EVENTS } from './remote-events.ts'
 
 // The owner packages' client-safe `./types` exports carry the cordis `Events`
 // declarations for every allowlisted event. Pulling them into this face is what
 // makes the shape assertion below judge real signatures rather than an empty
 // event vocabulary.
-import type {} from '@anotherharness/ah-commands/types'
-import type {} from '@anotherharness/ah-cordis-host-runner/types'
-import type {} from '@anotherharness/ah-credentials/types'
-import type {} from '@anotherharness/ah-goal/types'
-import type {} from '@anotherharness/ah-llm/types'
-import type {} from '@anotherharness/ah-agent-preset-registry/types'
-import type {} from '@anotherharness/ah-permission-presets/types'
-import type {} from '@anotherharness/ah-settings/types'
-import type {} from '@anotherharness/ah-user-approval'
-import type {} from '@anotherharness/ah-user-questions'
-export type {} from '@anotherharness/ah-api-session-controller/types'
+import type {} from '@squidharness/squid-commands/types'
+import type {} from '@squidharness/squid-cordis-host-runner/types'
+import type {} from '@squidharness/squid-credentials/types'
+import type {} from '@squidharness/squid-goal/types'
+import type {} from '@squidharness/squid-llm/types'
+import type {} from '@squidharness/squid-agent-preset-registry/types'
+import type {} from '@squidharness/squid-permission-presets/types'
+import type {} from '@squidharness/squid-settings/types'
+import type {} from '@squidharness/squid-user-approval'
+import type {} from '@squidharness/squid-user-questions'
+export type {} from '@squidharness/squid-api-session-controller/types'
 
 export { API_REMOTE_FORWARDED_EVENTS } from './remote-events.ts'
 export type { ApiRemoteForwardedEvent } from './types.ts'

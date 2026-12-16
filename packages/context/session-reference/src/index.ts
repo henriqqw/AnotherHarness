@@ -2,24 +2,24 @@
  * Cross-session snapshot preparation. Hosts adapt mentions into structured
  * references; this service owns exact reads, projection, budgets, and durable context.
  *
- * @module @anotherharness/ah-session-reference
+ * @module @squidharness/squid-session-reference
  */
 
-import { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { Agent, PreStepDecision } from '@anotherharness/ah-agent'
-import { Remote, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
-import { createUserMessage, freezeMessage, LlmError } from '@anotherharness/ah-llm'
-import type { ContentBlock, LlmResolvedModelInfo, UserMessage } from '@anotherharness/ah-llm'
-import type { SessionId } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { Agent, PreStepDecision } from '@squidharness/squid-agent'
+import { Remote, TypertRemoteService } from '@squidharness/squid-typert-protocol'
+import { createUserMessage, freezeMessage, LlmError } from '@squidharness/squid-llm'
+import type { ContentBlock, LlmResolvedModelInfo, UserMessage } from '@squidharness/squid-llm'
+import type { SessionId } from '@squidharness/squid-session'
 // Type-only: the `title` projection key plus the live registry and durable
 // cache Context merges — the two projection faces discovery labels from.
-import type { ProjectionSnapshot } from '@anotherharness/ah-session-projection'
-import type {} from '@anotherharness/ah-session-projection-cache'
-import type {} from '@anotherharness/ah-session-title'
-import type {} from '@anotherharness/ah-subagent'
-import type {} from '@anotherharness/ah-system-prompt'
-import type { SessionRecord, SessionSurfaceSnapshot } from '@anotherharness/ah-session-query'
+import type { ProjectionSnapshot } from '@squidharness/squid-session-projection'
+import type {} from '@squidharness/squid-session-projection-cache'
+import type {} from '@squidharness/squid-session-title'
+import type {} from '@squidharness/squid-subagent'
+import type {} from '@squidharness/squid-system-prompt'
+import type { SessionRecord, SessionSurfaceSnapshot } from '@squidharness/squid-session-query'
 import { prepareReferenceOmission, REFERENCE_WARNING } from './spill.ts'
 import {
   DEFAULT_CANDIDATE_LIMIT,
@@ -63,7 +63,7 @@ ${REFERENCE_WARNING}
 `
 const PROMPT_SUFFIX = '\n</referenced-sessions>'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     sessionReferenceResolver: SessionReferenceResolver
   }

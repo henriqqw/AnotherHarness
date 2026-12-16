@@ -1,7 +1,7 @@
 /** Official reasoning content and its default Body Slot adapter. */
 import { memo, useMemo } from 'react'
-import { MarkdownText } from '@anotherharness/ah-client-ui-primitives'
-import type { FactoryComponentPropsOf, PropsRenderFactories, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import { MarkdownText } from '@squidharness/squid-client-ui-primitives'
+import type { FactoryComponentPropsOf, PropsRenderFactories, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import { markdownLabels } from '../markdown-labels.ts'
 
 type ReasoningBodyProps = PropsRuntime<'conversation.chat.reasoning.body'> & PropsRenderFactories

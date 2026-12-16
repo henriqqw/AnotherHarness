@@ -1,10 +1,10 @@
 /**
  * Process-local dynamic Plugin registry and its opaque identity mints.
- * @module @anotherharness/ah-cordis-host-runner/registry
+ * @module @squidharness/squid-cordis-host-runner/registry
  */
 
-import type { Fiber } from '@anotherharness/cordis'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { Fiber } from '@squidharness/cordis'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type {
   ApprovalRequestId, CordisDynamicPackageId, CordisDynamicPluginId, CordisDynamicPluginRunId,
   CordisDynamicRunMode, DynamicCordisRenderFailure, DynamicCordisRunAttempt,

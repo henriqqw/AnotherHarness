@@ -2,11 +2,11 @@
  * Send one health request and classify the reply. Only the classification
  * leaves this module: no header, URL, or body is returned or logged.
  *
- * @module @anotherharness/ah-llm-health/probe
+ * @module @squidharness/squid-llm-health/probe
  */
 
-import { parseProviderHeaders, parseModelListing, readJsonReply } from '@anotherharness/ah-llm'
-import type { LlmHealthRequest } from '@anotherharness/ah-llm'
+import { parseProviderHeaders, parseModelListing, readJsonReply } from '@squidharness/squid-llm'
+import type { LlmHealthRequest } from '@squidharness/squid-llm'
 import type { ProviderCheckResult } from './types.ts'
 
 /** Limits and clock of one probe. */

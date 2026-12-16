@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-session",
-  "description": "Event-sourced session store for the AnotherHarness",
+  "name": "@squidharness/squid-session",
+  "description": "Event-sourced session store for the SQUID",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -40,18 +40,18 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-scope": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-scope": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-scope": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*",
-    "@anotherharness/ah-typert-registry": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-scope": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*",
+    "@squidharness/squid-typert-registry": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-util-values": "workspace:*"
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-util-values": "workspace:*"
   }
 }

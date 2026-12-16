@@ -1,10 +1,10 @@
 /** The shell page's staged form over the composed shell executor entry. */
 
-import type { SnapshotStore } from '@anotherharness/ah-client-store'
+import type { SnapshotStore } from '@squidharness/squid-client-store'
 import {
   SettingsFormModel, settingsNumberField,
   type SettingsFieldState, type SettingsFormActions, type SettingsFormScope, type SettingsFormShell,
-} from '@anotherharness/ah-client-ui-primitives'
+} from '@squidharness/squid-client-ui-primitives'
 
 /** Profile entry id of the POSIX shell executor; the base bundle composes it off Windows. */
 export const BASH_NS = 'bash-sandbox'

@@ -1,16 +1,16 @@
 /** Inbox projection delivery and queue-operation transport. */
 
 import { describe, expect, onTestFinished } from 'vitest'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import type { InboxState } from '@anotherharness/ah-agent/types'
-import type { SessionControlFrame } from '@anotherharness/ah-api-session-controller/types'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { createUserMessage } from '@squidharness/squid-llm'
+import type { InboxState } from '@squidharness/squid-agent/types'
+import type { SessionControlFrame } from '@squidharness/squid-api-session-controller/types'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { SessionManager } from '../src/client/sessions/manager.ts'
-import { ok } from '@anotherharness/ah-remote-mock'
-import { createClientTest, type ClientTestFixtures, webApp } from '@anotherharness/ah-client-test-runtime/src/assembly/index.ts'
+import { ok } from '@squidharness/squid-remote-mock'
+import { createClientTest, type ClientTestFixtures, webApp } from '@squidharness/squid-client-test-runtime/src/assembly/index.ts'
 import type { SessionRemotes } from '../src/client/sessions/remotes.ts'
 
-const it = createClientTest({ roster: webApp.closure(['@anotherharness/ah-api-gateway']) })
+const it = createClientTest({ roster: webApp.closure(['@squidharness/squid-api-gateway']) })
 
 function makeManager(remote: ClientTestFixtures['remote']): SessionManager {
   const manager = new SessionManager(remote as unknown as SessionRemotes)

@@ -13,10 +13,10 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterAll, describe, expect, it, vi } from 'vitest'
 import * as yaml from 'js-yaml'
-import { entryListSchema } from '@anotherharness/cordis-plugin-include'
+import { entryListSchema } from '@squidharness/cordis-plugin-include'
 import { loadOverlayPatches, renderConfigDump } from '../src/index.ts'
 
-const NAME = 'ah-test-bin'
+const NAME = 'squid-test-bin'
 
 const tempRoots: string[] = []
 afterAll(() => {
@@ -24,7 +24,7 @@ afterAll(() => {
 })
 
 const tmp = (): string => {
-  const dir = mkdtempSync(join(tmpdir(), 'ah-config-dump-'))
+  const dir = mkdtempSync(join(tmpdir(), 'squid-config-dump-'))
   tempRoots.push(dir)
   return dir
 }
@@ -36,7 +36,7 @@ function writeBase(dir: string): string {
     '  name: ./noop.mjs',
     '  config:',
     '    value: base',
-    '    key: !!js process.env.AH_DUMP_SPEC',
+    '    key: !!js process.env.SQUID_DUMP_SPEC',
     '- id: untouched',
     '  name: ./noop.mjs',
     '',
@@ -53,7 +53,7 @@ describe('renderConfigDump', () => {
       '- id: shared',
       '  config:',
       '    value: surface',
-      '    key: !!js process.env.AH_DUMP_SPEC',
+      '    key: !!js process.env.SQUID_DUMP_SPEC',
       '- insert:',
       '    - id: surface-extra',
       '      name: ./noop.mjs',
@@ -81,7 +81,7 @@ describe('renderConfigDump', () => {
       {
         id: 'shared',
         name: './noop.mjs',
-        config: { value: 'surface', key: { __jsExpr: 'process.env.AH_DUMP_SPEC' } },
+        config: { value: 'surface', key: { __jsExpr: 'process.env.SQUID_DUMP_SPEC' } },
       },
       { id: 'untouched', name: './noop.mjs' },
       {
@@ -91,7 +91,7 @@ describe('renderConfigDump', () => {
       },
     ])
     // Unevaluated: the expression text round-trips as a !!js scalar.
-    expect(dump).toContain('!!js process.env.AH_DUMP_SPEC')
+    expect(dump).toContain('!!js process.env.SQUID_DUMP_SPEC')
     // Source separators: origin file, plus every layer that changed the
     // row; an inserted row carries the inserting layer as its origin.
     expect(dump).toContain('# == base.yml, patched by surface.yml')

@@ -1,9 +1,9 @@
 /** Bounded, cancellable commands under the calling Session's existing file policy. */
 
-import type { Context } from '@anotherharness/cordis'
-import type { SandboxExecutionPolicy } from '@anotherharness/ah-sandbox'
-import type { SubprocessCollectedOutputs } from '@anotherharness/ah-subprocess'
-import { deadline } from '@anotherharness/ah-timeout'
+import type { Context } from '@squidharness/cordis'
+import type { SandboxExecutionPolicy } from '@squidharness/squid-sandbox'
+import type { SubprocessCollectedOutputs } from '@squidharness/squid-subprocess'
+import { deadline } from '@squidharness/squid-timeout'
 
 /** Resolved process resource limits owned by the worktree service. */
 export interface ProcessConfig {

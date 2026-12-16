@@ -8,11 +8,11 @@ Status: implemented
 
 ## 问题
 
-当所选模型返回速率或配额限制时，即使用户持有另一个提供方的可用凭据，轮次仍会失败。`ah-llm-retry` 只恢复同一路由：normal mode 遇到不可重试的 code、耗尽的预算或超过上限的提供方延迟时会放弃，而 `QUOTA` 和 `ACCOUNT_QUOTA` 默认不可重试。有界恢复笔记因为没有使用方而拒绝了切换；列出路由的用户就是这个使用方。
+当所选模型返回速率或配额限制时，即使用户持有另一个提供方的可用凭据，轮次仍会失败。`squid-llm-retry` 只恢复同一路由：normal mode 遇到不可重试的 code、耗尽的预算或超过上限的提供方延迟时会放弃，而 `QUOTA` 和 `ACCOUNT_QUOTA` 默认不可重试。有界恢复笔记因为没有使用方而拒绝了切换；列出路由的用户就是这个使用方。
 
 ## 决策
 
-`@anotherharness/ah-llm-fallback` 是 base bundle 中的函数插件，默认回退链为空，因此交付时不起作用。
+`@squidharness/squid-llm-fallback` 是 base bundle 中的函数插件，默认回退链为空，因此交付时不起作用。
 
 - **只用列出的路由，只针对配置的 code。** 用户按顺序列出精确的 `{ provider, model, reasoningEffort? }` 路由，以及触发回退的失败 code。插件从不发现、排序或选择其他路由。
 - **同一轮次、同一步骤。** 在 `agent/request-error` 上，插件先询问下游监听器，保留下游的 `retry`，并对 `always` mode 的路由完全让步。否则它让失败路由进入冷却，遍历回退链，跳过正在冷却或本步骤已失败、无法路由、小于预估上下文、或在请求发送图片字节时只支持文本的条目，并在第一个剩余条目上返回 `retry`。

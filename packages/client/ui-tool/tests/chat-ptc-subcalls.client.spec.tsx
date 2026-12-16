@@ -2,20 +2,20 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent } from '@testing-library/react'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import type {
   ChatSnapshot, StartedToolCall, ToolCallBlock, ToolResultNode,
-} from '@anotherharness/ah-client-ui-chat/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { SlotTestRuntime, stubConfigForm } from '@anotherharness/ah-client-test-runtime'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import type { PropsRenderSlots } from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-chat/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { SlotTestRuntime, stubConfigForm } from '@squidharness/squid-client-test-runtime'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import type { PropsRenderSlots } from '@squidharness/squid-client-ui-slots'
 import {
   ConversationEventRegistry, ConversationViewRegistry, EMPTY_CONVERSATION_SNAPSHOT, type ConvViewOwnerProps,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import { en as conversationEn, NS as CONVERSATION_NS, zh as conversationZh } from '@anotherharness/ah-client-ui-conversation/src/client/locales.ts'
-import { apply as applyChat, inject as injectChat } from '@anotherharness/ah-client-ui-chat/client'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-client-ui-conversation/client'
+import { en as conversationEn, NS as CONVERSATION_NS, zh as conversationZh } from '@squidharness/squid-client-ui-conversation/src/client/locales.ts'
+import { apply as applyChat, inject as injectChat } from '@squidharness/squid-client-ui-chat/client'
+import { PartialArguments } from '@squidharness/squid-util-values'
 import { apply as applyTool, inject as injectTool } from '../src/client/apply.ts'
 import { toolChatSnapshot } from './tool-fixtures.client.ts'
 
@@ -237,7 +237,7 @@ describe('run_code sub-calls through the real chat machinery', () => {
     const view = mountApp(b.runtime)
     view.getByText('notes/demo.txt').click()
     await vi.waitFor(() => {
-      expect(b.sidebarRight.openResource).toHaveBeenCalledWith('ah-resource://file/session/s1/notes/demo.txt')
+      expect(b.sidebarRight.openResource).toHaveBeenCalledWith('squid-resource://file/session/s1/notes/demo.txt')
     })
     expect(b.openWorkspacePath).not.toHaveBeenCalled()
     view.getByText('List notes').click()

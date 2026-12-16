@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { SessionSeq } from '@anotherharness/ah-session/types'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
+import { SessionSeq } from '@squidharness/squid-session/types'
+import type { SessionEvent } from '@squidharness/squid-session/types'
 import type { SystemPromptNode } from '../src/client/contract/request-inspection.ts'
 import { inspectRequestPrompt } from '../src/client/contract/request-inspection.ts'
 

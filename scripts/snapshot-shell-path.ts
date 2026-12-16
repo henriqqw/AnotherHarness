@@ -1,6 +1,6 @@
 /** Exact recorded shell-command path translation; execution and reported outcomes remain real. */
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-shell'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-shell'
 
 export const name = 'snapshot-shell-path'
 export const inject = ['shell']

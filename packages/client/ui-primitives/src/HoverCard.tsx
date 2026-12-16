@@ -230,7 +230,7 @@ export function HoverCard({
       data-closing={closing || undefined}
       style={{
         ...pos, minHeight: copied && copyHeightRef.current !== null ? copyHeightRef.current : undefined,
-        '--ah-hover-preview-fade': `${PREVIEW_FADE_MS}ms`,
+        '--squid-hover-preview-fade': `${PREVIEW_FADE_MS}ms`,
       } as CSSProperties}
       role={copyable ? 'button' : undefined}
       tabIndex={copyable ? 0 : undefined}

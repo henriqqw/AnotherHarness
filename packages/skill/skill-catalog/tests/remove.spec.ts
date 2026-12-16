@@ -20,9 +20,9 @@ function fingerprint(dir: string): Record<string, string> {
 
 describe('skill catalog remove', () => {
   it('AC-7: remove deletes only the managed copy and the ledger entry', async () => {
-    const folder = scratch('ah-skill-catalog-local-')
+    const folder = scratch('squid-skill-catalog-local-')
     writeTree(folder, { 'keep/SKILL.md': skillText('keep'), 'drop/SKILL.md': skillText('drop'), 'drop/run.sh': 'echo\n' })
-    const authoring = scratch('ah-skill-catalog-authoring-')
+    const authoring = scratch('squid-skill-catalog-authoring-')
     writeTree(authoring, { 'drop/SKILL.md': skillText('drop', 'The user wrote this.') })
     const { catalog, root, ctx } = await catalogHarness({ config: { sources: [{ id: 'mine', kind: 'local', path: folder }] } })
     await catalog.refresh({ sourceId: sourceId('mine') })
@@ -39,7 +39,7 @@ describe('skill catalog remove', () => {
   })
 
   it('AC-7: a skill removed while the installed list is read is left out of it', async () => {
-    const folder = scratch('ah-skill-catalog-local-')
+    const folder = scratch('squid-skill-catalog-local-')
     writeTree(folder, { 'keep/SKILL.md': skillText('keep'), 'drop/SKILL.md': skillText('drop') })
     const { catalog } = await catalogHarness({ config: { sources: [{ id: 'mine', kind: 'local', path: folder }] } })
     await catalog.refresh({ sourceId: sourceId('mine') })
@@ -50,9 +50,9 @@ describe('skill catalog remove', () => {
   })
 
   it('AC-7: a managed directory replaced by a junction is unlinked without touching its target, and a missing one is skipped', async () => {
-    const folder = scratch('ah-skill-catalog-local-')
+    const folder = scratch('squid-skill-catalog-local-')
     writeTree(folder, { 'linked/SKILL.md': skillText('linked'), 'missing/SKILL.md': skillText('missing') })
-    const target = scratch('ah-skill-catalog-target-')
+    const target = scratch('squid-skill-catalog-target-')
     writeTree(target, { 'SKILL.md': skillText('linked'), 'precious.txt': 'keep me\n' })
     const untouched = fingerprint(target)
     const { catalog, root } = await catalogHarness({ config: { sources: [{ id: 'mine', kind: 'local', path: folder }] } })

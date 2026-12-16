@@ -1,6 +1,6 @@
-/** DeepSeek Files API identifiers. @module ah-llm-deepseek/file-id */
+/** DeepSeek Files API identifiers. @module squid-llm-deepseek/file-id */
 
-import type { Branded } from '@anotherharness/ah-brand'
+import type { Branded } from '@squidharness/squid-brand'
 
 /** Opaque identifier returned by the DeepSeek Files API. */
 export type DeepSeekFileId = Branded<'DeepSeekFileId'>

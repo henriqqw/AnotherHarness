@@ -1,7 +1,7 @@
 /** Provider activation remains lazy and rejects relative deployment paths. */
-import { Context } from '@anotherharness/cordis'
-import LocalSubprocess from '@anotherharness/ah-subprocess-local'
-import SpeechToText from '@anotherharness/ah-experimental-speech-to-text'
+import { Context } from '@squidharness/cordis'
+import LocalSubprocess from '@squidharness/squid-subprocess-local'
+import SpeechToText from '@squidharness/squid-experimental-speech-to-text'
 import { afterEach, expect, it, vi } from 'vitest'
 import * as Provider from '../src/index.ts'
 import { SenseVoiceWorker } from '../src/recognizer.ts'

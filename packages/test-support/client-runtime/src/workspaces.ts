@@ -1,10 +1,10 @@
 /** Test-owned workspaces face: the renderer standard-kit observable plus recorded actions. */
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import type {
   IWorkspaces, WorkspaceId, WorkspaceSnapshot, WorkspaceView,
-} from '@anotherharness/ah-api-workspace-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { SnapshotStore } from '@anotherharness/ah-client-store'
+} from '@squidharness/squid-api-workspace-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { SnapshotStore } from '@squidharness/squid-client-store'
 import { workspaceSnapshot } from './fixtures.ts'
 import type { FixtureSnapshot, Stabilizer } from './fixtures.ts'
 

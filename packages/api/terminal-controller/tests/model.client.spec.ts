@@ -1,12 +1,12 @@
 /** Browser view ownership across slow RPCs, remounts and transport generations. */
 import { setImmediate } from 'node:timers/promises'
 import { afterEach, expect, it, vi } from 'vitest'
-import { RemoteStream, RemoteStreamCarrierError, type ClientRemote, type RemoteStreamOptions } from '@anotherharness/ah-api-gateway/client'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { RemoteError, type RemoteResult } from '@anotherharness/ah-typert-protocol'
-import { streamMethod } from '@anotherharness/ah-remote-mock'
-import type {} from '@anotherharness/ah-api-terminal-controller/remote'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { RemoteStream, RemoteStreamCarrierError, type ClientRemote, type RemoteStreamOptions } from '@squidharness/squid-api-gateway/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { RemoteError, type RemoteResult } from '@squidharness/squid-typert-protocol'
+import { streamMethod } from '@squidharness/squid-remote-mock'
+import type {} from '@squidharness/squid-api-terminal-controller/remote'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { TerminalView, type TerminalRemote } from '../src/client/model.ts'
 import type { TerminalEnvironment, TerminalFrame, WebTerminalId, WebTerminalInfo } from '../src/types.ts'
 

@@ -4,10 +4,10 @@
  * one fails with NO_ADAPTER, and neither method is a Remote.
  */
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { remoteMethods } from '@anotherharness/ah-typert-protocol'
-import LlmRuntime, { LlmAdapter } from '@anotherharness/ah-llm'
-import type { GenerateOptions, LlmHealthRequest, StreamChunk } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import { remoteMethods } from '@squidharness/squid-typert-protocol'
+import LlmRuntime, { LlmAdapter } from '@squidharness/squid-llm'
+import type { GenerateOptions, LlmHealthRequest, StreamChunk } from '@squidharness/squid-llm'
 
 class DefaultAdapter extends LlmAdapter {
   async * stream(_options: GenerateOptions): AsyncIterable<StreamChunk> {

@@ -1,7 +1,7 @@
 /** Weak identity index for materialized Nodes, Groups, Turn/Step locations, and their Data readers. */
 
-import type { ChatSnapshot } from '@anotherharness/ah-client-ui-chat/client'
-import type { ConversationBinding, GroupKey, StepLocation, TurnLocation } from '@anotherharness/ah-client-ui-conversation/client'
+import type { ChatSnapshot } from '@squidharness/squid-client-ui-chat/client'
+import type { ConversationBinding, GroupKey, StepLocation, TurnLocation } from '@squidharness/squid-client-ui-conversation/client'
 import type { InspectorChatTarget, InspectorObjectReference } from '../objects.ts'
 
 type Reference = Omit<InspectorObjectReference, 'rowKey'>

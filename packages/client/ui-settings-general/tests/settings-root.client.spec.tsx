@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
-import type { ShortcutCatalogEntry, ShortcutCommandId } from '@anotherharness/ah-client-shortcuts/client'
+import type { ShortcutCatalogEntry, ShortcutCommandId } from '@squidharness/squid-client-shortcuts/client'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import type { SettingsRootComponentProps } from '../src/client/shell-contract.ts'
 import { en, zh } from '../src/client/locales.ts'
-import { Modal } from '@anotherharness/ah-client-ui-primitives'
+import { Modal } from '@squidharness/squid-client-ui-primitives'
 import { mount, openPanel } from './settings-root-fixture.tsx'
 
 afterEach(() => {

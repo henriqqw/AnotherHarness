@@ -1,22 +1,22 @@
-/** Shared profile package operations used by ah plugin and the running manager. */
+/** Shared profile package operations used by squid plugin and the running manager. */
 import { once } from 'node:events'
 import { existsSync, readFileSync } from 'node:fs'
 import { mkdir, mkdtemp, open, rm } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { execa } from 'execa'
-import type { EntryOptions } from '@anotherharness/cordis-plugin-loader'
-import { withFileLock, writeFileAtomic } from '@anotherharness/ah-atomic-write'
+import type { EntryOptions } from '@squidharness/cordis-plugin-loader'
+import { withFileLock, writeFileAtomic } from '@squidharness/squid-atomic-write'
 import {
   DEFAULT_PROFILE_BUNDLES, bundlePatchPaths, initProfile, PROFILE_TEMPLATES, readProfileManifest,
   resolveBundleDir, resolveProfileDir, loadOverlayPatches, composeEntries, readProfileVersionExemptions,
   evaluatePluginCompatibility, pluginCompatibilityWarning, type ProfileManifest,
-} from '@anotherharness/ah-app-boot'
-import { scrubbedParentEnv } from '@anotherharness/ah-subprocess'
+} from '@squidharness/squid-app-boot'
+import { scrubbedParentEnv } from '@squidharness/squid-subprocess'
 import { parseInstallSpec } from './install-spec.ts'
 import { awaitTreeGone, leadsOwnGroup, treeAlive, type RunTree } from './run-tree.ts'
 import { incompatiblePlugin } from './failure.ts'
 import type { IncompatiblePlugin, PackageResult, Registry } from './types.ts'
-export { setProfileVersionExemption, readProfileVersionExemptions } from '@anotherharness/ah-app-boot'
+export { setProfileVersionExemption, readProfileVersionExemptions } from '@squidharness/squid-app-boot'
 
 /** Profile and invocation locations supplied by the launcher. */
 export interface PackageOperationContext {
@@ -30,7 +30,7 @@ export interface PackageOperationContext {
 
 /** Output and cancellation policy for one pnpm operation. */
 export interface PackageOperationOptions {
-  /** The pnpm executable name or path; resolved through `PATH` like the `ah plugin` command. Defaults to `pnpm`. */
+  /** The pnpm executable name or path; resolved through `PATH` like the `squid plugin` command. Defaults to `pnpm`. */
   command?: string
   /** Prefix arguments for an application-owned executable. */
   args?: readonly string[]
@@ -72,9 +72,9 @@ export function anchorPathSpec(argument: string, cwd: string): string {
  * @returns Resolved metadata, or undefined for packages without bundle metadata.
  */
 export function bundleManifest(name: string, dir: string, anchor: string): ProfileManifest | undefined {
-  const packageDir = resolveBundleDir('ah', name, anchor, dir)
-  const manifest = readProfileManifest('ah', packageDir)
-  return manifest.ah?.bundle?.patch === undefined ? undefined : manifest
+  const packageDir = resolveBundleDir('squid', name, anchor, dir)
+  const manifest = readProfileManifest('squid', packageDir)
+  return manifest.squid?.bundle?.patch === undefined ? undefined : manifest
 }
 
 /** Atomically save a profile manifest while retaining unrelated fields.
@@ -87,10 +87,10 @@ export async function saveManifest(dir: string, manifest: ProfileManifest): Prom
 
 /** Reconcile package removals and newly installed bundles without re-enabling retained dependencies. */
 async function reconcile(before: ProfileManifest, dir: string, anchor: string, options: PackageOperationOptions): Promise<void> {
-  const after = readProfileManifest('ah', dir)
+  const after = readProfileManifest('squid', dir)
   const dependencies = Object.keys(after.dependencies ?? {})
   const beforeDeps = new Set(Object.keys(before.dependencies ?? {}))
-  const previous = after.ah?.profile?.bundles ?? []
+  const previous = after.squid?.profile?.bundles ?? []
   const bundles = previous.filter((name) => {
     if (!beforeDeps.has(name) && !dependencies.includes(name)) return true
     return dependencies.includes(name) && bundleManifest(name, dir, anchor) !== undefined
@@ -98,17 +98,17 @@ async function reconcile(before: ProfileManifest, dir: string, anchor: string, o
   for (const name of dependencies) {
     if (beforeDeps.has(name)) continue
     const metadata = bundleManifest(name, dir, anchor)
-    if (metadata?.ah?.bundle === undefined) {
-      options.onOutput?.(`ah: warning: ${name} declares no ah.bundle — installed as a plain dependency, not a profile layer\n`, 'stderr')
+    if (metadata?.squid?.bundle === undefined) {
+      options.onOutput?.(`squid: warning: ${name} declares no squid.bundle — installed as a plain dependency, not a profile layer\n`, 'stderr')
       continue
     }
-    for (const file of bundlePatchPaths(resolveBundleDir('ah', name, anchor, dir), metadata.ah.bundle)) loadOverlayPatches('ah', file)
+    for (const file of bundlePatchPaths(resolveBundleDir('squid', name, anchor, dir), metadata.squid.bundle)) loadOverlayPatches('squid', file)
     if (!bundles.includes(name)) {
       bundles.push(name)
     }
   }
   if (JSON.stringify(previous) === JSON.stringify(bundles)) return
-  after.ah = { ...after.ah, profile: { ...after.ah?.profile, bundles } }
+  after.squid = { ...after.squid, profile: { ...after.squid?.profile, bundles } }
   await saveManifest(dir, after)
 }
 
@@ -228,11 +228,11 @@ async function activeRecordedRun(dir: string): Promise<string | undefined> {
     void error
   }
   if (tree === undefined) {
-    return `ah: ${path} does not name a package run; delete it once no earlier package operation is still running in this profile\n`
+    return `squid: ${path} does not name a package run; delete it once no earlier package operation is still running in this profile\n`
   }
   await awaitTreeGone(tree)
   if (treeAlive(tree)) {
-    return `ah: process ${String(tree.pid)}, started by an earlier package operation whose own process ended, is still running in this profile; `
+    return `squid: process ${String(tree.pid)}, started by an earlier package operation whose own process ended, is still running in this profile; `
       + `wait for it or stop it, then retry. If process ${String(tree.pid)} is not that package run, delete ${path}.\n`
   }
   await rm(path, { force: true })
@@ -247,9 +247,9 @@ function directDependencies(manifest: ProfileManifest): Record<string, string> {
 
 /** Inspect only plugin rows contributed by the changed bundle, not its dependency closure. */
 function bundleComponentManifests(manifest: ProfileManifest, dir: string, anchor: string): ProfileManifest[] {
-  const bundle = manifest.ah?.bundle
+  const bundle = manifest.squid?.bundle
   if (bundle === undefined) return []
-  const patches = bundlePatchPaths(dir, bundle).flatMap(file => loadOverlayPatches('ah', file))
+  const patches = bundlePatchPaths(dir, bundle).flatMap(file => loadOverlayPatches('squid', file))
   const names = new Set<string>()
   const visit = (rows: EntryOptions[]) => {
     for (const row of rows) {
@@ -262,12 +262,12 @@ function bundleComponentManifests(manifest: ProfileManifest, dir: string, anchor
   visit(composeEntries([patches.filter(patch => patch.insert !== undefined)]))
   return [...names].flatMap((name) => {
     let packageDir: string
-    try { packageDir = resolveBundleDir('ah', name, anchor, dir) } catch (error) {
+    try { packageDir = resolveBundleDir('squid', name, anchor, dir) } catch (error) {
       // Resolution errors for uninstalled or dynamic rows remain subject to the startup loader's checks.
       void error
       return []
     }
-    return [readProfileManifest('ah', packageDir)]
+    return [readProfileManifest('squid', packageDir)]
   })
 }
 
@@ -299,7 +299,7 @@ export async function runProfilePnpm(
     const bytes = Buffer.from(active)
     return { exitCode: 1, output: bytes.subarray(Math.max(0, bytes.length - options.outputBytes)).toString('utf8'), truncated: bytes.length > options.outputBytes, logPath }
   }
-  const before = readProfileManifest('ah', dir)
+  const before = readProfileManifest('squid', dir)
   const savedFiles = ['package.json', 'pnpm-lock.yaml'].map(name => ({ path: join(dir, name), text: optionalFile(join(dir, name)) }))
   const beforeDependencies = directDependencies(before)
   const installedBefore = new Map(Object.keys(beforeDependencies).map(name => [name, optionalFile(join(dir, 'node_modules', name, 'package.json'))]))
@@ -322,7 +322,7 @@ export async function runProfilePnpm(
   /** Packages a compatibility check refused; callers render them for their own surface. */
   const incompatible: IncompatiblePlugin[] = []
   const rejected = async (warnings: readonly string[], restoration: string): Promise<PackageResult> => {
-    const diagnostic = `\nah: installation rejected: ${warnings.join('\n')}\nah: ${restoration}.\n`
+    const diagnostic = `\nsquid: installation rejected: ${warnings.join('\n')}\nsquid: ${restoration}.\n`
     await log.write(diagnostic)
     options.onOutput?.(diagnostic, 'stderr')
     append(Buffer.from(diagnostic))
@@ -437,7 +437,7 @@ export async function runProfilePnpm(
       cut = true
       child.stdout?.destroy()
       child.stderr?.destroy()
-      const notice = 'ah: pnpm output was cut short after its process exited\n'
+      const notice = 'squid: pnpm output was cut short after its process exited\n'
       await log.write(notice)
       // A failure from before the cut is the run's own and replaces the notice a
       // caller would otherwise read; a rejection the cut itself causes is its end.
@@ -450,7 +450,7 @@ export async function runProfilePnpm(
     const result = completion.value
     exitCode = result.exitCode ?? (result.code === 'ENOENT' ? 127 : 1)
     if (control.stalled) {
-      const notice = `ah: pnpm printed nothing for ${String(options.idleTimeoutMs)}ms and was terminated\n`
+      const notice = `squid: pnpm printed nothing for ${String(options.idleTimeoutMs)}ms and was terminated\n`
       await log.write(notice)
       options.onOutput?.(notice, 'stderr')
       append(Buffer.from(notice))
@@ -463,7 +463,7 @@ export async function runProfilePnpm(
     }
     // A terminated run's exit status says nothing about what it wrote, so it never reconciles the selection.
     if (exitCode === 0 && !control.stalled) {
-      const after = readProfileManifest('ah', dir)
+      const after = readProfileManifest('squid', dir)
       const warnings: string[] = []
       for (const [name, spec] of Object.entries(directDependencies(after))) {
         const packageDir = join(dir, 'node_modules', name)
@@ -474,7 +474,7 @@ export async function runProfilePnpm(
         const found: string[] = []
         const issues: IncompatiblePlugin[] = []
         try {
-          const manifest = readProfileManifest('ah', packageDir)
+          const manifest = readProfileManifest('squid', packageDir)
           for (const candidate of [manifest, ...bundleComponentManifests(manifest, packageDir, context.installAnchor)]) {
             const issue = evaluatePluginCompatibility(candidate, readProfileVersionExemptions(dir))
             if (issue !== undefined && !issue.exempted) {
@@ -491,7 +491,7 @@ export async function runProfilePnpm(
           incompatible.push(...issues)
         }
         else {
-          const notice = `\nah: warning: ${found.join('\n')}\nah: it stays installed but profile startup denies it until you grant an exemption for those exact versions.\n`
+          const notice = `\nsquid: warning: ${found.join('\n')}\nsquid: it stays installed but profile startup denies it until you grant an exemption for those exact versions.\n`
           await log.write(notice)
           options.onOutput?.(notice, 'stderr')
         }
@@ -513,8 +513,8 @@ export async function runProfilePnpm(
         exitCode = 1
         const restoration = repaired.exitCode === 0
           ? 'restored package.json, pnpm-lock.yaml, and node_modules'
-          : "restored package.json and pnpm-lock.yaml, but node_modules could not be reinstalled; run 'ah plugin install'"
-        const diagnostic = `\nah: installation rejected: ${warnings.join('\n')}\nah: ${restoration}.\n`
+          : "restored package.json and pnpm-lock.yaml, but node_modules could not be reinstalled; run 'squid plugin install'"
+        const diagnostic = `\nsquid: installation rejected: ${warnings.join('\n')}\nsquid: ${restoration}.\n`
         await log.write(diagnostic)
         options.onOutput?.(diagnostic, 'stderr')
         append(Buffer.from(diagnostic))
@@ -535,7 +535,7 @@ export async function runProfilePnpm(
   }
 }
 
-/** Initialize and run the ah plugin command with the same write lock as the service.
+/** Initialize and run the squid plugin command with the same write lock as the service.
  * @param context Launcher-owned locations.
  * @param args Pnpm arguments.
  * @param options Output and cancellation policy.
@@ -550,7 +550,7 @@ export async function runPluginCommand(
     if (!existsSync(join(dir, 'package.json'))) {
       const template = PROFILE_TEMPLATES[context.profile]
       initProfile(dir, template?.bundles ?? DEFAULT_PROFILE_BUNDLES)
-      options.onOutput?.(`ah: initialized profile ${context.profile} at ${dir}\n`, 'stderr')
+      options.onOutput?.(`squid: initialized profile ${context.profile} at ${dir}\n`, 'stderr')
     }
     return runProfilePnpm(context, args, options)
   }, options.lockWaitMs === undefined ? undefined : { waitMs: options.lockWaitMs })
@@ -624,7 +624,7 @@ export function registryArguments(registry: Registry): string[] {
  */
 export async function viewProfilePackage(dir: string, spec: string, options: PackageViewOptions): Promise<PackageViewResult> {
   const result = await execa(options.command ?? 'pnpm', [
-    ...options.args ?? [], 'view', spec, 'name', 'version', 'description', 'ah', '--json',
+    ...options.args ?? [], 'view', spec, 'name', 'version', 'description', 'squid', '--json',
     ...registryArguments(options.registry ?? null), '--config.fetch-retries=0',
   ], {
     cwd: dir, env: { ...scrubbedParentEnv(), ...options.env }, extendEnv: false, reject: false, stdin: 'ignore',

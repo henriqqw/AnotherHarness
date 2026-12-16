@@ -1,9 +1,9 @@
 /** Real JSONL publication and provider-neutral message preservation across the V2 PTC rename. */
 
-import { Context } from '@anotherharness/cordis'
-import { SESSION_FORMAT_VERSION, Session, SessionId } from '@anotherharness/ah-session'
-import type { SessionFormatEvent } from '@anotherharness/ah-session-format'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
+import { Context } from '@squidharness/cordis'
+import { SESSION_FORMAT_VERSION, Session, SessionId } from '@squidharness/squid-session'
+import type { SessionFormatEvent } from '@squidharness/squid-session-format'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
 import { createHash } from 'node:crypto'
 import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -109,7 +109,7 @@ describe('JSONL V2 PTC publication and restore', () => {
   let ctx: Context | undefined
 
   beforeEach(async () => {
-    root = await mkdtemp(join(tmpdir(), 'ah-jsonl-v2-ptc-'))
+    root = await mkdtemp(join(tmpdir(), 'squid-jsonl-v2-ptc-'))
     ctx = new Context()
     await ctx.plugin(JsonlSessionPersistence, { root, compression: 'none' })
   })

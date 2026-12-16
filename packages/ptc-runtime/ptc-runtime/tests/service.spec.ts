@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { PtcRuntime } from '@anotherharness/ah-ptc-runtime'
-import type { PtcRunRequest, PtcRunResult } from '@anotherharness/ah-ptc-runtime'
+import { Context } from '@squidharness/cordis'
+import { PtcRuntime } from '@squidharness/squid-ptc-runtime'
+import type { PtcRunRequest, PtcRunResult } from '@squidharness/squid-ptc-runtime'
 
 /**
  * Minimal concrete runtime: records requests, "executes" by invoking every
@@ -10,7 +10,7 @@ import type { PtcRunRequest, PtcRunResult } from '@anotherharness/ah-ptc-runtime
  * the smallest subclass that honors it.
  */
 class StubRuntime extends PtcRuntime {
-  resolve(request: import('@anotherharness/ah-ptc-runtime').PtcRunRequest): import('@anotherharness/ah-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
+  resolve(request: import('@squidharness/squid-ptc-runtime').PtcRunRequest): import('@squidharness/squid-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
 
   readonly language = 'typescript'
   readonly isolation = 'in-process-stub'

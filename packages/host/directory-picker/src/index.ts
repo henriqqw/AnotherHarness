@@ -8,10 +8,10 @@
  * can reach). Consumers switch on `capability().kind`; the union is
  * merge-extensible, and the documented default for an unknown kind is to
  * hide the picking affordance rather than fail.
- * @module @anotherharness/ah-host-directory-picker
+ * @module @squidharness/squid-host-directory-picker
  */
 
-import { Context, Service } from '@anotherharness/cordis'
+import { Context, Service } from '@squidharness/cordis'
 import type { DirectoryListing, DirectoryPlaces, DirectoryUnreachableReason } from './types.ts'
 
 export type {
@@ -108,7 +108,7 @@ export class DirectoryPickerError extends Error {
   }
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     directoryPicker: DirectoryPicker
   }

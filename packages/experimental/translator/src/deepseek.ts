@@ -1,21 +1,21 @@
 /** Native-route admission and independent audited Flash translation without Agent history. */
-import { FiberState, type Context, type Fiber } from '@anotherharness/cordis'
-import type {} from '@anotherharness/cordis-plugin-loader'
-import { credentialRef } from '@anotherharness/ah-credentials'
-import { launchEnvironmentOf } from '@anotherharness/ah-launch-environment'
-import { BlockAssembler, ReasoningEffortId, type LlmRuntime, type GenerateOptions, type RequestUserInput, type FinishReason, type TextBlock } from '@anotherharness/ah-llm'
-import type { Config as SharedNativeConfig } from '@anotherharness/ah-llm-deepseek'
-import type { Config as OfficialNativeConfig } from '@anotherharness/ah-llm-deepseek-api-key'
-import { deadline, timeoutOf } from '@anotherharness/ah-timeout'
-import { deepFreeze } from '@anotherharness/ah-util-values'
+import { FiberState, type Context, type Fiber } from '@squidharness/cordis'
+import type {} from '@squidharness/cordis-plugin-loader'
+import { credentialRef } from '@squidharness/squid-credentials'
+import { launchEnvironmentOf } from '@squidharness/squid-launch-environment'
+import { BlockAssembler, ReasoningEffortId, type LlmRuntime, type GenerateOptions, type RequestUserInput, type FinishReason, type TextBlock } from '@squidharness/squid-llm'
+import type { Config as SharedNativeConfig } from '@squidharness/squid-llm-deepseek'
+import type { Config as OfficialNativeConfig } from '@squidharness/squid-llm-deepseek-api-key'
+import { deadline, timeoutOf } from '@squidharness/squid-timeout'
+import { deepFreeze } from '@squidharness/squid-util-values'
 import type { Config } from './index.ts'
 import type { PaidTranslationProvider, PaidTranslationSpec, TranslationIdentity, TranslationProvider } from './types.ts'
 import { TranslationError } from './error.ts'
 import type { TranslationLog } from './storage.ts'
 
 const MODEL = 'deepseek-flash'
-const OWNER_PACKAGES = { 'deepseek-account': '@anotherharness/ah-llm-deepseek-account',
-  'deepseek-official': '@anotherharness/ah-llm-deepseek-api-key' } as const
+const OWNER_PACKAGES = { 'deepseek-account': '@squidharness/squid-llm-deepseek-account',
+  'deepseek-official': '@squidharness/squid-llm-deepseek-api-key' } as const
 
 interface NativeOwnerFields { llm: LlmRuntime; fiber: Fiber }
 type NativeOwner = NativeOwnerFields & (

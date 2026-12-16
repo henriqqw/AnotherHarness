@@ -1,17 +1,17 @@
 /** Canonical session URI and inline mention encoding. */
 
-import { brandString } from '@anotherharness/ah-brand'
-import type { SessionId as SessionIdType } from '@anotherharness/ah-session'
+import { brandString } from '@squidharness/squid-brand'
+import type { SessionId as SessionIdType } from '@squidharness/squid-session'
 import { SessionReferenceError } from './config.ts'
 import type { SessionReferenceInput } from './types.ts'
 
-/** URI scheme reserved for AnotherHarness session snapshots. */
-export const SESSION_REFERENCE_SCHEME = 'ah-session:'
+/** URI scheme reserved for SQUID session snapshots. */
+export const SESSION_REFERENCE_SCHEME = 'squid-session:'
 
 /**
  * Encode any JavaScript session-id string as a canonical lossless URI.
  * @param sessionId - opaque session id to serialize.
- * @returns canonical `ah-session:` URI.
+ * @returns canonical `squid-session:` URI.
  */
 export function encodeSessionReferenceUri(sessionId: SessionIdType): string {
   const payload = Buffer.from(JSON.stringify(sessionId), 'utf8').toString('base64url')
@@ -68,7 +68,7 @@ export interface ParsedSessionReferenceText {
  */
 export function parseSessionReferenceText(text: string): ParsedSessionReferenceText {
   const references: SessionReferenceInput[] = []
-  const pattern = /@\[((?:\\.|[^\\\]])*)\]\((ah-session:[^\s)]*)\)|(ah-session:[A-Za-z0-9_-]+)/gu
+  const pattern = /@\[((?:\\.|[^\\\]])*)\]\((squid-session:[^\s)]*)\)|(squid-session:[A-Za-z0-9_-]+)/gu
   const rendered = text.replace(pattern, (
     _match,
     rawLabel: string | undefined,

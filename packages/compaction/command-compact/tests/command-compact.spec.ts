@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import type { Agent } from '@anotherharness/ah-agent'
-import CommandRuntime, { type CommandResult } from '@anotherharness/ah-commands'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import type { Agent } from '@squidharness/squid-agent'
+import CommandRuntime, { type CommandResult } from '@squidharness/squid-commands'
 import {
   CompactionId,
   CompactionEngine,
@@ -11,9 +11,9 @@ import {
   type CompactionResult,
   type CompactionTrigger,
   type ManualCompactAgentContext,
-} from '@anotherharness/ah-compaction'
-import { Session, SessionId, SessionSeq } from '@anotherharness/ah-session'
-import * as commandCompact from '@anotherharness/ah-command-compact'
+} from '@squidharness/squid-compaction'
+import { Session, SessionId, SessionSeq } from '@squidharness/squid-session'
+import * as commandCompact from '@squidharness/squid-command-compact'
 
 const COMPACTION_ID = CompactionId('command-compact-test')
 
@@ -153,7 +153,7 @@ function expectLastLifecycle(
   return runEvent.data.commandId
 }
 
-describe('@anotherharness/ah-command-compact registration', () => {
+describe('@squidharness/squid-command-compact registration', () => {
   it('registers one argument-free command with Loader-safe exports and disposes it', async () => {
     const test = await harness()
     expect(commandCompact.name).toBe('command-compact')
@@ -162,7 +162,7 @@ describe('@anotherharness/ah-command-compact registration', () => {
     const loader = Object.create(Loader.prototype) as Loader
     expect(loader.unwrapExports(commandCompact)).toBe(commandCompact)
     expect(test.ctx.commands.list(test.agent)).toContainEqual({
-      definitionId: '@anotherharness/ah-command-compact',
+      definitionId: '@squidharness/squid-command-compact',
       name: 'compact',
       description: 'Compact older conversation history',
     })

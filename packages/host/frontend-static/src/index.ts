@@ -1,5 +1,5 @@
 /**
- * @anotherharness/ah-host-frontend-static — SPA dist server over the webserver
+ * @squidharness/squid-host-frontend-static — SPA dist server over the webserver
  * fallback seat: serves the built frontend directory with explicit index
  * entry points. A readable index renders at the dist root and configured index
  * path; missing paths return 404, traversal outside the dist root is 403,
@@ -9,16 +9,16 @@
  * Non-index assets stay public. The dist location is workspace knowledge of
  * the composing application, so `distIndex` is typically supplied through a
  * `!!js` expression, never hardcoded by a deployment.
- * @module @anotherharness/ah-host-frontend-static
+ * @module @squidharness/squid-host-frontend-static
  */
 
 import type { ServerResponse } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type {} from '@anotherharness/ah-client-connection'
-import type {} from '@anotherharness/ah-host-webserver'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type {} from '@squidharness/squid-client-connection'
+import type {} from '@squidharness/squid-host-webserver'
 
 /** Stable Cordis plugin name. */
 export const name = 'frontend-static'

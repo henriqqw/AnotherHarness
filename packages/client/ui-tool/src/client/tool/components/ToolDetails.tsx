@@ -1,9 +1,9 @@
 /** Compact, read-only fields and lists for recorded Tool results. */
 import {
   CodeBlock, MarkdownText, IconCheckOutlineRegular, IconChevronRightOutlineRegular, IconPlayOutlineRegular,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { TranslateNS } from '@anotherharness/ah-client-ui-slots'
-import type { OpenFileOptions } from '@anotherharness/ah-client-ui-chat/client'
+} from '@squidharness/squid-client-ui-primitives'
+import type { TranslateNS } from '@squidharness/squid-client-ui-slots'
+import type { OpenFileOptions } from '@squidharness/squid-client-ui-chat/client'
 import { codeToolbarLabels, markdownLabels } from '../models/primitive-labels.ts'
 import css from './ToolDetails.module.css'
 

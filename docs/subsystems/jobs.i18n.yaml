@@ -9,11 +9,11 @@
   en: f6d0be43c792da5a
   zh: b576ba866b1e0d6d
 /background-job-runtime/producer-contract:
-  en: 64453a34980fbd78
-  zh: 9c18d9b470170699
+  en: 328159b7aed68d1a
+  zh: 125d1dbbc741a502
 /background-job-runtime/the-output-ring:
-  en: 34cf2ea2e6ac6554
-  zh: 2f07a971b7d19319
+  en: a277864918dc0d61
+  zh: b60cf75813118a25
 /background-job-runtime/consumer-views:
   en: 8923d586da35964e
   zh: 85437e407856cd5f
@@ -21,5 +21,5 @@
   en: 413216510fce678e
   zh: 18efe733a0b35d0c
 /background-job-runtime/service-behavior:
-  en: fee2f11e887c7651
-  zh: 80bb6857ce39fb0a
+  en: b08bc6a7772a3c20
+  zh: 99d06fe04d6fbf1d

@@ -1,9 +1,9 @@
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { createAssistantMessage } from '@anotherharness/ah-llm'
-import { SESSION_FORMAT_VERSION, SessionSeq, type SessionEvent } from '@anotherharness/ah-session'
-import { parseSessionLog, prepareSessionSnapshotFixtureForComparison } from '@anotherharness/ah-llm-replay'
-import { scrubSessionSnapshot } from '@anotherharness/ah-session-snapshot'
+import { createAssistantMessage } from '@squidharness/squid-llm'
+import { SESSION_FORMAT_VERSION, SessionSeq, type SessionEvent } from '@squidharness/squid-session'
+import { parseSessionLog, prepareSessionSnapshotFixtureForComparison } from '@squidharness/squid-llm-replay'
+import { scrubSessionSnapshot } from '@squidharness/squid-session-snapshot'
 import {
   canonicalSessionFixture,
   inspectSessionFixtureLayouts,
@@ -198,10 +198,10 @@ describe('canonicalSessionFixture', () => {
 describe('isPhysicalSessionFixture', () => {
   it('recognizes fixtures that preserve physical persistence encoding', () => {
     expect(isPhysicalSessionFixture(
-      'packages/experimental/webworker-runtime/tests/fixtures/vfs-example/home/sessions/--ah-workspace--/main/session.jsonl',
+      'packages/experimental/webworker-runtime/tests/fixtures/vfs-example/home/sessions/--squid-workspace--/main/session.jsonl',
     )).toBe(true)
     expect(isPhysicalSessionFixture(
-      'packages/experimental/webworker-runtime/tests/fixtures/vfs-example/home/sessions/--ah-workspace--/main/session.v1.jsonl',
+      'packages/experimental/webworker-runtime/tests/fixtures/vfs-example/home/sessions/--squid-workspace--/main/session.v1.jsonl',
     )).toBe(true)
     expect(isPhysicalSessionFixture(
       'scripts/snapshots/python-sdk-single-exe/advanced/session.1.jsonl',

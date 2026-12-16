@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { decodeSeqRanges, encodeSeqRanges, SessionSeq } from '@anotherharness/ah-session'
+import { decodeSeqRanges, encodeSeqRanges, SessionSeq } from '@squidharness/squid-session'
 
 const seqs = (values: readonly number[]) => values.map(SessionSeq)
 

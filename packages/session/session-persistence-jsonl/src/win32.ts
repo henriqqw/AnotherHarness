@@ -8,7 +8,7 @@
  * and publish it with `MoveFileExW(..., MOVEFILE_WRITE_THROUGH)` without
  * replacement or cross-volume copy fallback.
  *
- * @module ah-session-persistence-jsonl/win32
+ * @module squid-session-persistence-jsonl/win32
  */
 
 import { createHash } from 'node:crypto'
@@ -150,7 +150,7 @@ export async function publishNewFileWin32(existing: string, replacement: string)
  */
 export async function acquireLockHandleWin32(path: string): Promise<number> {
   const api = await win32()
-  const name = `Local\\ah-session-lock-${createHash('sha256').update(resolve(path).toLowerCase()).digest('hex')}`
+  const name = `Local\\squid-session-lock-${createHash('sha256').update(resolve(path).toLowerCase()).digest('hex')}`
   const handle = api.createSemaphoreW(null, 1, 1, name)
   if (handle === 0) throw win32Error('CreateSemaphoreW', api.getLastError(), path, name)
   const wait = api.waitForSingleObject(handle, 0)
@@ -197,7 +197,7 @@ export async function ensureDurableDirectoryWin32(target: string): Promise<void>
 async function createLeafDirectoryWin32(parent: string, target: string): Promise<void> {
   // Keep the staging component independent of the target basename so a legal
   // 255-byte target component does not make mkdtemp's sibling name too long.
-  const staging = await mkdtemp(toNamespacedPath(join(parent, '.ah-mkdir-')))
+  const staging = await mkdtemp(toNamespacedPath(join(parent, '.squid-mkdir-')))
   try {
     await publishNewFileWin32(staging, target)
   } catch (error) {

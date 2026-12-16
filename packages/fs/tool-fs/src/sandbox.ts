@@ -2,20 +2,20 @@
  * The sandbox-escalation API shared by the `write` and `edit` tools: the
  * per-call policy resolution, the advertised escalation fields, and the denial-marker
  * mapping — all delegating the vocabulary and the fail-closed approval
- * sequence to `@anotherharness/ah-sandbox` (the same pieces `@anotherharness/ah-tool-bash`
+ * sequence to `@squidharness/squid-sandbox` (the same pieces `@squidharness/squid-tool-bash`
  * uses), so bash and fs escalate identically. Built ONCE per plugin from
  * `ctx.fs.sandboxMode` (the capability fact — is a confining backend mounted?)
  * and shared by both mutating tools.
  *
- * @module @anotherharness/ah-tool-fs/sandbox
+ * @module @squidharness/squid-tool-fs/sandbox
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type { ToolExecution } from '@anotherharness/ah-tools'
-import type { SandboxExecutionPolicy, SandboxMode } from '@anotherharness/ah-sandbox'
-import { ESCALATION_TARGETS, approveEscalation, escalationHintMarker, sandboxDenialMarker, sandboxPermissionsDescription, validateEscalationArgs } from '@anotherharness/ah-sandbox'
-import type { SandboxPolicyService } from '@anotherharness/ah-sandbox-policy'
-import { FsError } from '@anotherharness/ah-fs'
+import type { Context } from '@squidharness/cordis'
+import type { ToolExecution } from '@squidharness/squid-tools'
+import type { SandboxExecutionPolicy, SandboxMode } from '@squidharness/squid-sandbox'
+import { ESCALATION_TARGETS, approveEscalation, escalationHintMarker, sandboxDenialMarker, sandboxPermissionsDescription, validateEscalationArgs } from '@squidharness/squid-sandbox'
+import type { SandboxPolicyService } from '@squidharness/squid-sandbox-policy'
+import { FsError } from '@squidharness/squid-fs'
 
 /** The two escalation arguments a mutating tool may carry (advertised only under a confining backend). */
 export interface FsEscalationArgs {

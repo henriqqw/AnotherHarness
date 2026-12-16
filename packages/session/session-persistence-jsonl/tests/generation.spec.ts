@@ -1,4 +1,4 @@
-import { SESSION_FORMAT_VERSION } from '@anotherharness/ah-session'
+import { SESSION_FORMAT_VERSION } from '@squidharness/squid-session'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createHash } from 'node:crypto'
 import {
@@ -31,18 +31,18 @@ import {
 import { createJsonlGenerationTestRuntime } from '../src/testing/generation.ts'
 import { compressZstdFrame, decompressZstdFrame, scanZstdFrames } from '../src/zstd.ts'
 import type { JsonlCompression } from '../src/format.ts'
-import { createSessionFormatCatalogWithChildren, sessionFormatCatalog } from '@anotherharness/ah-session-format-catalog'
+import { createSessionFormatCatalogWithChildren, sessionFormatCatalog } from '@squidharness/squid-session-format-catalog'
 import type {
   SessionFormatArtifact,
   SessionFormatEvent,
   SessionFormatJsonValue,
   SessionFormatRestore,
-} from '@anotherharness/ah-session-format'
+} from '@squidharness/squid-session-format'
 
 const roots: string[] = []
 
 async function tempRoot(): Promise<string> {
-  const root = await mkdtemp(join(tmpdir(), 'ah-jsonl-generation-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-jsonl-generation-'))
   roots.push(root)
   return root
 }

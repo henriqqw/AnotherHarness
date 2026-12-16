@@ -1,7 +1,7 @@
 /** Host entry for the shared Typert runtime registry. */
 
 import type { z } from 'zod'
-import type { TypertDisposer } from '@anotherharness/ah-typert-protocol'
+import type { TypertDisposer } from '@squidharness/squid-typert-protocol'
 import type {
   TypertContribution,
   TypertFace,
@@ -14,7 +14,7 @@ import type {
 export { default, TypertRegistry, typertEndpoint, typertKey, typertPackageKey } from './service.ts'
 export type * from './types.ts'
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface TypertRegistryContract {
     register(contribution: TypertContribution): TypertDisposer
     get(key: string): TypertSchemaRecord | undefined

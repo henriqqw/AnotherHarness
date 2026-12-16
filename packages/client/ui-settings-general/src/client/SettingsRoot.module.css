@@ -70,7 +70,7 @@
 /* The full-viewport overlay blocks background clicks above the painted mask too. */
 .mask {
   position: absolute;
-  inset: var(--ah-frame-chrome-top, 0px) 0 0;
+  inset: var(--squid-frame-chrome-top, 0px) 0 0;
   background: var(--dsw-alias-bg-mask-1);
   backdrop-filter: var(--dsw-mask-blur);
 }
@@ -87,7 +87,7 @@
   z-index: 1;
   display: flex;
   width: min(1100px, calc(100vw - 48px));
-  height: min(85vh, calc(100vh - 2 * max(24px, var(--ah-frame-overlay-top, 24px))));
+  height: min(85vh, calc(100vh - 2 * max(24px, var(--squid-frame-overlay-top, 24px))));
   border-radius: var(--dsw-radius-panel);
   overflow: hidden;
   background: var(--dsw-alias-bg-layer-2);
@@ -97,8 +97,8 @@
      elevation choice sits with the surface; the custom properties inherit
      down to whichever descendant scrolls (see ui-theme
      styles/scrollbar.css for the rebinding contract). */
-  --ah-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
-  --ah-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
+  --squid-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
+  --squid-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
 }
 
 .panel:focus {
@@ -299,10 +299,10 @@
   border-radius: var(--dsw-radius-md);
   outline: 2px solid var(--dsw-alias-state-business-primary);
   outline-offset: 2px;
-  animation: ah-settings-highlight 1600ms ease-out forwards;
+  animation: squid-settings-highlight 1600ms ease-out forwards;
 }
 
-@keyframes ah-settings-highlight {
+@keyframes squid-settings-highlight {
   from {
     outline-color: var(--dsw-alias-state-business-primary);
   }

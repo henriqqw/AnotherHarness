@@ -4,9 +4,9 @@ import { realpathSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { runtimeArchivePath } from './office-engine.ts'
-import type { Context } from '@anotherharness/cordis'
-import * as officeSkills from '@anotherharness/ah-skill-office'
-import * as workspaceDependencies from '@anotherharness/ah-tool-workspace-dependencies'
+import type { Context } from '@squidharness/cordis'
+import * as officeSkills from '@squidharness/squid-skill-office'
+import * as workspaceDependencies from '@squidharness/squid-tool-workspace-dependencies'
 
 /** Loader identity for the application-owned Office composition. */
 export const name = 'desktop-office'

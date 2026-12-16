@@ -2,13 +2,13 @@
  * Model-facing literal edit, unique-match by default. It obtains an optional guard from the
  * single intent slot, calls `ctx.fs.editText` without a separate stat, then records the observed
  * version; no policy means an unconditional atomic edit.
- * @module @anotherharness/ah-tool-fs/src/edit
+ * @module @squidharness/squid-tool-fs/src/edit
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { defineTool } from '@anotherharness/ah-tools'
-import type { DiffCallView, DiffResultView, ToolResult } from '@anotherharness/ah-tools'
-import type {} from '@anotherharness/ah-fs'
+import type { Context } from '@squidharness/cordis'
+import { defineTool } from '@squidharness/squid-tools'
+import type { DiffCallView, DiffResultView, ToolResult } from '@squidharness/squid-tools'
+import type {} from '@squidharness/squid-fs'
 import { computeHunkDiffs, diffsFromMeta } from './diff.ts'
 import { remediateFsError } from './error.ts'
 import { mutationResult } from './mutation-result.ts'

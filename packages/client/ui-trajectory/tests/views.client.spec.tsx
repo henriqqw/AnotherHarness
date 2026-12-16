@@ -7,42 +7,42 @@
  * event ledger with its timing overview, and fiber disposal removes the tab.
  * Timeline projection and inclusive focus edge cases ride along.
  */
-import type { GlobalStandardProps } from '@anotherharness/ah-client-ui-slots'
+import type { GlobalStandardProps } from '@squidharness/squid-client-ui-slots'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { createElement, type ComponentProps, type FC, type ReactNode } from 'react'
-import { bindSnapshotSelector, SlotTestRuntime, stubConfigForm } from '@anotherharness/ah-client-test-runtime'
-import { resolveSlotLabel } from '@anotherharness/ah-client-ui-slots'
+import { bindSnapshotSelector, SlotTestRuntime, stubConfigForm } from '@squidharness/squid-client-test-runtime'
+import { resolveSlotLabel } from '@squidharness/squid-client-ui-slots'
 import {
   EMPTY_CONVERSATION_SNAPSHOT, UiConversation,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 import type {
   ConversationBinding, ConversationSnapshot, ConversationViewSnapshotMap, ConvViewProps,
   InputActions, InputState, RequestView, ViewTab,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import { EMPTY_CHAT_SNAPSHOT } from '@anotherharness/ah-client-ui-chat/client'
+} from '@squidharness/squid-client-ui-conversation/client'
+import { EMPTY_CHAT_SNAPSHOT } from '@squidharness/squid-client-ui-chat/client'
 import type {
   ChatSnapshot, LegacyConversationSlice,
-} from '@anotherharness/ah-client-ui-chat/client'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
+} from '@squidharness/squid-client-ui-chat/client'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
 import type {
   SessionBinding, SessionListState, SessionProjectionMap, SessionSnapshot, UseProjection,
-} from '@anotherharness/ah-api-session-controller/client'
-import type { WorkspaceSnapshot } from '@anotherharness/ah-api-workspace-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { SessionStatusSnapshot } from '@anotherharness/ah-client-ui-session/client'
+} from '@squidharness/squid-api-session-controller/client'
+import type { WorkspaceSnapshot } from '@squidharness/squid-api-workspace-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { SessionStatusSnapshot } from '@squidharness/squid-client-ui-session/client'
 import {
   ConversationSession, ConversationSessionHeader,
   type ConversationSessionHeaderProps, type ConversationSessionProps,
-} from '@anotherharness/ah-client-ui-conversation/src/client/skeleton/ConversationSession.tsx'
-import { createConversationStore } from '@anotherharness/ah-client-ui-conversation/src/client/stores.ts'
-import { zh as conversationZh } from '@anotherharness/ah-client-ui-conversation/src/client/locales.ts'
-import * as localePlugin from '@anotherharness/ah-client-locale/client'
-import { apply, inject } from '@anotherharness/ah-client-ui-trajectory/client'
-import { apply as nodeApply } from '@anotherharness/ah-client-ui-trajectory'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-client-ui-conversation/src/client/skeleton/ConversationSession.tsx'
+import { createConversationStore } from '@squidharness/squid-client-ui-conversation/src/client/stores.ts'
+import { zh as conversationZh } from '@squidharness/squid-client-ui-conversation/src/client/locales.ts'
+import * as localePlugin from '@squidharness/squid-client-locale/client'
+import { apply, inject } from '@squidharness/squid-client-ui-trajectory/client'
+import { apply as nodeApply } from '@squidharness/squid-client-ui-trajectory'
+import { PartialArguments } from '@squidharness/squid-util-values'
 import type { TrajectoryTurnModel } from '../src/client/layout.ts'
 import { TrajectoryTimeline as LocalizedTrajectoryTimeline } from '../src/client/TrajectoryTimeline.tsx'
 import {
@@ -490,8 +490,8 @@ describe('plugin registration', () => {
     expect(second.hooks.duration).toBe(first.hooks.duration)
     first.setActualDuration(true)
     expect(second.hooks.duration.getSnapshot()).toBe(true)
-    expect(localStorage.getItem('ah.trajectory.duration')).toBe('true')
-    expect(localStorage.getItem(`ah.trajectory.duration.${SID}`)).toBeNull()
+    expect(localStorage.getItem('squid.trajectory.duration')).toBe('true')
+    expect(localStorage.getItem(`squid.trajectory.duration.${SID}`)).toBeNull()
   })
 
   it('reports whether loading older history changed the Trajectory snapshot', async () => {
@@ -1540,7 +1540,7 @@ describe('TrajectoryView state', () => {
 
     expect(duration.getAttribute('aria-pressed')).toBe('false')
     fireEvent.click(duration)
-    expect(localStorage.getItem('ah.trajectory.duration')).toBe('true')
+    expect(localStorage.getItem('squid.trajectory.duration')).toBe('true')
     first.unmount()
 
     const restoredDuration = createTrajectoryDurationStore()

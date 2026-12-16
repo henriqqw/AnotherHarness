@@ -2,7 +2,7 @@
 # selection in session JSONL instead of duplicating it across manifests.
 
 - id: agent-default-model
-  name: '@anotherharness/ah-agent-default-model'
+  name: '@squidharness/squid-agent-default-model'
   config:
-    provider: !!js process.env.AH_SNAPSHOT_PROVIDER
-    model: !!js process.env.AH_SNAPSHOT_MODEL
+    provider: !!js process.env.SQUID_SNAPSHOT_PROVIDER
+    model: !!js process.env.SQUID_SNAPSHOT_MODEL

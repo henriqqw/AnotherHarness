@@ -2,7 +2,7 @@
 # first; storage and project selection remain Engram-owned.
 - insert:
     - id: memory-engram
-      name: '@anotherharness/ah-mcp-client'
+      name: '@squidharness/squid-mcp-client'
       config:
         serverName: engram
         transport: stdio

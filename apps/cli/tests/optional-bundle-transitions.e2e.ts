@@ -6,30 +6,30 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { Context } from '@anotherharness/cordis'
-import type { Agent, AgentHandle } from '@anotherharness/ah-agent'
-import type { ProfileContext } from '@anotherharness/ah-app-boot'
-import { LlmAdapter, ToolCallId, createUserMessage } from '@anotherharness/ah-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-agent-preset-registry'
-import type {} from '@anotherharness/ah-hmr'
-import type {} from '@anotherharness/ah-plugin-manager'
-import type {} from '@anotherharness/ah-permission-presets'
-import type {} from '@anotherharness/ah-session-title-llm'
-import type {} from '@anotherharness/ah-skill'
-import type {} from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import type { Agent, AgentHandle } from '@squidharness/squid-agent'
+import type { ProfileContext } from '@squidharness/squid-app-boot'
+import { LlmAdapter, ToolCallId, createUserMessage } from '@squidharness/squid-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-agent-preset-registry'
+import type {} from '@squidharness/squid-hmr'
+import type {} from '@squidharness/squid-plugin-manager'
+import type {} from '@squidharness/squid-permission-presets'
+import type {} from '@squidharness/squid-session-title-llm'
+import type {} from '@squidharness/squid-skill'
+import type {} from '@squidharness/squid-tools'
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { textResponse, toolCallResponse } from '../../../packages/core/agent-loop/tests/mock-adapter.ts'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 const installAnchor = join(root, 'apps/cli/package.json')
 const bundles = {
-  search: '@anotherharness/ah-experimental-session-search',
-  ralph: '@anotherharness/ah-experimental-ralph-bundle',
-  terminal: '@anotherharness/ah-experimental-terminal-bundle',
-  badge: '@anotherharness/ah-experimental-badge-skill-bundle',
-  titles: '@anotherharness/ah-experimental-session-titles-bundle',
+  search: '@squidharness/squid-experimental-session-search',
+  ralph: '@squidharness/squid-experimental-ralph-bundle',
+  terminal: '@squidharness/squid-experimental-terminal-bundle',
+  badge: '@squidharness/squid-experimental-badge-skill-bundle',
+  titles: '@squidharness/squid-experimental-session-titles-bundle',
 } as const
 type Response = StreamChunk[] | ((request: GenerateOptions) => StreamChunk[])
 
@@ -71,21 +71,21 @@ describe.skipIf(!existsSync(join(root, 'apps/cli/lib/bin.js')))('Official option
   let originalEnvironment: Record<string, string | undefined> = {}
 
   beforeAll(async () => {
-    temporary = await mkdtemp(join(tmpdir(), 'ah-optional-bundles-'))
+    temporary = await mkdtemp(join(tmpdir(), 'squid-optional-bundles-'))
     workspace = join(temporary, 'workspace')
     await mkdir(workspace)
     const home = join(temporary, 'home')
     const values = {
-      AH_HOME: home, AH_AGENTS_HOME: join(temporary, 'agents'), AH_BUNDLED_SKILL_DIR: join(temporary, 'skills'),
-      AH_TELEMETRY_DISABLED: '1', TMUX: '', TMUX_PANE: '',
+      SQUID_HOME: home, SQUID_AGENTS_HOME: join(temporary, 'agents'), SQUID_BUNDLED_SKILL_DIR: join(temporary, 'skills'),
+      SQUID_TELEMETRY_DISABLED: '1', TMUX: '', TMUX_PANE: '',
     }
     originalEnvironment = Object.fromEntries(Object.keys(values).map(key => [key, process.env[key]]))
     Object.assign(process.env, values)
     const require = createRequire(import.meta.url)
-    const app = require(join(root, 'packages/boot/app-boot/lib/index.js')) as typeof import('@anotherharness/ah-app-boot')
-    const cmdline = require(join(root, 'packages/boot/cmdline/lib/index.js')) as typeof import('@anotherharness/ah-cmdline')
+    const app = require(join(root, 'packages/boot/app-boot/lib/index.js')) as typeof import('@squidharness/squid-app-boot')
+    const cmdline = require(join(root, 'packages/boot/cmdline/lib/index.js')) as typeof import('@squidharness/squid-cmdline')
     const directory = join(home, 'profiles', 'web')
-    app.initProfile(directory, ['@anotherharness/ah-base', '@anotherharness/ah-web-app'])
+    app.initProfile(directory, ['@squidharness/squid-base', '@squidharness/squid-web-app'])
     await writeFile(join(directory, 'cordis.yml'), '[]\n')
     await writeFile(join(directory, 'cordis.patch.yml'), JSON.stringify([
       { id: 'agent-default-model', config: { provider: 'bundle-test', model: 'scripted' } },
@@ -173,7 +173,7 @@ describe.skipIf(!existsSync(join(root, 'apps/cli/lib/bin.js')))('Official option
     expect(names()).toEqual(['working_directory'])
     expect(names(minimal.agent)).toEqual([process.platform === 'win32' ? 'pwsh' : 'bash', 'working_directory'])
     for (const name of ['str_replace_editor', 'session_search', 'terminal_open', 'ralph']) expect(names(standard.agent)).not.toContain(name)
-    expect((await ctx.skills.list({ cwd: workspace, scope: standard.agent })).some(skill => skill.name === 'ah-badge')).toBe(false)
+    expect((await ctx.skills.list({ cwd: workspace, scope: standard.agent })).some(skill => skill.name === 'squid-badge')).toBe(false)
   })
 
   it('generates and executes the PTC SDK for the selected search bundle', async () => {
@@ -233,18 +233,18 @@ describe.skipIf(!existsSync(join(root, 'apps/cli/lib/bin.js')))('Official option
   it('loads the actual badge asset only while its bundle is selected', async () => {
     const owner = await agent()
     const load = (callId: string) => ctx.tools.execute({
-      callId: ToolCallId(callId), name: 'skill', arguments: { name: 'ah-badge' },
+      callId: ToolCallId(callId), name: 'skill', arguments: { name: 'squid-badge' },
       agent: owner.agent, signal: new AbortController().signal,
     })
     expect((await load('badge-before')).isError).toBe(true)
     await select(bundles.badge, true)
-    await turn(owner.agent, 'Load the ah badge skill.', [
-      toolCallResponse('badge-on', 'skill', { name: 'ah-badge' }), textResponse('BADGE_DONE'),
+    await turn(owner.agent, 'Load the squid badge skill.', [
+      toolCallResponse('badge-on', 'skill', { name: 'squid-badge' }), textResponse('BADGE_DONE'),
     ])
-    expect(toolResult(owner.agent, 'badge-on')).toContain('powered by ah')
-    expect(toolResult(owner.agent, 'badge-on')).toContain('ah-badge.png')
+    expect(toolResult(owner.agent, 'badge-on')).toContain('powered by squid')
+    expect(toolResult(owner.agent, 'badge-on')).toContain('squid-badge.png')
     const minimal = await agent('minimal')
-    expect((await ctx.skills.list({ cwd: workspace, scope: minimal.agent })).map(skill => skill.name)).toContain('ah-badge')
+    expect((await ctx.skills.list({ cwd: workspace, scope: minimal.agent })).map(skill => skill.name)).toContain('squid-badge')
     expect(names(minimal.agent)).toEqual([process.platform === 'win32' ? 'pwsh' : 'bash', 'working_directory'])
     await select(bundles.badge, false)
     expect((await load('badge-after')).isError).toBe(true)
@@ -264,13 +264,13 @@ describe.skipIf(!existsSync(join(root, 'apps/cli/lib/bin.js')))('Official option
       (request) => {
         terminalId = /started terminal session (pty-\d+)/.exec(JSON.stringify(request.messages))?.[1]
         return toolCallResponse('terminal-set', 'terminal_send', {
-          sessionId: id(), text: process.platform === 'win32' ? "$env:AH_OPTIONAL = 'TERMINAL_BUNDLE_OK'" : 'export AH_OPTIONAL=TERMINAL_BUNDLE_OK',
+          sessionId: id(), text: process.platform === 'win32' ? "$env:SQUID_OPTIONAL = 'TERMINAL_BUNDLE_OK'" : 'export SQUID_OPTIONAL=TERMINAL_BUNDLE_OK',
         })
       },
       () => toolCallResponse('terminal-write', 'terminal_send', {
         sessionId: id(), text: process.platform === 'win32'
-          ? `Set-Content -NoNewline -Path '${target.replaceAll("'", "''")}' -Value $env:AH_OPTIONAL`
-          : `printf '%s' "$AH_OPTIONAL" > ${JSON.stringify(target)}`,
+          ? `Set-Content -NoNewline -Path '${target.replaceAll("'", "''")}' -Value $env:SQUID_OPTIONAL`
+          : `printf '%s' "$SQUID_OPTIONAL" > ${JSON.stringify(target)}`,
       }),
       () => toolCallResponse('terminal-close', 'terminal_close', { sessionId: id() }),
       textResponse('TERMINAL_DONE'),
@@ -337,12 +337,12 @@ describe.skipIf(!existsSync(join(root, 'apps/cli/lib/bin.js')))('Official option
     if (coded === undefined) throw new Error('the PTC Agent was not created')
     await turn(coded, 'Read this session lineage and load the badge through one program.', [
       toolCallResponse('combined-program', 'run_code', {
-        code: 'console.log(await tools.session_trace({})); console.log(await tools.skill({ name: "ah-badge" }));',
+        code: 'console.log(await tools.session_trace({})); console.log(await tools.skill({ name: "squid-badge" }));',
         description: 'Use optional session search and badge together',
       }), textResponse('COMBINED_DONE'),
     ])
     expect(toolResult(coded, 'combined-program')).toContain(coded.session.id)
-    expect(toolResult(coded, 'combined-program')).toContain('ah-badge')
+    expect(toolResult(coded, 'combined-program')).toContain('squid-badge')
     expect(names()).toEqual(expect.arrayContaining(['session_search', 'terminal_open', 'ralph', 'working_directory']))
     for (const name of [...Object.values(bundles)].reverse()) await select(name, false)
     expect(names((await agent()).agent)).not.toContain('session_search')

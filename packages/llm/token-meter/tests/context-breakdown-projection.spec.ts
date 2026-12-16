@@ -2,16 +2,16 @@
 // plus the shared estimator's pricing branches.
 
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createMessage, createSystemMessage, createUserMessage } from '@anotherharness/ah-llm'
-import type { ContentBlock, ToolSchema } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import SessionStore, { SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
-import type { Session, SessionEvent, SessionSeq as SessionSeqType } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import TokenMeter from '@anotherharness/ah-token-meter'
-import type { ContextBreakdownProjection } from '@anotherharness/ah-token-meter/client'
-import { CompactionId } from '@anotherharness/ah-compaction'
+import { Context } from '@squidharness/cordis'
+import { createMessage, createSystemMessage, createUserMessage } from '@squidharness/squid-llm'
+import type { ContentBlock, ToolSchema } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import SessionStore, { SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
+import type { Session, SessionEvent, SessionSeq as SessionSeqType } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import TokenMeter from '@squidharness/squid-token-meter'
+import type { ContextBreakdownProjection } from '@squidharness/squid-token-meter/client'
+import { CompactionId } from '@squidharness/squid-compaction'
 import { contextBreakdownProjectionDefinition } from '../src/breakdown-projection.ts'
 import {
   estimateContent,
@@ -20,7 +20,7 @@ import {
   estimateToolsTokens,
 } from '../src/estimate.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

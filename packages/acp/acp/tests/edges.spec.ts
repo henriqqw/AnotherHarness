@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { PROTOCOL_VERSION } from '@agentclientprotocol/sdk'
-import { createUserMessage, ToolCallId, type StreamChunk  } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
-import { defineContentToolFixture } from '@anotherharness/ah-tools'
+import { createUserMessage, ToolCallId, type StreamChunk  } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
+import { defineContentToolFixture } from '@squidharness/squid-tools'
 import { makeBridgeHarness, textResponse, type BridgeHarness } from './harness.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

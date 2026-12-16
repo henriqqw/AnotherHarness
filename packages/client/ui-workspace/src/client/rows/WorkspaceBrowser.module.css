@@ -1,13 +1,13 @@
 .root {
-  --ah-session-list-edge-inset: var(--ah-sidebar-inline-padding);
-  --ah-session-list-scrollbar-width: 5px;
-  --ah-session-list-scrollbar-offset: 2px;
+  --squid-session-list-edge-inset: var(--squid-sidebar-inline-padding);
+  --squid-session-list-scrollbar-width: 5px;
+  --squid-session-list-scrollbar-offset: 2px;
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  padding-right: var(--ah-session-list-edge-inset);
+  padding-right: var(--squid-session-list-edge-inset);
 }
 
 .root.rail {
@@ -306,7 +306,7 @@
   display: flex;
   flex-direction: column;
   margin-left: -4px;
-  margin-right: calc(-1 * var(--ah-session-list-edge-inset));
+  margin-right: calc(-1 * var(--squid-session-list-edge-inset));
   padding-left: 4px;
   /* The list remains the scroll clip. This seat stays visible so the
      absolutely positioned first-boundary marker can occupy the header gap. */
@@ -333,7 +333,7 @@
 .fade {
   position: absolute;
   left: 0;
-  right: var(--ah-session-list-edge-inset);
+  right: var(--squid-session-list-edge-inset);
   bottom: 0;
   height: 24px;
   background: linear-gradient(to bottom, transparent, var(--dsw-specific-sidebar-fill));
@@ -364,12 +364,12 @@
   min-height: 0;
   overflow-y: auto;
   margin-left: -4px;
-  margin-right: var(--ah-session-list-scrollbar-offset);
+  margin-right: var(--squid-session-list-scrollbar-offset);
   padding-left: 4px;
   padding-right: calc(
-    var(--ah-session-list-edge-inset)
-    - var(--ah-session-list-scrollbar-width)
-    - var(--ah-session-list-scrollbar-offset)
+    var(--squid-session-list-edge-inset)
+    - var(--squid-session-list-scrollbar-width)
+    - var(--squid-session-list-scrollbar-offset)
   );
   /* Clears the compact bottom fade overlay: at scroll end the last row sits
      above the gradient instead of under it. */
@@ -485,7 +485,7 @@
 .listTopDropIndicator {
   top: -8px;
   left: 0;
-  right: var(--ah-session-list-edge-inset);
+  right: var(--squid-session-list-edge-inset);
 }
 
 .listTopDropActive > .workspaceDropBefore:first-child::before {
@@ -505,7 +505,7 @@
   height: 28px;
   border: none;
   border-radius: var(--dsw-radius-sm);
-  padding: 0 12px 0 calc(28px + var(--ah-workspace-indent, 0px));
+  padding: 0 12px 0 calc(28px + var(--squid-workspace-indent, 0px));
   background: transparent;
   cursor: pointer;
   text-align: left;

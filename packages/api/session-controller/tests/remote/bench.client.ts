@@ -1,8 +1,8 @@
 /** Session objects owned by a client test's explicitly started Gateway assembly. */
 import { onTestFinished } from 'vitest'
-import type { RemoteMock } from '@anotherharness/ah-remote-mock'
-import type { TestClient } from '@anotherharness/ah-client-test-runtime/src/assembly/index.ts'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { RemoteMock } from '@squidharness/squid-remote-mock'
+import type { TestClient } from '@squidharness/squid-client-test-runtime/src/assembly/index.ts'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { Session, type SessionOptions } from '../../src/client/sessions/session.ts'
 import { sessionWorld } from './session.client.ts'
 

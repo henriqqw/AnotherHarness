@@ -6,14 +6,14 @@
  * argument validation, argv construction, result parsing, inline sampling,
  * and formatting; process concerns (spawn execution, tree termination,
  * environment scrubbing, output capture) stay behind `ctx.subprocess`.
- * @module @anotherharness/ah-tool-fs-search/glob
+ * @module @squidharness/squid-tool-fs-search/glob
  */
 
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import { sep } from 'node:path'
-import { defineTool } from '@anotherharness/ah-tools'
-import type { GenericCallView, SearchResultView, ToolResult } from '@anotherharness/ah-tools'
-import type { SpillRef } from '@anotherharness/ah-spill'
+import { defineTool } from '@squidharness/squid-tools'
+import type { GenericCallView, SearchResultView, ToolResult } from '@squidharness/squid-tools'
+import type { SpillRef } from '@squidharness/squid-spill'
 import { runRipgrep, toWorkdirRelative, trySaveFormattedResult } from './search-core.ts'
 import { globSearchMeta, searchViewFromMeta } from './presentation.ts'
 import { acceptedDirectCallValue } from './direct-call.ts'

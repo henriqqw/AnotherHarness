@@ -1,5 +1,5 @@
-import { Context } from '@anotherharness/cordis'
-import Schema from '@anotherharness/schemastery'
+import { Context } from '@squidharness/cordis'
+import Schema from '@squidharness/schemastery'
 import { describe, expect, it } from 'vitest'
 import type { SchemaNode } from '../src/client/schema.ts'
 import { SettingsSchemaService } from '../src/client/schema.ts'

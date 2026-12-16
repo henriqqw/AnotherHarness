@@ -5,12 +5,12 @@
  * output, and errors use the settled result. A supported terminal
  * call gets its expanded body from `terminalCardModel` instead.
  */
-import type { ToolArgs, ToolCallBlock, ToolResultNode } from '@anotherharness/ah-client-ui-chat/client'
-import type { LocaleKeysOf } from '@anotherharness/ah-client-ui-slots'
-import { abbreviateHomePath, isAbsoluteWorkspacePath, relativizeToCwd } from '@anotherharness/ah-util-workspace-path'
+import type { ToolArgs, ToolCallBlock, ToolResultNode } from '@squidharness/squid-client-ui-chat/client'
+import type { LocaleKeysOf } from '@squidharness/squid-client-ui-slots'
+import { abbreviateHomePath, isAbsoluteWorkspacePath, relativizeToCwd } from '@squidharness/squid-util-workspace-path'
 import { recordedAbsolutePath } from './recorded-path.ts'
 
-export type { ToolCallBlock } from '@anotherharness/ah-client-ui-chat/client'
+export type { ToolCallBlock } from '@squidharness/squid-client-ui-chat/client'
 
 /** Tool-call row variants selected by the generic atomic renderer. */
 export type ToolRowVariant = 'search' | 'read' | 'bash' | 'write' | 'edit' | 'code' | 'others'

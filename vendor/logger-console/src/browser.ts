@@ -1,4 +1,4 @@
-import { Message } from '@anotherharness/cordis'
+import { Message } from '@squidharness/cordis'
 import { ConsoleExporter as Base } from './shared.ts'
 
 /** Re-export shared console exporter config and base implementation. */

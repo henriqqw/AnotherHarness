@@ -3,10 +3,10 @@
  * selectable wherever a model is. Agent requests are rewritten to a concrete
  * entry before they reach it; only direct callers stream through it.
  *
- * @module @anotherharness/ah-llm-fallback/combo-route
+ * @module @squidharness/squid-llm-fallback/combo-route
  */
 
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import {
   COMBO_EMPTY_CODE,
   COMBO_EXHAUSTED_CODE,
@@ -18,7 +18,7 @@ import {
   type LlmProviderInfo,
   type LlmResolvedModelInfo,
   type StreamChunk,
-} from '@anotherharness/ah-llm'
+} from '@squidharness/squid-llm'
 
 /** Provider route under which every combo is selected as model `<id>`. */
 export const COMBO_PROVIDER = 'combo'

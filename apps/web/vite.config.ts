@@ -8,10 +8,10 @@ import { clientBuildEnvironmentDefines } from '../../scripts/client-build-enviro
 import { productWebBundleIsolation } from './product-isolation.ts'
 
 const src = (rel: string): string => fileURLToPath(new URL(rel, import.meta.url))
-const STANDALONE_ERROR = 'apps/web is not a standalone application: bare Vite cannot inject window.__AH_BOOT__. '
-  + 'From a repository checkout, run `pnpm ah web`; an installed package uses `ah web`. '
-  + 'For client-plugin HMR, run `pnpm run dev:web`, which starts `ah web` and the rebuild watchers together.'
-const DEFAULT_CLIENT_TITLE = 'AH Local Build'
+const STANDALONE_ERROR = 'apps/web is not a standalone application: bare Vite cannot inject window.__SQUID_BOOT__. '
+  + 'From a repository checkout, run `pnpm squid web`; an installed package uses `squid web`. '
+  + 'For client-plugin HMR, run `pnpm run dev:web`, which starts `squid web` and the rebuild watchers together.'
+const DEFAULT_CLIENT_TITLE = 'SQUID Local Build'
 
 /** Escape build-time text before placing it in the HTML title element. */
 function escapeHtmlText(value: string): string {
@@ -20,11 +20,11 @@ function escapeHtmlText(value: string): string {
 
 /** Project the public build title into the initial HTML document. */
 function clientDocumentTitle(): Plugin {
-  const title = escapeHtmlText(process.env.AH_CLIENT_TITLE ?? DEFAULT_CLIENT_TITLE)
+  const title = escapeHtmlText(process.env.SQUID_CLIENT_TITLE ?? DEFAULT_CLIENT_TITLE)
   return {
-    name: 'ah-client-document-title',
+    name: 'squid-client-document-title',
     transformIndexHtml(html) {
-      return html.replace('<title>AH Local Build</title>', `<title>${title}</title>`)
+      return html.replace('<title>SQUID Local Build</title>', `<title>${title}</title>`)
     },
   }
 }
@@ -32,7 +32,7 @@ function clientDocumentTitle(): Plugin {
 /** Keep the redistribution license beside the bundled brand font. */
 function brandFontLicense(): Plugin {
   return {
-    name: 'ah-brand-font-license',
+    name: 'squid-brand-font-license',
     async generateBundle() {
       this.emitFile({
         type: 'asset',
@@ -46,7 +46,7 @@ function brandFontLicense(): Plugin {
 /** Fail before a Vite dev or preview server can expose the boot-manifest-free shell. */
 function rejectStandaloneServe(): Plugin {
   return {
-    name: 'ah-reject-standalone-web-serve',
+    name: 'squid-reject-standalone-web-serve',
     config(_config, env) {
       if (env.command === 'serve') throw new Error(STANDALONE_ERROR)
     },
@@ -66,7 +66,7 @@ function emitPreviewPage(): Plugin {
   let written = false
   let outputDirectory = ''
   return {
-    name: 'ah-emit-preview-page',
+    name: 'squid-emit-preview-page',
     configResolved(config) {
       write = config.build.write
       outputDirectory = resolve(config.root, config.build.outDir)

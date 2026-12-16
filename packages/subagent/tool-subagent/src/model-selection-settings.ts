@@ -1,15 +1,15 @@
 /** Host-owned opt-in setting for model-selectable subagent delegation. */
-import type { Volatile } from '@anotherharness/cordis'
+import type { Volatile } from '@squidharness/cordis'
 
-import { Context, Service } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
+import { Context, Service } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
 import {
   AllowedModelRouteSchema,
   assertAllowedModelRoutes,
   type AllowedModelRoute,
 } from './model-selection.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** User preference sampled when a new Session receives delegation tools. */
     subagentModelSelection: SubagentModelSelectionConfig

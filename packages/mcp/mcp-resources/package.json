@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-mcp-resources",
+  "name": "@squidharness/squid-mcp-resources",
   "description": "Scoped MCP resource discovery and reading through shared model tools",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -27,26 +27,26 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-scope": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-scope": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-ptc-runtime": "workspace:*",
-    "@anotherharness/ah-scope": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-agent": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-ptc-runtime": "workspace:*",
+    "@squidharness/squid-scope": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-agent": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/ah-util-values": "workspace:*"
+    "@squidharness/squid-util-values": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@anotherharness/ah-system-prompt": {
+    "@squidharness/squid-system-prompt": {
       "optional": true
     }
   }

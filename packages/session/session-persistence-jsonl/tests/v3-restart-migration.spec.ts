@@ -1,6 +1,6 @@
-import { Context } from '@anotherharness/cordis'
-import { SessionId, type SessionEvent } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
+import { Context } from '@squidharness/cordis'
+import { SessionId, type SessionEvent } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
 import { afterEach, describe, expect, it } from 'vitest'
 import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -22,7 +22,7 @@ async function identity(path: string) {
 
 describe.each(['none', 'zstd'] as const)('V3 interrupted-turn publication (%s)', (compression) => {
   async function fixture(openStep = false) {
-    const root = await mkdtemp(join(tmpdir(), 'ah-v3-restart-'))
+    const root = await mkdtemp(join(tmpdir(), 'squid-v3-restart-'))
     roots.push(root)
     const id = SessionId('restart')
     const path = generationLogPath(root, undefined, id, 3, compression)

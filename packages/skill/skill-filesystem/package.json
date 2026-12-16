@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-skill-filesystem",
-  "description": "Local filesystem skill provider for the AnotherHarness",
+  "name": "@squidharness/squid-skill-filesystem",
+  "description": "Local filesystem skill provider for the SQUID",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -27,19 +27,19 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-fs": "workspace:*",
-    "@anotherharness/ah-home-paths": "workspace:*",
-    "@anotherharness/ah-skill": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-fs": "workspace:*",
+    "@squidharness/squid-home-paths": "workspace:*",
+    "@squidharness/squid-skill": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
     "chokidar": "^5.0.0",
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-fs": "workspace:*",
-    "@anotherharness/ah-home-paths": "workspace:*",
-    "@anotherharness/ah-skill": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-fs": "workspace:*",
+    "@squidharness/squid-home-paths": "workspace:*",
+    "@squidharness/squid-skill": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

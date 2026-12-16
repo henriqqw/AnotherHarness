@@ -1,7 +1,7 @@
 /** Agent-scoped Schedule tool tests reuse the Host Schedule harness and mount the tools under a scope. */
-import type { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import { createScope, type Scope } from '@anotherharness/ah-scope'
+import type { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import { createScope, type Scope } from '@squidharness/squid-scope'
 import * as ToolSchedule from '../src/index.ts'
 
 export { agentFor, harness } from '../../schedule/tests/harness.ts'

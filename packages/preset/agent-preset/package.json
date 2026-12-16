@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-agent-preset",
+  "name": "@squidharness/squid-agent-preset",
   "description": "Declare an Agent capability composition in Cordis YAML",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -28,22 +28,22 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-agent-preset-registry": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-agent-preset-registry": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-agent-preset-registry": "workspace:*",
-    "@anotherharness/ah-compaction-tool-result-pruner": "workspace:*",
-    "@anotherharness/ah-skill": "workspace:*",
-    "@anotherharness/ah-skill-filesystem": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-agent-preset-registry": "workspace:*",
+    "@squidharness/squid-compaction-tool-result-pruner": "workspace:*",
+    "@squidharness/squid-skill": "workspace:*",
+    "@squidharness/squid-skill-filesystem": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
     "@types/js-yaml": "^4.0.9",
     "js-yaml": "^4.3.2"
   }

@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-web-search-deepseek",
-  "description": "DeepSeek-backed search provider (native web_search via the Anthropic-compatible API) for the AnotherHarness web capability seam (ctx.web)",
+  "name": "@squidharness/squid-web-search-deepseek",
+  "description": "DeepSeek-backed search provider (native web_search via the Anthropic-compatible API) for the SQUID web capability seam (ctx.web)",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -27,32 +27,32 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-credentials": "workspace:*",
-    "@anotherharness/ah-deepseek-account": "workspace:*",
-    "@anotherharness/ah-launch-environment": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-web": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-credentials": "workspace:*",
+    "@squidharness/squid-deepseek-account": "workspace:*",
+    "@squidharness/squid-launch-environment": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-web": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-credentials": "workspace:*",
-    "@anotherharness/ah-credentials-local": "workspace:*",
-    "@anotherharness/ah-deepseek-account": "workspace:*",
-    "@anotherharness/ah-launch-environment": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-web": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-http-proxy": "workspace:*"
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-credentials": "workspace:*",
+    "@squidharness/squid-credentials-local": "workspace:*",
+    "@squidharness/squid-deepseek-account": "workspace:*",
+    "@squidharness/squid-launch-environment": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-web": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-http-proxy": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@anotherharness/ah-deepseek-account": {
+    "@squidharness/squid-deepseek-account": {
       "optional": true
     }
   }

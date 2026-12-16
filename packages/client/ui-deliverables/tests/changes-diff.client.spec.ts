@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /** The comparison store: served and missing comparisons stay, failures retry, resets and disposal forget. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { SessionId } from '@anotherharness/ah-session/types'
+import { SessionId } from '@squidharness/squid-session/types'
 import { changesDiffUrl, type ChangesDiff } from '../src/changes.ts'
 import { ChangesDiffStore } from '../src/client/changes-diff.ts'
 

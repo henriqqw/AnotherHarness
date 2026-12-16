@@ -1,7 +1,7 @@
 /** Shell facts and lookup failures retain remote execution semantics. */
-import { Context } from '@anotherharness/cordis'
-import { SubprocessExecutableNotFoundError } from '@anotherharness/ah-subprocess'
-import { RemoteOperationError } from '@anotherharness/ah-ssh/protocol'
+import { Context } from '@squidharness/cordis'
+import { SubprocessExecutableNotFoundError } from '@squidharness/squid-subprocess'
+import { RemoteOperationError } from '@squidharness/squid-ssh/protocol'
 import { expect, it, vi } from 'vitest'
 import { z } from 'zod'
 import { SshSubprocessRuntime } from '../src/index.ts'

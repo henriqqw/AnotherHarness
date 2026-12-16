@@ -168,7 +168,7 @@ const theme = EditorView.theme({
     backgroundColor: 'var(--dsw-alias-bg-layer-1)', color: 'var(--dsw-alias-label-primary)',
     border: '1px solid var(--dsw-alias-border-l2)', borderRadius: '6px',
   },
-  '.cm-ah-hover': {
+  '.cm-squid-hover': {
     maxWidth: '520px', maxHeight: '320px', overflow: 'auto', padding: '6px 8px', whiteSpace: 'pre-wrap',
     fontFamily: 'var(--ds-font-family-code, ui-monospace, monospace)', fontSize: '12px',
   },
@@ -234,7 +234,7 @@ const navigationExtension = (hooks: EditorNavigationHooks): Extension => [
       above: true,
       create: () => {
         const dom = document.createElement('div')
-        dom.className = 'cm-ah-hover'
+        dom.className = 'cm-squid-hover'
         dom.textContent = text
         return { dom }
       },

@@ -1,5 +1,5 @@
-import type { ModelCatalog } from '@anotherharness/ah-api-remotes/client'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
+import type { ModelCatalog } from '@squidharness/squid-api-remotes/client'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
 import { describe, expect, it, vi } from 'vitest'
 import { ModelCatalogDirectory } from '../src/client/catalog.ts'
 

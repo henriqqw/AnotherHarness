@@ -1,9 +1,9 @@
 ---
-description: "ah Web 客户端设置中的“技能”区域：带启用开关的已安装技能、完整性与遮蔽警告、用户添加的技能来源，以及每次安装前逐个文件的审阅。"
+description: "squid Web 客户端设置中的“技能”区域：带启用开关的已安装技能、完整性与遮蔽警告、用户添加的技能来源，以及每次安装前逐个文件的审阅。"
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-settings-skills
+# @squidharness/squid-client-ui-settings-skills
 
 [English](README.md) | 中文
 
@@ -82,7 +82,7 @@ kind: "package-reference"
 <a id="model-experience"></a>
 ## 模型体验
 
-无，本包是浏览器侧的设置界面；它安装的技能通过 `ah-skill-catalog` 到达智能体。
+无，本包是浏览器侧的设置界面；它安装的技能通过 `squid-skill-catalog` 到达智能体。
 
 #### KV 缓存影响
 

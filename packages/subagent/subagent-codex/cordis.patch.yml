@@ -1,8 +1,8 @@
 - insert:
     - id: subagent-codex
-      name: '@anotherharness/ah-subagent-codex'
+      name: '@squidharness/squid-subagent-codex'
     - id: tool-subagent-codex
-      name: '@anotherharness/ah-tool-subagent'
+      name: '@squidharness/squid-tool-subagent'
       config:
         provider: codex
         toolName: subagent_codex

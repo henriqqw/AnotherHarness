@@ -1,9 +1,9 @@
 ---
-description: "ah Web 客户端的「内置插件」设置分区：设置导航项与供功能插件注册标签页的标签行。"
+description: "squid Web 客户端的「内置插件」设置分区：设置导航项与供功能插件注册标签页的标签行。"
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-settings-plugins
+# @squidharness/squid-client-ui-settings-plugins
 
 [English](README.md) | 中文
 

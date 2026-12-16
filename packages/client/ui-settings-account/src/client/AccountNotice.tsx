@@ -8,7 +8,7 @@
  */
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
-import { IconCloseOutlineRegular } from '@anotherharness/ah-client-ui-primitives'
+import { IconCloseOutlineRegular } from '@squidharness/squid-client-ui-primitives'
 import type { BonusNotice } from './bonus-notices.ts'
 import css from './AccountNotice.module.css'
 

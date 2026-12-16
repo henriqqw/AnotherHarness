@@ -3,12 +3,12 @@
 // through one serialized read-modify-write so a rotating credential cannot be
 // lost between processes.
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { credentialKey, credentialKeyScope, credentialRef, parseCredentialKey } from '@anotherharness/ah-credentials'
-import type { CredentialKey, CredentialRecord } from '@anotherharness/ah-credentials'
+import { credentialKey, credentialKeyScope, credentialRef, parseCredentialKey } from '@squidharness/squid-credentials'
+import type { CredentialKey, CredentialRecord } from '@squidharness/squid-credentials'
 import { LocalCredentialProvider } from '../src/index.ts'
 
 /** Credential documents are seeded owner-only, exactly as the provider creates them. */
@@ -27,7 +27,7 @@ afterEach(async () => {
 })
 
 async function tempDir(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'ah-cred-records-'))
+  const dir = await mkdtemp(join(tmpdir(), 'squid-cred-records-'))
   cleanups.push(() => rm(dir, { recursive: true, force: true }))
   return dir
 }
@@ -120,15 +120,15 @@ describe('record storage', () => {
     const dir = await tempDir()
     const path = join(dir, '.credentials.yaml')
     const ctx = await boot({ path, watch: false })
-    await ctx.credentials.set(credentialRef('AH_RECORDS_KEY'), 'sk-live')
+    await ctx.credentials.set(credentialRef('SQUID_RECORDS_KEY'), 'sk-live')
     await put(ctx, CODEX, { kind: 'grant', payload: { token: 't' } })
 
     const text = await readFile(path, 'utf8')
     expect(text).toBe(
-      'version: 1\nrefs:\n  AH_RECORDS_KEY: sk-live\nrecords:\n'
+      'version: 1\nrefs:\n  SQUID_RECORDS_KEY: sk-live\nrecords:\n'
       + '  llm-pi-ai/openai-codex:\n    kind: grant\n    payload:\n      token: t\n',
     )
-    expect(await ctx.credentials.resolve(credentialRef('AH_RECORDS_KEY'))).toEqual({ value: 'sk-live', source: 'file' })
+    expect(await ctx.credentials.resolve(credentialRef('SQUID_RECORDS_KEY'))).toEqual({ value: 'sk-live', source: 'file' })
   })
 
   it('reads every record shape back off disk', async () => {

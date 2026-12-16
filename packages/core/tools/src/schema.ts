@@ -1,8 +1,8 @@
-/** Unified JSON-value schema DSL, inference, compilation, and typed tool helper. @module ah-tools/schema */
+/** Unified JSON-value schema DSL, inference, compilation, and typed tool helper. @module squid-tools/schema */
 
-import { HarnessError } from '@anotherharness/ah-llm'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+import { HarnessError } from '@squidharness/squid-llm'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import type { JsonValue } from '@squidharness/squid-util-values'
 import type { ToolDefinition, ToolExecution, ToolExecutionResult, ToolRunContext, ToolResult } from './index.ts'
 import { assertSupportedJsonSchema, isJsonSchemaRecord, isPlainJsonArray, JsonSchemaError, validateJsonSchemaValue } from './json-schema.ts'
 import type { JsonSchemaNode, JsonSchemaScalar, ObjectJsonSchema } from './json-schema.ts'
@@ -496,7 +496,7 @@ export interface DefineToolOptions<S extends ParameterSchemaSpec, O extends Valu
     /** Pure replayable presentation metadata for native and nested calls. */
     presentationMeta?(args: InferArgs<S>, value: InferValue<NoInfer<O>>): JsonValue
   }
-  /** Requests deferred loading of the tool definition; see {@link @anotherharness/ah-llm#ToolSchema.deferLoading}. */
+  /** Requests deferred loading of the tool definition; see {@link @squidharness/squid-llm#ToolSchema.deferLoading}. */
   readonly deferLoading?: true
   /** Optional positive cooperative timeout budget in milliseconds. */
   readonly timeoutMs?: number

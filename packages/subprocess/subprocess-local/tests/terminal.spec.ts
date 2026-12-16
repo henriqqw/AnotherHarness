@@ -1,15 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { IDisposable, IPty } from 'node-pty'
-import { LocalTerminalHandle } from '@anotherharness/ah-subprocess-local/src/terminal.ts'
-import { createProcessInspector } from '@anotherharness/ah-subprocess-local/src/process-inspector.ts'
+import { LocalTerminalHandle } from '@squidharness/squid-subprocess-local/src/terminal.ts'
+import { createProcessInspector } from '@squidharness/squid-subprocess-local/src/process-inspector.ts'
 import type {
   ProcessIdentity,
   ProcessInspector,
   ProcessInspectorInternals,
   ProcessSnapshot,
-} from '@anotherharness/ah-subprocess-local/src/process-inspector.ts'
-import type { BoundProcessOwner } from '@anotherharness/ah-subprocess-local/src/managed-owner.ts'
-import type { SubprocessTerminalActivity, SubprocessTerminalSignal } from '@anotherharness/ah-subprocess'
+} from '@squidharness/squid-subprocess-local/src/process-inspector.ts'
+import type { BoundProcessOwner } from '@squidharness/squid-subprocess-local/src/managed-owner.ts'
+import type { SubprocessTerminalActivity, SubprocessTerminalSignal } from '@squidharness/squid-subprocess'
 
 class FakePty {
   pid = 123

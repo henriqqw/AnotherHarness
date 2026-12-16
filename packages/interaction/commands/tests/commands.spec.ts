@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createScope } from '@anotherharness/ah-scope'
-import type { Scope } from '@anotherharness/ah-scope'
-import type { Agent } from '@anotherharness/ah-agent'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import CommandRuntime, { CommandDefinitionId, parseCommand, type CommandDefinition } from '@anotherharness/ah-commands'
-import { AttachmentStore } from '@anotherharness/ah-attachment'
+import { Context } from '@squidharness/cordis'
+import { createScope } from '@squidharness/squid-scope'
+import type { Scope } from '@squidharness/squid-scope'
+import type { Agent } from '@squidharness/squid-agent'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import CommandRuntime, { CommandDefinitionId, parseCommand, type CommandDefinition } from '@squidharness/squid-commands'
+import { AttachmentStore } from '@squidharness/squid-attachment'
 
 function command(name: string, text = `ran:${name}`): CommandDefinition {
   return {

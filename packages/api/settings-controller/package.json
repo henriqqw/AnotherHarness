@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-api-settings-controller",
+  "name": "@squidharness/squid-api-settings-controller",
   "description": "Remote owner for the configuration surfaces over the settings-domain seams",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -44,25 +44,25 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/schemastery": "workspace:~",
     "zod": "^4.4.3"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-agent-preset-registry": "workspace:*",
-    "@anotherharness/ah-credentials": "workspace:*",
-    "@anotherharness/ah-native-command": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-settings": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-agent-preset-registry": "workspace:*",
+    "@squidharness/squid-credentials": "workspace:*",
+    "@squidharness/squid-native-command": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-settings": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-agent-preset-registry": "workspace:*",
-    "@anotherharness/ah-credentials": "workspace:*",
-    "@anotherharness/ah-native-command": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-settings": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-agent-preset-registry": "workspace:*",
+    "@squidharness/squid-credentials": "workspace:*",
+    "@squidharness/squid-native-command": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-settings": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*"
   }
 }

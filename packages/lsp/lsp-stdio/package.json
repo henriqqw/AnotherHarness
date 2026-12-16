@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-lsp-stdio",
-  "description": "Generic stdio language-server provider for the AnotherHarness LSP capability seam (ctx.lsp) — spawns configured servers, translates JSON-RPC, and serves transient-open goToDefinition/findReferences/goToImplementation/hover queries in the host filesystem namespace",
+  "name": "@squidharness/squid-lsp-stdio",
+  "description": "Generic stdio language-server provider for the SQUID LSP capability seam (ctx.lsp) — spawns configured servers, translates JSON-RPC, and serves transient-open goToDefinition/findReferences/goToImplementation/hover queries in the host filesystem namespace",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -27,28 +27,28 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-fs": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-lsp": "workspace:*",
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/ah-timeout": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-fs": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-lsp": "workspace:*",
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/squid-timeout": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/ah-util-values": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/squid-util-values": "workspace:*",
+    "@squidharness/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-fs": "workspace:*",
-    "@anotherharness/ah-fs-local": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-lsp": "workspace:*",
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/ah-subprocess-local": "workspace:*",
-    "@anotherharness/ah-timeout": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-fs": "workspace:*",
+    "@squidharness/squid-fs-local": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-lsp": "workspace:*",
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/squid-subprocess-local": "workspace:*",
+    "@squidharness/squid-timeout": "workspace:*",
     "typescript": "^6.0.3",
     "typescript-language-server": "^5.0.0"
   }

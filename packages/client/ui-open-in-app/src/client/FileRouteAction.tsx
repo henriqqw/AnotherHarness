@@ -1,8 +1,8 @@
 /** Adapt authorized delivery and changed-file routes to the shared opening control. */
-import type { PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type {} from '@anotherharness/ah-client-ui-deliverables/client'
-import { parseNativeFileApplications } from '@anotherharness/ah-native-command/types'
-import type { SessionWorkspacePathApplication } from '@anotherharness/ah-api-session-controller/types'
+import type { PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-deliverables/client'
+import { parseNativeFileApplications } from '@squidharness/squid-native-command/types'
+import type { SessionWorkspacePathApplication } from '@squidharness/squid-api-session-controller/types'
 import { useFileApplications } from './file-applications.ts'
 import { OpenTargetButton } from './OpenTargetButton.tsx'
 import type { NS } from './locales.ts'

@@ -5,19 +5,19 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import * as yaml from 'js-yaml'
 import { describe, expect, it } from 'vitest'
-import { entryListSchema } from '@anotherharness/cordis-plugin-include'
+import { entryListSchema } from '@squidharness/cordis-plugin-include'
 
-describe('ah-acp-app bundle', () => {
+describe('squid-acp-app bundle', () => {
   it('declares startup-gated ACP serving without overriding base HMR policy', () => {
     const root = fileURLToPath(new URL('..', import.meta.url))
     const manifest = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')) as {
       dependencies?: Record<string, string>
-      ah?: { bundle?: { patch?: string } }
+      squid?: { bundle?: { patch?: string } }
     }
-    expect(manifest.ah?.bundle?.patch).toBe('./cordis.patch.yml')
-    expect(manifest.dependencies).toHaveProperty('@anotherharness/ah-acp')
+    expect(manifest.squid?.bundle?.patch).toBe('./cordis.patch.yml')
+    expect(manifest.dependencies).toHaveProperty('@squidharness/squid-acp')
     const patches = yaml.load(
-      readFileSync(resolve(root, manifest.ah!.bundle!.patch!), 'utf8'),
+      readFileSync(resolve(root, manifest.squid!.bundle!.patch!), 'utf8'),
       { schema: entryListSchema },
     ) as Array<{
       id?: string
@@ -27,7 +27,7 @@ describe('ah-acp-app bundle', () => {
     expect(patches.find(patch => patch.id === 'hmr')).toMatchObject({ disabled: true })
     expect(patches.find(patch => patch.id === 'session-title-llm')).toMatchObject({ disabled: true })
     const rows = patches.flatMap(patch => patch.insert ?? [])
-    expect(rows.find(row => row.id === 'acp-app-startup')?.name).toBe('@anotherharness/ah-acp-app')
+    expect(rows.find(row => row.id === 'acp-app-startup')?.name).toBe('@squidharness/squid-acp-app')
     expect(rows.find(row => row.id === 'acp')).toMatchObject({
       inject: ['acpAppStartup'],
       config: { provider: 'deepseek-official', model: 'deepseek-v4-flash' },

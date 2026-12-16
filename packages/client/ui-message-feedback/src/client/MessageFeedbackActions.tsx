@@ -4,14 +4,14 @@
  * Session's feedback dialog, whose submission records that judgment with its
  * category and text. Clicking the recorded rating retracts it. A recorded rating
  * shows the filled glyph so the signal survives a pointer leaving the row.
- * @module @anotherharness/ah-client-ui-message-feedback/client/MessageFeedbackActions
+ * @module @squidharness/squid-client-ui-message-feedback/client/MessageFeedbackActions
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   IconDislikeFillRegular, IconDislikeOutlineRegular, IconLikeFillRegular, IconLikeOutlineRegular, Tooltip,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { MessageFeedbackRating } from '@anotherharness/ah-message-feedback/types'
+} from '@squidharness/squid-client-ui-primitives'
+import type { MessageFeedbackRating } from '@squidharness/squid-message-feedback/types'
 import type { MessageFeedbackActionFailure } from './controller.ts'
 import type { MessageFeedbackActionProps } from './slots.ts'
 import css from './MessageFeedbackActions.module.css'

@@ -3,21 +3,21 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
-import type { Agent } from '@anotherharness/ah-agent'
-import { agentEvents } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import { SessionId } from '@anotherharness/ah-session'
-import type { SessionEvent, SessionEventMap } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import * as SubagentSpawn from '@anotherharness/ah-subagent-spawn-in-process'
-import * as SubagentFork from '@anotherharness/ah-subagent-fork-in-process'
-import * as SubagentControl from '@anotherharness/ah-tool-subagent-control'
-import type { ContentBlock, GenerateOptions, MessageId, StreamChunk } from '@anotherharness/ah-llm'
-import { ToolCallId, createUserMessage, LlmAdapter, ReasoningEffortId } from '@anotherharness/ah-llm'
-import { defineTool } from '@anotherharness/ah-tools'
+import type { Agent } from '@squidharness/squid-agent'
+import { agentEvents } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import { SessionId } from '@squidharness/squid-session'
+import type { SessionEvent, SessionEventMap } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import * as SubagentSpawn from '@squidharness/squid-subagent-spawn-in-process'
+import * as SubagentFork from '@squidharness/squid-subagent-fork-in-process'
+import * as SubagentControl from '@squidharness/squid-tool-subagent-control'
+import type { ContentBlock, GenerateOptions, MessageId, StreamChunk } from '@squidharness/squid-llm'
+import { ToolCallId, createUserMessage, LlmAdapter, ReasoningEffortId } from '@squidharness/squid-llm'
+import { defineTool } from '@squidharness/squid-tools'
 import { MockAdapter, maxTokensResponse, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import SubagentRuntime, {
   SubagentError,
@@ -88,7 +88,7 @@ async function setupWith(
   let disposePersistence: (() => Promise<void>) | undefined
   let root: string | undefined
   if (options.persistence !== false) {
-    root = mkdtempSync(join(tmpdir(), 'ah-subagent-continuation-'))
+    root = mkdtempSync(join(tmpdir(), 'squid-subagent-continuation-'))
     const persistedRoot = root
     const persistenceFiber = await ctx.plugin(JsonlSessionPersistence, { root })
     disposePersistence = () => persistenceFiber.dispose()
@@ -3026,7 +3026,7 @@ describe('continuable settlement delivery', () => {
       { chunks: textResponse('parent ack') },
     ])
     const { ctx, parent } = await setupWith(adapter)
-    // The shipped durability checkpoint (`ah-session-checkpoint-policy`) is
+    // The shipped durability checkpoint (`squid-session-checkpoint-policy`) is
     // fail-closed at the step boundary, so a rejected write ends the turn after
     // it claimed its messages and before it entered a step.
     ctx.on('agent/pre-step', async ({ agent: subject, turn }, next) => {
@@ -3853,7 +3853,7 @@ describe('continuable errors', () => {
     const adapter = new GatedAdapter([{ chunks: textResponse('child'), gate: hold.promise }])
     const ctx = new Context()
     await mountAgentLoopTestDependencies(ctx)
-    const root = mkdtempSync(join(tmpdir(), 'ah-subagent-continuation-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-subagent-continuation-'))
     const persistenceFiber = await ctx.plugin(JsonlSessionPersistence, { root })
     cleanups.push(async () => {
       await persistenceFiber.dispose()

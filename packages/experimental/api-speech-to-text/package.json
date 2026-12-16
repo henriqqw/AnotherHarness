@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-experimental-api-speech-to-text",
+  "name": "@squidharness/squid-experimental-api-speech-to-text",
   "description": "Authenticated experimental speech transcription for browser clients",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -46,17 +46,17 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/schemastery": "workspace:~",
     "zod": "^4.4.3"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-experimental-speech-to-text": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-experimental-speech-to-text": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-experimental-speech-to-text": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-experimental-speech-to-text": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*"
   }
 }

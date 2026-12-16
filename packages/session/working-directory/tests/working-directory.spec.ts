@@ -2,18 +2,18 @@ import { mkdtemp, mkdir, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { setImmediate } from 'node:timers/promises'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import WorkingDirectory, { type Config as WorkingDirectoryConfig } from '@anotherharness/ah-working-directory'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@anotherharness/ah-agent-loop-testkit'
-import { SessionId } from '@anotherharness/ah-session'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import { renderContextSnapshot, renderPrompt } from '@anotherharness/ah-system-prompt'
-import * as WorkingDirectoryTool from '@anotherharness/ah-tool-working-directory'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import WorkingDirectory, { type Config as WorkingDirectoryConfig } from '@squidharness/squid-working-directory'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@squidharness/squid-agent-loop-testkit'
+import { SessionId } from '@squidharness/squid-session'
+import { ToolCallId } from '@squidharness/squid-llm'
+import { renderContextSnapshot, renderPrompt } from '@squidharness/squid-system-prompt'
+import * as WorkingDirectoryTool from '@squidharness/squid-tool-working-directory'
 
 async function fixture(config?: (root: string) => WorkingDirectoryConfig) {
-  const root = await realpath(await mkdtemp(join(tmpdir(), 'ah-working-directory-')))
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'squid-working-directory-')))
   const ctx = new Context()
   try {
     await mountAgentLoopTestDependencies(ctx, { systemPrompt: { includeRuntimeContext: false } })

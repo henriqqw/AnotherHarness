@@ -1,11 +1,11 @@
 /** React-free browser terminal state and reconnecting Remote-stream ownership. */
 import { chooseProfile, rememberProfile } from './shell-preference.ts'
-import { randomUUID } from '@anotherharness/ah-util-crypto'
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
-import { RemoteStreamCarrierError, type ClientRemote, type RemoteStream } from '@anotherharness/ah-api-gateway/client'
-import { RemoteError, remoteErrorOf, type RemoteResult } from '@anotherharness/ah-typert-protocol'
-import type {} from '@anotherharness/ah-api-terminal-controller/remote'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { randomUUID } from '@squidharness/squid-util-crypto'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
+import { RemoteStreamCarrierError, type ClientRemote, type RemoteStream } from '@squidharness/squid-api-gateway/client'
+import { RemoteError, remoteErrorOf, type RemoteResult } from '@squidharness/squid-typert-protocol'
+import type {} from '@squidharness/squid-api-terminal-controller/remote'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type {
   TerminalAttachmentId, TerminalEnvironment, TerminalFrame,
   WebTerminalId, WebTerminalInfo,
@@ -24,7 +24,7 @@ export type TerminalRemote = ClientRemote['terminal']
 /** Product error identifiers translated by the terminal UI. */
 export type TerminalViewIssue = 'missingTerminal' | 'inputFull' | 'attachmentEnded' | 'invalidOutput' | 'terminalLimit'
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** Client terminal failure preserved through the Remote stream supervisor. */
     'terminal/view': { readonly issue: TerminalViewIssue }

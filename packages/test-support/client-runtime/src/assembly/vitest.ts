@@ -1,6 +1,6 @@
 /** Test-scoped Remote mock and lazy client boot, owned by native Vitest fixtures. */
 import { test, type TestAPI } from 'vitest'
-import { RemoteMock, type MockedRemote } from '@anotherharness/ah-remote-mock'
+import { RemoteMock, type MockedRemote } from '@squidharness/squid-remote-mock'
 import type { AssemblyPlan } from './roster.ts'
 import { remoteDefaultResponses } from './remote-default-responses.ts'
 import { TestClient, type TestClientOptions } from './test-client.ts'

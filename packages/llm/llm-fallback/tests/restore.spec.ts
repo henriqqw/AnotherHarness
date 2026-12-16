@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { updateVolatile } from '@anotherharness/cosmokit'
-import { assembleContextFor } from '@anotherharness/ah-agent'
-import { SessionId } from '@anotherharness/ah-session'
+import { updateVolatile } from '@squidharness/cosmokit'
+import { assembleContextFor } from '@squidharness/squid-agent'
+import { SessionId } from '@squidharness/squid-session'
 import * as fallback from '../src/index.ts'
 import { FallbackId } from '../src/index.ts'
 import {

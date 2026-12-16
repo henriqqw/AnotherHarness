@@ -9,29 +9,29 @@
   en: c8e44dee738f2047
   zh: ffbed8ea1f59a1e6
 /agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal:
-  en: 0dab28e769f82d60
-  zh: 53c517169e277676
-/agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/ah-storage-the-storage-hub:
-  en: 16432fb451a3c48b
-  zh: a8ef78e727cb2323
-/agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/ah-storage-json:
-  en: 9ba2a775834a3787
-  zh: 07763887cf995e31
-/agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/ah-storage-sqlite:
-  en: fb6f7056f9b90f38
-  zh: b30e48bf02d0776f
-/agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/ah-domain-the-domain-data-form:
-  en: 71c083b30a054420
-  zh: 7093c6ddcfe5745a
+  en: 912b5251d9a057e5
+  zh: fab71a58da8c7458
+/agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/squid-storage-the-storage-hub:
+  en: 6689f77adf1faf49
+  zh: 8f6a59a075b67f3e
+/agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/squid-storage-json:
+  en: 5a8778006d1fab93
+  zh: 4dddf9d115497d32
+/agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/squid-storage-sqlite:
+  en: 472a570d1ce403dd
+  zh: 5705d7d9bd5ecf47
+/agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/squid-domain-the-domain-data-form:
+  en: 46b326b0f6900285
+  zh: 2a53d196e061f6c9
 /agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/future-work-session-side-deletion-design-settled-not-implemented-this-phase:
   en: a3824326587b6539
   zh: 9736e3060bd57651
-/agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/ah-workspace:
-  en: 238832aee34cc93b
-  zh: 6d28b38351c0511a
+/agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/squid-workspace:
+  en: 955195dc2cb4beee
+  zh: 0f65a37272b8ad8e
 /agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/reuse-and-the-session-backend-migration-outlook:
-  en: 5fd4626d9d79b7d5
-  zh: fb198efce0f552fa
+  en: c171ed93a329b4ea
+  zh: ff3959ce34f6b391
 /agent-note-domain-kv-storage-capability-seam-and-the-workspace-entity/proposal/test-matrix:
   en: 4f8560110ec03322
   zh: 574d611d6e086e96

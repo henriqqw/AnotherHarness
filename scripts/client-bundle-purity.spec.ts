@@ -36,19 +36,19 @@ interface InputIsolationPlugin {
 }
 
 /** A representative dynamic bundle using the shared client baseline. */
-const REQUESTING_PACKAGE = '@anotherharness/ah-client-ui-conversation'
+const REQUESTING_PACKAGE = '@squidharness/squid-client-ui-conversation'
 
 function clientConfigs(id = REQUESTING_PACKAGE) {
   return clientBundle(id, ['lib/types/index.js'])(
-    { env: { AH_BUILD_FACE: 'client' } },
+    { env: { SQUID_BUILD_FACE: 'client' } },
   ).filter(config => config.platform === 'browser')
 }
 
 describe('client bundle build faces', () => {
   it('watches source in development and consumes emitted JavaScript in the Client build', () => {
-    const bundle = clientBundle('@anotherharness/ah-client-test', ['lib/types/index.js'])
+    const bundle = clientBundle('@squidharness/squid-client-test', ['lib/types/index.js'])
     const development = bundle({ env: {} }).find(config => config.platform === 'browser')
-    const artifact = bundle({ env: { AH_BUILD_FACE: 'client' } })
+    const artifact = bundle({ env: { SQUID_BUILD_FACE: 'client' } })
       .find(config => config.platform === 'browser')
 
     expect(development?.entry).toEqual({ client: 'src/client/index.ts' })
@@ -58,7 +58,7 @@ describe('client bundle build faces', () => {
 
 describe('client bundle dynamic imports', () => {
   it('compiles import() to the module loader asynchronous operation', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-client-dynamic-import-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-client-dynamic-import-'))
     onTestFinished(() => { rmSync(root, { recursive: true, force: true }) })
     const entry = join(root, 'lib/types/client/index.js')
     mkdirSync(dirname(entry), { recursive: true })
@@ -91,7 +91,7 @@ function clientSourceMapPath(packagePath: string): string {
 function purityResolveId(id = REQUESTING_PACKAGE): ResolveId {
   const configs = clientConfigs(id)
   const plugins = (configs[0] as { plugins: { name: string; resolveId?: unknown }[] }).plugins
-  const gate = plugins.find(p => p.name === 'ah-client-bundle-purity')
+  const gate = plugins.find(p => p.name === 'squid-client-bundle-purity')
   if (gate?.resolveId === undefined) throw new Error('purity plugin missing from client config')
   return gate.resolveId as ResolveId
 }
@@ -99,7 +99,7 @@ function purityResolveId(id = REQUESTING_PACKAGE): ResolveId {
 function cssModulePlugin(): CssModulePlugin {
   const configs = clientConfigs()
   const plugins = (configs[0] as { plugins: CssModulePlugin[] }).plugins
-  const plugin = plugins.find(candidate => candidate.name === 'ah-css-modules-inline')
+  const plugin = plugins.find(candidate => candidate.name === 'squid-css-modules-inline')
   if (plugin?.resolveId === undefined || plugin.load === undefined) {
     throw new Error('CSS Modules plugin missing from client config')
   }
@@ -109,7 +109,7 @@ function cssModulePlugin(): CssModulePlugin {
 function sourceMapPlugin(): SourceMapPlugin {
   const configs = clientConfigs()
   const plugins = (configs[0] as { plugins: SourceMapPlugin[] }).plugins
-  const plugin = plugins.find(candidate => candidate.name === 'ah-tsc-sourcemap')
+  const plugin = plugins.find(candidate => candidate.name === 'squid-tsc-sourcemap')
   if (plugin?.load === undefined) throw new Error('tsc sourcemap plugin missing from client config')
   return plugin
 }
@@ -118,86 +118,86 @@ describe('client bundle purity gate', () => {
   const resolveId = purityResolveId()
 
   it('leaves default externals and non-scoped specifiers alone', () => {
-    expect(resolveId('@anotherharness/ah-client-store')).toBeNull()
-    expect(resolveId('@anotherharness/ah-client-ui-slots')).toBeNull()
-    expect(resolveId('@anotherharness/ah-client-ui-primitives')).toBeNull()
+    expect(resolveId('@squidharness/squid-client-store')).toBeNull()
+    expect(resolveId('@squidharness/squid-client-ui-slots')).toBeNull()
+    expect(resolveId('@squidharness/squid-client-ui-primitives')).toBeNull()
     expect(resolveId('react')).toBeNull()
     expect(resolveId('zod')).toBeNull()
   })
 
   it('rejects the retired web-react platform package', () => {
-    expect(() => resolveId('@anotherharness/ah-client-web-react')).toThrow(/purity/)
-    expect(() => resolveId('@anotherharness/ah-client-web-react/store')).toThrow(/purity/)
+    expect(() => resolveId('@squidharness/squid-client-web-react')).toThrow(/purity/)
+    expect(() => resolveId('@squidharness/squid-client-web-react/store')).toThrow(/purity/)
   })
 
   it('lets inline-safe libraries inline', () => {
-    expect(resolveId('@anotherharness/ah-session/surface')).toBeNull()
-    expect(resolveId('@anotherharness/ah-brand')).toBeNull()
-    expect(resolveId('@anotherharness/ah-deque')).toBeNull()
-    expect(resolveId('@anotherharness/ah-util-values')).toBeNull()
-    expect(resolveId('@anotherharness/ah-token-meter/client')).toBeNull()
-    expect(() => resolveId('@anotherharness/ah-token-meter')).toThrow(/purity/)
-    expect(() => resolveId('@anotherharness/ah-token-meter/client/internal')).toThrow(/purity/)
-    expect(resolveId('@anotherharness/ah-llm-limit-resume/client')).toBeNull()
-    expect(() => resolveId('@anotherharness/ah-llm-limit-resume')).toThrow(/purity/)
-    expect(resolveId('@anotherharness/ah-host-open-in-app/shared')).toBeNull()
-    expect(resolveId('@anotherharness/ah-native-command/types')).toBeNull()
-    expect(() => resolveId('@anotherharness/ah-native-command')).toThrow('client bundle purity')
-    expect(() => resolveId('@anotherharness/ah-host-open-in-app')).toThrow(/purity/)
-    expect(resolveId('@anotherharness/ah-plugin-manager/registry')).toBeNull()
-    expect(() => resolveId('@anotherharness/ah-plugin-manager')).toThrow(/purity/)
-    expect(() => resolveId('@anotherharness/ah-plugin-manager/registry/internal')).toThrow(/purity/)
+    expect(resolveId('@squidharness/squid-session/surface')).toBeNull()
+    expect(resolveId('@squidharness/squid-brand')).toBeNull()
+    expect(resolveId('@squidharness/squid-deque')).toBeNull()
+    expect(resolveId('@squidharness/squid-util-values')).toBeNull()
+    expect(resolveId('@squidharness/squid-token-meter/client')).toBeNull()
+    expect(() => resolveId('@squidharness/squid-token-meter')).toThrow(/purity/)
+    expect(() => resolveId('@squidharness/squid-token-meter/client/internal')).toThrow(/purity/)
+    expect(resolveId('@squidharness/squid-llm-limit-resume/client')).toBeNull()
+    expect(() => resolveId('@squidharness/squid-llm-limit-resume')).toThrow(/purity/)
+    expect(resolveId('@squidharness/squid-host-open-in-app/shared')).toBeNull()
+    expect(resolveId('@squidharness/squid-native-command/types')).toBeNull()
+    expect(() => resolveId('@squidharness/squid-native-command')).toThrow('client bundle purity')
+    expect(() => resolveId('@squidharness/squid-host-open-in-app')).toThrow(/purity/)
+    expect(resolveId('@squidharness/squid-plugin-manager/registry')).toBeNull()
+    expect(() => resolveId('@squidharness/squid-plugin-manager')).toThrow(/purity/)
+    expect(() => resolveId('@squidharness/squid-plugin-manager/registry/internal')).toThrow(/purity/)
   })
 
   it('admits only the pure spill notice entry, not its Host policy', () => {
-    expect(resolveId('@anotherharness/ah-spill-policy/notice')).toBeNull()
-    expect(resolveId('@anotherharness/ah-output-retention')).toBeNull()
-    expect(() => resolveId('@anotherharness/ah-spill-policy')).toThrow(/purity/)
-    expect(() => resolveId('@anotherharness/ah-spill-policy/notice/internal')).toThrow(/purity/)
+    expect(resolveId('@squidharness/squid-spill-policy/notice')).toBeNull()
+    expect(resolveId('@squidharness/squid-output-retention')).toBeNull()
+    expect(() => resolveId('@squidharness/squid-spill-policy')).toThrow(/purity/)
+    expect(() => resolveId('@squidharness/squid-spill-policy/notice/internal')).toThrow(/purity/)
   })
 
   it('lets exact generated Remote contributions inline without admitting their package implementation', () => {
-    expect(resolveId('@anotherharness/ah-goal/remote')).toBeNull()
-    expect(() => resolveId('@anotherharness/ah-goal')).toThrow(/purity/)
-    expect(() => resolveId('@anotherharness/ah-goal/client')).toThrow(/purity/)
-    expect(() => resolveId('@anotherharness/ah-goal/remote/nested')).toThrow(/purity/)
+    expect(resolveId('@squidharness/squid-goal/remote')).toBeNull()
+    expect(() => resolveId('@squidharness/squid-goal')).toThrow(/purity/)
+    expect(() => resolveId('@squidharness/squid-goal/client')).toThrow(/purity/)
+    expect(() => resolveId('@squidharness/squid-goal/remote/nested')).toThrow(/purity/)
   })
 
-  it('throws on any other @anotherharness leak', () => {
-    expect(() => resolveId('@anotherharness/ah-agent')).toThrow(/purity/)
-    expect(() => resolveId('@anotherharness/ah-client-web')).toThrow(/purity/)
+  it('throws on any other @squidharness leak', () => {
+    expect(() => resolveId('@squidharness/squid-agent')).toThrow(/purity/)
+    expect(() => resolveId('@squidharness/squid-client-web')).toThrow(/purity/)
   })
 
   it('throws on cross-plugin value imports — bare plugin names and /client subpaths alike', () => {
-    expect(() => resolveId('@anotherharness/ah-client-connection')).toThrow(/purity/)
-    expect(() => resolveId('@anotherharness/ah-client-ui-session')).toThrow(/purity/)
-    expect(() => resolveId('@anotherharness/ah-client-ui-layout/client')).toThrow(/purity/)
+    expect(() => resolveId('@squidharness/squid-client-connection')).toThrow(/purity/)
+    expect(() => resolveId('@squidharness/squid-client-ui-session')).toThrow(/purity/)
+    expect(() => resolveId('@squidharness/squid-client-ui-layout/client')).toThrow(/purity/)
   })
 
   it('admits package-specific requests only for the declaring bundle', () => {
-    const requesting = purityResolveId('@anotherharness/ah-api-session-controller')
-    expect(requesting('@anotherharness/ah-api-gateway/client')).toBeNull()
-    expect(() => resolveId('@anotherharness/ah-api-gateway/client')).toThrow(/purity/)
+    const requesting = purityResolveId('@squidharness/squid-api-session-controller')
+    expect(requesting('@squidharness/squid-api-gateway/client')).toBeNull()
+    expect(() => resolveId('@squidharness/squid-api-gateway/client')).toThrow(/purity/)
   })
 
   it('externalizes the baseline independently of each package manifest', () => {
     const requesting = clientConfigs()[0]?.deps as { neverBundle: (specifier: string) => boolean }
-    const plain = clientConfigs('@anotherharness/ah-client-connection')[0]?.deps as {
+    const plain = clientConfigs('@squidharness/squid-client-connection')[0]?.deps as {
       neverBundle: (specifier: string) => boolean
     }
 
     expect(requesting.neverBundle('react')).toBe(true)
     expect(requesting.neverBundle('zod')).toBe(false)
     expect(plain.neverBundle('react')).toBe(true)
-    expect(plain.neverBundle('@anotherharness/ah-client-store')).toBe(true)
+    expect(plain.neverBundle('@squidharness/squid-client-store')).toBe(true)
   })
 })
 
 describe('client bundle experimental input isolation', () => {
-  const experimental = '@anotherharness/ah-experimental-client-ui-agent-team'
+  const experimental = '@squidharness/squid-experimental-client-ui-agent-team'
 
   function fixture() {
-    const root = mkdtempSync(join(tmpdir(), 'ah-client-inputs-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-client-inputs-'))
     onTestFinished(() => { rmSync(root, { recursive: true, force: true }) })
     const owner = join(root, 'client')
     const entry = join(owner, 'lib/types/client/index.js')
@@ -211,7 +211,7 @@ describe('client bundle experimental input isolation', () => {
 
   function config(kind: 'static' | 'dynamic', id = REQUESTING_PACKAGE): UserConfig {
     const configs = kind === 'static'
-      ? staticLinked(id, ['lib/types/client/index.js'])({ env: { AH_BUILD_FACE: 'client' } })
+      ? staticLinked(id, ['lib/types/client/index.js'])({ env: { SQUID_BUILD_FACE: 'client' } })
       : clientConfigs(id)
     const browser = configs.find(config => config.platform === 'browser')
     if (browser === undefined) throw new Error('client config missing')
@@ -237,7 +237,7 @@ describe('client bundle experimental input isolation', () => {
 
   function checkCompilerModule(module: string, imports?: string[]): void {
     const plugins = config('dynamic').plugins as InputIsolationPlugin[]
-    const plugin = plugins.find(plugin => plugin.name === 'ah-client-input-isolation')
+    const plugin = plugins.find(plugin => plugin.name === 'squid-client-input-isolation')
     if (plugin === undefined) throw new Error('client input isolation plugin missing')
     plugin.generateBundle.call({
       getModuleInfo: () => imports === undefined ? null : { importedIds: imports, dynamicallyImportedIds: [] },
@@ -273,7 +273,7 @@ describe('client bundle experimental input isolation', () => {
 
   it.each(['static', 'dynamic'] as const)('keeps retained-name experimental %s inputs outside ordinary artifacts', async (kind) => {
     const { root, owner, entry, prototype } = fixture()
-    const name = '@anotherharness/ah-tool-terminal'
+    const name = '@squidharness/squid-tool-terminal'
     writeFileSync(join(root, 'prototype/package.json'), JSON.stringify({ name, type: 'module' }))
     writeFileSync(entry, `export { marker } from ${JSON.stringify(importPath(entry, prototype))}\n`)
     await expect(bundle(owner, config(kind))).rejects.toThrow(/client bundle isolation.*experimental/)
@@ -287,7 +287,7 @@ describe('client bundle experimental input isolation', () => {
     const plugins = guarded.plugins as Array<{ name: string }>
     const unguarded: UserConfig = {
       ...guarded,
-      plugins: plugins.filter(plugin => plugin.name !== 'ah-client-input-isolation'),
+      plugins: plugins.filter(plugin => plugin.name !== 'squid-client-input-isolation'),
       outputOptions: { sourcemapExcludeSources: false },
     }
 
@@ -373,22 +373,22 @@ describe('client bundle experimental input isolation', () => {
 
 describe('client bundle module requests', () => {
   it('requests what the declaration lists', () => {
-    const requests = requestedExternals('@anotherharness/ah-client-fixture', {
-      external: ['react', 'react/jsx-runtime', '@anotherharness/ah-client-ui-slots'],
+    const requests = requestedExternals('@squidharness/squid-client-fixture', {
+      external: ['react', 'react/jsx-runtime', '@squidharness/squid-client-ui-slots'],
     })
 
     expect([...requests].sort()).toEqual([
-      '@anotherharness/ah-client-ui-slots', 'react', 'react/jsx-runtime',
+      '@squidharness/squid-client-ui-slots', 'react', 'react/jsx-runtime',
     ])
   })
 
   it('requests nothing when the declaration is absent', () => {
-    expect(requestedExternals('@anotherharness/ah-client-fixture', {}).size).toBe(0)
+    expect(requestedExternals('@squidharness/squid-client-fixture', {}).size).toBe(0)
   })
 
   it('rejects a malformed declaration instead of reading past it', () => {
-    expect(() => requestedExternals('@anotherharness/ah-client-fixture', { external: 'react' }))
-      .toThrow(/ah\.client\.external must be a string array/)
+    expect(() => requestedExternals('@squidharness/squid-client-fixture', { external: 'react' }))
+      .toThrow(/squid\.client\.external must be a string array/)
   })
 })
 
@@ -400,7 +400,7 @@ describe('client bundle debug artifacts', () => {
   })
 
   it('chains emitted tsc maps when the production Client build consumes lib/types', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-client-sourcemap-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-client-sourcemap-'))
     try {
       const entry = join(root, 'lib', 'types', 'client', 'index.js')
       const source = join(root, 'src', 'client', 'index.ts')
@@ -421,7 +421,7 @@ describe('client bundle debug artifacts', () => {
   })
 
   it('maps first-party sources to their repository package paths', () => {
-    const configs = clientConfigs('@anotherharness/ah-client-ui-goal')
+    const configs = clientConfigs('@squidharness/squid-client-ui-goal')
     const outputOptions = configs[0]?.outputOptions
     if (typeof outputOptions !== 'object' || outputOptions === null) throw new Error('client output options missing')
     const transform = outputOptions.sourcemapPathTransform
@@ -429,12 +429,12 @@ describe('client bundle debug artifacts', () => {
 
     const source = transform('../src/client/GoalBar.tsx', clientSourceMapPath('client/ui-goal'))
     expect(source).toBe('../../../packages/client/ui-goal/src/client/GoalBar.tsx')
-    const resolved = new URL(source, 'https://ah.test/plugins/@anotherharness/ah-client-ui-goal/client.js.map')
+    const resolved = new URL(source, 'https://squid.test/plugins/@squidharness/squid-client-ui-goal/client.js.map')
     expect(resolved.pathname).toBe('/packages/client/ui-goal/src/client/GoalBar.tsx')
   })
 
   it('maps dual-face host sources to the host package group', () => {
-    const configs = clientConfigs('@anotherharness/ah-host-directory-picker-native')
+    const configs = clientConfigs('@squidharness/squid-host-directory-picker-native')
     const outputOptions = configs[0]?.outputOptions
     if (typeof outputOptions !== 'object' || outputOptions === null) throw new Error('client output options missing')
     const transform = outputOptions.sourcemapPathTransform
@@ -445,7 +445,7 @@ describe('client bundle debug artifacts', () => {
   })
 
   it('maps inlined workspace sources to packages and leaves dependencies outside it unchanged', () => {
-    const configs = clientConfigs('@anotherharness/ah-client-connection')
+    const configs = clientConfigs('@squidharness/squid-client-connection')
     const outputOptions = configs[0]?.outputOptions
     if (typeof outputOptions !== 'object' || outputOptions === null) throw new Error('client output options missing')
     const transform = outputOptions.sourcemapPathTransform
@@ -454,7 +454,7 @@ describe('client bundle debug artifacts', () => {
     const sourceMapPath = clientSourceMapPath('client/connection')
     const workspaceSource = transform('../src/rpc.ts', sourceMapPath)
     expect(workspaceSource).toBe('../../../packages/client/connection/src/rpc.ts')
-    const resolved = new URL(workspaceSource, 'https://ah.test/plugins/@anotherharness/ah-client-connection/client.js.map')
+    const resolved = new URL(workspaceSource, 'https://squid.test/plugins/@squidharness/squid-client-connection/client.js.map')
     expect(resolved.pathname).toBe('/packages/client/connection/src/rpc.ts')
 
     const dependencySource = '../../../../node_modules/.pnpm/zod@4.4.3/node_modules/zod/index.js'

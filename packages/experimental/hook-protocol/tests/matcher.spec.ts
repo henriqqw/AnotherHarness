@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { matcherDiagnostic, matchesMatcher, selectHookGroups, type MatcherGroup } from '@anotherharness/ah-hook-protocol'
+import { matcherDiagnostic, matchesMatcher, selectHookGroups, type MatcherGroup } from '@squidharness/squid-hook-protocol'
 
 describe('matchesMatcher — match-all sentinels (both dialects)', () => {
   for (const mode of ['claude-code', 'codex'] as const) {

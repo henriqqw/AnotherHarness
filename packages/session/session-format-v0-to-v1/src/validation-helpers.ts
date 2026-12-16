@@ -1,5 +1,5 @@
-import { SessionFormatError, isSessionFormatJsonObject } from '@anotherharness/ah-session-format'
-import type { SessionFormatJsonValue } from '@anotherharness/ah-session-format'
+import { SessionFormatError, isSessionFormatJsonObject } from '@squidharness/squid-session-format'
+import type { SessionFormatJsonValue } from '@squidharness/squid-session-format'
 
 /**
  * Require one plain JSON object.

@@ -6,17 +6,17 @@
  * Plugin lifecycle reads use the optional `ctx.fs` provider, so providerless products
  * mount it as a no-op.
  *
- * @module @anotherharness/ah-agent-instructions
+ * @module @squidharness/squid-agent-instructions
  */
 
-import type {} from '@anotherharness/ah-working-directory'
-import type { Context } from '@anotherharness/cordis'
+import type {} from '@squidharness/squid-working-directory'
+import type { Context } from '@squidharness/cordis'
 import { isDeepStrictEqual } from 'node:util'
-import type { Agent, PreStepDecision } from '@anotherharness/ah-agent'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import type { Session, UserMessage } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-session-projection'
-import type { ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@anotherharness/ah-tools'
+import type { Agent, PreStepDecision } from '@squidharness/squid-agent'
+import { createUserMessage } from '@squidharness/squid-llm'
+import type { Session, UserMessage } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-session-projection'
+import type { ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@squidharness/squid-tools'
 import { Config, resolveConfig, workspaceBaselineIdentity, type ResolvedConfig } from './config.ts'
 import { findProjectRoot, loadBaselineInstructionSet } from './files.ts'
 import { trimmedInstructionDigest } from './digest.ts'
@@ -141,7 +141,7 @@ export function apply(ctx: Context, config: Config): void {
       const replacePreviousBaseline = baselinePresent && !keepVisibleBaseline
       const instructions = await loadBaselineInstructionSet({
         cwd,
-        ahHome: resolved.ahHome,
+        squidHome: resolved.squidHome,
         agentsHome: resolved.agentsHome,
         projectRootMarkers: resolved.projectRootMarkers,
         maxBytes: resolved.maxBytes,

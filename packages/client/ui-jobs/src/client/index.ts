@@ -4,17 +4,17 @@
  * and the human kill all go through the `jobs` client service; this plugin
  * holds no transport state of its own.
  */
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type { JobId } from '@anotherharness/ah-jobs/brand'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type { JobId } from '@squidharness/squid-jobs/brand'
 import { JobListAction } from './JobListAction.tsx'
 import type { JobListInjected } from './JobListAction.tsx'
-import type {} from '@anotherharness/ah-api-job-controller/client'
-import type {} from '@anotherharness/ah-client-locale/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-session/client'
+import type {} from '@squidharness/squid-api-job-controller/client'
+import type {} from '@squidharness/squid-client-locale/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-session/client'
 import { en, NS, zh, type JobKey } from './locales.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Background-job list copy. */
     'job': JobKey

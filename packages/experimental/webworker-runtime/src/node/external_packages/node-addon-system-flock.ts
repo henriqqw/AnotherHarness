@@ -1,5 +1,5 @@
 /**
- * Single-process worker replacement for `@anotherharness/node-addon-system/flock`.
+ * Single-process worker replacement for `@squidharness/node-addon-system/flock`.
  * The JSONL backend's in-process write claim already excludes every writer,
  * so its kernel-lock request succeeds without acquiring another resource.
  */

@@ -6,7 +6,7 @@
  * text and the prompt ships the same literal (plain-text-reference decision;
  * see .agents/notes/archived/architecture/2026-07-25-web-input-machine-and-slash-pipeline.md);
  * determinism
- * lives host-side — the pre-step boundary (`ah-tool-skill`) recognizes a
+ * lives host-side — the pre-step boundary (`squid-tool-skill`) recognizes a
  * leading `/name` naming a user-invocable skill and injects the rendered
  * body for every entry point, including `disable-model-invocation` skills the
  * model-side catalog never lists (issue #1470). The RPC rides the plugin's
@@ -34,29 +34,29 @@
  * accent row derived only from each logged call/result slice.
  */
 // Type-only: the carrier types, the forwarded Host-event face and the ctx.remote merge.
-import type {} from '@anotherharness/ah-client-ui-sidebar-right/client'
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type { SkillEntry } from '@anotherharness/ah-api-remotes/client'
-import type {} from '@anotherharness/ah-api-session-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { InputTriggerServiceContract, InputTriggerSource } from '@anotherharness/ah-client-ui-input-trigger/client'
-import { fileAddressFor } from '@anotherharness/ah-util-workspace-path'
-import { rankByName } from '@anotherharness/ah-client-ui-primitives'
+import type {} from '@squidharness/squid-client-ui-sidebar-right/client'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type { SkillEntry } from '@squidharness/squid-api-remotes/client'
+import type {} from '@squidharness/squid-api-session-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { InputTriggerServiceContract, InputTriggerSource } from '@squidharness/squid-client-ui-input-trigger/client'
+import { fileAddressFor } from '@squidharness/squid-util-workspace-path'
+import { rankByName } from '@squidharness/squid-client-ui-primitives'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@anotherharness/ah-client-locale/client'
+import type {} from '@squidharness/squid-client-locale/client'
 // Type-only: pulls the SlotRegistry service merge (ctx.slots).
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
 import { SkillRow } from './SkillRow.tsx'
 import { en, NS, zh, type SkillKey } from './locales.ts'
 
-declare module '@anotherharness/ah-api-session-controller/client' {
+declare module '@squidharness/squid-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     /** A skill-catalog fetch waiting for initial history and its RPC result. */
     skillCatalog: unknown
   }
 }
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** The dedicated skill tool row's copy. */
     skill: SkillKey
@@ -219,7 +219,7 @@ export function apply(ctx: ClientContext): void {
       // Plain-text-reference decision (web-input-machine note): the pick
       // lands plain text and the prompt ships the same
       // literal. Determinism lives host-side — the host's
-      // pre-step boundary (ah-tool-skill) recognizes the leading /name and
+      // pre-step boundary (squid-tool-skill) recognizes the leading /name and
       // injects the rendered body for every entry point. A name shared with a
       // host command still resolves to the command: adjudication claims the
       // line client-side before it ever becomes a prompt.

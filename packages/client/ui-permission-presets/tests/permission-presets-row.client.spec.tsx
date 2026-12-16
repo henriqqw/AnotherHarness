@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
-import type { GlobalStandardProps } from '@anotherharness/ah-client-ui-slots'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import type { GlobalStandardProps } from '@squidharness/squid-client-ui-slots'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { bindSnapshotSelector, RemoteError } from '@anotherharness/ah-client-test-runtime'
-import type { SettingsNamespaceView } from '@anotherharness/ah-api-remotes/client'
+import { bindSnapshotSelector, RemoteError } from '@squidharness/squid-client-test-runtime'
+import type { SettingsNamespaceView } from '@squidharness/squid-api-remotes/client'
 import { PermissionRow, type PermissionRowProps } from '../src/client/PermissionRow.tsx'
 import { zh } from '../src/client/locales.ts'
-import { SettingsDescribeMirror } from '@anotherharness/ah-client-ui-settings/src/client/settings-mirror.ts'
+import { SettingsDescribeMirror } from '@squidharness/squid-client-ui-settings/src/client/settings-mirror.ts'
 import { PermissionPresetSettingsController } from '../src/client/settings-store.ts'
 
 // Every fixture carries the resource hook the resources plugin merges into GlobalStandardProps.

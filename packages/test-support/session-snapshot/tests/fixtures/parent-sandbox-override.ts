@@ -1,6 +1,6 @@
-import type { Context } from '@anotherharness/cordis'
-import { setSandboxMode } from '@anotherharness/ah-sandbox-policy'
-import type {} from '@anotherharness/ah-agent'
+import type { Context } from '@squidharness/cordis'
+import { setSandboxMode } from '@squidharness/squid-sandbox-policy'
+import type {} from '@squidharness/squid-agent'
 
 export const name = 'parent-sandbox-override'
 

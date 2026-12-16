@@ -1,6 +1,6 @@
 import {
   createSnapshotStore, type SnapshotStore,
-} from '@anotherharness/ah-client-store'
+} from '@squidharness/squid-client-store'
 
 /**
  * Create the browser-wide default for expanded JSON strings.
@@ -8,6 +8,6 @@ import {
  */
 export function createTrajectoryStringWrappingStore(): SnapshotStore<boolean> {
   return createSnapshotStore(false, {
-    persist: { name: 'ah.trajectory.jsonStringWrapping' },
+    persist: { name: 'squid.trajectory.jsonStringWrapping' },
   })
 }

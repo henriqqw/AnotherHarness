@@ -32,13 +32,13 @@ concurrency:
 
 jobs:
   package:
-    runs-on: ah-win-package-trial
+    runs-on: squid-win-package-trial
     timeout-minutes: 120
     defaults:
       run:
         shell: pwsh
     env:
-      AH_TELEMETRY_DISABLED: '1'
+      SQUID_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v7.0.1
         id: checkout

@@ -2,15 +2,15 @@
 /** Recorded detail cards, conservative fallback, and standard row interactions. */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { ToolResultNode } from '@anotherharness/ah-client-ui-chat/client'
-import { IconUsersOutlineRegular } from '@anotherharness/ah-client-ui-primitives'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { en } from '@anotherharness/ah-client-ui-conversation/src/client/locales.ts'
-import { en as commonEn } from '@anotherharness/ah-client-locale/src/locales/en.ts'
+import type { ToolResultNode } from '@squidharness/squid-client-ui-chat/client'
+import { IconUsersOutlineRegular } from '@squidharness/squid-client-ui-primitives'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { en } from '@squidharness/squid-client-ui-conversation/src/client/locales.ts'
+import { en as commonEn } from '@squidharness/squid-client-locale/src/locales/en.ts'
 import { detailsCardModel, todosDetail } from '../src/client/tool/models/details-card-model.ts'
 import { DetailsRow, detailsToolview } from '../src/client/tool/toolviews/details-row.tsx'
-import { useDisclosure } from '@anotherharness/ah-client-ui-chat/src/client/chat/use-disclosure.ts'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+import { useDisclosure } from '@squidharness/squid-client-ui-chat/src/client/chat/use-disclosure.ts'
+import { PartialArguments } from '@squidharness/squid-util-values'
 
 const t = makeTranslate(en, commonEn)
 const goal = { id: 'goal-1', revision: 2, objective: 'Ship compact cards', phase: 'active', roundsStarted: 2, maxGoalRounds: 8 }

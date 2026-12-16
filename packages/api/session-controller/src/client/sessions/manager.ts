@@ -1,9 +1,9 @@
 /** Host catalog, durable projection caches, and explicitly retained Client instances. */
 
-import type { SubagentAddress } from '@anotherharness/ah-subagent/client'
-import { SessionSeq, type SessionId, type SessionSeqCursor } from '@anotherharness/ah-session/types'
-import type { SessionProjectionMap } from '@anotherharness/ah-session-projection/types'
-import type { WorkspaceId } from '@anotherharness/ah-workspace/types'
+import type { SubagentAddress } from '@squidharness/squid-subagent/client'
+import { SessionSeq, type SessionId, type SessionSeqCursor } from '@squidharness/squid-session/types'
+import type { SessionProjectionMap } from '@squidharness/squid-session-projection/types'
+import type { WorkspaceId } from '@squidharness/squid-workspace/types'
 import type {
   SessionControlBaseline,
   SessionControlFrame,
@@ -13,15 +13,15 @@ import type {
   SessionSummary,
 } from '../../types.ts'
 import { mergeOrderedBaseline } from '../ordered-baseline.ts'
-import { isRemoteFailure } from '@anotherharness/ah-api-gateway/client'
-import { assertNever } from '@anotherharness/ah-util-values'
-import type { RemoteFailure, RemoteResult } from '@anotherharness/ah-typert-protocol'
+import { isRemoteFailure } from '@squidharness/squid-api-gateway/client'
+import { assertNever } from '@squidharness/squid-util-values'
+import type { RemoteFailure, RemoteResult } from '@squidharness/squid-typert-protocol'
 import type { SessionListEntry, TitledSessionSummary } from './lineage.ts'
 import { flattenLineage } from './lineage.ts'
 // Type-only merge edge: the title domain's client-namespace outlet declares
 // the 'title' projection key this manager projects into list rows (and any
 // useProjection('title') consumer reads). Zero value imports by construction.
-import type {} from '@anotherharness/ah-session-title/client'
+import type {} from '@squidharness/squid-session-title/client'
 import { Notifier } from './notifier.ts'
 import { ProjectionValueStore } from './projection-store.ts'
 import { Session } from './session.ts'

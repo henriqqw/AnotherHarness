@@ -1,7 +1,7 @@
 /**
  * Content identity for workspace instruction duplicate suppression.
  *
- * @module @anotherharness/ah-agent-instructions/digest
+ * @module @squidharness/squid-agent-instructions/digest
  */
 
 import { createHash } from 'node:crypto'

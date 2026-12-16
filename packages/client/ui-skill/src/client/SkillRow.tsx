@@ -1,9 +1,9 @@
 import { useState, type KeyboardEvent, type ReactNode } from 'react'
 import {
   IconChevronDownOutlineRegular, IconInspectOutlineRegular, IconSkillOutlineRegular, TextShimmer,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { StartedToolCallViewProps, ToolCallViewProps } from '@anotherharness/ah-client-ui-tool/client'
-import type { PropsLocale } from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-primitives'
+import type { StartedToolCallViewProps, ToolCallViewProps } from '@squidharness/squid-client-ui-tool/client'
+import type { PropsLocale } from '@squidharness/squid-client-ui-slots'
 import css from './SkillRow.module.css'
 
 /** Skill row lifecycle derived solely from the durable call slice. */

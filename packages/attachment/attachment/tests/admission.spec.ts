@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
-import AttachmentStore, { admitEncodedFile, admitEncodedImages } from '@anotherharness/ah-attachment'
+import AttachmentStore, { admitEncodedFile, admitEncodedImages } from '@squidharness/squid-attachment'
 import type {
   FileAttachmentRef, ImageAttachmentRef, SaveImageAttachment,
-} from '@anotherharness/ah-attachment/types'
+} from '@squidharness/squid-attachment/types'
 
 const PNG = 'AAAA' // canonical base64, 3 bytes
 const FILE_REF: FileAttachmentRef = {

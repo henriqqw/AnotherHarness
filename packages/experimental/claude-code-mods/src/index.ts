@@ -1,5 +1,5 @@
 /**
- * Experimental bridge for Claude Code mods. A mod is a AH plugin built with
+ * Experimental bridge for Claude Code mods. A mod is a SQUID plugin built with
  * {@link defineMod} around the mod's `register(on, options)`; this service
  * keeps the loaded mods and raises their events from harness extension
  * points — `session.start` on `agent/created`, `prompt.submit` and
@@ -7,26 +7,26 @@
  * `turn.complete` on `turn/end`, `session.end` on `agent/disposed`, and
  * `command.run` from the commands a mod registers. The `$` a hook receives is
  * served by {@link createHostOps} over the composed harness services.
- * @module @anotherharness/ah-experimental-claude-code-mods
+ * @module @squidharness/squid-experimental-claude-code-mods
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-working-directory'
-import z from '@anotherharness/schemastery'
-import type { Agent, PreStepDecision } from '@anotherharness/ah-agent'
-import { Remote, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
-import type { AssistantMessage, ContentBlock, TokenUsage } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
-import type { UserMessage } from '@anotherharness/ah-session'
-import { scopeOf } from '@anotherharness/ah-scope'
-import { validateJsonSchemaValue } from '@anotherharness/ah-tools'
-import type { PostToolDecision, ToolExecutionResult, ToolExecutionToken } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-working-directory'
+import z from '@squidharness/schemastery'
+import type { Agent, PreStepDecision } from '@squidharness/squid-agent'
+import { Remote, TypertRemoteService } from '@squidharness/squid-typert-protocol'
+import type { AssistantMessage, ContentBlock, TokenUsage } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
+import type { UserMessage } from '@squidharness/squid-session'
+import { scopeOf } from '@squidharness/squid-scope'
+import { validateJsonSchemaValue } from '@squidharness/squid-tools'
+import type { PostToolDecision, ToolExecutionResult, ToolExecutionToken } from '@squidharness/squid-tools'
 import type { LoadedMod } from './chain.ts'
 import { RewriteRefusedError } from './chain.ts'
 import { ModsEngine } from './engine.ts'
 import { createHostOps, toolCallResultOf } from './host-ops.ts'
 import type { AgentBinding } from './host-ops.ts'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+import type { JsonValue } from '@squidharness/squid-util-values'
 import { SurfaceTable } from './surfaces.ts'
 import { createToolNameAliases } from './tool-names.ts'
 import { messageOf, record, stringify } from './values.ts'
@@ -36,7 +36,7 @@ import type {
   SurfaceSnapshot, TurnStartResult, TurnUsage, UiRenderInput, UiRenderResult,
 } from './types.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     claudeCodeMods: ClaudeCodeMods
   }

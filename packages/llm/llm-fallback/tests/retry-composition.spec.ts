@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import type { RequestErrorAction } from '@anotherharness/ah-agent'
-import { LlmError } from '@anotherharness/ah-llm'
-import type { NormalRetryPolicyConfig } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
+import type { RequestErrorAction } from '@squidharness/squid-agent'
+import { LlmError } from '@squidharness/squid-llm'
+import type { NormalRetryPolicyConfig } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
 import {
   agentOnPrimary,
   events,

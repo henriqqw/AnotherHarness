@@ -16,18 +16,18 @@
  * artifact is the formatted result saved through `ctx.spillStore.saveText()`
  * ({@link trySaveFormattedResult}).
  *
- * @module @anotherharness/ah-tool-fs-search/search-core
+ * @module @squidharness/squid-tool-fs-search/search-core
  */
 
 import { existsSync } from 'node:fs'
 import { isAbsolute, join, parse, relative, sep } from 'node:path'
-import type { Context } from '@anotherharness/cordis'
-import { HarnessError } from '@anotherharness/ah-llm'
-import { ItemRetainer, TextRetainer } from '@anotherharness/ah-output-retention'
-import type { RetainedItems } from '@anotherharness/ah-output-retention'
-import type { SubprocessHandle, SubprocessOutcome, SubprocessOutputRead, SubprocessSpawnSpec } from '@anotherharness/ah-subprocess'
-import type { SaveTextSpill, SpillRef } from '@anotherharness/ah-spill'
-import type { ToolExecution } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import { HarnessError } from '@squidharness/squid-llm'
+import { ItemRetainer, TextRetainer } from '@squidharness/squid-output-retention'
+import type { RetainedItems } from '@squidharness/squid-output-retention'
+import type { SubprocessHandle, SubprocessOutcome, SubprocessOutputRead, SubprocessSpawnSpec } from '@squidharness/squid-subprocess'
+import type { SaveTextSpill, SpillRef } from '@squidharness/squid-spill'
+import type { ToolExecution } from '@squidharness/squid-tools'
 
 /**
  * Default cap on the complete raw `rg` stdout the tools will parse (the
@@ -38,7 +38,7 @@ export const RAW_OUTPUT_MAX_BYTES = 20_000_000
 /**
  * Default cooperative tool-call timeout budget in milliseconds (the `timeoutMs`
  * config), attached to both tool definitions for
- * `@anotherharness/ah-tool-call-timeout-policy` to enforce through `exec.signal`.
+ * `@squidharness/squid-tool-call-timeout-policy` to enforce through `exec.signal`.
  */
 export const SEARCH_TIMEOUT_MS = 30_000
 
@@ -58,7 +58,7 @@ export const SEARCH_GRACE_MS = 3_000
  * COUNT, but retained matches of a broad search (many long lines) can still
  * serialize to hundreds of kilobytes, and `meta` is persisted with the session
  * log and re-sent on every request. A deployment's final output budget
- * (`ah-spill-policy`) only shrinks a result's `content`, never its `meta`, so the
+ * (`squid-spill-policy`) only shrinks a result's `content`, never its `meta`, so the
  * projection owns this cap. 64 KiB holds the full default-capped result of a
  * typical search while bounding the pathological one.
  */
@@ -188,7 +188,7 @@ export function resolveRgPath(): Promise<string> {
  * complete raw stdout. The working directory is the calling agent's session
  * current directory when available, else
  * `process.cwd()`. `exec.signal` is forwarded so the cooperative tool timeout
- * (`@anotherharness/ah-tool-call-timeout-policy`) and caller cancellation terminate the
+ * (`@squidharness/squid-tool-call-timeout-policy`) and caller cancellation terminate the
  * process tree.
  *
  * The spawn is unconfined (a plain `ctx.subprocess` call), so `--no-config`
@@ -332,9 +332,9 @@ export function previewLine(line: string, maxBytes: number): string {
 /**
  * Apply the shared inline cap to a canonical `grep` match list: preview each
  * retained line to `maxLineBytes` and keep the first `maxMatches`. The single
- * retention pass both the model-facing render ({@link module:@anotherharness/ah-tool-fs-search/grep}
+ * retention pass both the model-facing render ({@link module:@squidharness/squid-tool-fs-search/grep}
  * `formatGrepOutput`) and the search-card projection
- * ({@link module:@anotherharness/ah-tool-fs-search/presentation} `grepSearchMeta`)
+ * ({@link module:@squidharness/squid-tool-fs-search/presentation} `grepSearchMeta`)
  * consume, so text and card never disagree about which matches survived.
  *
  * @param matches - every match the search parsed (the canonical value's matches).

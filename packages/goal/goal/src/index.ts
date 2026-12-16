@@ -1,21 +1,21 @@
 /**
  * Same-session goal domain: event-sourced state, compare-and-set mutations,
  * and process-local continuation activation.
- * @module @anotherharness/ah-goal
+ * @module @squidharness/squid-goal
  */
 
 import { randomUUID } from 'node:crypto'
-import { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
+import { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
 import { z as zod } from 'zod'
 import type { ZodType } from 'zod'
-import { agentEvents } from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import { SessionSeq } from '@anotherharness/ah-session'
-import type { Session, SessionEvent, SessionLogOffset } from '@anotherharness/ah-session'
-import { TypertRemoteService, Remote } from '@anotherharness/ah-typert-protocol'
-import type {} from '@anotherharness/ah-session-projection'
-import type { ProjectionDefinition } from '@anotherharness/ah-session-projection'
+import { agentEvents } from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import { SessionSeq } from '@squidharness/squid-session'
+import type { Session, SessionEvent, SessionLogOffset } from '@squidharness/squid-session'
+import { TypertRemoteService, Remote } from '@squidharness/squid-typert-protocol'
+import type {} from '@squidharness/squid-session-projection'
+import type { ProjectionDefinition } from '@squidharness/squid-session-projection'
 import {
   applyGoalEvent,
   goalChangeRef,
@@ -56,7 +56,7 @@ export type * from './domain.ts'
 export { GOAL_CHANGE_VERSION, GoalError, GoalId } from './runtime.ts'
 export { decodeGoalChange, foldGoal, goalChangeRef } from './fold.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     goals: GoalService
   }

@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-working-directory",
+  "name": "@squidharness/squid-working-directory",
   "description": "Session working directories with durable changes and model context",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -27,31 +27,31 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-fs": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-fs": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/ah-sandbox-policy": "workspace:*",
-    "@anotherharness/ah-user-approval": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-fs": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-agent-loop-testkit": "workspace:*",
-    "@anotherharness/ah-fs-local": "workspace:*",
-    "@anotherharness/ah-tool-working-directory": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*"
+    "@squidharness/squid-sandbox-policy": "workspace:*",
+    "@squidharness/squid-user-approval": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-fs": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-agent-loop-testkit": "workspace:*",
+    "@squidharness/squid-fs-local": "workspace:*",
+    "@squidharness/squid-tool-working-directory": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/schemastery": "workspace:~",
     "zod": "^4.4.3"
   }
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { SESSION_FORMAT_VERSION } from '@anotherharness/ah-session'
-import type { SessionFormatArtifact, SessionFormatHeader } from '@anotherharness/ah-session-format'
+import { SESSION_FORMAT_VERSION } from '@squidharness/squid-session'
+import type { SessionFormatArtifact, SessionFormatHeader } from '@squidharness/squid-session-format'
 import {
   validateInstalledCurrentSessionArtifact,
   validateInstalledCurrentSessionHeader,

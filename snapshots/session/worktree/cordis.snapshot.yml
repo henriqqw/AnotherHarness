@@ -3,7 +3,7 @@
 
 - insert:
     - id: llm-replay
-      name: '@anotherharness/ah-llm-replay'
+      name: '@squidharness/squid-llm-replay'
       config:
         providers:
           - id: deepseek-official
@@ -17,6 +17,6 @@
 
 - insert:
     - id: worktree
-      name: '@anotherharness/ah-experimental-worktree'
+      name: '@squidharness/squid-experimental-worktree'
     - id: tool-worktree
-      name: '@anotherharness/ah-experimental-tool-worktree'
+      name: '@squidharness/squid-experimental-tool-worktree'

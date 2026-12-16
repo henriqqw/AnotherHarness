@@ -2,10 +2,10 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import SessionStore, { SessionId, type SessionEvent } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import { ComboId, FallbackId } from '@anotherharness/ah-llm-fallback'
+import { Context } from '@squidharness/cordis'
+import SessionStore, { SessionId, type SessionEvent } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import { ComboId, FallbackId } from '@squidharness/squid-llm-fallback'
 import type {} from '../src/index.ts'
 import { agentOnPrimary, comboEvents, harness, rateLimit, text, turn } from './harness.ts'
 
@@ -18,7 +18,7 @@ afterEach(async () => {
 async function backend(): Promise<Context> {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
-  const root = await mkdtemp(join(tmpdir(), 'ah-llm-fallback-jsonl-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-llm-fallback-jsonl-'))
   dirs.push(root)
   await ctx.plugin(JsonlSessionPersistence, { root })
   return ctx

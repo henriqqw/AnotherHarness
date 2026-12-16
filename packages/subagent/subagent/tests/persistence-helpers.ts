@@ -1,7 +1,7 @@
 /** Handle-based session-persistence helpers shared by the subagent test suites. */
 
-import type { SessionEvent, SessionHeader, SessionId, SessionLogOffset } from '@anotherharness/ah-session'
-import type { SessionPersistence } from '@anotherharness/ah-session-persistence'
+import type { SessionEvent, SessionHeader, SessionId, SessionLogOffset } from '@squidharness/squid-session'
+import type { SessionPersistence } from '@squidharness/squid-session-persistence'
 
 /** Read one stored session's header and complete event log through a read handle. */
 export async function loadStoredSession(

@@ -1,13 +1,13 @@
 /** Headless exit status after parent summaries fail outside a durable terminal. */
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import AgentDefaultModelConfig from '@anotherharness/ah-agent-default-model'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import AgentDefaultModelConfig from '@squidharness/squid-agent-default-model'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import { createUserMessage } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import { apply } from '../src/index.ts'
 import { internals } from '../src/runner-internals.ts'
@@ -75,7 +75,7 @@ describe('headless terminal failures', () => {
     const result = await test.run(json)
     expect(failures).toHaveLength(1)
     expect(result.code).toBe(1)
-    expect(result.err).toBe(`ah: summary ${failedEvent} unavailable\n`)
+    expect(result.err).toBe(`squid: summary ${failedEvent} unavailable\n`)
     if (json) {
       const events = result.out.trim().split('\n').map(line => JSON.parse(line) as { type: string; message?: string })
       expect(events.at(-1)).toEqual({ type: 'error', message: `summary ${failedEvent} unavailable` })
@@ -102,7 +102,7 @@ describe('headless terminal failures', () => {
 
     await expect(test.run()).resolves.toEqual(recover
       ? { code: 0, out: 'summary\n', err: '' }
-      : { code: 1, out: 'waiting\n', err: 'ah: UNKNOWN: summary hook failed\n' })
+      : { code: 1, out: 'waiting\n', err: 'squid: UNKNOWN: summary hook failed\n' })
   })
 
   it.each(['turn/start', 'turn/end'] as const)('accepts a recovered summary after a missing %s', async (failedEvent) => {

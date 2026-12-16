@@ -10,23 +10,23 @@ import {
   createAssistantMessage,
   createUserMessage,
   expandAssistantStream,
-} from '@anotherharness/ah-llm'
-import type { AssistantStreamRecord } from '@anotherharness/ah-llm'
-import { SessionSeq } from '@anotherharness/ah-session/types'
-import type { SessionEvent, SessionEventMap } from '@anotherharness/ah-session/types'
+} from '@squidharness/squid-llm'
+import type { AssistantStreamRecord } from '@squidharness/squid-llm'
+import { SessionSeq } from '@squidharness/squid-session/types'
+import type { SessionEvent, SessionEventMap } from '@squidharness/squid-session/types'
 import type {
   SessionEventEntry,
   SessionHistoryRecord,
   SessionWireEvent,
-} from '@anotherharness/ah-api-session-controller/types'
-import { historyEntries } from '@anotherharness/ah-api-session-controller/src/client/sessions/history-records.ts'
-import type { SessionEventLikeEntry } from '@anotherharness/ah-api-session-controller/client'
-import { ConversationNodeAssembler } from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-api-session-controller/types'
+import { historyEntries } from '@squidharness/squid-api-session-controller/src/client/sessions/history-records.ts'
+import type { SessionEventLikeEntry } from '@squidharness/squid-api-session-controller/client'
+import { ConversationNodeAssembler } from '@squidharness/squid-client-ui-conversation/client'
 import type {
   ConversationNodeDefinition,
   ConversationViewDefinition,
   ConversationViewNode,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 
 const LOGICAL_ITEMS = 416_756
 const STREAM_MEMBERS = 416_176

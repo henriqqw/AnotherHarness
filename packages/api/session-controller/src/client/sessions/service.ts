@@ -1,15 +1,15 @@
 /** Client catalog and source-labelled ownership of exact Session generations. */
-import type { Context, Fiber } from '@anotherharness/cordis'
-import type { SubagentAddress } from '@anotherharness/ah-subagent/client'
-import { SessionSeq, type SessionId } from '@anotherharness/ah-session/types'
-import { workspaceTitleOf } from '@anotherharness/ah-util-workspace-path'
-import type { WorkspaceId } from '@anotherharness/ah-workspace/types'
+import type { Context, Fiber } from '@squidharness/cordis'
+import type { SubagentAddress } from '@squidharness/squid-subagent/client'
+import { SessionSeq, type SessionId } from '@squidharness/squid-session/types'
+import { workspaceTitleOf } from '@squidharness/squid-util-workspace-path'
+import type { WorkspaceId } from '@squidharness/squid-workspace/types'
 import { SESSION_SEARCH_RESULT_LIMIT } from '../../types.ts'
-import type { SessionProjectionMap } from '@anotherharness/ah-session-projection/types'
+import type { SessionProjectionMap } from '@squidharness/squid-session-projection/types'
 import {
   createSnapshotStore, notifySubscribers, type ObservableSnapshot, type SnapshotStore,
-} from '@anotherharness/ah-client-store'
-import type { RemoteFailure, RemoteResult } from '@anotherharness/ah-typert-protocol'
+} from '@squidharness/squid-client-store'
+import type { RemoteFailure, RemoteResult } from '@squidharness/squid-typert-protocol'
 import type { SessionEventSource } from '../contract/events.ts'
 import type { SessionFace } from '../contract/session.ts'
 import type {
@@ -124,7 +124,7 @@ export interface SessionBinding {
 }
 
 // Scope primitives live in ../scope.ts (the client mirror of host
-// ah-scope, keyed by Agent identity); re-exported here so existing
+// squid-scope, keyed by Agent identity); re-exported here so existing
 // consumers keep their import site.
 export { scopeOf } from '../scope.ts'
 

@@ -1,19 +1,19 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import LlmRuntime, { createUserMessage, LlmAdapter, ReasoningEffortId } from '@anotherharness/ah-llm'
-import type { GenerateOptions, LlmCallConfig, StreamChunk } from '@anotherharness/ah-llm'
-import * as LlmPiAi from '@anotherharness/ah-llm-pi-ai'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import type { Session, SessionSeq } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SessionTitleService from '@anotherharness/ah-session-title'
-import * as providerPlugin from '@anotherharness/ah-session-title-first-prompt-llm'
+import LlmRuntime, { createUserMessage, LlmAdapter, ReasoningEffortId } from '@squidharness/squid-llm'
+import type { GenerateOptions, LlmCallConfig, StreamChunk } from '@squidharness/squid-llm'
+import * as LlmPiAi from '@squidharness/squid-llm-pi-ai'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import type { Session, SessionSeq } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SessionTitleService from '@squidharness/squid-session-title'
+import * as providerPlugin from '@squidharness/squid-session-title-first-prompt-llm'
 import { anthropicTextEvents, closeMockServers, mockServer } from '../../../llm/llm-pi-ai/tests/mock-server.ts'
 
 let root: string | undefined
@@ -50,18 +50,18 @@ async function loadComposition(
   entries: readonly string[] = [],
   entryModules: ReadonlyMap<string, unknown> = new Map(),
 ): Promise<Context> {
-  root = await mkdtemp(join(tmpdir(), 'ah-title-loader-'))
+  root = await mkdtemp(join(tmpdir(), 'squid-title-loader-'))
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [
-    "- name: '@anotherharness/ah-llm'",
-    "- name: '@anotherharness/ah-session'",
-    "- name: '@anotherharness/ah-session-projection'",
-    "- name: '@anotherharness/ah-session-title'",
+    "- name: '@squidharness/squid-llm'",
+    "- name: '@squidharness/squid-session'",
+    "- name: '@squidharness/squid-session-projection'",
+    "- name: '@squidharness/squid-session-title'",
     '  config:',
     '    fallbackMaxWords: 5',
     '    fallbackMaxBytes: 40',
     '    maxTitleBytes: 80',
-    "- name: '@anotherharness/ah-session-title-first-prompt-llm'",
+    "- name: '@squidharness/squid-session-title-first-prompt-llm'",
     '  config:',
     '    targetWords: 5',
     '    targetCjkCharacters: 10',
@@ -75,11 +75,11 @@ async function loadComposition(
   await context.plugin(Loader)
   context.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@anotherharness/ah-llm', LlmRuntime],
-    ['@anotherharness/ah-session', SessionStore],
-    ['@anotherharness/ah-session-projection', SessionProjectionRegistry],
-    ['@anotherharness/ah-session-title', SessionTitleService],
-    ['@anotherharness/ah-session-title-first-prompt-llm', providerPlugin],
+    ['@squidharness/squid-llm', LlmRuntime],
+    ['@squidharness/squid-session', SessionStore],
+    ['@squidharness/squid-session-projection', SessionProjectionRegistry],
+    ['@squidharness/squid-session-title', SessionTitleService],
+    ['@squidharness/squid-session-title-first-prompt-llm', providerPlugin],
     ...entryModules,
   ])
   context.loader.internal = {
@@ -167,7 +167,7 @@ describe('session-title Loader composition', () => {
       'maxOutputTokens: 64',
       'timeoutMs: 60000',
     ], [
-      "- name: '@anotherharness/ah-llm-pi-ai'",
+      "- name: '@squidharness/squid-llm-pi-ai'",
       '  config:',
       '    providers:',
       '      gateway:',
@@ -180,7 +180,7 @@ describe('session-title Loader composition', () => {
       '            reasoningEfforts: { low: low, high: high, max: max }',
       '            compat:',
       '              forceAdaptiveThinking: true',
-    ], new Map([['@anotherharness/ah-llm-pi-ai', LlmPiAi]]))
+    ], new Map([['@squidharness/squid-llm-pi-ai', LlmPiAi]]))
 
     const { session, messageSeq } = await promptThenRequest(ctx, 'pi-ai-title', {
       provider: 'gateway',

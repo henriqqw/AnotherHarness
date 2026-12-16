@@ -1,17 +1,17 @@
-import { createUserMessage } from '@anotherharness/ah-llm'
+import { createUserMessage } from '@squidharness/squid-llm'
 /**
  * Keyless real-Loader-path smoke for the combined SQLite session-query service.
  *
- * @module @anotherharness/ah-session-query-sqlite/tests/load-path
+ * @module @squidharness/squid-session-query-sqlite/tests/load-path
  */
 
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import SessionStore, { SessionSeq, SESSION_FORMAT_VERSION, SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import SqliteSessionQueryEngine, * as queryModule from '@anotherharness/ah-session-query-sqlite'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import SessionStore, { SessionSeq, SESSION_FORMAT_VERSION, SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import SqliteSessionQueryEngine, * as queryModule from '@squidharness/squid-session-query-sqlite'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -25,12 +25,12 @@ afterEach(async () => {
 })
 
 async function temporaryPath(name: string): Promise<string> {
-  const directory = await mkdtemp(join(tmpdir(), 'ah-session-search-loader-'))
+  const directory = await mkdtemp(join(tmpdir(), 'squid-session-search-loader-'))
   temporaryDirectories.push(directory)
   return join(directory, name)
 }
 
-describe('ah-session-query-sqlite real Loader path', () => {
+describe('squid-session-query-sqlite real Loader path', () => {
   it('unwraps, mounts, and searches the real persistence backend', async () => {
     const persistenceRoot = await temporaryPath('canonical')
     const searchPath = await temporaryPath('derived.db')

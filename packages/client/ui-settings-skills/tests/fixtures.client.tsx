@@ -1,8 +1,8 @@
 /** A renderer over a scripted state, plus the shared data builders, for the Skills section's component specs. */
 import { render } from '@testing-library/react'
 import { vi } from 'vitest'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { bindSnapshotSelector } from '@anotherharness/ah-client-test-runtime'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { bindSnapshotSelector } from '@squidharness/squid-client-test-runtime'
 import { SkillsSection, type SkillsSectionProps } from '../src/client/SkillsSection.tsx'
 import type { SkillsSectionState } from '../src/client/skills-store.ts'
 import { translate } from './data.client.ts'

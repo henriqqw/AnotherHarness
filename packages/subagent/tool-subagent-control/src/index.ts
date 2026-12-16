@@ -4,18 +4,18 @@
  * `ctx.subagents.interrupt()`. They perform no lifecycle routing of their own —
  * residency, cold resume, and interrupt authorization belong to the subagent
  * service — and they live apart from the provider-bound
- * `@anotherharness/ah-tool-subagent` instances so multiple delegation tools share
+ * `@squidharness/squid-tool-subagent` instances so multiple delegation tools share
  * one control API.
- * @module @anotherharness/ah-tool-subagent-control
+ * @module @squidharness/squid-tool-subagent-control
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { brandString } from '@anotherharness/ah-brand'
-import { defineTool } from '@anotherharness/ah-tools'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import type { SessionId } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-subagent'
-import { markAdjacentAgentSendMessageTool } from '@anotherharness/ah-subagent/internal'
+import type { Context } from '@squidharness/cordis'
+import { brandString } from '@squidharness/squid-brand'
+import { defineTool } from '@squidharness/squid-tools'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import type { SessionId } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-subagent'
+import { markAdjacentAgentSendMessageTool } from '@squidharness/squid-subagent/internal'
 
 export const name = 'tool-subagent-control'
 export const inject = ['tools', 'subagents']

@@ -1,8 +1,8 @@
 /** JSON-safe inputs and results of the experimental speech Remote namespace. */
-import type { SpeechProviderId, SpeechSnapshot } from '@anotherharness/ah-experimental-speech-to-text/types'
-import type {} from '@anotherharness/ah-typert-protocol'
+import type { SpeechProviderId, SpeechSnapshot } from '@squidharness/squid-experimental-speech-to-text/types'
+import type {} from '@squidharness/squid-typert-protocol'
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** Audio encoding or intake limits prevented transcription. */
     'speech/invalid-audio': { readonly reason: string }

@@ -1,10 +1,10 @@
 /** Browser availability/choice state and the launch carrier for the split button. */
 
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
 import {
   OPEN_IN_APP_APPS_ROUTE, OPEN_IN_APP_OPEN_ROUTE,
   type OpenInAppAppsPayload, type OpenInAppOpenPayload,
-} from '@anotherharness/ah-host-open-in-app/shared'
+} from '@squidharness/squid-host-open-in-app/shared'
 
 import { APP_LABEL_KEY } from './applications.ts'
 
@@ -26,7 +26,7 @@ export class OpenInAppController {
   readonly apps: SnapshotStore<readonly string[] | null> = createSnapshotStore<readonly string[] | null>(null)
   /** Last chosen app id, or empty before the first choice, shared across sessions and browser restarts. */
   readonly choice: SnapshotStore<string> = createSnapshotStore<string>('', {
-    persist: { name: 'ah.open-in-app.choice' },
+    persist: { name: 'squid.open-in-app.choice' },
   })
 
   /** Current launch, shared by pointer and keyboard gestures. */

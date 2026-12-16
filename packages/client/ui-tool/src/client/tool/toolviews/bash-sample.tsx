@@ -1,13 +1,13 @@
 import { memo, useCallback, useMemo, type KeyboardEvent } from 'react'
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import clsx from 'clsx'
 import {
   IconApiOutlineRegular, IconChevronDownOutlineRegular, IconChevronUpOutlineRegular, IconInspectOutlineRegular,
   CommandText, TerminalBlock, TextShimmer,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { PropsLocale } from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-primitives'
+import type { PropsLocale } from '@squidharness/squid-client-ui-slots'
 // Type-only: the optional ctx.jobs Context merge.
-import type {} from '@anotherharness/ah-api-job-controller/client'
+import type {} from '@squidharness/squid-api-job-controller/client'
 import { LiveShellOutput, type LiveJobsInjected, type LiveJobsProps } from './live-shell-output.tsx'
 import type { ToolCallViewProps } from '../../contract/slots.ts'
 import {

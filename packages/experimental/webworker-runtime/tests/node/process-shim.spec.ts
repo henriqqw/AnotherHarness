@@ -17,18 +17,18 @@ afterEach(() => {
 
 describe('process shim', () => {
   it('publishes cwd, env, and version zero for the loader probe', () => {
-    const shim = installProcessGlobal({ cwd: '/ah', env: { AH_HOME: '/ah/home' } })
-    expect(shim.cwd()).toBe('/ah')
-    expect(shim.env.AH_HOME).toBe('/ah/home')
-    expect(shim.title).toBe('ah-webworker')
+    const shim = installProcessGlobal({ cwd: '/squid', env: { SQUID_HOME: '/squid/home' } })
+    expect(shim.cwd()).toBe('/squid')
+    expect(shim.env.SQUID_HOME).toBe('/squid/home')
+    expect(shim.title).toBe('squid-webworker')
     // "0.0.0" keeps the vendored Loader off Node internals so the worker owns
     // the module seam.
     expect(shim.versions.node).toBe('0.0.0')
   })
 
   it('exposes an executable identity without enabling Node programs', () => {
-    const shim = installProcessGlobal({ cwd: '/ah', env: {} })
-    expect(shim.execPath).toBe('/ah/bin/node')
+    const shim = installProcessGlobal({ cwd: '/squid', env: {} })
+    expect(shim.execPath).toBe('/squid/bin/node')
     // No entry script: consumers that read argv[1] as the main module find none.
     expect(shim.argv).toEqual([shim.execPath])
     expect(spawnSync(shim.execPath, ['--eval', 'throw new Error("must not execute")']).error?.code).toBe('ENOENT')
@@ -41,14 +41,14 @@ describe('process shim', () => {
     // same object every time.
     const factory = (): unknown => fs
     const vfs = new MemoryVfs()
-    vfs.seedDirectory('/ah')
+    vfs.seedDirectory('/squid')
     const loader = new WorkerModuleLoader({
       vfs,
-      root: '/ah',
+      root: '/squid',
       staticModules: { 'node:fs': factory, 'fs': factory },
     })
     setActiveModuleLoader(loader)
-    const shim = installProcessGlobal({ cwd: '/ah', env: {} })
+    const shim = installProcessGlobal({ cwd: '/squid', env: {} })
     // The shim calls the factory: a caller receives the module, never the thunk.
     expect(shim.getBuiltinModule('fs')).toBe(fs)
     expect(shim.getBuiltinModule('node:fs')).toBe(fs)

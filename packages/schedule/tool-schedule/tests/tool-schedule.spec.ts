@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { ToolExecutionToken } from '@anotherharness/ah-tools'
+import { ToolCallId } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
+import type { Agent } from '@squidharness/squid-agent'
+import type { ToolExecutionToken } from '@squidharness/squid-tools'
 import * as ToolSchedule from '../src/index.ts'
-import { MAX_TITLE_LENGTH, REQUIRED_TITLE_MESSAGE, ScheduleId, createAfterScheduleRecord, scheduleDomain } from '@anotherharness/ah-schedule'
+import { MAX_TITLE_LENGTH, REQUIRED_TITLE_MESSAGE, ScheduleId, createAfterScheduleRecord, scheduleDomain } from '@squidharness/squid-schedule'
 import { agentFor, harness, mountToolSchedule } from './harness.ts'
 
 const tests: Awaited<ReturnType<typeof harness>>[] = []

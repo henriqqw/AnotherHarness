@@ -8,11 +8,11 @@ import { pathToFileURL } from 'node:url'
 
 export const inject = ['agents', 'agentPresets']
 export async function apply(ctx) {
-  const root = process.env.AH_WORKSPACE_UPDATE_ROOT
-  const token = process.env.AH_WORKSPACE_UPDATE_TOKEN
+  const root = process.env.SQUID_WORKSPACE_UPDATE_ROOT
+  const token = process.env.SQUID_WORKSPACE_UPDATE_TOKEN
   if (!root || !token) throw new Error('Private workspace qualification configuration is missing')
   const require = createRequire(join(process.cwd(), 'package.json'))
-  const { createUserMessage } = await import(pathToFileURL(require.resolve('@anotherharness/ah-llm')).href)
+  const { createUserMessage } = await import(pathToFileURL(require.resolve('@squidharness/squid-llm')).href)
   let owned
   let holdShutdown = false
   const requests = new Set()

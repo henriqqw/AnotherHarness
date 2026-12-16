@@ -3,16 +3,16 @@
  * {@link SessionEvent}s as the event-sourced log and carry non-replayable
  * {@link SessionHeader} metadata separately; callers address one stored
  * session through a {@link SessionHandle} obtained from `create`/`open`.
- * @module @anotherharness/ah-session-persistence
+ * @module @squidharness/squid-session-persistence
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import type { SessionEvent, SessionHeader, SessionId, SessionLogOffset } from '@anotherharness/ah-session'
+import { Context, Service } from '@squidharness/cordis'
+import type { SessionEvent, SessionHeader, SessionId, SessionLogOffset } from '@squidharness/squid-session'
 import type { SessionHandle, SessionAccess } from './handle.ts'
 import type { SessionPersistenceRevision } from './revision.ts'
 
 // Re-export the metadata vocabulary so Consumers import it from the Service Definition.
-export type { SessionHeader } from '@anotherharness/ah-session'
+export type { SessionHeader } from '@squidharness/squid-session'
 export { SessionPersistenceRevision } from './revision.ts'
 export type {
   SessionAccess,
@@ -114,7 +114,7 @@ export interface SessionPersistenceDeleteOptions {
   readonly signal?: AbortSignal
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     sessionPersistence: SessionPersistence
   }

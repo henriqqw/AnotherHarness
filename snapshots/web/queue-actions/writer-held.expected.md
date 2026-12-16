@@ -1,4 +1,4 @@
-- alert: This session is already in use, possibly by another running AH instance (such as ah web or the desktop app). Quit other running AH instances and try again.
+- alert: This session is already in use, possibly by another running SQUID instance (such as squid web or the desktop app). Quit other running SQUID instances and try again.
 - textbox "Message or run a task, / commands, @ files or sessions":
   - paragraph: Queue submission to retry
 - button "Add files or run commands"

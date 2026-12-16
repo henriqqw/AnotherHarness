@@ -9,9 +9,9 @@
  * `TranslateNS<'sidebarFiles'>` or `PropsLocale<'sidebarFiles'>` needs only this
  * file, whichever entry a program loads first.
  */
-import type {} from '@anotherharness/ah-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-slots'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** File-tree type name, guide entry, row states, and failure lines. */
     sidebarFiles: SidebarFilesKey

@@ -1,38 +1,38 @@
 /**
- * High-level run API over {@link HarnessClient}: `AnotherHarness` owns one
+ * High-level run API over {@link HarnessClient}: `SQUID` owns one
  * runtime subprocess across many sessions; `HarnessSession.run` sends a
  * prompt and settles when the whole agent next becomes idle.
  *
- * @module @anotherharness/ah-sdk-client/api
+ * @module @squidharness/squid-sdk-client/api
  */
 
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
-import type { SessionEvent, TurnEndReason } from '@anotherharness/ah-session'
+import type { SessionEvent, TurnEndReason } from '@squidharness/squid-session'
 import { createProcessHarnessClient, HarnessClient, isRecord, SdkProtocolError } from './client.ts'
 import type { RuntimeProcessOptions } from './launch.ts'
-import type { ContentBlock, AnotherHarnessOptions, HarnessNotification, RunResult, SdkPromptContentBlock } from './types.ts'
+import type { ContentBlock, SQUIDOptions, HarnessNotification, RunResult, SdkPromptContentBlock } from './types.ts'
 
 /**
- * Reusable SDK for running AnotherHarness agent turns in a runtime
+ * Reusable SDK for running SQUID agent turns in a runtime
  * subprocess. The subprocess starts lazily on first use and stays owned by
  * this instance until {@link close}; always close (or `await using`) so the
  * child is reaped.
  */
-export class AnotherHarness implements AsyncDisposable {
+export class SQUID implements AsyncDisposable {
   private clientInstance: HarnessClient
   private readonly createClient: () => HarnessClient
   private readonly cwd: string
   private readonly provider: string
   private readonly model: string
-  private readonly reasoningEffort: AnotherHarnessOptions['reasoningEffort']
+  private readonly reasoningEffort: SQUIDOptions['reasoningEffort']
   private readonly maxTokens: number | undefined
   private initialized: Promise<void> | undefined
   private closed = false
 
-  /** @param options - ah launch configuration plus the session route, effort, and output cap. */
-  constructor(options?: AnotherHarnessOptions)
-  constructor(options: AnotherHarnessOptions = {}, clientFactory?: () => HarnessClient) {
+  /** @param options - squid launch configuration plus the session route, effort, and output cap. */
+  constructor(options?: SQUIDOptions)
+  constructor(options: SQUIDOptions = {}, clientFactory?: () => HarnessClient) {
     this.createClient = clientFactory ?? (() => new HarnessClient(options))
     this.clientInstance = this.createClient()
     // Absolute before the handshake: the child spawns relative to THIS
@@ -84,7 +84,7 @@ export class AnotherHarness implements AsyncDisposable {
         } catch (cleanupError: unknown) {
           throw new AggregateError(
             [error, cleanupError],
-            'AnotherHarness initialization and cleanup failed',
+            'SQUID initialization and cleanup failed',
           )
         }
         if (!this.closed) this.clientInstance = this.createClient()
@@ -134,14 +134,14 @@ export class AnotherHarness implements AsyncDisposable {
 }
 
 /** Construct the high-level API against a generic process for package-local fake-runtime tests. */
-export function createProcessAnotherHarness(
+export function createProcessSQUID(
   runtime: RuntimeProcessOptions,
-  options: AnotherHarnessOptions = {},
-): AnotherHarness {
-  const Constructor = AnotherHarness as new (
-    publicOptions: AnotherHarnessOptions,
+  options: SQUIDOptions = {},
+): SQUID {
+  const Constructor = SQUID as new (
+    publicOptions: SQUIDOptions,
     clientFactory: () => HarnessClient,
-  ) => AnotherHarness
+  ) => SQUID
   return new Constructor({
     ...runtime.cwd === undefined ? {} : { processCwd: runtime.cwd },
     ...options,
@@ -164,7 +164,7 @@ export class HarnessSession {
    * @param harness - the owning harness (supplies the client and handshake).
    * @param id - the wire session id this handle runs on.
    */
-  constructor(readonly harness: AnotherHarness, readonly id: string) {}
+  constructor(readonly harness: SQUID, readonly id: string) {}
 
   /**
    * Read the effective directory and recover a missing directory to the Session origin.

@@ -3,13 +3,13 @@ description: "Enable team collaboration, tools, and the Web roster and task boar
 kind: "package-bundle"
 ---
 
-# @anotherharness/ah-experimental-agent-team-profile
+# @squidharness/squid-experimental-agent-team-profile
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-`ah-experimental-agent-team-profile` enables [Agent Teams](../agent-team/README.md) collaboration, tools, and Web UI with one bundle. Delegate work to teammates and view members, shared tasks, and teammate sessions in Web. Ordinary subagent delegation and overlapping global child controls are disabled; Workflow can still create fresh children. The bundle ships with ah switched off. Enable it from the Plugins page or add it to an initialized profile.
+`squid-experimental-agent-team-profile` enables [Agent Teams](../agent-team/README.md) collaboration, tools, and Web UI with one bundle. Delegate work to teammates and view members, shared tasks, and teammate sessions in Web. Ordinary subagent delegation and overlapping global child controls are disabled; Workflow can still create fresh children. The bundle ships with squid switched off. Enable it from the Plugins page or add it to an initialized profile.
 
 ## Table of Contents
 
@@ -30,19 +30,19 @@ English | [中文](README.zh.md)
 Add the package to an initialized profile, then run a task that asks the Lead to delegate work:
 
 ```sh
-ah plugin --profile headless add @anotherharness/ah-experimental-agent-team-profile
-ah --profile headless "Use Agent Teams to split this task between two teammates, wait, and summarize."
+squid plugin --profile headless add @squidharness/squid-experimental-agent-team-profile
+squid --profile headless "Use Agent Teams to split this task between two teammates, wait, and summarize."
 ```
 
-The profile must already contain `@anotherharness/ah-base`, whose Subagent services and provider rows this layer consumes. Removing the package with `ah plugin --profile <name> remove @anotherharness/ah-experimental-agent-team-profile` removes the bundle from the profile's ordered layer list.
+The profile must already contain `@squidharness/squid-base`, whose Subagent services and provider rows this layer consumes. Removing the package with `squid plugin --profile <name> remove @squidharness/squid-experimental-agent-team-profile` removes the bundle from the profile's ordered layer list.
 
 Enable Agent Teams on the Web or Desktop Plugins page to activate both tools and UI. For a CLI Web profile, use:
 
 ```sh
-ah plugin --profile web add @anotherharness/ah-experimental-agent-team-profile
+squid plugin --profile web add @squidharness/squid-experimental-agent-team-profile
 ```
 
-In an existing profile’s `package.json`, keep `@anotherharness/ah-experimental-agent-team-profile` in `ah.profile.bundles` and remove the separate `@anotherharness/ah-experimental-agent-team-web-profile` entry. User patches targeting `ui-agent-team` still apply.
+In an existing profile’s `package.json`, keep `@squidharness/squid-experimental-agent-team-profile` in `squid.profile.bundles` and remove the separate `@squidharness/squid-experimental-agent-team-web-profile` entry. User patches targeting `ui-agent-team` still apply.
 
 ### What you get
 
@@ -58,11 +58,11 @@ In Web and Desktop conversations, the [Team UI](../client-ui-agent-team/README.m
 <details>
 <summary>Implementation internals — click to expand</summary>
 
-The package's runtime content is [`cordis.patch.yml`](cordis.patch.yml). Applied after `ah-base`, the patch disables `tool-subagent-control`, `tool-subagent-list-agents`, `tool-subagent`, and `tool-subagent-fork`, and inserts the Team service, tools, and UI with explicit providers and limits. The UI plugin has an inert Host entry; only the Web Client loader mounts its browser entry, so headless needs no Web server.
+The package's runtime content is [`cordis.patch.yml`](cordis.patch.yml). Applied after `squid-base`, the patch disables `tool-subagent-control`, `tool-subagent-list-agents`, `tool-subagent`, and `tool-subagent-fork`, and inserts the Team service, tools, and UI with explicit providers and limits. The UI plugin has an inert Host entry; only the Web Client loader mounts its browser entry, so headless needs no Web server.
 
 | File | Role |
 |---|---|
-| [`cordis.patch.yml`](cordis.patch.yml) | Ordered patch over `ah-base` |
+| [`cordis.patch.yml`](cordis.patch.yml) | Ordered patch over `squid-base` |
 | [`src/index.ts`](src/index.ts) | Empty module entry; the patch is the runtime content |
 
 </details>
@@ -87,11 +87,11 @@ The package's runtime content is [`cordis.patch.yml`](cordis.patch.yml). Applied
 
 #### What the model sees
 
-The Team policy and schemas belong to [`@anotherharness/ah-experimental-tool-agent-team`](../tool-agent-team/README.md). This bundle changes composition only: Team-scoped `list_agents`, `send_message`, and `interrupt_agent` replace the disabled global continuable-child controls. `spawn_teammate` is the direct delegation tool. Workflow’s `agent()` calls create fresh one-shot children; their prompts must contain the context needed for their tasks.
+The Team policy and schemas belong to [`@squidharness/squid-experimental-tool-agent-team`](../tool-agent-team/README.md). This bundle changes composition only: Team-scoped `list_agents`, `send_message`, and `interrupt_agent` replace the disabled global continuable-child controls. `spawn_teammate` is the direct delegation tool. Workflow’s `agent()` calls create fresh one-shot children; their prompts must contain the context needed for their tasks.
 
 #### Token effect
 
-The bundle adds the Team policy and tool schemas described by `@anotherharness/ah-experimental-tool-agent-team`; it adds no prompt text of its own.
+The bundle adds the Team policy and tool schemas described by `@squidharness/squid-experimental-tool-agent-team`; it adds no prompt text of its own.
 
 #### KV Cache effect
 
@@ -105,7 +105,7 @@ The bundle's composition is prefix-stable while its patch, Team identity, and co
 - **Workflow child tools** — the [Team tool visibility limitation](../tool-agent-team/README.md#known-limitations-and-deferred-work) also applies to workflow children.
 - **Shared checkout** — every teammate observes the same working directory; this bundle adds no worktree isolation or filesystem locking.
 - **Preset-scoped child controls** — Web presets can still mount continuable Subagent controls in their own scope; this top-level bundle does not replace those registrations.
-- **Base profile required** — the patch depends on row ids and Subagent providers supplied by `ah-base`; it is not a standalone profile.
+- **Base profile required** — the patch depends on row ids and Subagent providers supplied by `squid-base`; it is not a standalone profile.
 
 <a id="dev-note"></a>
 ### Dev Note

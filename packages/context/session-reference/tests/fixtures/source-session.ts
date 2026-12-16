@@ -1,8 +1,8 @@
 /** Deterministic projected source shared by reference snapshot and Loader tests. */
 
-import type { Context } from '@anotherharness/cordis'
-import { createMessage, createUserMessage } from '@anotherharness/ah-llm'
-import { Session, SessionId } from '@anotherharness/ah-session'
+import type { Context } from '@squidharness/cordis'
+import { createMessage, createUserMessage } from '@squidharness/squid-llm'
+import { Session, SessionId } from '@squidharness/squid-session'
 
 export const name = 'session-reference-source-fixture'
 export const inject = ['sessions']

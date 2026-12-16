@@ -3,7 +3,7 @@ description: "Declare accessible files as deliverables with present; configurati
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-tool-present
+# @squidharness/squid-tool-present
 
 English | [中文](README.zh.md)
 
@@ -32,7 +32,7 @@ The `standard`, `ptc`, and `cordis` agent presets mount this plugin. Call `prese
 Mount it in an agent's Cordis composition with `tools`, `fs`, and the `turnBoundary` Session projection available:
 
 ```yaml
-- name: '@anotherharness/ah-tool-present'
+- name: '@squidharness/squid-tool-present'
   config:
     maxFiles: 8
 ```

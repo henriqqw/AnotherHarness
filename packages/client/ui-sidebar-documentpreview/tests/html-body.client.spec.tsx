@@ -2,13 +2,13 @@
 /** HTML iframe ownership follows file identity and bytes, not locale or wrapping changes. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { bindSnapshotSelector, stubConfigForm } from '@anotherharness/ah-client-test-runtime'
-import { DeveloperToolsPreference } from '@anotherharness/ah-client-ui-settings/src/client/developer-tools.ts'
-import type { DeveloperToolsSettings } from '@anotherharness/ah-client-ui-settings/src/developer-tools-settings.ts'
-import type { Resources, ResourceSnapshot } from '@anotherharness/ah-client-resources/client'
-import type { WorkspaceFileStat } from '@anotherharness/ah-api-workspace-files/types'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { bindSnapshotSelector, stubConfigForm } from '@squidharness/squid-client-test-runtime'
+import { DeveloperToolsPreference } from '@squidharness/squid-client-ui-settings/src/client/developer-tools.ts'
+import type { DeveloperToolsSettings } from '@squidharness/squid-client-ui-settings/src/developer-tools-settings.ts'
+import type { Resources, ResourceSnapshot } from '@squidharness/squid-client-resources/client'
+import type { WorkspaceFileStat } from '@squidharness/squid-api-workspace-files/types'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { TextPreview } from '../src/client/TextPreview.tsx'
 import type { DocumentBodyOwner } from '../src/client/document/contract.ts'
 import { textFace } from '../src/client/face.ts'
@@ -46,7 +46,7 @@ function props(text = '<p>hello</p>'): HtmlBodyProps {
   const signal = new AbortController().signal
   return {
     useInteractivePreview: select => select(true),
-    resourceAddress: 'ah-resource://file/session/html/index.html',
+    resourceAddress: 'squid-resource://file/session/html/index.html',
     content: { kind: 'bytes', data: utf8(text) },
     wrap: false,
     sessionId: 'html' as SessionId,
@@ -139,7 +139,7 @@ describe('HtmlBody', () => {
     const basic = { ...initial, useInteractivePreview: ((select: (enabled: boolean) => unknown) => select(false)) as HtmlBodyProps['useInteractivePreview'] }
     const view = render(<HtmlBody {...basic} />)
     const frame = screen.getByTitle(en.frame)
-    expect(frame.getAttribute('name')).toBe(`ah-sidebar-html-${TAB_ID}`)
+    expect(frame.getAttribute('name')).toBe(`squid-sidebar-html-${TAB_ID}`)
     expect(frame.getAttribute('sandbox')).toBe('')
     expect(frame.getAttribute('srcdoc')).toContain("default-src 'none'")
     expect(frame.getAttribute('srcdoc')).not.toContain('<script')
@@ -149,7 +149,7 @@ describe('HtmlBody', () => {
     view.rerender(<HtmlBody {...scripted} />)
     const advanced = await screen.findByTitle(en.frame)
     expect(advanced).not.toBe(frame)
-    expect(advanced.getAttribute('name')).toBe(`ah-sidebar-html-${TAB_ID}`)
+    expect(advanced.getAttribute('name')).toBe(`squid-sidebar-html-${TAB_ID}`)
     expect(advanced.getAttribute('sandbox')).toBe('allow-scripts')
     view.rerender(<HtmlBody {...basic} />)
     expect(advanced.isConnected).toBe(false)
@@ -206,7 +206,7 @@ describe('HtmlBody', () => {
     expect(await screen.findByTitle(en.frame)).not.toBe(first)
     expect(first.isConnected).toBe(false)
     expect(revoke).toHaveBeenCalledWith('blob:https://preview.invalid/1')
-    view.rerender(<HtmlBody {...changed} resourceAddress="ah-resource://file/session/html/other.html" />)
+    view.rerender(<HtmlBody {...changed} resourceAddress="squid-resource://file/session/html/other.html" />)
     await screen.findByTitle(en.frame)
     expect(revoke).toHaveBeenCalledWith('blob:https://preview.invalid/2')
     view.unmount()

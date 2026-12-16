@@ -2,14 +2,14 @@
  * Host owner of the `credentials` Remote namespace: the reference half of
  * `ctx.credentials` as a browser configuration page reads and writes it.
  *
- * @module @anotherharness/ah-api-settings-controller/src/credentials.ts
+ * @module @squidharness/squid-api-settings-controller/src/credentials.ts
  */
 
-import { Context } from '@anotherharness/cordis'
-import { credentialRef } from '@anotherharness/ah-credentials'
-import type { CredentialProvider } from '@anotherharness/ah-credentials'
-import type { CredentialInfo } from '@anotherharness/ah-credentials/types'
-import { Remote, RemoteError, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
+import { Context } from '@squidharness/cordis'
+import { credentialRef } from '@squidharness/squid-credentials'
+import type { CredentialProvider } from '@squidharness/squid-credentials'
+import type { CredentialInfo } from '@squidharness/squid-credentials/types'
+import { Remote, RemoteError, TypertRemoteService } from '@squidharness/squid-typert-protocol'
 import { z } from 'zod'
 
 /**
@@ -50,7 +50,7 @@ function projectCredentialInfo(info: CredentialInfo): CredentialInfo {
   }
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Host owner of the `credentials` Remote namespace. */
     credentialsController: CredentialsController
@@ -123,7 +123,7 @@ export class CredentialsController extends TypertRemoteService {
     if (credentials === undefined) {
       throw new RemoteError(
         'gateway/internal',
-        'credentials service is absent: this deployment does not mount a credential provider (e.g. @anotherharness/ah-credentials-local) in its composition',
+        'credentials service is absent: this deployment does not mount a credential provider (e.g. @squidharness/squid-credentials-local) in its composition',
         {},
       )
     }

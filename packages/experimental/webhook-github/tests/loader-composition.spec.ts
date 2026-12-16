@@ -3,10 +3,10 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@anotherharness/cordis'
-import Include from '@anotherharness/cordis-plugin-include'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import WebServer from '@anotherharness/ah-host-webserver'
+import { Context } from '@squidharness/cordis'
+import Include from '@squidharness/cordis-plugin-include'
+import Loader from '@squidharness/cordis-plugin-loader'
+import WebServer from '@squidharness/squid-host-webserver'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as GitHubAdapter from '../src/index.ts'
 
@@ -22,19 +22,19 @@ afterEach(async () => {
 
 describe('real Loader composition', () => {
   it('registers on a real WebServer and dispatches a signed request', { timeout: 60_000 }, async () => {
-    root = await mkdtemp(join(tmpdir(), 'ah-webhook-github-loader-'))
+    root = await mkdtemp(join(tmpdir(), 'squid-webhook-github-loader-'))
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
       '- name: fixture-dependencies',
-      "- name: '@anotherharness/ah-host-webserver'",
+      "- name: '@squidharness/squid-host-webserver'",
       '  config:',
       "    host: '127.0.0.1'",
       '    port: 0',
-      "- name: '@anotherharness/ah-webhook-github'",
+      "- name: '@squidharness/squid-webhook-github'",
       '  config:',
       '    source: loader',
       '    path: /github',
-      '    secretEnv: AH_GITHUB_WEBHOOK_SECRET',
+      '    secretEnv: SQUID_GITHUB_WEBHOOK_SECRET',
       '    maxBodyBytes: 1024',
       '',
     ].join('\n'))
@@ -55,8 +55,8 @@ describe('real Loader composition', () => {
     context.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
       ['fixture-dependencies', dependencies],
-      ['@anotherharness/ah-host-webserver', WebServer],
-      ['@anotherharness/ah-webhook-github', GitHubAdapter],
+      ['@squidharness/squid-host-webserver', WebServer],
+      ['@squidharness/squid-webhook-github', GitHubAdapter],
     ])
     context.loader.internal = {
       version: 'v2',

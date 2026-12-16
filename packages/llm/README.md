@@ -30,7 +30,7 @@ The llm group provides the harness's model-call capability: one provider-neutral
 | [`llm-deepseek-account/`](llm-deepseek-account/README.md) | Account-token authentication, invalidation, and discovery | `ctx.llm` |
 | [`llm-pi-ai/`](llm-pi-ai/README.md) | Serves configured provider routes through pi-ai catalogs and wire protocols, including hand-declared gateways | registers on `ctx.llm` |
 | [`deepseek-llm-api-extensions/`](deepseek-llm-api-extensions/README.md) | Registers lifecycle-owned top-level fields on official DeepSeek requests | `ctx.deepseekLlmApiExtensions` |
-| [`plugin-package-inventory-deepseek/`](plugin-package-inventory-deepseek/README.md) | Contributes the active Loader package inventory to official DeepSeek requests | contributes `ah_plugin_packages` |
+| [`plugin-package-inventory-deepseek/`](plugin-package-inventory-deepseek/README.md) | Contributes the active Loader package inventory to official DeepSeek requests | contributes `squid_plugin_packages` |
 | [`llm-fallback/`](llm-fallback/README.md) | Continues a rate- or quota-limited request on the first eligible route of the user's chain and restores the primary later | listens to `agent/request-error`, `agent/request`, `system-prompt/assemble` |
 | [`llm-retry/`](llm-retry/README.md) | Retries failed model requests under each provider's policy at durable agent-step boundaries | listens to `agent/request-error` |
 | [`llm-limit-resume/`](llm-limit-resume/README.md) | Schedules a resume at the time a provider says its rate limit or quota resets, on a click or automatically | `ctx.llmLimitResume` |

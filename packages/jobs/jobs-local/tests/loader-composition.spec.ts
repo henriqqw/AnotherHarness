@@ -3,10 +3,10 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@anotherharness/cordis'
-import Include from '@anotherharness/cordis-plugin-include'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import LocalJobRegistry from '@anotherharness/ah-jobs-local'
+import { Context } from '@squidharness/cordis'
+import Include from '@squidharness/cordis-plugin-include'
+import Loader from '@squidharness/cordis-plugin-loader'
+import LocalJobRegistry from '@squidharness/squid-jobs-local'
 
 let root: string | undefined
 let context: Context | undefined
@@ -20,10 +20,10 @@ afterEach(async () => {
 
 describe('jobs-local through a real Loader composition', () => {
   it('applies the provider-owned admission config from a Cordis row', async () => {
-    root = await mkdtemp(join(tmpdir(), 'ah-jobs-local-loader-'))
+    root = await mkdtemp(join(tmpdir(), 'squid-jobs-local-loader-'))
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
-      "- name: '@anotherharness/ah-jobs-local'",
+      "- name: '@squidharness/squid-jobs-local'",
       '  config:',
       '    maxConcurrentJobsPerOwner: 1',
       '',
@@ -36,7 +36,7 @@ describe('jobs-local through a real Loader composition', () => {
     context.loader.internal = {
       version: 'v2',
       async import(specifier: string) {
-        if (specifier === '@anotherharness/ah-jobs-local') return LocalJobRegistry
+        if (specifier === '@squidharness/squid-jobs-local') return LocalJobRegistry
         throw new Error(`unexpected Loader import: ${specifier}`)
       },
     } as unknown as NonNullable<typeof context.loader.internal>

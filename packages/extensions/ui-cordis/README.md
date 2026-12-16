@@ -3,13 +3,13 @@ description: "Historical Cordis cards and controls for process-local runner defi
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-cordis
+# @squidharness/squid-client-ui-cordis
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-`ah-client-ui-cordis` renders historical generated-plugin cards and a control panel for process-local definitions. Users can operate definitions supplied by programmatic consumers; persisted cards remain readable after restart without recreating those definitions. New Creator plugins use Plugin Manager.
+`squid-client-ui-cordis` renders historical generated-plugin cards and a control panel for process-local definitions. Users can operate definitions supplied by programmatic consumers; persisted cards remain readable after restart without recreating those definitions. New Creator plugins use Plugin Manager.
 
 ## Table of Contents
 

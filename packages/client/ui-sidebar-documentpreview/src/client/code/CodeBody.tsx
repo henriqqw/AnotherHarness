@@ -1,8 +1,8 @@
 /** Incrementally highlighted source; the document owner supplies the accumulated text and wrap preference. */
 import type { ReactNode } from 'react'
-import type { PropsLocale } from '@anotherharness/ah-client-ui-slots'
-import { CodeBlock, languageForPath } from '@anotherharness/ah-client-ui-primitives'
-import { parseFileAddress } from '@anotherharness/ah-util-workspace-path'
+import type { PropsLocale } from '@squidharness/squid-client-ui-slots'
+import { CodeBlock, languageForPath } from '@squidharness/squid-client-ui-primitives'
+import { parseFileAddress } from '@squidharness/squid-util-workspace-path'
 import type { DocumentPreviewProps } from '../document/contract.ts'
 import type {} from './locales.ts'
 import css from './CodeBody.module.css'

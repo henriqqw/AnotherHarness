@@ -1,7 +1,7 @@
 /** Browser-safe formatting shared by Session and Host reminder catalogs. */
-import type { Translate } from '@anotherharness/ah-client-ui-slots'
-import type { ScheduleRecord } from '@anotherharness/ah-schedule/client'
-import { assertNever } from '@anotherharness/ah-util-values'
+import type { Translate } from '@squidharness/squid-client-ui-slots'
+import type { ScheduleRecord } from '@squidharness/squid-schedule/client'
+import { assertNever } from '@squidharness/squid-util-values'
 import type { CronDescriptionKey } from './task-cron.ts'
 import { cronPreview, parseCronExpression } from './task-cron.ts'
 

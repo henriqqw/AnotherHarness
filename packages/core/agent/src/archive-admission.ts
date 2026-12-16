@@ -4,12 +4,12 @@
  * archived with its work. Installed by the registry's constructor, so it
  * answers for every Agent the registry publishes.
  *
- * @module @anotherharness/ah-agent
+ * @module @squidharness/squid-agent
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type { SessionId } from '@anotherharness/ah-session'
-import type { SessionActivity } from '@anotherharness/ah-workspace'
+import type { Context } from '@squidharness/cordis'
+import type { SessionId } from '@squidharness/squid-session'
+import type { SessionActivity } from '@squidharness/squid-workspace'
 import type { Agent } from './types.ts'
 
 /**

@@ -7,11 +7,11 @@ import { resolveWindowsPackageSettings } from '../scripts/windows-package-settin
 
 const WINDOWS = { platform: 'win32', arch: 'x64' } as const
 const MACOS = { platform: 'darwin', arch: 'arm64' } as const
-const POLICY = { AH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://policy.example.com',
-  AH_DESKTOP_MANDATORY_UPDATE_CONFIG: JSON.stringify({ allowedAuthOrigins: ['https://login.example.com'] }) }
-const RELEASE = { ...POLICY, AH_DESKTOP_APP_ID: 'com.example.desktop', DOWNLOAD_TEST_ORIGIN: 'https://updates.example.com',
+const POLICY = { SQUID_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://policy.example.com',
+  SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG: JSON.stringify({ allowedAuthOrigins: ['https://login.example.com'] }) }
+const RELEASE = { ...POLICY, SQUID_DESKTOP_APP_ID: 'com.example.desktop', DOWNLOAD_TEST_ORIGIN: 'https://updates.example.com',
   DOWNLOAD_TEST_RELEASE_ID: '0123456789abcdef0123456789abcdef' }
-const MAC_IDENTITY = { AH_DESKTOP_MACOS_SIGNING_IDENTITY: 'Example Company (TEAMID1234)', AH_DESKTOP_MACOS_TEAM_ID: 'TEAMID1234' }
+const MAC_IDENTITY = { SQUID_DESKTOP_MACOS_SIGNING_IDENTITY: 'Example Company (TEAMID1234)', SQUID_DESKTOP_MACOS_TEAM_ID: 'TEAMID1234' }
 
 async function withDirectory(action: (directory: string) => Promise<void>): Promise<void> {
   const directory = await mkdtemp(join(tmpdir(), 'desktop-env-'))
@@ -25,73 +25,73 @@ async function withDirectory(action: (directory: string) => Promise<void>): Prom
 describe('Desktop local packaging configuration', () => {
   it('selects macOS local defaults while excluding inherited release settings and retaining build networking', () => {
     const parent = {
-      PATH: 'build-tools', HTTPS_PROXY: 'http://proxy.example:8080', AH_DESKTOP_NPM_REGISTRY: 'https://registry.npmmirror.com',
-      AH_DESKTOP_APP_ID: 'com.example.release', AH_DESKTOP_UNSIGNED: '0',
-      AH_DESKTOP_AUTO_UPDATE_ENV: 'production', AH_DESKTOP_MANDATORY_UPDATE_CONFIG: 'invalid-json',
-      AH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN: 'https://policy.example.com',
-      AH_DESKTOP_MACOS_SIGNING_IDENTITY: 'Release identity', CSC_LINK: 'missing.p12',
+      PATH: 'build-tools', HTTPS_PROXY: 'http://proxy.example:8080', SQUID_DESKTOP_NPM_REGISTRY: 'https://registry.npmmirror.com',
+      SQUID_DESKTOP_APP_ID: 'com.example.release', SQUID_DESKTOP_UNSIGNED: '0',
+      SQUID_DESKTOP_AUTO_UPDATE_ENV: 'production', SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG: 'invalid-json',
+      SQUID_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN: 'https://policy.example.com',
+      SQUID_DESKTOP_MACOS_SIGNING_IDENTITY: 'Release identity', CSC_LINK: 'missing.p12',
       APPLE_API_KEY: 'missing.p8', DOWNLOAD_PROD_COS_SECRET_KEY: 'unused-secret',
     }
     const local = localMacOSPackageEnvironment(parent)
     expect(local).toEqual({
-      PATH: parent.PATH, HTTPS_PROXY: parent.HTTPS_PROXY, AH_DESKTOP_NPM_REGISTRY: parent.AH_DESKTOP_NPM_REGISTRY,
-      AH_DESKTOP_APP_ID: 'com.deepseek.harness', AH_DESKTOP_UNSIGNED: '1',
+      PATH: parent.PATH, HTTPS_PROXY: parent.HTTPS_PROXY, SQUID_DESKTOP_NPM_REGISTRY: parent.SQUID_DESKTOP_NPM_REGISTRY,
+      SQUID_DESKTOP_APP_ID: 'com.deepseek.harness', SQUID_DESKTOP_UNSIGNED: '1',
     })
     expect(() => { validateDesktopPackageEnvironment(local, MACOS, { unsigned: true }) }).not.toThrow()
-    expect(parent.AH_DESKTOP_UNSIGNED).toBe('0')
-    expect(parent.AH_DESKTOP_APP_ID).toBe('com.example.release')
+    expect(parent.SQUID_DESKTOP_UNSIGNED).toBe('0')
+    expect(parent.SQUID_DESKTOP_APP_ID).toBe('com.example.release')
   })
 
   it('takes cache concurrency from the Windows file and defaults to four without ambient overrides', async () => {
     await withDirectory(async (directory) => {
-      const parent = { AH_DESKTOP_WINDOWS_SIGNATURE_CACHE_CONCURRENCY: '8' }
+      const parent = { SQUID_DESKTOP_WINDOWS_SIGNATURE_CACHE_CONCURRENCY: '8' }
       await writeFile(join(directory, '.env.windows'), '')
       expect(resolveWindowsPackageSettings(loadDesktopPackageEnvironment('win32', parent, directory)).signatureCacheConcurrency).toBe(4)
-      await writeFile(join(directory, '.env.windows'), 'AH_DESKTOP_WINDOWS_SIGNATURE_CACHE_CONCURRENCY=2\n')
+      await writeFile(join(directory, '.env.windows'), 'SQUID_DESKTOP_WINDOWS_SIGNATURE_CACHE_CONCURRENCY=2\n')
       expect(resolveWindowsPackageSettings(loadDesktopPackageEnvironment('win32', parent, directory)).signatureCacheConcurrency).toBe(2)
     })
   })
 
   it.each(['1', '2', '4', '8'])('accepts cache concurrency %s', (value) => {
-    const settings = resolveWindowsPackageSettings({ AH_DESKTOP_WINDOWS_SIGNATURE_CACHE_CONCURRENCY: value })
+    const settings = resolveWindowsPackageSettings({ SQUID_DESKTOP_WINDOWS_SIGNATURE_CACHE_CONCURRENCY: value })
     expect(settings.signatureCacheConcurrency).toBe(Number(value))
   })
 
   it.each(['', '0', '-1', '9', '1.5', 'Infinity', '01'])('rejects invalid cache concurrency %s', (value) => {
-    expect(() => resolveWindowsPackageSettings({ AH_DESKTOP_WINDOWS_SIGNATURE_CACHE_CONCURRENCY: value })).toThrow('integer from 1 to 8')
+    expect(() => resolveWindowsPackageSettings({ SQUID_DESKTOP_WINDOWS_SIGNATURE_CACHE_CONCURRENCY: value })).toThrow('integer from 1 to 8')
     for (const options of [{ unsigned: true }, { prepareOnly: true }]) {
       expect(() => {
-        validateDesktopPackageEnvironment({ ...RELEASE, AH_DESKTOP_WINDOWS_SIGNATURE_CACHE_CONCURRENCY: value }, WINDOWS, options)
+        validateDesktopPackageEnvironment({ ...RELEASE, SQUID_DESKTOP_WINDOWS_SIGNATURE_CACHE_CONCURRENCY: value }, WINDOWS, options)
       }).toThrow('integer from 1 to 8')
     }
   })
 
   it('selects the platform file, preserves literal secrets, and excludes stale ambient release settings', async () => {
     await withDirectory(async (directory) => {
-      await writeFile(join(directory, '.env.windows'), '\uFEFFAH_DESKTOP_APP_ID=com.example.windows\r\nAH_DESKTOP_WINDOWS_TOKEN_PIN=" #!$%&literal "\r\nAH_DESKTOP_WINDOWS_CER_FILE="keys/public certificate.cer"\r\n')
-      await writeFile(join(directory, '.env.macos'), 'AH_DESKTOP_APP_ID=com.example.mac\nAPPLE_KEYCHAIN_PROFILE=release\nCSC_LINK=keys/signing.p12\nCSC_KEY_PASSWORD=" # literal "\n')
+      await writeFile(join(directory, '.env.windows'), '\uFEFFSQUID_DESKTOP_APP_ID=com.example.windows\r\nSQUID_DESKTOP_WINDOWS_TOKEN_PIN=" #!$%&literal "\r\nSQUID_DESKTOP_WINDOWS_CER_FILE="keys/public certificate.cer"\r\n')
+      await writeFile(join(directory, '.env.macos'), 'SQUID_DESKTOP_APP_ID=com.example.mac\nAPPLE_KEYCHAIN_PROFILE=release\nCSC_LINK=keys/signing.p12\nCSC_KEY_PASSWORD=" # literal "\n')
       const parent = {
-        PATH: 'build-tools', AH_DESKTOP_APP_ID: 'com.stale.desktop',
-        AH_DESKTOP_MANDATORY_UPDATE_CONFIG: '{"origin":"https://stale.example.com"}',
-        ah_desktop_mandatory_update_config: 'stale-policy',
-        AH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://stale.example.com',
-        ah_desktop_mandatory_update_prod_origin: 'https://stale.example.com',
-        AH_DESKTOP_WINDOWS_TOKEN_PIN: 'stale-pin', APPLE_ID: 'stale-apple-id',
+        PATH: 'build-tools', SQUID_DESKTOP_APP_ID: 'com.stale.desktop',
+        SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG: '{"origin":"https://stale.example.com"}',
+        squid_desktop_mandatory_update_config: 'stale-policy',
+        SQUID_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://stale.example.com',
+        squid_desktop_mandatory_update_prod_origin: 'https://stale.example.com',
+        SQUID_DESKTOP_WINDOWS_TOKEN_PIN: 'stale-pin', APPLE_ID: 'stale-apple-id',
         CSC_LINK: 'stale-certificate', DOWNLOAD_TEST_ORIGIN: 'https://stale.example.com',
         DOWNLOAD_TEST_RELEASE_ID: 'a'.repeat(32), download_test_release_id: 'b'.repeat(32),
-        ah_desktop_windows_key_container: 'case-insensitive-stale-container',
+        squid_desktop_windows_key_container: 'case-insensitive-stale-container',
       }
       expect(loadDesktopPackageEnvironment('win32', parent, directory)).toEqual({
-        PATH: 'build-tools', AH_DESKTOP_APP_ID: 'com.example.windows',
-        AH_DESKTOP_WINDOWS_TOKEN_PIN: ' #!$%&literal ',
-        AH_DESKTOP_WINDOWS_CER_FILE: join(directory, 'keys', 'public certificate.cer'),
+        PATH: 'build-tools', SQUID_DESKTOP_APP_ID: 'com.example.windows',
+        SQUID_DESKTOP_WINDOWS_TOKEN_PIN: ' #!$%&literal ',
+        SQUID_DESKTOP_WINDOWS_CER_FILE: join(directory, 'keys', 'public certificate.cer'),
       })
       expect(loadDesktopPackageEnvironment('darwin', parent, directory)).toEqual({
-        PATH: 'build-tools', AH_DESKTOP_APP_ID: 'com.example.mac', APPLE_KEYCHAIN_PROFILE: 'release',
+        PATH: 'build-tools', SQUID_DESKTOP_APP_ID: 'com.example.mac', APPLE_KEYCHAIN_PROFILE: 'release',
         CSC_LINK: join(directory, 'keys/signing.p12'), CSC_KEY_PASSWORD: ' # literal ',
       })
-      expect(parent.AH_DESKTOP_WINDOWS_TOKEN_PIN).toBe('stale-pin')
-      expect(parent.ah_desktop_mandatory_update_config).toBe('stale-policy')
+      expect(parent.SQUID_DESKTOP_WINDOWS_TOKEN_PIN).toBe('stale-pin')
+      expect(parent.squid_desktop_mandatory_update_config).toBe('stale-policy')
     })
   })
 
@@ -116,15 +116,15 @@ describe('Desktop local packaging configuration', () => {
     await withDirectory(async (directory) => {
       const windowsPolicy = JSON.stringify({ intervalMs: 5000, allowedPageOrigins: ['https://download.example.invalid'] })
       const macPolicy = JSON.stringify({ intervalMs: 6000, allowedPageOrigins: ['https://download.example.invalid'] })
-      const origins = { AH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://test.example.invalid',
-        AH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN: 'https://prod.example.invalid' }
+      const origins = { SQUID_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://test.example.invalid',
+        SQUID_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN: 'https://prod.example.invalid' }
       const lines = Object.entries(origins).map(([key, value]) => `${key}=${value}\n`).join('')
-      await writeFile(join(directory, '.env.windows'), `${lines}AH_DESKTOP_MANDATORY_UPDATE_CONFIG='${windowsPolicy}'\n`)
-      await writeFile(join(directory, '.env.macos'), `${lines}AH_DESKTOP_MANDATORY_UPDATE_CONFIG='${macPolicy}'\n`)
-      const parent = { AH_DESKTOP_MANDATORY_UPDATE_CONFIG: 'stale-policy' }
-      expect(loadDesktopPackageEnvironment('win32', parent, directory)).toEqual({ ...origins, AH_DESKTOP_MANDATORY_UPDATE_CONFIG: windowsPolicy })
-      expect(loadDesktopPackageEnvironment('darwin', parent, directory)).toEqual({ ...origins, AH_DESKTOP_MANDATORY_UPDATE_CONFIG: macPolicy })
-      expect(parent).toEqual({ AH_DESKTOP_MANDATORY_UPDATE_CONFIG: 'stale-policy' })
+      await writeFile(join(directory, '.env.windows'), `${lines}SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG='${windowsPolicy}'\n`)
+      await writeFile(join(directory, '.env.macos'), `${lines}SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG='${macPolicy}'\n`)
+      const parent = { SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG: 'stale-policy' }
+      expect(loadDesktopPackageEnvironment('win32', parent, directory)).toEqual({ ...origins, SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG: windowsPolicy })
+      expect(loadDesktopPackageEnvironment('darwin', parent, directory)).toEqual({ ...origins, SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG: macPolicy })
+      expect(parent).toEqual({ SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG: 'stale-policy' })
     })
   })
 
@@ -140,21 +140,21 @@ describe('Desktop local packaging configuration', () => {
   it('checks application and update configuration before Windows credentials while preserving unsigned and preparation modes', () => {
     expect(() => {
       validateDesktopPackageEnvironment({}, WINDOWS, { unsigned: true })
-    }).toThrow(/AH_DESKTOP_APP_ID/u)
+    }).toThrow(/SQUID_DESKTOP_APP_ID/u)
     expect(() => {
-      validateDesktopPackageEnvironment({ AH_DESKTOP_APP_ID: 'invalid' }, WINDOWS)
+      validateDesktopPackageEnvironment({ SQUID_DESKTOP_APP_ID: 'invalid' }, WINDOWS)
     }).toThrow(/reverse-DNS/u)
     expect(() => {
-      validateDesktopPackageEnvironment({ ...POLICY, AH_DESKTOP_APP_ID: RELEASE.AH_DESKTOP_APP_ID }, WINDOWS)
+      validateDesktopPackageEnvironment({ ...POLICY, SQUID_DESKTOP_APP_ID: RELEASE.SQUID_DESKTOP_APP_ID }, WINDOWS)
     }).toThrow(/DOWNLOAD_TEST_ORIGIN/u)
     expect(() => {
       validateDesktopPackageEnvironment(RELEASE, WINDOWS)
-    }).toThrow(/AH_DESKTOP_WINDOWS_CER_FILE/u)
+    }).toThrow(/SQUID_DESKTOP_WINDOWS_CER_FILE/u)
     expect(() => {
-      validateDesktopPackageEnvironment({ ...POLICY, AH_DESKTOP_APP_ID: RELEASE.AH_DESKTOP_APP_ID }, WINDOWS, { unsigned: true })
+      validateDesktopPackageEnvironment({ ...POLICY, SQUID_DESKTOP_APP_ID: RELEASE.SQUID_DESKTOP_APP_ID }, WINDOWS, { unsigned: true })
     }).not.toThrow()
     expect(() => {
-      validateDesktopPackageEnvironment({ ...POLICY, AH_DESKTOP_APP_ID: RELEASE.AH_DESKTOP_APP_ID }, WINDOWS, { prepareOnly: true })
+      validateDesktopPackageEnvironment({ ...POLICY, SQUID_DESKTOP_APP_ID: RELEASE.SQUID_DESKTOP_APP_ID }, WINDOWS, { prepareOnly: true })
     }).not.toThrow()
   })
 
@@ -162,26 +162,26 @@ describe('Desktop local packaging configuration', () => {
     const local = localMacOSPackageEnvironment({})
     expect(() => { validateDesktopPackageEnvironment(local, MACOS, { unsigned: true }) }).not.toThrow()
     expect(() => { validateDesktopPackageEnvironment(local, MACOS) })
-      .toThrow('AH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN')
-    expect(() => { validateDesktopPackageEnvironment(RELEASE, MACOS) }).toThrow('AH_DESKTOP_MACOS_SIGNING_IDENTITY')
+      .toThrow('SQUID_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN')
+    expect(() => { validateDesktopPackageEnvironment(RELEASE, MACOS) }).toThrow('SQUID_DESKTOP_MACOS_SIGNING_IDENTITY')
   })
 
   it('accepts one local npm registry mirror and rejects other registry forms', () => {
-    const release = { ...POLICY, AH_DESKTOP_APP_ID: RELEASE.AH_DESKTOP_APP_ID }
+    const release = { ...POLICY, SQUID_DESKTOP_APP_ID: RELEASE.SQUID_DESKTOP_APP_ID }
     expect(() => {
-      validateDesktopPackageEnvironment({ ...release, AH_DESKTOP_NPM_REGISTRY: 'https://registry.npmmirror.com/' }, WINDOWS, { unsigned: true })
+      validateDesktopPackageEnvironment({ ...release, SQUID_DESKTOP_NPM_REGISTRY: 'https://registry.npmmirror.com/' }, WINDOWS, { unsigned: true })
     }).not.toThrow()
     for (const value of ['http://registry.example.com/', 'https://registry.example.com/path', 'https://user:secret@registry.example.com/', 'not-a-url']) {
       expect(() => {
-        validateDesktopPackageEnvironment({ ...release, AH_DESKTOP_NPM_REGISTRY: value }, WINDOWS, { unsigned: true })
-      }).toThrow(/AH_DESKTOP_NPM_REGISTRY/u)
+        validateDesktopPackageEnvironment({ ...release, SQUID_DESKTOP_NPM_REGISTRY: value }, WINDOWS, { unsigned: true })
+      }).toThrow(/SQUID_DESKTOP_NPM_REGISTRY/u)
     }
   })
 
   it('rejects incomplete macOS identity and credentials and checks referenced files without contacting Apple', async () => {
     expect(() => {
       validateDesktopPackageEnvironment(RELEASE, MACOS)
-    }).toThrow(/AH_DESKTOP_MACOS_SIGNING_IDENTITY/u)
+    }).toThrow(/SQUID_DESKTOP_MACOS_SIGNING_IDENTITY/u)
     expect(() => {
       validateDesktopPackageEnvironment({ ...RELEASE, ...MAC_IDENTITY }, MACOS)
     }).toThrow(/macOS packaging requires/u)
@@ -221,11 +221,11 @@ describe('Desktop local packaging configuration', () => {
 
 it('owns macOS tuning in the local file and validates it before signing credentials', async () => {
   await withDirectory(async (directory) => {
-    await writeFile(join(directory, '.env.macos'), 'AH_DESKTOP_MACOS_PACK_CONCURRENCY=2\nAH_DESKTOP_MACOS_DOWNLOAD_PROXY=http://proxy.example:8080\nAH_DESKTOP_MACOS_NOTARIZATION_PROXY=\n')
-    const env = loadDesktopPackageEnvironment('darwin', { AH_DESKTOP_MACOS_PACK_CONCURRENCY: '99' }, directory)
-    expect(env.AH_DESKTOP_MACOS_PACK_CONCURRENCY).toBe('2')
-    expect(env.AH_DESKTOP_MACOS_NOTARIZATION_PROXY).toBe('')
-    expect(() =>{  validateDesktopPackageEnvironment({ ...RELEASE, AH_DESKTOP_MACOS_PACK_CONCURRENCY: '' }, MACOS) }).toThrow('PACK_CONCURRENCY')
-    expect(() =>{  validateDesktopPackageEnvironment({ ...RELEASE, AH_DESKTOP_MACOS_NOTARIZATION_PROXY: 'socks5://localhost:8080' }, MACOS) }).toThrow('NOTARIZATION_PROXY')
+    await writeFile(join(directory, '.env.macos'), 'SQUID_DESKTOP_MACOS_PACK_CONCURRENCY=2\nSQUID_DESKTOP_MACOS_DOWNLOAD_PROXY=http://proxy.example:8080\nSQUID_DESKTOP_MACOS_NOTARIZATION_PROXY=\n')
+    const env = loadDesktopPackageEnvironment('darwin', { SQUID_DESKTOP_MACOS_PACK_CONCURRENCY: '99' }, directory)
+    expect(env.SQUID_DESKTOP_MACOS_PACK_CONCURRENCY).toBe('2')
+    expect(env.SQUID_DESKTOP_MACOS_NOTARIZATION_PROXY).toBe('')
+    expect(() =>{  validateDesktopPackageEnvironment({ ...RELEASE, SQUID_DESKTOP_MACOS_PACK_CONCURRENCY: '' }, MACOS) }).toThrow('PACK_CONCURRENCY')
+    expect(() =>{  validateDesktopPackageEnvironment({ ...RELEASE, SQUID_DESKTOP_MACOS_NOTARIZATION_PROXY: 'socks5://localhost:8080' }, MACOS) }).toThrow('NOTARIZATION_PROXY')
   })
 })

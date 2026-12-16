@@ -2,9 +2,9 @@
 # runtime-owned child must be rejected by the seam before any UI wait begins.
 - insert:
     - id: tool-ask-user
-      name: '@anotherharness/ah-tool-ask-user'
+      name: '@squidharness/squid-tool-ask-user'
     - id: child-question-tripwire
       name: '../../../packages/test-support/session-snapshot/tests/fixtures/child-question-tripwire.ts'
 
 - id: user-questions
-  name: '@anotherharness/ah-user-questions'
+  name: '@squidharness/squid-user-questions'

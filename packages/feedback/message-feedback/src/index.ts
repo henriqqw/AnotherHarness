@@ -1,21 +1,21 @@
 /**
  * Canonical Session-log feedback for finalized assistant messages.
- * @module @anotherharness/ah-message-feedback
+ * @module @squidharness/squid-message-feedback
  */
 
 import { Buffer } from 'node:buffer'
 import { randomUUID } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
-import { Context, Service } from '@anotherharness/cordis'
-import s from '@anotherharness/schemastery'
+import { Context, Service } from '@squidharness/cordis'
+import s from '@squidharness/schemastery'
 import { z } from 'zod'
-import { FEEDBACK_CATEGORIES } from '@anotherharness/ah-command-feedback'
-import { SessionSeq } from '@anotherharness/ah-session/types'
-import { deriveEventMessage, isAppendSurfaceEvent } from '@anotherharness/ah-session/surface'
-import type { SessionEvent, SessionId } from '@anotherharness/ah-session/types'
-import type {} from '@anotherharness/ah-session'
-import type { SessionInspection } from '@anotherharness/ah-session-persistence'
-import { TypertRemoteService, Remote } from '@anotherharness/ah-typert-protocol'
+import { FEEDBACK_CATEGORIES } from '@squidharness/squid-command-feedback'
+import { SessionSeq } from '@squidharness/squid-session/types'
+import { deriveEventMessage, isAppendSurfaceEvent } from '@squidharness/squid-session/surface'
+import type { SessionEvent, SessionId } from '@squidharness/squid-session/types'
+import type {} from '@squidharness/squid-session'
+import type { SessionInspection } from '@squidharness/squid-session-persistence'
+import { TypertRemoteService, Remote } from '@squidharness/squid-typert-protocol'
 import type {
   MessageFeedbackDeleteRequest,
   MessageFeedbackDeleteResult,
@@ -42,7 +42,7 @@ export interface Config {
   readonly maxNoteBytes: number
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     messageFeedback: MessageFeedbackService
   }

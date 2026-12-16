@@ -2,7 +2,7 @@
  * Tests for the shared escalation vocabulary and choreography: the strictly-
  * wider ladder, the argument-pairing validation, the model-facing markers, and
  * {@link approveEscalation}'s ordered fail-closed sequence. Both enforcing tool
- * families (`ah-tool-bash`, `ah-tool-fs`) delegate here, so the ordering and
+ * families (`squid-tool-bash`, `squid-tool-fs`) delegate here, so the ordering and
  * verbatim texts are pinned once, next to the vocabulary that owns them.
  */
 
@@ -15,8 +15,8 @@ import {
   sandboxDenialMarker,
   sandboxPermissionsDescription,
   validateEscalationArgs,
-} from '@anotherharness/ah-sandbox'
-import type { EscalationApprover, EscalationOutcome } from '@anotherharness/ah-sandbox'
+} from '@squidharness/squid-sandbox'
+import type { EscalationApprover, EscalationOutcome } from '@squidharness/squid-sandbox'
 
 describe('the strictly-wider ladder', () => {
   it('read-only escalates to either wider mode; workspace-write only to full access', () => {

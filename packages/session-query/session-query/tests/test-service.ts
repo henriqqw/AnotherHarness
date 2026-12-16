@@ -1,4 +1,4 @@
-import SessionQueryEngine from '@anotherharness/ah-session-query'
+import SessionQueryEngine from '@squidharness/squid-session-query'
 import type {
   SessionEventSearchPage,
   SessionEventSearchRequest,
@@ -6,7 +6,7 @@ import type {
   SessionSearchHit,
   SessionSearchPage,
   SessionSearchRequest,
-} from '@anotherharness/ah-session-query'
+} from '@squidharness/squid-session-query'
 
 /** Test-only concrete query service for backend-independent behavior. */
 export class TestSessionQueryEngine extends SessionQueryEngine {

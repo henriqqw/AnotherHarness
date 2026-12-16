@@ -1,7 +1,7 @@
 /** The abstract service preserves the provider's discovery contract. */
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import type { Agent } from '@anotherharness/ah-agent'
+import type { Agent } from '@squidharness/squid-agent'
 import { FileReferenceService } from '../src/index.ts'
 import type { FileReferenceCandidate } from '../src/types.ts'
 

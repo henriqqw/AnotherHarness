@@ -1,19 +1,19 @@
 import { describe, expect, it, vi } from 'vitest'
 import type {
   SessionEventLike, SessionEventLikeEntry, SessionLiveEventEntry,
-} from '@anotherharness/ah-api-session-controller/client'
-import { LlmAttemptId, ToolCallId } from '@anotherharness/ah-llm/brand'
-import type { StreamChunk } from '@anotherharness/ah-llm'
-import { SessionSeq } from '@anotherharness/ah-session/types'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
+} from '@squidharness/squid-api-session-controller/client'
+import { LlmAttemptId, ToolCallId } from '@squidharness/squid-llm/brand'
+import type { StreamChunk } from '@squidharness/squid-llm'
+import { SessionSeq } from '@squidharness/squid-session/types'
+import type { SessionEvent } from '@squidharness/squid-session/types'
 import {
   ConversationLocationIndex,
   ConversationNodeAssembler as RuntimeConversationNodeAssembler,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 import type {
   ConversationMatch, ConversationNodeContext,
   ConversationNodeDefinition, ConversationViewDefinition, ConversationViewNode,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 
 interface ScopeProbeStepData {
   readonly value: number
@@ -23,7 +23,7 @@ interface ScopeProbeTurnData {
   readonly valueSeenFromStep: number
 }
 
-declare module '@anotherharness/ah-client-ui-conversation/client' {
+declare module '@squidharness/squid-client-ui-conversation/client' {
   interface ConversationStepDataMap {
     'scope-probe': ScopeProbeStepData
   }

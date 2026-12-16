@@ -1,5 +1,5 @@
 /** Session-owned memory of pending plans already opened automatically. */
-import { defineStore, type EngineStoreHandle } from '@anotherharness/ah-client-store'
+import { defineStore, type EngineStoreHandle } from '@squidharness/squid-client-store'
 
 interface PlanReviewState {
   opened: Partial<Record<string, true>>

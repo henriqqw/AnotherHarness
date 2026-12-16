@@ -1,20 +1,20 @@
 import { describe, expect, expectTypeOf, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { AttachmentId } from '@anotherharness/ah-attachment'
-import BasicCompactionEngine from '@anotherharness/ah-compaction-basic'
-import type { BasicCompactionConfig } from '@anotherharness/ah-compaction-basic'
-import { selectCompactableRange } from '@anotherharness/ah-compaction-basic/src/region.ts'
-import { frameSummary } from '@anotherharness/ah-compaction-basic/src/summarizer.ts'
-import type { SummarizationInput, SummaryResult } from '@anotherharness/ah-compaction-basic/src/summarizer.ts'
-import { CompactionId, toolPairingBalancedAfter, toolPairingBalancedBefore } from '@anotherharness/ah-compaction'
+import { Context } from '@squidharness/cordis'
+import { AttachmentId } from '@squidharness/squid-attachment'
+import BasicCompactionEngine from '@squidharness/squid-compaction-basic'
+import type { BasicCompactionConfig } from '@squidharness/squid-compaction-basic'
+import { selectCompactableRange } from '@squidharness/squid-compaction-basic/src/region.ts'
+import { frameSummary } from '@squidharness/squid-compaction-basic/src/summarizer.ts'
+import type { SummarizationInput, SummaryResult } from '@squidharness/squid-compaction-basic/src/summarizer.ts'
+import { CompactionId, toolPairingBalancedAfter, toolPairingBalancedBefore } from '@squidharness/squid-compaction'
 import {
   resolveCompactSpec,
   resolveConfig,
   resolveTargetPolicy,
-} from '@anotherharness/ah-compaction-basic/src/config.ts'
-import type { CompactionResult } from '@anotherharness/ah-compaction'
-import LlmRuntime, { createUserMessage, ToolCallId, CONTEXT_WINDOW_EXCEEDED_CODE, createSystemMessage, createToolResultMessage, LlmAdapter , createMessage } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
+} from '@squidharness/squid-compaction-basic/src/config.ts'
+import type { CompactionResult } from '@squidharness/squid-compaction'
+import LlmRuntime, { createUserMessage, ToolCallId, CONTEXT_WINDOW_EXCEEDED_CODE, createSystemMessage, createToolResultMessage, LlmAdapter , createMessage } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
 import type {
   ContentBlock,
   GenerateOptions,
@@ -23,14 +23,14 @@ import type {
   Message,
   StreamChunk,
   TokenUsage,
-} from '@anotherharness/ah-llm'
-import SessionStore, { Session, SessionId, SessionSeq } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import TokenMeter from '@anotherharness/ah-token-meter'
-import { agentEvents, type Agent, type RequestErrorAction } from '@anotherharness/ah-agent'
-import ToolResultPruner from '@anotherharness/ah-compaction-tool-result-pruner'
+} from '@squidharness/squid-llm'
+import SessionStore, { Session, SessionId, SessionSeq } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import TokenMeter from '@squidharness/squid-token-meter'
+import { agentEvents, type Agent, type RequestErrorAction } from '@squidharness/squid-agent'
+import ToolResultPruner from '@squidharness/squid-compaction-tool-result-pruner'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

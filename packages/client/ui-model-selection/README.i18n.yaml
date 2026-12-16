@@ -5,42 +5,42 @@
 /:
   en: f39813648aeef5a0
   zh: eea25094e8bfc031
-/anotherharness-ah-client-ui-model-selection:
-  en: 48cc9b184092a122
-  zh: fb88b8ab984ba2a3
-/anotherharness-ah-client-ui-model-selection/summary:
+/squidharness-squid-client-ui-model-selection:
+  en: 34cf3c94e5ea8094
+  zh: 870205b4ff008b8d
+/squidharness-squid-client-ui-model-selection/summary:
   en: 2fb361ef704528fb
   zh: 2537d2afb4d2cb45
-/anotherharness-ah-client-ui-model-selection/table-of-contents:
+/squidharness-squid-client-ui-model-selection/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-client-ui-model-selection/use-this-package:
+/squidharness-squid-client-ui-model-selection/use-this-package:
   en: e956aaa9856c1961
   zh: 3fe109ce3a7afbd2
-/anotherharness-ah-client-ui-model-selection/use-this-package/model-and-effort:
+/squidharness-squid-client-ui-model-selection/use-this-package/model-and-effort:
   en: a5b42ccc891833e9
   zh: c1bb53818fd1275c
-/anotherharness-ah-client-ui-model-selection/use-this-package/unroutable-sessions:
+/squidharness-squid-client-ui-model-selection/use-this-package/unroutable-sessions:
   en: 7f20428c747ff052
   zh: 975e6de728e02fa0
-/anotherharness-ah-client-ui-model-selection/use-this-package/selection-failures:
-  en: 978b97b4e4019381
-  zh: bade8bf4b40c6229
-/anotherharness-ah-client-ui-model-selection/understand-the-implementation:
+/squidharness-squid-client-ui-model-selection/use-this-package/selection-failures:
+  en: d726f4b1310ce675
+  zh: 9cfef6939b147851
+/squidharness-squid-client-ui-model-selection/understand-the-implementation:
   en: 13664200afe5adb4
   zh: 1f449e09ea07c38a
-/anotherharness-ah-client-ui-model-selection/further-exploration:
-  en: b600ca55ec3100b5
-  zh: 2274ab7c57a02ce8
-/anotherharness-ah-client-ui-model-selection/model-experience:
+/squidharness-squid-client-ui-model-selection/further-exploration:
+  en: 33382da5a7809e3b
+  zh: d7022b780c161dc2
+/squidharness-squid-client-ui-model-selection/model-experience:
   en: 782f79ed910f426a
   zh: 54a2e3e32a747544
-/anotherharness-ah-client-ui-model-selection/model-experience/kv-cache-effect:
+/squidharness-squid-client-ui-model-selection/model-experience/kv-cache-effect:
   en: 68e54c00412a40d1
   zh: 0ac96f57fd194d96
-/anotherharness-ah-client-ui-model-selection/known-limitations-and-deferred-work:
+/squidharness-squid-client-ui-model-selection/known-limitations-and-deferred-work:
   en: 75b37954ceacd92a
   zh: a49d0361486e35c4
-/anotherharness-ah-client-ui-model-selection/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-client-ui-model-selection/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

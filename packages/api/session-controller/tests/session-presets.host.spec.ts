@@ -3,13 +3,13 @@
 import { mkdtempSync, realpathSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent, AgentFactory } from '@anotherharness/ah-agent'
-import { agentPresetProjectionDefinition } from '@anotherharness/ah-agent-preset-registry'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import type { Session } from '@anotherharness/ah-session'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent, AgentFactory } from '@squidharness/squid-agent'
+import { agentPresetProjectionDefinition } from '@squidharness/squid-agent-preset-registry'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import type { Session } from '@squidharness/squid-session'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createSessionTestRemote } from './test-remote.ts'
 
@@ -48,7 +48,7 @@ function roster(ids: readonly string[]): unknown {
 }
 
 async function harness(presets?: readonly string[]) {
-  const cwd = realpathSync(mkdtempSync(join(tmpdir(), 'ah-session-preset-')))
+  const cwd = realpathSync(mkdtempSync(join(tmpdir(), 'squid-session-preset-')))
   tempDirs.push(cwd)
   const ctx = new Context()
   contexts.push(ctx)

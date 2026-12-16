@@ -1,11 +1,11 @@
 /**
  * Read or change the calling Session's working directory.
- * @module @anotherharness/ah-tool-working-directory
+ * @module @squidharness/squid-tool-working-directory
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { defineTool } from '@anotherharness/ah-tools'
-import type {} from '@anotherharness/ah-working-directory'
+import type { Context } from '@squidharness/cordis'
+import { defineTool } from '@squidharness/squid-tools'
+import type {} from '@squidharness/squid-working-directory'
 
 /** Cordis plugin name. */
 export const name = 'tool-working-directory'

@@ -1,10 +1,10 @@
 /** Live plugin Config discovery projected from the running Loader tree. */
 
-import type { Context } from '@anotherharness/cordis'
-import type { Entry } from '@anotherharness/cordis-plugin-loader'
+import type { Context } from '@squidharness/cordis'
+import type { Entry } from '@squidharness/cordis-plugin-loader'
 // Declares `Context.pluginPackages`, the profile package lookup that resolves an entry's package directory.
-import { createConfigProjector, isNativeConfigSchema, LOADER_EXPRESSION_SCHEMA, type NativeConfigSchema } from '@anotherharness/ah-app-boot'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+import { createConfigProjector, isNativeConfigSchema, LOADER_EXPRESSION_SCHEMA, type NativeConfigSchema } from '@squidharness/squid-app-boot'
+import type { JsonValue } from '@squidharness/squid-util-values'
 
 /**
  * `schema`: the running plugin declares a native Schemastery Config. `absent`: it runs without one.

@@ -7,8 +7,8 @@ import { execa } from 'execa'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 /**
- * Keyless built-artifact smoke: plain Node imports `@anotherharness/ah-lsp` and
- * `@anotherharness/ah-lsp-stdio` by name through their exports maps, spawns the fixture server, runs
+ * Keyless built-artifact smoke: plain Node imports `@squidharness/squid-lsp` and
+ * `@squidharness/squid-lsp-stdio` by name through their exports maps, spawns the fixture server, runs
  * one query (exercising real `Content-Length` framing over `lib/index.js`), and disposes (exercising
  * subprocess cleanup). Unit tests use `src/`; this pins the downstream `lib/` path. Skips when `lib/`
  * is absent; CI runs it after the build.
@@ -40,11 +40,11 @@ describe.skipIf(!built)('built lib real load path (plain node)', () => {
   it('runs a query through lib/index.js and disposes cleanly, framing over the base protocol', async () => {
     const location = JSON.stringify({ uri: pathToFileURL(join(ws, 'a.ts')).href, range: { start: { line: 0, character: 0 }, end: { line: 0, character: 3 } } })
     const script = `
-      const { Context } = await import('@anotherharness/cordis')
-      const { default: Lsp } = await import('@anotherharness/ah-lsp')
-      const LspLocal = await import('@anotherharness/ah-lsp-stdio')
-      const { default: LocalFileSystem } = await import('@anotherharness/ah-fs-local')
-      const { default: LocalSubprocessRuntime } = await import('@anotherharness/ah-subprocess-local')
+      const { Context } = await import('@squidharness/cordis')
+      const { default: Lsp } = await import('@squidharness/squid-lsp')
+      const LspLocal = await import('@squidharness/squid-lsp-stdio')
+      const { default: LocalFileSystem } = await import('@squidharness/squid-fs-local')
+      const { default: LocalSubprocessRuntime } = await import('@squidharness/squid-subprocess-local')
       const ctx = new Context()
       await ctx.plugin(Lsp)
       await ctx.plugin(LocalSubprocessRuntime)

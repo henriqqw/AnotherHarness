@@ -17,7 +17,7 @@ export async function runSshHelperRuntime(): Promise<void> {
   // The operating system executes Landlock outside the SEA virtual filesystem.
   const nativeManifest = join(dirname(process.execPath), 'native', 'system', 'package.json')
   statSync(nativeManifest)
-  const platformPackage = `@anotherharness/node-addon-system-${process.platform}-${process.arch}/package.json`
+  const platformPackage = `@squidharness/node-addon-system-${process.platform}-${process.arch}/package.json`
   registerHooks({
     resolve(specifier, context, nextResolve) {
       if (specifier === platformPackage) return { url: pathToFileURL(nativeManifest).href, shortCircuit: true }
@@ -25,15 +25,15 @@ export async function runSshHelperRuntime(): Promise<void> {
     },
   })
 
-  const selection = process.env.AH_SUBPROCESS_RUNNER
-  Reflect.deleteProperty(process.env, 'AH_SUBPROCESS_RUNNER')
-  if (process.env.AH_PTC_RUNTIME_NODE === '1') {
-    Reflect.deleteProperty(process.env, 'AH_PTC_RUNTIME_NODE')
-    await import('@anotherharness/ah-ptc-runtime-node/process')
+  const selection = process.env.SQUID_SUBPROCESS_RUNNER
+  Reflect.deleteProperty(process.env, 'SQUID_SUBPROCESS_RUNNER')
+  if (process.env.SQUID_PTC_RUNTIME_NODE === '1') {
+    Reflect.deleteProperty(process.env, 'SQUID_PTC_RUNTIME_NODE')
+    await import('@squidharness/squid-ptc-runtime-node/process')
   } else if (selection !== undefined) {
-    const { runSelectedSubprocessRunner } = await import('@anotherharness/ah-subprocess-local/runner')
+    const { runSelectedSubprocessRunner } = await import('@squidharness/squid-subprocess-local/runner')
     await runSelectedSubprocessRunner(selection)
   } else {
-    await import('@anotherharness/ah-ssh/helper')
+    await import('@squidharness/squid-ssh/helper')
   }
 }

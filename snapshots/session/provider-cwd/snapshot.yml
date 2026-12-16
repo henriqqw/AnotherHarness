@@ -9,4 +9,4 @@ header:
 platform: posix
 permission: read-only
 environment:
-  AH_SNAPSHOT_PROVIDER_CWD: /recorded-provider/workspace
+  SQUID_SNAPSHOT_PROVIDER_CWD: /recorded-provider/workspace

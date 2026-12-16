@@ -1,17 +1,17 @@
 // Shared scaffold for the keyless browser e2e lane (Agent Note:
 // .agents/notes/implemented/testing/2026-07-24-web-gui-browser-e2e-lane.md).
-// Boots the REAL web composition — the ah-base and ah-web-app bundle
+// Boots the REAL web composition — the squid-base and squid-web-app bundle
 // patches over the empty profile root through the vendored Loader (the same
 // layer stack the profile boot composes), patched the
 // snapshot way — so a real chromium exercises the real HTTP uplink/WebSocket
-// downlink, api-gateway, agent loop, tools, and persistence. Modes ride $AH_SNAPSHOT:
+// downlink, api-gateway, agent loop, tools, and persistence. Modes ride $SQUID_SNAPSHOT:
 // replay (default, keyless: normally disables the direct DeepSeek rows and
-// inserts ah-llm-replay in providers mode), record (real adapter + key,
+// inserts squid-llm-replay in providers mode), record (real adapter + key,
 // harvests fixtures from live session memory), refresh (keyless replay that
 // rewrites goldens). A first-run option keeps the real adapter mounted while
 // masking its credential, without making a model call.
 //
-// Composition divergences from `ah web`, all deliberate, all via include
+// Composition divergences from `squid web`, all deliberate, all via include
 // patches after the shipped bundle layers, over the SAME tree (never a
 // second yml): temp persistenceRoot; host-level skill roots confined to the
 // temp workspace while project skill discovery remains real; agent-instructions
@@ -30,10 +30,10 @@ import { basename, dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import type { Page } from 'playwright'
 import { expect } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { AH_LAUNCH_ENVIRONMENT_KEY, type LaunchEnvironmentSnapshot } from '@anotherharness/ah-launch-environment'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import { entryListSchema, type PatchOptions } from '@anotherharness/cordis-plugin-include'
+import { Context } from '@squidharness/cordis'
+import { SQUID_LAUNCH_ENVIRONMENT_KEY, type LaunchEnvironmentSnapshot } from '@squidharness/squid-launch-environment'
+import Loader from '@squidharness/cordis-plugin-loader'
+import { entryListSchema, type PatchOptions } from '@squidharness/cordis-plugin-include'
 import yaml from 'js-yaml'
 import {
   captureExpectedWorkspaceSnapshot,
@@ -56,37 +56,37 @@ import {
   stabilizeRefreshLog,
   writesCurrentSessionFixtures,
   type NormalizeContext,
-} from '@anotherharness/ah-session-snapshot'
-import type { Profile, ProfileContext } from '@anotherharness/ah-app-boot'
-import { ahHomePath } from '@anotherharness/ah-home-paths'
-import { LlmAdapter } from '@anotherharness/ah-llm'
+} from '@squidharness/squid-session-snapshot'
+import type { Profile, ProfileContext } from '@squidharness/squid-app-boot'
+import { squidHomePath } from '@squidharness/squid-home-paths'
+import { LlmAdapter } from '@squidharness/squid-llm'
 import type {
   LlmModelInfo, LlmProviderInfo, LlmResolvedModelInfo, RetryPolicyConfig, StreamChunk,
-} from '@anotherharness/ah-llm'
-import type { ReplayHandle, ReplayProviderConfig } from '@anotherharness/ah-llm-replay'
+} from '@squidharness/squid-llm'
+import type { ReplayHandle, ReplayProviderConfig } from '@squidharness/squid-llm-replay'
 import {
   installLlmReplay,
   parseSessionLog,
   prepareSessionSnapshotFixtureForComparison,
-} from '@anotherharness/ah-llm-replay'
-import type { SessionFormatEvent } from '@anotherharness/ah-session-format'
-import { sessionFormatCatalog } from '@anotherharness/ah-session-format-catalog'
+} from '@squidharness/squid-llm-replay'
+import type { SessionFormatEvent } from '@squidharness/squid-session-format'
+import { sessionFormatCatalog } from '@squidharness/squid-session-format-catalog'
 import {
   SESSION_FORMAT_VERSION,
   SessionId,
   type Session,
   type SessionEvent,
   type SessionHeader,
-} from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
+} from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
 // Empty type imports carry the webServer/agents/sessionPersistence Context merges.
-import type {} from '@anotherharness/ah-host-webserver'
-import type {} from '@anotherharness/ah-agent'
-import { provideCmdline } from '@anotherharness/ah-cmdline'
+import type {} from '@squidharness/squid-host-webserver'
+import type {} from '@squidharness/squid-agent'
+import { provideCmdline } from '@squidharness/squid-cmdline'
 import { startPrefixProxy, type PrefixProxy } from './prefix-proxy.ts'
 import { REPO_ROOT, requireBuilt, requireDist } from './support.ts'
 
-type AppBoot = typeof import('@anotherharness/ah-app-boot')
+type AppBoot = typeof import('@squidharness/squid-app-boot')
 let builtAppBoot: AppBoot | undefined
 
 /**
@@ -97,7 +97,7 @@ let builtAppBoot: AppBoot | undefined
  * helpers this module also exports load without one.
  */
 function appBoot(): AppBoot {
-  builtAppBoot ??= requireBuilt('@anotherharness/ah-app-boot') as AppBoot
+  builtAppBoot ??= requireBuilt('@squidharness/squid-app-boot') as AppBoot
   return builtAppBoot
 }
 
@@ -108,21 +108,21 @@ function appBoot(): AppBoot {
 // import {
 //   WELCOME_NOTICE_ACK_FIELD, WELCOME_NOTICE_SETTINGS_NAMESPACE,
 //   WELCOME_NOTICE_VERSION, WELCOME_NOTICE_COPY,
-// } from '@anotherharness/ah-client-ui-settings-models'
+// } from '@squidharness/squid-client-ui-settings-models'
 export const WELCOME_NOTICE_SETTINGS_NAMESPACE = 'ui-settings-general'
 /** The installed bundle carrying the scaffold's deployment defaults; the plugin manager lists it beside fixture bundles. */
-export const SCAFFOLD_DEFAULTS_BUNDLE = 'ah-web-scaffold-defaults'
+export const SCAFFOLD_DEFAULTS_BUNDLE = 'squid-web-scaffold-defaults'
 export const WELCOME_NOTICE_ACK_FIELD = 'welcomeNoticeVersion'
 export const WELCOME_NOTICE_VERSION = '2026-09-28.1'
 export const WELCOME_NOTICE_COPY = {
   zh: {
     title: '预览版说明',
-    body: 'AnotherHarness 目前的 0.2 版本仍处于预览阶段，还有许多地方需要持续改进和打磨，希望听取广大开发者和用户的反馈建议。现在，新的桌面端面向广泛用户，开发者相关的进阶功能可在配置中开启使用。预计 AnotherHarness 的产品功能以及插件 API 都会继续快速迭代、持续演化，并逐渐趋于稳定。\n\n我们期待与全球用户和开发者一起，在开源、可复用、可组合的基础设施之上，共同探索智能上限。欢迎大家用 AnotherHarness 将想法变成现实，与社区一起丰富插件生态。',
+    body: 'SQUID 目前的 0.2 版本仍处于预览阶段，还有许多地方需要持续改进和打磨，希望听取广大开发者和用户的反馈建议。现在，新的桌面端面向广泛用户，开发者相关的进阶功能可在配置中开启使用。预计 SQUID 的产品功能以及插件 API 都会继续快速迭代、持续演化，并逐渐趋于稳定。\n\n我们期待与全球用户和开发者一起，在开源、可复用、可组合的基础设施之上，共同探索智能上限。欢迎大家用 SQUID 将想法变成现实，与社区一起丰富插件生态。',
     continueLabel: '继续',
   },
 } as const
 
-/** Snapshot mode for the lane, from $AH_SNAPSHOT (same vocabulary as the other snapshot suites). */
+/** Snapshot mode for the lane, from $SQUID_SNAPSHOT (same vocabulary as the other snapshot suites). */
 export type WebSnapshotMode = 'replay' | 'record' | 'refresh'
 
 /**
@@ -130,10 +130,10 @@ export type WebSnapshotMode = 'replay' | 'record' | 'refresh'
  * @returns the active mode; unset/empty selects replay.
  */
 export function webSnapshotMode(): WebSnapshotMode {
-  const value = process.env.AH_SNAPSHOT
+  const value = process.env.SQUID_SNAPSHOT
   if (value === undefined || value === '' || value === 'replay') return 'replay'
   if (value === 'record' || value === 'refresh') return value
-  throw new Error(`AH_SNAPSHOT must be replay, record, or refresh; got ${JSON.stringify(value)}`)
+  throw new Error(`SQUID_SNAPSHOT must be replay, record, or refresh; got ${JSON.stringify(value)}`)
 }
 
 /**
@@ -195,10 +195,10 @@ export function recordedSessionFixturePath(path: string, version: number): strin
   return join(dirname(path), sessionFixtureName(fixture.index, version))
 }
 
-/** The shipped composition under test: the ah-base and ah-web-app bundle patches over the empty profile root. */
+/** The shipped composition under test: the squid-base and squid-web-app bundle patches over the empty profile root. */
 const BASE_PATCH_PATH = join(REPO_ROOT, 'packages/bundle/base/cordis.patch.yml')
 const WEB_BUNDLE_DIR = join(REPO_ROOT, 'packages/bundle/web-app')
-const WEB_BUNDLE_PATCH = (JSON.parse(readFileSync(join(WEB_BUNDLE_DIR, 'package.json'), 'utf8')) as { ah: { bundle: { patch: string[] } } }).ah.bundle
+const WEB_BUNDLE_PATCH = (JSON.parse(readFileSync(join(WEB_BUNDLE_DIR, 'package.json'), 'utf8')) as { squid: { bundle: { patch: string[] } } }).squid.bundle
 /** The installation anchor whose dependency surface the runtime resolution mirrors. */
 const INSTALL_ANCHOR = join(REPO_ROOT, 'apps/cli/package.json')
 
@@ -288,7 +288,7 @@ export interface WebScaffold {
   workspaceCwd: string
   /** Temp persistence root (seeded sessions land here through the real API). */
   persistenceRoot: string
-  /** Isolated harness home the settings/credentials rows write ($AH_HOME double). */
+  /** Isolated harness home the settings/credentials rows write ($SQUID_HOME double). */
   harnessHome: string
   /** Send a browser-equivalent Host request with this scaffold's authenticated cookie. */
   hostFetch(path: string, init?: RequestInit): Promise<Response>
@@ -326,7 +326,7 @@ export interface LaunchOptions {
    * over the profile directory, whose manifest lists the shipped web bundles
    * and each package directory here as an installed dependency (`file:` in the
    * manifest, a symlink under the profile's `node_modules`); `enabled` also
-   * lists a bundle in `ah.profile.bundles`. The plugin manager mounts on such
+   * lists a bundle in `squid.profile.bundles`. The plugin manager mounts on such
    * a profile, and the root Include is mounted from the profile's own layers.
    * The base bundle's `hmr` row turns on with the profile context, so
    * configuration changes apply live; `hmr: false` disables that row through
@@ -341,7 +341,7 @@ export interface LaunchOptions {
     bundles?: readonly string[]
   }
   /**
-   * Replay fixture (session.jsonl) served by the inserted ah-llm-replay row
+   * Replay fixture (session.jsonl) served by the inserted squid-llm-replay row
    * in replay/refresh modes; ignored in record mode (the real adapter
    * answers). Omit for scenarios issuing no model calls — a stray stream then
    * fails loud with NO_ADAPTER (both direct adapters are disabled and no replay row
@@ -413,7 +413,7 @@ export interface LaunchOptions {
   /** Preset selection default and additional declarative definitions for this scenario. */
   agentPresets?: {
     default: string
-    definitions?: import('@anotherharness/ah-agent-preset-registry').PresetDefinition[]
+    definitions?: import('@squidharness/squid-agent-preset-registry').PresetDefinition[]
   }
   /**
    * Patch the telemetry exporter URL while preserving the shipped enabled
@@ -437,7 +437,7 @@ export interface LaunchOptions {
    * composition grants no trust. The listen socket is unaffected.
    */
   publicMount?: {
-    /** Canonical mount prefix (default `tools/ah/`, normalized to lead and end in `/`). */
+    /** Canonical mount prefix (default `tools/squid/`, normalized to lead and end in `/`). */
     prefix?: string
   }
   /** Reuse an existing harness home so a second Host can verify user settings across origins. */
@@ -478,7 +478,7 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
   const publicHost = publicMount === undefined ? undefined : 'public.localhost'
   const publicPrefix = publicMount === undefined
     ? undefined
-    : `/${(publicMount.prefix ?? 'tools/ah/').replace(/^\/+|\/+$/gu, '')}/`
+    : `/${(publicMount.prefix ?? 'tools/squid/').replace(/^\/+|\/+$/gu, '')}/`
   const browserHost = options.remoteAuthority ?? '127.0.0.1'
   if (mode === 'record') {
     // Both owning vitest configs (web unconditionally, snapshot in record
@@ -502,25 +502,25 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
       process.env.DEEPSEEK_API_KEY = originalDeepSeekCredential
     }
   }
-  const workspaceCwd = await realpath(await mkdtemp(join(tmpdir(), 'ah-web-e2e-ws-')))
-  // Isolated harness home: the settings/credentials rows resolve $AH_HOME
+  const workspaceCwd = await realpath(await mkdtemp(join(tmpdir(), 'squid-web-e2e-ws-')))
+  // Isolated harness home: the settings/credentials rows resolve $SQUID_HOME
   // paths at load, and an in-process boot must NEVER touch the developer's
-  // real ~/.ah document or credential file.
-  const harnessHome = options.harnessHome ?? join(workspaceCwd, '.ah-home')
+  // real ~/.squid document or credential file.
+  const harnessHome = options.harnessHome ?? join(workspaceCwd, '.squid-home')
   // Skill discovery is model-visible input, and its roots now resolve inside a
   // PRESET — a subtree this lane's include patches cannot reach, because the
   // roster mounts it directly per session rather than as a row of the booted
   // tree. The row's documented fallback is the environment, so pin that: the
   // whole scaffold lifetime, not just the boot, since presets mount when a
-  // session is created. Without this a developer's real ~/.ah/skills silently
-  // enters replay requests and goldens while CI sees none. `AH_HOME` follows
+  // session is created. Without this a developer's real ~/.squid/skills silently
+  // enters replay requests and goldens while CI sees none. `SQUID_HOME` follows
   // the resolved harness home so a scaffold sharing another's home — the
   // cross-port persistence scenario — pins the same roots the settings and
   // credentials rows were configured with.
   const skillRootEnvironment = {
-    AH_HOME: harnessHome,
-    AH_AGENTS_HOME: join(workspaceCwd, '.agents-home'),
-    AH_BUNDLED_SKILL_DIR: join(workspaceCwd, '.bundled-skills'),
+    SQUID_HOME: harnessHome,
+    SQUID_AGENTS_HOME: join(workspaceCwd, '.agents-home'),
+    SQUID_BUNDLED_SKILL_DIR: join(workspaceCwd, '.bundled-skills'),
   }
   const originalSkillRootEnvironment = Object.fromEntries(
     Object.keys(skillRootEnvironment).map(key => [key, process.env[key]]),
@@ -537,7 +537,7 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
   Object.assign(process.env, skillRootEnvironment)
   let persistenceRoot: string
   try {
-    persistenceRoot = await mkdtemp(join(tmpdir(), 'ah-web-e2e-sessions-'))
+    persistenceRoot = await mkdtemp(join(tmpdir(), 'squid-web-e2e-sessions-'))
   } catch (error) {
     const failures: unknown[] = [error]
     await rm(workspaceCwd, { recursive: true, force: true }).catch((cleanupError: unknown) => failures.push(cleanupError))
@@ -548,7 +548,7 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
   if (maskDeepSeekCredential) Reflect.deleteProperty(process.env, 'DEEPSEEK_API_KEY')
 
   // The include patch set — the same layer stack the profile boot composes
-  // (bundle patches in ah.profile.bundles order), applied over the SAME empty root (a
+  // (bundle patches in squid.profile.bundles order), applied over the SAME empty root (a
   // patch id that stops matching a row fails the boot sweep loudly instead of
   // drifting).
   const basePatches = loadOverlayPatches('web e2e scaffold', BASE_PATCH_PATH)
@@ -578,20 +578,20 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
     // the seeded-session scenarios navigate by content search, and these e2e
     // runs are the assembled coverage for the opt-in search path.
     { id: 'session-query-sqlite', config: { path: ':memory:', openAt: 'first-search' } },
-    // storage-json's yml root is anchored to the real $AH_HOME; pin the row
+    // storage-json's yml root is anchored to the real $SQUID_HOME; pin the row
     // to an absolute temp root (removed with the workspace at close) so tests
     // never write the user's harness home.
-    { id: 'storage-json', config: { root: join(workspaceCwd, '.ah-storages') } },
+    { id: 'storage-json', config: { root: join(workspaceCwd, '.squid-storages') } },
     // First-use initialization must create directories only inside this scaffold's temporary world.
     { id: 'workspace-controller', config: { documentsDirectory: join(workspaceCwd, 'Documents') } },
     // Skill discovery is model-visible input. Pin every host-level root inside
-    // the owned temp world so ~/.ah, ~/.agents, and a bundled-root env setting
+    // the owned temp world so ~/.squid, ~/.agents, and a bundled-root env setting
     // cannot change replay requests or conversation goldens. Project roots stay
     // enabled against the same empty temp workspace, preserving the real seam.
     {
       id: 'skill-filesystem',
       config: {
-        ahHome: join(workspaceCwd, '.ah-home'),
+        squidHome: join(workspaceCwd, '.squid-home'),
         agentsHome: join(workspaceCwd, '.agents-home'),
         bundledSkillDir: join(workspaceCwd, '.bundled-skills'),
         watch: false,
@@ -604,9 +604,9 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
     { id: 'session-title-llm', disabled: true },
     // The shipped composition has no telemetry (spec 0002). A scenario with a
     // loopback collector opts in by inserting the optional OTel rows.
-    ...options.telemetryUrl === undefined ? [] : [{ insert: [{ id: 'otel', name: '@anotherharness/ah-otel' }, {
+    ...options.telemetryUrl === undefined ? [] : [{ insert: [{ id: 'otel', name: '@squidharness/squid-otel' }, {
       id: 'session-telemetry-otel',
-      name: '@anotherharness/ah-session-telemetry-otel',
+      name: '@squidharness/squid-session-telemetry-otel',
       config: {
         mode: options.telemetryMode ?? 'FEEDBACK_ONLY',
         exporter: { url: options.telemetryUrl },
@@ -626,7 +626,7 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
       },
     },
     // The bundle's web-runtime row resolves the same built dist under test
-    // (apps/web IS @anotherharness/ah-web-frontend); native browser opening and the
+    // (apps/web IS @squidharness/squid-web-frontend); native browser opening and the
     // URL line are disabled because this scaffold owns its Playwright browser.
     // Preserve the composed surface-context choice because a patch replaces
     // the row's complete config.
@@ -642,7 +642,7 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
           ],
         },
       }],
-    { id: 'credentials', config: { ahHome: harnessHome } },
+    { id: 'credentials', config: { squidHome: harnessHome } },
     // The shipped directory-picker row is the -auto chooser, which resolves
     // the interaction from the RUNNING host (display, SSH launch, bind). The
     // lane's goldens are interaction-specific (workspace-management drives
@@ -653,8 +653,8 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
     { insert: [
       // Sidebar discovery reads this machine's drives and WSL distributions;
       // the scenarios run against the home row only, so goldens stay machine-free.
-      { id: 'directory-picker-browse', name: '@anotherharness/ah-host-directory-picker-browse', config: { discoverPlaces: false } },
-      { id: 'ui-directory-picker-browse', name: '@anotherharness/ah-client-ui-directory-picker-browse' },
+      { id: 'directory-picker-browse', name: '@squidharness/squid-host-directory-picker-browse', config: { discoverPlaces: false } },
+      { id: 'ui-directory-picker-browse', name: '@squidharness/squid-client-ui-directory-picker-browse' },
     ] },
     // Ordinary scenarios exclude host-dependent application discovery. The
     // Open In scenario supplies launch facts that suppress every native probe.
@@ -662,7 +662,7 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
     { id: 'ui-open-in-app', disabled: options.openInAppEnvironment === undefined },
     ...options.agentPresets === undefined ? [] : [
       { id: 'agent-preset-registry', config: { default: options.agentPresets.default } },
-      { insert: (options.agentPresets.definitions ?? []).map(config => ({ id: `preset-${config.id}`, name: '@anotherharness/ah-agent-preset', config })) },
+      { insert: (options.agentPresets.definitions ?? []).map(config => ({ id: `preset-${config.id}`, name: '@squidharness/squid-agent-preset', config })) },
     ],
     ...options.toolsMode === undefined ? [] : [{ id: 'tools', config: { mode: options.toolsMode } }],
     ...options.deepSeekSearch === undefined
@@ -695,7 +695,7 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
   // the temp workspace so tool cwd, session cwd, and fixtures agree.
   const originalCwd = process.cwd()
   const ctx = new Context()
-  if (options.openInAppEnvironment !== undefined) ctx.provide(AH_LAUNCH_ENVIRONMENT_KEY, options.openInAppEnvironment)
+  if (options.openInAppEnvironment !== undefined) ctx.provide(SQUID_LAUNCH_ENVIRONMENT_KEY, options.openInAppEnvironment)
   const observedSessions = new Map<SessionId, Session>()
   const stopObservingSessions = ctx.on('session/created', (session) => {
     observedSessions.set(session.id, session)
@@ -720,7 +720,7 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
         throw new Error(`web scaffold extra install anchor has no package name: ${anchor}`)
       }
       const packageDir = dirname(anchor)
-      // A real profile already has each bundle installed by `ah plugin add`.
+      // A real profile already has each bundle installed by `squid plugin add`.
       // Reproduce that link so a private bundle can import its own plugin.
       const installedLink = join(profileDir, 'node_modules', manifest.name)
       await mkdir(dirname(installedLink), { recursive: true })
@@ -747,9 +747,9 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
     let profileContext: ProfileContext
     {
       // A real profile: the shipped web bundles plus each fixture package,
-      // installed the way `ah plugin add` leaves them.
+      // installed the way `squid plugin add` leaves them.
       const dependencies: Record<string, string> = {}
-      const bundles = ['@anotherharness/ah-base', '@anotherharness/ah-web-app', ...options.profile?.bundles ?? []]
+      const bundles = ['@squidharness/squid-base', '@squidharness/squid-web-app', ...options.profile?.bundles ?? []]
       for (const entry of options.profile?.packages ?? []) {
         const manifest = JSON.parse(await readFile(join(entry.dir, 'package.json'), 'utf8')) as { name: string }
         dependencies[manifest.name] = `file:${entry.dir}`
@@ -761,19 +761,19 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
       // Fixture deployment defaults remain below editable profile values.
       const fixtureDir = join(profileDir, 'node_modules', SCAFFOLD_DEFAULTS_BUNDLE)
       await mkdir(fixtureDir, { recursive: true })
-      await writeFile(join(fixtureDir, 'package.json'), JSON.stringify({ name: SCAFFOLD_DEFAULTS_BUNDLE, version: '1.0.0', ah: { bundle: { patch: 'cordis.patch.yml' } } }))
+      await writeFile(join(fixtureDir, 'package.json'), JSON.stringify({ name: SCAFFOLD_DEFAULTS_BUNDLE, version: '1.0.0', squid: { bundle: { patch: 'cordis.patch.yml' } } }))
       await writeFile(join(fixtureDir, 'cordis.patch.yml'), yaml.dump(formDefaults, { schema: entryListSchema }))
       bundles.push(SCAFFOLD_DEFAULTS_BUNDLE)
       dependencies[SCAFFOLD_DEFAULTS_BUNDLE] = `file:${fixtureDir}`
       initProfile(profileDir, bundles)
-      const manifest = readProfileManifest('ah', profileDir)
+      const manifest = readProfileManifest('squid', profileDir)
       manifest.dependencies = dependencies
       await writeFile(join(profileDir, 'package.json'), JSON.stringify(manifest, null, 2) + '\n')
       profileContext = {
         name: 'scaffold', dir: profileDir, patchPath: profile.patchPath, installAnchor: INSTALL_ANCHOR,
         ...options.profile?.packageManager === undefined ? {} : { packageManager: options.profile.packageManager },
         cwd: workspaceCwd, home: harnessHome,
-        startedBundles: loadProfileDirectory('ah', profileDir, INSTALL_ANCHOR).layers.map(layer => layer.packageName),
+        startedBundles: loadProfileDirectory('squid', profileDir, INSTALL_ANCHOR).layers.map(layer => layer.packageName),
         overlays: processOverlays, telemetryDisabledEnv: undefined,
       }
       // HMR gates file-driven reloads on application readiness, which the
@@ -782,7 +782,7 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
       ctx.provide('profileContext', profileContext)
     }
     // This direct Loader harness supplies the same root-path capability as app-boot.
-    ctx.provide('ahHomePath', ahHomePath)
+    ctx.provide('squidHomePath', squidHomePath)
     // A host with no command line still provides one: the web bundle's startup
     // row releases the rows waiting on it, and with no arguments each starts on
     // the values this scaffold composed above. An exit request can only come
@@ -798,7 +798,7 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
       resolution,
     })
     await ctx.plugin(Loader)
-    await mountRootInclude(ctx, rootConfig, readProfilePatches('ah', profileContext))
+    await mountRootInclude(ctx, rootConfig, readProfilePatches('squid', profileContext))
     await ctx.loader.await()
     await auditStartupEntries(ctx, 'web e2e scaffold')
     if (options.developerTools !== undefined) {
@@ -1677,7 +1677,7 @@ export async function compareOrRefreshGolden(goldenPath: string, actual: string,
     return
   }
   if (!existsSync(goldenPath)) {
-    throw new Error(`missing golden ${goldenPath} — run AH_SNAPSHOT=refresh pnpm run test:web to generate it`)
+    throw new Error(`missing golden ${goldenPath} — run SQUID_SNAPSHOT=refresh pnpm run test:web to generate it`)
   }
   expect(payload).toBe(await readFile(goldenPath, 'utf8'))
 }

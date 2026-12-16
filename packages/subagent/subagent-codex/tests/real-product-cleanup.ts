@@ -1,5 +1,5 @@
 import { rm } from 'node:fs/promises'
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type { ResponsesFixture } from './responses-fixture.ts'
 
 interface RealProductResources {

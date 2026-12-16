@@ -3,15 +3,15 @@ import { createHash, randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { mkdtemp, rm } from 'node:fs/promises'
 import type { Readable, Writable } from 'node:stream'
-import { Context } from '@anotherharness/cordis'
-import { FsError, type FsTarget, type FsWriteIntent, type FsVersion } from '@anotherharness/ah-fs'
-import { SandboxedFileSystem } from '@anotherharness/ah-fs-sandbox'
-import type {} from '@anotherharness/ah-subprocess'
-import { LocalSubprocessRuntime } from '@anotherharness/ah-subprocess-local'
-import { LocalSandboxProvider } from '@anotherharness/ah-sandbox-local'
-import { SandboxPolicyService } from '@anotherharness/ah-sandbox-policy'
-import { SessionProjectionRegistry } from '@anotherharness/ah-session-projection'
-import type { SandboxExecutionPolicy, SandboxPolicy } from '@anotherharness/ah-sandbox'
+import { Context } from '@squidharness/cordis'
+import { FsError, type FsTarget, type FsWriteIntent, type FsVersion } from '@squidharness/squid-fs'
+import { SandboxedFileSystem } from '@squidharness/squid-fs-sandbox'
+import type {} from '@squidharness/squid-subprocess'
+import { LocalSubprocessRuntime } from '@squidharness/squid-subprocess-local'
+import { LocalSandboxProvider } from '@squidharness/squid-sandbox-local'
+import { SandboxPolicyService } from '@squidharness/squid-sandbox-policy'
+import { SessionProjectionRegistry } from '@squidharness/squid-session-projection'
+import type { SandboxExecutionPolicy, SandboxPolicy } from '@squidharness/squid-sandbox'
 import { z } from 'zod'
 import { SshRpcPeer, RemoteOperationError, SSH_MAX_PROCESS_HANDLES, SSH_MAX_TEXT_STREAMS, SSH_PROTOCOL_VERSION } from './protocol.ts'
 import { RemoteProcesses } from './helper-processes.ts'
@@ -57,7 +57,7 @@ export async function runSshHelper(transport: HelperTransport): Promise<void> {
   transport.signal.throwIfAborted()
   const runtime = await services()
   const { ctx } = runtime
-  const root = await mkdtemp('/tmp/ah-ssh-')
+  const root = await mkdtemp('/tmp/squid-ssh-')
   const processes = new RemoteProcesses(ctx, root, SSH_MAX_PROCESS_HANDLES, 30_000)
   const lifetime = new AbortController()
   const iterators = new Map<SshTextStreamId, { iterator: AsyncIterator<string>; controller: AbortController }>()

@@ -1,13 +1,13 @@
 /**
  * Model-facing, workspace-authorized session-history search and read tools.
  *
- * @module @anotherharness/ah-tool-session-query
+ * @module @squidharness/squid-tool-session-query
  */
 
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
-import { defineTool } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
+import { defineTool } from '@squidharness/squid-tools'
 import { toolInput } from './input.ts'
 import { operations } from './operations.ts'
 import { presentation } from './presentation.ts'

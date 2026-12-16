@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
+import { provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@anotherharness/cordis'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import Lsp, { LspProviderId, type LspProvider, type LspProviderQuery, type LspQueryResult } from '@anotherharness/ah-lsp'
-import * as ToolLsp from '@anotherharness/ah-tool-lsp'
-import { DEFAULT_LSP_TOOL_TIMEOUT_MS, LSP_PROMPT_TEXT } from '@anotherharness/ah-tool-lsp'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
+import { Context } from '@squidharness/cordis'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import Lsp, { LspProviderId, type LspProvider, type LspProviderQuery, type LspQueryResult } from '@squidharness/squid-lsp'
+import * as ToolLsp from '@squidharness/squid-tool-lsp'
+import { DEFAULT_LSP_TOOL_TIMEOUT_MS, LSP_PROMPT_TEXT } from '@squidharness/squid-tool-lsp'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
 
 /** A scripted provider recording queries; `respond` yields the result or throws. */
 function stubProvider(

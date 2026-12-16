@@ -1,6 +1,6 @@
 /** Loaded Office previews survive body remounts until reload or tab closure. */
-import { defineStore, type EngineStoreHandle } from '@anotherharness/ah-client-store'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
+import { defineStore, type EngineStoreHandle } from '@squidharness/squid-client-store'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
 import type { OfficeFileBytes } from './cache.ts'
 
 /** One requested source revision and its settled preview. */

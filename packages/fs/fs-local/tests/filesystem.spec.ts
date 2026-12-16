@@ -3,7 +3,7 @@
  * file/streamed text reads, atomic guarded writes (createIfAbsent /
  * replaceIfVersion), version-guarded literal edits, concurrency races, symlink
  * identity, and HMR/disposal. Read WINDOWING is policy and lives in
- * `ah-fs-observation-policy`, so it is not exercised here.
+ * `squid-fs-observation-policy`, so it is not exercised here.
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -12,10 +12,10 @@ import { mkdir, mkdtemp, readFile, realpath, rm, stat, symlink, unlink, utimes, 
 import { tmpdir } from 'node:os'
 import { join, parse, relative } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@anotherharness/cordis'
-import { LocalFileSystem } from '@anotherharness/ah-fs-local'
-import { FsVersion } from '@anotherharness/ah-fs'
-import type { FsTarget } from '@anotherharness/ah-fs'
+import { Context } from '@squidharness/cordis'
+import { LocalFileSystem } from '@squidharness/squid-fs-local'
+import { FsVersion } from '@squidharness/squid-fs'
+import type { FsTarget } from '@squidharness/squid-fs'
 
 let dir: string
 let ctx: Context
@@ -23,7 +23,7 @@ let fs: LocalFileSystem
 let fiber: Awaited<ReturnType<Context['plugin']>>
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'ah-fs-'))
+  dir = await mkdtemp(join(tmpdir(), 'squid-fs-'))
   ctx = new Context()
   fiber = await ctx.plugin(LocalFileSystem, { cwd: dir })
   fs = ctx.fs as LocalFileSystem
@@ -89,7 +89,7 @@ describe('resolve', () => {
   it('resolves a relative path against opts.cwd, not config.cwd', async () => {
     // config.cwd is `dir`; a call supplying a DIFFERENT cwd bases the relative
     // path there (the per-session workspace mapping — mirrors tool-bash workdir).
-    const other = await mkdtemp(join(tmpdir(), 'ah-fs-other-'))
+    const other = await mkdtemp(join(tmpdir(), 'squid-fs-other-'))
     try {
       await writeFile(join(other, 'x.txt'), 'in other')
       const viaOther = await fs.resolve('x.txt', { cwd: other })
@@ -188,7 +188,7 @@ describe('lstat', () => {
   })
 
   it('resolves relative paths against opts.cwd and honors a pre-aborted signal', async () => {
-    const other = await mkdtemp(join(tmpdir(), 'ah-fs-other-'))
+    const other = await mkdtemp(join(tmpdir(), 'squid-fs-other-'))
     try {
       await writeFile(join(other, 'x.txt'), 'in other')
       expect((await fs.lstat('x.txt', { cwd: other }))?.type).toBe('file')

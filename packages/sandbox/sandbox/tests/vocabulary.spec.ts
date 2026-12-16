@@ -2,12 +2,12 @@
  * Vocabulary-contract tests for the sandbox seam: the fail-closed error's
  * structured identity is what tool results and consumers key on, so its
  * shape is pinned here, next to the vocabulary that owns it. Provider
- * behavior is each implementation's suite (`ah-sandbox-local`); consumer
- * behavior is each consumer's (`ah-bash-sandbox`).
+ * behavior is each implementation's suite (`squid-sandbox-local`); consumer
+ * behavior is each consumer's (`squid-bash-sandbox`).
  */
 
 import { describe, expect, it } from 'vitest'
-import { SANDBOX_UNAVAILABLE, SandboxUnavailableError } from '@anotherharness/ah-sandbox'
+import { SANDBOX_UNAVAILABLE, SandboxUnavailableError } from '@squidharness/squid-sandbox'
 
 describe('SandboxUnavailableError', () => {
   it('carries the structured { name, code } identity consumers key on', () => {

@@ -1,8 +1,8 @@
 /** The shell executor's settings page: the limits every command the agent runs is bound by. */
 
-import type {} from '@anotherharness/ah-client-ui-plugin-manager/client'
-import { SettingsForm, SettingsValueField } from '@anotherharness/ah-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-plugin-manager/client'
+import { SettingsForm, SettingsValueField } from '@squidharness/squid-client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import { formLabels } from './locales.ts'
 import type { ShellCardFace } from './shell-card-controller.ts'
 

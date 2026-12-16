@@ -1,5 +1,5 @@
 /** Declarative preset configuration and YAML validation. */
-import type { EntryOptions, JsExpr } from '@anotherharness/cordis-plugin-loader'
+import type { EntryOptions, JsExpr } from '@squidharness/cordis-plugin-loader'
 
 /** Identity, display fields and child Cordis plugins of one preset. */
 export interface PresetDefinition {

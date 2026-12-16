@@ -5,10 +5,10 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Include from '@anotherharness/cordis-plugin-include'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import WebServer from '@anotherharness/ah-host-webserver'
+import { Context } from '@squidharness/cordis'
+import Include from '@squidharness/cordis-plugin-include'
+import Loader from '@squidharness/cordis-plugin-loader'
+import WebServer from '@squidharness/squid-host-webserver'
 import { apply, internals } from '../src/index.ts'
 
 const contexts: Context[] = []
@@ -27,14 +27,14 @@ afterEach(async () => {
   internals.resolveDistIndex = originalResolveDistIndex
   internals.openBrowser = originalOpenBrowser
   vi.unstubAllEnvs()
-  Reflect.deleteProperty(globalThis, '__ahWebAppApply')
-  Reflect.deleteProperty(globalThis, '__ahWebServer')
-  Reflect.deleteProperty(globalThis, '__ahConnection')
+  Reflect.deleteProperty(globalThis, '__squidWebAppApply')
+  Reflect.deleteProperty(globalThis, '__squidWebServer')
+  Reflect.deleteProperty(globalThis, '__squidConnection')
 })
 
 describe('web app browser startup', () => {
   it('opens the canonical URL only after the complete page is reachable', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-web-browser-open-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-web-browser-open-'))
     tempRoots.push(root)
     const dist = join(root, 'dist')
     mkdirSync(dist)
@@ -45,16 +45,16 @@ describe('web app browser startup', () => {
     const webserverModule = join(root, 'webserver.mjs')
     const connectionModule = join(root, 'connection.mjs')
     const webAppModule = join(root, 'web-app.mjs')
-    writeFileSync(webserverModule, 'export default globalThis.__ahWebServer\n')
+    writeFileSync(webserverModule, 'export default globalThis.__squidWebServer\n')
     writeFileSync(connectionModule, [
       "export const inject = ['webServer']",
-      "export const apply = ctx => ctx.provide('connection', globalThis.__ahConnection)",
+      "export const apply = ctx => ctx.provide('connection', globalThis.__squidConnection)",
       '',
     ].join('\n'))
     writeFileSync(webAppModule, [
       "export const name = 'fixture-web-app'",
       "export const inject = ['webServer']",
-      'export const apply = (ctx, config) => globalThis.__ahWebAppApply(ctx, config)',
+      'export const apply = (ctx, config) => globalThis.__squidWebAppApply(ctx, config)',
       '',
     ].join('\n'))
     const config = join(root, 'cordis.yml')
@@ -76,18 +76,18 @@ describe('web app browser startup', () => {
     ].join('\n'))
 
     const globals = globalThis as unknown as {
-      __ahWebAppApply: typeof apply
-      __ahWebServer: typeof WebServer
-      __ahConnection: {
+      __squidWebAppApply: typeof apply
+      __squidWebServer: typeof WebServer
+      __squidConnection: {
         authenticatedUrl(baseUrl: string): string
         authorizeIndex(): boolean
         requestRejection(): undefined
         rpc: object
       }
     }
-    globals.__ahWebAppApply = apply
-    globals.__ahWebServer = WebServer
-    globals.__ahConnection = {
+    globals.__squidWebAppApply = apply
+    globals.__squidWebServer = WebServer
+    globals.__squidConnection = {
       authenticatedUrl: (baseUrl) => {
         const url = new URL(baseUrl)
         url.searchParams.set('token', 'fixture-token')

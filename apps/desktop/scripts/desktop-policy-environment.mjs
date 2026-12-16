@@ -17,12 +17,12 @@ function origin(value, name) {
  */
 export function resolveDesktopPolicyEnvironment(environment) {
   const deployment = resolveDesktopAutoUpdateEnvironment(environment)
-  const name = deployment === 'test' ? 'AH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN' : 'AH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN'
+  const name = deployment === 'test' ? 'SQUID_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN' : 'SQUID_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN'
   const selected = origin(environment[name], name)
   let settings = {}
-  if (environment.AH_DESKTOP_MANDATORY_UPDATE_CONFIG !== undefined) {
-    try { settings = JSON.parse(environment.AH_DESKTOP_MANDATORY_UPDATE_CONFIG) }
-    catch { throw new Error('desktop package: AH_DESKTOP_MANDATORY_UPDATE_CONFIG must be valid JSON') }
+  if (environment.SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG !== undefined) {
+    try { settings = JSON.parse(environment.SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG) }
+    catch { throw new Error('desktop package: SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG must be valid JSON') }
   }
   if (typeof settings !== 'object' || settings === null || Array.isArray(settings)
     || 'origin' in settings || 'authentication' in settings) {

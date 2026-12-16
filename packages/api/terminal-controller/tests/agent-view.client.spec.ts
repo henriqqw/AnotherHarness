@@ -1,11 +1,11 @@
 /** Spec terminal/0001 AC-2 and AC-3 in the browser: following an agent terminal and taking it over. */
 import { afterEach, expect, it, vi } from 'vitest'
-import { RemoteStream, RemoteStreamCarrierError, type ClientRemote, type RemoteStreamOptions } from '@anotherharness/ah-api-gateway/client'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { RemoteError, type RemoteResult } from '@anotherharness/ah-typert-protocol'
-import { streamMethod } from '@anotherharness/ah-remote-mock'
-import type {} from '@anotherharness/ah-api-terminal-controller/remote'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { RemoteStream, RemoteStreamCarrierError, type ClientRemote, type RemoteStreamOptions } from '@squidharness/squid-api-gateway/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { RemoteError, type RemoteResult } from '@squidharness/squid-typert-protocol'
+import { streamMethod } from '@squidharness/squid-remote-mock'
+import type {} from '@squidharness/squid-api-terminal-controller/remote'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { AgentTerminalView } from '../src/client/agent-view.ts'
 import type { TerminalRemote } from '../src/client/model.ts'
 import type { TerminalFrame, WebTerminalId, WebTerminalInfo } from '../src/types.ts'
@@ -62,7 +62,7 @@ it('follows the agent screen read-only, becomes writable after take-over, and gi
   const wake = { next: undefined as (() => void) | undefined }
   const { view, remote } = fixture(async function* (signal) {
     const aborted = (): boolean => signal?.aborted === true
-    yield { type: 'snapshot', sequence: 0, screen: 'ah> ', info: info('agent') }
+    yield { type: 'snapshot', sequence: 0, screen: 'squid> ', info: info('agent') }
     yield { type: 'output', sequence: 1, data: 'ls\r\n' }
     while (!aborted()) {
       await new Promise<void>((resolve) => { wake.next = resolve; void untilAborted(signal).then(resolve) })

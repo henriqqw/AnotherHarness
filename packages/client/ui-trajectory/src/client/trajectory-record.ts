@@ -1,8 +1,8 @@
 /** Shared trajectory record data and formatting contracts. */
 
 import type { HTMLAttributes } from 'react'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@anotherharness/ah-attachment'
-import type { ConversationPromptSnapshot } from '@anotherharness/ah-client-ui-conversation/client'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@squidharness/squid-attachment'
+import type { ConversationPromptSnapshot } from '@squidharness/squid-client-ui-conversation/client'
 import type { TrajectoryTranslate } from './locales.ts'
 
 /** Closed set of trajectory record kinds. */

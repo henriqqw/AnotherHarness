@@ -5,14 +5,14 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
-import { FiberState } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-experimental-worktree'
+import { FiberState } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-experimental-worktree'
 import { chromium } from 'playwright'
 import { expect, it, onTestFailed, onTestFinished } from 'vitest'
 import { launchWebScaffold, watchConsole } from './scaffold.ts'
 import { connectFreshWorkspace, newEnglishPage, PLUGIN_TOGGLE_SETTLE_MS, saveFailureShot } from './support.ts'
 
-const BUNDLE = '@anotherharness/ah-experimental-tool-worktree'
+const BUNDLE = '@squidharness/squid-experimental-tool-worktree'
 const exec = promisify(execFile)
 
 it('persists the Git Worktrees switch and removes its capability while retaining checkouts', async () => {
@@ -57,9 +57,9 @@ it('persists the Git Worktrees switch and removes its capability while retaining
     .filter(entry => ['worktree', 'tool-worktree'].includes(entry.options.id) && entry.fiber?.state === FiberState.ACTIVE)
   const selectedBundles = async (): Promise<string[]> => {
     const manifest = JSON.parse(await readFile(join(scaffold.harnessHome, 'profiles/scaffold/package.json'), 'utf8')) as {
-      ah: { profile: { bundles: string[] } }
+      squid: { profile: { bundles: string[] } }
     }
-    return manifest.ah.profile.bundles
+    return manifest.squid.profile.bundles
   }
   const openPlugins = async () => {
     await page.getByRole('navigation', { name: 'Global panels' }).getByRole('button', { name: 'Plugins', exact: true }).click()

@@ -14,12 +14,12 @@ function viewer(): HTMLDialogElement {
 }
 
 it('shows the file as plain text, replaces it on reuse, and closes from its button', () => {
-  showTextViewer('/ah/home/a.yml', '<b>first</b>')
+  showTextViewer('/squid/home/a.yml', '<b>first</b>')
   expect(viewer().open).toBe(true)
-  expect(viewer().querySelector('h2')?.textContent).toBe('/ah/home/a.yml')
+  expect(viewer().querySelector('h2')?.textContent).toBe('/squid/home/a.yml')
   expect(viewer().querySelector('pre')?.innerHTML).toBe('&lt;b&gt;first&lt;/b&gt;')
 
-  showTextViewer('/ah/home/b.yml', 'second')
+  showTextViewer('/squid/home/b.yml', 'second')
   expect(document.querySelectorAll('dialog[data-preview-text-viewer]')).toHaveLength(1)
   expect(viewer().querySelector('pre')?.textContent).toBe('second')
 
@@ -28,7 +28,7 @@ it('shows the file as plain text, replaces it on reuse, and closes from its butt
 })
 
 it('keeps keys pressed in the viewer from reaching document-level modal layers', () => {
-  showTextViewer('/ah/home/a.yml', 'text')
+  showTextViewer('/squid/home/a.yml', 'text')
   let reached = false
   const listener = (): void => { reached = true }
   document.addEventListener('keydown', listener)

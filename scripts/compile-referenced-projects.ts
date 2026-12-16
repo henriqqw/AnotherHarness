@@ -80,11 +80,11 @@ export function compileReferencedProjects(
  */
 export function buildLibraryArtifacts(root: string, hostOnly: boolean, mode: CompilationMode = 'checked'): void {
   compileReferencedProjects(root, 'host', mode)
-  runPnpmCommand(root, ['exec', 'tsdown', '--config-loader', 'native', '--env.AH_BUILD_FACE', 'host'])
-  runPnpmCommand(root, ['--filter', '@anotherharness/ah-desktop', 'run', 'bundle'])
+  runPnpmCommand(root, ['exec', 'tsdown', '--config-loader', 'native', '--env.SQUID_BUILD_FACE', 'host'])
+  runPnpmCommand(root, ['--filter', '@squidharness/squid-desktop', 'run', 'bundle'])
   if (hostOnly) return
   compileReferencedProjects(root, 'client', mode)
-  runPnpmCommand(root, ['exec', 'tsdown', '--config-loader', 'native', '--env.AH_BUILD_FACE', 'client'])
+  runPnpmCommand(root, ['exec', 'tsdown', '--config-loader', 'native', '--env.SQUID_BUILD_FACE', 'client'])
 }
 
 if (import.meta.main) {

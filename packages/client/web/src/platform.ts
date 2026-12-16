@@ -1,16 +1,16 @@
 /**
  * Shared browser platform modules. Seeding, bundling externals, and Vite
  * aliases consume this list so their module identities cannot drift.
- * @module @anotherharness/ah-client-web/src/platform
+ * @module @squidharness/squid-client-web/src/platform
  */
 
 /** The module specifiers the shell shares into the frozen module table. */
 export const PLATFORM_MODULES = [
-  'react', 'react/jsx-runtime', 'react-dom', 'react-dom/client', '@anotherharness/cordis',
-  '@anotherharness/ah-client-store',
-  '@anotherharness/ah-client-ui-slots',
-  '@anotherharness/ah-client-ui-primitives',
-  '@anotherharness/ah-client-ui-dockkit',
+  'react', 'react/jsx-runtime', 'react-dom', 'react-dom/client', '@squidharness/cordis',
+  '@squidharness/squid-client-store',
+  '@squidharness/squid-client-ui-slots',
+  '@squidharness/squid-client-ui-primitives',
+  '@squidharness/squid-client-ui-dockkit',
 ] as const
 
 /** Client-bundle specifiers whose factories the parser preloads before the shell starts. */

@@ -1,8 +1,8 @@
 /** Chat-owned event-to-view projection. */
 
 import { describe, expect, it } from 'vitest'
-import { AttachmentId } from '@anotherharness/ah-attachment'
-import type { ContentBlock } from '@anotherharness/ah-api-remotes/client'
+import { AttachmentId } from '@squidharness/squid-attachment'
+import type { ContentBlock } from '@squidharness/squid-api-remotes/client'
 import {
   displayFailure, emptyAssistantBlock, toAssistantBlock, toAssistantBlocks,
   isTokenDelta,

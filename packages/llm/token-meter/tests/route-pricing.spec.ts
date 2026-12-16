@@ -1,16 +1,16 @@
-import { imageOffloadProjection } from '@anotherharness/ah-compaction-image-offload/projection'
+import { imageOffloadProjection } from '@squidharness/squid-compaction-image-offload/projection'
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import {
   LlmRuntime, LlmAdapter, createMessage, createToolResultMessage, createUserMessage, projectFilesToText, ToolCallId,
-} from '@anotherharness/ah-llm'
-import type { GenerateOptions, LlmImageRequestPricing, Message, StreamChunk, TokenUsage, UserMessage } from '@anotherharness/ah-llm'
-import { AttachmentId } from '@anotherharness/ah-attachment'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@anotherharness/ah-attachment'
-import { Session, SessionId, canonicalHeader } from '@anotherharness/ah-session'
-import type { EpochHeader } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import TokenMeter from '@anotherharness/ah-token-meter'
+} from '@squidharness/squid-llm'
+import type { GenerateOptions, LlmImageRequestPricing, Message, StreamChunk, TokenUsage, UserMessage } from '@squidharness/squid-llm'
+import { AttachmentId } from '@squidharness/squid-attachment'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@squidharness/squid-attachment'
+import { Session, SessionId, canonicalHeader } from '@squidharness/squid-session'
+import type { EpochHeader } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import TokenMeter from '@squidharness/squid-token-meter'
 import { estimateContent, estimateMessage } from '../src/estimate.ts'
 
 /** Adapter double declaring fixed per-occurrence image prices for one route. */

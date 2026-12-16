@@ -1,6 +1,6 @@
 /** Browser entry for optional translation of expanded reasoning. */
-import type { Context } from '@anotherharness/cordis'
-import remote from '@anotherharness/ah-experimental-client-ui-cot-translation/remote'
+import type { Context } from '@squidharness/cordis'
+import remote from '@squidharness/squid-experimental-client-ui-cot-translation/remote'
 import { mountTranslation } from './mount.ts'
 
 export { inject } from './mount.ts'
@@ -9,7 +9,7 @@ export type { CotTranslationKey } from './locales.ts'
 export type { TranslationBodyInjected, TranslationBodyProps } from './TranslationBody.tsx'
 export type { TranslationFormInjected, TranslationFormState } from './preferences-form.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap { cotTranslation: import('./locales.ts').CotTranslationKey }
 }
 

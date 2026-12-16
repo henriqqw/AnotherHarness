@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | implemented |
+| Status | implemented; product name superseded by [0007 rename to SQUID](0007-rename-to-squid.md) |
 | Area | client |
 | Owner | henriqqw |
 | Created | 2026-11-11 |

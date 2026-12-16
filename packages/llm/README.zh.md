@@ -30,7 +30,7 @@ llm 组提供 harness 的模型调用能力：一个提供方无关的服务，�
 | [`llm-deepseek-account/`](llm-deepseek-account/README.zh.md) | 账号 token 鉴权、失效处理与模型发现 | `ctx.llm` |
 | [`llm-pi-ai/`](llm-pi-ai/README.zh.md) | 通过 pi-ai 目录与协议格式服务配置的提供方路由，包括手工声明的网关 | 注册到 `ctx.llm` |
 | [`deepseek-llm-api-extensions/`](deepseek-llm-api-extensions/README.zh.md) | 在官方 DeepSeek 请求上注册具有生命周期归属的顶层字段 | `ctx.deepseekLlmApiExtensions` |
-| [`plugin-package-inventory-deepseek/`](plugin-package-inventory-deepseek/README.zh.md) | 为官方 DeepSeek 请求贡献当前启用的 Loader 包清单 | 贡献 `ah_plugin_packages` |
+| [`plugin-package-inventory-deepseek/`](plugin-package-inventory-deepseek/README.zh.md) | 为官方 DeepSeek 请求贡献当前启用的 Loader 包清单 | 贡献 `squid_plugin_packages` |
 | [`llm-fallback/`](llm-fallback/README.zh.md) | 让受速率或配额限制的请求在用户回退链中第一个合格的路由上继续，之后再恢复主模型 | 监听 `agent/request-error`、`agent/request`、`system-prompt/assemble` |
 | [`llm-retry/`](llm-retry/README.zh.md) | 在持久 agent 步骤边界上按各提供方策略重试失败的模型请求 | 监听 `agent/request-error` |
 | [`llm-limit-resume/`](llm-limit-resume/README.zh.md) | 在提供方报告的速率限制或配额重置时间安排继续，由点击触发或自动进行 | `ctx.llmLimitResume` |

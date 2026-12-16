@@ -15,66 +15,66 @@ describe('desktop package-set selection', () => {
   })
 
   it('does not select a packaging target when imported as a library', async () => {
-    vi.stubEnv('AH_DESKTOP_TARGET_PLATFORM', 'linux')
-    vi.stubEnv('AH_DESKTOP_TARGET_ARCH', 'x64')
+    vi.stubEnv('SQUID_DESKTOP_TARGET_PLATFORM', 'linux')
+    vi.stubEnv('SQUID_DESKTOP_TARGET_ARCH', 'x64')
     vi.resetModules()
     await expect(import('../scripts/prepare-package-set.ts')).resolves.toHaveProperty('prepareDesktopPackageSet')
   })
 
   it('includes only the available internal production closure', () => {
     const available = new Map<string, PackedDesktopPackage>([
-      ['@anotherharness/ah', packed('@anotherharness/ah', {
-        dependencies: { '@anotherharness/ah-base': '^1.0.0', external: '^2.0.0' },
-        optionalDependencies: { '@anotherharness/platform-package': '1.0.0', '@anotherharness/missing-platform': '1.0.0' },
+      ['@squidharness/squid', packed('@squidharness/squid', {
+        dependencies: { '@squidharness/squid-base': '^1.0.0', external: '^2.0.0' },
+        optionalDependencies: { '@squidharness/platform-package': '1.0.0', '@squidharness/missing-platform': '1.0.0' },
       })],
-      ['@anotherharness/ah-desktop-host', packed('@anotherharness/ah-desktop-host', {
-        dependencies: { '@anotherharness/ah': '^1.0.0' },
+      ['@squidharness/squid-desktop-host', packed('@squidharness/squid-desktop-host', {
+        dependencies: { '@squidharness/squid': '^1.0.0' },
       })],
-      ['@anotherharness/ah-base', packed('@anotherharness/ah-base', {
-        peerDependencies: { '@anotherharness/cordis': '^1.0.0' },
+      ['@squidharness/squid-base', packed('@squidharness/squid-base', {
+        peerDependencies: { '@squidharness/cordis': '^1.0.0' },
       })],
-      ['@anotherharness/cordis', packed('@anotherharness/cordis')],
-      ['@anotherharness/platform-package', packed('@anotherharness/platform-package')],
-      ['@anotherharness/unused', packed('@anotherharness/unused')],
+      ['@squidharness/cordis', packed('@squidharness/cordis')],
+      ['@squidharness/platform-package', packed('@squidharness/platform-package')],
+      ['@squidharness/unused', packed('@squidharness/unused')],
     ])
     expect(selectDesktopPackageClosure(available).map(entry => entry.manifest.name)).toEqual([
-      '@anotherharness/ah',
-      '@anotherharness/ah-base',
-      '@anotherharness/ah-desktop-host',
-      '@anotherharness/cordis',
-      '@anotherharness/platform-package',
+      '@squidharness/cordis',
+      '@squidharness/platform-package',
+      '@squidharness/squid',
+      '@squidharness/squid-base',
+      '@squidharness/squid-desktop-host',
     ])
   })
 
   it.each([
-    '@anotherharness/ah-base', '@anotherharness/cordis', '@anotherharness/node-addon-system',
+    '@squidharness/squid-base', '@squidharness/cordis', '@squidharness/node-addon-system',
   ])('rejects required prepared package %s absent from the packed release inputs', (dependency) => {
     const available = new Map<string, PackedDesktopPackage>([
-      ['@anotherharness/ah', packed('@anotherharness/ah', {
+      ['@squidharness/squid', packed('@squidharness/squid', {
         dependencies: { [dependency]: '^1.0.0' },
       })],
-      ['@anotherharness/ah-desktop-host', packed('@anotherharness/ah-desktop-host', {
-        dependencies: { '@anotherharness/ah': '^1.0.0' },
+      ['@squidharness/squid-desktop-host', packed('@squidharness/squid-desktop-host', {
+        dependencies: { '@squidharness/squid': '^1.0.0' },
       })],
     ])
     expect(() => selectDesktopPackageClosure(available)).toThrow(/unpacked package/u)
     expect(() => selectDesktopPackageClosure(new Map([
-      ['@anotherharness/ah', packed('@anotherharness/ah')],
-    ]))).toThrow(/omit @anotherharness\/ah-desktop-host/u)
+      ['@squidharness/squid', packed('@squidharness/squid')],
+    ]))).toThrow(/omit @squidharness\/squid-desktop-host/u)
   })
 
   it('leaves independently published Office packages to npm resolution', () => {
     const available = new Map<string, PackedDesktopPackage>([
-      ['@anotherharness/ah', packed('@anotherharness/ah', {
+      ['@squidharness/squid', packed('@squidharness/squid', {
         dependencies: {
           '@deepseek-ai/libreoffice-kit': '0.0.1',
           '@deepseek-ai/libreoffice-kit-wasm': '0.0.1',
         },
       })],
-      ['@anotherharness/ah-desktop-host', packed('@anotherharness/ah-desktop-host')],
+      ['@squidharness/squid-desktop-host', packed('@squidharness/squid-desktop-host')],
     ])
     expect(selectDesktopPackageClosure(available).map(entry => entry.manifest.name)).toEqual([
-      '@anotherharness/ah', '@anotherharness/ah-desktop-host',
+      '@squidharness/squid', '@squidharness/squid-desktop-host',
     ])
   })
 

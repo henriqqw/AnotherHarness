@@ -11,18 +11,18 @@
 import { describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, render } from '@testing-library/react'
 import { useEffect, useState, type ReactNode } from 'react'
-import { Context } from '@anotherharness/cordis'
-import type { SessionReference } from '@anotherharness/ah-api-session-controller/client'
-import type {} from '@anotherharness/ah-client-ui-session/client'
+import { Context } from '@squidharness/cordis'
+import type { SessionReference } from '@squidharness/squid-api-session-controller/client'
+import type {} from '@squidharness/squid-client-ui-session/client'
 import {
   SlotOwnershipError, StaleAuthorizationError,
   type ActionsDecl, type SessionProviderComponent, type SlotEntryDef,
   type SlotSpec, type StoreHandle, type StoredEntry,
-} from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-slots'
 import type {
   RenderOpts, ScopedStandardSourceBinding, SlotRendererHost, SlotScopeAdapter,
   StandardSourceBinding, StoreInstanceLike,
-} from '@anotherharness/ah-client-ui-renderer/client'
+} from '@squidharness/squid-client-ui-renderer/client'
 import { createSlotRenderer } from '../src/client/scoped-slots.tsx'
 
 type AnyProps = Record<string, unknown>

@@ -1,8 +1,8 @@
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type {
   ConversationLocation, ConversationMatch, ConversationNodeDefinition, ModelRetryNode,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type {} from '@anotherharness/ah-llm-retry/types'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type {} from '@squidharness/squid-llm-retry/types'
 import type { RetryChatData } from '../contract/chat-nodes.ts'
 import { chatNode } from './common.ts'
 

@@ -1,21 +1,21 @@
 /** Explicit opt-in compatibility check against an installed Cua Driver executable. */
 import { isAbsolute } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import ComputerUse from '@anotherharness/ah-computer-use'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
+import { Context } from '@squidharness/cordis'
+import ComputerUse from '@squidharness/squid-computer-use'
+import { ToolCallId } from '@squidharness/squid-llm'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
 import { expect, it } from 'vitest'
 import * as Provider from '../src/index.ts'
 
-const executable = process.env.AH_COMPUTER_USE_MCP_EXECUTABLE
+const executable = process.env.SQUID_COMPUTER_USE_MCP_EXECUTABLE
 
 function driverArguments(): string[] {
-  const raw = process.env.AH_COMPUTER_USE_MCP_ARGS
+  const raw = process.env.SQUID_COMPUTER_USE_MCP_ARGS
   if (raw === undefined) return ['mcp']
   const args: unknown = JSON.parse(raw)
   if (!Array.isArray(args) || !args.every((arg: unknown): arg is string => typeof arg === 'string')) {
-    throw new Error('AH_COMPUTER_USE_MCP_ARGS must be a JSON array of strings')
+    throw new Error('SQUID_COMPUTER_USE_MCP_ARGS must be a JSON array of strings')
   }
   return args
 }
@@ -25,7 +25,7 @@ it.skipIf(executable === undefined || executable === '')(
   { retry: 0 },
   async ({ signal }) => {
     if (executable === undefined || !isAbsolute(executable)) {
-      throw new Error('AH_COMPUTER_USE_MCP_EXECUTABLE must be an absolute executable path')
+      throw new Error('SQUID_COMPUTER_USE_MCP_EXECUTABLE must be an absolute executable path')
     }
     const ctx = new Context()
     try {

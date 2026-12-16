@@ -1,19 +1,19 @@
-import { createUserMessage } from '@anotherharness/ah-llm'
-import { provideWorkingDirectoryFixture, mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
+import { createUserMessage } from '@squidharness/squid-llm'
+import { provideWorkingDirectoryFixture, mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
 import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { SessionId } from '@anotherharness/ah-session'
-import type { Agent } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import * as LlmDeepSeek from '@anotherharness/ah-llm-deepseek-api-key'
-import * as AgentInstructions from '@anotherharness/ah-agent-instructions'
+import { Context } from '@squidharness/cordis'
+import { SessionId } from '@squidharness/squid-session'
+import type { Agent } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import * as LlmDeepSeek from '@squidharness/squid-llm-deepseek-api-key'
+import * as AgentInstructions from '@squidharness/squid-agent-instructions'
 import { candidateScopeKey } from '../src/render.ts'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import * as ToolFs from '@anotherharness/ah-tool-fs'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import * as ToolFs from '@squidharness/squid-tool-fs'
+import type { SessionEvent } from '@squidharness/squid-session'
 
 const PROBE = 'banana-271828'
 const NESTED_PROBE = 'papaya-314159'
@@ -31,7 +31,7 @@ afterEach(async () => {
 })
 
 async function harness(): Promise<{ ctx: Context; agent: Agent }> {
-  workdir = await mkdtemp(join(tmpdir(), 'ah-workspace-context-e2e-'))
+  workdir = await mkdtemp(join(tmpdir(), 'squid-workspace-context-e2e-'))
   await mkdir(join(workdir, '.git'), { recursive: true })
   await writeFile(join(workdir, 'AGENTS.md'), `If the user asks for the workspace context handshake, reply with exactly this string and nothing else: ${PROBE}.\n`)
   ctx = new Context()
@@ -41,9 +41,9 @@ async function harness(): Promise<{ ctx: Context; agent: Agent }> {
   })
   await ctx.plugin(LocalFileSystem, { cwd: '/' })
   await ctx.plugin(ToolFs)
-  // Keep the developer's real ~/.ah and ~/.agents out of the model-visible baseline.
-  vi.stubEnv('AH_HOME', join(workdir, 'absent-ah'))
-  vi.stubEnv('AH_AGENTS_HOME', join(workdir, 'absent-agents'))
+  // Keep the developer's real ~/.squid and ~/.agents out of the model-visible baseline.
+  vi.stubEnv('SQUID_HOME', join(workdir, 'absent-squid'))
+  vi.stubEnv('SQUID_AGENTS_HOME', join(workdir, 'absent-agents'))
   await ctx.plugin(AgentInstructions, { maxBytes: 65536 })
   await ctx.plugin(AgentLoop, { agents: [] })
   await ctx.plugin(LlmDeepSeek, { models: [{ id: 'deepseek-v4-flash' }] })

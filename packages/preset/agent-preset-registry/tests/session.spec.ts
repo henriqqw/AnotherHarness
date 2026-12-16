@@ -1,8 +1,8 @@
 /** The Session projection that records which preset a Session runs. */
 
 import { describe, expect, it } from 'vitest'
-import { SESSION_FORMAT_VERSION, SessionId, SessionSeq } from '@anotherharness/ah-session'
-import type { SessionEvent, SessionHeader } from '@anotherharness/ah-session'
+import { SESSION_FORMAT_VERSION, SessionId, SessionSeq } from '@squidharness/squid-session'
+import type { SessionEvent, SessionHeader } from '@squidharness/squid-session'
 import { agentPresetProjectionDefinition } from '../src/session.ts'
 
 /** A header carrying the creation-time preset, if any. */

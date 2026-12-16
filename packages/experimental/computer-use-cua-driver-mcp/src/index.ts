@@ -4,11 +4,11 @@
  * @module
  */
 
-import type { Context, Fiber } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { ComputerUseProviderName } from '@anotherharness/ah-computer-use/brand'
-import * as McpClient from '@anotherharness/ah-mcp-client'
-import type {} from '@anotherharness/ah-computer-use'
+import type { Context, Fiber } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { ComputerUseProviderName } from '@squidharness/squid-computer-use/brand'
+import * as McpClient from '@squidharness/squid-mcp-client'
+import type {} from '@squidharness/squid-computer-use'
 
 /** Cordis plugin identity for the installed Cua Driver provider. */
 export const name = 'experimental-computer-use-cua-driver-mcp'

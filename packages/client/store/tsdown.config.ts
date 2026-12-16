@@ -1,6 +1,6 @@
 import { staticLinked } from '../tsdown.client.ts'
 
 export default staticLinked(
-  '@anotherharness/ah-client-store',
+  '@squidharness/squid-client-store',
   ['lib/types/index.js'],
 )

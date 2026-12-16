@@ -1,13 +1,13 @@
 /**
  * Browser-safe failure vocabulary of the configuration surfaces this package
  * serves. The redacted views themselves live with their seam in
- * `@anotherharness/ah-settings/types`, whose Cordis event declarations already
+ * `@squidharness/squid-settings/types`, whose Cordis event declarations already
  * register that file for the Client compilation face.
  *
- * @module @anotherharness/ah-api-settings-controller/types
+ * @module @squidharness/squid-api-settings-controller/types
  */
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /**
      * Every seam refusal that is not a stale write: an unregistered or malformed

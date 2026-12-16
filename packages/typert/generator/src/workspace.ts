@@ -1,6 +1,6 @@
 /**
  * Workspace-level discovery and model-driven Typert generation.
- * @module @anotherharness/ah-typert-generator/workspace
+ * @module @squidharness/squid-typert-generator/workspace
  */
 
 import { readFileSync } from 'node:fs'

@@ -1,19 +1,19 @@
 /**
  * Workflow orchestration through the shared sandboxed Node PTC executor.
  * The VM supplies script helpers; the process applies the calling Session's file policy.
- * @module @anotherharness/ah-workflow-ptc
+ * @module @squidharness/squid-workflow-ptc
  */
 
 import { randomUUID } from 'node:crypto'
 import { availableParallelism } from 'node:os'
 import * as vm from 'node:vm'
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-ptc-runtime'
-import type {} from '@anotherharness/ah-sandbox-policy'
-import type {} from '@anotherharness/ah-working-directory'
-import z from '@anotherharness/schemastery'
-import WorkflowEngine, { WorkflowError, WorkflowRunId } from '@anotherharness/ah-workflow'
-import type { WorkflowRun, WorkflowRunInfo, WorkflowStartRequest } from '@anotherharness/ah-workflow'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-ptc-runtime'
+import type {} from '@squidharness/squid-sandbox-policy'
+import type {} from '@squidharness/squid-working-directory'
+import z from '@squidharness/schemastery'
+import WorkflowEngine, { WorkflowError, WorkflowRunId } from '@squidharness/squid-workflow'
+import type { WorkflowRun, WorkflowRunInfo, WorkflowStartRequest } from '@squidharness/squid-workflow'
 import { PtcWorkflowRun } from './host.ts'
 import { validateMeta } from './meta.ts'
 import type { WorkerInit, WorkerLimits } from './types.ts'

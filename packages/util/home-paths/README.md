@@ -1,15 +1,15 @@
 ---
-description: "Shared resolution of the AnotherHarness home and the shared agent configuration root, plus user-data paths, tilde expansion, and stable watch paths."
+description: "Shared resolution of the SQUID home and the shared agent configuration root, plus user-data paths, tilde expansion, and stable watch paths."
 kind: "package-library"
 ---
 
-# @anotherharness/ah-home-paths
+# @squidharness/squid-home-paths
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-`@anotherharness/ah-home-paths` lets package authors resolve the AnotherHarness data root and the shared agent configuration root their consumers read. An explicit path wins over the environment variable, which wins over the default under the operating-system home; blank environment values are ignored. Its public helpers can render a root without revealing an absolute machine path, expand only bare or current-user tilde forms, and canonicalize watch targets whose final components do not yet exist. Use it as a direct library dependency, not through `cordis.yml`.
+`@squidharness/squid-home-paths` lets package authors resolve the SQUID data root and the shared agent configuration root their consumers read. An explicit path wins over the environment variable, which wins over the default under the operating-system home; blank environment values are ignored. Its public helpers can render a root without revealing an absolute machine path, expand only bare or current-user tilde forms, and canonicalize watch targets whose final components do not yet exist. Use it as a direct library dependency, not through `cordis.yml`.
 
 ## Table of Contents
 
@@ -29,31 +29,31 @@ Use these helpers wherever a package must agree with the rest of the harness abo
 ### Resolving the home
 
 ```ts
-import { resolveAhHome, ahHomePath, ahCachePath } from '@anotherharness/ah-home-paths'
+import { resolveSquidHome, squidHomePath, squidCachePath } from '@squidharness/squid-home-paths'
 
-const home = resolveAhHome()                // configured path, else $AH_HOME, else ~/.ah
-const settings = ahHomePath('settings')     // join one child onto the resolved home
-const cache = ahCachePath('models')         // $AH_HOME/cache/models, default ~/.ah/cache/models
+const home = resolveSquidHome()                // configured path, else $SQUID_HOME, else ~/.squid
+const settings = squidHomePath('settings')     // join one child onto the resolved home
+const cache = squidCachePath('models')         // $SQUID_HOME/cache/models, default ~/.squid/cache/models
 ```
 
-An explicit configured path has the highest precedence, then `$AH_HOME`, then the default `~/.ah`. An empty or whitespace-only `$AH_HOME` is treated as unset, so a blank override never resolves the home to the current working directory.
+An explicit configured path has the highest precedence, then `$SQUID_HOME`, then the default `~/.squid`. An empty or whitespace-only `$SQUID_HOME` is treated as unset, so a blank override never resolves the home to the current working directory.
 
-`ahCachePath(...segments)` derives paths from the resolved home's `cache` directory. With no segments it returns the cache directory itself. Pass an initial options object, `ahCachePath({ ahHome: home }, ...segments)`, to use an explicit configured home with the same precedence and tilde expansion. It returns an absolute path without creating directories.
+`squidCachePath(...segments)` derives paths from the resolved home's `cache` directory. With no segments it returns the cache directory itself. Pass an initial options object, `squidCachePath({ squidHome: home }, ...segments)`, to use an explicit configured home with the same precedence and tilde expansion. It returns an absolute path without creating directories.
 
 ### Resolving the shared agents root
 
 ```ts
-import { resolveAgentsHome, agentsHomeDisplay } from '@anotherharness/ah-home-paths'
+import { resolveAgentsHome, agentsHomeDisplay } from '@squidharness/squid-home-paths'
 
-const agents = resolveAgentsHome()   // configured path, else $AH_AGENTS_HOME, else ~/.agents
-agentsHomeDisplay(agents)            // ~/.agents, or $AH_AGENTS_HOME for any configured root
+const agents = resolveAgentsHome()   // configured path, else $SQUID_AGENTS_HOME, else ~/.agents
+agentsHomeDisplay(agents)            // ~/.agents, or $SQUID_AGENTS_HOME for any configured root
 ```
 
-`resolveAgentsHome` applies the same precedence, blank-value handling, and tilde expansion as `resolveAhHome`. The root is deliberately outside `$AH_HOME` because other agent tools share it; `ah-agent-instructions` reads its user-global `AGENTS.md`, and `ah-skill-filesystem` scans its `skills/` directory.
+`resolveAgentsHome` applies the same precedence, blank-value handling, and tilde expansion as `resolveSquidHome`. The root is deliberately outside `$SQUID_HOME` because other agent tools share it; `squid-agent-instructions` reads its user-global `AGENTS.md`, and `squid-skill-filesystem` scans its `skills/` directory.
 
 ### Displaying a home
 
-For user-facing paths, render a root symbolically rather than as a machine path: the default harness home displays as `~/.ah`, any configured harness home as `$AH_HOME`, the default shared agents root as `~/.agents`, and any configured shared agents root as `$AH_AGENTS_HOME`. Neither display form leaks an absolute machine path.
+For user-facing paths, render a root symbolically rather than as a machine path: the default harness home displays as `~/.squid`, any configured harness home as `$SQUID_HOME`, the default shared agents root as `~/.agents`, and any configured shared agents root as `$SQUID_AGENTS_HOME`. Neither display form leaks an absolute machine path.
 
 ### Expanding user paths
 
@@ -81,7 +81,7 @@ The package is built on one principle: harness user data lives under one root, a
 
 ### Resolution rules
 
-`resolveAhHome` reads the explicit override, then `$AH_HOME`, then falls back to the operating-system home joined with `.ah`. `resolveAgentsHome` reads the same three levels for `$AH_AGENTS_HOME` and `~/.agents`. The chosen value is tilde-expanded and normalized to an absolute path; `ahHomePath` joins child segments with Node's platform path rules. `ahHomeDisplay` and `agentsHomeDisplay` compare the resolved path against the default root and return the symbolic label, so a configured root never leaks its absolute path.
+`resolveSquidHome` reads the explicit override, then `$SQUID_HOME`, then falls back to the operating-system home joined with `.squid`. `resolveAgentsHome` reads the same three levels for `$SQUID_AGENTS_HOME` and `~/.agents`. The chosen value is tilde-expanded and normalized to an absolute path; `squidHomePath` joins child segments with Node's platform path rules. `squidHomeDisplay` and `agentsHomeDisplay` compare the resolved path against the default root and return the symbolic label, so a configured root never leaks its absolute path.
 
 ### Canonicalization mechanics
 
@@ -97,7 +97,7 @@ The package is built on one principle: harness user data lives under one root, a
 Read these pages when you need the launcher or the consumers that depend on a single home root.
 
 - [Boot package](../../boot/app-boot/README.md) — the launcher that resolves the home before any plugin mounts.
-- [Shell environment](../../shell/shell-env/README.md) — how `AH_HOME` reaches model shell calls.
+- [Shell environment](../../shell/shell-env/README.md) — how `SQUID_HOME` reaches model shell calls.
 - [Anonymous user id](../../identity/anonymous-user-id/README.md) — a stored identity file under the resolved home.
 
 -----

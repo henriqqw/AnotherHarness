@@ -1,25 +1,25 @@
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { useDisclosure } from '@anotherharness/ah-client-ui-chat/src/client/chat/use-disclosure.ts'
+import { useDisclosure } from '@squidharness/squid-client-ui-chat/src/client/chat/use-disclosure.ts'
 import { cleanup, fireEvent, render } from '@testing-library/react'
-import type { StartedToolCall, ToolResultNode } from '@anotherharness/ah-client-ui-chat/client'
-import type { ToolCallOwnerProps } from '@anotherharness/ah-client-ui-tool/client'
-import { IconGlobeOutlineRegular } from '@anotherharness/ah-client-ui-primitives'
+import type { StartedToolCall, ToolResultNode } from '@squidharness/squid-client-ui-chat/client'
+import type { ToolCallOwnerProps } from '@squidharness/squid-client-ui-tool/client'
+import { IconGlobeOutlineRegular } from '@squidharness/squid-client-ui-primitives'
 import { webCardModel, webFetchHref } from '../src/client/tool/models/web-card-model.ts'
 import { GenericToolCard } from '../src/client/tool/toolviews/GenericToolCard.tsx'
 import { WebRow, webToolview } from '../src/client/tool/toolviews/web-row.tsx'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { zh as commonZh } from '@anotherharness/ah-client-locale/src/locales/zh.ts'
-import { zh } from '@anotherharness/ah-client-ui-conversation/src/client/locales.ts'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { zh as commonZh } from '@squidharness/squid-client-locale/src/locales/zh.ts'
+import { zh } from '@squidharness/squid-client-ui-conversation/src/client/locales.ts'
+import { PartialArguments } from '@squidharness/squid-util-values'
 
 afterEach(cleanup)
 
 
 const t = makeTranslate(zh, commonZh)
 
-const SEARCH_ARGS = '{"queries":["AnotherHarness"]}'
+const SEARCH_ARGS = '{"queries":["SQUID"]}'
 const FETCH_ARGS = '{"url":"https://example.com/page"}'
 
 interface SearchMeta {
@@ -261,7 +261,7 @@ describe('web toolview registration', () => {
           return () => {}
         },
       },
-    } as unknown as import('@anotherharness/cordis').Context
+    } as unknown as import('@squidharness/cordis').Context
     webToolview.apply(ctx)
     expect(registered.map(r => r.key)).toEqual(['web_search', 'web_fetch'])
     // Both keys claim the conversation locale seat ToolRow's body copy needs.

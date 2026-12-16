@@ -5,18 +5,18 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { describe, expect, it, onTestFinished } from 'vitest'
-import type { EntryOptions } from '@anotherharness/cordis-plugin-loader'
+import type { EntryOptions } from '@squidharness/cordis-plugin-loader'
 import { loadOverlayPatches } from '../packages/boot/app-boot/src/index.ts'
 import { readPluginMeta } from '../packages/boot/app-boot/src/package-meta.ts'
 import { OPTIONAL_BUNDLES, PROFILE_TEMPLATES, bundlePatchPaths, composeEntries, initProfile, readProfileManifest } from '../packages/boot/app-boot/src/profile.ts'
-import type { AhBundleManifest } from '../packages/util/package-manifest/src/types.ts'
+import type { SquidBundleManifest } from '../packages/util/package-manifest/src/types.ts'
 import { createPluginProfile } from '../apps/desktop/src/project-manager.ts'
 
 const root = resolve(import.meta.dirname, '..')
 
 interface Manifest {
   name: string
-  ah?: { bundle?: AhBundleManifest }
+  squid?: { bundle?: SquidBundleManifest }
 }
 
 const bundles = new Map(globSync('packages/*/*/package.json', { cwd: root }).map((path) => {
@@ -26,16 +26,16 @@ const bundles = new Map(globSync('packages/*/*/package.json', { cwd: root }).map
 
 function bundle(name: string): { dir: string; patches: ReturnType<typeof loadOverlayPatches> } {
   const entry = bundles.get(name)
-  if (entry?.manifest.ah?.bundle === undefined) throw new Error(`${name} is not a workspace bundle`)
-  return { dir: entry.dir, patches: bundlePatchPaths(entry.dir, entry.manifest.ah.bundle).flatMap(path => loadOverlayPatches('test', path)) }
+  if (entry?.manifest.squid?.bundle === undefined) throw new Error(`${name} is not a workspace bundle`)
+  return { dir: entry.dir, patches: bundlePatchPaths(entry.dir, entry.manifest.squid.bundle).flatMap(path => loadOverlayPatches('test', path)) }
 }
 
 const lightweight = [
-  '@anotherharness/ah-experimental-session-search',
-  '@anotherharness/ah-experimental-ralph-bundle',
-  '@anotherharness/ah-experimental-terminal-bundle',
-  '@anotherharness/ah-experimental-badge-skill-bundle',
-  '@anotherharness/ah-experimental-session-titles-bundle',
+  '@squidharness/squid-experimental-session-search',
+  '@squidharness/squid-experimental-ralph-bundle',
+  '@squidharness/squid-experimental-terminal-bundle',
+  '@squidharness/squid-experimental-badge-skill-bundle',
+  '@squidharness/squid-experimental-session-titles-bundle',
 ]
 
 function presetRows(entries: EntryOptions[], id: string): EntryOptions[] {
@@ -49,17 +49,17 @@ function flattenRows(entries: EntryOptions[]): EntryOptions[] {
 }
 
 function profileLayers(surface: 'web' | 'desktop'): ReturnType<typeof loadOverlayPatches>[] {
-  const directory = mkdtempSync(join(tmpdir(), 'ah-bundle-compatibility-'))
+  const directory = mkdtempSync(join(tmpdir(), 'squid-bundle-compatibility-'))
   onTestFinished(() => { rmSync(directory, { recursive: true, force: true }) })
   if (surface === 'desktop') createPluginProfile(directory)
   else initProfile(directory, PROFILE_TEMPLATES.web!.bundles)
-  const names = readProfileManifest('test', directory).ah?.profile?.bundles
+  const names = readProfileManifest('test', directory).squid?.profile?.bundles
   if (names === undefined) throw new Error(`${surface} profile has no bundle list`)
   return names.map(name => bundle(name).patches)
 }
 
 describe.each(['web', 'desktop'] as const)('%s optional bundle overrides', (surface) => {
-  const selectedNames = ['@anotherharness/ah-experimental-badge-skill-bundle', '@anotherharness/ah-experimental-ralph-bundle']
+  const selectedNames = ['@squidharness/squid-experimental-badge-skill-bundle', '@squidharness/squid-experimental-ralph-bundle']
 
   it('keeps established selectors for later configuration and disabled overrides', () => {
     const shipped = profileLayers(surface)
@@ -70,9 +70,9 @@ describe.each(['web', 'desktop'] as const)('%s optional bundle overrides', (surf
       { id: 'tool-ralph', config, disabled: true },
     ]], warning => warnings.push(warning))
     expect(warnings).toEqual([])
-    expect(entries.find(row => row.id === 'skill-badge')).toMatchObject({ name: '@anotherharness/ah-skill-badge', disabled: true })
+    expect(entries.find(row => row.id === 'skill-badge')).toMatchObject({ name: '@squidharness/squid-skill-badge', disabled: true })
     expect(flattenRows(entries).find(row => row.id === 'tool-ralph'))
-      .toMatchObject({ name: '@anotherharness/ah-tool-ralph', config, disabled: true })
+      .toMatchObject({ name: '@squidharness/squid-tool-ralph', config, disabled: true })
     expect(entries.find(row => row.id === 'optional-ralph')?.isolate).toEqual({ workflowEngine: true })
   })
 
@@ -91,14 +91,14 @@ describe.each(['web', 'desktop'] as const)('%s optional bundle overrides', (surf
 })
 
 describe('optional bundles', () => {
-  const shipped = ['@anotherharness/ah-base', '@anotherharness/ah-web-app'].map(name => bundle(name).patches)
+  const shipped = ['@squidharness/squid-base', '@squidharness/squid-web-app'].map(name => bundle(name).patches)
 
   it('ships at least one bundle switched off', () => {
     expect(OPTIONAL_BUNDLES.length).toBeGreaterThan(0)
   })
 
   it('keeps the Inspector out of the default plugin list', () => {
-    expect(OPTIONAL_BUNDLES).not.toContain('@anotherharness/ah-experimental-inspector')
+    expect(OPTIONAL_BUNDLES).not.toContain('@squidharness/squid-experimental-inspector')
   })
 
   it.each(OPTIONAL_BUNDLES)('%s composes over the Web profile without a skipped patch', (name) => {
@@ -130,11 +130,11 @@ describe('optional bundles', () => {
   })
 
   it('offers Git Worktrees as one disabled bundle with its runtime and tool', () => {
-    const name = '@anotherharness/ah-experimental-tool-worktree'
+    const name = '@squidharness/squid-experimental-tool-worktree'
     expect(OPTIONAL_BUNDLES).toContain(name)
     for (const template of Object.values(PROFILE_TEMPLATES)) expect(template.bundles).not.toContain(name)
     const rows = composeEntries([...shipped, bundle(name).patches])
-    for (const moduleName of [name, '@anotherharness/ah-experimental-worktree']) {
+    for (const moduleName of [name, '@squidharness/squid-experimental-worktree']) {
       expect(composeEntries(shipped).some(row => row.name === moduleName)).toBe(false)
       expect(rows.filter(row => row.name === moduleName && row.disabled !== true)).toHaveLength(1)
     }
@@ -168,21 +168,21 @@ describe('optional bundles', () => {
     const composed = composeEntries([...shipped, ...lightweight.map(name => bundle(name).patches)])
     const names = flattenRows(composed).map(row => row.name)
     for (const name of [
-      '@anotherharness/ah-tool-session-query',
-      '@anotherharness/ah-tool-ralph', '@anotherharness/ah-tool-terminal',
+      '@squidharness/squid-tool-session-query',
+      '@squidharness/squid-tool-ralph', '@squidharness/squid-tool-terminal',
     ]) expect(names).toContain(name)
     expect(composed.find(row => row.id === 'optional-ralph')?.isolate).toEqual({ workflowEngine: true })
     expect(composed.find(row => row.id === 'optional-persistent-terminals')?.isolate).toEqual({ terminals: true })
     const search = composed.find(row => row.id === 'optional-session-search')
     expect(search?.isolate).toEqual({ sessionQuery: true })
     expect(search?.config).toEqual([
-      { id: 'optional-session-query-sqlite', name: '@anotherharness/ah-session-query-sqlite', config: { path: ':memory:', openAt: 'first-search' } },
-      { id: 'optional-tool-session-query', name: '@anotherharness/ah-tool-session-query' },
+      { id: 'optional-session-query-sqlite', name: '@squidharness/squid-session-query-sqlite', config: { path: ':memory:', openAt: 'first-search' } },
+      { id: 'optional-tool-session-query', name: '@squidharness/squid-tool-session-query' },
     ])
     expect(composed.find(row => row.id === 'session-query-sqlite')?.config).toEqual({ path: ':memory:', openAt: 'never' })
     expect(composed.find(row => row.id === 'session-title-llm')?.disabled).toBe(true)
     expect(composed.find(row => row.id === 'optional-session-title-all-prompts')?.name)
-      .toBe('@anotherharness/ah-session-title-all-prompts-llm')
+      .toBe('@squidharness/squid-session-title-all-prompts-llm')
   })
 
   it('delivers the Schedule service and task page without a Host clock row', () => {
@@ -190,8 +190,8 @@ describe('optional bundles', () => {
     // The delivered composition carries the Host Schedule service and its task
     // page enabled; the clock stays preset-level, so no Host row declares it.
     for (const row of [
-      { id: 'schedule', name: '@anotherharness/ah-schedule' },
-      { id: 'ui-schedule', name: '@anotherharness/ah-client-ui-schedule' },
+      { id: 'schedule', name: '@squidharness/squid-schedule' },
+      { id: 'ui-schedule', name: '@squidharness/squid-client-ui-schedule' },
     ]) {
       expect(composed.filter(entry => entry.id === row.id && entry.name === row.name && entry.disabled !== true))
         .toHaveLength(1)
@@ -219,8 +219,8 @@ describe('optional bundles', () => {
     for (const id of ['preset-standard', 'preset-cordis', 'preset-ptc']) {
       const plugins = presetPlugins(id)
       for (const plugin of [
-        { id: 'time-context', name: '@anotherharness/ah-time-context' },
-        { id: 'tool-schedule', name: '@anotherharness/ah-tool-schedule' },
+        { id: 'time-context', name: '@squidharness/squid-time-context' },
+        { id: 'tool-schedule', name: '@squidharness/squid-tool-schedule' },
       ]) {
         const matches = plugins.filter(row => row.id === plugin.id && row.name === plugin.name)
         expect(matches).toHaveLength(1)
@@ -237,8 +237,8 @@ describe('optional bundles', () => {
       }
     }
     // `minimal` declares neither, so it composes no clock reading and no reminder tool.
-    expect(presetPlugins('preset-minimal').some(row => row.name === '@anotherharness/ah-time-context'
-      || row.name === '@anotherharness/ah-tool-schedule')).toBe(false)
+    expect(presetPlugins('preset-minimal').some(row => row.name === '@squidharness/squid-time-context'
+      || row.name === '@squidharness/squid-tool-schedule')).toBe(false)
   })
 
   it.each(OPTIONAL_BUNDLES)('%s resolves a title, description, and icon in both shipped languages', (name) => {

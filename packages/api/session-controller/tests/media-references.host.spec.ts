@@ -2,9 +2,9 @@ import { appendFile, mkdir, mkdtemp, open, realpath, rm, symlink, writeFile } fr
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { FsError, FsTargetKey, FsVersion } from '@anotherharness/ah-fs'
-import { LocalFileSystem } from '@anotherharness/ah-fs-local'
+import { Context } from '@squidharness/cordis'
+import { FsError, FsTargetKey, FsVersion } from '@squidharness/squid-fs'
+import { LocalFileSystem } from '@squidharness/squid-fs-local'
 import { SessionMediaReferences } from '../src/media-references.ts'
 
 const PNG_BYTES = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3, 4])
@@ -19,7 +19,7 @@ describe('SessionMediaReferences /api/file', () => {
   const contexts: Context[] = []
 
   beforeEach(async () => {
-    root = await realpath(await mkdtemp(join(tmpdir(), 'ah-media-references-')))
+    root = await realpath(await mkdtemp(join(tmpdir(), 'squid-media-references-')))
   })
 
   afterEach(async () => {
@@ -166,7 +166,7 @@ describe('SessionMediaReferences /api/file', () => {
 
   it('reads files and symlink targets outside the default cwd without a workspace registry', async () => {
     const route = await mount()
-    const outside = await mkdtemp(join(tmpdir(), 'ah-media-outside-'))
+    const outside = await mkdtemp(join(tmpdir(), 'squid-media-outside-'))
     try {
       const path = join(outside, 'image.png')
       await writeFile(path, PNG_BYTES)

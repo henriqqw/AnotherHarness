@@ -2,21 +2,21 @@
  * Live Typert Remote dispatch over Cordis Services and registered providers.
  * Unary transport and response envelopes belong to Connection; live Remote
  * streams use the Gateway-owned WebSocket mux.
- * @module @anotherharness/ah-api-gateway
+ * @module @squidharness/squid-api-gateway
  */
 
 import { randomUUID } from 'node:crypto'
-import { Context, Service, symbols } from '@anotherharness/cordis'
+import { Context, Service, symbols } from '@squidharness/cordis'
 import {
   OperatorPeer,
   type ConnectionRpcAttachment,
   type ConnectionRpcHandler,
-} from '@anotherharness/ah-client-connection'
-import { Deque } from '@anotherharness/ah-deque'
-import type { WebUpgradeRoute } from '@anotherharness/ah-host-webserver'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
-import type {} from '@anotherharness/ah-cmdline'
-import z from '@anotherharness/schemastery'
+} from '@squidharness/squid-client-connection'
+import { Deque } from '@squidharness/squid-deque'
+import type { WebUpgradeRoute } from '@squidharness/squid-host-webserver'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
+import type {} from '@squidharness/squid-cmdline'
+import z from '@squidharness/schemastery'
 export type { TypertGatewayFaultDetails } from './remote-error-codes.ts'
 import {
   RemoteError,
@@ -29,7 +29,7 @@ import {
   type RemoteInvocation,
   type TypertCodec,
   type TypertGatewayBinding,
-} from '@anotherharness/ah-typert-protocol'
+} from '@squidharness/squid-typert-protocol'
 import type {
   InvokeRemoteRequest,
   TypertGateway,

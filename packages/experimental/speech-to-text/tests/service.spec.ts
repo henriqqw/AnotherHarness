@@ -1,6 +1,6 @@
 /** Provider routing, cancellation, and fiber-owned registration lifetimes. */
-import { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
+import { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
 import { describe, expect, it, vi } from 'vitest'
 import SpeechToText from '../src/index.ts'
 import type { SpeechPreparationState, SpeechProvider, SpeechProviderId, Transcript } from '../src/types.ts'

@@ -7,25 +7,25 @@
  * Feature-owned rows and sections stay with their features.
  * Export discipline: packages/client/AGENTS.md.
  */
-import type { Context as ClientContext } from '@anotherharness/cordis'
+import type { Context as ClientContext } from '@squidharness/cordis'
 // Type-only: pulls the ctx.remote merge and its fixed Host facts.
-import type {} from '@anotherharness/ah-api-remotes/client'
-import type { ConnectionHandle } from '@anotherharness/ah-client-connection/client'
-import { resolveSlotLabel, slotOptionsOf } from '@anotherharness/ah-client-ui-slots'
-import type { HostObservable } from '@anotherharness/ah-client-ui-slots'
-import { closeTopModal } from '@anotherharness/ah-client-ui-primitives'
+import type {} from '@squidharness/squid-api-remotes/client'
+import type { ConnectionHandle } from '@squidharness/squid-client-connection/client'
+import { resolveSlotLabel, slotOptionsOf } from '@squidharness/squid-client-ui-slots'
+import type { HostObservable } from '@squidharness/squid-client-ui-slots'
+import { closeTopModal } from '@squidharness/squid-client-ui-primitives'
 // Type-only: the settings slot declarations plus the ctx.configForms Context
 // merge. Cross-plugin collaboration goes through the service, never a value
 // import (client bundle purity gate).
-import type { SettingsNavGroup, SettingsNavigation } from '@anotherharness/ah-client-ui-settings/client'
+import type { SettingsNavGroup, SettingsNavigation } from '@squidharness/squid-client-ui-settings/client'
 // Type-only: pulls ctx.locale into this program.
-import type {} from '@anotherharness/ah-client-locale/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-session/client'
+import type {} from '@squidharness/squid-client-locale/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-session/client'
 import type {
   SettingsOnboardingStep, SettingsRootInjected, SettingsSectionRow,
 } from './shell-contract.ts'
-import type { ShortcutCommandId } from '@anotherharness/ah-client-shortcuts/client'
+import type { ShortcutCommandId } from '@squidharness/squid-client-shortcuts/client'
 import { createSettingsShellStore } from './shell-store.ts'
 import { SettingsRoot } from './SettingsRoot.tsx'
 import { DesktopUpdateBadge } from './DesktopUpdateIndicator.tsx'
@@ -52,7 +52,7 @@ export type { SettingsDocumentState } from './settings-document-store.ts'
 export { SettingsDocumentStore } from './settings-document-store.ts'
 export type { SettingsKey } from './locales.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Shell chrome + shell-owned General section copy. */
     settings: SettingsKey
@@ -107,7 +107,8 @@ export function apply(ctx: ClientContext): void {
   }, CurrentVersionRow))
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'ui-settings-general: dictionaries')
   const connection = ctx.get('connection') as ConnectionHandle
-  const carrier = (globalThis as typeof globalThis & { ahDesktop?: { protocolVersion: number; updates?: DesktopUpdateBridge } }).ahDesktop
+  type CarrierGlobal = typeof globalThis & { squidDesktop?: { protocolVersion: number; updates?: DesktopUpdateBridge } }
+  const carrier = (globalThis as CarrierGlobal).squidDesktop
   const desktopUpdate = new DesktopUpdateSource(carrier?.protocolVersion === 1 ? carrier.updates : undefined)
   ctx.effect(() => () => { desktopUpdate.dispose() }, 'ui-settings-general: desktop update carrier')
   ctx.slots.inject('sidebar.toggle.badge', () => ctx.slots.register({

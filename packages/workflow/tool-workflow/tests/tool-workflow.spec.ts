@@ -1,29 +1,29 @@
-import { provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
+import { provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { TOOL_ABORTED_BEFORE_DISPATCH } from '@anotherharness/ah-tools'
-import type { ToolExecutionResult, ToolExecutionToken } from '@anotherharness/ah-tools'
-import type { Agent } from '@anotherharness/ah-agent'
-import { unsupportedInbox } from '@anotherharness/ah-agent-loop-testkit'
-import { WorkflowRunId, WorkflowEngine } from '@anotherharness/ah-workflow'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { TOOL_ABORTED_BEFORE_DISPATCH } from '@squidharness/squid-tools'
+import type { ToolExecutionResult, ToolExecutionToken } from '@squidharness/squid-tools'
+import type { Agent } from '@squidharness/squid-agent'
+import { unsupportedInbox } from '@squidharness/squid-agent-loop-testkit'
+import { WorkflowRunId, WorkflowEngine } from '@squidharness/squid-workflow'
 import type {
   WorkflowAgentEndInfo, WorkflowAgentInfo, WorkflowResult, WorkflowRun,
   WorkflowRunId as WorkflowRunIdType, WorkflowStartRequest,
-} from '@anotherharness/ah-workflow'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import type { JobId } from '@anotherharness/ah-jobs'
-import AgentRegistry from '@anotherharness/ah-agent'
-import LocalJobRegistry from '@anotherharness/ah-jobs-local'
-import * as ToolTasks from '@anotherharness/ah-tool-jobs'
-import SubagentRuntime from '@anotherharness/ah-subagent'
-import PtcWorkflowEngine from '@anotherharness/ah-workflow-ptc'
+} from '@squidharness/squid-workflow'
+import { ToolCallId } from '@squidharness/squid-llm'
+import type { JobId } from '@squidharness/squid-jobs'
+import AgentRegistry from '@squidharness/squid-agent'
+import LocalJobRegistry from '@squidharness/squid-jobs-local'
+import * as ToolTasks from '@squidharness/squid-tool-jobs'
+import SubagentRuntime from '@squidharness/squid-subagent'
+import PtcWorkflowEngine from '@squidharness/squid-workflow-ptc'
 import { mountWorkflowRuntime } from '../../workflow-ptc/tests/setup.ts'
 import * as toolWorkflow from '../src/index.ts'
 import type {} from '../src/types.ts'
-import { Session, SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+import { Session, SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 
 const testToolSignal = new AbortController().signal
 
@@ -130,7 +130,7 @@ function execute(ctx: Context, args: unknown, extra?: {
   })
 }
 
-describe('ah-tool-workflow', () => {
+describe('squid-tool-workflow', () => {
   it('starts a run with the script/args/parent/signal and renders the completed value', async () => {
     const { ctx, engine, parent } = await setup()
     const controller = new AbortController()
@@ -594,7 +594,7 @@ describe('ah-tool-workflow', () => {
       const result = await execute(ctx, { script: SCRIPT, meta: META, run_in_background: true }, { agent: parent })
       expect(result.isError).toBe(true)
       expect((result.content[0] as { text: string }).text)
-        .toContain('background jobs unavailable: load @anotherharness/ah-jobs and @anotherharness/ah-tool-jobs')
+        .toContain('background jobs unavailable: load @squidharness/squid-jobs and @squidharness/squid-tool-jobs')
     })
 
     it('a disabled composition hides the parameter and rejects the call', async () => {

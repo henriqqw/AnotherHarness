@@ -12,8 +12,8 @@
  * route regardless of what any client disables.
  */
 
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type { ComposerBlock, ComposerBlocks } from '../contract/composer-blocks.ts'
 
 /** The per-session composer-block registry (one instance per plugin fiber). */

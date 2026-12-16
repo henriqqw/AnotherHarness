@@ -1,15 +1,15 @@
 /** Registers the sidebar shell and global panel navigation. */
-import type {} from '@anotherharness/ah-client-product-analytics/client'
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { resolveSlotLabel } from '@anotherharness/ah-client-ui-slots'
-import type { MainPanelId } from '@anotherharness/ah-client-ui-layout/client'
+import type {} from '@squidharness/squid-client-product-analytics/client'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { resolveSlotLabel } from '@squidharness/squid-client-ui-slots'
+import type { MainPanelId } from '@squidharness/squid-client-ui-layout/client'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@anotherharness/ah-client-locale/client'
+import type {} from '@squidharness/squid-client-locale/client'
 // Type-only: pulls the SlotRegistry service merge (ctx.slots).
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
 // Type-only: pulls the Session root standard-props merge.
-import type {} from '@anotherharness/ah-client-ui-session/client'
+import type {} from '@squidharness/squid-client-ui-session/client'
 import type { SidebarPanelMetadata, SidebarRootInjected } from './contract/slots.ts'
 import { HeaderLeadingControls } from './HeaderLeadingControls.tsx'
 import { SidebarRoot } from './SidebarRoot.tsx'
@@ -22,7 +22,7 @@ export type {
 } from './contract/slots.ts'
 export type { SidebarKey } from './locales.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Sidebar controls and global panel copy. */
     sidebar: SidebarKey

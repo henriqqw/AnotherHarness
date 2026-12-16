@@ -2,11 +2,11 @@
  * Browser-safe vocabulary of the skill catalog: source entries, source
  * listings, reviews, installed-skill views, Remote requests and failure codes,
  * and the `skill-catalog/changed` Host event.
- * @module @anotherharness/ah-skill-catalog/types
+ * @module @squidharness/squid-skill-catalog/types
  */
-import type { Branded } from '@anotherharness/ah-brand'
-import type {} from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-typert-protocol'
+import type { Branded } from '@squidharness/squid-brand'
+import type {} from '@squidharness/cordis'
+import type {} from '@squidharness/squid-typert-protocol'
 
 /** Host-assigned identity of one skill source, matching `^[a-z0-9][a-z0-9-]{0,63}$`. */
 export type SkillSourceId = Branded<'SkillSourceId'>
@@ -182,7 +182,7 @@ export interface InstalledSkillFile {
 export interface SkillShadow {
   /** `global` or the id of the agent preset whose view the winner came from. */
   readonly view: string
-  /** Discovery source of the winning skill, such as `user-ah`. */
+  /** Discovery source of the winning skill, such as `user-squid`. */
   readonly source: string
   /** Provider of the winning skill, such as `filesystem`. */
   readonly provider: string
@@ -261,7 +261,7 @@ export interface SkillRemoval {
   readonly removed: true
 }
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** The source entry is refused; nothing was saved. */
     'skill-catalog/invalid-source': { readonly reason: SkillSourceRejection }
@@ -288,7 +288,7 @@ declare module '@anotherharness/ah-typert-protocol' {
   }
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /**
      * Sources, refresh records, or the installed-skill ledger changed, or an

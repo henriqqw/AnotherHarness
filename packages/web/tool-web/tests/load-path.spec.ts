@@ -6,14 +6,14 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import WebRuntime from '@anotherharness/ah-web'
-import * as toolWeb from '@anotherharness/ah-tool-web'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import WebRuntime from '@squidharness/squid-web'
+import * as toolWeb from '@squidharness/squid-tool-web'
 
-describe('ah-tool-web real-load-path guard', () => {
+describe('squid-tool-web real-load-path guard', () => {
   it('has no default export and keeps name/inject/Config through unwrapExports', () => {
     expect('default' in toolWeb).toBe(false)
 

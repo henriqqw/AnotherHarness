@@ -1,8 +1,8 @@
 /** Spec terminal/0001 AC-2 and AC-3: live views of agent terminals with take-over and give-back. */
-import { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { SessionId } from '@anotherharness/ah-session'
-import type { TerminalSessionSnapshot } from '@anotherharness/ah-terminal'
+import { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import type { SessionId } from '@squidharness/squid-session'
+import type { TerminalSessionSnapshot } from '@squidharness/squid-terminal'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { TerminalController, type ConfigInput } from '../src/index.ts'
 import { agentTerminalError, agentTerminalInfo } from '../src/agent-terminals.ts'
@@ -29,7 +29,7 @@ function fakeTerminals() {
     observe: vi.fn((_owner: Agent, id: string, listener: (data: string) => void) => {
       if (id !== 'pty-1') throw codeError('NO_SESSION')
       listeners.add(listener)
-      return { screen: 'ah> ', dispose: () => { listeners.delete(listener) } }
+      return { screen: 'squid> ', dispose: () => { listeners.delete(listener) } }
     }),
     takeOver: vi.fn(() => { snapshots[0] = { ...snapshots[0]!, controlledBy: 'user' } }),
     giveBack: vi.fn(() => { const { controlledBy: _drop, ...rest } = snapshots[0]!; snapshots[0] = rest }),
@@ -69,7 +69,7 @@ describe('agent terminals', () => {
     const { controller, agent, terminals, listeners } = setup()
     const abort = new AbortController()
     const stream = controller.followAgent(agent, 'pty-1', abort.signal)[Symbol.asyncIterator]()
-    expect(await next(stream)).toMatchObject({ type: 'snapshot', screen: 'ah> ', info: { id: 'pty-1', title: 'build', agentControl: 'agent' } })
+    expect(await next(stream)).toMatchObject({ type: 'snapshot', screen: 'squid> ', info: { id: 'pty-1', title: 'build', agentControl: 'agent' } })
     for (const listener of listeners) listener('ls\n')
     expect(await next(stream)).toEqual({ type: 'output', sequence: 1, data: 'ls\n' })
     controller.takeOverAgent(agent, 'pty-1')

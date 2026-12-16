@@ -48,7 +48,7 @@ const roots: string[] = []
 afterEach(() => { for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true }) })
 
 function fixture(): string {
-  const root = mkdtempSync(join(tmpdir(), 'ah-persistence-changes-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid-persistence-changes-'))
   roots.push(root)
   mkdirSync(join(root, 'docs/persistence-changes'), { recursive: true })
   return root
@@ -806,10 +806,10 @@ describe('persistence changes current-tree commands', () => {
     writeFileSync(join(physical, 'format.ts'), "interface HeaderLine { type: 'session'; version: number; id: string; delegationDepth: number }; export {}\n")
     const session = join(root, 'packages/core/session/src')
     mkdirSync(session, { recursive: true })
-    writeFileSync(join(session, '../package.json'), JSON.stringify({ name: '@anotherharness/ah-session' }))
+    writeFileSync(join(session, '../package.json'), JSON.stringify({ name: '@squidharness/squid-session' }))
     writeFileSync(join(root, 'tsconfig.host.json'), JSON.stringify({ compilerOptions: {
       target: 'ESNext', module: 'ESNext', moduleResolution: 'Bundler', types: [], skipLibCheck: true,
-      paths: { '@anotherharness/ah-session/types': ['./packages/core/session/src/types.ts'] },
+      paths: { '@squidharness/squid-session/types': ['./packages/core/session/src/types.ts'] },
     } }))
     const source = [
       '/** Experimental plugin records. */', 'export interface PluginRecordMap {}',

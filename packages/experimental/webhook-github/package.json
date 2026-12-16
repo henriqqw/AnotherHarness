@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-webhook-github",
-  "description": "Signed GitHub HTTP webhook adapter for the AnotherHarness webhook runtime",
+  "name": "@squidharness/squid-webhook-github",
+  "description": "Signed GitHub HTTP webhook adapter for the SQUID webhook runtime",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -35,24 +35,24 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-credentials": "workspace:*",
-    "@anotherharness/ah-host-webserver": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-webhook": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-credentials": "workspace:*",
+    "@squidharness/squid-host-webserver": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-webhook": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/ah-util-values": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/squid-util-values": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
     "@octokit/webhooks": "^14.2.0"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-credentials": "workspace:*",
-    "@anotherharness/ah-host-webserver": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-webhook": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-credentials": "workspace:*",
+    "@squidharness/squid-host-webserver": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-webhook": "workspace:*"
   }
 }

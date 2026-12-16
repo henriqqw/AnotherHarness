@@ -1,18 +1,18 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry, { installModelSelection, type Agent, type ModelSelectionRef } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import LlmRuntime, { createUserMessage, LlmError, type GenerateOptions } from '@anotherharness/ah-llm'
-import { toPiContext } from '@anotherharness/ah-llm-pi-ai/src/context.ts'
-import SessionStore, { Session, SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { defineContentToolFixture } from '@anotherharness/ah-tools'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry, { installModelSelection, type Agent, type ModelSelectionRef } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import LlmRuntime, { createUserMessage, LlmError, type GenerateOptions } from '@squidharness/squid-llm'
+import { toPiContext } from '@squidharness/squid-llm-pi-ai/src/context.ts'
+import SessionStore, { Session, SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { defineContentToolFixture } from '@squidharness/squid-tools'
 import { MockAdapter, textResponse } from './mock-adapter.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
-    'test-compaction': { kind: 'test-compaction' } & import('@anotherharness/ah-llm').ContextFormed
+    'test-compaction': { kind: 'test-compaction' } & import('@squidharness/squid-llm').ContextFormed
   }
 }
 

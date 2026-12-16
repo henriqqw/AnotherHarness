@@ -1,5 +1,5 @@
-import z from '@anotherharness/schemastery'
-import { WebhookRuleId } from '@anotherharness/ah-webhook'
+import z from '@squidharness/schemastery'
+import { WebhookRuleId } from '@squidharness/squid-webhook'
 
 export const name = 'github-webhook-real-e2e-rule'
 export const inject = ['webhookRuntime']

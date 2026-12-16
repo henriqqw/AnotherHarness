@@ -1,6 +1,6 @@
 /** Credit introduction retains the action ordering selected on first entry. */
 import type { RefObject } from 'react'
-import { Button } from '@anotherharness/ah-client-ui-primitives'
+import { Button } from '@squidharness/squid-client-ui-primitives'
 import type { DesktopOnboardingProps } from './onboarding-contract.ts'
 import { OnboardingIllustration } from './OnboardingIllustration.tsx'
 import art from './assets/onboarding-recharge.png'

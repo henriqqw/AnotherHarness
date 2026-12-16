@@ -1,14 +1,14 @@
 /** Spec session/0001 AC-7 and AC-8: permanent Session deletion through the Session Controller. */
 
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent, AgentHandle, CreateAgentOptions } from '@anotherharness/ah-agent'
-import SessionStore from '@anotherharness/ah-session'
-import type { SessionId } from '@anotherharness/ah-session'
-import { SessionAlreadyOwnedError } from '@anotherharness/ah-session-persistence'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import { WorkspaceActiveSessionError } from '@anotherharness/ah-workspace'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent, AgentHandle, CreateAgentOptions } from '@squidharness/squid-agent'
+import SessionStore from '@squidharness/squid-session'
+import type { SessionId } from '@squidharness/squid-session'
+import { SessionAlreadyOwnedError } from '@squidharness/squid-session-persistence'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import { WorkspaceActiveSessionError } from '@squidharness/squid-workspace'
 import { createSessionTestRemote, installSessionReadTestServices } from './test-remote.ts'
 
 const sid = (id: string): SessionId => id as SessionId

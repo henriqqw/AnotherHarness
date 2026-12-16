@@ -1,6 +1,6 @@
 /** Model and UI rendering for persistent terminal tool results. */
 
-import { TextRetainer } from '@anotherharness/ah-output-retention'
+import { TextRetainer } from '@squidharness/squid-output-retention'
 
 interface RenderedSessionStatusRunning {
   kind: 'running'

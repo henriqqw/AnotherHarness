@@ -5,19 +5,19 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import AgentRegistry from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import ComputerUseRegistry from '@anotherharness/ah-computer-use'
-import LocalAttachmentStore from '@anotherharness/ah-attachment-local'
-import LlmRuntime, { LlmAdapter, ToolCallId, createUserMessage } from '@anotherharness/ah-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@anotherharness/ah-llm'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import AgentRegistry from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import ComputerUseRegistry from '@squidharness/squid-computer-use'
+import LocalAttachmentStore from '@squidharness/squid-attachment-local'
+import LlmRuntime, { LlmAdapter, ToolCallId, createUserMessage } from '@squidharness/squid-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@squidharness/squid-llm'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
 import * as NativeProvider from '../src/index.ts'
 import { resetFixture, screenshotBase64 } from './fixtures/cua-driver.ts'
 
@@ -57,23 +57,23 @@ afterEach(async () => {
 
 it('loads from cordis.yml and logs the native screenshot before the next model request', async () => {
   resetFixture()
-  root = await mkdtemp(join(tmpdir(), 'ah-native-composition-'))
+  root = await mkdtemp(join(tmpdir(), 'squid-native-composition-'))
   const configPath = join(root, 'cordis.yml')
   const modules = new Map<string, unknown>([
-    ['@anotherharness/ah-llm', LlmRuntime],
-    ['@anotherharness/ah-session', SessionStore],
-    ['@anotherharness/ah-session-projection', SessionProjectionRegistry],
-    ['@anotherharness/ah-system-prompt', SystemPrompt],
-    ['@anotherharness/ah-tools', ToolRuntime],
-    ['@anotherharness/ah-agent', AgentRegistry],
-    ['@anotherharness/ah-agent-loop', AgentLoop],
-    ['@anotherharness/ah-attachment-local', LocalAttachmentStore],
-    ['@anotherharness/ah-computer-use', ComputerUseRegistry],
-    ['@anotherharness/ah-experimental-computer-use-cua-driver-native', NativeProvider],
+    ['@squidharness/squid-llm', LlmRuntime],
+    ['@squidharness/squid-session', SessionStore],
+    ['@squidharness/squid-session-projection', SessionProjectionRegistry],
+    ['@squidharness/squid-system-prompt', SystemPrompt],
+    ['@squidharness/squid-tools', ToolRuntime],
+    ['@squidharness/squid-agent', AgentRegistry],
+    ['@squidharness/squid-agent-loop', AgentLoop],
+    ['@squidharness/squid-attachment-local', LocalAttachmentStore],
+    ['@squidharness/squid-computer-use', ComputerUseRegistry],
+    ['@squidharness/squid-experimental-computer-use-cua-driver-native', NativeProvider],
   ])
   await writeFile(configPath, [...modules.keys()].flatMap(name => [
     `- name: '${name}'`,
-    ...name === '@anotherharness/ah-attachment-local' ? ['  config:', `    ahHome: ${JSON.stringify(root)}`] : [],
+    ...name === '@squidharness/squid-attachment-local' ? ['  config:', `    squidHome: ${JSON.stringify(root)}`] : [],
   ]).join('\n') + '\n')
 
   const context = ctx = new Context()

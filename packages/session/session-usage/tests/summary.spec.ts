@@ -4,11 +4,11 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { emptyTotals } from '@anotherharness/ah-session-usage/src/ledger.ts'
-import type { UsageLedgerRow } from '@anotherharness/ah-session-usage/src/ledger.ts'
+import { emptyTotals } from '@squidharness/squid-session-usage/src/ledger.ts'
+import type { UsageLedgerRow } from '@squidharness/squid-session-usage/src/ledger.ts'
 import {
   addDays, aggregateUsage, heatmapOf, LocalDays, mondayOf, streakOf,
-} from '@anotherharness/ah-session-usage/src/summary.ts'
+} from '@squidharness/squid-session-usage/src/summary.ts'
 
 const HOUR = 3_600_000
 const hourOf = (iso: string): number => Date.parse(iso) / HOUR

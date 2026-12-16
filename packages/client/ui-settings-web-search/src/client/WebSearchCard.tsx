@@ -4,9 +4,9 @@
  * domain, never into the settings section, so the literal never rides a response.
  */
 
-import type {} from '@anotherharness/ah-client-ui-plugin-manager/client'
-import { SettingsForm, SettingsSecretField, SettingsValueField } from '@anotherharness/ah-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-plugin-manager/client'
+import { SettingsForm, SettingsSecretField, SettingsValueField } from '@squidharness/squid-client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import { formLabels } from './locales.ts'
 import type { WebSearchCardFace } from './web-search-card-controller.ts'
 

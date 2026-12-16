@@ -3,11 +3,11 @@
  * pi-ai's flattened error text cannot carry: HTTP status, requested retry
  * delay, and provider request id.
  *
- * @module ah-llm-pi-ai/response-facts
+ * @module squid-llm-pi-ai/response-facts
  */
 
-import { parseProviderHeaders } from '@anotherharness/ah-llm'
-import type { LlmFailure } from '@anotherharness/ah-llm'
+import { parseProviderHeaders } from '@squidharness/squid-llm'
+import type { LlmFailure } from '@squidharness/squid-llm'
 
 /**
  * pi-ai 1.0.2 chat APIs that hand `options.fetch` to their HTTP client.
@@ -38,7 +38,7 @@ export interface ResponseObserver {
 
 /**
  * Create a fetch that forwards to the `globalThis.fetch` current at call time,
- * so a global dispatcher such as the proxy that `ah-http-proxy` installs keeps
+ * so a global dispatcher such as the proxy that `squid-http-proxy` installs keeps
  * routing the request. It passes no dispatcher, returns the `Response`
  * unchanged, and never reads or clones its body.
  * @returns the fetch and a reader of the facts it recorded.

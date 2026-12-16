@@ -38,14 +38,14 @@ export async function extractHelper(archive: string, directory: string): Promise
   for (const entry of entries) {
     const path = entry.path.replace(/\/$/, '')
     if (!['File', 'Directory'].includes(entry.type) || path.split('/').some(part => part === '..' || part === '.' || part === '')
-      || path.includes('\\') || !path.startsWith('ah-ssh-helper') || (path !== 'ah-ssh-helper' && !path.startsWith('ah-ssh-helper/')) || seen.has(path)) {
+      || path.includes('\\') || !path.startsWith('squid-ssh-helper') || (path !== 'squid-ssh-helper' && !path.startsWith('squid-ssh-helper/')) || seen.has(path)) {
       throw new Error(`Invalid SSH helper archive entry: ${entry.path} (${entry.type})`)
     }
     seen.add(path)
   }
-  if (!seen.has('ah-ssh-helper/manifest.json')) throw new Error('SSH helper archive has no manifest.json')
+  if (!seen.has('squid-ssh-helper/manifest.json')) throw new Error('SSH helper archive has no manifest.json')
   await extract({ file: archive, cwd: directory, strict: true })
-  return join(directory, 'ah-ssh-helper')
+  return join(directory, 'squid-ssh-helper')
 }
 
 /**
@@ -83,15 +83,15 @@ export async function runArtifactDriver(config: string, report: string, sandbox:
  */
 export function artifactComposition(connection: { id: string; name: string; config: object }, workspace: string): string {
   const rows = [
-    { id: 'projections', name: '@anotherharness/ah-session-projection' },
-    { id: 'policy', name: '@anotherharness/ah-sandbox-policy', config: { mode: 'workspace-write', workspaceRoot: workspace } },
+    { id: 'projections', name: '@squidharness/squid-session-projection' },
+    { id: 'policy', name: '@squidharness/squid-sandbox-policy', config: { mode: 'workspace-write', workspaceRoot: workspace } },
     connection,
-    { id: 'fs', name: '@anotherharness/ah-fs-ssh' },
-    { id: 'subprocess', name: '@anotherharness/ah-subprocess-ssh' },
-    { id: 'sandbox', name: '@anotherharness/ah-sandbox-ssh' },
+    { id: 'fs', name: '@squidharness/squid-fs-ssh' },
+    { id: 'subprocess', name: '@squidharness/squid-subprocess-ssh' },
+    { id: 'sandbox', name: '@squidharness/squid-sandbox-ssh' },
   ]
   return rows.map(row => `- ${JSON.stringify(row)}`).join('\n')
-    + '\n- id: ptc\n  name: "@anotherharness/ah-ptc-runtime-node"\n  inject: [ssh]\n  config:\n    launch: !!js ctx.ssh.ptcLaunch\n'
+    + '\n- id: ptc\n  name: "@squidharness/squid-ptc-runtime-node"\n  inject: [ssh]\n  config:\n    launch: !!js ctx.ssh.ptcLaunch\n'
 }
 
 /**
@@ -110,7 +110,7 @@ export async function verifySshHelper(argv: string[]): Promise<void> {
   const archive = resolve(values.archive)
   const checksum = (await readFile(`${archive}.sha256`, 'utf8')).split(/\s/)[0]
   if (await fileDigest(archive) !== checksum) throw new Error('SSH helper archive checksum mismatch')
-  const temporary = await realpath(await mkdtemp(join(homedir(), '.ah-helper-check-')))
+  const temporary = await realpath(await mkdtemp(join(homedir(), '.squid-helper-check-')))
   try {
     const installed = await extractHelper(archive, temporary)
     const manifest = await verifyPayload(installed)
@@ -129,12 +129,12 @@ export async function verifySshHelper(argv: string[]): Promise<void> {
       await chmod(join(bin, 'bwrap'), 0o755)
       path = `${bin}:${path}`
     }
-    const executable = join(installed, 'ah-ssh-helper')
+    const executable = join(installed, 'squid-ssh-helper')
     const helperHash = await fileDigest(executable)
     const environment = {
-      HOME: home, PATH: process.env.PATH, AH_HOME: join(home, 'ah'),
-      TSX_TSCONFIG_PATH: join(root, 'tsconfig.base.json'), AH_TELEMETRY_DISABLED: '1',
-      ...(values.backend === undefined ? {} : { AH_EXPECT_SANDBOX_RUNNER: values.backend }),
+      HOME: home, PATH: process.env.PATH, SQUID_HOME: join(home, 'squid'),
+      TSX_TSCONFIG_PATH: join(root, 'tsconfig.base.json'), SQUID_TELEMETRY_DISABLED: '1',
+      ...(values.backend === undefined ? {} : { SQUID_EXPECT_SANDBOX_RUNNER: values.backend }),
     }
     const runs = await Promise.allSettled([0, 1].map(async (index) => {
       const cwd = join(workspace, String(index))

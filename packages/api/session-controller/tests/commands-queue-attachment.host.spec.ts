@@ -1,24 +1,24 @@
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent, Inbox, ModelSelectionRef } from '@anotherharness/ah-agent'
-import { AttachmentError, AttachmentId } from '@anotherharness/ah-attachment'
-import type { ImageAttachmentRef } from '@anotherharness/ah-attachment'
-import { createAssistantMessage, createUserMessage, MessageId } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent, Inbox, ModelSelectionRef } from '@squidharness/squid-agent'
+import { AttachmentError, AttachmentId } from '@squidharness/squid-attachment'
+import type { ImageAttachmentRef } from '@squidharness/squid-attachment'
+import { createAssistantMessage, createUserMessage, MessageId } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
 import SessionStore, {
   SESSION_FORMAT_VERSION, Session, SessionId, SessionLogOffset, SessionSeq,
-} from '@anotherharness/ah-session'
-import type { SessionEvent, SessionHeader, UserMessage } from '@anotherharness/ah-session'
-import { snapshotSubagentDescriptor, SUBAGENT_DESCRIPTOR_VERSION } from '@anotherharness/ah-subagent'
-import { subagentIdentityProjectionDefinition } from '@anotherharness/ah-subagent/src/projection.ts'
+} from '@squidharness/squid-session'
+import type { SessionEvent, SessionHeader, UserMessage } from '@squidharness/squid-session'
+import { snapshotSubagentDescriptor, SUBAGENT_DESCRIPTOR_VERSION } from '@squidharness/squid-subagent'
+import { subagentIdentityProjectionDefinition } from '@squidharness/squid-subagent/src/projection.ts'
 import { describe, expect, it, vi } from 'vitest'
 import { ApiSessionAgentController } from '../src/agent.ts'
 import { SessionCommandController } from '../src/commands.ts'
-import { createInboxStub } from '@anotherharness/ah-agent-loop-testkit'
+import { createInboxStub } from '@squidharness/squid-agent-loop-testkit'
 import { installSessionReadTestServices, testSessionPersistence } from './test-remote.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

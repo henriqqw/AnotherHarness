@@ -3,7 +3,7 @@ description: "面向选择、挂载或排查持久 workspace 记录与会话头�
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-workspace
+# @squidharness/squid-workspace
 
 [English](README.md) | 中文
 
@@ -36,14 +36,14 @@ kind: "package-reference"
 此包需要会话存储、会话持久化后端，以及保存其记录的存储行。最小组合如下：
 
 ```yaml
-- name: '@anotherharness/ah-session'
-- name: '@anotherharness/ah-session-persistence-jsonl'
-- name: '@anotherharness/ah-storage'
-- name: '@anotherharness/ah-storage-json'
-- name: '@anotherharness/ah-storage-domain'
+- name: '@squidharness/squid-session'
+- name: '@squidharness/squid-session-persistence-jsonl'
+- name: '@squidharness/squid-storage'
+- name: '@squidharness/squid-storage-json'
+- name: '@squidharness/squid-storage-domain'
   config:
     backend: json
-- name: '@anotherharness/ah-workspace'
+- name: '@squidharness/squid-workspace'
 ```
 
 挂载这些行之后，创建项目会立即出现在列表中并在重启后保留；首次启动还会按会话运行的目录对既有会话分组。如果缺少某个必需依赖，workspace 功能会一直不可用，直到它被挂载。

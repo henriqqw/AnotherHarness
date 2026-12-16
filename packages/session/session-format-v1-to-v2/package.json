@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-session-format-v1-to-v2",
+  "name": "@squidharness/squid-session-format-v1-to-v2",
   "description": "Frozen released-v1 Session codec and assistant-stream migration to v2",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -26,7 +26,7 @@
     "lib/types/**/*.d.ts"
   ],
   "license": "MIT",
-  "ah": {
+  "squid": {
     "sessionFormatMigration": {
       "from": 1,
       "to": 2,
@@ -39,16 +39,16 @@
     }
   },
   "dependencies": {
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session-format": "workspace:*",
-    "@anotherharness/ah-session-format-v0-to-v1": "workspace:*",
-    "@anotherharness/ah-util-values": "workspace:*"
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session-format": "workspace:*",
+    "@squidharness/squid-session-format-v0-to-v1": "workspace:*",
+    "@squidharness/squid-util-values": "workspace:*"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-session": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-session": "workspace:*"
   }
 }

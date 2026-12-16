@@ -10,15 +10,15 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import type { SessionListState, SessionSummary } from '@anotherharness/ah-api-session-controller/client'
-import type { WorkspaceId, WorkspaceSnapshot } from '@anotherharness/ah-api-workspace-controller/client'
-import type { SessionStatusSnapshot } from '@anotherharness/ah-client-ui-session/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { GlobalStandardProps, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import { bindSnapshotSelector, makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { en as commonEn } from '@anotherharness/ah-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@anotherharness/ah-client-locale/src/locales/zh.ts'
+import type { SessionListState, SessionSummary } from '@squidharness/squid-api-session-controller/client'
+import type { WorkspaceId, WorkspaceSnapshot } from '@squidharness/squid-api-workspace-controller/client'
+import type { SessionStatusSnapshot } from '@squidharness/squid-client-ui-session/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { GlobalStandardProps, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import { bindSnapshotSelector, makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { en as commonEn } from '@squidharness/squid-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@squidharness/squid-client-locale/src/locales/zh.ts'
 import type {
   MenuOpenState, RowToast, RowToastState, SessionArchiveConfirmInjected, SessionArchiveConfirmRequest,
   SessionRenameDialogInjected, SessionRenameTarget, SessionDeleteConfirmInjected, SessionDeleteConfirmRequest,
@@ -34,7 +34,7 @@ import { RowActionToast } from '../src/client/session-actions/RowActionToast.tsx
 import { createWorkspaceViewStore } from '../src/client/stores.ts'
 import { en, zh } from '../src/client/locales.ts'
 import { ShortcutRegistry } from '../../shortcuts/src/client/registry.ts'
-import type { ShortcutCommandId } from '@anotherharness/ah-client-shortcuts/client'
+import type { ShortcutCommandId } from '@squidharness/squid-client-shortcuts/client'
 
 afterEach(cleanup)
 
@@ -600,7 +600,7 @@ describe('SessionArchiveConfirmDialog', () => {
 
 // A provider outside this package may merge its own family into the kind map;
 // the dialog must describe it without knowing its copy.
-declare module '@anotherharness/ah-workspace/types' {
+declare module '@squidharness/squid-workspace/types' {
   interface SessionActivityKindMap {
     probe: true
   }

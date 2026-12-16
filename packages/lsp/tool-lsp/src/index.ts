@@ -3,21 +3,21 @@
  * (`goToDefinition`/`findReferences`/`goToImplementation`/`hover`); it converts one-based UTF-16
  * cursor coordinates to the seam's zero-based positions, requires the session workspace with no
  * fallback, caps and renders results, and attaches a configurable timeout budget for
- * `ah-tool-call-timeout-policy` to enforce. It runtime-injects only `tools`, `lsp`, and `systemPrompt` and
+ * `squid-tool-call-timeout-policy` to enforce. It runtime-injects only `tools`, `lsp`, and `systemPrompt` and
  * imports no provider.
  *
  * Namespace plugin (named exports, no default export).
- * @module @anotherharness/ah-tool-lsp
+ * @module @squidharness/squid-tool-lsp
  */
 
-import type {} from '@anotherharness/ah-working-directory'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { defineTool } from '@anotherharness/ah-tools'
-import { LspError } from '@anotherharness/ah-lsp'
-import type {} from '@anotherharness/ah-lsp'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
-import { assertNever } from '@anotherharness/ah-util-values'
+import type {} from '@squidharness/squid-working-directory'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { defineTool } from '@squidharness/squid-tools'
+import { LspError } from '@squidharness/squid-lsp'
+import type {} from '@squidharness/squid-lsp'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
+import { assertNever } from '@squidharness/squid-util-values'
 import {
   DEFAULT_MAX_LOCATIONS,
   DEFAULT_MAX_RESULT_CHARS,

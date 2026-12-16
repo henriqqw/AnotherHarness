@@ -3,20 +3,20 @@
  * The account takeover inside the shipped composition: the frame-wide notice
  * chain, the account settings page, and the one shared native Platform host.
  */
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, screen } from '@testing-library/react'
-import { SlotTestRuntime, stubConfigForm, usePinnedBrowserLanguages } from '@anotherharness/ah-client-test-runtime'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import type { SessionLiveEventEntry, SessionReference } from '@anotherharness/ah-api-session-controller/client'
-import type { SessionId, SessionSeq } from '@anotherharness/ah-session/types'
-import type { WorkspaceId } from '@anotherharness/ah-workspace/types'
-import type { AccountView } from '@anotherharness/ah-deepseek-account/types'
-import type { ThemeSnapshot } from '@anotherharness/ah-client-ui-theme/client'
+import { SlotTestRuntime, stubConfigForm, usePinnedBrowserLanguages } from '@squidharness/squid-client-test-runtime'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import type { SessionLiveEventEntry, SessionReference } from '@squidharness/squid-api-session-controller/client'
+import type { SessionId, SessionSeq } from '@squidharness/squid-session/types'
+import type { WorkspaceId } from '@squidharness/squid-workspace/types'
+import type { AccountView } from '@squidharness/squid-deepseek-account/types'
+import type { ThemeSnapshot } from '@squidharness/squid-client-ui-theme/client'
 import {
   apply as applyConversation, inject as injectConversation,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import { apply as applyChat, inject as injectChat } from '@anotherharness/ah-client-ui-chat/client'
+} from '@squidharness/squid-client-ui-conversation/client'
+import { apply as applyChat, inject as injectChat } from '@squidharness/squid-client-ui-chat/client'
 import { AccountPlatformHost, type AccountPlatformHostInjected } from '../src/client/AccountPlatformHost.tsx'
 import { AccountQuotaNotice, type AccountQuotaNoticeInjected } from '../src/client/AccountQuotaNotice.tsx'
 import { AccountSection, type AccountSectionInjected, type AccountSnapshot } from '../src/client/AccountSection.tsx'

@@ -1,7 +1,7 @@
 /**
  * The eligibility rule the Host plugin, its Remote, and the Client failure
  * row share: pure functions over the projection view and the live settings.
- * @module @anotherharness/ah-llm-limit-resume/rule
+ * @module @squidharness/squid-llm-limit-resume/rule
  */
 import type {
   LimitResumeIneligibleReason,

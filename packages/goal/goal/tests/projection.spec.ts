@@ -9,19 +9,19 @@
  */
 
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry, { agentEvents } from '@anotherharness/ah-agent'
-import type { Agent, AgentStatus } from '@anotherharness/ah-agent'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import SessionStore from '@anotherharness/ah-session'
-import type { Session } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import GoalService, { GoalId, applyGoalProjection, foldGoal, goalProjectionDefinition } from '@anotherharness/ah-goal'
-import type { GoalProjection, GoalProjectionState, GoalRef } from '@anotherharness/ah-goal'
-import { unsupportedInbox } from '@anotherharness/ah-agent-loop-testkit'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry, { agentEvents } from '@squidharness/squid-agent'
+import type { Agent, AgentStatus } from '@squidharness/squid-agent'
+import { createUserMessage } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import SessionStore from '@squidharness/squid-session'
+import type { Session } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import GoalService, { GoalId, applyGoalProjection, foldGoal, goalProjectionDefinition } from '@squidharness/squid-goal'
+import type { GoalProjection, GoalProjectionState, GoalRef } from '@squidharness/squid-goal'
+import { unsupportedInbox } from '@squidharness/squid-agent-loop-testkit'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

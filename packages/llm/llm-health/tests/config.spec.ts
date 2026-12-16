@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createVolatile, updateVolatile } from '@anotherharness/cosmokit'
+import { createVolatile, updateVolatile } from '@squidharness/cosmokit'
 import ProviderHealthService from '../src/index.ts'
 import type { Config } from '../src/index.ts'
 import { hang, listing, mount, stubFetch } from './harness.ts'

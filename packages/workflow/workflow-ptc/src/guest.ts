@@ -1,6 +1,6 @@
 /** Executes one workflow VM inside the mounted PTC runtime's Node process. */
 
-import type { WorkflowResult } from '@anotherharness/ah-workflow'
+import type { WorkflowResult } from '@squidharness/squid-workflow'
 import type { WorkflowGuestHost, WorkflowProgress } from './guest-types.ts'
 import { renderThrown } from './realm.ts'
 import { WorkflowExecution } from './runtime.ts'

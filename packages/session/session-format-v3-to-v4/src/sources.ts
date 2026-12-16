@@ -1,7 +1,7 @@
 /** Released V3 plugin-source conversion and declared message traversal. */
 
-import { SessionFormatError, isSessionFormatJsonObject } from '@anotherharness/ah-session-format'
-import type { SessionFormatEvent, SessionFormatJsonObject, SessionFormatJsonValue } from '@anotherharness/ah-session-format'
+import { SessionFormatError, isSessionFormatJsonObject } from '@squidharness/squid-session-format'
+import type { SessionFormatEvent, SessionFormatJsonObject, SessionFormatJsonValue } from '@squidharness/squid-session-format'
 
 /**
  * Visit only messages carried by first-party event payloads.
@@ -36,10 +36,12 @@ export function mapEventMessages(
 }
 
 /**
- * System-prompt plugin identities: the one V2-to-V3 synthesis writes, and the one released V3 logs
- * recorded before the producer was renamed.
+ * System-prompt plugin identities: the one V2-to-V3 synthesis writes, and the ones released V3 logs
+ * recorded before each product rename.
  */
-const SYSTEM_PROMPT_PLUGINS: ReadonlySet<string> = new Set(['@anotherharness/ah-system-prompt', '@deepseek-ai/dsh-system-prompt'])
+const SYSTEM_PROMPT_PLUGINS: ReadonlySet<string> = new Set([
+  '@squidharness/squid-system-prompt', '@anotherharness/ah-system-prompt', '@deepseek-ai/dsh-system-prompt',
+])
 
 /** Released V3 plugin names whose current producer kind is not the plugin string. */
 const RENAMED_PRODUCERS: Readonly<Record<string, string>> = Object.freeze({
@@ -48,6 +50,7 @@ const RENAMED_PRODUCERS: Readonly<Record<string, string>> = Object.freeze({
   'tools-ptc': 'ptc-mode',
   'ah-compaction-basic': 'compact-basic',
   'dsh-compaction-basic': 'compact-basic',
+  '@squidharness/squid-system-prompt': 'runtime-context',
   '@anotherharness/ah-system-prompt': 'runtime-context',
   '@deepseek-ai/dsh-system-prompt': 'runtime-context',
 })

@@ -1,9 +1,9 @@
 /** Sources, installed skills, the install review, and the file viewer behind the Skills section. */
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type {
   InstalledSkillView, RemoteFailure, RemoteResult, SkillFileView, SkillReview, SkillSourceId, SkillSourceRequest, SkillSourceView,
-} from '@anotherharness/ah-api-remotes/client'
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
+} from '@squidharness/squid-api-remotes/client'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
 
 /** A refused Remote call, kept for the section to word. */
 export interface SkillsFailure {

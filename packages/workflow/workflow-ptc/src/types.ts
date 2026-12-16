@@ -1,12 +1,12 @@
 /**
  * Workflow guest inputs and the child callbacks consumed by its VM helpers.
  * PTC transfers initialization data, requests and results as lossless JSON.
- * @module @anotherharness/ah-workflow-ptc/types
+ * @module @squidharness/squid-workflow-ptc/types
  */
 
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import type { ObjectJsonSchema } from '@anotherharness/ah-tools'
-import type { WorkflowMeta } from '@anotherharness/ah-workflow'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import type { ObjectJsonSchema } from '@squidharness/squid-tools'
+import type { WorkflowMeta } from '@squidharness/squid-workflow'
 
 /**
  * Ordinary script limits enforced by the guest helpers.

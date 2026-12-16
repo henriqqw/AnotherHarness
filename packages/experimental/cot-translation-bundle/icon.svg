@@ -1,10 +1,10 @@
 <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <ellipse cx="18" cy="18" rx="11" ry="4.6" transform="rotate(45 18 18)" stroke="url(#ah-translation-gradient)" stroke-width="2.2" />
-  <ellipse cx="18" cy="18" rx="11" ry="4.6" transform="rotate(-45 18 18)" stroke="url(#ah-translation-gradient)" stroke-width="2.2" />
-  <circle cx="18" cy="18" r="4.4" fill="url(#ah-translation-gradient)" />
+  <ellipse cx="18" cy="18" rx="11" ry="4.6" transform="rotate(45 18 18)" stroke="url(#squid-translation-gradient)" stroke-width="2.2" />
+  <ellipse cx="18" cy="18" rx="11" ry="4.6" transform="rotate(-45 18 18)" stroke="url(#squid-translation-gradient)" stroke-width="2.2" />
+  <circle cx="18" cy="18" r="4.4" fill="url(#squid-translation-gradient)" />
   <circle cx="18" cy="18" r="1.7" fill="#FFFFFF" />
   <defs>
-    <linearGradient id="ah-translation-gradient" x1="7" y1="7" x2="29" y2="29" gradientUnits="userSpaceOnUse">
+    <linearGradient id="squid-translation-gradient" x1="7" y1="7" x2="29" y2="29" gradientUnits="userSpaceOnUse">
       <stop stop-color="#67C7FE" />
       <stop offset="1" stop-color="#3F77D8" />
     </linearGradient>

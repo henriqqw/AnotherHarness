@@ -2,13 +2,13 @@
 /** Section, setup-card, and hand-written editor behavior over a scripted wire face. */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import Schema from '@anotherharness/schemastery'
-import { Context } from '@anotherharness/cordis'
-import { bindSnapshotSelector, RemoteError } from '@anotherharness/ah-client-test-runtime'
+import Schema from '@squidharness/schemastery'
+import { Context } from '@squidharness/cordis'
+import { bindSnapshotSelector, RemoteError } from '@squidharness/squid-client-test-runtime'
 import type {
   CredentialInfo, RemoteResult, SettingsNamespaceView,
-} from '@anotherharness/ah-api-remotes/client'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-api-remotes/client'
+import type { JsonValue } from '@squidharness/squid-util-values'
 import {
   ModelsSection, needsSetup, providerCopy, providerTargetLabel, removeProviderProfile,
 } from '../src/client/ModelsSection.tsx'
@@ -18,7 +18,7 @@ import {
   DeepSeekModelsEditor, formatCapacity, modelDrafts, parseCapacity, validateDeepSeekModels,
 } from '../src/client/DeepSeekModelsEditor.tsx'
 import { apiKeyFailure } from '../src/client/apiKey.ts'
-import { SettingsDescribeMirror } from '@anotherharness/ah-client-ui-settings/src/client/settings-mirror.ts'
+import { SettingsDescribeMirror } from '@squidharness/squid-client-ui-settings/src/client/settings-mirror.ts'
 import { deriveKeyRef, ModelsSettingsStore } from '../src/client/store.ts'
 import { createModelsOperations } from '../src/client/operations.ts'
 import type { ModelsOperations } from '../src/client/operations.ts'

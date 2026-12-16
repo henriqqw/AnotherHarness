@@ -1,16 +1,16 @@
 /**
  * Default one-shot summarization and durable checkpoint framing.
  *
- * @module @anotherharness/ah-compaction-basic/summarizer
+ * @module @squidharness/squid-compaction-basic/summarizer
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { contentHasImage, BlockAssembler, LlmError } from '@anotherharness/ah-llm'
-import { deepFreeze } from '@anotherharness/ah-util-values'
+import type { Context } from '@squidharness/cordis'
+import { contentHasImage, BlockAssembler, LlmError } from '@squidharness/squid-llm'
+import { deepFreeze } from '@squidharness/squid-util-values'
 import type {
   ContentBlock, FinishReason, GenerateOptions, Message, RequestMessage, TokenUsage, ToolSchema,
-} from '@anotherharness/ah-llm'
-import type { Agent } from '@anotherharness/ah-agent'
+} from '@squidharness/squid-llm'
+import type { Agent } from '@squidharness/squid-agent'
 
 interface SummaryConfig {
   readonly summarizationProvider: string

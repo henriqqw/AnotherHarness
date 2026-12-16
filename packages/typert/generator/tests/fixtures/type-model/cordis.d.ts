@@ -1,4 +1,4 @@
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   export class Service { protected readonly __service?: never }
 
   export interface Context {}

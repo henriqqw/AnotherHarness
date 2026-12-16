@@ -1,0 +1,65 @@
+# TypeScript SDK snapshot patch for automatic SQUID SDK failure notices.
+
+- id: skill-filesystem
+  name: '@squidharness/squid-skill-filesystem'
+  config:
+    includeDefaultRoots: false
+
+- id: llm-deepseek
+  name: '@squidharness/squid-llm-deepseek-api-key'
+  config:
+    thinking: enabled
+    reasoningEffort: max
+
+- id: session-persistence-jsonl
+  name: '@squidharness/squid-session-persistence-jsonl'
+  config:
+    root: !!js squidHomePath('sessions')
+    compression: !!js "process.env.SQUID_SNAPSHOT === undefined ? 'zstd' : 'none'"
+
+- id: session-log-deepseek
+  name: '@squidharness/squid-session-log-deepseek'
+  config:
+    enabled: true
+
+- insert:
+    - id: subagent-squid-sdk-diagnostic
+      name: '@squidharness/squid-subagent-squid-sdk'
+      config:
+        providerName: squid-sdk-diagnostic
+        profile: sdk
+        patches:
+          - !!js process.env.SQUID_TEST_CHILD_PATCH
+        squidHome: !!js squidHomePath('children/first')
+        provider: mock
+        model: mock-echo
+        env:
+          SQUID_TELEMETRY_DISABLED: '1'
+          SQUID_TEST_CHILD_FAILURE: '1'
+    - id: tool-subagent-squid-sdk-diagnostic
+      name: '@squidharness/squid-tool-subagent'
+      config:
+        provider: squid-sdk-diagnostic
+        toolName: subagent_squid_sdk
+        maxDepth: provider-managed
+    - id: subagent-squid-sdk-diagnostic-second
+      name: '@squidharness/squid-subagent-squid-sdk'
+      config:
+        providerName: squid-sdk-diagnostic-second
+        profile: sdk
+        patches:
+          - !!js process.env.SQUID_TEST_CHILD_PATCH
+        squidHome: !!js squidHomePath('children/second')
+        provider: mock
+        model: mock-echo
+        env:
+          SQUID_TELEMETRY_DISABLED: '1'
+          SQUID_TEST_CHILD_FAILURE: '1'
+    - id: tool-subagent-squid-sdk-diagnostic-second
+      name: '@squidharness/squid-tool-subagent'
+      config:
+        provider: squid-sdk-diagnostic-second
+        toolName: subagent_squid_sdk_second
+        maxDepth: provider-managed
+    - id: await-external-subagents
+      name: '../../../packages/test-support/session-snapshot/tests/fixtures/subagent-settlement-barrier.ts'

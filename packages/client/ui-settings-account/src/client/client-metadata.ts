@@ -2,9 +2,9 @@
  * Platform client identity for one account call. The Host turns these fields
  * into the Platform request headers, so the browser sends the UI language and
  * the local UTC offset rather than any credential.
- * @module @anotherharness/ah-client-ui-settings-account/src/client/client-metadata
+ * @module @squidharness/squid-client-ui-settings-account/src/client/client-metadata
  */
-import type { AccountClientMetadata } from '@anotherharness/ah-deepseek-account/types'
+import type { AccountClientMetadata } from '@squidharness/squid-deepseek-account/types'
 
 /**
  * Build the request identity for one account call.
@@ -14,7 +14,7 @@ import type { AccountClientMetadata } from '@anotherharness/ah-deepseek-account/
  * @throws Error when the build carries no version, instead of reporting an empty one.
  */
 export function accountClientMetadata(locale: string, version: string | undefined): AccountClientMetadata {
-  if (version === undefined || version === '') throw new Error('account: this client build carries no AH_CLIENT_VERSION')
+  if (version === undefined || version === '') throw new Error('account: this client build carries no SQUID_CLIENT_VERSION')
   return {
     version,
     locale,

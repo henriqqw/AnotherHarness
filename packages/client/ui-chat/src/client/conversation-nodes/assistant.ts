@@ -1,11 +1,11 @@
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type {
   AssistantBlock, AssistantMessageNode, ConversationLocation, ConversationMatch,
   ConversationNodeContext, ConversationNodeDefinition,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type { StreamChunk } from '@anotherharness/ah-llm'
-import type {} from '@anotherharness/ah-llm-retry/types'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type { StreamChunk } from '@squidharness/squid-llm'
+import type {} from '@squidharness/squid-llm-retry/types'
+import type { SessionEvent } from '@squidharness/squid-session/types'
 import type { AssistantChatData } from '../contract/chat-nodes.ts'
 import { CHAT_SYNTHETIC_SEQ_OFFSETS, chatNode } from './common.ts'
 import {
@@ -19,7 +19,7 @@ declare module '../contract/chat-nodes.ts' {
   }
 }
 
-declare module '@anotherharness/ah-client-ui-conversation/client' {
+declare module '@squidharness/squid-client-ui-conversation/client' {
   interface ConversationStepDataMap {
     /** Streaming, settled, or interrupted Assistant material for this Step. */
     'assistant-step': AssistantChatData

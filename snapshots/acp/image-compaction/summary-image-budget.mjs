@@ -3,7 +3,7 @@ export const name = 'summary-image-budget'
 export const inject = ['llm']
 
 /**
- * @param {import('@anotherharness/cordis').Context} ctx - Scenario-local context.
+ * @param {import('@squidharness/cordis').Context} ctx - Scenario-local context.
  */
 export function apply(ctx) {
   let failed = false

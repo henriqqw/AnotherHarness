@@ -13,8 +13,8 @@ import { planInstalledUpdateDistribution } from './installed-update-distribution
 
 const APP_ROOT = resolve(import.meta.dirname, '..')
 const REPOSITORY = resolve(APP_ROOT, '../..')
-const SIGNING_FIELDS = new Set(['AH_DESKTOP_WINDOWS_CER_FILE', 'AH_DESKTOP_WINDOWS_SIGNTOOL',
-  'AH_DESKTOP_WINDOWS_KEY_CONTAINER', 'AH_DESKTOP_WINDOWS_TOKEN_PIN'])
+const SIGNING_FIELDS = new Set(['SQUID_DESKTOP_WINDOWS_CER_FILE', 'SQUID_DESKTOP_WINDOWS_SIGNTOOL',
+  'SQUID_DESKTOP_WINDOWS_KEY_CONTAINER', 'SQUID_DESKTOP_WINDOWS_TOKEN_PIN'])
 
 /** Public refusal without credential values or contents of the incident record. */
 export class InstalledUpdateSigningHoldError extends Error {
@@ -36,7 +36,7 @@ async function absent(path: string): Promise<boolean> {
  * @param stateFile Per-user signing interlock; an isolated file may be supplied by tests, not the CLI.
  * @returns Nothing when absent; an inaccessible or existing file rejects before credentials are loaded.
  */
-export async function assertInstalledUpdateSigningClear(stateFile = join(homedir(), '.ah-desktop-signing', 'attempt.json')): Promise<void> {
+export async function assertInstalledUpdateSigningClear(stateFile = join(homedir(), '.squid-desktop-signing', 'attempt.json')): Promise<void> {
   if (!await absent(stateFile)) throw new InstalledUpdateSigningHoldError()
 }
 
@@ -52,12 +52,12 @@ export function installedUpdatePackagingEnvironment(environment: NodeJS.ProcessE
 
 async function inputHashes(manifest: string, version: string, environment: NodeJS.ProcessEnv): Promise<object> {
   const run = await readInstalledUpdateRun(manifest)
-  const paths = [manifest, join(run.root, 'application/result.json'), join(run.root, version, 'ah/desktop-runtime.json'),
+  const paths = [manifest, join(run.root, 'application/result.json'), join(run.root, version, 'squid/desktop-runtime.json'),
     join(REPOSITORY, 'pnpm-lock.yaml'), join(APP_ROOT, 'package.json'),
     ...['electron-builder-config.mjs', 'installed-update-builder.ts', 'build-installed-update-worker.mjs',
       'windows-sign.mjs', 'windows-sign.cmd', 'windows-signing-state.mjs', 'windows-timestamp.mjs', 'windows-directory-installer.mjs',
       'installer.nsh', 'prepare-windows-installer.ps1'].map(path => join(import.meta.dirname, path)),
-    environment.AH_DESKTOP_WINDOWS_CER_FILE!, environment.AH_DESKTOP_WINDOWS_SIGNTOOL!]
+    environment.SQUID_DESKTOP_WINDOWS_CER_FILE!, environment.SQUID_DESKTOP_WINDOWS_SIGNTOOL!]
   const files = []
   for (const path of paths) {
     files.push({ path, sha256: createHash('sha256').update(await readFile(path)).digest('hex') })
@@ -85,7 +85,7 @@ export async function packageInstalledUpdate(
   const output = join(run.root, version, 'installer')
   if (!await absent(preparation) || !await absent(output)) throw new Error('installed update: existing packaging attempt or output requires a new run')
   const environment = installedUpdatePackagingEnvironment({ ...loadDesktopPackageEnvironment('win32'),
-    AH_DESKTOP_TARGET_PLATFORM: 'win32', AH_DESKTOP_TARGET_ARCH: 'x64' })
+    SQUID_DESKTOP_TARGET_PLATFORM: 'win32', SQUID_DESKTOP_TARGET_ARCH: 'x64' })
   await createInstalledUpdateBuilderConfig(manifest, version, environment)
   const before = await inputHashes(manifest, version, environment)
   if (!options.execute) return { mode: 'check', version, childLaunched: false, signed: false, publicationAuthorized: false }

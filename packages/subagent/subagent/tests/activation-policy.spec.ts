@@ -8,18 +8,18 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { mkdtemp, readFile, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import SandboxedFileSystem from '@anotherharness/ah-fs-sandbox'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import SandboxPolicyService, { setSandboxMode } from '@anotherharness/ah-sandbox-policy'
-import { Session, SessionId, type SessionEvent } from '@anotherharness/ah-session'
-import * as ToolFs from '@anotherharness/ah-tool-fs'
-import ApprovalService from '@anotherharness/ah-user-approval'
+import { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import SandboxedFileSystem from '@squidharness/squid-fs-sandbox'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import SandboxPolicyService, { setSandboxMode } from '@squidharness/squid-sandbox-policy'
+import { Session, SessionId, type SessionEvent } from '@squidharness/squid-session'
+import * as ToolFs from '@squidharness/squid-tool-fs'
+import ApprovalService from '@squidharness/squid-user-approval'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
-import SubagentRuntime from '@anotherharness/ah-subagent'
+import SubagentRuntime from '@squidharness/squid-subagent'
 import { mountLocalActivations, startPreparedActivation } from './local-activation.ts'
 
 type Script = ConstructorParameters<typeof MockAdapter>[0]
@@ -29,7 +29,7 @@ const contexts: Context[] = []
 let workspace: string
 
 beforeEach(async () => {
-  workspace = await realpath(await mkdtemp(join(tmpdir(), 'ah-inherit-')))
+  workspace = await realpath(await mkdtemp(join(tmpdir(), 'squid-inherit-')))
 })
 
 afterEach(async () => {
@@ -78,7 +78,7 @@ function toolResultTexts(agent: Agent): string[] {
 
 describe('in-process policy inheritance', () => {
   it.each(['auto', 'danger-full-access'] as const)(
-    'records the parent %s identity before publishing a AH in-process child',
+    'records the parent %s identity before publishing a SQUID in-process child',
     async (preset) => {
       const { ctx, parent } = await setupWalled([textResponse('child done')])
       parent.session.append('permission/preset', { preset })
@@ -181,7 +181,7 @@ describe('in-process policy inheritance', () => {
         .filter((block): block is Extract<ContentBlock, { type: 'text' }> => block.type === 'text')
         .map(block => block.text)
         .join('\n')
-      expect(contextText).toContain('Current AH file policy: read-only')
+      expect(contextText).toContain('Current SQUID file policy: read-only')
       expect(contextText).toContain('Approval prompts are disabled')
       // The statement rides runtime context; the system node (surface node 0) stays uniform.
       expect(contextText).toContain('You are a delegated subagent')

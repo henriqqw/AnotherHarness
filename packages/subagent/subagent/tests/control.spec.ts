@@ -3,15 +3,15 @@ import { mountWorkingDirectoryFixture } from './working-directory-fixture.ts'
 // codes. Session Controller owns catalog observation and transport.
 
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import AttachmentStore, { AttachmentError } from '@anotherharness/ah-attachment'
-import type { MessageId } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import AttachmentStore, { AttachmentError } from '@squidharness/squid-attachment'
+import type { MessageId } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
 import SubagentRuntime, {
   SubagentError,
   type SubagentPromptRequestId,
-} from '@anotherharness/ah-subagent'
-import { deliverSubagentPrompt, type HostPromptDeliverer } from '@anotherharness/ah-subagent/internal'
+} from '@squidharness/squid-subagent'
+import { deliverSubagentPrompt, type HostPromptDeliverer } from '@squidharness/squid-subagent/internal'
 
 const PARENT = SessionId('parent')
 const CHILD = SessionId('child')

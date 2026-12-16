@@ -1,6 +1,6 @@
-/** Browser-use provider identities. @module @anotherharness/ah-browser-use/brand */
+/** Browser-use provider identities. @module @squidharness/squid-browser-use/brand */
 
-import type { Branded } from '@anotherharness/ah-brand'
+import type { Branded } from '@squidharness/squid-brand'
 
 /** Provider-owned name identifying a browser-use registration. */
 export type BrowserUseProviderName = Branded<'BrowserUseProviderName'>

@@ -1,23 +1,23 @@
 /**
  * Tool-independent shell environment plugin: owns the `ctx.shellEnv` registry of
- * trusted, per-execution `AH_*` variables consumed by the model-facing shell
- * tools (`ah-tool-bash`, `ah-tool-pwsh`). Built-in shell facts are owned by
+ * trusted, per-execution `SQUID_*` variables consumed by the model-facing shell
+ * tools (`squid-tool-bash`, `squid-tool-pwsh`). Built-in shell facts are owned by
  * the registry itself while plugins can register additional, enumerable facts
  * with effect-scoped disposal.
  *
- * @module @anotherharness/ah-shell-env
+ * @module @squidharness/squid-shell-env
  */
 
-import { Service, type Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { AH_ENV_PREFIX } from '@anotherharness/ah-shell'
-import type { AhEnvironment, AhEnvironmentKey } from '@anotherharness/ah-shell'
-import { AH_HOME_ENV, resolveAhHome } from '@anotherharness/ah-home-paths'
-import type { ToolExecution } from '@anotherharness/ah-tools'
+import { Service, type Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { SQUID_ENV_PREFIX } from '@squidharness/squid-shell'
+import type { SquidEnvironment, SquidEnvironmentKey } from '@squidharness/squid-shell'
+import { SQUID_HOME_ENV, resolveSquidHome } from '@squidharness/squid-home-paths'
+import type { ToolExecution } from '@squidharness/squid-tools'
 // Declares `Context.profileContext`, the launcher-provided profile the built-ins read.
-import type {} from '@anotherharness/ah-app-boot'
+import type {} from '@squidharness/squid-app-boot'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     shellEnv: ShellEnvRegistry
   }
@@ -28,16 +28,16 @@ export const inject: string[] = []
 
 /** Plugin config (all optional — the built-in facts resolve without defaults). */
 export interface Config {
-  /** AnotherHarness home directory exposed as `AH_HOME`; defaults to `$AH_HOME` or `~/.ah`. */
-  ahHome?: string
+  /** SQUID home directory exposed as `SQUID_HOME`; defaults to `$SQUID_HOME` or `~/.squid`. */
+  squidHome?: string
 }
 
 /** Runtime configuration schema for the shell-env plugin. */
 export const Config: z<Config> = z.object({
-  ahHome: z.string(),
+  squidHome: z.string(),
 })
 
-/** Model-visible metadata for one managed `AH_*` environment variable. */
+/** Model-visible metadata for one managed `SQUID_*` environment variable. */
 export interface BashEnvVariable {
   /** Concise description of the environment fact represented by the variable. */
   description: string
@@ -51,40 +51,40 @@ export interface BashEnvVariable {
 export interface BashEnvContributor {
   /** Stable contributor name used in diagnostics and duplicate detection. */
   name: string
-  /** Complete set of `AH_*` keys this contributor may return. */
-  variables: Readonly<Record<AhEnvironmentKey, BashEnvVariable>>
+  /** Complete set of `SQUID_*` keys this contributor may return. */
+  variables: Readonly<Record<SquidEnvironmentKey, BashEnvVariable>>
   /**
    * Resolve this contributor's available values for one tool execution.
    * @param execution - the shell tool execution and its optional calling agent.
    * @returns a partial map containing only keys declared in {@link variables}.
    */
-  resolve(execution: ToolExecution): Readonly<Partial<Record<AhEnvironmentKey, string>>>
+  resolve(execution: ToolExecution): Readonly<Partial<Record<SquidEnvironmentKey, string>>>
 }
 
 /** An enumerable declaration returned by {@link ShellEnvRegistry.list}. */
 export interface BashEnvVariableInfo extends BashEnvVariable {
   /** Contributor that owns the variable. */
   contributor: string
-  /** Declared `AH_*` environment variable name. */
-  key: AhEnvironmentKey
+  /** Declared `SQUID_*` environment variable name. */
+  key: SquidEnvironmentKey
 }
 
-const AH_SHELL_KEY = `${AH_ENV_PREFIX}SHELL` as const
-const AH_SESSION_ID_KEY = `${AH_ENV_PREFIX}SESSION_ID` as const
-const AH_PROFILE_KEY = `${AH_ENV_PREFIX}PROFILE` as const
-const AH_PROFILE_DIR_KEY = `${AH_ENV_PREFIX}PROFILE_DIR` as const
-const RESERVED_BASH_ENV_KEYS = new Set<AhEnvironmentKey>([
-  AH_HOME_ENV,
-  AH_SHELL_KEY,
-  AH_SESSION_ID_KEY,
-  AH_PROFILE_KEY,
-  AH_PROFILE_DIR_KEY,
+const SQUID_SHELL_KEY = `${SQUID_ENV_PREFIX}SHELL` as const
+const SQUID_SESSION_ID_KEY = `${SQUID_ENV_PREFIX}SESSION_ID` as const
+const SQUID_PROFILE_KEY = `${SQUID_ENV_PREFIX}PROFILE` as const
+const SQUID_PROFILE_DIR_KEY = `${SQUID_ENV_PREFIX}PROFILE_DIR` as const
+const RESERVED_BASH_ENV_KEYS = new Set<SquidEnvironmentKey>([
+  SQUID_HOME_ENV,
+  SQUID_SHELL_KEY,
+  SQUID_SESSION_ID_KEY,
+  SQUID_PROFILE_KEY,
+  SQUID_PROFILE_DIR_KEY,
 ])
 const BASH_ENV_KEY_SUFFIX = /^[A-Z][A-Z0-9_]*$/
 
 /**
- * Registry (`ctx.shellEnv`) for trusted, per-execution `AH_*` variables.
- * The namespace is rebuilt for every model shell call: ambient `AH_*` values
+ * Registry (`ctx.shellEnv`) for trusted, per-execution `SQUID_*` variables.
+ * The namespace is rebuilt for every model shell call: ambient `SQUID_*` values
  * are discarded by the executor, then the registry's current snapshot is
  * injected. Built-in shell facts remain owned by the registry itself while
  * plugins can register additional, enumerable facts with effect-scoped
@@ -92,8 +92,8 @@ const BASH_ENV_KEY_SUFFIX = /^[A-Z][A-Z0-9_]*$/
  */
 export class ShellEnvRegistry extends Service {
   private readonly contributors = new Map<string, BashEnvContributor>()
-  private readonly keyOwners = new Map<AhEnvironmentKey, string>()
-  private readonly ahHome: string
+  private readonly keyOwners = new Map<SquidEnvironmentKey, string>()
+  private readonly squidHome: string
 
   /**
    * Create and install the `ctx.shellEnv` service.
@@ -102,7 +102,7 @@ export class ShellEnvRegistry extends Service {
    */
   constructor(ctx: Context, config: Config = {}) {
     super(ctx, 'shellEnv')
-    this.ahHome = resolveAhHome(config.ahHome)
+    this.squidHome = resolveSquidHome(config.squidHome)
   }
 
   /**
@@ -120,10 +120,10 @@ export class ShellEnvRegistry extends Service {
         throw new Error(`bash env contributor "${contributor.name}" is already registered`)
       }
 
-      const variables = Object.entries(contributor.variables) as [AhEnvironmentKey, BashEnvVariable][]
+      const variables = Object.entries(contributor.variables) as [SquidEnvironmentKey, BashEnvVariable][]
       for (const [key, variable] of variables) {
-        if (!key.startsWith(AH_ENV_PREFIX)
-          || !BASH_ENV_KEY_SUFFIX.test(key.slice(AH_ENV_PREFIX.length))) {
+        if (!key.startsWith(SQUID_ENV_PREFIX)
+          || !BASH_ENV_KEY_SUFFIX.test(key.slice(SQUID_ENV_PREFIX.length))) {
           throw new Error(`bash env contributor "${contributor.name}" declared invalid key "${key}"`)
         }
         if (RESERVED_BASH_ENV_KEYS.has(key)) {
@@ -149,28 +149,28 @@ export class ShellEnvRegistry extends Service {
   }
 
   /**
-   * Build the trusted `AH_*` snapshot for one shell tool execution.
+   * Build the trusted `SQUID_*` snapshot for one shell tool execution.
    * @param execution - the current tool execution.
    * @returns an immutable environment overlay containing built-ins and current contributions.
    */
-  collect(execution: ToolExecution): AhEnvironment {
-    const values: Record<AhEnvironmentKey, string> = {
-      [AH_HOME_ENV]: this.ahHome,
-      [AH_SHELL_KEY]: '1',
+  collect(execution: ToolExecution): SquidEnvironment {
+    const values: Record<SquidEnvironmentKey, string> = {
+      [SQUID_HOME_ENV]: this.squidHome,
+      [SQUID_SHELL_KEY]: '1',
     }
     if (execution.agent !== undefined) {
-      values[AH_SESSION_ID_KEY] = execution.agent.session.header.id
+      values[SQUID_SESSION_ID_KEY] = execution.agent.session.header.id
     }
     const profile = this.ctx.get('profileContext')
     if (profile !== undefined) {
-      values[AH_PROFILE_KEY] = profile.name
-      values[AH_PROFILE_DIR_KEY] = profile.dir
+      values[SQUID_PROFILE_KEY] = profile.name
+      values[SQUID_PROFILE_DIR_KEY] = profile.dir
     }
 
     for (const contributor of [...this.contributors.values()].sort((left, right) => left.name.localeCompare(right.name))) {
       const resolved = contributor.resolve(execution)
       for (const [rawKey, value] of Object.entries(resolved)) {
-        const key = rawKey as AhEnvironmentKey
+        const key = rawKey as SquidEnvironmentKey
         if (!Object.hasOwn(contributor.variables, key)) {
           throw new Error(`bash env contributor "${contributor.name}" returned undeclared key "${key}"`)
         }
@@ -195,7 +195,7 @@ export class ShellEnvRegistry extends Service {
       .flatMap(contributor => Object.entries(contributor.variables).map(([key, variable]) => ({
         contributor: contributor.name,
         description: variable.description,
-        key: key as AhEnvironmentKey,
+        key: key as SquidEnvironmentKey,
       })))
       .sort((left, right) => left.key.localeCompare(right.key))
   }

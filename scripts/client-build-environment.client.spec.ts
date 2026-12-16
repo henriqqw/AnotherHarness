@@ -20,12 +20,12 @@ import {
 import { clientBundle } from '../packages/client/tsdown.client.ts'
 
 const root = resolve(import.meta.dirname, '..')
-const PROBE_NAME = 'AH_CLIENT_BUILD_TEST'
+const PROBE_NAME = 'SQUID_CLIENT_BUILD_TEST'
 const COMMIT_HASH = '0123456789abcdef0123456789abcdef01234567'
 const PROBE_KEY = `process.env.${PROBE_NAME}`
 const originalProbe = process.env[PROBE_NAME]
 const roots: string[] = []
-const ahBuildWorkflows = [
+const squidBuildWorkflows = [
   'build-exe-for-python-sdk.yml',
   'ci.yml',
   'e2e.yml',
@@ -47,7 +47,7 @@ function write(path: string, content: string): void {
 }
 
 function buildFixture(environment: Record<string, string>): string {
-  const fixtureRoot = mkdtempSync(join(tmpdir(), 'ah-client-build-'))
+  const fixtureRoot = mkdtempSync(join(tmpdir(), 'squid-client-build-'))
   roots.push(fixtureRoot)
   write(join(fixtureRoot, 'apps/web/dist/index.html'), '<main></main>')
   write(join(fixtureRoot, 'packages/client/example/lib/client.js'), 'module.exports = {}\n')
@@ -64,13 +64,13 @@ function git(root: string, args: readonly string[]): string {
 }
 
 function repositoryFixture(version = '1.2.3-rc.4'): string {
-  const fixtureRoot = mkdtempSync(join(tmpdir(), 'ah-client-build-repository-'))
+  const fixtureRoot = mkdtempSync(join(tmpdir(), 'squid-client-build-repository-'))
   roots.push(fixtureRoot)
   write(join(fixtureRoot, 'package.json'), `${JSON.stringify({ version })}\n`)
   write(join(fixtureRoot, 'tracked.txt'), 'committed\n')
   git(fixtureRoot, ['init'])
-  git(fixtureRoot, ['config', 'user.name', 'AH test'])
-  git(fixtureRoot, ['config', 'user.email', 'ah-test@example.invalid'])
+  git(fixtureRoot, ['config', 'user.name', 'SQUID test'])
+  git(fixtureRoot, ['config', 'user.email', 'squid-test@example.invalid'])
   git(fixtureRoot, ['config', 'commit.gpgsign', 'false'])
   git(fixtureRoot, ['add', 'package.json', 'tracked.txt'])
   git(fixtureRoot, ['commit', '-m', 'fixture'])
@@ -80,64 +80,64 @@ function repositoryFixture(version = '1.2.3-rc.4'): string {
 describe('client build environment', () => {
   it('requires an exact public environment for a named artifact profile', () => {
     const expected = {
-      AH_CLIENT_BUILD_PROFILE: 'official',
-      AH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      AH_CLIENT_TITLE: 'AnotherHarness',
-      AH_CLIENT_VERSION: '1.2.3',
+      SQUID_CLIENT_BUILD_PROFILE: 'official',
+      SQUID_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      SQUID_CLIENT_TITLE: 'SQUID',
+      SQUID_CLIENT_VERSION: '1.2.3',
     } as const
 
     expect(() => { assertClientBuildEnvironment({ PATH: '/bin', ...expected }, expected) }).not.toThrow()
-    expect(() => { assertClientBuildEnvironment({}, expected) }).toThrow(/AH_CLIENT_TITLE/)
-    expect(() => { assertClientBuildEnvironment({ AH_CLIENT_TITLE: 'Other' }, expected) }).toThrow(/AH_CLIENT_TITLE/)
+    expect(() => { assertClientBuildEnvironment({}, expected) }).toThrow(/SQUID_CLIENT_TITLE/)
+    expect(() => { assertClientBuildEnvironment({ SQUID_CLIENT_TITLE: 'Other' }, expected) }).toThrow(/SQUID_CLIENT_TITLE/)
     expect(() => {
-      assertClientBuildEnvironment({ ...expected, AH_CLIENT_UNDECLARED: 'value' }, expected)
-    }).toThrow(/AH_CLIENT_UNDECLARED/)
+      assertClientBuildEnvironment({ ...expected, SQUID_CLIENT_UNDECLARED: 'value' }, expected)
+    }).toThrow(/SQUID_CLIENT_UNDECLARED/)
   })
 
   it('inherits public values by default and isolates an explicit official profile', () => {
     const parent = {
       PATH: '/bin',
-      AH_BUILD_CLIENT_PROFILE: 'official',
-      AH_CLIENT_BUILD_PROFILE: 'local',
-      AH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      AH_CLIENT_GIT_DIRTY: 'true',
-      AH_CLIENT_TITLE: 'Local title',
-      AH_CLIENT_VERSION: '1.2.3',
-      AH_CLIENT_EXTRA: 'local-extra',
+      SQUID_BUILD_CLIENT_PROFILE: 'official',
+      SQUID_CLIENT_BUILD_PROFILE: 'local',
+      SQUID_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      SQUID_CLIENT_GIT_DIRTY: 'true',
+      SQUID_CLIENT_TITLE: 'Local title',
+      SQUID_CLIENT_VERSION: '1.2.3',
+      SQUID_CLIENT_EXTRA: 'local-extra',
     }
 
-    expect(resolveClientBuildEnvironment({ AH_CLIENT_TITLE: 'Local title' })).toEqual({
-      AH_CLIENT_TITLE: 'Local title',
+    expect(resolveClientBuildEnvironment({ SQUID_CLIENT_TITLE: 'Local title' })).toEqual({
+      SQUID_CLIENT_TITLE: 'Local title',
     })
     expect(resolveClientBuildEnvironment(parent)).toEqual({
-      AH_CLIENT_BUILD_PROFILE: 'official',
-      AH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      AH_CLIENT_TITLE: 'AnotherHarness',
-      AH_CLIENT_VERSION: '1.2.3',
+      SQUID_CLIENT_BUILD_PROFILE: 'official',
+      SQUID_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      SQUID_CLIENT_TITLE: 'SQUID',
+      SQUID_CLIENT_VERSION: '1.2.3',
     })
     expect(() => {
-      resolveClientBuildEnvironment({ AH_BUILD_CLIENT_PROFILE: 'official' })
-    }).toThrow(/AH_CLIENT_COMMIT_HASH/)
+      resolveClientBuildEnvironment({ SQUID_BUILD_CLIENT_PROFILE: 'official' })
+    }).toThrow(/SQUID_CLIENT_COMMIT_HASH/)
     expect(() => {
       resolveClientBuildEnvironment({
-        AH_BUILD_CLIENT_PROFILE: 'official',
-        AH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+        SQUID_BUILD_CLIENT_PROFILE: 'official',
+        SQUID_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
       })
-    }).toThrow(/AH_CLIENT_VERSION/)
+    }).toThrow(/SQUID_CLIENT_VERSION/)
     expect(() => { resolveClientBuildEnvironment({}, 'unknown') }).toThrow(/unknown client build profile/)
     expect(clientBuildProcessEnvironment(parent, {
-      AH_CLIENT_BUILD_PROFILE: 'official',
-      AH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      AH_CLIENT_TITLE: 'AnotherHarness',
-      AH_CLIENT_VERSION: '1.2.3',
+      SQUID_CLIENT_BUILD_PROFILE: 'official',
+      SQUID_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      SQUID_CLIENT_TITLE: 'SQUID',
+      SQUID_CLIENT_VERSION: '1.2.3',
     })).toEqual({
       PATH: '/bin',
-      AH_CLIENT_BUILD_PROFILE: 'official',
-      AH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      AH_CLIENT_TITLE: 'AnotherHarness',
-      AH_CLIENT_VERSION: '1.2.3',
+      SQUID_CLIENT_BUILD_PROFILE: 'official',
+      SQUID_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      SQUID_CLIENT_TITLE: 'SQUID',
+      SQUID_CLIENT_VERSION: '1.2.3',
     })
-    expect(repositoryCommitHash('/unused', { AH_CLIENT_COMMIT_HASH: COMMIT_HASH })).toBe(COMMIT_HASH.slice(0, 7))
+    expect(repositoryCommitHash('/unused', { SQUID_CLIENT_COMMIT_HASH: COMMIT_HASH })).toBe(COMMIT_HASH.slice(0, 7))
   })
 
   it('owns repository version, commit, and dirty metadata for complete builds', () => {
@@ -147,20 +147,20 @@ describe('client build environment', () => {
     expect(repositoryVersion(fixtureRoot)).toBe('1.2.3-rc.4')
     expect(repositoryGitDirty(fixtureRoot)).toBe(false)
     expect(repositoryClientBuildEnvironment(fixtureRoot, {
-      AH_CLIENT_COMMIT_HASH: COMMIT_HASH,
-      AH_CLIENT_EXTRA: 'preserved',
-      AH_CLIENT_GIT_DIRTY: 'true',
-      AH_CLIENT_VERSION: 'spoofed',
+      SQUID_CLIENT_COMMIT_HASH: COMMIT_HASH,
+      SQUID_CLIENT_EXTRA: 'preserved',
+      SQUID_CLIENT_GIT_DIRTY: 'true',
+      SQUID_CLIENT_VERSION: 'spoofed',
     })).toEqual({
-      AH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      AH_CLIENT_EXTRA: 'preserved',
-      AH_CLIENT_VERSION: '1.2.3-rc.4',
+      SQUID_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      SQUID_CLIENT_EXTRA: 'preserved',
+      SQUID_CLIENT_VERSION: '1.2.3-rc.4',
     })
     expect(officialClientBuildEnvironment(fixtureRoot)).toEqual({
-      AH_CLIENT_BUILD_PROFILE: 'official',
-      AH_CLIENT_COMMIT_HASH: commit,
-      AH_CLIENT_TITLE: 'AnotherHarness',
-      AH_CLIENT_VERSION: '1.2.3-rc.4',
+      SQUID_CLIENT_BUILD_PROFILE: 'official',
+      SQUID_CLIENT_COMMIT_HASH: commit,
+      SQUID_CLIENT_TITLE: 'SQUID',
+      SQUID_CLIENT_VERSION: '1.2.3-rc.4',
     })
 
     write(join(fixtureRoot, '.gitignore'), 'ignored.txt\n')
@@ -184,11 +184,11 @@ describe('client build environment', () => {
     write(join(fixtureRoot, 'untracked.txt'), 'untracked\n')
     expect(repositoryGitDirty(fixtureRoot)).toBe(true)
     expect(repositoryClientBuildEnvironment(fixtureRoot, {
-      AH_CLIENT_COMMIT_HASH: COMMIT_HASH,
+      SQUID_CLIENT_COMMIT_HASH: COMMIT_HASH,
     })).toEqual({
-      AH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      AH_CLIENT_GIT_DIRTY: 'true',
-      AH_CLIENT_VERSION: '1.2.3-rc.4',
+      SQUID_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      SQUID_CLIENT_GIT_DIRTY: 'true',
+      SQUID_CLIENT_VERSION: '1.2.3-rc.4',
     })
 
     rmSync(join(fixtureRoot, 'untracked.txt'))
@@ -201,42 +201,42 @@ describe('client build environment', () => {
   })
 
   it('omits dirty metadata when repository metadata is unavailable', () => {
-    const fixtureRoot = mkdtempSync(join(tmpdir(), 'ah-client-build-no-git-'))
+    const fixtureRoot = mkdtempSync(join(tmpdir(), 'squid-client-build-no-git-'))
     roots.push(fixtureRoot)
     write(join(fixtureRoot, 'package.json'), '{"version":"2.0.0"}\n')
 
     expect(repositoryGitDirty(fixtureRoot)).toBeUndefined()
     expect(repositoryClientBuildEnvironment(fixtureRoot, {
-      AH_CLIENT_COMMIT_HASH: COMMIT_HASH,
-      AH_CLIENT_GIT_DIRTY: 'true',
+      SQUID_CLIENT_COMMIT_HASH: COMMIT_HASH,
+      SQUID_CLIENT_GIT_DIRTY: 'true',
     })).toEqual({
-      AH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      AH_CLIENT_VERSION: '2.0.0',
+      SQUID_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      SQUID_CLIENT_VERSION: '2.0.0',
     })
   })
 
   it('defines only public client values over a non-enumerable fallback', () => {
     expect(clientBuildEnvironmentDefines({
       PATH: '/bin',
-      AH_TEST_API_KEY: 'secret',
-      AH_CLIENT_VARIANT: 'quoted "value"',
-      AH_CLIENT_EMPTY: '',
-      AH_CLIENT_UNSET: undefined,
+      SQUID_TEST_API_KEY: 'secret',
+      SQUID_CLIENT_VARIANT: 'quoted "value"',
+      SQUID_CLIENT_EMPTY: '',
+      SQUID_CLIENT_UNSET: undefined,
     })).toEqual({
       'process.env': '{}',
-      'process.env.AH_CLIENT_EMPTY': '""',
-      'process.env.AH_CLIENT_VARIANT': '"quoted \\"value\\""',
+      'process.env.SQUID_CLIENT_EMPTY': '""',
+      'process.env.SQUID_CLIENT_VARIANT': '"quoted \\"value\\""',
     })
   })
 
   it('feeds the same build-process value to dynamic tsdown bundles and the Vite shell', async () => {
     process.env[PROBE_NAME] = 'shared-value'
 
-    const configs = clientBundle('@anotherharness/ah-client-ui-sidebar', [
+    const configs = clientBundle('@squidharness/squid-client-ui-sidebar', [
       'lib/types/index.js',
-    ])({ env: { AH_BUILD_FACE: 'client' } })
+    ])({ env: { SQUID_BUILD_FACE: 'client' } })
     if (!Array.isArray(configs)) throw new TypeError('client bundle config must be an array')
-    const dynamic = configs.find(config => config.name === '@anotherharness/ah-client-ui-sidebar/client')
+    const dynamic = configs.find(config => config.name === '@squidharness/squid-client-ui-sidebar/client')
     expect(dynamic?.define).toMatchObject({
       'process.env': '{}',
       [PROBE_KEY]: '"shared-value"',
@@ -260,16 +260,16 @@ describe('client build environment', () => {
 
   it('binds the recorded environment to a complete set of client artifacts', () => {
     const officialEnvironment = {
-      AH_CLIENT_BUILD_PROFILE: 'official',
-      AH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      AH_CLIENT_TITLE: 'AnotherHarness',
-      AH_CLIENT_VERSION: '1.2.3',
+      SQUID_CLIENT_BUILD_PROFILE: 'official',
+      SQUID_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      SQUID_CLIENT_TITLE: 'SQUID',
+      SQUID_CLIENT_VERSION: '1.2.3',
     }
     const official = buildFixture(officialEnvironment)
     const defaultBuild = buildFixture({})
 
     expect(readClientBuildRecord(official, officialEnvironment).environment).toEqual(officialEnvironment)
-    expect(() => { readClientBuildRecord(defaultBuild, officialEnvironment) }).toThrow(/AH_CLIENT_/)
+    expect(() => { readClientBuildRecord(defaultBuild, officialEnvironment) }).toThrow(/SQUID_CLIENT_/)
     expect(() => { readClientBuildRecord(join(defaultBuild, 'missing')) }).toThrow(/record.*missing/)
 
     write(join(official, 'apps/web/dist/index.html'), '<main>changed</main>')
@@ -281,13 +281,13 @@ describe('client build environment', () => {
   })
 
   it('keeps public client values out of workflow-wide environments', () => {
-    for (const name of ahBuildWorkflows) {
+    for (const name of squidBuildWorkflows) {
       const path = `.github/workflows/${name}`
       const document: unknown = yaml.load(readFileSync(resolve(root, path), 'utf8'))
       if (typeof document !== 'object' || document === null || Array.isArray(document)) {
         throw new TypeError(`${path} must contain a workflow object`)
       }
-      expect(JSON.stringify(document), path).not.toContain('AH_CLIENT_')
+      expect(JSON.stringify(document), path).not.toContain('SQUID_CLIENT_')
     }
   })
 })

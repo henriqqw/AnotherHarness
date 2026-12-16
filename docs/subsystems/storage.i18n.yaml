@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/storage.md
 /storage:
-  en: 28d9b1e79ad830ae
-  zh: 90151aeb0f95c11b
+  en: 77b0dac9830322c7
+  zh: 49586838e0f507ff
 /storage/the-hub-ctx-storage:
   en: b11e06e7c0e0fd13
   zh: 4585f26ff416cb41

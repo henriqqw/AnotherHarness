@@ -5,14 +5,14 @@
  * working-directory validation, the never-reject result settlement, and the standard
  * run-handle publication. Backends compose these with their own wire drivers;
  * the process machinery itself (spawn, env scrub, managed-range teardown)
- * belongs to the `ah-subprocess` seam.
+ * belongs to the `squid-subprocess` seam.
  *
- * @module @anotherharness/ah-subagent/out-of-process
+ * @module @squidharness/squid-subagent/out-of-process
  */
 
 import { accessSync, constants, statSync } from 'node:fs'
 import { isAbsolute } from 'node:path'
-import type { ContentBlock } from '@anotherharness/ah-llm'
+import type { ContentBlock } from '@squidharness/squid-llm'
 import type { SubagentCapabilities, SubagentResult, SubagentRun, SubagentStopReason } from './types.ts'
 
 /** Maximum UTF-8 size of {@link SubagentResult.diagnostic}. */

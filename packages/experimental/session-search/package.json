@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-experimental-session-search",
+  "name": "@squidharness/squid-experimental-session-search",
   "description": "Give Agents tools to search and read earlier sessions from the current workspace.",
   "version": "0.2.1-alpha.2",
   "icon": "./icon.svg",
@@ -32,19 +32,19 @@
     "lib/types/**/*.d.ts"
   ],
   "license": "MIT",
-  "ah": {
+  "squid": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
   },
   "dependencies": {
-    "@anotherharness/ah-session-query-sqlite": "workspace:*",
-    "@anotherharness/ah-tool-session-query": "workspace:*"
+    "@squidharness/squid-session-query-sqlite": "workspace:*",
+    "@squidharness/squid-tool-session-query": "workspace:*"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   }
 }

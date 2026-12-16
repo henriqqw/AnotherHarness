@@ -1,5 +1,5 @@
 /** Session Controller adapter for React selector hooks and Slot scope data. */
-import { Service, type Context } from '@anotherharness/cordis'
+import { Service, type Context } from '@squidharness/cordis'
 import type {
   ISessions,
   SessionBinding,
@@ -9,12 +9,12 @@ import type {
   SessionSnapshot,
   SessionSummary,
   UseProjection,
-} from '@anotherharness/ah-api-session-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type {} from '@anotherharness/ah-api-remotes/client'
-import { notifySubscribers } from '@anotherharness/ah-client-store'
-import { WeakMapWithValues } from '@anotherharness/ah-util-values'
-import { standardHookPropName } from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-api-session-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type {} from '@squidharness/squid-api-remotes/client'
+import { notifySubscribers } from '@squidharness/squid-client-store'
+import { WeakMapWithValues } from '@squidharness/squid-util-values'
+import { standardHookPropName } from '@squidharness/squid-client-ui-slots'
 import type {
   HostObservable,
   KeyedStandardSource,
@@ -24,9 +24,9 @@ import type {
   SlotScopeAdapter,
   SnapshotSelectorHook,
   StandardSourceBinding,
-} from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-slots'
 // Type-only service merge for ctx.slots.
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
 import { renderSessionArea } from './session-provider.tsx'
 
 /** Selector hook over the Session Controller list and current selection. */
@@ -148,7 +148,7 @@ class PendingInteractionDomain<T extends SessionPendingInteractionBase> {
   }
 }
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface SlotScopeTargetMap {
     session: SessionReference
   }
@@ -179,13 +179,13 @@ declare module '@anotherharness/ah-client-ui-slots' {
   }
 }
 
-declare module '@anotherharness/ah-api-session-controller/client' {
+declare module '@squidharness/squid-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     mainView: unknown
   }
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Session Controller adapter and session-scoped source registry. */
     uiSession: UiSession

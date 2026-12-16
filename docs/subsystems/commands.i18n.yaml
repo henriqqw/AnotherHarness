@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/commands.md
 /human-commands:
-  en: 1b4644aca71bdcca
-  zh: 62232027297e71c0
+  en: 77982aad3322556d
+  zh: 38f896ea2a30e675
 /human-commands/input-metadata:
   en: 9c7fd38926610b58
   zh: 40f1b2fd9b18ed52

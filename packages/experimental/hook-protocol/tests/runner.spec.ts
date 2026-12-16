@@ -1,13 +1,13 @@
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellExecutor, ShellRunResult } from '@anotherharness/ah-shell'
-import { DEFAULT_HOOK_TIMEOUT_MS, runHook } from '@anotherharness/ah-hook-protocol'
-import type { RunHookOptions } from '@anotherharness/ah-hook-protocol'
+import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellExecutor, ShellRunResult } from '@squidharness/squid-shell'
+import { DEFAULT_HOOK_TIMEOUT_MS, runHook } from '@squidharness/squid-hook-protocol'
+import type { RunHookOptions } from '@squidharness/squid-hook-protocol'
 
 /**
  * A minimal stand-in for the bits of {@link ShellExecutor} that {@link runHook}
  * actually calls (`resolve` then `execute().result()`). `runHook` is pure
  * plumbing over those two methods, so a duck-typed recorder is the right test
- * hook — the REAL executor (ah-bash-local) is exercised end-to-end by the
+ * hook — the REAL executor (squid-bash-local) is exercised end-to-end by the
  * hook-bridge plugins that consume this library, not here.
  */
 function recordingBash(run: (spec: ShellExecSpec) => Promise<ShellRunResult>): {
@@ -19,7 +19,7 @@ function recordingBash(run: (spec: ShellExecSpec) => Promise<ShellRunResult>): {
   const bash: Pick<ShellExecutor, 'resolve' | 'execute'> = {
     resolve(request: ShellExecRequest): ShellExecSpec {
       // Carry the request through verbatim, defaulting the required spec fields —
-      // exactly what ah-bash-local's resolve does for the fields runHook sets.
+      // exactly what squid-bash-local's resolve does for the fields runHook sets.
       return {
         command: request.command,
         workdir: request.workdir ?? '/stub',

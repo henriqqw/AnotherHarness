@@ -1,9 +1,9 @@
 ---
-description: "Docking layout kit for the ah web client: a split tree of tabbed panes with invertible operations, planners, a linear history, and the components that render and drive it."
+description: "Docking layout kit for the squid web client: a split tree of tabbed panes with invertible operations, planners, a linear history, and the components that render and drive it."
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-dockkit
+# @squidharness/squid-client-ui-dockkit
 
 English | [中文](README.zh.md)
 

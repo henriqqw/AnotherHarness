@@ -1,6 +1,6 @@
 /**
  * Keyless real-server e2e: drives the real `typescript-language-server` through the full
- * `ctx.lsp` → `ah-lsp-stdio` stack over the base protocol, exercising all four operations. No API
+ * `ctx.lsp` → `squid-lsp-stdio` stack over the base protocol, exercising all four operations. No API
  * key needed — the server is a local dev dependency. This establishes one compatibility floor
  * (TypeScript), not a cross-language claim.
  */
@@ -9,11 +9,11 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { mkdtemp, mkdir, rm, writeFile, realpath } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import Lsp, { type LspQueryRequest, type LspQueryResult } from '@anotherharness/ah-lsp'
-import * as LspLocal from '@anotherharness/ah-lsp-stdio'
+import { Context } from '@squidharness/cordis'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import Lsp, { type LspQueryRequest, type LspQueryResult } from '@squidharness/squid-lsp'
+import * as LspLocal from '@squidharness/squid-lsp-stdio'
 
 // The server binary is a dev dependency of this package; resolve its pnpm-hoisted .bin path.
 const serverBin = join(

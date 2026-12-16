@@ -8,13 +8,13 @@
  * served by the combo's first eligible entry, and every change of entry is a
  * durable `llm/combo` event.
  *
- * @module @anotherharness/ah-llm-fallback
+ * @module @squidharness/squid-llm-fallback
  */
 
 import { randomUUID } from 'node:crypto'
-import type { Context, Events, Volatile } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { Agent, RequestErrorAction } from '@anotherharness/ah-agent'
+import type { Context, Events, Volatile } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { Agent, RequestErrorAction } from '@squidharness/squid-agent'
 import {
   COMBO_EXHAUSTED_CODE,
   LlmError,
@@ -22,12 +22,12 @@ import {
   type LlmCallConfig,
   type LlmResolvedModelInfo,
   type Message,
-} from '@anotherharness/ah-llm'
-import type { Session } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-session-projection'
-import type {} from '@anotherharness/ah-system-prompt'
-import type {} from '@anotherharness/ah-token-meter/client'
-import type {} from '@anotherharness/cordis-plugin-loader'
+} from '@squidharness/squid-llm'
+import type { Session } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-session-projection'
+import type {} from '@squidharness/squid-system-prompt'
+import type {} from '@squidharness/squid-token-meter/client'
+import type {} from '@squidharness/cordis-plugin-loader'
 import { ComboId, FallbackId } from './brand.ts'
 import {
   COMBO_PROVIDER,

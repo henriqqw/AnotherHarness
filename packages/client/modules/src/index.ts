@@ -1,7 +1,7 @@
 /**
- * Node half of the client module system (`ah.client` dual-face package): scans
- * the host Loader's entries for packages declaring `ah.client`, composes the
- * `window.__AH_BOOT__` entry graph (wire single source: {@link WebBootEntry}
+ * Node half of the client module system (`squid.client` dual-face package): scans
+ * the host Loader's entries for packages declaring `squid.client`, composes the
+ * `window.__SQUID_BOOT__` entry graph (wire single source: {@link WebBootEntry}
  * in `./client/manifest.ts`) in module-graph order, serves one-or-more-plugin
  * combo scripts plus their source maps,
  * contributes the registration facade, application preloads, bootstrap scripts,
@@ -20,7 +20,7 @@
  * the browser module; distinct active Loader sources for that package are a
  * composition error. Bundle content changes reach the graph only through
  * {@link ClientModuleRegistry.rebuilt}.
- * @module @anotherharness/ah-client-modules
+ * @module @squidharness/squid-client-modules
  */
 
 import { createHash } from 'node:crypto'
@@ -29,11 +29,11 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import { createRequire } from 'node:module'
 import { dirname, isAbsolute, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { Service } from '@anotherharness/cordis'
-import type { Context } from '@anotherharness/cordis'
-import type { Entry } from '@anotherharness/cordis-plugin-loader'
-import type { IndexInjection } from '@anotherharness/ah-host-webserver'
-import { exactPackageSpecifier, parseAhClient, stripClientSuffix } from './client/manifest.ts'
+import { Service } from '@squidharness/cordis'
+import type { Context } from '@squidharness/cordis'
+import type { Entry } from '@squidharness/cordis-plugin-loader'
+import type { IndexInjection } from '@squidharness/squid-host-webserver'
+import { exactPackageSpecifier, parseSquidClient, stripClientSuffix } from './client/manifest.ts'
 import type { WebBootBatch, WebBootBatchPhase, WebBootEntry, WebBootGraph } from './client/manifest.ts'
 
 export { stripClientSuffix } from './client/manifest.ts'
@@ -41,7 +41,7 @@ export type {
   BootManifest, BootModuleRow, BootPluginRow, WebBootBatch, WebBootBatchPhase, WebBootEntry, WebBootGraph,
 } from './client/manifest.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** The web plugin table (provided by the client-modules node half). */
     clientModules: ClientModuleRegistry
@@ -354,7 +354,7 @@ function newlineCount(value: string): number {
 function comboSectionMap(resource: ComboResource, original: Record<string, unknown>): Record<string, unknown> {
   const sourcePaths = original.sources as string[]
   const sourceRoot = typeof original.sourceRoot === 'string' ? original.sourceRoot : ''
-  const base = new URL(`/plugins/${resource.id}/client.js.map`, 'http://ah.invalid')
+  const base = new URL(`/plugins/${resource.id}/client.js.map`, 'http://squid.invalid')
   const relocated = sourcePaths.map((source) => {
     const separator = sourceRoot !== '' && !sourceRoot.endsWith('/') && !source.startsWith('/') ? '/' : ''
     const resolved = new URL(`${sourceRoot}${separator}${source}`, base)
@@ -519,7 +519,7 @@ export function orderByModuleGraph(entries: readonly WebBootEntry[]): WebBootEnt
       if (dependency === entry) {
         throw new Error(
           `client-modules: "${entry.id}" requests module "${name}" that it answers itself `
-          + '— a row must not declare its own package in ah.client.external',
+          + '— a row must not declare its own package in squid.client.external',
         )
       }
       if (dependency !== undefined) visit(dependency)
@@ -533,7 +533,7 @@ export function orderByModuleGraph(entries: readonly WebBootEntry[]): WebBootEnt
 }
 
 /** Bootstrap package whose ordinary client bundle supplies the module-system implementation. */
-const CLIENT_MODULES_ID = '@anotherharness/ah-client-modules'
+const CLIENT_MODULES_ID = '@squidharness/squid-client-modules'
 
 /** Dynamic bundles grouped into the parser bootstrap batch before the Vite shell. */
 const PARSER_PRELOAD_IDS = [CLIENT_MODULES_ID] as const
@@ -582,12 +582,12 @@ window.__ModuleLoader__={
   for (const batch of bootstrap) {
     rows.push({ kind: 'script-src', placement: 'head', src: batch.url })
   }
-  rows.push({ kind: 'global', name: '__AH_BOOT__', value: graph })
+  rows.push({ kind: 'global', name: '__SQUID_BOOT__', value: graph })
   return rows
 }
 
 /**
- * The web plugin table service: incremental `ah.client` scan + wire composition
+ * The web plugin table service: incremental `squid.client` scan + wire composition
  * + bundle route + index injection rows. Construction runs the activation scan
  * synchronously — a malformed declaration or missing bundle among the
  * already-loaded entries aggregates into one loud throw (FAILED fiber; the
@@ -658,7 +658,7 @@ export class ClientModuleRegistry extends Service {
 
   /**
    * Current composed entry graph (stable object between changes).
-   * @returns the graph served as `window.__AH_BOOT__`.
+   * @returns the graph served as `window.__SQUID_BOOT__`.
    */
   graph(): WebBootGraph {
     return this.composed
@@ -833,10 +833,10 @@ export class ClientModuleRegistry extends Service {
     }
     const { packageName, path: pkgPath } = located
     const pkg = JSON.parse(readFileSync(pkgPath, 'utf8')) as Record<string, unknown>
-    const ah = pkg.ah
-    const decl = parseAhClient(
+    const squid = pkg.squid
+    const decl = parseSquidClient(
       packageName,
-      ah !== null && typeof ah === 'object' ? (ah as Record<string, unknown>).client : undefined,
+      squid !== null && typeof squid === 'object' ? (squid as Record<string, unknown>).client : undefined,
     )
     if (decl === undefined || decl.platform !== 'web') {
       this.pkgMeta.set(sourceKey, null)
@@ -844,7 +844,7 @@ export class ClientModuleRegistry extends Service {
     }
     const clientRel = clientExportOf(packageName, pkg.exports)
     if (clientRel === undefined) {
-      throw new Error(`client-modules: ${packageName} declares ah.client but exports no "./client" bundle`)
+      throw new Error(`client-modules: ${packageName} declares squid.client but exports no "./client" bundle`)
     }
     const meta: PkgMeta = {
       clientPath: join(dirname(pkgPath), clientRel),

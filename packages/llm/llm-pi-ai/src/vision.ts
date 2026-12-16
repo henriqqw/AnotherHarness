@@ -14,7 +14,7 @@
  * nothing here requests anything, and an over-claim an endpoint refuses is
  * refused by the provider mid-turn, exactly as a hand-declared `input` is.
  *
- * @module ah-llm-pi-ai/vision
+ * @module squid-llm-pi-ai/vision
  */
 
 import type { PiAiModality } from './catalog.ts'

@@ -1,7 +1,7 @@
 /** Browser-local terminal profile preference; the Host profile list decides whether the saved identity is usable. */
 import type { TerminalProfiles } from '../types.ts'
 
-const KEY = 'ah.terminal.profile'
+const KEY = 'squid.terminal.profile'
 
 /**
  * Read the browser preference.

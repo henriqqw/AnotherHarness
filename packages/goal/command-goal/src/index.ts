@@ -1,14 +1,14 @@
 /**
  * Human-facing `/goal` command over the persisted same-session goal domain.
- * @module @anotherharness/ah-command-goal
+ * @module @squidharness/squid-command-goal
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { CommandDefinitionId } from '@anotherharness/ah-commands/brand'
-import type { CommandInvocation, CommandResult } from '@anotherharness/ah-commands'
-import { GoalError } from '@anotherharness/ah-goal'
-import type { GoalPhase, GoalRef, GoalView } from '@anotherharness/ah-goal'
-import { createUserMessage } from '@anotherharness/ah-llm'
+import type { Context } from '@squidharness/cordis'
+import { CommandDefinitionId } from '@squidharness/squid-commands/brand'
+import type { CommandInvocation, CommandResult } from '@squidharness/squid-commands'
+import { GoalError } from '@squidharness/squid-goal'
+import type { GoalPhase, GoalRef, GoalView } from '@squidharness/squid-goal'
+import { createUserMessage } from '@squidharness/squid-llm'
 
 export const name = 'command-goal'
 export const inject = ['commands', 'goals']
@@ -189,7 +189,7 @@ function executeGoalCommand(ctx: Context, invocation: CommandInvocation): Comman
 /** Register the Codex-shaped `/goal` command for every composed command adapter. */
 export function apply(ctx: Context): void {
   ctx.commands.register({
-    definitionId: CommandDefinitionId('@anotherharness/ah-command-goal'),
+    definitionId: CommandDefinitionId('@squidharness/squid-command-goal'),
     name: 'goal',
     description: 'Set or view the goal for a long-running task',
     input: { hint: '[<objective>|clear|edit <objective>|pause|resume]', attachments: true },

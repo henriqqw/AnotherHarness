@@ -1,9 +1,9 @@
 /** One reconnecting Host readiness mirror shared by every voice UI occurrence. */
-import type { Context } from '@anotherharness/cordis'
-import { RemoteStreamCarrierError } from '@anotherharness/ah-api-gateway/client'
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
-import type { SpeechCatalog } from '@anotherharness/ah-experimental-api-speech-to-text/types'
-import type {} from '@anotherharness/ah-experimental-api-speech-to-text/remote'
+import type { Context } from '@squidharness/cordis'
+import { RemoteStreamCarrierError } from '@squidharness/squid-api-gateway/client'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
+import type { SpeechCatalog } from '@squidharness/squid-experimental-api-speech-to-text/types'
+import type {} from '@squidharness/squid-experimental-api-speech-to-text/remote'
 
 /** Complete provider state, with a separate transport failure that never rewrites Host readiness. */
 export interface SpeechReadiness {

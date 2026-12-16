@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /** Test driver: one delegation turn through a headless Loader composition. */
 
-import { resolveConfigPath } from '@anotherharness/ah-app-boot'
-import { runFixtureTurn } from '@anotherharness/ah-loader-smoke'
+import { resolveConfigPath } from '@squidharness/squid-app-boot'
+import { runFixtureTurn } from '@squidharness/squid-loader-smoke'
 import { bootProductionProfile } from '../../../../../test-support/loader-smoke/tests/fixtures/production-profile.ts'
 
 const configPath = process.argv[2]

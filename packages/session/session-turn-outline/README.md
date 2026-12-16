@@ -3,7 +3,7 @@ description: "Whole-log turn outline for clients and maintainers composing or de
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-session-turn-outline
+# @squidharness/squid-session-turn-outline
 
 English | [中文](README.zh.md)
 
@@ -30,9 +30,9 @@ Mount the plugin beside the session store and the projection registry when clien
 ### Composition
 
 ```yaml
-- name: '@anotherharness/ah-session'
-- name: '@anotherharness/ah-session-projection'
-- name: '@anotherharness/ah-session-turn-outline'
+- name: '@squidharness/squid-session'
+- name: '@squidharness/squid-session-projection'
+- name: '@squidharness/squid-session-turn-outline'
 ```
 
 ### What an entry means

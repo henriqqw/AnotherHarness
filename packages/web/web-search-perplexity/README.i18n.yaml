@@ -5,78 +5,78 @@
 /:
   en: 526b58d952111706
   zh: 463049f0091c6fa3
-/anotherharness-ah-web-search-perplexity:
-  en: 0cfa89dbda79262b
-  zh: ae32355c1af0e48c
-/anotherharness-ah-web-search-perplexity/summary:
-  en: cbd5cd679adc76ce
-  zh: 72fd8953ba9f296e
-/anotherharness-ah-web-search-perplexity/table-of-contents:
+/squidharness-squid-web-search-perplexity:
+  en: 1f5ed76279046b43
+  zh: 1b1151a26e005802
+/squidharness-squid-web-search-perplexity/summary:
+  en: 80363ac1817e8f6f
+  zh: b77ccce42dec7b67
+/squidharness-squid-web-search-perplexity/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-web-search-perplexity/use-this-package:
+/squidharness-squid-web-search-perplexity/use-this-package:
   en: 1b854e582c65f3b4
   zh: 0e5dd9657ac6a721
-/anotherharness-ah-web-search-perplexity/use-this-package/when-to-choose-it:
+/squidharness-squid-web-search-perplexity/use-this-package/when-to-choose-it:
   en: 194e1c83cf5a3281
   zh: c262d5dd92b62ea7
-/anotherharness-ah-web-search-perplexity/use-this-package/minimal-configuration:
-  en: c644e51b601cfd51
-  zh: 4523ecb4d7d1ae97
-/anotherharness-ah-web-search-perplexity/use-this-package/what-a-search-returns:
+/squidharness-squid-web-search-perplexity/use-this-package/minimal-configuration:
+  en: b7c8631fea9381fe
+  zh: b7825ff32e28277e
+/squidharness-squid-web-search-perplexity/use-this-package/what-a-search-returns:
   en: 99d01f74dcf5aed9
   zh: 3c7bdaa3bd35847f
-/anotherharness-ah-web-search-perplexity/use-this-package/failures-and-recovery:
-  en: b2fadd3c2d96cc25
-  zh: c489a946f53845f2
-/anotherharness-ah-web-search-perplexity/understand-the-implementation:
+/squidharness-squid-web-search-perplexity/use-this-package/failures-and-recovery:
+  en: b80f8b39589c870e
+  zh: 99f8a2129c477792
+/squidharness-squid-web-search-perplexity/understand-the-implementation:
   en: 9842c69ad3636bb3
   zh: 3cdc3f816cbdd0cb
-/anotherharness-ah-web-search-perplexity/understand-the-implementation/design-philosophy:
+/squidharness-squid-web-search-perplexity/understand-the-implementation/design-philosophy:
   en: aee86ee45c4635c0
   zh: 45cecc44ae467520
-/anotherharness-ah-web-search-perplexity/understand-the-implementation/source-map:
+/squidharness-squid-web-search-perplexity/understand-the-implementation/source-map:
   en: 401317176e3117f5
   zh: 2fad7652819eaa03
-/anotherharness-ah-web-search-perplexity/understand-the-implementation/request-and-mapping-flow:
-  en: 8fd8247d103f90a3
-  zh: 4d505e28a6f94ede
-/anotherharness-ah-web-search-perplexity/further-exploration:
-  en: 20d4625d3231e809
-  zh: f1e80b3d8b81962f
-/anotherharness-ah-web-search-perplexity/model-experience:
+/squidharness-squid-web-search-perplexity/understand-the-implementation/request-and-mapping-flow:
+  en: 4742f287feb19fc8
+  zh: f55b025e4e226f94
+/squidharness-squid-web-search-perplexity/further-exploration:
+  en: 525aa3dce5430d0e
+  zh: d46ba685168babfe
+/squidharness-squid-web-search-perplexity/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/anotherharness-ah-web-search-perplexity/model-experience/auxiliary-perplexity-request:
+/squidharness-squid-web-search-perplexity/model-experience/auxiliary-perplexity-request:
   en: 9d564a5863828a46
   zh: 143112cfc85fe3f3
-/anotherharness-ah-web-search-perplexity/model-experience/auxiliary-perplexity-request/what-the-model-sees:
+/squidharness-squid-web-search-perplexity/model-experience/auxiliary-perplexity-request/what-the-model-sees:
   en: eacb10a5e907e796
   zh: 74fbd30db7c983a1
-/anotherharness-ah-web-search-perplexity/model-experience/auxiliary-perplexity-request/token-effect:
+/squidharness-squid-web-search-perplexity/model-experience/auxiliary-perplexity-request/token-effect:
   en: 5f5b2bf40168d371
   zh: 25bc3b50bc74ff20
-/anotherharness-ah-web-search-perplexity/model-experience/auxiliary-perplexity-request/kv-cache-effect:
+/squidharness-squid-web-search-perplexity/model-experience/auxiliary-perplexity-request/kv-cache-effect:
   en: ca308291b52b8028
   zh: 12e8f89f79a2756c
-/anotherharness-ah-web-search-perplexity/model-experience/conversation-tool-result-indirectly:
+/squidharness-squid-web-search-perplexity/model-experience/conversation-tool-result-indirectly:
   en: 666f5753c99783ab
   zh: b44328e99bcc45c9
-/anotherharness-ah-web-search-perplexity/model-experience/conversation-tool-result-indirectly/what-the-model-sees:
-  en: d19098877a35c583
-  zh: 381aab3a00c9c86b
-/anotherharness-ah-web-search-perplexity/model-experience/conversation-tool-result-indirectly/token-effect:
+/squidharness-squid-web-search-perplexity/model-experience/conversation-tool-result-indirectly/what-the-model-sees:
+  en: 5dd45166b6704b45
+  zh: 70bee7fc8b963a7a
+/squidharness-squid-web-search-perplexity/model-experience/conversation-tool-result-indirectly/token-effect:
   en: 8c5d9983ba129daf
   zh: 3e7889629bed353d
-/anotherharness-ah-web-search-perplexity/model-experience/conversation-tool-result-indirectly/kv-cache-effect:
+/squidharness-squid-web-search-perplexity/model-experience/conversation-tool-result-indirectly/kv-cache-effect:
   en: f5d5f97a153f7c70
   zh: f681f89596f500f5
-/anotherharness-ah-web-search-perplexity/known-limitations-and-deferred-work:
+/squidharness-squid-web-search-perplexity/known-limitations-and-deferred-work:
   en: 9a081a4840f433dc
   zh: 3cc611fec30e7937
-/anotherharness-ah-web-search-perplexity/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-web-search-perplexity/known-limitations-and-deferred-work/dev-note:
   en: 7f775cc79dbce94b
   zh: 12b8f68f9e7c48ca
-/anotherharness-ah-web-search-perplexity/known-limitations-and-deferred-work/dev-note/future-wider-perplexity-control-surface:
+/squidharness-squid-web-search-perplexity/known-limitations-and-deferred-work/dev-note/future-wider-perplexity-control-surface:
   en: 86cd7f67c96e6b0e
   zh: ab991807ddf2f470

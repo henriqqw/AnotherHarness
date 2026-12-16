@@ -6,12 +6,12 @@
  * `SANDBOX_UNAVAILABLE`, while background processes carry `runnerFailed`;
  * other provider rejections retain stage-neutral local-executor semantics. The
  * tool owns approval and passes a complete per-call policy.
- * @module @anotherharness/ah-bash-sandbox
+ * @module @squidharness/squid-bash-sandbox
  */
 
-import { Context } from '@anotherharness/cordis'
-import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess, ShellRunResult } from '@anotherharness/ah-shell'
-import { SandboxUnavailableError } from '@anotherharness/ah-sandbox'
+import { Context } from '@squidharness/cordis'
+import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess, ShellRunResult } from '@squidharness/squid-shell'
+import { SandboxUnavailableError } from '@squidharness/squid-sandbox'
 import type {
   ConfinedArgv,
   ConfinedSandboxMode,
@@ -20,16 +20,16 @@ import type {
   SandboxExecutionPolicy,
   SandboxMode,
   SandboxPolicy,
-} from '@anotherharness/ah-sandbox'
-import type {} from '@anotherharness/ah-sandbox-policy'
-import { LocalBashExecutor } from '@anotherharness/ah-bash-local'
-import type { Config as LocalConfig } from '@anotherharness/ah-bash-local'
+} from '@squidharness/squid-sandbox'
+import type {} from '@squidharness/squid-sandbox-policy'
+import { LocalBashExecutor } from '@squidharness/squid-bash-local'
+import type { Config as LocalConfig } from '@squidharness/squid-bash-local'
 import { classifyDenial, classifyRunnerFailure, isRunnerSpawnFailure, matchesSignature } from './helpers.ts'
 
 /**
  * Plugin config: the local executor's knobs, verbatim. The sandbox policy —
  * the default mode and fallback `workspace-write` root — is NOT here: it lives
- * on `ctx.sandboxPolicy` (`@anotherharness/ah-sandbox-policy`), which resolves
+ * on `ctx.sandboxPolicy` (`@squidharness/squid-sandbox-policy`), which resolves
  * each calling session's mode and cwd for every enforcing capability. The runner
  * choice is likewise the `ctx.sandbox` provider's config, not this executor's.
  */

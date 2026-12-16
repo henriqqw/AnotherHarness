@@ -1,12 +1,12 @@
 /**
  * Test-only direct-agent turn driver shared by assembled Loader fixtures.
- * @module @anotherharness/ah-loader-smoke/agent-turn
+ * @module @squidharness/squid-loader-smoke/agent-turn
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import { createUserMessage, expandAssistantStream, type TokenUsage } from '@anotherharness/ah-llm'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import type { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import { createUserMessage, expandAssistantStream, type TokenUsage } from '@squidharness/squid-llm'
+import type { SessionEvent } from '@squidharness/squid-session'
 
 /** Result envelope consumed only by snapshot and composition tests. */
 export interface FixtureTurnResult {

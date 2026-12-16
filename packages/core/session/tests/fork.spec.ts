@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createUserMessage, ToolCallId, createMessage } from '@anotherharness/ah-llm'
-import type { MessageSource } from '@anotherharness/ah-llm'
-import SessionStore, { Session, SessionForkError, SessionId, SessionLogOffset, SessionSeq, TOOL_NOT_STARTED, TOOL_OUTCOME_UNKNOWN } from '@anotherharness/ah-session'
-import type { SessionEvent, SurfaceEvent, TurnEndReason } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import { createUserMessage, ToolCallId, createMessage } from '@squidharness/squid-llm'
+import type { MessageSource } from '@squidharness/squid-llm'
+import SessionStore, { Session, SessionForkError, SessionId, SessionLogOffset, SessionSeq, TOOL_NOT_STARTED, TOOL_OUTCOME_UNKNOWN } from '@squidharness/squid-session'
+import type { SessionEvent, SurfaceEvent, TurnEndReason } from '@squidharness/squid-session'
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     'test/log-only': { value: string }
     /** Stands in for a plugin's open/close bracket (`compaction/start`). */

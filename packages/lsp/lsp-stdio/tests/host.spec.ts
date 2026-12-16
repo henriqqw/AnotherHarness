@@ -6,10 +6,10 @@ import { realpath } from 'node:fs/promises'
 import { execFile } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
-import { Context } from '@anotherharness/cordis'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import { deadline } from '@anotherharness/ah-timeout'
-import { canonicalizeWorkspace, readHostSource } from '@anotherharness/ah-lsp-stdio'
+import { Context } from '@squidharness/cordis'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import { deadline } from '@squidharness/squid-timeout'
+import { canonicalizeWorkspace, readHostSource } from '@squidharness/squid-lsp-stdio'
 
 const execFileAsync = promisify(execFile)
 

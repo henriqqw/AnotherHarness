@@ -1,7 +1,7 @@
 /** Complete image bytes rendered in a shared zoom viewport. */
 import { useCallback, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
-import type { PropsLocale, PropsStore } from '@anotherharness/ah-client-ui-slots'
-import { pathPartsOf } from '@anotherharness/ah-util-workspace-path'
+import type { PropsLocale, PropsStore } from '@squidharness/squid-client-ui-slots'
+import { pathPartsOf } from '@squidharness/squid-util-workspace-path'
 import type { DocumentPreviewProps } from '../document/contract.ts'
 import { LoadingIndicator } from '../LoadingIndicator.tsx'
 import { hostFileOf } from '../rpc.ts'

@@ -2,18 +2,18 @@
    the PowerShell counterpart shares the session registry, polling loop, and reset contract by design. */
 /**
  * Model-facing persistent `pwsh` tool over the owner-scoped PTY seam.
- * @module @anotherharness/ah-tool-pwsh-persistent
+ * @module @squidharness/squid-tool-pwsh-persistent
  */
 
-import type {} from '@anotherharness/ah-working-directory'
+import type {} from '@squidharness/squid-working-directory'
 import { randomUUID } from 'node:crypto'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { Agent } from '@anotherharness/ah-agent'
-import { truncateWithoutSplittingSurrogatePair } from '@anotherharness/ah-output-retention'
-import type { TerminalReadResult, TerminalSessionId } from '@anotherharness/ah-terminal'
-import { deadline, timeoutOf } from '@anotherharness/ah-timeout'
-import { defineTool } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { Agent } from '@squidharness/squid-agent'
+import { truncateWithoutSplittingSurrogatePair } from '@squidharness/squid-output-retention'
+import type { TerminalReadResult, TerminalSessionId } from '@squidharness/squid-terminal'
+import { deadline, timeoutOf } from '@squidharness/squid-timeout'
+import { defineTool } from '@squidharness/squid-tools'
 
 // TODO: Replace the file-search advice; arbitrary command output need not come from a searchable file.
 const TRUNCATED_MESSAGE = '<response clipped><NOTE>To save on context only part of this file has been shown to you. You should retry this tool after you have searched inside the file with Select-String in order to find the line numbers of what you are looking for.</NOTE>'
@@ -65,8 +65,8 @@ function maybeTruncate(content: string, maxOutputChars: number, incomplete = fal
 function markers(): CommandMarkers {
   const nonce = randomUUID()
   return {
-    start: `__AH_PERSISTENT_PWSH_START_${nonce}__`,
-    end: `__AH_PERSISTENT_PWSH_END_${nonce}:`,
+    start: `__SQUID_PERSISTENT_PWSH_START_${nonce}__`,
+    end: `__SQUID_PERSISTENT_PWSH_END_${nonce}:`,
   }
 }
 

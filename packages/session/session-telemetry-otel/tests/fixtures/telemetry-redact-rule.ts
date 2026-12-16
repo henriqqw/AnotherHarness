@@ -1,4 +1,4 @@
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 
 /**
  * Deployment-style redaction rule for the telemetry e2e: scrubs the fixture

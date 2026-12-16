@@ -1,13 +1,13 @@
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import type { SessionEventLike } from '@anotherharness/ah-api-session-controller/client'
-import { SessionSeq, type SessionEvent } from '@anotherharness/ah-session/types'
+import type { SessionEventLike } from '@squidharness/squid-api-session-controller/client'
+import { SessionSeq, type SessionEvent } from '@squidharness/squid-session/types'
 import {
   ConversationEventRegistry, ConversationNodeAssembler,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 import type {
   ConversationMatchHandler, ConversationNodeDefinition, ConversationNodeDefinitionInput,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 
 function registry(): ConversationEventRegistry {
   const ctx = new Context()

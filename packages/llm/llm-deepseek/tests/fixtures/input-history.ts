@@ -1,12 +1,12 @@
 /** Replay persisted user input carrying assistant-only content through Messages. */
 import assert from 'node:assert/strict'
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-agent'
-import { createUserMessage, ToolCallId } from '@anotherharness/ah-llm'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-agent'
+import { createUserMessage, ToolCallId } from '@squidharness/squid-llm'
 import { resolveAdapterOptions } from '../../src/config.ts'
 import { serialize } from '../../src/serialize.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'plugin:messages-input-history-snapshot': { kind: 'plugin:messages-input-history-snapshot' }
   }

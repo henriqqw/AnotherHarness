@@ -38,4 +38,4 @@
 
 ## 配置
 
-Host 插件 `@anotherharness/ah-session-usage` 接受 `backfillConcurrency`（建立索引时同时读取的会话数，默认 2）和 `heatmapDays`（热力图长度，7 的倍数，默认 84）。参见[包 README](../../../packages/session/session-usage/README.zh.md)。
+Host 插件 `@squidharness/squid-session-usage` 接受 `backfillConcurrency`（建立索引时同时读取的会话数，默认 2）和 `heatmapDays`（热力图长度，7 的倍数，默认 84）。参见[包 README](../../../packages/session/session-usage/README.zh.md)。

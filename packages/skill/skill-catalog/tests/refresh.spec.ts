@@ -82,7 +82,7 @@ describe('skill catalog refresh', { timeout: GIT_SUITE_TIMEOUT_MS }, () => {
   })
 
   it('AC-3: a local folder that disappears fails its refresh with path-not-found and keeps the previous listing', async () => {
-    const folder = scratch('ah-skill-catalog-local-')
+    const folder = scratch('squid-skill-catalog-local-')
     writeTree(folder, { 'tool/SKILL.md': skillText('tool') })
     const { catalog } = await catalogHarness({ config: { sources: [{ id: 'mine', kind: 'local', path: folder }] } })
     const before = await catalog.refresh({ sourceId: sourceId('mine') })
@@ -101,9 +101,9 @@ describe('skill catalog refresh', { timeout: GIT_SUITE_TIMEOUT_MS }, () => {
     const team = gitRepo({ 'one/SKILL.md': skillText('first') })
     const lost = gitRepo({ 'one/SKILL.md': skillText('lost') })
     const odd = gitRepo({ 'one/SKILL.md': skillText('odd') })
-    const folder = scratch('ah-skill-catalog-local-')
+    const folder = scratch('squid-skill-catalog-local-')
     writeTree(folder, { 'tool/SKILL.md': skillText('tool') })
-    const gone = scratch('ah-skill-catalog-gone-')
+    const gone = scratch('squid-skill-catalog-gone-')
     writeTree(gone, { 'g/SKILL.md': skillText('gone-tool') })
     const sources = [
       { id: 'team', kind: 'git', url: team.url },
@@ -118,8 +118,8 @@ describe('skill catalog refresh', { timeout: GIT_SUITE_TIMEOUT_MS }, () => {
     const expected = await first.catalog.sources()
     await first.stop()
     rmSync(gone, { recursive: true, force: true })
-    rmSync(join(first.root, 'sources', 'lost', '.git', 'ah-skill-catalog.json'))
-    writeFileSync(join(first.root, 'sources', 'odd', '.git', 'ah-skill-catalog.json'), '{"links":[1],"submodules":[]}')
+    rmSync(join(first.root, 'sources', 'lost', '.git', 'squid-skill-catalog.json'))
+    writeFileSync(join(first.root, 'sources', 'odd', '.git', 'squid-skill-catalog.json'), '{"links":[1],"submodules":[]}')
     mkdirSync(join(first.root, 'sources', 'removed-source'), { recursive: true })
     mkdirSync(join(first.root, 'tmp', 'leftover'), { recursive: true })
     writeFileSync(join(first.root, 'empty-hooks', 'post-checkout'), 'exit 0')

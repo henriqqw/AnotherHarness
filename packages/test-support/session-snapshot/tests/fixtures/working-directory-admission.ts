@@ -1,8 +1,8 @@
 /** Loader fixture selecting a directory after initial prompt assembly. */
 import assert from 'node:assert/strict'
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-working-directory'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-working-directory'
 
 /** Loader identity for the admission timing scene. */
 export const name = 'working-directory-admission'

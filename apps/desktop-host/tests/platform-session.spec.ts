@@ -1,5 +1,5 @@
-import { Context } from '@anotherharness/cordis'
-import { DeepSeekAccount, type AccountView, type PlatformSession } from '@anotherharness/ah-deepseek-account'
+import { Context } from '@squidharness/cordis'
+import { DeepSeekAccount, type AccountView, type PlatformSession } from '@squidharness/squid-deepseek-account'
 import { expect, it } from 'vitest'
 import { installPlatformSessionPublisher } from '../src/platform-session.ts'
 

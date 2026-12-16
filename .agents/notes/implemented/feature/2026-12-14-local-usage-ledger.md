@@ -10,7 +10,7 @@ Token usage was visible only per conversation. The `tokenUsage` and `sessionStat
 
 ## Decision
 
-`@anotherharness/ah-session-usage` registers the host-only projection unit `usageLedger` and serves the `usage` Remote namespace. The [package README](../../../../packages/session/session-usage/README.md) owns its Config and Remote reference.
+`@squidharness/squid-session-usage` registers the host-only projection unit `usageLedger` and serves the `usage` Remote namespace. The [package README](../../../../packages/session/session-usage/README.md) owns its Config and Remote reference.
 
 - The unit counts only events at or after the Session's inherited cut; route and step tracking also read inherited events, so a fork's first own attempt has a route.
 - Rows are keyed by UTC hour, kind (`chat` | `compaction`), provider, and model, and hold counters only. The Host converts hours to local days per requested time zone; the client derives ratios.

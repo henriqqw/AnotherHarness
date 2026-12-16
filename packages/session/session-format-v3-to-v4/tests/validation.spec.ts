@@ -3,11 +3,11 @@ import type {
   SessionFormatArtifact,
   SessionFormatHeader,
   SessionFormatJsonObject,
-} from '@anotherharness/ah-session-format'
+} from '@squidharness/squid-session-format'
 import {
   assertReleasedV4Header,
   restoreReleasedV4Artifact,
-} from '@anotherharness/ah-session-format-v3-to-v4'
+} from '@squidharness/squid-session-format-v3-to-v4'
 import { assertReleasedV4Artifact as assertReleasedV4PhysicalArtifact } from '../src/testing/validation.ts'
 
 const KNOWN = new Set(['turn/start', 'step/start', 'assistant/message', 'tool/call', 'tool/result', 'step/end', 'turn/end', 'user/message', 'session/end-seed'])

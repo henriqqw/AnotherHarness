@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-workspace",
-  "description": "Workspace entity registry (ctx.workspaceRegistry): durable workspace records with validated session attachment over the domain data form for the AnotherHarness",
+  "name": "@squidharness/squid-workspace",
+  "description": "Workspace entity registry (ctx.workspaceRegistry): durable workspace records with validated session attachment over the domain data form for the SQUID",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -32,23 +32,23 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-persistence": "workspace:*",
-    "@anotherharness/ah-storage": "workspace:*",
-    "@anotherharness/ah-storage-domain": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-persistence": "workspace:*",
+    "@squidharness/squid-storage": "workspace:*",
+    "@squidharness/squid-storage-domain": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/ah-brand": "workspace:*",
+    "@squidharness/squid-brand": "workspace:*",
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-persistence": "workspace:*",
-    "@anotherharness/ah-storage": "workspace:*",
-    "@anotherharness/ah-storage-domain": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-persistence": "workspace:*",
+    "@squidharness/squid-storage": "workspace:*",
+    "@squidharness/squid-storage-domain": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*"
   }
 }

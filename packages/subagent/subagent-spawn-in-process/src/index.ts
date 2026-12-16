@@ -3,16 +3,16 @@
  * `ctx.subagents` that runs each child as a fresh child {@link Agent} on the same cordis
  * context (its own session, own system prompt, zero parent context). The cheapest transport,
  * reusing the agent factory's quiescent teardown.
- * @module @anotherharness/ah-subagent-spawn-in-process
+ * @module @squidharness/squid-subagent-spawn-in-process
  */
 
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
 import type {
   ContinuableCreateSpec,
   SubagentCapabilities,
   SubagentProvider,
-} from '@anotherharness/ah-subagent'
+} from '@squidharness/squid-subagent'
 
 export const name = 'subagent-spawn-in-process'
 // `tools` is deliberately not injected: the child factory already provides it during setup,

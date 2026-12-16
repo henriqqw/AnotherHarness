@@ -3,26 +3,26 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import BrowserUse from '@anotherharness/ah-browser-use'
-import SystemPrompt, { renderPrompt } from '@anotherharness/ah-system-prompt'
-import Tools from '@anotherharness/ah-tools'
-import McpResources from '@anotherharness/ah-mcp-resources'
-import { PtcRuntime } from '@anotherharness/ah-ptc-runtime'
-import Llm, { LlmAdapter, ToolCallId, createUserMessage } from '@anotherharness/ah-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@anotherharness/ah-llm'
-import Sessions, { SessionId } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import Agents from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import Projections from '@anotherharness/ah-session-projection'
-import WorkingDirectory from '@anotherharness/ah-working-directory'
-import { bindScopeParent } from '@anotherharness/ah-scope'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import BrowserUse from '@squidharness/squid-browser-use'
+import SystemPrompt, { renderPrompt } from '@squidharness/squid-system-prompt'
+import Tools from '@squidharness/squid-tools'
+import McpResources from '@squidharness/squid-mcp-resources'
+import { PtcRuntime } from '@squidharness/squid-ptc-runtime'
+import Llm, { LlmAdapter, ToolCallId, createUserMessage } from '@squidharness/squid-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@squidharness/squid-llm'
+import Sessions, { SessionId } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import Agents from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import Projections from '@squidharness/squid-session-projection'
+import WorkingDirectory from '@squidharness/squid-working-directory'
+import { bindScopeParent } from '@squidharness/squid-scope'
 import { BrowserMcpConfig, mountSessionMcp, validateBrowserMcpConfig } from '../src/mcp.ts'
 
 const fixture = fileURLToPath(new URL('./mcp-fixture.mjs', import.meta.url))
@@ -65,7 +65,7 @@ class PresentationRuntime extends PtcRuntime {
 }
 
 async function load(exclusive = false, mode?: string, toolCallTimeoutMs?: number, toolOrder?: string[]) {
-  const root = await mkdtemp(join(tmpdir(), 'ah-browser-mcp-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-browser-mcp-'))
   roots.push(root)
   const model = new FixtureModel()
   const modules = new Map<string, unknown>([

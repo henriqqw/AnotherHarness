@@ -1,10 +1,10 @@
 /** Shared Chat-slice and Session-event fixtures for Tool row tests. */
-import type { SessionLiveEventEntry } from '@anotherharness/ah-api-session-controller/client'
-import { SessionSeq } from '@anotherharness/ah-session/types'
-import { isJsonValue, type JsonValue } from '@anotherharness/ah-util-values'
+import type { SessionLiveEventEntry } from '@squidharness/squid-api-session-controller/client'
+import { SessionSeq } from '@squidharness/squid-session/types'
+import { isJsonValue, type JsonValue } from '@squidharness/squid-util-values'
 import type {
   ChatConversationViewNode, ChatSnapshot, ConversationNode, StartedToolCall, ToolResultNode,
-} from '@anotherharness/ah-client-ui-chat/client'
+} from '@squidharness/squid-client-ui-chat/client'
 
 function jsonFixture(value: unknown): JsonValue {
   if (!isJsonValue(value)) throw new Error('tool event fixture must be lossless JSON')

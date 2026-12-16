@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-experimental-session-titles-bundle",
+  "name": "@squidharness/squid-experimental-session-titles-bundle",
   "description": "Refresh session titles as new human prompts arrive.",
   "version": "0.2.1-alpha.2",
   "icon": "./icon.svg",
@@ -32,18 +32,18 @@
     "lib/types/**/*.d.ts"
   ],
   "license": "MIT",
-  "ah": {
+  "squid": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
   },
   "dependencies": {
-    "@anotherharness/ah-session-title-all-prompts-llm": "workspace:*"
+    "@squidharness/squid-session-title-all-prompts-llm": "workspace:*"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   }
 }

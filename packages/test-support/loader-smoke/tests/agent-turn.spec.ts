@@ -1,5 +1,5 @@
-import type { Context } from '@anotherharness/cordis'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import type { Context } from '@squidharness/cordis'
+import type { SessionEvent } from '@squidharness/squid-session'
 import { describe, expect, it, vi } from 'vitest'
 import { runFixtureTurn } from '../src/agent-turn.ts'
 

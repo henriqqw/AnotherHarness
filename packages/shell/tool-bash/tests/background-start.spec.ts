@@ -1,5 +1,5 @@
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import type { ShellProcess } from '@anotherharness/ah-shell'
+import type { ShellProcess } from '@squidharness/squid-shell'
 import { processJob, processOutcome, processSources } from '../src/background.ts'
 
 function processHandle() {

@@ -1,12 +1,12 @@
 /** Lazy saved delivery pages owned by the selected task's mounted records view. */
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
-import type { PropsLocale } from '@anotherharness/ah-client-ui-slots'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
+import type { PropsLocale } from '@squidharness/squid-client-ui-slots'
 import {
   Button, IconChevronDownOutlineRegular, IconChevronUpOutlineRegular, IconClockOutlineRegular, IconInfoOutlineRegular,
   IconWarningOutlineRegular, StateDot, Tooltip,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { ScheduleDeliveryHistoryRequest, ScheduleDeliveryHistoryResult } from '@anotherharness/ah-schedule/client'
+} from '@squidharness/squid-client-ui-primitives'
+import type { ScheduleDeliveryHistoryRequest, ScheduleDeliveryHistoryResult } from '@squidharness/squid-schedule/client'
 import { formatScheduleNextRun } from './schedule-format.ts'
 import css from './TaskManagerPage.module.css'
 

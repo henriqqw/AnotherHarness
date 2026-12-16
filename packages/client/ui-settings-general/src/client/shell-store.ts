@@ -1,5 +1,5 @@
 /** Shared settings viewing state for its mouse, command, and deep-link entry points. */
-import { defineStore, type EngineStoreHandle } from '@anotherharness/ah-client-store'
+import { defineStore, type EngineStoreHandle } from '@squidharness/squid-client-store'
 
 /** A navigation the open panel has not applied yet: it may first ask to discard unsaved changes. */
 export interface SettingsShellRequest {

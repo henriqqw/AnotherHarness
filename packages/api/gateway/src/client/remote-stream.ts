@@ -1,7 +1,7 @@
 /** Reconnecting lifecycle for one single-consumer Remote stream. */
 
-import { RemoteError, remoteErrorOf } from '@anotherharness/ah-typert-protocol'
-import type { ConnectionHandle } from '@anotherharness/ah-client-connection/client'
+import { RemoteError, remoteErrorOf } from '@squidharness/squid-typert-protocol'
+import type { ConnectionHandle } from '@squidharness/squid-client-connection/client'
 import { RemoteStreamCarrierError } from './stream-client.ts'
 
 /** One item annotated with the physical Remote-stream generation that delivered it. */

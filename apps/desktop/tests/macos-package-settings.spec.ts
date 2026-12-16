@@ -3,21 +3,21 @@ import { macOSDownloadEnvironment, resolveMacOSPackageSettings } from '../script
 
 it('defaults to four workers and keeps download and Apple proxies independent', () => {
   expect(resolveMacOSPackageSettings({})).toEqual({ packConcurrency: 4 })
-  expect(resolveMacOSPackageSettings({ AH_DESKTOP_MACOS_PACK_CONCURRENCY: '2',
-    AH_DESKTOP_MACOS_DOWNLOAD_PROXY: 'https://download.example:8080',
-    AH_DESKTOP_MACOS_NOTARIZATION_PROXY: 'http://apple.example:8081',
+  expect(resolveMacOSPackageSettings({ SQUID_DESKTOP_MACOS_PACK_CONCURRENCY: '2',
+    SQUID_DESKTOP_MACOS_DOWNLOAD_PROXY: 'https://download.example:8080',
+    SQUID_DESKTOP_MACOS_NOTARIZATION_PROXY: 'http://apple.example:8081',
   })).toEqual({ packConcurrency: 2, downloadProxy: 'https://download.example:8080', notarizationProxy: 'http://apple.example:8081' })
-  expect(resolveMacOSPackageSettings({ AH_DESKTOP_MACOS_DOWNLOAD_PROXY: ' ', AH_DESKTOP_MACOS_NOTARIZATION_PROXY: '' })).toEqual({ packConcurrency: 4 })
+  expect(resolveMacOSPackageSettings({ SQUID_DESKTOP_MACOS_DOWNLOAD_PROXY: ' ', SQUID_DESKTOP_MACOS_NOTARIZATION_PROXY: '' })).toEqual({ packConcurrency: 4 })
 })
 
 it.each(['', '0', '-1', '1.5', '1e2', 'Infinity', '9007199254740992'])('rejects invalid concurrency %j', (value) => {
-  expect(() => resolveMacOSPackageSettings({ AH_DESKTOP_MACOS_PACK_CONCURRENCY: value })).toThrow('PACK_CONCURRENCY')
+  expect(() => resolveMacOSPackageSettings({ SQUID_DESKTOP_MACOS_PACK_CONCURRENCY: value })).toThrow('PACK_CONCURRENCY')
 })
 
 it.each(['socks5://host:8080', 'http://user:secret@host', 'http://host/path', 'http://host?query', 'http://host#fragment', 'invalid'])
 ('rejects unsupported proxy input without echoing it: %s', (value) => {
-  expect(() => resolveMacOSPackageSettings({ AH_DESKTOP_MACOS_NOTARIZATION_PROXY: value })).toThrow('NOTARIZATION_PROXY')
-  expect(() => resolveMacOSPackageSettings({ AH_DESKTOP_MACOS_NOTARIZATION_PROXY: value })).not.toThrow(value)
+  expect(() => resolveMacOSPackageSettings({ SQUID_DESKTOP_MACOS_NOTARIZATION_PROXY: value })).toThrow('NOTARIZATION_PROXY')
+  expect(() => resolveMacOSPackageSettings({ SQUID_DESKTOP_MACOS_NOTARIZATION_PROXY: value })).not.toThrow(value)
 })
 
 it('overrides conflicting child proxy variables while preserving the parent and unrelated settings', () => {

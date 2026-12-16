@@ -10,18 +10,18 @@
  * disposing the old instance and creating a new one; identical `serverName`
  * reproduces identical public tool names.
  *
- * @module @anotherharness/ah-mcp-client
+ * @module @squidharness/squid-mcp-client
  */
 
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { scopeOf } from '@anotherharness/ah-scope'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { scopeOf } from '@squidharness/squid-scope'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
 import { DEFAULT_MAX_INSTRUCTION_BYTES, RECONNECT_DEFAULTS, resolveReconnectPolicy, startConnection } from './connection.ts'
 import type { ReconnectConfig } from './connection.ts'
 import { registerServerContext } from './server-context.ts'
 // Side-effect type import: declaration-merges `ctx.tools` onto Context.
-import type {} from '@anotherharness/ah-tools'
+import type {} from '@squidharness/squid-tools'
 
 export { createMcpToolDefinition } from './tools.ts'
 export type { McpResult, McpToolDefinitionOptions } from './tools.ts'

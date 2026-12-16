@@ -1,15 +1,15 @@
 /** Desktop account settings registration and reconnecting Remote subscription. */
-import type {} from '@anotherharness/ah-client-product-analytics/client'
-import type { TranscriptViewMode } from '@anotherharness/ah-client-ui-chat/client'
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-client-locale/client'
-import type {} from '@anotherharness/ah-client-ui-settings/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-theme/client'
-import type {} from '@anotherharness/ah-client-ui-chat/client'
-import type {} from '@anotherharness/ah-client-ui-layout/client'
-import type {} from '@anotherharness/ah-api-remotes/client'
-import type { AccountView, AccountDetails } from '@anotherharness/ah-deepseek-account/types'
+import type {} from '@squidharness/squid-client-product-analytics/client'
+import type { TranscriptViewMode } from '@squidharness/squid-client-ui-chat/client'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-client-locale/client'
+import type {} from '@squidharness/squid-client-ui-settings/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-theme/client'
+import type {} from '@squidharness/squid-client-ui-chat/client'
+import type {} from '@squidharness/squid-client-ui-layout/client'
+import type {} from '@squidharness/squid-api-remotes/client'
+import type { AccountView, AccountDetails } from '@squidharness/squid-deepseek-account/types'
 import type { OnboardingChange } from './onboarding-contract.ts'
 import type { PlatformBridge } from './PlatformOverlay.tsx'
 import { ContactConfig, CONTACT_CONFIG_GLOBAL } from '../contact-config.ts'
@@ -32,7 +32,7 @@ export type { AccountMenuProps } from './AccountMenu.tsx'
 export type { AccountSnapshot } from './AccountSection.tsx'
 export type { AccountKey } from './locales.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap { 'settings.account': AccountKey }
 }
 
@@ -40,7 +40,7 @@ declare module '@anotherharness/ah-client-ui-slots' {
 export const inject = ['slots', 'locale', 'remote', 'remote.account', 'remote.session', 'theme', 'configForms']
 /** Register account UI only in the Desktop renderer. @param ctx - client plugin context. */
 export function apply(ctx: Context): void {
-  if (!('ahDesktop' in globalThis)) return
+  if (!('squidDesktop' in globalThis)) return
   ctx.effect(() => ctx.locale.register('settings.account', { en, zh }), 'account: dictionaries')
   const t = ctx.locale.bind('settings.account')
   const page = globalThis as Partial<Record<typeof CONTACT_CONFIG_GLOBAL, unknown>>
@@ -49,7 +49,7 @@ export function apply(ctx: Context): void {
   const listeners = new Set<() => void>()
   const publish = (value: AccountSnapshot) => { snapshot = value; for (const listener of listeners) listener() }
   /** @returns the client identity for one account call, read at call time so it carries the language and zone in effect then. */
-  const client = () => accountClientMetadata(ctx.locale.getSnapshot().active, process.env.AH_CLIENT_VERSION)
+  const client = () => accountClientMetadata(ctx.locale.getSnapshot().active, process.env.SQUID_CLIENT_VERSION)
   // The browser half of the notice lifecycle: reads when the account becomes
   // active and on an explicit refresh, and acknowledges an order only after its
   // card reports a presented frame. The Host owns which bonus is unnotified and
@@ -132,7 +132,7 @@ export function apply(ctx: Context): void {
       void refresh()
     }
   })().catch(() => { if (!disposed) publish({ ...snapshot, failed: true }) })
-  const nativePlatform = (globalThis as typeof globalThis & { ahPlatform?: PlatformBridge }).ahPlatform
+  const nativePlatform = (globalThis as typeof globalThis & { squidPlatform?: PlatformBridge }).squidPlatform
   // One request channel for the single native Platform view. It always exists
   // so every entry can observe whether a page is showing; only a native bridge
   // lets an entry request one.
@@ -180,8 +180,8 @@ export function apply(ctx: Context): void {
     async start() {
       publish({ ...snapshot, loginVisible: true, loginFailed: false })
       const transport = (globalThis as typeof globalThis & {
-        __AH_TRANSPORT__?: { streamBaseUrl?: string }
-      }).__AH_TRANSPORT__
+        __SQUID_TRANSPORT__?: { streamBaseUrl?: string }
+      }).__SQUID_TRANSPORT__
       try {
         const result = await ctx.remote.account.startSignIn(client(),
           transport?.streamBaseUrl !== undefined ? new URL(transport.streamBaseUrl).origin : window.location.origin,
@@ -204,7 +204,7 @@ export function apply(ctx: Context): void {
       throw result.error
     },
   }
-  if ('ahDesktop' in globalThis) {
+  if ('squidDesktop' in globalThis) {
     const controller = new DesktopOnboardingController(
       ctx.configForms.get<OnboardingSettings>(DESKTOP_ONBOARDING_NAMESPACE),
       ctx.configForms.get<{ transcriptView?: TranscriptViewMode | null; performanceUsage: 'compact' | 'detailed' }>('ui-chat'),

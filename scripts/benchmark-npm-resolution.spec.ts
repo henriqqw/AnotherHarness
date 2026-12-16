@@ -60,7 +60,7 @@ describe('npm resolution benchmark', () => {
   })
 
   it('combines installed metadata with current publishable workspace fields', () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-npm-registry-index-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-npm-registry-index-'))
     roots.push(root)
     writeJson(root, 'node_modules/.pnpm/external@2.0.0/node_modules/external/package.json', {
       name: 'external',
@@ -69,30 +69,30 @@ describe('npm resolution benchmark', () => {
       devDependencies: { ignored: '^1.0.0' },
     })
     writeJson(root, 'apps/cli/package.json', {
-      name: '@anotherharness/ah',
+      name: '@squidharness/squid',
       version: '0.1.0',
-      dependencies: { '@anotherharness/ah-child': 'workspace:^', external: '^2.0.0' },
+      dependencies: { '@squidharness/squid-child': 'workspace:^', external: '^2.0.0' },
       devDependencies: { ignored: 'workspace:^' },
     })
     writeJson(root, 'packages/core/child/package.json', {
-      name: '@anotherharness/ah-child',
+      name: '@squidharness/squid-child',
       version: '0.1.0',
     })
 
     const index = buildRegistryIndex(root)
 
     expect(index.get('external')?.get('2.0.0')).toMatchObject({ dependencies: { child: '^1.0.0' } })
-    expect(index.get('@anotherharness/ah')?.get('0.1.0')).toEqual({
-      name: '@anotherharness/ah',
+    expect(index.get('@squidharness/squid')?.get('0.1.0')).toEqual({
+      name: '@squidharness/squid',
       version: '0.1.0',
-      dependencies: { '@anotherharness/ah-child': '^0.1.0', external: '^2.0.0' },
+      dependencies: { '@squidharness/squid-child': '^0.1.0', external: '^2.0.0' },
     })
   })
 
   it('runs npm against the local registry without requesting an archive', async () => {
     const index: RegistryIndex = new Map([[
-      '@anotherharness/ah',
-      new Map([['0.1.0', { name: '@anotherharness/ah', version: '0.1.0' }]]),
+      '@squidharness/squid',
+      new Map([['0.1.0', { name: '@squidharness/squid', version: '0.1.0' }]]),
     ]])
     const result = await benchmarkNpmResolution(index, '0.1.0', 10_000)
 
@@ -104,31 +104,31 @@ describe('npm resolution benchmark', () => {
 
   it('returns npm placement for two aliased package versions without requesting archives', async () => {
     const index: RegistryIndex = new Map([[
-      '@anotherharness/ah',
+      '@squidharness/squid',
       new Map([
-        ['0.1.0', { name: '@anotherharness/ah', version: '0.1.0' }],
-        ['0.2.0', { name: '@anotherharness/ah', version: '0.2.0' }],
+        ['0.1.0', { name: '@squidharness/squid', version: '0.1.0' }],
+        ['0.2.0', { name: '@squidharness/squid', version: '0.2.0' }],
       ]),
     ]])
 
     const result = await resolveNpmPackageLock(index, {
-      '@anotherharness/ah': '0.2.0',
-      'ah-previous': 'npm:@anotherharness/ah@0.1.0',
+      '@squidharness/squid': '0.2.0',
+      'squid-previous': 'npm:@squidharness/squid@0.1.0',
     }, 10_000)
 
     expect(result.archiveRequests).toBe(0)
-    expect(result.packageLock.packages['node_modules/@anotherharness/ah']?.version).toBe('0.2.0')
-    expect(result.packageLock.packages['node_modules/ah-previous']).toMatchObject({
-      name: '@anotherharness/ah',
+    expect(result.packageLock.packages['node_modules/@squidharness/squid']?.version).toBe('0.2.0')
+    expect(result.packageLock.packages['node_modules/squid-previous']).toMatchObject({
+      name: '@squidharness/squid',
       version: '0.1.0',
     })
   })
 
   it('isolates peer resolution from inherited npm configuration', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-hostile-npm-config-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-hostile-npm-config-'))
     roots.push(root)
     const userConfig = join(root, 'user.npmrc')
-    writeFileSync(userConfig, '@anotherharness:registry=http://127.0.0.1:1/\nlegacy-peer-deps=true\nomit=peer\n')
+    writeFileSync(userConfig, '@squidharness:registry=http://127.0.0.1:1/\nlegacy-peer-deps=true\nomit=peer\n')
     const previous = {
       userConfig: process.env.npm_config_userconfig,
       legacyPeerDeps: process.env.npm_config_legacy_peer_deps,
@@ -139,21 +139,21 @@ describe('npm resolution benchmark', () => {
     process.env.npm_config_omit = 'peer'
     try {
       const index: RegistryIndex = new Map([
-        ['@anotherharness/ah', new Map([['0.1.0', {
-          name: '@anotherharness/ah',
+        ['@squidharness/squid', new Map([['0.1.0', {
+          name: '@squidharness/squid',
           version: '0.1.0',
-          peerDependencies: { '@anotherharness/ah-peer': '1.0.0' },
+          peerDependencies: { '@squidharness/squid-peer': '1.0.0' },
         }]])],
-        ['@anotherharness/ah-peer', new Map([['1.0.0', {
-          name: '@anotherharness/ah-peer',
+        ['@squidharness/squid-peer', new Map([['1.0.0', {
+          name: '@squidharness/squid-peer',
           version: '1.0.0',
         }]])],
       ])
 
-      const result = await resolveNpmPackageLock(index, { '@anotherharness/ah': '0.1.0' }, 10_000)
+      const result = await resolveNpmPackageLock(index, { '@squidharness/squid': '0.1.0' }, 10_000)
 
       expect(result.archiveRequests).toBe(0)
-      expect(result.packageLock.packages['node_modules/@anotherharness/ah-peer']?.version).toBe('1.0.0')
+      expect(result.packageLock.packages['node_modules/@squidharness/squid-peer']?.version).toBe('1.0.0')
     } finally {
       if (previous.userConfig === undefined) delete process.env.npm_config_userconfig
       else process.env.npm_config_userconfig = previous.userConfig

@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/spec-driven-development.md
 /spec-driven-development:
-  en: 02d20c5a6fef4cc7
-  zh: 0de49d3df3451518
+  en: 519d65662c42bd66
+  zh: 2344a570e68aff27
 /spec-driven-development/workflow:
   en: 78fe2b1e2db84506
   zh: 04fc0c011538dba1

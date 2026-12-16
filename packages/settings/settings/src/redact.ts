@@ -4,10 +4,10 @@
  * each schema-declared secret position and whether it currently holds a value,
  * so a configuration surface can render a write-only input without ever
  * receiving the secret itself.
- * @module @anotherharness/ah-settings/redact
+ * @module @squidharness/squid-settings/redact
  */
 
-import type z from '@anotherharness/schemastery'
+import type z from '@squidharness/schemastery'
 
 /**
  * Minimal structural view of a live schemastery node. Only the relations the

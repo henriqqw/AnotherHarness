@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { HoverCard, Tooltip } from '@anotherharness/ah-client-ui-primitives'
+import { HoverCard, Tooltip } from '@squidharness/squid-client-ui-primitives'
 import { POINTER_GRACE_MS } from '../src/pointer-grace.ts'
 
 afterEach(cleanup)
@@ -218,9 +218,9 @@ describe('HoverCard', () => {
   })
 
   it('keeps previews below the desktop frame clearance', () => {
-    const prior = document.documentElement.style.getPropertyValue('--ah-frame-top-clearance')
-    const priority = document.documentElement.style.getPropertyPriority('--ah-frame-top-clearance')
-    document.documentElement.style.setProperty('--ah-frame-top-clearance', '100px')
+    const prior = document.documentElement.style.getPropertyValue('--squid-frame-top-clearance')
+    const priority = document.documentElement.style.getPropertyPriority('--squid-frame-top-clearance')
+    document.documentElement.style.setProperty('--squid-frame-top-clearance', '100px')
     try {
       const { wrapper } = mount({ variant: 'preview' })
       wrapper.getBoundingClientRect = () => DOMRect.fromRect({ x: 100, y: 600, width: 600, height: 32 })
@@ -233,8 +233,8 @@ describe('HoverCard', () => {
       expect(card.style.top).toBe('120px')
       expect(card.style.maxHeight).toBe('322px')
     } finally {
-      if (prior === '') document.documentElement.style.removeProperty('--ah-frame-top-clearance')
-      else document.documentElement.style.setProperty('--ah-frame-top-clearance', prior, priority)
+      if (prior === '') document.documentElement.style.removeProperty('--squid-frame-top-clearance')
+      else document.documentElement.style.setProperty('--squid-frame-top-clearance', prior, priority)
     }
   })
 

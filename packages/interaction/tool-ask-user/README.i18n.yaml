@@ -5,72 +5,72 @@
 /:
   en: fd744e4beac0ee66
   zh: 27288856740f5dbf
-/anotherharness-ah-tool-ask-user:
-  en: ecde3ead8277385b
-  zh: 615f23d51628d021
-/anotherharness-ah-tool-ask-user/summary:
+/squidharness-squid-tool-ask-user:
+  en: 2fbb40baf6201636
+  zh: 75eb1146aca57bc5
+/squidharness-squid-tool-ask-user/summary:
   en: 1a9a38698a6cb1f3
   zh: 35540765df5648e7
-/anotherharness-ah-tool-ask-user/table-of-contents:
+/squidharness-squid-tool-ask-user/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-tool-ask-user/use-this-package:
+/squidharness-squid-tool-ask-user/use-this-package:
   en: 547a3ea61708bc3e
   zh: 5e251ea392940c1a
-/anotherharness-ah-tool-ask-user/use-this-package/when-to-call-the-tool:
+/squidharness-squid-tool-ask-user/use-this-package/when-to-call-the-tool:
   en: 7c70d43d4cd9aa19
   zh: 7597e972067ec5fe
-/anotherharness-ah-tool-ask-user/use-this-package/what-the-model-gets-back:
+/squidharness-squid-tool-ask-user/use-this-package/what-the-model-gets-back:
   en: c30ba8cefa64a287
   zh: cc8bc285ff859983
-/anotherharness-ah-tool-ask-user/use-this-package/when-the-call-fails:
+/squidharness-squid-tool-ask-user/use-this-package/when-the-call-fails:
   en: c4ac3c584f900230
   zh: bd8d227f0637b8f1
-/anotherharness-ah-tool-ask-user/understand-the-implementation:
+/squidharness-squid-tool-ask-user/understand-the-implementation:
   en: e9b9d46be0b45ca2
   zh: c02403486473cd80
-/anotherharness-ah-tool-ask-user/understand-the-implementation/source-map:
+/squidharness-squid-tool-ask-user/understand-the-implementation/source-map:
   en: e7babda77aaa0bd8
   zh: ba068b0670451efe
-/anotherharness-ah-tool-ask-user/understand-the-implementation/consumer-role:
+/squidharness-squid-tool-ask-user/understand-the-implementation/consumer-role:
   en: 7de88d25287b969f
   zh: be36dc5a39aeac3b
-/anotherharness-ah-tool-ask-user/understand-the-implementation/result-rendering:
+/squidharness-squid-tool-ask-user/understand-the-implementation/result-rendering:
   en: 686176b2703dfa08
   zh: 4ea4dab0da7f79f9
-/anotherharness-ah-tool-ask-user/further-exploration:
-  en: 34a49b46ff7be2fd
-  zh: d2fa1572661ae2a9
-/anotherharness-ah-tool-ask-user/model-experience:
+/squidharness-squid-tool-ask-user/further-exploration:
+  en: 8e0a1862762a0415
+  zh: 685b232db2bdda60
+/squidharness-squid-tool-ask-user/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/anotherharness-ah-tool-ask-user/model-experience/tool-schema:
+/squidharness-squid-tool-ask-user/model-experience/tool-schema:
   en: e4c7376d4f29dbd5
   zh: 6b7a9eaf69c9ea53
-/anotherharness-ah-tool-ask-user/model-experience/tool-schema/what-the-model-sees:
-  en: 60a7cfbdf2b45944
-  zh: a6d6fe9ce762d72d
-/anotherharness-ah-tool-ask-user/model-experience/tool-schema/token-effect:
+/squidharness-squid-tool-ask-user/model-experience/tool-schema/what-the-model-sees:
+  en: b72561fbf0d82b00
+  zh: 6a59cab97b5dee73
+/squidharness-squid-tool-ask-user/model-experience/tool-schema/token-effect:
   en: 97cce067584eadff
   zh: c376cab39ea9df68
-/anotherharness-ah-tool-ask-user/model-experience/tool-schema/kv-cache-effect:
+/squidharness-squid-tool-ask-user/model-experience/tool-schema/kv-cache-effect:
   en: b385b04c94496e5b
   zh: 6bd8f2bc39e6f8c0
-/anotherharness-ah-tool-ask-user/model-experience/tool-call-history-and-result:
+/squidharness-squid-tool-ask-user/model-experience/tool-call-history-and-result:
   en: 9717b983b6a857e3
   zh: 611a2dadf7c0c706
-/anotherharness-ah-tool-ask-user/model-experience/tool-call-history-and-result/what-the-model-sees:
+/squidharness-squid-tool-ask-user/model-experience/tool-call-history-and-result/what-the-model-sees:
   en: c2ceed515656e10b
   zh: 4e9b6768e4914718
-/anotherharness-ah-tool-ask-user/model-experience/tool-call-history-and-result/token-effect:
+/squidharness-squid-tool-ask-user/model-experience/tool-call-history-and-result/token-effect:
   en: 3092d4afd4ba8678
   zh: cb7a7bbefdbc3a1e
-/anotherharness-ah-tool-ask-user/model-experience/tool-call-history-and-result/kv-cache-effect:
+/squidharness-squid-tool-ask-user/model-experience/tool-call-history-and-result/kv-cache-effect:
   en: f5d5f97a153f7c70
   zh: 4db81881ebdcfcc4
-/anotherharness-ah-tool-ask-user/known-limitations-and-deferred-work:
+/squidharness-squid-tool-ask-user/known-limitations-and-deferred-work:
   en: c8df1368c2959465
   zh: b14fb07a60e75ebf
-/anotherharness-ah-tool-ask-user/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-tool-ask-user/known-limitations-and-deferred-work/dev-note:
   en: 0b06d843322610c1
   zh: a1e7cadd4f03c384

@@ -5,12 +5,12 @@
  * model's `job_output` never renders — and keeps the job's live progress
  * line on the current phase. Appends against a settled job log and drop
  * inside the registry, so a straggling event after settlement is harmless.
- * @module @anotherharness/ah-tool-workflow/record
+ * @module @squidharness/squid-tool-workflow/record
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type { JobHandle } from '@anotherharness/ah-jobs'
-import type { WorkflowRunId } from '@anotherharness/ah-workflow'
+import type { Context } from '@squidharness/cordis'
+import type { JobHandle } from '@squidharness/squid-jobs'
+import type { WorkflowRunId } from '@squidharness/squid-workflow'
 
 /** Job-ring taps for the background runs the tool tracks. */
 export interface WorkflowRecordMirror {

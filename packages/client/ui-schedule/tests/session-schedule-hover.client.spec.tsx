@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { act, cleanup, render, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { makeTranslate, RemoteError } from '@anotherharness/ah-client-test-runtime'
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
-import type { ScheduleCatalogEntry, ScheduleDeleteResult } from '@anotherharness/ah-schedule/client'
-import { ScheduleId } from '@anotherharness/ah-schedule'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { bindSnapshotSelector } from '@anotherharness/ah-client-ui-renderer/src/client/bind.ts'
+import { makeTranslate, RemoteError } from '@squidharness/squid-client-test-runtime'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
+import type { ScheduleCatalogEntry, ScheduleDeleteResult } from '@squidharness/squid-schedule/client'
+import { ScheduleId } from '@squidharness/squid-schedule'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { bindSnapshotSelector } from '@squidharness/squid-client-ui-renderer/src/client/bind.ts'
 import { createCatalogSource, type CatalogInjected } from '../src/client/catalog-source.ts'
 import {
   formatScheduleAbsolute, formatScheduleFrequency, formatScheduleRelative,

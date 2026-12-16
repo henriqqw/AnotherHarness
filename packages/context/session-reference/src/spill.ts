@@ -1,7 +1,7 @@
 /** Full projected transcripts and model-visible spill outcomes for bounded reference previews. */
 
-import type { SessionId } from '@anotherharness/ah-session'
-import type { SaveTextSpill, SpillRef, SpillStore } from '@anotherharness/ah-spill'
+import type { SessionId } from '@squidharness/squid-session'
+import type { SaveTextSpill, SpillRef, SpillStore } from '@squidharness/squid-spill'
 import type { ReferencedSessionData, ReferenceRetentionStats } from './projection.ts'
 
 /** Warning shared by inline previews and retrievable full transcripts. */

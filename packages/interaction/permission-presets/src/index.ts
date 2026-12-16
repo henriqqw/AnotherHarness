@@ -9,46 +9,46 @@
  * side exposes a process catalog plus the current-value-only `permissions`
  * Session projection; the write side ships as the `/permission` command.
  *
- * @module ah-permission-presets
+ * @module squid-permission-presets
  */
-import type {} from '@anotherharness/ah-settings'
+import type {} from '@squidharness/squid-settings'
 
-import type { Volatile } from '@anotherharness/cordis'
+import type { Volatile } from '@squidharness/cordis'
 
-import { Context } from '@anotherharness/cordis'
-import { CommandDefinitionId } from '@anotherharness/ah-commands/brand'
-import z from '@anotherharness/schemastery'
+import { Context } from '@squidharness/cordis'
+import { CommandDefinitionId } from '@squidharness/squid-commands/brand'
+import z from '@squidharness/schemastery'
 import { z as zod } from 'zod'
-import { Remote, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
-import type { Session, SessionEvent } from '@anotherharness/ah-session'
-import type { SandboxMode } from '@anotherharness/ah-sandbox'
-import { SANDBOX_MODES, setSandboxMode } from '@anotherharness/ah-sandbox-policy'
+import { Remote, TypertRemoteService } from '@squidharness/squid-typert-protocol'
+import type { Session, SessionEvent } from '@squidharness/squid-session'
+import type { SandboxMode } from '@squidharness/squid-sandbox'
+import { SANDBOX_MODES, setSandboxMode } from '@squidharness/squid-sandbox-policy'
 // Side-effect type import: declaration-merges `ctx.shell` (the capability fact
 // `sandboxMode` this service reads), without a value dependency on the seam.
-import type {} from '@anotherharness/ah-shell'
-import type { ApprovalPolicy } from '@anotherharness/ah-user-approval'
-import { APPROVAL_POLICIES, setApprovalPolicy } from '@anotherharness/ah-user-approval'
+import type {} from '@squidharness/squid-shell'
+import type { ApprovalPolicy } from '@squidharness/squid-user-approval'
+import { APPROVAL_POLICIES, setApprovalPolicy } from '@squidharness/squid-user-approval'
 // Type-only: resolves the required projection service and optional settings/command children.
-import type {} from '@anotherharness/ah-session-projection'
-import type {} from '@anotherharness/ah-commands'
+import type {} from '@squidharness/squid-session-projection'
+import type {} from '@squidharness/squid-commands'
 import type { PermissionCatalog, PermissionSelection, PresetOption } from './types.ts'
 
 export type * from './types.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     permissionPresets: PermissionPresetService
   }
 }
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     /** Latest logged permission overrides and constructor-seed status. */
     permissions: PermissionProjectionState
   }
 }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /**
      * Records the selected preset as durable, log-only user intent. The knob
@@ -254,7 +254,7 @@ export class PermissionPresetService extends TypertRemoteService {
     // activates only when a command registry is composed.
     ctx.inject(['commands'], (commandCtx) => {
       commandCtx.commands.register({
-        definitionId: CommandDefinitionId('@anotherharness/ah-permission-presets'),
+        definitionId: CommandDefinitionId('@squidharness/squid-permission-presets'),
         name: 'permission',
         description: 'Switch the permission preset (sandbox mode + approval policy)',
         input: { hint: '<preset>' },

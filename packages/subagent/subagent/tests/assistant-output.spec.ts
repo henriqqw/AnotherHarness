@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import type { SessionEvent } from '@squidharness/squid-session'
 import { AssistantOutputFold, finalAssistantOutput } from '../src/assistant-output.ts'
 
 function message(content: ContentBlock[]): SessionEvent {

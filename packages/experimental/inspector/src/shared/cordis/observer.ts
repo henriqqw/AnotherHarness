@@ -1,6 +1,6 @@
 /** Lifecycle-driven Cordis tree publication shared by Host and Client plugin faces. */
 
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type { CordisTreeSnapshot } from './snapshot.ts'
 import { CordisTreeCollector, type CordisTreeLimits } from './collector.ts'
 

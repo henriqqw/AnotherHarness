@@ -1,26 +1,26 @@
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
-import { provideWorkingDirectoryFixture, unsupportedInbox } from '@anotherharness/ah-agent-loop-testkit'
+import { provideWorkingDirectoryFixture, unsupportedInbox } from '@squidharness/squid-agent-loop-testkit'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import { SESSION_FORMAT_VERSION, Session, SessionId } from '@anotherharness/ah-session'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import TerminalSessionService from '@anotherharness/ah-terminal'
-import * as TerminalLocal from '@anotherharness/ah-terminal-bash'
-import SandboxProvider from '@anotherharness/ah-sandbox'
-import type { ConfinedArgv, SandboxPolicy } from '@anotherharness/ah-sandbox'
-import SandboxPolicyService from '@anotherharness/ah-sandbox-policy'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import * as ToolBashPersistent from '@anotherharness/ah-tool-bash-persistent'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import { ToolCallId } from '@squidharness/squid-llm'
+import { SESSION_FORMAT_VERSION, Session, SessionId } from '@squidharness/squid-session'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import TerminalSessionService from '@squidharness/squid-terminal'
+import * as TerminalLocal from '@squidharness/squid-terminal-bash'
+import SandboxProvider from '@squidharness/squid-sandbox'
+import type { ConfinedArgv, SandboxPolicy } from '@squidharness/squid-sandbox'
+import SandboxPolicyService from '@squidharness/squid-sandbox-policy'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import * as ToolBashPersistent from '@squidharness/squid-tool-bash-persistent'
 
 let root: string | undefined
 let context: Context | undefined
@@ -71,21 +71,21 @@ const suite = process.platform === 'linux' || process.platform === 'darwin' ? de
 
 suite('persistent Bash through a real cordis.yml Loader composition', () => {
   it('preserves cwd and environment across calls', async () => {
-    root = await mkdtemp(join(tmpdir(), 'ah-persistent-bash-loader-'))
+    root = await mkdtemp(join(tmpdir(), 'squid-persistent-bash-loader-'))
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
-      "- name: '@anotherharness/ah-agent'",
-      "- name: '@anotherharness/ah-system-prompt'",
-      "- name: '@anotherharness/ah-tools'",
-      "- name: '@anotherharness/ah-terminal'",
-      "- name: '@anotherharness/ah-test-sandbox'",
-      "- name: '@anotherharness/ah-session-projection'",
-      "- name: '@anotherharness/ah-sandbox-policy'",
+      "- name: '@squidharness/squid-agent'",
+      "- name: '@squidharness/squid-system-prompt'",
+      "- name: '@squidharness/squid-tools'",
+      "- name: '@squidharness/squid-terminal'",
+      "- name: '@squidharness/squid-test-sandbox'",
+      "- name: '@squidharness/squid-session-projection'",
+      "- name: '@squidharness/squid-sandbox-policy'",
       '  config:',
       '    mode: danger-full-access',
       `    workspaceRoot: ${JSON.stringify(root)}`,
-      "- name: '@anotherharness/ah-subprocess-local'",
-      "- name: '@anotherharness/ah-terminal-bash'",
+      "- name: '@squidharness/squid-subprocess-local'",
+      "- name: '@squidharness/squid-terminal-bash'",
       '  config:',
       '    pollIntervalMs: 10',
       '    exactProbeAfterMs: 20',
@@ -97,7 +97,7 @@ suite('persistent Bash through a real cordis.yml Loader composition', () => {
       '    scrollbackLines: 20000',
       '    timeoutMs: 2000',
       '    disposeGraceMs: 500',
-      "- name: '@anotherharness/ah-tool-bash-persistent'",
+      "- name: '@squidharness/squid-tool-bash-persistent'",
       '  config:',
       '    timeoutMs: 5000',
       '',
@@ -110,16 +110,16 @@ suite('persistent Bash through a real cordis.yml Loader composition', () => {
     await context.plugin(Loader)
     context.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@anotherharness/ah-agent', AgentRegistry],
-      ['@anotherharness/ah-system-prompt', SystemPrompt],
-      ['@anotherharness/ah-tools', ToolRuntime],
-      ['@anotherharness/ah-terminal', TerminalSessionService],
-      ['@anotherharness/ah-test-sandbox', PassthroughSandbox],
-      ['@anotherharness/ah-session-projection', SessionProjectionRegistry],
-      ['@anotherharness/ah-sandbox-policy', SandboxPolicyService],
-      ['@anotherharness/ah-subprocess-local', LocalSubprocessRuntime],
-      ['@anotherharness/ah-terminal-bash', TerminalLocal],
-      ['@anotherharness/ah-tool-bash-persistent', ToolBashPersistent],
+      ['@squidharness/squid-agent', AgentRegistry],
+      ['@squidharness/squid-system-prompt', SystemPrompt],
+      ['@squidharness/squid-tools', ToolRuntime],
+      ['@squidharness/squid-terminal', TerminalSessionService],
+      ['@squidharness/squid-test-sandbox', PassthroughSandbox],
+      ['@squidharness/squid-session-projection', SessionProjectionRegistry],
+      ['@squidharness/squid-sandbox-policy', SandboxPolicyService],
+      ['@squidharness/squid-subprocess-local', LocalSubprocessRuntime],
+      ['@squidharness/squid-terminal-bash', TerminalLocal],
+      ['@squidharness/squid-tool-bash-persistent', ToolBashPersistent],
     ])
     context.loader.internal = {
       version: 'v2',
@@ -145,14 +145,14 @@ suite('persistent Bash through a real cordis.yml Loader composition', () => {
     await execute('state', 'export KEEP=loader; mkdir -p nested; cd nested')
     const observed = text(await execute('observe', 'printf "cwd=%s keep=%s\\n" "$PWD" "$KEEP"'))
     expect(observed).toContain(`cwd=${join(root, 'nested')} keep=loader`)
-    expect(observed).not.toContain('AH_PERSISTENT_BASH')
+    expect(observed).not.toContain('SQUID_PERSISTENT_BASH')
 
     const multiline = text(await execute(
       'multiline',
       'value="line one"\nprintf "%s:%s\\n" "$value" "it\'s fine"',
     ))
     expect(multiline).toBe("line one:it's fine\n[Command finished with exit code 0]")
-    expect(multiline).not.toContain('AH_PERSISTENT_BASH')
+    expect(multiline).not.toContain('SQUID_PERSISTENT_BASH')
 
     const heredoc = text(await execute(
       'heredoc',
@@ -181,7 +181,7 @@ suite('persistent Bash through a real cordis.yml Loader composition', () => {
     // stdin_read readiness is what returns the replacement shell's prompt
     // instead of spinning until the tool deadline.
     const execed = text(await execute('exec-replacement', 'exec bash --noprofile --norc -i'))
-    expect(execed).toBe('ah> ')
+    expect(execed).toBe('squid> ')
 
     const exited = text(await execute('exit', 'exit'))
     expect(exited).toContain('next bash call starts from the workspace')

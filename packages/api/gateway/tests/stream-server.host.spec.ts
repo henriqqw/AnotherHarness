@@ -1,7 +1,7 @@
 import { once } from 'node:events'
 import { createServer, type Server } from 'node:http'
-import { Context } from '@anotherharness/cordis'
-import { remoteErrorOf, type PeerId, type PeerScope } from '@anotherharness/ah-typert-protocol'
+import { Context } from '@squidharness/cordis'
+import { remoteErrorOf, type PeerId, type PeerScope } from '@squidharness/squid-typert-protocol'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import WebSocket from 'ws'
 import {

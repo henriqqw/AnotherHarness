@@ -1,11 +1,11 @@
-import { createUserMessage } from '@anotherharness/ah-llm'
+import { createUserMessage } from '@squidharness/squid-llm'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import { codingHarness, finalText, SYSTEM_PROMPT, waitForIdle } from './harness.ts'
-import { SessionId } from '@anotherharness/ah-session'
+import { SessionId } from '@squidharness/squid-session'
 
 /**
  * The first place a REAL model meets the REAL bash tool: the cheap canary
@@ -27,7 +27,7 @@ afterEach(async () => {
 
 describe.skipIf(!process.env.DEEPSEEK_API_KEY)('full loop: real model + real bash tool', () => {
   it('runs a bash command on request and reports its output', async () => {
-    workdir = await mkdtemp(join(tmpdir(), 'ah-full-loop-e2e-'))
+    workdir = await mkdtemp(join(tmpdir(), 'squid-full-loop-e2e-'))
     ctx = await codingHarness(workdir, { personaPrefix: SYSTEM_PROMPT })
     const agent = await ctx.agentLoop.create(SessionId('e2e-loop'), { provider: 'deepseek-official', model: 'deepseek-v4-flash' }, { cwd: workdir })
 

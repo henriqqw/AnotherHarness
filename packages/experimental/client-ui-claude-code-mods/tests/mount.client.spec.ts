@@ -1,17 +1,17 @@
 /** The band's registration: the Remote mount, one watch per session fed into the dock entry, and the press. */
 import assert from 'node:assert/strict'
-import { Context, Service } from '@anotherharness/cordis'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import type { SurfaceSnapshot } from '@anotherharness/ah-experimental-claude-code-mods/types'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { RemoteError, type TypertRemoteContribution } from '@anotherharness/ah-typert-protocol'
+import { Context, Service } from '@squidharness/cordis'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import type { SurfaceSnapshot } from '@squidharness/squid-experimental-claude-code-mods/types'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { RemoteError, type TypertRemoteContribution } from '@squidharness/squid-typert-protocol'
 import { expect, it, vi } from 'vitest'
 import { apply as hostApply } from '../src/index.ts'
 import { Band, type BandInjected } from '../src/client/Band.tsx'
 import { inject, mountModsBand } from '../src/client/mount.ts'
 
-const REMOTE: TypertRemoteContribution = { package: '@anotherharness/ah-experimental-claude-code-mods', descriptors: [] }
+const REMOTE: TypertRemoteContribution = { package: '@squidharness/squid-experimental-claude-code-mods', descriptors: [] }
 
 /** Narrow the erased registry payload before exercising the band's injected face. */
 function assertBandInjected(value: Record<string, unknown>): asserts value is Record<string, unknown> & BandInjected {

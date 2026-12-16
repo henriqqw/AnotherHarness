@@ -9,10 +9,10 @@
  * ui-settings-general too.
  */
 
-import type {} from '@anotherharness/ah-client-ui-slots'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
+import type {} from '@squidharness/squid-client-ui-slots'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface SlotMap {
     /** Optional sidebar account launcher; opens the shell-owned settings panel. */
     'settings.launcher': { kind: 'single'; scope: 'root'; owner: SettingsLauncherOwnerProps }

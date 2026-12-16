@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { runInNewContext } from 'node:vm'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import { SessionId } from '@anotherharness/ah-session'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import { SessionId } from '@squidharness/squid-session'
 
 function agent(id: string): Agent {
   return { id: SessionId(id) } as Agent

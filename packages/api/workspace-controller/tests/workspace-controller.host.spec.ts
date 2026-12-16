@@ -2,13 +2,13 @@ import { existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync } from 'node:f
 import { tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import Storage from '@anotherharness/ah-storage'
-import { DomainFacility } from '@anotherharness/ah-storage-domain'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import WorkspaceRegistry from '@anotherharness/ah-workspace'
-import type { WorkspaceId } from '@anotherharness/ah-workspace/types'
+import { Context } from '@squidharness/cordis'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import Storage from '@squidharness/squid-storage'
+import { DomainFacility } from '@squidharness/squid-storage-domain'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import WorkspaceRegistry from '@squidharness/squid-workspace'
+import type { WorkspaceId } from '@squidharness/squid-workspace/types'
 import WorkspaceController from '../src/index.ts'
 import { DEFAULT_WORKSPACE_DIRECTORY } from '../src/default-workspace.ts'
 import { WorkspaceFeed } from '../src/feed.ts'
@@ -16,14 +16,14 @@ import type { WorkspaceFollowFrame } from '../src/types.ts'
 import { MemoryStorageBackend } from '../../../storage/storage-domain/tests/helpers/memory-backend.ts'
 
 // The controller relays whatever families the providers report; this suite merges its own.
-declare module '@anotherharness/ah-workspace/types' {
+declare module '@squidharness/squid-workspace/types' {
   interface SessionActivityKindMap {
     probe: true
     'probe-items': true
   }
 }
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     'fixture/failure': {}
   }
@@ -51,7 +51,7 @@ function deferred<T>(): Deferred<T> {
 }
 
 async function harness(options: { systemDocuments?: boolean } = {}) {
-  const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'ah-workspace-controller-')))
+  const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'squid-workspace-controller-')))
   tempDirs.push(root)
   const ctx = new Context()
   roots.push(ctx)
@@ -461,7 +461,7 @@ describe('first-use Remote', () => {
     const { controller, ctx, root } = await harness()
     const signal = new AbortController().signal
     const result = await controller.initializeDefault(signal)
-    expect(result!.workspace.path).toBe(join(root, 'another-harness', DEFAULT_WORKSPACE_DIRECTORY))
+    expect(result!.workspace.path).toBe(join(root, 'squidharness', DEFAULT_WORKSPACE_DIRECTORY))
     expect(result!.workspace.title).toBe(DEFAULT_WORKSPACE_DIRECTORY)
     expect(existsSync(result!.workspace.path)).toBe(true)
     expect(ctx.sessions.list()).toEqual([])

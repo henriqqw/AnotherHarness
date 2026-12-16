@@ -1,8 +1,8 @@
 /** Session-owned observable state excluding Conversation target data. */
-import type { FileAttachmentRef } from '@anotherharness/ah-attachment'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { SubagentAddress } from '@anotherharness/ah-subagent/client'
-import type { RemoteFailure } from '@anotherharness/ah-typert-protocol'
+import type { FileAttachmentRef } from '@squidharness/squid-attachment'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { SubagentAddress } from '@squidharness/squid-subagent/client'
+import type { RemoteFailure } from '@squidharness/squid-typert-protocol'
 import type { SessionRequestId } from '../../types.ts'
 
 /** One image displayed by a local submission echo before durable admission. */

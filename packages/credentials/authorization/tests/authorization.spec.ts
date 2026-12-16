@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { credentialKey } from '@anotherharness/ah-credentials'
+import { Context } from '@squidharness/cordis'
+import { credentialKey } from '@squidharness/squid-credentials'
 import AuthorizationService, {
   AuthorizationDeclinedError,
   type AuthorizationFlow,
   type AuthorizationInteraction,
   type AuthorizationSession,
-} from '@anotherharness/ah-authorization'
+} from '@squidharness/squid-authorization'
 import { MemoryCredentials } from './memory.ts'
 
 const KEY = credentialKey('llm-pi-ai', 'openai-codex')

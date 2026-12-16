@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { extractMarkdownPlainText } from '@anotherharness/ah-client-ui-primitives'
+import { extractMarkdownPlainText } from '@squidharness/squid-client-ui-primitives'
 
 const MARKDOWN = [
   '# Release notes',

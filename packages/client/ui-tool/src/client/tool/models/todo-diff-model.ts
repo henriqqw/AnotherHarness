@@ -1,6 +1,6 @@
 /** Todo changes relative to the preceding recorded write. */
 import type { ToolCallBlock } from './tool-call-model.ts'
-import type { TranslateNS } from '@anotherharness/ah-client-ui-slots'
+import type { TranslateNS } from '@squidharness/squid-client-ui-slots'
 import type { ToolDetailsModel } from '../components/ToolDetails.tsx'
 import type { TodoBaseline } from './todo-history.ts'
 import { todosDetail } from './details-card-model.ts'

@@ -10,54 +10,54 @@ const roots: string[] = []
 function fixture(): string {
   const root = mkdtempSync(join(tmpdir(), 'desktop-runtime-'))
   roots.push(root)
-  runtimeFixture(join(root, 'ah'))
+  runtimeFixture(join(root, 'squid'))
   return root
 }
 afterEach(() => { for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true }) })
 
 it('verifies a runtime after relocation without depending on build paths', async () => {
   const root = fixture()
-  const before = await verifyDesktopRuntime(join(root, 'ah'), '1.0.0')
-  cpSync(join(root, 'ah'), join(root, 'moved'), { recursive: true })
+  const before = await verifyDesktopRuntime(join(root, 'squid'), '1.0.0')
+  cpSync(join(root, 'squid'), join(root, 'moved'), { recursive: true })
   expect(await verifyDesktopRuntime(join(root, 'moved'), '1.0.0')).toEqual(before)
 })
 it.each(['changed', 'same-size', 'extra', 'missing'])('checks %s runtime bytes only during build verification', async (operation) => {
-  const ah = join(fixture(), 'ah')
-  const before = readDesktopRuntime(ah)
-  if (operation === 'changed') writeFileSync(join(ah, 'package.json'), '{}')
-  if (operation === 'same-size') writeFileSync(join(ah, 'package.json'), '{"type":"Module"}\n')
-  if (operation === 'extra') writeFileSync(join(ah, 'extra'), '')
-  if (operation === 'missing') rmSync(join(ah, 'package.json'))
-  expect(readDesktopRuntime(ah)).toEqual(before)
-  await expect(verifyDesktopRuntime(ah, '1.0.0')).rejects.toThrow(/integrity/u)
+  const squid = join(fixture(), 'squid')
+  const before = readDesktopRuntime(squid)
+  if (operation === 'changed') writeFileSync(join(squid, 'package.json'), '{}')
+  if (operation === 'same-size') writeFileSync(join(squid, 'package.json'), '{"type":"Module"}\n')
+  if (operation === 'extra') writeFileSync(join(squid, 'extra'), '')
+  if (operation === 'missing') rmSync(join(squid, 'package.json'))
+  expect(readDesktopRuntime(squid)).toEqual(before)
+  await expect(verifyDesktopRuntime(squid, '1.0.0')).rejects.toThrow(/integrity/u)
 })
 it('rejects filesystem links and incompatible targets', async () => {
-  const ah = join(fixture(), 'ah')
-  await expect(verifyDesktopRuntime(ah, '1.0.0', { platform: process.platform, arch: 'wrong' })).rejects.toThrow(/incompatible/u)
-  symlinkSync(join(ah, 'node_modules'), join(ah, 'outside'), process.platform === 'win32' ? 'junction' : 'dir')
-  expect(readDesktopRuntime(ah).release.version).toBe('1.0.0')
-  await expect(verifyDesktopRuntime(ah, '1.0.0')).rejects.toThrow(/unsupported filesystem/u)
+  const squid = join(fixture(), 'squid')
+  await expect(verifyDesktopRuntime(squid, '1.0.0', { platform: process.platform, arch: 'wrong' })).rejects.toThrow(/incompatible/u)
+  symlinkSync(join(squid, 'node_modules'), join(squid, 'outside'), process.platform === 'win32' ? 'junction' : 'dir')
+  expect(readDesktopRuntime(squid).release.version).toBe('1.0.0')
+  await expect(verifyDesktopRuntime(squid, '1.0.0')).rejects.toThrow(/unsupported filesystem/u)
 })
 it('reads file inventory records unchanged during startup', () => {
-  const ah = join(fixture(), 'ah')
-  const path = join(ah, DESKTOP_RUNTIME_FILE)
+  const squid = join(fixture(), 'squid')
+  const path = join(squid, DESKTOP_RUNTIME_FILE)
   const descriptor = JSON.parse(readFileSync(path, 'utf8')) as { files: unknown[] }
   descriptor.files.unshift({ path: '../outside', bytes: -1.5, sha256: 'unchecked', executable: 'unchecked' })
   writeFileSync(path, JSON.stringify(descriptor))
-  expect(readDesktopRuntime(ah).files).toEqual(descriptor.files)
+  expect(readDesktopRuntime(squid).files).toEqual(descriptor.files)
 })
 it.each(['missing', 'directory'])('checks a %s Host entry only during build verification', async (operation) => {
-  const ah = join(fixture(), 'ah')
-  const path = join(ah, 'node_modules', DESKTOP_HOST_PACKAGE, DESKTOP_HOST_RUNTIME_FILES[0])
+  const squid = join(fixture(), 'squid')
+  const path = join(squid, 'node_modules', DESKTOP_HOST_PACKAGE, DESKTOP_HOST_RUNTIME_FILES[0])
   rmSync(path)
   if (operation === 'directory') mkdirSync(path)
-  expect(readDesktopRuntime(ah).release.version).toBe('1.0.0')
-  await expect(verifyDesktopRuntime(ah, '1.0.0')).rejects.toThrow(/integrity/u)
+  expect(readDesktopRuntime(squid).release.version).toBe('1.0.0')
+  await expect(verifyDesktopRuntime(squid, '1.0.0')).rejects.toThrow(/integrity/u)
 })
 it('checks the bundled version only during build verification', async () => {
-  const ah = join(fixture(), 'ah')
-  expect(readDesktopRuntime(ah).release.version).toBe('1.0.0')
-  await expect(verifyDesktopRuntime(ah, '2.0.0')).rejects.toThrow(/bundled 1\.0\.0 is not the expected 2\.0\.0/u)
+  const squid = join(fixture(), 'squid')
+  expect(readDesktopRuntime(squid).release.version).toBe('1.0.0')
+  await expect(verifyDesktopRuntime(squid, '2.0.0')).rejects.toThrow(/bundled 1\.0\.0 is not the expected 2\.0\.0/u)
 })
 it.each([
   { schemaVersion: 2 },
@@ -68,39 +68,39 @@ it.each([
   { release: { nodeVersion: 'invalid' } },
   { release: { pnpmVersion: 'invalid' } },
 ])('checks release compatibility only during build verification: %j', async (patch) => {
-  const ah = join(fixture(), 'ah')
-  const path = join(ah, DESKTOP_RUNTIME_FILE)
-  const original = readDesktopRuntime(ah)
+  const squid = join(fixture(), 'squid')
+  const path = join(squid, DESKTOP_RUNTIME_FILE)
+  const original = readDesktopRuntime(squid)
   const descriptor = { ...original, ...patch, release: { ...original.release, ...patch.release } }
   writeFileSync(path, JSON.stringify(descriptor))
-  expect(readDesktopRuntime(ah)).toEqual(descriptor)
-  await expect(verifyDesktopRuntime(ah, '1.0.0')).rejects.toThrow(/invalid|incompatible/u)
+  expect(readDesktopRuntime(squid)).toEqual(descriptor)
+  await expect(verifyDesktopRuntime(squid, '1.0.0')).rejects.toThrow(/invalid|incompatible/u)
 })
 it.each(['missing', 'invalid-json', 'mismatched'])('checks %s shared manifests only during build verification', async (operation) => {
-  const ah = join(fixture(), 'ah')
-  const before = readDesktopRuntime(ah)
-  const path = join(ah, 'node_modules', DESKTOP_HOST_PACKAGE, 'package.json')
+  const squid = join(fixture(), 'squid')
+  const before = readDesktopRuntime(squid)
+  const path = join(squid, 'node_modules', DESKTOP_HOST_PACKAGE, 'package.json')
   if (operation === 'missing') rmSync(path)
   else writeFileSync(path, operation === 'invalid-json' ? '{' : '{}')
-  expect(readDesktopRuntime(ah)).toEqual(before)
-  await expect(verifyDesktopRuntime(ah, '1.0.0')).rejects.toThrow()
+  expect(readDesktopRuntime(squid)).toEqual(before)
+  await expect(verifyDesktopRuntime(squid, '1.0.0')).rejects.toThrow()
 })
 it('rejects a descriptor that maps a shared package outside node_modules', async () => {
-  const ah = join(fixture(), 'ah')
-  const path = join(ah, DESKTOP_RUNTIME_FILE)
+  const squid = join(fixture(), 'squid')
+  const path = join(squid, DESKTOP_RUNTIME_FILE)
   const descriptor = JSON.parse(readFileSync(path, 'utf8')) as { sharedPackages: { path: string }[] }
   descriptor.sharedPackages[0]!.path = '../outside'
   writeFileSync(path, JSON.stringify(descriptor))
-  await expect(verifyDesktopRuntime(ah, '1.0.0')).rejects.toThrow(/shared package record/u)
+  await expect(verifyDesktopRuntime(squid, '1.0.0')).rejects.toThrow(/shared package record/u)
 })
 it('verifies recorded executable permissions only on Unix', async () => {
-  const ah = join(fixture(), 'ah')
-  const path = join(ah, DESKTOP_RUNTIME_FILE)
+  const squid = join(fixture(), 'squid')
+  const path = join(squid, DESKTOP_RUNTIME_FILE)
   const descriptor = JSON.parse(readFileSync(path, 'utf8')) as { files: { executable: boolean }[] }
   descriptor.files[0]!.executable = !descriptor.files[0]!.executable
   writeFileSync(path, JSON.stringify(descriptor))
-  if (process.platform === 'win32') await expect(verifyDesktopRuntime(ah, '1.0.0')).resolves.toMatchObject(descriptor)
-  else await expect(verifyDesktopRuntime(ah, '1.0.0')).rejects.toThrow(/integrity/u)
+  if (process.platform === 'win32') await expect(verifyDesktopRuntime(squid, '1.0.0')).resolves.toMatchObject(descriptor)
+  else await expect(verifyDesktopRuntime(squid, '1.0.0')).rejects.toThrow(/integrity/u)
 })
 it.each(['../outside', '/absolute', 'C:/absolute', 'a\\b', 'a//b', './a'])('rejects nonportable path %s', (path) => {
   expect(() => runtimePath('/runtime', path)).toThrow(/invalid relative path/u)

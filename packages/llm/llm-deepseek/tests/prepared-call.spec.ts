@@ -1,8 +1,8 @@
 /** Prepared calls retain their endpoint and credential generation. */
 import { afterEach, expect, it } from 'vitest'
 import { DeepSeekAdapter } from '../src/index.ts'
-import { Config, plainOptions, resolveAdapterOptions } from '@anotherharness/ah-llm-deepseek-api-key'
-import type { ResolvedDeepSeekOptions as DeepSeekConnectionOptions } from '@anotherharness/ah-llm-deepseek-api-key'
+import { Config, plainOptions, resolveAdapterOptions } from '@squidharness/squid-llm-deepseek-api-key'
+import type { ResolvedDeepSeekOptions as DeepSeekConnectionOptions } from '@squidharness/squid-llm-deepseek-api-key'
 import { assemble, chunks, MODEL, options, server } from './helpers.ts'
 
 const close: (() => Promise<void>)[] = []

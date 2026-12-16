@@ -1,12 +1,12 @@
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it } from 'vitest'
-import type { IndexInjection } from '@anotherharness/ah-host-webserver'
+import type { IndexInjection } from '@squidharness/squid-host-webserver'
 import * as HostPlugin from '../src/index.ts'
 import { liveConfig, omitsGeneratedPage } from '../../../settings/settings/tests/live-config.ts'
 import { plainConfig } from '../../../settings/settings/src/schema.ts'
 import {
   DEFAULT_PREFERENCE, Config, apply,
-} from '@anotherharness/ah-client-ui-theme'
+} from '@squidharness/squid-client-ui-theme'
 
 
 /** Collect the injection table the way an index render or boot payload does. */
@@ -55,10 +55,10 @@ describe('ui-theme host', () => {
     expect(rowText(rows[0])).toContain('@media(prefers-color-scheme:dark)')
     expect(rowText(rows[1])).toContain('const preference = "system"')
     expect(rowText(rows[1])).toContain('"14px"')
-    expect(rowText(rows[1])).not.toContain('--ah-font-family')
+    expect(rowText(rows[1])).not.toContain('--squid-font-family')
     await configuration.update({ preference: 'dark', fontSize: 22, terminalFontSize: 18, terminalFontFamily: 'MesloLGS NF' })
-    expect(rowText(collect(ctx)[1])).toContain('"--ah-terminal-font-size", "18px"')
-    expect(rowText(collect(ctx)[1])).toContain('"--ah-font-family-terminal", "\\"MesloLGS NF\\""')
+    expect(rowText(collect(ctx)[1])).toContain('"--squid-terminal-font-size", "18px"')
+    expect(rowText(collect(ctx)[1])).toContain('"--squid-font-family-terminal", "\\"MesloLGS NF\\""')
     expect(rowText(collect(ctx)[0])).toContain('color-scheme:dark')
     expect(rowText(collect(ctx)[1])).toContain('const preference = "dark"')
     expect(rowText(collect(ctx)[1])).toContain('"22px"')

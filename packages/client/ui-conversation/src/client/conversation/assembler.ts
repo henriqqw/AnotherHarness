@@ -1,7 +1,7 @@
 import type {
   SessionAssistantSettlementEntry, SessionEventLikeEntry, SessionTransientEventEntry,
-} from '@anotherharness/ah-api-session-controller/client'
-import type { LlmAttemptId } from '@anotherharness/ah-llm/brand'
+} from '@squidharness/squid-api-session-controller/client'
+import type { LlmAttemptId } from '@squidharness/squid-llm/brand'
 import type {
   ConversationContextReader, ConversationLocationData, ConversationMatch,
   ConversationNodeContext, ConversationNodeDefinition, ConversationPreviousContext,

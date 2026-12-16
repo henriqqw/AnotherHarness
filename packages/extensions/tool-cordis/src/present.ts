@@ -1,5 +1,5 @@
 /** Pure replay-safe render intents for runtime inspection. */
-import type { GenericCallView } from '@anotherharness/ah-tools'
+import type { GenericCallView } from '@squidharness/squid-tools'
 
 /**
  * Render provider-directory inspection.

@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-client-ui-attachment",
+  "name": "@squidharness/squid-client-ui-attachment",
   "description": "Dynamic attachment presentation plugin for conversation input, message-image, and trajectory image slots",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -25,14 +25,14 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
-  "ah": {
+  "squid": {
     "client": {
       "inject": [
-        "@anotherharness/ah-client-ui-chat",
-        "@anotherharness/ah-client-ui-conversation",
-        "@anotherharness/ah-client-ui-renderer",
-        "@anotherharness/ah-client-ui-trajectory",
-        "@anotherharness/ah-client-ui-tool"
+        "@squidharness/squid-client-ui-chat",
+        "@squidharness/squid-client-ui-conversation",
+        "@squidharness/squid-client-ui-renderer",
+        "@squidharness/squid-client-ui-trajectory",
+        "@squidharness/squid-client-ui-tool"
       ],
       "platform": "web"
     }
@@ -43,19 +43,19 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
+    "@squidharness/cordis": "workspace:~",
     "@types/react": "~18.3.1",
     "@types/react-dom": "~18.3.0",
-    "@anotherharness/ah-client-ui-chat": "workspace:*",
-    "@anotherharness/ah-client-ui-conversation": "workspace:*",
-    "@anotherharness/ah-client-ui-trajectory": "workspace:*",
-    "@anotherharness/ah-client-ui-renderer": "workspace:*",
-    "@anotherharness/ah-client-ui-primitives": "workspace:*",
-    "@anotherharness/ah-client-ui-slots": "workspace:*",
+    "@squidharness/squid-client-ui-chat": "workspace:*",
+    "@squidharness/squid-client-ui-conversation": "workspace:*",
+    "@squidharness/squid-client-ui-trajectory": "workspace:*",
+    "@squidharness/squid-client-ui-renderer": "workspace:*",
+    "@squidharness/squid-client-ui-primitives": "workspace:*",
+    "@squidharness/squid-client-ui-slots": "workspace:*",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "@anotherharness/ah-attachment": "workspace:*",
-    "@anotherharness/ah-client-ui-tool": "workspace:*",
+    "@squidharness/squid-attachment": "workspace:*",
+    "@squidharness/squid-client-ui-tool": "workspace:*",
     "clsx": "^2.0.0"
   },
   "files": [
@@ -64,6 +64,6 @@
     "lib/types/**/*.d.ts"
   ],
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   }
 }

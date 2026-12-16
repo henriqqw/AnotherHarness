@@ -1,16 +1,16 @@
 /** Account route cancellation uses the real loop, registry, and tool lifecycle. */
 import { afterEach, expect, it, vi } from 'vitest'
-import { installAccountTaskCancellation, type DeepSeekAccount } from '@anotherharness/ah-deepseek-account'
-import { Context } from '@anotherharness/cordis'
-import LlmRuntime, { createUserMessage, LlmAdapter, type GenerateOptions, type StreamChunk, ToolCallId } from '@anotherharness/ah-llm'
-import AgentRegistry, { type Agent } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { defineContentToolFixture } from '@anotherharness/ah-tools'
-import * as DeepSeek from '@anotherharness/ah-llm-deepseek-api-key'
-import * as AccountProvider from '@anotherharness/ah-llm-deepseek-account'
+import { installAccountTaskCancellation, type DeepSeekAccount } from '@squidharness/squid-deepseek-account'
+import { Context } from '@squidharness/cordis'
+import LlmRuntime, { createUserMessage, LlmAdapter, type GenerateOptions, type StreamChunk, ToolCallId } from '@squidharness/squid-llm'
+import AgentRegistry, { type Agent } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { defineContentToolFixture } from '@squidharness/squid-tools'
+import * as DeepSeek from '@squidharness/squid-llm-deepseek-api-key'
+import * as AccountProvider from '@squidharness/squid-llm-deepseek-account'
 import { assemble } from './assemble.ts'
 
 const contexts: Context[] = []
@@ -178,7 +178,7 @@ it('propagates account sign-out to the HTTP request signal', async () => {
   const started = Promise.withResolvers<AbortSignal>()
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (_url, init) => {
     const signal = init!.signal!
-    expect(new Headers(init!.headers).get('x-ah-auth-token')).toBe('fixture-account-token')
+    expect(new Headers(init!.headers).get('x-squid-auth-token')).toBe('fixture-account-token')
     started.resolve(signal)
     return new Promise<Response>((_resolve, reject) => {
       signal.addEventListener('abort', () => { reject(new Error('request aborted', { cause: signal.reason })) }, { once: true })

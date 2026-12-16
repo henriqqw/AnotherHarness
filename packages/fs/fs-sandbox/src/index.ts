@@ -1,6 +1,6 @@
 /**
  * `SandboxedFileSystem`: the sandbox-enforcing implementation of the
- * `@anotherharness/ah-fs` Service Definition. It extends `LocalFileSystem` so all
+ * `@squidharness/squid-fs` Service Definition. It extends `LocalFileSystem` so all
  * text-storage mechanics — resolve, stat, read/stream, list, the atomic
  * write and the read-match-write edit critical section — are the local
  * implementation's, verbatim; this package adds only the per-call POLICY fence
@@ -12,7 +12,7 @@
  * and only the target path is untrusted, so canonicalize-then-contain is the
  * complete answer to this surface. This is containment, not a security
  * boundary; kernel-grade isolation of untrusted CODE stays `ctx.shell`'s job
- * (`@anotherharness/ah-bash-sandbox`). The residual
+ * (`@squidharness/squid-bash-sandbox`). The residual
  * TOCTOU (an ancestor symlink swapped between the containment re-check and the
  * syscall) is narrowed by re-canonicalizing immediately before delegating and
  * is accepted for this threat model.
@@ -23,17 +23,17 @@
  * `danger-full-access` delegates unfenced. A denial throws the structured
  * `FS_SANDBOX_DENIED`.
  *
- * @module @anotherharness/ah-fs-sandbox
+ * @module @squidharness/squid-fs-sandbox
  */
 
-import { Context } from '@anotherharness/cordis'
-import { LocalFileSystem } from '@anotherharness/ah-fs-local'
-import type { Config as LocalConfig } from '@anotherharness/ah-fs-local'
-import { FsError } from '@anotherharness/ah-fs'
-import type { FsEditOutcome, FsEditRequest, FsTarget, FsVersion, FsWriteIntent, FsWriteOutcome } from '@anotherharness/ah-fs'
-import { writableRoots } from '@anotherharness/ah-sandbox'
-import type { SandboxExecutionPolicy, SandboxMode } from '@anotherharness/ah-sandbox'
-import type {} from '@anotherharness/ah-sandbox-policy'
+import { Context } from '@squidharness/cordis'
+import { LocalFileSystem } from '@squidharness/squid-fs-local'
+import type { Config as LocalConfig } from '@squidharness/squid-fs-local'
+import { FsError } from '@squidharness/squid-fs'
+import type { FsEditOutcome, FsEditRequest, FsTarget, FsVersion, FsWriteIntent, FsWriteOutcome } from '@squidharness/squid-fs'
+import { writableRoots } from '@squidharness/squid-sandbox'
+import type { SandboxExecutionPolicy, SandboxMode } from '@squidharness/squid-sandbox'
+import type {} from '@squidharness/squid-sandbox-policy'
 import { isPathUnder } from './containment.ts'
 
 /**
@@ -46,9 +46,9 @@ export type Config = LocalConfig
 
 /**
  * Sandbox-enforcing filesystem backend. Registers as `ctx.fs` (loading it
- * INSTEAD OF `ah-fs-local`, together with a `ctx.sandboxPolicy`, is the whole
+ * INSTEAD OF `squid-fs-local`, together with a `ctx.sandboxPolicy`, is the whole
  * swap — the model-facing tools are untouched). Its configured default mode is
- * the capability fact exposed by {@link sandboxMode}; `ah-tool-fs` resolves
+ * the capability fact exposed by {@link sandboxMode}; `squid-tool-fs` resolves
  * each session's mode and cwd into a policy for every mutation, while an
  * approved escalation may stamp a strictly wider mode for one call.
  */

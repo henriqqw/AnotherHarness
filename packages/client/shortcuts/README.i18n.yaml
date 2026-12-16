@@ -5,33 +5,33 @@
 /:
   en: 7cd394124c35afae
   zh: 087929192244cb41
-/anotherharness-ah-client-shortcuts:
-  en: 34817039e03ac4d8
-  zh: 1662e7b51b5b7435
-/anotherharness-ah-client-shortcuts/summary:
+/squidharness-squid-client-shortcuts:
+  en: d35477aa44860754
+  zh: 75103f1e4525c9bd
+/squidharness-squid-client-shortcuts/summary:
   en: 24e6f7d87be069fd
   zh: ab228fd8c4f8c43e
-/anotherharness-ah-client-shortcuts/table-of-contents:
+/squidharness-squid-client-shortcuts/table-of-contents:
   en: d152484eb41ac6b4
   zh: 0cd57b7b8d8c9b59
-/anotherharness-ah-client-shortcuts/use-this-package:
-  en: 37505aa37f6c3c1d
-  zh: fb0f1f4cc6746e29
-/anotherharness-ah-client-shortcuts/understand-the-implementation:
+/squidharness-squid-client-shortcuts/use-this-package:
+  en: 9a9421f0acc3560a
+  zh: af0f0c657688200a
+/squidharness-squid-client-shortcuts/understand-the-implementation:
   en: adfd258f490cacb1
   zh: 44c080babc54c6a9
-/anotherharness-ah-client-shortcuts/further-exploration:
+/squidharness-squid-client-shortcuts/further-exploration:
   en: f12590e0fbd5f33a
   zh: 633f008d7e8b2f56
-/anotherharness-ah-client-shortcuts/model-experience:
+/squidharness-squid-client-shortcuts/model-experience:
   en: 3120df665299c634
   zh: e2dc75ed76d271bc
-/anotherharness-ah-client-shortcuts/model-experience/kv-cache-effect:
+/squidharness-squid-client-shortcuts/model-experience/kv-cache-effect:
   en: ca75c51c89c2c9b0
   zh: a0e9f8d52b4b62ee
-/anotherharness-ah-client-shortcuts/known-limitations-and-deferred-work:
+/squidharness-squid-client-shortcuts/known-limitations-and-deferred-work:
   en: 62446a17f706a522
   zh: 97669a9495410540
-/anotherharness-ah-client-shortcuts/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-client-shortcuts/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: e88aeb617ffb74ea

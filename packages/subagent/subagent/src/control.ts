@@ -2,12 +2,12 @@
  * Browser-facing subagent prompt and interrupt request validation plus the
  * stable prompt failure codes returned by the Remote surface.
  *
- * @module @anotherharness/ah-subagent
+ * @module @squidharness/squid-subagent
  */
 
-import { AttachmentError } from '@anotherharness/ah-attachment'
-import type { SessionId } from '@anotherharness/ah-session'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
+import { AttachmentError } from '@squidharness/squid-attachment'
+import type { SessionId } from '@squidharness/squid-session'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
 import { z } from 'zod'
 import { SubagentError } from './error.ts'
 

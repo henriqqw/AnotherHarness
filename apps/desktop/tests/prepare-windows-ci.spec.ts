@@ -21,8 +21,8 @@ describe('manual Windows package inputs', () => {
     const settings = parseEnv(result.settings)
     expect(() => { validateDesktopPackageEnvironment(settings, { platform: 'win32', arch: 'x64' }, { unsigned: true }) }).not.toThrow()
     expect(Object.keys(settings).sort()).toEqual([
-      'AH_DESKTOP_APP_ID', 'AH_DESKTOP_AUTO_UPDATE_ENV',
-      'AH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN', 'AH_DESKTOP_MANDATORY_UPDATE_CONFIG',
+      'SQUID_DESKTOP_APP_ID', 'SQUID_DESKTOP_AUTO_UPDATE_ENV',
+      'SQUID_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN', 'SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG',
     ].sort())
   })
 

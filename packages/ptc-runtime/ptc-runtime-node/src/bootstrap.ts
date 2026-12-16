@@ -1,6 +1,6 @@
 /**
  * Program evaluation, output capture, and host binding proxies over the process channel.
- * @module @anotherharness/ah-ptc-runtime-node/src/bootstrap
+ * @module @squidharness/squid-ptc-runtime-node/src/bootstrap
  */
 
 import { inspect } from 'node:util'

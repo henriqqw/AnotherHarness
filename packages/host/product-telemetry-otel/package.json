@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-host-product-telemetry-otel",
+  "name": "@squidharness/squid-host-product-telemetry-otel",
   "description": "Explicit product usage events exported through OpenTelemetry HTTP logs",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -27,20 +27,20 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/schemastery": "workspace:~",
     "@opentelemetry/api-logs": "^0.222.0",
     "@opentelemetry/otlp-exporter-base": "^0.222.0",
     "@opentelemetry/sdk-logs": "^0.222.0"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-otel": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-otel": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-app-boot": "workspace:*",
-    "@anotherharness/ah-loader-smoke": "workspace:*",
-    "@anotherharness/ah-otel": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-app-boot": "workspace:*",
+    "@squidharness/squid-loader-smoke": "workspace:*",
+    "@squidharness/squid-otel": "workspace:*"
   }
 }

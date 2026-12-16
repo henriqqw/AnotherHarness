@@ -1,5 +1,5 @@
 /** File-extension preview registrations; component dispatch belongs to the keyed document slot. */
-import { notifySubscribers } from '@anotherharness/ah-client-store'
+import { notifySubscribers } from '@squidharness/squid-client-store'
 import { documentFileName, matchedSuffixLength, normalizeSuffix } from './suffix.ts'
 
 /** Shared text or byte reads, or content loading owned by the renderer. */

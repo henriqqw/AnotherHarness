@@ -1,7 +1,7 @@
 /** Session-specific adapters for Gateway-owned Remote stream lifecycles. */
 
-import type {} from '@anotherharness/ah-api-session-controller/remote'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
+import type {} from '@squidharness/squid-api-session-controller/remote'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
 import {
   RemoteJournalStream,
   RemoteSnapshotStream,
@@ -9,7 +9,7 @@ import {
   type ClientRemote,
   type RemoteJournalChange,
   type RemoteJournalFrame,
-} from '@anotherharness/ah-api-gateway/client'
+} from '@squidharness/squid-api-gateway/client'
 import type {
   SessionAddress,
   SessionAssistantStreamBaseline,

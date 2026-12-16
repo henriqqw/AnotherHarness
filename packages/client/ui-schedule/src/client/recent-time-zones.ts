@@ -1,6 +1,6 @@
 /** Browser-local recently selected IANA time zones. */
 
-const STORAGE_KEY = 'ah.schedule.recent-time-zones.v1'
+const STORAGE_KEY = 'squid.schedule.recent-time-zones.v1'
 const LIMIT = 5
 
 /** First-run choices follow the device rather than guessing location from UI language. */

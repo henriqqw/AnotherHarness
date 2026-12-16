@@ -64,29 +64,29 @@ describe.skipIf(!existsSync(preload('preload-app')))('built sandboxed Desktop pr
         if (id !== 'electron') throw new Error(`sandbox cannot load ${id}`)
         return electron
       },
-      process: { argv: ['electron', '--ah-welcome-locale=en'], isMainFrame: true },
-      location: new URL('ah-app://app/'),
+      process: { argv: ['electron', '--squid-welcome-locale=en'], isMainFrame: true },
+      location: new URL('squid-app://app/'),
       exports: {},
     })
     if (name === 'preload-app') {
-      const product = exposed.get('ahDesktop') as { deviceInfo(): Promise<string> }
+      const product = exposed.get('squidDesktop') as { deviceInfo(): Promise<string> }
       invoke.mockResolvedValueOnce('platform=darwin; memory_gib=32.0')
       await expect(product.deviceInfo()).resolves.toBe('platform=darwin; memory_gib=32.0')
-      expect(invoke).toHaveBeenCalledWith('ah-desktop:device-info')
+      expect(invoke).toHaveBeenCalledWith('squid-desktop:device-info')
       browser.loadTheme('dark')
-      expect(send).toHaveBeenCalledWith('ah-desktop:native-theme-set', 'dark')
+      expect(send).toHaveBeenCalledWith('squid-desktop:native-theme-set', 'dark')
       browser.changeTheme('light')
-      expect(send).toHaveBeenCalledWith('ah-desktop:native-theme-set', 'light')
-      const bridge = exposed.get('__AH_LOCALE__') as { read(): unknown; onChange(locale: string): void }
+      expect(send).toHaveBeenCalledWith('squid-desktop:native-theme-set', 'light')
+      const bridge = exposed.get('__SQUID_LOCALE__') as { read(): unknown; onChange(locale: string): void }
       bridge.read()
-      expect(invoke).toHaveBeenCalledWith('ah-desktop:locale-bootstrap')
+      expect(invoke).toHaveBeenCalledWith('squid-desktop:locale-bootstrap')
       bridge.onChange('zh')
-      expect(send).toHaveBeenCalledWith('ah-desktop:locale-changed', 'zh')
+      expect(send).toHaveBeenCalledWith('squid-desktop:locale-changed', 'zh')
     } else {
-      expect(exposed.has('ahWelcome')).toBe(true)
-      const bridge = exposed.get('ahWelcome') as { takeNotice(): Promise<unknown> }
+      expect(exposed.has('squidWelcome')).toBe(true)
+      const bridge = exposed.get('squidWelcome') as { takeNotice(): Promise<unknown> }
       void bridge.takeNotice()
-      expect(invoke).toHaveBeenCalledWith('ah-welcome:take-notice')
+      expect(invoke).toHaveBeenCalledWith('squid-welcome:take-notice')
     }
   })
 })

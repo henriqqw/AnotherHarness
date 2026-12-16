@@ -3,7 +3,7 @@ description: "对展开的思考内容进行机器翻译，同时保留原文和
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-experimental-client-ui-cot-translation
+# @squidharness/squid-experimental-client-ui-cot-translation
 
 [English](README.md) | 中文
 

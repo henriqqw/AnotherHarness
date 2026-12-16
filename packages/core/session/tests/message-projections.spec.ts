@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import { deepFreeze } from '@anotherharness/ah-util-values'
+import { Context } from '@squidharness/cordis'
+import { createUserMessage } from '@squidharness/squid-llm'
+import { deepFreeze } from '@squidharness/squid-util-values'
 import SessionStore, { Session, SessionId, SessionSeq, SessionLogOffset, foldSurface, deriveEventMessage } from '../src/index.ts'
 import type { SessionEvent, SessionMessageProjection } from '../src/index.ts'
 import { MESSAGE_PROJECTION_EVENT_TYPES } from '../src/known-event-types.ts'
 import { SurfaceManager } from '../src/surface.ts'
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     'test/project': { seq: SessionSeq; text: string }
   }

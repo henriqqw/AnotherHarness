@@ -1,5 +1,5 @@
-import type { SessionEvent } from '@anotherharness/ah-session/types'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+import type { SessionEvent } from '@squidharness/squid-session/types'
+import { PartialArguments } from '@squidharness/squid-util-values'
 import { describe, expect, it } from 'vitest'
 import type { StartedToolCall, ToolCallBlock } from '../src/client/contract/snapshot.ts'
 import {

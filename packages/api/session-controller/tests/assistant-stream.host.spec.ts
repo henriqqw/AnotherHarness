@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { LlmAttemptId } from '@anotherharness/ah-llm'
-import { SessionSeq } from '@anotherharness/ah-session'
+import { LlmAttemptId } from '@squidharness/squid-llm'
+import { SessionSeq } from '@squidharness/squid-session'
 import { SessionAssistantStreamAccumulator } from '../src/assistant-stream.ts'
 
 describe('SessionAssistantStreamAccumulator', () => {

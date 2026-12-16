@@ -1,6 +1,6 @@
 /** Definition-owned grouping over a target's already materialized Nodes. */
-import type { Branded } from '@anotherharness/ah-brand'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
+import type { Branded } from '@squidharness/squid-brand'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
 import type { ConversationTimelineSnapshot, ConversationViewNode } from './conversation.ts'
 
 /** Existing Node identity, without allocating another execution Node. */

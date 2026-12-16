@@ -3,17 +3,17 @@ import { createPortal } from 'react-dom'
 import {
   type SessionProjectionMap, type SessionSummary,
   type SessionProjectionSnapshot,
-} from '@anotherharness/ah-api-session-controller/client'
-import type { SubagentAddress } from '@anotherharness/ah-subagent/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
+} from '@squidharness/squid-api-session-controller/client'
+import type { SubagentAddress } from '@squidharness/squid-subagent/client'
+import type { SessionId } from '@squidharness/squid-session/types'
 import {
   compactTokenCount, IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconRefreshOutlineRegular, StateDot,
   Tooltip,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { PropsLocale, PropsRuntime, TranslateNS } from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-primitives'
+import type { PropsLocale, PropsRuntime, TranslateNS } from '@squidharness/squid-client-ui-slots'
 import { NS } from './locales.ts'
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
-import type {} from '@anotherharness/ah-token-meter/client'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
+import type {} from '@squidharness/squid-token-meter/client'
 import css from './SubagentHeaderLineage.module.css'
 
 type SubagentCatalogSnapshot = Omit<SessionProjectionSnapshot, 'values' | 'state'> & {

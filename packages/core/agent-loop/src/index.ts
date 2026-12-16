@@ -2,15 +2,15 @@
  * Concrete agent-loop plugin: creates scoped ReactLoopAgents, publishes them
  * through the agent/session registries, and owns their ordered teardown.
  *
- * @module @anotherharness/ah-agent-loop
+ * @module @squidharness/squid-agent-loop
  */
-import type { Volatile } from '@anotherharness/cosmokit'
+import type { Volatile } from '@squidharness/cosmokit'
 
-import { Context, FiberState, Service } from '@anotherharness/cordis'
+import { Context, FiberState, Service } from '@squidharness/cordis'
 import { randomUUID } from 'node:crypto'
-import z from '@anotherharness/schemastery'
+import z from '@squidharness/schemastery'
 import { z as zod } from 'zod'
-import { brandString } from '@anotherharness/ah-brand'
+import { brandString } from '@squidharness/squid-brand'
 import type {
   Agent,
   AgentFactory,
@@ -21,16 +21,16 @@ import type {
   ResumeAgentOptions,
   SessionStartSource,
   TurnBoundaryProjection,
-} from '@anotherharness/ah-agent'
-import { errorChain, ReasoningEffortId } from '@anotherharness/ah-llm'
-import { interruptedTurnClosers, SessionLogOffset, SessionPreparation, SessionSeq } from '@anotherharness/ah-session'
-import type { Session, SessionHeader, SessionId } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-system-prompt'
-import type {} from '@anotherharness/ah-tools'
-import type {} from '@anotherharness/ah-session-projection'
-import type { ProjectionDefinition } from '@anotherharness/ah-session-projection'
-import { SessionPersistenceNotFoundError } from '@anotherharness/ah-session-persistence'
-import type { SessionHandle, SessionPersistence } from '@anotherharness/ah-session-persistence'
+} from '@squidharness/squid-agent'
+import { errorChain, ReasoningEffortId } from '@squidharness/squid-llm'
+import { interruptedTurnClosers, SessionLogOffset, SessionPreparation, SessionSeq } from '@squidharness/squid-session'
+import type { Session, SessionHeader, SessionId } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-system-prompt'
+import type {} from '@squidharness/squid-tools'
+import type {} from '@squidharness/squid-session-projection'
+import type { ProjectionDefinition } from '@squidharness/squid-session-projection'
+import { SessionPersistenceNotFoundError } from '@squidharness/squid-session-persistence'
+import type { SessionHandle, SessionPersistence } from '@squidharness/squid-session-persistence'
 import { ReactLoopAgent } from './agent.ts'
 import { inboxProjectionDefinition } from './inbox.ts'
 import { DEFAULT_MAX_PARALLEL_TOOL_CALLS } from './constants.ts'
@@ -223,7 +223,7 @@ interface PreparedAgent {
   dispose(): Promise<void>
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     agentLoop: AgentLoop
     /**
@@ -843,7 +843,7 @@ export class AgentLoop extends Service implements AgentFactory {
   async resume(ownerCtx: Context, options: ResumeAgentOptions): Promise<AgentHandle> {
     const persistence = this.runtime.ctx.get('sessionPersistence')
     if (persistence === undefined) {
-      throw new Error('cannot resume: session persistence is not configured (load a ah-session-persistence backend)')
+      throw new Error('cannot resume: session persistence is not configured (load a squid-session-persistence backend)')
     }
     return this.resumeWith(ownerCtx, persistence, options)
   }

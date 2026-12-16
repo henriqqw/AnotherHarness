@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
 
 it.each(['utf-8', 'cp1252'])('executes the shipped OOXML checker against valid, edited, and broken documents with %s stdout', (encoding) => {
-  const python = process.env.AH_OFFICE_TEST_PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3')
+  const python = process.env.SQUID_OFFICE_TEST_PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3')
   const result = spawnSync(python, [fileURLToPath(new URL('./check_office_test.py', import.meta.url))], {
     env: { ...process.env, PYTHONIOENCODING: encoding },
     encoding: 'utf8', timeout: 30_000,

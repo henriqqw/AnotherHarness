@@ -9,14 +9,14 @@
  * `Worker` to cross. The real browser Worker boundary is not exercised here.
  */
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { MemoryVfs } from '@anotherharness/ah-experimental-webworker-runtime/src/storage/memory.ts'
-import { setActiveVfs } from '@anotherharness/ah-experimental-webworker-runtime/src/storage/active.ts'
-import { startProcess } from '@anotherharness/ah-experimental-webworker-runtime/src/shell/process/host.ts'
-import { runShellProcess } from '@anotherharness/ah-experimental-webworker-runtime/src/shell/process/child.ts'
-import { isShellStartFrame } from '@anotherharness/ah-experimental-webworker-runtime/src/shell/process/protocol.ts'
-import type { FromProcessFrame, ToProcessFrame } from '@anotherharness/ah-experimental-webworker-runtime/src/shell/process/protocol.ts'
+import { MemoryVfs } from '@squidharness/squid-experimental-webworker-runtime/src/storage/memory.ts'
+import { setActiveVfs } from '@squidharness/squid-experimental-webworker-runtime/src/storage/active.ts'
+import { startProcess } from '@squidharness/squid-experimental-webworker-runtime/src/shell/process/host.ts'
+import { runShellProcess } from '@squidharness/squid-experimental-webworker-runtime/src/shell/process/child.ts'
+import { isShellStartFrame } from '@squidharness/squid-experimental-webworker-runtime/src/shell/process/protocol.ts'
+import type { FromProcessFrame, ToProcessFrame } from '@squidharness/squid-experimental-webworker-runtime/src/shell/process/protocol.ts'
 
-const WORKSPACE = '/ah/workspace'
+const WORKSPACE = '/squid/workspace'
 const WORKER_URL = 'https://example.test/assets/worker.js'
 
 let vfs: MemoryVfs
@@ -104,7 +104,7 @@ async function run(script: string, stdin = ''): Promise<{ code: number; stdout: 
       script,
       argv: ['bash', '-c', script],
       cwd: WORKSPACE,
-      env: { HOME: '/ah/home' },
+      env: { HOME: '/squid/home' },
       stdin,
       onOutput: (stream, text) => {
         if (stream === 'stdout') stdout += text

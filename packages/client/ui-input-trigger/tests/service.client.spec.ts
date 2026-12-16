@@ -7,16 +7,16 @@
  * scope-birth roster warm — is InputTriggerController behavior, tested on a real
  * session scope (createScope).
  */
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import { createScope, scopeOf } from '@anotherharness/ah-api-session-controller/client'
-import type { LocaleSnapshot } from '@anotherharness/ah-client-locale/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { InputTriggerController, InputTriggerService } from '@anotherharness/ah-client-ui-input-trigger/client'
+import { createScope, scopeOf } from '@squidharness/squid-api-session-controller/client'
+import type { LocaleSnapshot } from '@squidharness/squid-client-locale/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { InputTriggerController, InputTriggerService } from '@squidharness/squid-client-ui-input-trigger/client'
 import type {
   BeginCommandRequest, ClientSessionContext, CommandClaim, InsertReferenceRequest, PickOutcome,
   ReferenceInsert, InputTriggerCandidate, InputTriggerPick, InputTriggerSource, SourceRoster, TriggerChar,
-} from '@anotherharness/ah-client-ui-input-trigger/client'
+} from '@squidharness/squid-client-ui-input-trigger/client'
 
 const sid = (k: string): SessionId => k as SessionId
 

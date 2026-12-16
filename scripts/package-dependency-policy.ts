@@ -1,47 +1,47 @@
 /** Explicit exceptions and Host packages for the published dependency policy. */
 
-/** Packages treated as Client/Host packages without declaring `ah.client`. */
+/** Packages treated as Client/Host packages without declaring `squid.client`. */
 const CLIENT_FACE_INCLUDE: readonly string[] = []
 
-/** Packages exempted from automatic Client/Host treatment despite declaring `ah.client`. */
+/** Packages exempted from automatic Client/Host treatment despite declaring `squid.client`. */
 const CLIENT_FACE_EXCLUDE: readonly string[] = [
-  '@anotherharness/ah-api-session-controller',
-  '@anotherharness/ah-api-workspace-controller',
+  '@squidharness/squid-api-session-controller',
+  '@squidharness/squid-api-workspace-controller',
 ]
 
 /** Host-only packages whose peer relays are deliberately flattened. */
 const HOST_DEPENDENCY_PACKAGES: readonly string[] = [
-  '@anotherharness/ah-llm',
-  '@anotherharness/ah-session',
+  '@squidharness/squid-llm',
+  '@squidharness/squid-session',
 ]
 
 /** Required Cordis services whose Host imports are type-only. */
 const REQUIRED_SERVICE_PEERS = {
-  '@anotherharness/ah-api-terminal-controller': ['@anotherharness/ah-subprocess'],
+  '@squidharness/squid-api-terminal-controller': ['@squidharness/squid-subprocess'],
 } as const satisfies Readonly<Record<string, readonly string[]>>
 
 /** Development-only package relationships not represented by source imports. */
 const CONFIGURATION_ONLY_DEV_DEPENDENCIES = {
-  '@anotherharness/ah-client-locale': ['@anotherharness/ah-api-remotes'],
-  '@anotherharness/ah-client-ui-conversation': [
-    '@anotherharness/ah-api-remotes',
-    '@anotherharness/ah-client-ui-workspace',
+  '@squidharness/squid-client-locale': ['@squidharness/squid-api-remotes'],
+  '@squidharness/squid-client-ui-conversation': [
+    '@squidharness/squid-api-remotes',
+    '@squidharness/squid-client-ui-workspace',
   ],
-  '@anotherharness/ah-client-ui-model-selection': ['@anotherharness/ah-client-ui-input-trigger'],
-  '@anotherharness/ah-client-ui-sidebar': ['@anotherharness/ah-client-ui-workspace'],
-  '@anotherharness/ah-client-ui-subagent': ['@anotherharness/ah-client-ui-input-trigger'],
-  '@anotherharness/ah-client-ui-theme': ['@anotherharness/ah-api-remotes'],
-  '@anotherharness/ah-client-ui-tool': ['@anotherharness/ah-api-remotes'],
+  '@squidharness/squid-client-ui-model-selection': ['@squidharness/squid-client-ui-input-trigger'],
+  '@squidharness/squid-client-ui-sidebar': ['@squidharness/squid-client-ui-workspace'],
+  '@squidharness/squid-client-ui-subagent': ['@squidharness/squid-client-ui-input-trigger'],
+  '@squidharness/squid-client-ui-theme': ['@squidharness/squid-api-remotes'],
+  '@squidharness/squid-client-ui-tool': ['@squidharness/squid-api-remotes'],
 } as const satisfies Readonly<Record<string, readonly string[]>>
 
 /** Workspace packages whose complete runtime surface is safe across duplicate installations. */
 const DUPLICATE_SAFE_PACKAGES: readonly string[] = [
-  '@anotherharness/ah-brand',
-  '@anotherharness/ah-lazy-require',
-  '@anotherharness/ah-typert-protocol',
-  '@anotherharness/ah-util-code-language',
-  '@anotherharness/ah-util-crypto',
-  '@anotherharness/ah-util-values',
+  '@squidharness/squid-brand',
+  '@squidharness/squid-lazy-require',
+  '@squidharness/squid-typert-protocol',
+  '@squidharness/squid-util-code-language',
+  '@squidharness/squid-util-crypto',
+  '@squidharness/squid-util-values',
 ]
 
 /**
@@ -51,20 +51,20 @@ const DUPLICATE_SAFE_PACKAGES: readonly string[] = [
  * prominent heading in the pull request description.
  */
 const SAFE_HOST_DEPENDENCY_EXPORTS = {
-  '@anotherharness/ah-credentials': ['credentialKey'],
-  '@anotherharness/ah-deque': ['Deque'],
-  '@anotherharness/ah-llm': ['callConfigEquals'],
-  '@anotherharness/ah-session-format': ['sessionFormatLogFilename'],
-  '@anotherharness/ah-timeout': ['MAX_TIMER_DELAY_MS'],
-  '@anotherharness/schemastery': ['default'],
+  '@squidharness/squid-credentials': ['credentialKey'],
+  '@squidharness/squid-deque': ['Deque'],
+  '@squidharness/squid-llm': ['callConfigEquals'],
+  '@squidharness/squid-session-format': ['sessionFormatLogFilename'],
+  '@squidharness/squid-timeout': ['MAX_TIMER_DELAY_MS'],
+  '@squidharness/schemastery': ['default'],
 } as const satisfies HostDependencyExports
 
 /** Runtime exports that require every consumer to resolve the provider's shared peer instance. */
 const PEER_REQUIRED_HOST_EXPORTS = {
-  '@anotherharness/ah-client-connection': ['OperatorPeer'],
-  '@anotherharness/ah-scope': ['carrierKeyOf', 'createScope', 'scopeOf', 'scopeTarget'],
-  '@anotherharness/ah-session': ['SESSION_FORMAT_VERSION'],
-  '@anotherharness/ah-session-persistence': ['SessionPersistenceNotFoundError'],
+  '@squidharness/squid-client-connection': ['OperatorPeer'],
+  '@squidharness/squid-scope': ['carrierKeyOf', 'createScope', 'scopeOf', 'scopeTarget'],
+  '@squidharness/squid-session': ['SESSION_FORMAT_VERSION'],
+  '@squidharness/squid-session-persistence': ['SessionPersistenceNotFoundError'],
 } as const satisfies HostDependencyExports
 
 /** Exact import specifier to reviewed runtime exports. */
@@ -99,20 +99,20 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /** Whether a package manifest declares a dynamically loaded Client entry. */
-export function hasClientDeclaration(ahField: unknown): boolean {
-  return isRecord(ahField) && Object.hasOwn(ahField, 'client')
+export function hasClientDeclaration(squidField: unknown): boolean {
+  return isRecord(squidField) && Object.hasOwn(squidField, 'client')
 }
 
 /** Whether the repository policy flattens one package's non-Cordis peers. */
 export function usesFlattenedPackageDependencies(
   manifestPath: string,
   packageName: string,
-  ahField: unknown,
+  squidField: unknown,
   policy: PackageDependencyPolicy = PACKAGE_DEPENDENCY_POLICY,
 ): boolean {
   if (!manifestPath.startsWith('packages/') || manifestPath.startsWith('packages/experimental/')) return false
   if (policy.hostPackages.includes(packageName)) return true
   if (manifestPath.startsWith('packages/client/')) return true
-  const included = hasClientDeclaration(ahField) || policy.clientFaceInclude.includes(packageName)
+  const included = hasClientDeclaration(squidField) || policy.clientFaceInclude.includes(packageName)
   return included && !policy.clientFaceExclude.includes(packageName)
 }

@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-host-plugin-inventory",
+  "name": "@squidharness/squid-host-plugin-inventory",
   "description": "Read-only Remote projection of current Cordis Loader plugin state",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -47,24 +47,24 @@
     "zod": "^4.4.3"
   },
   "peerDependencies": {
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-agent-preset-registry": "workspace:*",
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-agent-preset-registry": "workspace:*",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "peerDependenciesMeta": {
-    "@anotherharness/ah-agent-preset-registry": {
+    "@squidharness/squid-agent-preset-registry": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@anotherharness/ah-app-boot": "workspace:*",
-    "@anotherharness/ah-package-manifest": "workspace:*",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-agent-preset-registry": "workspace:*",
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-app-boot": "workspace:*",
+    "@squidharness/squid-package-manifest": "workspace:*",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-agent-preset-registry": "workspace:*",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

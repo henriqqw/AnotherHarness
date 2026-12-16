@@ -1,15 +1,15 @@
 /**
  * Internal sandbox-result classification helpers — deliberate call-for-call
- * mirror of `@anotherharness/ah-bash-sandbox/src/helpers.ts` (the pwsh twin of
+ * mirror of `@squidharness/squid-bash-sandbox/src/helpers.ts` (the pwsh twin of
  * the bash consumer shares the identical classification dialect).
  *
- * @module @anotherharness/ah-pwsh-sandbox/helpers
+ * @module @squidharness/squid-pwsh-sandbox/helpers
  */
 
 /* jscpd:ignore-start */
 import { accessSync, constants, statSync } from 'node:fs'
-import type { ShellRunResult } from '@anotherharness/ah-shell'
-import type { RunnerFailureRule } from '@anotherharness/ah-sandbox'
+import type { ShellRunResult } from '@squidharness/squid-shell'
+import type { RunnerFailureRule } from '@squidharness/squid-sandbox'
 
 /** Node-local spawn codes proven to identify executable resolution or permission failure. */
 const EXECUTABLE_SPAWN_CODES = new Set(['EACCES', 'ENOENT'])

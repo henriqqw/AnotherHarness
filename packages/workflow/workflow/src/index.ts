@@ -1,11 +1,11 @@
 /**
  * Service Definition for the workflow capability seam. Service Providers execute orchestration scripts;
  * observe-only lifecycle events never expose run control.
- * @module @anotherharness/ah-workflow
+ * @module @squidharness/squid-workflow
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import { HarnessError } from '@anotherharness/ah-llm'
+import { Context, Service } from '@squidharness/cordis'
+import { HarnessError } from '@squidharness/squid-llm'
 import type {
   WorkflowAgentEndInfo,
   WorkflowAgentInfo,
@@ -28,7 +28,7 @@ export type {
 } from './types.ts'
 export type { WorkflowRun, WorkflowStartRequest } from './runtime-types.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     workflowEngine: WorkflowEngine
   }

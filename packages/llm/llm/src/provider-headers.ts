@@ -2,7 +2,7 @@
  * Provider response-header facts shared by HTTP adapters: the requested retry
  * delay and the provider request id that `LlmFailure` carries.
  *
- * @module @anotherharness/ah-llm/provider-headers
+ * @module @squidharness/squid-llm/provider-headers
  */
 
 import { ProviderRequestId } from './brand.ts'

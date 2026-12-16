@@ -2,8 +2,8 @@ import { createServer, type Server } from 'node:http'
 import { spawn } from 'node:child_process'
 import type { AddressInfo } from 'node:net'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
-import { clearedProxyEnv, installProxyFromEnvironment } from '@anotherharness/ah-http-proxy'
-import { createLaunchEnvironmentSnapshot } from '@anotherharness/ah-launch-environment'
+import { clearedProxyEnv, installProxyFromEnvironment } from '@squidharness/squid-http-proxy'
+import { createLaunchEnvironmentSnapshot } from '@squidharness/squid-launch-environment'
 import { scrubbedParentEnv } from '../src/index.ts'
 
 /**

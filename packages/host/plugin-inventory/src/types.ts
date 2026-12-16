@@ -1,5 +1,5 @@
-import type { Branded } from '@anotherharness/ah-brand'
-import type { PluginLocalizedMeta } from '@anotherharness/ah-package-manifest'
+import type { Branded } from '@squidharness/squid-brand'
+import type { PluginLocalizedMeta } from '@squidharness/squid-package-manifest'
 
 /** Stable Loader-tree identity of one configured plugin entry. */
 export type PluginEntryId = Branded<'PluginEntryId'>

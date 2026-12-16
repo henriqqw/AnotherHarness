@@ -3,19 +3,19 @@ import { randomUUID } from 'node:crypto'
 import { mkdtemp, readFile, realpath, rm } from 'node:fs/promises'
 import { createConnection, type Socket } from 'node:net'
 import { once } from 'node:events'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it } from 'vitest'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import LocalSandboxProvider from '@anotherharness/ah-sandbox-local'
-import { SandboxUnavailableError } from '@anotherharness/ah-sandbox'
-import type { SubprocessHandle } from '@anotherharness/ah-subprocess'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import LocalSandboxProvider from '@squidharness/squid-sandbox-local'
+import { SandboxUnavailableError } from '@squidharness/squid-sandbox'
+import type { SubprocessHandle } from '@squidharness/squid-subprocess'
 import { RemoteProcesses } from '../src/helper-processes.ts'
 import { authenticateStream } from '../src/stream-security.ts'
 
 describe.skipIf(process.platform === 'win32')('SSH stream pathname replacement', () => {
   it('keeps the key and payload private when a workspace-write process rebinds and relays the listener', async ({ skip }) => {
-    const root = await realpath(await mkdtemp('/tmp/ah-ssh-rebind-'))
+    const root = await realpath(await mkdtemp('/tmp/squid-ssh-rebind-'))
     const ctx = new Context()
     const fs = ctx.plugin(LocalFileSystem, { cwd: root })
     const subprocess = ctx.plugin(LocalSubprocessRuntime)

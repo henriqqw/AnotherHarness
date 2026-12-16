@@ -76,13 +76,13 @@ describe('installed skills', () => {
     renderSection({
       installed: [installedSkill('pdf-tools', {
         shadowedBy: [
-          { view: 'global', source: 'user-ah', provider: 'filesystem' },
+          { view: 'global', source: 'user-squid', provider: 'filesystem' },
           { view: 'coder', source: 'user-agents', provider: 'filesystem' },
         ],
       })],
     })
 
-    expect(within(row('pdf-tools')).getByText('Shadowed by user-ah in every agent')).toBeTruthy()
+    expect(within(row('pdf-tools')).getByText('Shadowed by user-squid in every agent')).toBeTruthy()
     expect(within(row('pdf-tools')).getByText('Shadowed by user-agents in coder')).toBeTruthy()
   })
 

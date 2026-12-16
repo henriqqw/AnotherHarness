@@ -1,7 +1,7 @@
 /** Short-lived read-handle access to persisted Team member Sessions. */
 
-import type { SessionEvent, SessionHeader, SessionId , SessionLogOffset } from '@anotherharness/ah-session'
-import type { SessionPersistence } from '@anotherharness/ah-session-persistence'
+import type { SessionEvent, SessionHeader, SessionId , SessionLogOffset } from '@squidharness/squid-session'
+import type { SessionPersistence } from '@squidharness/squid-session-persistence'
 
 /** One persisted Session's detached header and complete committed event log. */
 export interface PersistedSessionView {

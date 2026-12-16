@@ -54,9 +54,9 @@ describe('image gzip envelope', () => {
   })
 
   it('mounts an inflated image through the real VFS loader', async () => {
-    const vfs = loadVfsImage(await inflateImage(gzipSync(archive()), 'the spec image'), '/ah')
-    expect(vfs.existsSync('/ah/node_modules/@scope/pkg/lib/index.js')).toBe(true)
-    expect(decoder.decode(vfs.readFileSync('/ah/config/cordis.yml') as Uint8Array)).toBe('- id: subject\n')
+    const vfs = loadVfsImage(await inflateImage(gzipSync(archive()), 'the spec image'), '/squid')
+    expect(vfs.existsSync('/squid/node_modules/@scope/pkg/lib/index.js')).toBe(true)
+    expect(decoder.decode(vfs.readFileSync('/squid/config/cordis.yml') as Uint8Array)).toBe('- id: subject\n')
   })
 
   it('refuses an uncompressed tar, naming the source and the expected member', async () => {

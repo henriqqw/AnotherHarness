@@ -14,9 +14,9 @@
 /agent-note-session-projections-and-command-lifecycle-logging/proposal/whole-value-event-rule:
   en: e6c93d89a25f0d03
   zh: 65e1f5842bc74008
-/agent-note-session-projections-and-command-lifecycle-logging/proposal/host-projection-registry-ah-session-projection-new-package:
-  en: bb7cce6d92acb75e
-  zh: e0ba53dd93f6d415
+/agent-note-session-projections-and-command-lifecycle-logging/proposal/host-projection-registry-squid-session-projection-new-package:
+  en: cc2770e7e0af25c9
+  zh: 9c24ffd57d320123
 /agent-note-session-projections-and-command-lifecycle-logging/proposal/shipped-consumer-the-subagent-identity-unit:
   en: 10093535660c3cae
   zh: a7f4ff9e71ee6751
@@ -36,8 +36,8 @@
   en: ac06f782c9942677
   zh: e844b106b0f6ed37
 /agent-note-session-projections-and-command-lifecycle-logging/delivery-plan:
-  en: fb0c11bd615cfc33
-  zh: e51bd5bdb343afc7
+  en: feef4da1926f990f
+  zh: 2b1cdfc114d17d85
 /agent-note-session-projections-and-command-lifecycle-logging/alternatives-considered:
   en: e945e84e8360e0c4
   zh: becdeb100a4c5b6b

@@ -1,12 +1,12 @@
 /**
  * The real host operations behind root discovery: Node's filesystem, the
  * shared no-shell command runner, and the Windows-only koffi reads.
- * @module @anotherharness/ah-host-directory-picker-browse/discovery-deps
+ * @module @squidharness/squid-host-directory-picker-browse/discovery-deps
  */
 
 import { readdir, readFile, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
-import { runNativeCommand } from '@anotherharness/ah-native-command'
+import { runNativeCommand } from '@squidharness/squid-native-command'
 import type { DiscoveryDeps, DiscoveryEntry } from './places.ts'
 import { windowsDrives, windowsKnownFolder } from './win32-places.ts'
 

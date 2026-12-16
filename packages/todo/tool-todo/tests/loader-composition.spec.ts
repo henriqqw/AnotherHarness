@@ -6,18 +6,18 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import { Session, SessionId } from '@anotherharness/ah-session'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import * as ToolTodo from '@anotherharness/ah-tool-todo'
-import { unsupportedInbox } from '@anotherharness/ah-agent-loop-testkit'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import { ToolCallId } from '@squidharness/squid-llm'
+import { Session, SessionId } from '@squidharness/squid-session'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import * as ToolTodo from '@squidharness/squid-tool-todo'
+import { unsupportedInbox } from '@squidharness/squid-agent-loop-testkit'
 
 let root: string | undefined
 let context: Context | undefined
@@ -54,14 +54,14 @@ function resultText(result: { content: { type: string; text?: string }[] }): str
  * @returns the booted context.
  */
 async function boot(configLines: readonly string[]): Promise<Context> {
-  root = await mkdtemp(join(tmpdir(), 'ah-todo-loader-'))
+  root = await mkdtemp(join(tmpdir(), 'squid-todo-loader-'))
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [
-    "- name: '@anotherharness/ah-agent'",
-    "- name: '@anotherharness/ah-system-prompt'",
-    "- name: '@anotherharness/ah-tools'",
-    "- name: '@anotherharness/ah-session-projection'",
-    "- name: '@anotherharness/ah-tool-todo'",
+    "- name: '@squidharness/squid-agent'",
+    "- name: '@squidharness/squid-system-prompt'",
+    "- name: '@squidharness/squid-tools'",
+    "- name: '@squidharness/squid-session-projection'",
+    "- name: '@squidharness/squid-tool-todo'",
     ...configLines.length > 0 ? ['  config:', ...configLines] : [],
     '',
   ].join('\n'))
@@ -72,11 +72,11 @@ async function boot(configLines: readonly string[]): Promise<Context> {
   await ctx.plugin(Loader)
   ctx.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@anotherharness/ah-agent', AgentRegistry],
-    ['@anotherharness/ah-system-prompt', SystemPrompt],
-    ['@anotherharness/ah-tools', ToolRuntime],
-    ['@anotherharness/ah-session-projection', SessionProjectionRegistry],
-    ['@anotherharness/ah-tool-todo', ToolTodo],
+    ['@squidharness/squid-agent', AgentRegistry],
+    ['@squidharness/squid-system-prompt', SystemPrompt],
+    ['@squidharness/squid-tools', ToolRuntime],
+    ['@squidharness/squid-session-projection', SessionProjectionRegistry],
+    ['@squidharness/squid-tool-todo', ToolTodo],
   ])
   ctx.loader.internal = {
     version: 'v2',

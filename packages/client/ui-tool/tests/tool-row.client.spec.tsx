@@ -1,19 +1,19 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { useDisclosure } from '@anotherharness/ah-client-ui-chat/src/client/chat/use-disclosure.ts'
+import { useDisclosure } from '@squidharness/squid-client-ui-chat/src/client/chat/use-disclosure.ts'
 import { cleanup, fireEvent, render } from '@testing-library/react'
 
-import type { StartedToolCall, ToolResultNode } from '@anotherharness/ah-client-ui-chat/client'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { zh as commonZh } from '@anotherharness/ah-client-locale/src/locales/zh.ts'
+import type { StartedToolCall, ToolResultNode } from '@squidharness/squid-client-ui-chat/client'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { zh as commonZh } from '@squidharness/squid-client-locale/src/locales/zh.ts'
 import { localizeAutoReviewDenial, normalizeAutoReviewReason } from '../src/client/tool/models/auto-review-denial.ts'
 import {
   classifyTool, formatToolBody, resultText, toolRowModel,
 } from '../src/client/tool/models/tool-call-model.ts'
 import { ToolRow } from '../src/client/tool/components/ToolRow.tsx'
 import { GenericToolCard, type GenericToolCardProps } from '../src/client/tool/toolviews/GenericToolCard.tsx'
-import { zh } from '@anotherharness/ah-client-ui-conversation/src/client/locales.ts'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+import { zh } from '@squidharness/squid-client-ui-conversation/src/client/locales.ts'
+import { PartialArguments } from '@squidharness/squid-util-values'
 
 afterEach(() => {
   cleanup()

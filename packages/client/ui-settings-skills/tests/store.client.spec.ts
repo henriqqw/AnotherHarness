@@ -3,7 +3,7 @@
  * and a review or viewer that ignores stale replies.
  */
 import { describe, expect, it, vi } from 'vitest'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
 import { SkillsController } from '../src/client/skills-store.ts'
 import { installedSkill, reviewOf, sid, skillFile, sourceView } from './data.client.ts'
 

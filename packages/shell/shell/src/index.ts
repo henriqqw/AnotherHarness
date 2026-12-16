@@ -1,15 +1,15 @@
 /**
  * Service Definition for the `ctx.shell` capability seam, covering foreground commands and background process
  * handles. Job ids, ownership, polling, and notices belong to
- * `@anotherharness/ah-jobs`, keeping executors independent of sessions.
- * @module @anotherharness/ah-shell
+ * `@squidharness/squid-jobs`, keeping executors independent of sessions.
+ * @module @squidharness/squid-shell
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import type { SandboxMode } from '@anotherharness/ah-sandbox'
+import { Context, Service } from '@squidharness/cordis'
+import type { SandboxMode } from '@squidharness/squid-sandbox'
 import type { ShellExecRequest, ShellExecSpec, ShellExecution } from './types.ts'
 
-export { AH_ENV_PREFIX } from './types.ts'
+export { SQUID_ENV_PREFIX } from './types.ts'
 export type {
   ShellExecRequest,
   ShellExecSpec,
@@ -21,13 +21,13 @@ export type {
   ShellRunResult,
   ShellSandboxInfo,
   CollectedOutput,
-  AhEnvironment,
-  AhEnvironmentKey,
+  SquidEnvironment,
+  SquidEnvironmentKey,
 } from './types.ts'
 export { parseExitStatus } from './render.ts'
 export type { ParsedExitStatus } from './render.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     shell: ShellExecutor
   }

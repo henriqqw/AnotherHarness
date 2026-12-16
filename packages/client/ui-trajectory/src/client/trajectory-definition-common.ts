@@ -1,4 +1,4 @@
-import type { ConversationNodeContext } from '@anotherharness/ah-client-ui-conversation/client'
+import type { ConversationNodeContext } from '@squidharness/squid-client-ui-conversation/client'
 import type {
   TrajectoryContribution, TrajectoryConversationViewNode,
 } from './trajectory-contract.ts'

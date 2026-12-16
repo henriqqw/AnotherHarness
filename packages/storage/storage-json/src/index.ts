@@ -3,14 +3,14 @@
  * configured root — a whole-unit file (`single` layout) or one document per
  * record (`per-record` layout), published by atomic rewrite. Registers as
  * backend `json` on the storage hub.
- * @module @anotherharness/ah-storage-json
+ * @module @squidharness/squid-storage-json
  */
 
 import { mkdir } from 'node:fs/promises'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { StorageError, UNIT_NAME_RE, storageBackendServiceKey } from '@anotherharness/ah-storage'
-import type { KvFacet, KvUnit, KvUnitDescriptor, StorageBackend } from '@anotherharness/ah-storage'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { StorageError, UNIT_NAME_RE, storageBackendServiceKey } from '@squidharness/squid-storage'
+import type { KvFacet, KvUnit, KvUnitDescriptor, StorageBackend } from '@squidharness/squid-storage'
 import { openSingleUnit } from './single-unit.ts'
 import { openPerRecordUnit } from './per-record-unit.ts'
 

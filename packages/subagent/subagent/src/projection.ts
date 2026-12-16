@@ -2,13 +2,13 @@
  * Pure session projections for subagent identity (mode/label) and active-turn
  * duration.
  *
- * @module @anotherharness/ah-subagent/projection
+ * @module @squidharness/squid-subagent/projection
  */
 
 import { z } from 'zod'
-import { SessionSeq } from '@anotherharness/ah-session'
-import type { ProjectionDefinition } from '@anotherharness/ah-session-projection'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import { SessionSeq } from '@squidharness/squid-session'
+import type { ProjectionDefinition } from '@squidharness/squid-session-projection'
+import type { SessionEvent } from '@squidharness/squid-session'
 import { foldSubagentDescriptor } from './descriptor.ts'
 import type { SubagentDescriptorData } from './descriptor.ts'
 import type { SubagentIdentityProjection, SubagentTimingProjection } from './projection-types.ts'
@@ -50,7 +50,7 @@ const timingStateSchema: z.ZodType<TimingState> = z.object({
   lastTurnCompleted: z.boolean().optional(),
 }).strict()
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     subagentTiming: TimingState
     subagent: IdentityState

@@ -6,7 +6,7 @@ import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 import { execa } from 'execa'
 import { expect, it } from 'vitest'
-import { resolveExampleLaunch } from '@anotherharness/ah-loader-smoke'
+import { resolveExampleLaunch } from '@squidharness/squid-loader-smoke'
 
 it.each([
   { state: 'idle', cancelFirst: false },
@@ -14,7 +14,7 @@ it.each([
   { state: 'idle', cancelFirst: true },
   { state: 'running', cancelFirst: true },
 ])('preserves Agent cleanup during Web shutdown ($state, cancel first: $cancelFirst)', { retry: 0 }, async ({ state, cancelFirst }) => {
-  const root = await mkdtemp(join(tmpdir(), 'ah-web-agent-shutdown-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-web-agent-shutdown-'))
   try {
     const patch = join(root, 'shutdown.patch.yml')
     const resultPath = join(root, 'result.json')
@@ -34,9 +34,9 @@ it.each([
       tsconfigPath: fileURLToPath(new URL('../../../tsconfig.json', import.meta.url)),
       configArgs: ['--profile', 'web', '--patch', patch, '--no-open', '--port', '0'],
       env: {
-        AH_HOME: join(root, '.ah'),
-        AH_AGENTS_HOME: join(root, '.agents'),
-        AH_TELEMETRY_DISABLED: '1',
+        SQUID_HOME: join(root, '.squid'),
+        SQUID_AGENTS_HOME: join(root, '.agents'),
+        SQUID_TELEMETRY_DISABLED: '1',
       },
     })
     const child = execa(launch.command, launch.args, {
@@ -59,7 +59,7 @@ it.each([
       expect(result.timedOut, result.stderr).toBe(false)
       expect(result.signal, result.stderr).toBeUndefined()
       expect(result.exitCode, result.stderr).toBe(0)
-      expect(result.stderr).not.toMatch(/ah: fatal|projection registration is not active/u)
+      expect(result.stderr).not.toMatch(/squid: fatal|projection registration is not active/u)
       const evidence: unknown = JSON.parse(await readFile(resultPath, 'utf8'))
       expect(evidence).toMatchObject({
         abortHandled: 1,

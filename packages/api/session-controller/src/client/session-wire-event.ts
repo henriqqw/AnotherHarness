@@ -1,7 +1,7 @@
 /** Event-local acceptance for raw Session journal responses; payloads remain owner-defined JSON. */
 
-import { validateSessionEventData, validateSurfaceMetadata } from '@anotherharness/ah-session/surface'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
+import { validateSessionEventData, validateSurfaceMetadata } from '@squidharness/squid-session/surface'
+import type { SessionEvent } from '@squidharness/squid-session/types'
 import type { SessionWireEvent } from '../types.ts'
 
 /**

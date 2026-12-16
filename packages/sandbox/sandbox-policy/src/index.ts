@@ -17,18 +17,18 @@
  * reads session state once at each operation boundary; executors and providers
  * remain session-free.
  *
- * @module @anotherharness/ah-sandbox-policy
+ * @module @squidharness/squid-sandbox-policy
  */
 
 import { isAbsolute } from 'node:path'
-import { Context, Service } from '@anotherharness/cordis'
+import { Context, Service } from '@squidharness/cordis'
 import { z as zod } from 'zod'
-import z from '@anotherharness/schemastery'
-import type {} from '@anotherharness/ah-agent'
-import type { SandboxExecutionPolicy, SandboxMode } from '@anotherharness/ah-sandbox'
-import type { Session } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-session-projection'
-import type {} from '@anotherharness/ah-system-prompt'
+import z from '@squidharness/schemastery'
+import type {} from '@squidharness/squid-agent'
+import type { SandboxExecutionPolicy, SandboxMode } from '@squidharness/squid-sandbox'
+import type { Session } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-session-projection'
+import type {} from '@squidharness/squid-system-prompt'
 
 export { SANDBOX_MODES, setSandboxMode } from './session-mode.ts'
 
@@ -42,11 +42,11 @@ function resolveWorkspaceRoot(path: string): string {
 function renderPolicyContext(policy: SandboxExecutionPolicy): string {
   switch (policy.mode) {
     case 'read-only':
-      return 'Current AH file policy: read-only. Any available operation enforced by the AH file sandbox cannot modify files in the standing mode. Do not refuse a required modification from this policy alone: try an available tool normally and follow any denial and escalation guidance it returns.'
+      return 'Current SQUID file policy: read-only. Any available operation enforced by the SQUID file sandbox cannot modify files in the standing mode. Do not refuse a required modification from this policy alone: try an available tool normally and follow any denial and escalation guidance it returns.'
     case 'workspace-write':
-      return `Current AH file policy: workspace-write. Any available operation enforced by the AH file sandbox may modify files under the session workspace: ${JSON.stringify(policy.workspaceRoot)}. Some platform temporary areas may also be writable.`
+      return `Current SQUID file policy: workspace-write. Any available operation enforced by the SQUID file sandbox may modify files under the session workspace: ${JSON.stringify(policy.workspaceRoot)}. Some platform temporary areas may also be writable.`
     case 'danger-full-access':
-      return 'Current AH file policy: danger-full-access. The AH file sandbox does not restrict file modifications by available operations.'
+      return 'Current SQUID file policy: danger-full-access. The SQUID file sandbox does not restrict file modifications by available operations.'
     /* v8 ignore next 4 -- SandboxMode is a typed same-process closed union; this branch is only the static exhaustiveness guard. */
     default: {
       const mode: never = policy.mode
@@ -55,7 +55,7 @@ function renderPolicyContext(policy: SandboxExecutionPolicy): string {
   }
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     sandboxPolicy: SandboxPolicyService
   }
@@ -94,7 +94,7 @@ const sandboxModeStateSchema = zod.union([
 ]).nullable()
 
 type SandboxModeState = zod.infer<typeof sandboxModeStateSchema>
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     /** Last logged sandbox-mode override, or null before one (deployment default applies at resolve time). */
     sandboxMode: SandboxModeState

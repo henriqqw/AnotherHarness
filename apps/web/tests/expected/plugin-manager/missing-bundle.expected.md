@@ -5,7 +5,7 @@
 - text: 异常 未安装
 - paragraph:
   - code: "@fixture/missing-bundle"
-- status: "原因: ah: cannot resolve profile bundle \"@fixture/missing-bundle\" from the ah installation or {{home}}/profiles/scaffold; run 'ah plugin --profile scaffold install' if its dependency is not installed"
+- status: "原因: squid: cannot resolve profile bundle \"@fixture/missing-bundle\" from the squid installation or {{home}}/profiles/scaffold; run 'squid plugin --profile scaffold install' if its dependency is not installed"
 - heading "来源信息" [level=4]
 - term: 代码来源
 - definition: 未安装

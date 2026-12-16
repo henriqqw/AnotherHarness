@@ -7,15 +7,15 @@
  * backend stores the domain `per-record`: one document per session under
  * `<root>/session_projcache/sessions/`, so a checkpoint write rewrites one
  * session's document instead of the whole unit).
- * @module @anotherharness/ah-session-projection-cache/src/spec
+ * @module @squidharness/squid-session-projection-cache/src/spec
  */
 
 import { z } from 'zod'
-import { isJsonValue } from '@anotherharness/ah-util-values'
-import type { JsonValue } from '@anotherharness/ah-util-values'
-import { SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
-import type { SessionId, SessionSeqCursor } from '@anotherharness/ah-session'
-import { defineDomain, domainTable } from '@anotherharness/ah-storage-domain'
+import { isJsonValue } from '@squidharness/squid-util-values'
+import type { JsonValue } from '@squidharness/squid-util-values'
+import { SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
+import type { SessionId, SessionSeqCursor } from '@squidharness/squid-session'
+import { defineDomain, domainTable } from '@squidharness/squid-storage-domain'
 
 /**
  * One persisted checkpoint row (the RFC's `(sessionId, key, ver, seq, val)`

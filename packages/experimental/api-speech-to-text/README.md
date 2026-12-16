@@ -3,7 +3,7 @@ description: "Expose bounded transient transcription through the authenticated W
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-experimental-api-speech-to-text
+# @squidharness/squid-experimental-api-speech-to-text
 
 English | [中文](README.zh.md)
 

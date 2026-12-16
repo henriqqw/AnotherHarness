@@ -9,8 +9,8 @@
   en: 1bb453934499c500
   zh: d0d862a1e7054632
 /agent-note-ptc-mode-the-model-writes-typescript-against-the-tool-registry/decision:
-  en: 77c5a4a31929fc9c
-  zh: d28757006cbe3483
+  en: 46815ec0b7af0f7c
+  zh: f66c887e8174c991
 /agent-note-ptc-mode-the-model-writes-typescript-against-the-tool-registry/decision/per-program-execution-controls:
   en: 8beaf38b0663fcba
   zh: 1883910981a44bc5
@@ -24,8 +24,8 @@
   en: 19a09654aee12b92
   zh: 26212be925e6b13b
 /agent-note-ptc-mode-the-model-writes-typescript-against-the-tool-registry/decision/the-ptc-runtime-seam:
-  en: f32ba84656401ec0
-  zh: 47989ed8583377b2
+  en: d7ce9ee1795d7f45
+  zh: c1fe2ccf7dbaf44a
 /agent-note-ptc-mode-the-model-writes-typescript-against-the-tool-registry/decision/the-node-process-runtime:
   en: 0b846ed33977e383
   zh: e45158758d657f9a
@@ -45,5 +45,5 @@
   en: d92cffbf6fc61945
   zh: cc5765eff49a1549
 /agent-note-ptc-mode-the-model-writes-typescript-against-the-tool-registry/risks:
-  en: 24f40f224b6b8d47
-  zh: 617b871f5268cb18
+  en: dd71b6da5af0d8dd
+  zh: 5839177ca95c29f5

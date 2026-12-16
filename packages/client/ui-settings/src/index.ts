@@ -1,9 +1,9 @@
 /** Host registration of shared Web and desktop developer-tool preferences. */
-import type {} from '@anotherharness/ah-settings'
+import type {} from '@squidharness/squid-settings'
 
-import type { Volatile, Context } from '@anotherharness/cordis'
+import type { Volatile, Context } from '@squidharness/cordis'
 
-import z from '@anotherharness/schemastery'
+import z from '@squidharness/schemastery'
 import { DeveloperToolsSettingsFields } from './developer-tools-settings.ts'
 
 /** Runtime preferences projected to the browser. */

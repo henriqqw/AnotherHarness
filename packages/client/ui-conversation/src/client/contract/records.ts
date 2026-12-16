@@ -2,14 +2,14 @@
 // substructure references. Stable node and location stores make old snapshots
 // live readers rather than time-point views.
 
-import type { CommandId } from '@anotherharness/ah-commands/brand'
-import type { MessageId } from '@anotherharness/ah-llm/brand'
-import type { ContentBlock } from '@anotherharness/ah-llm/types'
-import type { ImageAttachmentRef } from '@anotherharness/ah-attachment'
-import type { LlmRetryEventData } from '@anotherharness/ah-llm-retry/types'
-import type { TodoItem } from '@anotherharness/ah-tool-todo/client'
+import type { CommandId } from '@squidharness/squid-commands/brand'
+import type { MessageId } from '@squidharness/squid-llm/brand'
+import type { ContentBlock } from '@squidharness/squid-llm/types'
+import type { ImageAttachmentRef } from '@squidharness/squid-attachment'
+import type { LlmRetryEventData } from '@squidharness/squid-llm-retry/types'
+import type { TodoItem } from '@squidharness/squid-tool-todo/client'
 import type { ContextProducerView, KnownContextForm } from './context-producer.ts'
-import type { PartialArguments } from '@anotherharness/ah-util-values'
+import type { PartialArguments } from '@squidharness/squid-util-values'
 export type { TodoItem }
 
 /** Request configuration recorded for one provider call. */

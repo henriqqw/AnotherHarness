@@ -11,25 +11,25 @@ import {
 import { dirname, resolve } from 'node:path'
 
 /** Prefix reserved for build-time values that may be embedded in browser artifacts. */
-const CLIENT_BUILD_ENV_PREFIX = 'AH_CLIENT_'
+const CLIENT_BUILD_ENV_PREFIX = 'SQUID_CLIENT_'
 
 /** Non-public selector used by build orchestration to request a named client profile. */
-export const CLIENT_BUILD_PROFILE_SELECTOR = 'AH_BUILD_CLIENT_PROFILE'
+export const CLIENT_BUILD_PROFILE_SELECTOR = 'SQUID_BUILD_CLIENT_PROFILE'
 
-/** Public client environment required by official AH artifacts. */
+/** Public client environment required by official SQUID artifacts. */
 const OFFICIAL_CLIENT_BUILD_ENVIRONMENT = {
-  AH_CLIENT_BUILD_PROFILE: 'official',
-  AH_CLIENT_TITLE: 'AnotherHarness',
+  SQUID_CLIENT_BUILD_PROFILE: 'official',
+  SQUID_CLIENT_TITLE: 'SQUID',
 } as const
 
 /** Public variable carrying the source commit embedded in client artifacts. */
-const CLIENT_COMMIT_HASH_VARIABLE = 'AH_CLIENT_COMMIT_HASH'
+const CLIENT_COMMIT_HASH_VARIABLE = 'SQUID_CLIENT_COMMIT_HASH'
 
 /** Public variable carrying the repository package version embedded in client artifacts. */
-const CLIENT_VERSION_VARIABLE = 'AH_CLIENT_VERSION'
+const CLIENT_VERSION_VARIABLE = 'SQUID_CLIENT_VERSION'
 
 /** Repository-relative path of the complete client build record. */
-export const CLIENT_BUILD_RECORD_PATH = '.ah-build/client-build-environment.json'
+export const CLIENT_BUILD_RECORD_PATH = '.squid-build/client-build-environment.json'
 
 const CLIENT_BUILD_RECORD_FORMAT = 1
 const CLIENT_ARTIFACT_PATTERNS = [
@@ -120,15 +120,15 @@ export function repositoryClientBuildEnvironment(
   environment: NodeJS.ProcessEnv = process.env,
 ): ClientBuildEnvironment {
   const inherited = { ...clientBuildEnvironment(environment) }
-  delete inherited.AH_CLIENT_COMMIT_HASH
-  delete inherited.AH_CLIENT_GIT_DIRTY
-  delete inherited.AH_CLIENT_VERSION
+  delete inherited.SQUID_CLIENT_COMMIT_HASH
+  delete inherited.SQUID_CLIENT_GIT_DIRTY
+  delete inherited.SQUID_CLIENT_VERSION
   const dirty = repositoryGitDirty(root)
   return {
     ...inherited,
-    AH_CLIENT_COMMIT_HASH: repositoryCommitHash(root, environment),
-    ...(dirty === true ? { AH_CLIENT_GIT_DIRTY: 'true' } : {}),
-    AH_CLIENT_VERSION: repositoryVersion(root),
+    SQUID_CLIENT_COMMIT_HASH: repositoryCommitHash(root, environment),
+    ...(dirty === true ? { SQUID_CLIENT_GIT_DIRTY: 'true' } : {}),
+    SQUID_CLIENT_VERSION: repositoryVersion(root),
   }
 }
 
@@ -141,10 +141,10 @@ export function repositoryClientBuildEnvironment(
 export function officialClientBuildEnvironment(
   root: string,
   environment: NodeJS.ProcessEnv = process.env,
-): Readonly<Record<`AH_CLIENT_${string}`, string>> {
+): Readonly<Record<`SQUID_CLIENT_${string}`, string>> {
   return {
-    AH_CLIENT_COMMIT_HASH: repositoryCommitHash(root, environment),
-    AH_CLIENT_VERSION: repositoryVersion(root),
+    SQUID_CLIENT_COMMIT_HASH: repositoryCommitHash(root, environment),
+    SQUID_CLIENT_VERSION: repositoryVersion(root),
     ...OFFICIAL_CLIENT_BUILD_ENVIRONMENT,
   }
 }
@@ -170,7 +170,7 @@ export interface ClientBuildRecord {
 /**
  * Collect the public client environment in deterministic key order.
  * @param environment - environment inherited by the build process.
- * @returns defined `AH_CLIENT_*` values only.
+ * @returns defined `SQUID_CLIENT_*` values only.
  */
 function clientBuildEnvironment(environment: NodeJS.ProcessEnv): ClientBuildEnvironment {
   return Object.fromEntries(Object.entries(environment)
@@ -199,8 +199,8 @@ export function resolveClientBuildEnvironment(
       throw new Error(`${CLIENT_VERSION_VARIABLE} is required for the official client build profile`)
     }
     return {
-      AH_CLIENT_COMMIT_HASH: commitHash,
-      AH_CLIENT_VERSION: version,
+      SQUID_CLIENT_COMMIT_HASH: commitHash,
+      SQUID_CLIENT_VERSION: version,
       ...OFFICIAL_CLIENT_BUILD_ENVIRONMENT,
     }
   }
@@ -237,7 +237,7 @@ export function clientBuildProcessEnvironment(
  */
 export function assertClientBuildEnvironment(
   environment: Readonly<Record<string, string | undefined>>,
-  expected: Readonly<Record<`AH_CLIENT_${string}`, string>>,
+  expected: Readonly<Record<`SQUID_CLIENT_${string}`, string>>,
 ): void {
   const actual = Object.fromEntries(Object.entries(environment)
     .filter(([name, value]) => name.startsWith(CLIENT_BUILD_ENV_PREFIX) && value !== undefined)
@@ -301,7 +301,7 @@ export function writeClientBuildRecord(
  */
 export function readClientBuildRecord(
   root: string,
-  expected?: Readonly<Record<`AH_CLIENT_${string}`, string>>,
+  expected?: Readonly<Record<`SQUID_CLIENT_${string}`, string>>,
 ): ClientBuildRecord {
   const path = resolve(root, CLIENT_BUILD_RECORD_PATH)
   if (!existsSync(path)) {

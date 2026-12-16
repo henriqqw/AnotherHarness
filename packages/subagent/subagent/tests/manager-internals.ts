@@ -1,7 +1,7 @@
 /** Package-private manager state used to place deterministic lifecycle races. */
 
-import type { Context } from '@anotherharness/cordis'
-import type { SessionId } from '@anotherharness/ah-session'
+import type { Context } from '@squidharness/cordis'
+import type { SessionId } from '@squidharness/squid-session'
 import type SubagentManager from '../src/manager.ts'
 
 /** Return the service's bound subagent manager. */

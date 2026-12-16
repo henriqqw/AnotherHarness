@@ -8,12 +8,12 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { Context } from '@anotherharness/cordis'
-import type { PatchOptions } from '@anotherharness/cordis-plugin-include'
-import { boot, loadOverlayPatches } from '@anotherharness/ah-app-boot'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import * as McpClient from '@anotherharness/ah-mcp-client/src/index.ts'
+import type { Context } from '@squidharness/cordis'
+import type { PatchOptions } from '@squidharness/cordis-plugin-include'
+import { boot, loadOverlayPatches } from '@squidharness/squid-app-boot'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import * as McpClient from '@squidharness/squid-mcp-client/src/index.ts'
 
 interface ExampleContract {
   file: string
@@ -87,7 +87,7 @@ describe('third-party memory MCP example overlays', () => {
     const row = insertedRow(loadOverlayPatches('memory-mcp-config-test', file))
 
     expect(row.id).toBe(contract.id)
-    expect(row.name).toBe('@anotherharness/ah-mcp-client')
+    expect(row.name).toBe('@squidharness/squid-mcp-client')
     expect(row.config?.serverName).toBe(contract.serverName)
     expect(row.config?.transport).toBe(contract.transport)
     expect(source.split('\n', 1)[0]).toContain(contract.pin)

@@ -1,7 +1,7 @@
 /** Browser-safe request and receipt types for staged file uploads. */
 
-import type { FileAttachmentRef } from '@anotherharness/ah-attachment/types'
-import type { Branded } from '@anotherharness/ah-brand'
+import type { FileAttachmentRef } from '@squidharness/squid-attachment/types'
+import type { Branded } from '@squidharness/squid-brand'
 
 /** Canonical encoded upload accepted by the Remote fallback. */
 export interface EncodedFileUploadRequest {

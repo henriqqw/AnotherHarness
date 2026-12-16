@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { Session, SessionId } from '@anotherharness/ah-session'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent, AgentCancelCause, AgentStatus, CancelOptions } from '@anotherharness/ah-agent'
-import type { SessionActivity } from '@anotherharness/ah-workspace'
+import { Context } from '@squidharness/cordis'
+import { Session, SessionId } from '@squidharness/squid-session'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent, AgentCancelCause, AgentStatus, CancelOptions } from '@squidharness/squid-agent'
+import type { SessionActivity } from '@squidharness/squid-workspace'
 
 type CancelCall = [AgentCancelCause, CancelOptions | undefined]
 
@@ -85,7 +85,7 @@ describe('Turn archive admission', () => {
 })
 
 // The registry knows only its own family; this suite merges a second one to observe ordering.
-declare module '@anotherharness/ah-workspace/types' {
+declare module '@squidharness/squid-workspace/types' {
   interface SessionActivityKindMap {
     probe: true
   }

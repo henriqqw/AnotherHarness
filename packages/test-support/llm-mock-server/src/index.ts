@@ -3,7 +3,7 @@
  * semantic-empty LLM recovery tests. Each accepted Messages request
  * consumes one behavior; the server never retries or interprets harness policy.
  *
- * @module @anotherharness/ah-llm-mock-server
+ * @module @squidharness/squid-llm-mock-server
  */
 
 import { createServer } from 'node:http'

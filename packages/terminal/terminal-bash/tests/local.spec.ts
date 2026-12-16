@@ -1,22 +1,22 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { provideWorkingDirectoryFixture, unsupportedInbox } from '@anotherharness/ah-agent-loop-testkit'
+import { provideWorkingDirectoryFixture, unsupportedInbox } from '@squidharness/squid-agent-loop-testkit'
 import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { Session, SessionId } from '@anotherharness/ah-session'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import TerminalSessionService from '@anotherharness/ah-terminal'
-import type { TerminalSendOperation } from '@anotherharness/ah-terminal'
-import SandboxProvider from '@anotherharness/ah-sandbox'
-import type { ConfinedArgv, SandboxPolicy } from '@anotherharness/ah-sandbox'
-import SandboxPolicyService from '@anotherharness/ah-sandbox-policy'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import { resolvePwshPath } from '@anotherharness/ah-pwsh-local/src/resolve.ts'
-import * as ptyLocal from '@anotherharness/ah-terminal-bash'
+import { Context } from '@squidharness/cordis'
+import { Session, SessionId } from '@squidharness/squid-session'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import TerminalSessionService from '@squidharness/squid-terminal'
+import type { TerminalSendOperation } from '@squidharness/squid-terminal'
+import SandboxProvider from '@squidharness/squid-sandbox'
+import type { ConfinedArgv, SandboxPolicy } from '@squidharness/squid-sandbox'
+import SandboxPolicyService from '@squidharness/squid-sandbox-policy'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import { resolvePwshPath } from '@squidharness/squid-pwsh-local/src/resolve.ts'
+import * as ptyLocal from '@squidharness/squid-terminal-bash'
 
 const roots: string[] = []
 const contexts: Context[] = []
@@ -56,7 +56,7 @@ async function harness(
   timing: { idleSilenceMs?: number; handoffGraceMs?: number; timeoutMs?: number } = {},
   dialect: 'bash' | 'pwsh' = 'bash',
 ) {
-  const root = mkdtempSync(join(tmpdir(), 'ah-pty-local-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid-pty-local-'))
   roots.push(root)
   const ctx = new Context()
   provideWorkingDirectoryFixture(ctx)
@@ -138,24 +138,24 @@ function canReadLinuxProcessSyscall(pid: number): boolean {
 // Windows has no bash, and its pwsh counterpart lives in the describe below.
 describe.skipIf(process.platform === 'win32')('terminal-bash real shell', () => {
   it('persists cwd and environment across sends, scrubs secrets, and closes', async () => {
-    const previous = process.env.AH_TEST_SECRET
-    process.env.AH_TEST_SECRET = 'must-not-leak'
+    const previous = process.env.SQUID_TEST_SECRET
+    process.env.SQUID_TEST_SECRET = 'must-not-leak'
     try {
       const { ctx, root, agent } = await harness('danger-full-access')
       const created = await ctx.terminals.spawn(agent, { type: 'shell', name: 'main', cwd: root })
-      expect(created.motd).toContain('ah> ')
+      expect(created.motd).toContain('squid> ')
 
       const first = ctx.terminals.startSend(agent, created.sessionId, { text: 'export KEEP=ok; cd /', submit: true })
       expect((await first.done).waitReason).toBe('stdin_read')
-      const second = ctx.terminals.startSend(agent, created.sessionId, { text: 'printf "cwd=%s keep=%s secret=%s\\n" "$PWD" "$KEEP" "${AH_TEST_SECRET-unset}"', submit: true })
+      const second = ctx.terminals.startSend(agent, created.sessionId, { text: 'printf "cwd=%s keep=%s secret=%s\\n" "$PWD" "$KEEP" "${SQUID_TEST_SECRET-unset}"', submit: true })
       expect((await second.done).viewport).toContain('cwd=/ keep=ok secret=unset')
 
       expect(ctx.terminals.read(agent, created.sessionId, { offset: 0, count: 20 }).text).toContain('cwd=/ keep=ok secret=unset')
       expect(await ctx.terminals.kill(agent, created.sessionId)).toBe(true)
       expect(ctx.terminals.list(agent)).toEqual([])
     } finally {
-      if (previous === undefined) delete process.env.AH_TEST_SECRET
-      else process.env.AH_TEST_SECRET = previous
+      if (previous === undefined) delete process.env.SQUID_TEST_SECRET
+      else process.env.SQUID_TEST_SECRET = previous
     }
   }, 10_000)
 
@@ -175,7 +175,7 @@ describe.skipIf(process.platform === 'win32')('terminal-bash real shell', () => 
     const after = ctx.terminals.startSend(agent, created.sessionId, { text: 'printf "healed=[%s]\\n" "$PS1"', submit: true })
     const result = await after.done
     expect(result.waitReason).toBe('stdin_read')
-    expect(result.viewport).toContain('healed=[ah> ]')
+    expect(result.viewport).toContain('healed=[squid> ]')
     await ctx.terminals.kill(agent, created.sessionId)
   }, 20_000)
 
@@ -188,7 +188,7 @@ describe.skipIf(process.platform === 'win32')('terminal-bash real shell', () => 
     const readerPidFile = join(root, 'tty-reader.pid')
 
     const waiting = ctx.terminals.startSend(agent, created.sessionId, {
-      text: `bash -c 'exec </dev/tty; printf "%s" "$BASHPID" > "$1"; printf "WAITING\\n"; read -r answer; printf "ANSWER=%s\\n" "$answer"' ah "${readerPidFile}"`,
+      text: `bash -c 'exec </dev/tty; printf "%s" "$BASHPID" > "$1"; printf "WAITING\\n"; read -r answer; printf "ANSWER=%s\\n" "$answer"' squid "${readerPidFile}"`,
       submit: true,
     })
     await waitForOutput(waiting, 'WAITING')
@@ -247,7 +247,7 @@ describe.skipIf(process.platform === 'win32')('terminal-bash real shell', () => 
     let pid: number | undefined
     try {
       const background = ctx.terminals.startSend(agent, created.sessionId, {
-        text: `sh -c 'trap "" TERM; printf "%s" "$$" > "$1"; sleep 60' ah "${pidFile}" & disown`,
+        text: `sh -c 'trap "" TERM; printf "%s" "$$" > "$1"; sleep 60' squid "${pidFile}" & disown`,
         submit: true,
       })
       await background.done
@@ -323,8 +323,8 @@ const hasPwsh = spawnSync(
 
 describe.skipIf(!hasPwsh)('terminal-bash pwsh real shell', () => {
   it.each([false, true])('bootstraps a persistent pwsh, persists state, and scrubs secrets (hold command: %s)', async (holdCommand) => {
-    const previous = process.env.AH_TEST_SECRET
-    process.env.AH_TEST_SECRET = 'must-not-leak'
+    const previous = process.env.SQUID_TEST_SECRET
+    process.env.SQUID_TEST_SECRET = 'must-not-leak'
     try {
       const { ctx, root, agent } = await harness('danger-full-access', {
         idleSilenceMs: 300,
@@ -334,7 +334,7 @@ describe.skipIf(!hasPwsh)('terminal-bash pwsh real shell', () => {
       const created = await ctx.terminals.spawn(agent, { type: 'shell', name: 'main', cwd: root })
       // stdin_read can precede delivery of the printable prompt to the PTY reader.
       await expect.poll(() => ctx.terminals.read(agent, created.sessionId, { offset: 0, count: 100 }).text,
-        { timeout: 8_000 }).toContain('ah> ')
+        { timeout: 8_000 }).toContain('squid> ')
 
       const releaseFile = join(root, 'release-command')
       // Hold the command across the silence settlement without relying on host load.
@@ -347,7 +347,7 @@ describe.skipIf(!hasPwsh)('terminal-bash pwsh real shell', () => {
       })
       expect(['stdin_read', 'inferred_idle']).toContain((await first.done).waitReason)
       const expected = 'keep=ok cwd=/ secret=END'
-      const command = "Write-Output ('keep={0} cwd={1} secret={2}END' -f $env:KEEP, (Get-Location).Path, $env:AH_TEST_SECRET)"
+      const command = "Write-Output ('keep={0} cwd={1} secret={2}END' -f $env:KEEP, (Get-Location).Path, $env:SQUID_TEST_SECRET)"
       expect(command).not.toContain(expected)
       const second = ctx.terminals.startSend(agent, created.sessionId, { text: command, submit: true })
       const result = await second.done
@@ -366,8 +366,8 @@ describe.skipIf(!hasPwsh)('terminal-bash pwsh real shell', () => {
       expect(await ctx.terminals.kill(agent, created.sessionId)).toBe(true)
       expect(ctx.terminals.list(agent)).toEqual([])
     } finally {
-      if (previous === undefined) delete process.env.AH_TEST_SECRET
-      else process.env.AH_TEST_SECRET = previous
+      if (previous === undefined) delete process.env.SQUID_TEST_SECRET
+      else process.env.SQUID_TEST_SECRET = previous
     }
   }, 30_000)
 

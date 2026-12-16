@@ -3,14 +3,14 @@ import { realpath } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { Message } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness, provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
-import CommandRuntime from '@anotherharness/ah-commands'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
+import { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import type { Message } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness, provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
+import CommandRuntime from '@squidharness/squid-commands'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
 import { ModsEngine } from '../src/engine.ts'
 import type { OpContext } from '../src/engine.ts'
 import { createHostOps, FS_MAX_BYTES, STORE_MAX_BYTES, toolCallResultOf } from '../src/host-ops.ts'
@@ -102,17 +102,17 @@ describe('services a deployment did not compose', () => {
   it('names the missing service in each call', async () => {
     const { call, ctx } = setup()
     const agent = fakeAgent(ctx)
-    await expect(call('ui.ask', { question: 'q' }, agent)).rejects.toThrow(/ah-user-questions/)
-    await expect(call('command.register', { name: 'x', description: 'd' }, agent)).rejects.toThrow(/ah-commands/)
-    await expect(call('command.run', { command: 'x' }, agent)).rejects.toThrow(/ah-commands/)
+    await expect(call('ui.ask', { question: 'q' }, agent)).rejects.toThrow(/squid-user-questions/)
+    await expect(call('command.register', { name: 'x', description: 'd' }, agent)).rejects.toThrow(/squid-commands/)
+    await expect(call('command.run', { command: 'x' }, agent)).rejects.toThrow(/squid-commands/)
     await expect(call('command.list', {}, agent)).resolves.toEqual([])
-    await expect(call('tool.register', { name: 'x', description: 'd' }, agent)).rejects.toThrow(/ah-tools/)
-    await expect(call('tool.call', { tool: 'x' }, agent)).rejects.toThrow(/ah-tools/)
+    await expect(call('tool.register', { name: 'x', description: 'd' }, agent)).rejects.toThrow(/squid-tools/)
+    await expect(call('tool.call', { tool: 'x' }, agent)).rejects.toThrow(/squid-tools/)
     await expect(call('tool.list', {}, agent)).resolves.toEqual([])
     await expect(call('tool.list', {})).resolves.toEqual([])
-    await expect(call('store.get', { key: 'k' })).rejects.toThrow(/ah-storage-domain/)
-    await expect(call('fs.read', { path: 'x' })).rejects.toThrow(/ah-fs/)
-    await expect(call('process.run', { argv: ['ls'] })).rejects.toThrow(/ah-subprocess/)
+    await expect(call('store.get', { key: 'k' })).rejects.toThrow(/squid-storage-domain/)
+    await expect(call('fs.read', { path: 'x' })).rejects.toThrow(/squid-fs/)
+    await expect(call('process.run', { argv: ['ls'] })).rejects.toThrow(/squid-subprocess/)
     await expect(call('session.turns', {}, agent)).rejects.toThrow(/turnBoundary projection/)
     // Without a drawn surface the ui calls that would redraw the band are plain no-ops.
     await expect(call('ui.invalidate', {}, agent)).resolves.toBeUndefined()
@@ -153,7 +153,7 @@ describe('session facts from the agent', () => {
 
 describe('files through the filesystem seam', () => {
   it('resolves against the session cwd or the filesystem cwd, enforces the size limits, and reports links', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-cc-mods-fs-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-cc-mods-fs-'))
     dirs.push(root)
     const ctx = new Context()
     await ctx.plugin(LocalFileSystem, { cwd: root })
@@ -183,7 +183,7 @@ describe('processes through the subprocess seam', () => {
     const ctx = new Context()
     await ctx.plugin(LocalSubprocessRuntime)
     const { call } = setup(ctx)
-    const cwd = mkdtempSync(join(tmpdir(), 'ah-cc-mods-proc-'))
+    const cwd = mkdtempSync(join(tmpdir(), 'squid-cc-mods-proc-'))
     dirs.push(cwd)
     const run = await call('process.run', {
       argv: ['node', '-e', 'process.stdout.write(process.cwd() + "|" + process.env.CC_MODS_ENV)'],
@@ -279,7 +279,7 @@ describe('ui.log sinks', () => {
 
 describe('the committed directory owner', () => {
   it('moves session cwd, relative files and new processes while retaining the project root', async () => {
-    const allocated = mkdtempSync(join(tmpdir(), 'ah-mods-directory-'))
+    const allocated = mkdtempSync(join(tmpdir(), 'squid-mods-directory-'))
     dirs.push(allocated)
     // Native realpath expands Windows short-name temp paths before exact cwd comparisons.
     const origin = await realpath(allocated)
@@ -327,7 +327,7 @@ describe('the committed directory owner', () => {
     await ctx.plugin(LocalSubprocessRuntime)
     const agent = fakeAgent(ctx)
     for (const [op, input] of [['session.cwd', {}], ['fs.read', { path: 'x' }], ['fs.stat', { path: 'x' }], ['process.run', { argv: [process.execPath] }]] as const) {
-      await expect(call(op, input, agent)).rejects.toThrow(/ah-working-directory/)
+      await expect(call(op, input, agent)).rejects.toThrow(/squid-working-directory/)
     }
   })
 })

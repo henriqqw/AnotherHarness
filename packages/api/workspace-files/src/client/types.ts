@@ -4,14 +4,14 @@
  */
 // Bring the base `ResourceProtocolMap` declaration into this program so the
 // augmentation below merges into it instead of declaring a second interface.
-import type {} from '@anotherharness/ah-client-resources/client'
+import type {} from '@squidharness/squid-client-resources/client'
 import type { WorkspaceFileStat } from '../types.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface ResourceProtocolMap {
     /**
      * One workspace file's metadata, addressed as
-     * `ah-resource://file/session/<sessionId>/<path>` (absolute or workspace-relative).
+     * `squid-resource://file/session/<sessionId>/<path>` (absolute or workspace-relative).
      */
     file: WorkspaceFileStat
   }
@@ -23,10 +23,10 @@ export interface WorkspaceFileParams {
   readonly line?: number
 }
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /**
-     * The address is not a `ah-resource://file/` address in a scope the
+     * The address is not a `squid-resource://file/` address in a scope the
      * provider recognizes: `session/<sessionId>/<path>` or
      * `absolute/<absolute path>`. Raised by the Client provider; the Host never
      * emits it.

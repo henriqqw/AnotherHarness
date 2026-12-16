@@ -1,12 +1,12 @@
-import { Context } from '@anotherharness/cordis'
-import WorkingDirectory from '@anotherharness/ah-working-directory'
-import type { Agent } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import * as FsPolicy from '@anotherharness/ah-fs-observation-policy'
-import * as ToolFs from '@anotherharness/ah-tool-fs'
-import * as LlmDeepSeek from '@anotherharness/ah-llm-deepseek-api-key'
+import { Context } from '@squidharness/cordis'
+import WorkingDirectory from '@squidharness/squid-working-directory'
+import type { Agent } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import * as FsPolicy from '@squidharness/squid-fs-observation-policy'
+import * as ToolFs from '@squidharness/squid-tool-fs'
+import * as LlmDeepSeek from '@squidharness/squid-llm-deepseek-api-key'
 
 /**
  * Build the real fs-tool stack for with-key e2e tests. Agents have no session

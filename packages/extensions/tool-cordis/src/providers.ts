@@ -1,8 +1,8 @@
 /** First-party Host inspect providers registered by the Cordis tool package. */
 
-import type { Context } from '@anotherharness/cordis'
-import type { HostCordisInspectProviderRegistration } from '@anotherharness/ah-cordis-host-runner'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+import type { Context } from '@squidharness/cordis'
+import type { HostCordisInspectProviderRegistration } from '@squidharness/squid-cordis-host-runner'
+import type { JsonValue } from '@squidharness/squid-util-values'
 import { EVENT_API, queryEventApi, queryServiceApi } from './api-catalog.ts'
 import { queryLiveConfig } from './config.ts'
 

@@ -9,12 +9,12 @@
  * document language rather than merely looking untidy.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import { apply as settingsApply, inject as settingsInject } from '@anotherharness/ah-client-ui-settings/client'
-import { TestRemote } from '@anotherharness/ah-client-test-runtime'
-import { apply, inject } from '@anotherharness/ah-client-locale/client'
-import type { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
+import { Context } from '@squidharness/cordis'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import { apply as settingsApply, inject as settingsInject } from '@squidharness/squid-client-ui-settings/client'
+import { TestRemote } from '@squidharness/squid-client-test-runtime'
+import { apply, inject } from '@squidharness/squid-client-locale/client'
+import type { LocaleRuntime } from '@squidharness/squid-client-locale/client'
 import { LOCALE_SETTINGS_NAMESPACE, LocaleSettingsSchema } from '../src/locale-settings.ts'
 
 /** Boot the plugin over a stub Host settings document. */

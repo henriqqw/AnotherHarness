@@ -1,12 +1,12 @@
 /** Spec terminal/0001 AC-4 to AC-9: terminal profile detection, merging, defaults, and selection. */
 import { PassThrough } from 'node:stream'
-import { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { SessionId } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import type { SessionId } from '@squidharness/squid-session'
 import {
   SubprocessExecutableNotFoundError,
   type SubprocessRuntime, type SubprocessSpawnSpec, type SubprocessTerminalEnvironment, type SubprocessTerminalHandle,
-} from '@anotherharness/ah-subprocess'
+} from '@squidharness/squid-subprocess'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { TerminalController, type ConfigInput } from '../src/index.ts'
 import {
@@ -100,7 +100,7 @@ const WSL_HOST: World = {
     'powershell.exe': '/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe',
     'cmd.exe': '/mnt/c/Windows/System32/cmd.exe',
   },
-  outputs: { sh: { text: '# /etc/shells\n/bin/sh\n/bin/bash\n/usr/bin/bash\n/usr/bin/zsh\n/usr/bin/tmux\n@@ah-terminal-probe@@\ninterop=1\n' } },
+  outputs: { sh: { text: '# /etc/shells\n/bin/sh\n/bin/bash\n/usr/bin/bash\n/usr/bin/zsh\n/usr/bin/tmux\n@@squid-terminal-probe@@\ninterop=1\n' } },
 }
 
 describe('profile helpers', () => {
@@ -122,7 +122,7 @@ describe('profile helpers', () => {
   })
 
   it('parses the POSIX probe and its interop flag', () => {
-    expect(parsePosixProbe('/bin/bash\n# comment\n@@ah-terminal-probe@@\ninterop=1\n')).toEqual({ shells: ['/bin/bash'], wslInterop: true })
+    expect(parsePosixProbe('/bin/bash\n# comment\n@@squid-terminal-probe@@\ninterop=1\n')).toEqual({ shells: ['/bin/bash'], wslInterop: true })
     expect(parsePosixProbe('/bin/zsh\n')).toEqual({ shells: ['/bin/zsh'], wslInterop: false })
     expect(POSIX_PROBE_SCRIPT).toContain('WSLInterop')
   })
@@ -189,7 +189,7 @@ describe('detection edge cases', () => {
     const posix = fakeSubprocess({
       platform: 'posix',
       executables: { '/usr/bin/pwsh': '/usr/bin/pwsh', 'cmd.exe': '/mnt/c/cmd.exe' },
-      outputs: { sh: { text: '/usr/bin/fish\n/usr/bin/pwsh\n@@ah-terminal-probe@@\ninterop=1\n' } },
+      outputs: { sh: { text: '/usr/bin/fish\n/usr/bin/pwsh\n@@squid-terminal-probe@@\ninterop=1\n' } },
     })
     expect((await detectProfiles(posix.runtime, '/work', signal())).map(profile => [profile.id, profile.name])).toEqual([
       ['pwsh', 'PowerShell'], ['cmd', 'Command Prompt'],
@@ -250,11 +250,11 @@ describe('TerminalController profiles', () => {
 
   it('AC-6: opens a profile with its arguments and environment', async () => {
     const { controller, agent, subprocess } = controllerFor(WSL_HOST, {
-      profiles: [{ id: 'login', name: 'Login bash', path: '/bin/bash', args: ['-l'], env: { PROJECT: 'ah' } }],
+      profiles: [{ id: 'login', name: 'Login bash', path: '/bin/bash', args: ['-l'], env: { PROJECT: 'squid' } }],
     })
     await controller.create(agent, { id: 'one' as WebTerminalId, cols: 80, rows: 24, profileId: 'login' }, signal())
     expect(subprocess.spawnTerminal).toHaveBeenCalledWith(expect.objectContaining({
-      argv: ['/usr/bin/bash', '-l'], env: { PROJECT: 'ah', AH_SESSION_ID: 'session' },
+      argv: ['/usr/bin/bash', '-l'], env: { PROJECT: 'squid', SQUID_SESSION_ID: 'session' },
     }))
   })
 

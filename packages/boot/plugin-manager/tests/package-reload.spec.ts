@@ -4,13 +4,13 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { FiberState, type Context } from '@anotherharness/cordis'
-import Timer from '@anotherharness/cordis-plugin-timer'
+import { FiberState, type Context } from '@squidharness/cordis'
+import Timer from '@squidharness/cordis-plugin-timer'
 import {
   boot, createRuntimeResolution, initProfile, loadProfileDirectory, PluginPackages,
   readProfileManifest, readProfilePatches, type ProfileContext,
-} from '@anotherharness/ah-app-boot'
-import Hmr from '@anotherharness/ah-hmr'
+} from '@squidharness/squid-app-boot'
+import Hmr from '@squidharness/squid-hmr'
 import type { ChokidarOptions } from 'chokidar'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import PluginManager, { type PluginInstallRequestId } from '../src/index.ts'
@@ -34,7 +34,7 @@ function writeBundle(dir: string, version: number): void {
   mkdirSync(pluginDir, { recursive: true })
   writeFileSync(join(bundleDir, 'package.json'), JSON.stringify({
     name: 'addon', version: `${version}.0.0`, type: 'module',
-    dependencies: { 'addon-plugin': `${version}.0.0` }, ah: { bundle: { patch: './cordis.patch.yml' } },
+    dependencies: { 'addon-plugin': `${version}.0.0` }, squid: { bundle: { patch: './cordis.patch.yml' } },
   }))
   writeFileSync(join(bundleDir, 'cordis.patch.yml'), JSON.stringify([{ insert: [{ id: 'addon', name: 'addon-plugin' }] }]))
   writeFileSync(join(pluginDir, 'package.json'), JSON.stringify({
@@ -72,7 +72,7 @@ function installOtherBundle(dir: string, shared = false): void {
   mkdirSync(bundleDir, { recursive: true })
   writeFileSync(join(bundleDir, 'package.json'), JSON.stringify({
     name: 'other', version: '1.0.0', dependencies: shared ? { 'addon-plugin': '1.0.0' } : {},
-    ah: { bundle: { patch: './cordis.patch.yml' } },
+    squid: { bundle: { patch: './cordis.patch.yml' } },
   }))
   writeFileSync(join(bundleDir, 'cordis.patch.yml'), '[]\n')
   const manifest = readProfileManifest('test', dir)
@@ -95,7 +95,7 @@ async function fixture(options: { live?: boolean; installed?: boolean; enabled?:
   const core = join(dir, 'node_modules', 'core')
   mkdirSync(core, { recursive: true })
   writeFileSync(join(core, 'package.json'), JSON.stringify({
-    name: 'core', version: '1.0.0', ah: { bundle: { patch: './cordis.patch.yml' } },
+    name: 'core', version: '1.0.0', squid: { bundle: { patch: './cordis.patch.yml' } },
   }))
   writeFileSync(join(core, 'cordis.patch.yml'), JSON.stringify([{ insert: [
     { id: 'manager', name: 'cordis:manager' },
@@ -116,7 +116,7 @@ export function apply(ctx) {
     renameSync(join(dir, 'node_modules', 'addon', 'node_modules', 'addon-plugin'), join(dir, 'node_modules', 'addon-plugin'))
     installOtherBundle(dir, true)
     const shared = readProfileManifest('test', dir)
-    shared.ah = { profile: { bundles: ['core', 'addon', 'other'] } }
+    shared.squid = { profile: { bundles: ['core', 'addon', 'other'] } }
     writeFileSync(join(dir, 'package.json'), JSON.stringify(shared))
   }
   const loaded = loadProfileDirectory('test', dir, installAnchor)
@@ -281,7 +281,7 @@ it('keeps the running bundle resolution through later package operations without
   expectRunningBundle()
   expect(await manager.removeBundle('other')).toMatchObject({ application: 'restart-required', changed: true })
   expectRunningBundle()
-  expect(readProfileManifest('test', dir).ah?.profile?.bundles).toEqual(['core'])
+  expect(readProfileManifest('test', dir).squid?.profile?.bundles).toEqual(['core'])
   expect(readProfileManifest('test', dir).dependencies).toEqual({ addon: '1.0.0' })
   expect(existsSync(join(dir, 'node_modules', 'other'))).toBe(false)
   expect(trace).toEqual(['start:sibling', 'start:addon:1', 'pnpm:add', 'pnpm:remove'])
@@ -301,7 +301,7 @@ it.each(['disable', 'remove'] as const)('retains a shared dependency after %s of
     packageDir: sharedDir, version: '1.0.0', scope: 'profile', declarer: join(dir, 'node_modules', 'other', 'package.json'),
   })
   expect(entry()).toBeUndefined()
-  expect(readProfileManifest('test', dir).ah?.profile?.bundles).toEqual(['core', 'other'])
+  expect(readProfileManifest('test', dir).squid?.profile?.bundles).toEqual(['core', 'other'])
   expect(ctx.pluginPackages.packageOf('addon-plugin', parentURL)?.dir).toBe(sharedDir)
   expect(createRequire(join(dir, 'node_modules', 'other', 'package.json')).resolve('addon-plugin')).toBe(join(sharedDir, 'plugin.mjs'))
 })
@@ -404,7 +404,7 @@ it.each(['install', 'remove'] as const)('keeps successful %s disk changes when r
   expect(published).toHaveBeenCalledOnce()
   const manifest = readProfileManifest('test', dir)
   expect(manifest.dependencies).toEqual(operation === 'install' ? { addon: '1.0.0' } : {})
-  expect(manifest.ah?.profile?.bundles).toEqual(operation === 'install' ? ['core', 'addon'] : ['core'])
+  expect(manifest.squid?.profile?.bundles).toEqual(operation === 'install' ? ['core', 'addon'] : ['core'])
   expect(existsSync(join(dir, 'node_modules', 'addon'))).toBe(operation === 'install')
   expect(ctx.pluginPackages.packageOf('addon-plugin', parentURL)).toBe(previous)
   expect(entry()).toBeUndefined()

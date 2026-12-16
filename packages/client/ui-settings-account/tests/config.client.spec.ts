@@ -1,7 +1,7 @@
 /** Public questionnaire options are emitted in the page bootstrap. */
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { expect, it, onTestFinished, vi } from 'vitest'
-import type { IndexInjection } from '@anotherharness/ah-host-webserver'
+import type { IndexInjection } from '@squidharness/squid-host-webserver'
 import { apply, Config } from '../src/index.ts'
 import { CONTACT_CONFIG_GLOBAL } from '../src/contact-config.ts'
 

@@ -1,8 +1,8 @@
 - insert:
     - id: experimental-inspector
-      name: '@anotherharness/ah-experimental-inspector'
+      name: '@squidharness/squid-experimental-inspector'
       disabled: false
       config:
         captureFetch: true
     - id: session-inspector
-      name: '@anotherharness/ah-experimental-session-inspector'
+      name: '@squidharness/squid-experimental-session-inspector'

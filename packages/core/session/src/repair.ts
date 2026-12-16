@@ -2,12 +2,12 @@
  * Pending tool-result recovery shared by failed live steps, interrupted logs,
  * and fork seeds. Tail repair preserves closed steps and supplies only missing
  * tool results and lifecycle boundaries, with cause-specific retry guidance.
- * @module @anotherharness/ah-session/repair
+ * @module @squidharness/squid-session/repair
  */
 
-import { brandString } from '@anotherharness/ah-brand'
-import type { MessageId, ToolCallId, ToolResultMessage } from '@anotherharness/ah-llm'
-import { deepFreeze } from '@anotherharness/ah-util-values'
+import { brandString } from '@squidharness/squid-brand'
+import type { MessageId, ToolCallId, ToolResultMessage } from '@squidharness/squid-llm'
+import { deepFreeze } from '@squidharness/squid-util-values'
 import { SessionSeq } from './types.ts'
 import type { SessionEvent, SessionSeq as SessionSeqType } from './types.ts'
 

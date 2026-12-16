@@ -3,17 +3,17 @@
  * Post-execute policies settle before retention; canonical program values
  * remain intact. Missing recovery storage or image pricing keeps the original
  * content and reports the reason through the logger.
- * @module @anotherharness/ah-spill-policy
+ * @module @squidharness/squid-spill-policy
  */
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { createUserMessage, resolveImageAttachmentAccess } from '@anotherharness/ah-llm'
-import type { ContentBlock, ImageBlock, LlmImageRequestPrice, ToolCallId } from '@anotherharness/ah-llm'
-import { estimateContent } from '@anotherharness/ah-token-meter/estimate'
-import type { SpillRef } from '@anotherharness/ah-spill'
-import type { PostToolDecision, ToolExecution } from '@anotherharness/ah-tools'
-import type {} from '@anotherharness/ah-attachment'
-import type {} from '@anotherharness/ah-fs'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { createUserMessage, resolveImageAttachmentAccess } from '@squidharness/squid-llm'
+import type { ContentBlock, ImageBlock, LlmImageRequestPrice, ToolCallId } from '@squidharness/squid-llm'
+import { estimateContent } from '@squidharness/squid-token-meter/estimate'
+import type { SpillRef } from '@squidharness/squid-spill'
+import type { PostToolDecision, ToolExecution } from '@squidharness/squid-tools'
+import type {} from '@squidharness/squid-attachment'
+import type {} from '@squidharness/squid-fs'
 import type { SpillPolicyExec } from './types.ts'
 import { formatSpillNotice } from './notice.ts'
 import { retainContent } from './retention.ts'

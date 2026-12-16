@@ -1,7 +1,7 @@
 /** Session-authorized, version-checked Office bytes shared by concurrent preview reads. */
-import type { OfficeToPdfPriority, OfficeToPdfGeneration } from '@anotherharness/ah-office-to-pdf/types'
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
-import type { WorkspaceFileStat } from '@anotherharness/ah-api-workspace-files/types'
+import type { OfficeToPdfPriority, OfficeToPdfGeneration } from '@squidharness/squid-office-to-pdf/types'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
+import type { WorkspaceFileStat } from '@squidharness/squid-api-workspace-files/types'
 import type { DocumentFileBytes, SessionFile } from '../rpc.ts'
 
 /** PDF bytes and conversion metadata owned by Office preview. */

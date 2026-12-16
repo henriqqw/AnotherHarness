@@ -1,6 +1,6 @@
-import type { Inbox, InboxTarget } from '@anotherharness/ah-agent'
-import type { MessageId } from '@anotherharness/ah-llm'
-import type { UserMessage } from '@anotherharness/ah-session'
+import type { Inbox, InboxTarget } from '@squidharness/squid-agent'
+import type { MessageId } from '@squidharness/squid-llm'
+import type { UserMessage } from '@squidharness/squid-session'
 
 /**
  * Create a mutable in-memory Inbox stub for tests that exercise only the public

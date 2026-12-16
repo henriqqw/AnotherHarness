@@ -1,5 +1,5 @@
-import type { Context } from '@anotherharness/cordis'
-import { ReasoningEffortId, type LlmCallConfig } from '@anotherharness/ah-llm'
+import type { Context } from '@squidharness/cordis'
+import { ReasoningEffortId, type LlmCallConfig } from '@squidharness/squid-llm'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   WebhookDeliveryId,

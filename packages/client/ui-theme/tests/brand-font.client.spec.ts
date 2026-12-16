@@ -37,10 +37,10 @@ describe('offline brand font', () => {
 describe('UI text font', () => {
   it('AC-4 leads the default text stack with Plus Jakarta Sans and keeps CJK and user fonts', () => {
     const base = readFileSync(new URL('../src/styles/base.css', import.meta.url), 'utf8')
-    const stack = /--ah-font-family-text-default: ([^;]+);/.exec(base)![1]!.replace(/\s+/g, ' ')
+    const stack = /--squid-font-family-text-default: ([^;]+);/.exec(base)![1]!.replace(/\s+/g, ' ')
     expect(stack.startsWith("'Plus Jakarta Sans',")).toBe(true)
     expect(stack).toContain("'PingFang SC'")
     expect(stack).toContain("'Microsoft YaHei'")
-    expect(base).toContain('--dsw-font-family: var(--ah-font-family-text, var(--ah-font-family-text-default))')
+    expect(base).toContain('--dsw-font-family: var(--squid-font-family-text, var(--squid-font-family-text-default))')
   })
 })

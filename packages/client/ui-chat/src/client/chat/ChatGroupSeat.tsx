@@ -5,8 +5,8 @@ import {
   IconChevronUpOutlineRegular, IconCodeOutlineRegular, IconEditOutlineRegular, IconGlobeOutlineRegular,
   IconPlanOutlineRegular, IconQuestionOutlineRegular, IconSearchOutlineRegular, IconSparkleRegular,
   IconThinkOutlineRegular, TextShimmer,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { GroupKey, NodeReference } from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-primitives'
+import type { GroupKey, NodeReference } from '@squidharness/squid-client-ui-conversation/client'
 import type { ProcessActivity } from '../contract/process-groups.ts'
 import type { ChatStoreState } from '../contract/store.ts'
 import type { ChatFlowSlotProps } from '../contract/slots.ts'

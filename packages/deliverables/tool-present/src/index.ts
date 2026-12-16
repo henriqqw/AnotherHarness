@@ -1,12 +1,12 @@
 /** Scoped tool that declares filesystem deliveries in their owning Session. */
-import type {} from '@anotherharness/ah-working-directory'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { FsError } from '@anotherharness/ah-fs'
-import { defineTool, type ToolExecution } from '@anotherharness/ah-tools'
-import type {} from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-session-projection'
-import type { Session } from '@anotherharness/ah-session'
+import type {} from '@squidharness/squid-working-directory'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { FsError } from '@squidharness/squid-fs'
+import { defineTool, type ToolExecution } from '@squidharness/squid-tools'
+import type {} from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-session-projection'
+import type { Session } from '@squidharness/squid-session'
 import type { PresentedFile } from './types.ts'
 
 /** Stable Loader identity. */

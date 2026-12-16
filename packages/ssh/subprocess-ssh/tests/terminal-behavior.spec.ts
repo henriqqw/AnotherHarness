@@ -1,8 +1,8 @@
 /** Published terminal operations and cleanup failures over the remote provider seam. */
 import { duplexPair } from 'node:stream'
 import { once } from 'node:events'
-import { Context } from '@anotherharness/cordis'
-import type { SubprocessTerminalSpawnSpec } from '@anotherharness/ah-subprocess'
+import { Context } from '@squidharness/cordis'
+import type { SubprocessTerminalSpawnSpec } from '@squidharness/squid-subprocess'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { z } from 'zod'
 import { SshSubprocessRuntime } from '../src/index.ts'

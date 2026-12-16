@@ -1,20 +1,20 @@
-import { createUserMessage } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
+import { createUserMessage } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import {
   CompactionId,
   CompactionEngine,
   compactCheckpointSource,
   isCompactCheckpointSource,
-} from '@anotherharness/ah-compaction'
-import type { CompactionResult, CompactionTrigger } from '@anotherharness/ah-compaction'
-import { Session, SessionId } from '@anotherharness/ah-session'
-import type { SessionSeq } from '@anotherharness/ah-session'
-import type { CompactionAgentContext } from '@anotherharness/ah-compaction'
-import type { ManualCompactAgentContext } from '@anotherharness/ah-compaction'
+} from '@squidharness/squid-compaction'
+import type { CompactionResult, CompactionTrigger } from '@squidharness/squid-compaction'
+import { Session, SessionId } from '@squidharness/squid-session'
+import type { SessionSeq } from '@squidharness/squid-session'
+import type { CompactionAgentContext } from '@squidharness/squid-compaction'
+import type { ManualCompactAgentContext } from '@squidharness/squid-compaction'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'other': { kind: 'other' } & ContextFormed
   }

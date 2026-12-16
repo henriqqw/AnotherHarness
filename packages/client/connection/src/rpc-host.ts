@@ -1,8 +1,8 @@
 /** Host registry and HTTP adapter for generic Connection RPC channels. */
 
-import { Context, Service } from '@anotherharness/cordis'
-import type { WebRoute } from '@anotherharness/ah-host-webserver'
-import type { PeerScope } from '@anotherharness/ah-typert-protocol'
+import { Context, Service } from '@squidharness/cordis'
+import type { WebRoute } from '@squidharness/squid-host-webserver'
+import type { PeerScope } from '@squidharness/squid-typert-protocol'
 import {
   RpcId,
   type ClientRequest,
@@ -52,7 +52,7 @@ interface ConnectionServerResponse {
   readonly result: ConnectionRpcResult<unknown>
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Host Connection transport and RPC registrations. */
     connection: HostConnectionHandle

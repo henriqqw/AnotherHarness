@@ -1,5 +1,5 @@
 /** Cache limits shared by the Host configuration and browser document previews. */
-import z from '@anotherharness/schemastery'
+import z from '@squidharness/schemastery'
 
 /** Transient Office conversion reuse within one Client connection. */
 export interface Config {

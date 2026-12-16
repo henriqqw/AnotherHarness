@@ -1,24 +1,24 @@
 /** Cold Session history pagination and live-event source. */
 
-import type { Context } from '@anotherharness/cordis'
-import { Deque } from '@anotherharness/ah-deque'
-import type { AssistantStreamFrame } from '@anotherharness/ah-agent'
+import type { Context } from '@squidharness/cordis'
+import { Deque } from '@squidharness/squid-deque'
+import type { AssistantStreamFrame } from '@squidharness/squid-agent'
 import {
   isAppendSurfaceEvent,
   SessionLogOffset,
   SessionSeq,
-} from '@anotherharness/ah-session'
+} from '@squidharness/squid-session'
 import type {
   SessionEvent,
   SessionHeader,
   SessionId,
   SessionLogOffset as SessionLogOffsetType,
   SessionSeqCursor,
-} from '@anotherharness/ah-session'
-import { SessionQueryError, type SessionObservation } from '@anotherharness/ah-session-query'
-import type {} from '@anotherharness/ah-subagent'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-session'
+import { SessionQueryError, type SessionObservation } from '@squidharness/squid-session-query'
+import type {} from '@squidharness/squid-subagent'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import type { JsonValue } from '@squidharness/squid-util-values'
 import type {
   SessionAddress,
   SessionAssistantStreamFrame,

@@ -1,4 +1,4 @@
-/** Real `ah web` authentication against a temporary Harness home. */
+/** Real `squid web` authentication against a temporary Harness home. */
 
 import type { ChildProcess } from 'node:child_process'
 import { spawn } from 'node:child_process'
@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
 const REPO_ROOT = fileURLToPath(new URL('../../..', import.meta.url))
-const AH_SOURCE_BIN = join(REPO_ROOT, 'apps/cli/src/bin.ts')
+const SQUID_SOURCE_BIN = join(REPO_ROOT, 'apps/cli/src/bin.ts')
 const TSX_LOADER = pathToFileURL(createRequire(join(REPO_ROOT, 'package.json')).resolve('tsx')).href
 
 interface RunningWeb {
@@ -49,14 +49,14 @@ async function freePort(): Promise<number> {
   return port
 }
 
-function cleanEnvironment(root: string, ahHome: string): NodeJS.ProcessEnv {
+function cleanEnvironment(root: string, squidHome: string): NodeJS.ProcessEnv {
   const env = Object.fromEntries(Object.entries(process.env).filter(([name]) =>
     !/(?:KEY|SECRET|TOKEN|PASSWORD)/iu.test(name)))
   return {
     ...env,
-    AH_AGENTS_HOME: join(root, '.agents'),
-    AH_HOME: ahHome,
-    AH_TELEMETRY_DISABLED: '1',
+    SQUID_AGENTS_HOME: join(root, '.agents'),
+    SQUID_HOME: squidHome,
+    SQUID_TELEMETRY_DISABLED: '1',
     NODE_NO_WARNINGS: '1',
     SSH_CONNECTION: '',
     SSH_TTY: '',
@@ -65,16 +65,16 @@ function cleanEnvironment(root: string, ahHome: string): NodeJS.ProcessEnv {
 }
 
 /** Start the public source CLI and wait for its authenticated readiness URL. */
-async function startWeb(root: string, ahHome: string, port: number): Promise<RunningWeb> {
+async function startWeb(root: string, squidHome: string, port: number): Promise<RunningWeb> {
   const child = spawn(process.execPath, [
     '--import', TSX_LOADER,
-    AH_SOURCE_BIN,
+    SQUID_SOURCE_BIN,
     'web',
     '--no-open',
     '--port', String(port),
   ], {
     cwd: root,
-    env: cleanEnvironment(root, ahHome),
+    env: cleanEnvironment(root, squidHome),
     stdio: ['ignore', 'pipe', 'pipe'],
   })
   let output = ''
@@ -87,11 +87,11 @@ async function startWeb(root: string, ahHome: string, port: number): Promise<Run
       reject(error)
     }
     const timer = setTimeout(() => {
-      fail(new Error(`ah web did not become ready:\n${redact(output)}`))
+      fail(new Error(`squid web did not become ready:\n${redact(output)}`))
     }, 90_000)
     const append = (chunk: Buffer | string): void => {
       output = `${output}${String(chunk)}`.slice(-100_000)
-      const match = /ah web: (http:\/\/[^\s]+)/u.exec(output)
+      const match = /squid web: (http:\/\/[^\s]+)/u.exec(output)
       if (settled || match?.[1] === undefined) return
       settled = true
       clearTimeout(timer)
@@ -103,7 +103,7 @@ async function startWeb(root: string, ahHome: string, port: number): Promise<Run
       fail(error)
     })
     child.once('exit', (code) => {
-      fail(new Error(`ah web exited before readiness (${String(code)}):\n${redact(output)}`))
+      fail(new Error(`squid web exited before readiness (${String(code)}):\n${redact(output)}`))
     })
   })
   return { child, launchUrl, output: () => output }
@@ -151,15 +151,15 @@ function describeSettings(port: number, host: string, cookie?: string): Promise<
   })
 }
 
-describe('ah web authentication through the real CLI', () => {
+describe('squid web authentication through the real CLI', () => {
   it('rejects a forged loopback Host and preserves the browser cookie across restart', { timeout: 180_000 }, async () => {
-    const root = await mkdtemp(join(tmpdir(), 'ah-web-auth-real-cli-'))
-    const ahHome = join(root, '.ah')
+    const root = await mkdtemp(join(tmpdir(), 'squid-web-auth-real-cli-'))
+    const squidHome = join(root, '.squid')
     const port = await freePort()
     let first: RunningWeb | undefined
     let second: RunningWeb | undefined
     try {
-      first = await startWeb(root, ahHome, port)
+      first = await startWeb(root, squidHome, port)
       const firstUrl = new URL(first.launchUrl)
       expect(firstUrl.origin).toBe(`http://127.0.0.1:${String(port)}`)
       expect(firstUrl.pathname).toBe('/')
@@ -191,12 +191,12 @@ describe('ah web authentication through the real CLI', () => {
 
       await stopWeb(first)
       first = undefined
-      second = await startWeb(root, ahHome, port)
+      second = await startWeb(root, squidHome, port)
       const secondUrl = new URL(second.launchUrl)
       expect(secondUrl.searchParams.get('token')).not.toBe(firstUrl.searchParams.get('token'))
       expect((await describeSettings(port, secondUrl.host, cookie)).status).toBe(200)
 
-      const credentialMode = (await stat(join(ahHome, '.credentials.yaml'))).mode & 0o777
+      const credentialMode = (await stat(join(squidHome, '.credentials.yaml'))).mode & 0o777
       expect(credentialMode).toBe(0o600)
     } catch (error) {
       const evidence = [first?.output(), second?.output()].filter(value => value !== undefined).join('\n')

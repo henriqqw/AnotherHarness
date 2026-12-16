@@ -1,8 +1,8 @@
 /** Deterministic Messages image preparation for Files references and bounded inline fallback. */
 
-import type { AttachmentStore, ImageAttachmentRef, RequestImageAttachment } from '@anotherharness/ah-attachment'
-import { contentHasImage, IMAGE_OFFLOAD_REQUIRED_CODE, LlmError, offloadedImageText, projectOffloadedImages, requiredImageOffload } from '@anotherharness/ah-llm'
-import type { ContentBlock, ImageAttachmentAccessResolver, RequestMessage } from '@anotherharness/ah-llm'
+import type { AttachmentStore, ImageAttachmentRef, RequestImageAttachment } from '@squidharness/squid-attachment'
+import { contentHasImage, IMAGE_OFFLOAD_REQUIRED_CODE, LlmError, offloadedImageText, projectOffloadedImages, requiredImageOffload } from '@squidharness/squid-llm'
+import type { ContentBlock, ImageAttachmentAccessResolver, RequestMessage } from '@squidharness/squid-llm'
 import type { DeepSeekConnectionOptions as Connection } from './types.ts'
 import { resolveRequestImageTarget } from './request-pricing.ts'
 import type { DeepSeekFileId } from './file-id.ts'

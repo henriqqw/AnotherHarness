@@ -3,7 +3,7 @@ description: "面向维护者的显式、不花 token 的提供方健康检查�
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-llm-health
+# @squidharness/squid-llm-health
 
 [English](README.md) | 中文
 
@@ -30,7 +30,7 @@ kind: "package-reference"
 ### 组合
 
 ```yaml
-- name: '@anotherharness/ah-llm-health'
+- name: '@squidharness/squid-llm-health'
   config:
     concurrency: 4
     timeoutMs: 10000

@@ -9,9 +9,9 @@
 
 import { tmpdir } from 'node:os'
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import type { SandboxPolicy } from '@anotherharness/ah-sandbox'
-import { LocalSandboxProvider } from '@anotherharness/ah-sandbox-local'
+import { Context } from '@squidharness/cordis'
+import type { SandboxPolicy } from '@squidharness/squid-sandbox'
+import { LocalSandboxProvider } from '@squidharness/squid-sandbox-local'
 
 const RO: SandboxPolicy = { mode: 'read-only', workspaceRoot: '/ws' }
 const WW: SandboxPolicy = { mode: 'workspace-write', workspaceRoot: '/ws' }

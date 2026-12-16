@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-web",
-  "description": "Abstract web access capability seam (ctx.web) for the AnotherHarness — search/fetch provider registry, registration-order-independent selection, request/result vocabulary, and the WebError taxonomy",
+  "name": "@squidharness/squid-web",
+  "description": "Abstract web access capability seam (ctx.web) for the SQUID — search/fetch provider registry, registration-order-independent selection, request/result vocabulary, and the WebError taxonomy",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -27,14 +27,14 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

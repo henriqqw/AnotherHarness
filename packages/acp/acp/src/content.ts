@@ -1,11 +1,11 @@
 /** ACP wire-content admission and projection owned by the ACP adapter. @module */
 
 import type { ContentBlock as AcpContentBlock } from '@agentclientprotocol/sdk'
-import type { Context } from '@anotherharness/cordis'
-import { isImageAdmissionError } from '@anotherharness/ah-attachment'
-import type { ImageAttachmentRef, ImageMediaType, SaveImageAttachment } from '@anotherharness/ah-attachment'
-import type { ModelSelection } from '@anotherharness/ah-agent'
-import type { ContentBlock } from '@anotherharness/ah-llm'
+import type { Context } from '@squidharness/cordis'
+import { isImageAdmissionError } from '@squidharness/squid-attachment'
+import type { ImageAttachmentRef, ImageMediaType, SaveImageAttachment } from '@squidharness/squid-attachment'
+import type { ModelSelection } from '@squidharness/squid-agent'
+import type { ContentBlock } from '@squidharness/squid-llm'
 
 /** Raster formats shared by ACP image blocks and the core attachment vocabulary. */
 const IMAGE_MEDIA_TYPES: readonly ImageMediaType[] = [

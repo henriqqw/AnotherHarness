@@ -3,7 +3,7 @@
  * resolves the platform ripgrep binary (`@vscode/ripgrep-<platform>-<arch>`
  * optional dependency) and exports its absolute path as the named export
  * `rgPath` (no bundled type declarations).
- * @module @anotherharness/ah-tool-fs-search/ripgrep-types
+ * @module @squidharness/squid-tool-fs-search/ripgrep-types
  */
 
 declare module '@vscode/ripgrep' {

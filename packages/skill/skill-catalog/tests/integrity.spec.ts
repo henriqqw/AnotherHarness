@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { catalogHarness, installFrom, scratch, skillText, sourceId, writeTree } from './harness.ts'
 
 async function installedPair() {
-  const folder = scratch('ah-skill-catalog-local-')
+  const folder = scratch('squid-skill-catalog-local-')
   writeTree(folder, {
     'tool/SKILL.md': skillText('tool', 'A tool.', 'Tool body.'), 'tool/ref/guide.md': 'Guide.\n',
     'other/SKILL.md': skillText('other'),

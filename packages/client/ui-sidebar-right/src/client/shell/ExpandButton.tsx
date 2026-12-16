@@ -13,12 +13,12 @@
  * The glyph is the left sidebar's collapse icon mirrored: the same affordance,
  * on the other edge.
  */
-import type { ShortcutCatalogEntry } from '@anotherharness/ah-client-shortcuts/client'
-import type { InjectFace, HostObservable } from '@anotherharness/ah-client-ui-slots'
+import type { ShortcutCatalogEntry } from '@squidharness/squid-client-shortcuts/client'
+import type { InjectFace, HostObservable } from '@squidharness/squid-client-ui-slots'
 import type { ReactNode } from 'react'
-import { Button, IconPanelLeftOutlineRegular, Tooltip } from '@anotherharness/ah-client-ui-primitives'
-import type { PropsLocale, PropsRuntime, PropsStore } from '@anotherharness/ah-client-ui-slots'
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
+import { Button, IconPanelLeftOutlineRegular, Tooltip } from '@squidharness/squid-client-ui-primitives'
+import type { PropsLocale, PropsRuntime, PropsStore } from '@squidharness/squid-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
 import type { createSidebarRightStore } from '../stores.ts'
 import css from './ExpandButton.module.css'
 

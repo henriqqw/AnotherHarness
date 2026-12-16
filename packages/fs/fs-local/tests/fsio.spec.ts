@@ -2,7 +2,7 @@
  * Cordis-free tests for the raw local-filesystem I/O: path resolution, probe,
  * whole-file/streamed text reads, binary/UTF-8 rejection, atomic-write temp
  * safety, literal edit matching, and line-ending handling. Line WINDOWING is
- * policy and lives in `ah-fs-observation-policy`, so it is not tested here.
+ * policy and lives in `squid-fs-observation-policy`, so it is not tested here.
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -25,11 +25,11 @@ import { mutationError,
 } from '../src/fsio.ts'
 import type { LocalTarget } from '../src/fsio.ts'
 import { copyFileDaclWin32, readFileDaclWin32 } from '../src/win32.ts'
-import { FsError, FsTargetKey } from '@anotherharness/ah-fs'
+import { FsError, FsTargetKey } from '@squidharness/squid-fs'
 
 let dir: string
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'ah-fsio-'))
+  dir = await mkdtemp(join(tmpdir(), 'squid-fsio-'))
 })
 afterEach(async () => {
   await rm(dir, { recursive: true, force: true })

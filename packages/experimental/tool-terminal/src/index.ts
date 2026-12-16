@@ -1,24 +1,24 @@
 /**
  * Six model-facing persistent terminal tools. Owner identity comes from the exact
  * tool execution Agent; generic `ctx.jobs` owns background ids and collection.
- * @module @anotherharness/ah-tool-terminal
+ * @module @squidharness/squid-tool-terminal
  */
 
-import type {} from '@anotherharness/ah-working-directory'
+import type {} from '@squidharness/squid-working-directory'
 import { resolve } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import { TerminalSessionId } from '@anotherharness/ah-terminal'
-import type { TerminalSendOperation, TerminalSendResult, TerminalSessionId as TerminalSessionIdType, TerminalSignal } from '@anotherharness/ah-terminal'
-import type {} from '@anotherharness/ah-jobs'
-import { defineTool } from '@anotherharness/ah-tools'
-import type { ToolDefinition } from '@anotherharness/ah-tools'
+import { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { Agent } from '@squidharness/squid-agent'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import { TerminalSessionId } from '@squidharness/squid-terminal'
+import type { TerminalSendOperation, TerminalSendResult, TerminalSessionId as TerminalSessionIdType, TerminalSignal } from '@squidharness/squid-terminal'
+import type {} from '@squidharness/squid-jobs'
+import { defineTool } from '@squidharness/squid-tools'
+import type { ToolDefinition } from '@squidharness/squid-tools'
 import { sendSource } from './background.ts'
 import { boundTerminalText, renderList, renderRead, renderSend, renderSpawn } from './render.ts'
 
-declare module '@anotherharness/ah-jobs' {
+declare module '@squidharness/squid-jobs' {
   interface JobKindMap {
     'pty-send': 'pty-send'
   }
@@ -255,7 +255,7 @@ export function apply(ctx: Context, config: Config = {}): void {
       if (args.run_in_background === true) {
         if (!enableRunInBackground) throw new Error('background terminal sends are disabled by tool-terminal configuration')
         const jobs = ctx.get('jobs')
-        if (jobs === undefined) throw new Error('background terminal sends require @anotherharness/ah-jobs and @anotherharness/ah-tool-jobs')
+        if (jobs === undefined) throw new Error('background terminal sends require @squidharness/squid-jobs and @squidharness/squid-tool-jobs')
         let cancelRequested = false
         let operation: TerminalSendOperation | undefined
         const jobId = jobs.start({

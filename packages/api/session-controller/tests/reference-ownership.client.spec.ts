@@ -1,17 +1,17 @@
 /** Source-labelled Client references over real history transport and scoped Contexts. */
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, onTestFinished, vi } from 'vitest'
 import type {
   SessionReference, SessionReferenceSource, SessionRetainInfo,
-} from '@anotherharness/ah-api-session-controller/client'
-import { SessionId } from '@anotherharness/ah-session/types'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import { ok, type RemoteMock } from '@anotherharness/ah-remote-mock'
-import { createClientTest, webApp, type TestClient } from '@anotherharness/ah-client-test-runtime/src/assembly/index.ts'
+} from '@squidharness/squid-api-session-controller/client'
+import { SessionId } from '@squidharness/squid-session/types'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import { ok, type RemoteMock } from '@squidharness/squid-remote-mock'
+import { createClientTest, webApp, type TestClient } from '@squidharness/squid-client-test-runtime/src/assembly/index.ts'
 import { ClientSessions } from '../src/client/sessions/service.ts'
 import { FOLLOW, followScript, type HistoryAnswer } from './remote/session.client.ts'
 
-declare module '@anotherharness/ah-api-session-controller/client' {
+declare module '@squidharness/squid-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     referenceTestView: unknown
     referenceTestWork: unknown
@@ -22,7 +22,7 @@ const viewSource: SessionReferenceSource = 'referenceTestView'
 const workSource: SessionReferenceSource = 'referenceTestWork'
 const ID = SessionId('reference-session')
 const EMPTY_HISTORY = ok({ records: [], hasMore: false })
-const it = createClientTest({ roster: webApp.closure(['@anotherharness/ah-api-gateway']) })
+const it = createClientTest({ roster: webApp.closure(['@squidharness/squid-api-gateway']) })
 
 async function bench(mock: RemoteMock, start: () => Promise<TestClient>, listed = true) {
   const client = await start()

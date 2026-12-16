@@ -3,7 +3,7 @@
  * One DNS answer set is validated before Undici receives it through a custom lookup,
  * so the connection cannot resolve the hostname again to a private address.
  *
- * @module @anotherharness/ah-web-fetch-http/network
+ * @module @squidharness/squid-web-fetch-http/network
  */
 
 import { lookup as systemLookup } from 'node:dns/promises'
@@ -12,7 +12,7 @@ import { isIP } from 'node:net'
 import type { Dispatcher, Response } from 'undici'
 
 import ipaddr from 'ipaddr.js'
-import { WebError } from '@anotherharness/ah-web'
+import { WebError } from '@squidharness/squid-web'
 
 /** One address resolved and retained for the subsequent pinned connection. */
 export interface PublicAddress {

@@ -1,6 +1,6 @@
 import { staticLinked } from '../tsdown.client.ts'
 
 export default staticLinked(
-  '@anotherharness/ah-client-ui-dockkit',
+  '@squidharness/squid-client-ui-dockkit',
   ['lib/types/index.js'],
 )

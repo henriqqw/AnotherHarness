@@ -16,8 +16,8 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { LlmDiscoveredModel } from '@anotherharness/ah-api-remotes/client'
-import { Button, IconPlusOutlineRegular, Modal } from '@anotherharness/ah-client-ui-primitives'
+import type { LlmDiscoveredModel } from '@squidharness/squid-api-remotes/client'
+import { Button, IconPlusOutlineRegular, Modal } from '@squidharness/squid-client-ui-primitives'
 import { formatCapacity, parseCapacity } from './DeepSeekModelsEditor.tsx'
 import type { ModelsOperations } from './operations.ts'
 import type { DeepSeekModelDraft } from './DeepSeekModelsEditor.tsx'

@@ -1,4 +1,4 @@
-import { Service } from '@anotherharness/cordis'
+import { Service } from '@squidharness/cordis'
 
 /** Service whose public annotations are intentionally absent. */
 export class WritableService extends Service {
@@ -9,7 +9,7 @@ export class WritableService extends Service {
   }
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     writable: WritableService
   }

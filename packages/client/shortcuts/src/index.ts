@@ -1,8 +1,8 @@
 /** Host configuration for window-local keyboard sequences. */
 // Host configuration injection stays with each plugin's validated Config and browser global.
 /* jscpd:ignore-start */
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-host-webserver'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-host-webserver'
 import type { Config } from './config.ts'
 
 export { Config } from './config.ts'
@@ -14,7 +14,7 @@ export { Config } from './config.ts'
  */
 export function apply(ctx: Context, config: Config): void {
   ctx.on('webserver/index-inject', (table) => {
-    table.push({ kind: 'global', name: '__AH_SHORTCUTS_CONFIG__', value: config })
+    table.push({ kind: 'global', name: '__SQUID_SHORTCUTS_CONFIG__', value: config })
   })
 }
 /* jscpd:ignore-end */

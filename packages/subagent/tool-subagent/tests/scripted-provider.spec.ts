@@ -1,10 +1,10 @@
 import { mountWorkingDirectoryFixture } from '../../subagent/tests/working-directory-fixture.ts'
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { type Agent } from '@anotherharness/ah-agent'
-import SubagentRuntime, { type ResolvedSubagentStartRequest } from '@anotherharness/ah-subagent'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import { SessionId } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import { type Agent } from '@squidharness/squid-agent'
+import SubagentRuntime, { type ResolvedSubagentStartRequest } from '@squidharness/squid-subagent'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import { SessionId } from '@squidharness/squid-session'
 import * as scripted from './scripted-provider.ts'
 
 /** A minimal parent; the scripted provider only reads its id. */

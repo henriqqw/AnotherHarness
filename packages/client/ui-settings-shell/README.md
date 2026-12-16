@@ -1,9 +1,9 @@
 ---
-description: "The shell executor's settings page on the ah web client's Plugins page: the command timeout and the per-stream output cap of the shell namespace."
+description: "The shell executor's settings page on the squid web client's Plugins page: the command timeout and the per-stream output cap of the shell namespace."
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-settings-shell
+# @squidharness/squid-client-ui-settings-shell
 
 English | [中文](README.zh.md)
 

@@ -1,0 +1,18 @@
+# SDK-profile patch for the deterministic diagnostic child runtime.
+
+- id: llm-deepseek
+  name: '@squidharness/squid-llm-deepseek-api-key'
+  disabled: true
+
+- id: agent-instructions
+  name: '@squidharness/squid-agent-instructions'
+  disabled: true
+
+- id: system-prompt
+  name: '@squidharness/squid-system-prompt'
+  config:
+    personaPrefix: 'Return the scripted SQUID SDK failure.'
+
+- insert:
+    - id: child-mock-llm
+      name: '../../../packages/subagent/subagent-squid-sdk/tests/fixtures/loader/child-mock-llm.ts'

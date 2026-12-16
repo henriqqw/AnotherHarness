@@ -1,9 +1,9 @@
 /** Desktop welcome presentation; account and credential operations stay in the preload. */
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Toast } from '@anotherharness/ah-client-ui-primitives/src/Toast.tsx'
-import { StateDot } from '@anotherharness/ah-client-ui-primitives/src/StateDot.tsx'
-import type { AccountView } from '@anotherharness/ah-deepseek-account/types'
+import { Toast } from '@squidharness/squid-client-ui-primitives/src/Toast.tsx'
+import { StateDot } from '@squidharness/squid-client-ui-primitives/src/StateDot.tsx'
+import type { AccountView } from '@squidharness/squid-deepseek-account/types'
 import type { WelcomeApi } from '../welcome-api.ts'
 
 type Page = 'entry' | 'key' | 'account'

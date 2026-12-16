@@ -5,11 +5,11 @@
  * module stores only the provider-native metadata needed to reconstruct a
  * pi-ai assistant message on a later request.
  *
- * @module ah-llm-pi-ai/replay
+ * @module squid-llm-pi-ai/replay
  */
 
-import { LlmError } from '@anotherharness/ah-llm'
-import type { AssistantMessage as HarnessAssistantMessage, ModelMessageSource, ReplayEnvelope } from '@anotherharness/ah-llm'
+import { LlmError } from '@squidharness/squid-llm'
+import type { AssistantMessage as HarnessAssistantMessage, ModelMessageSource, ReplayEnvelope } from '@squidharness/squid-llm'
 import type { Api, AssistantMessage, ToolCall, Usage as PiUsage } from '@earendil-works/pi-ai'
 
 /** Per-block half of the pi-ai replay envelope, one entry per content block. */
@@ -174,7 +174,7 @@ function foreignAssistant(message: HarnessAssistantMessage): AssistantMessage {
     content,
     // Deliberately never equals a catalog API: absent replay state is foreign
     // even if source names the same provider/model as this request.
-    api: 'ah-foreign',
+    api: 'squid-foreign',
     provider: source.provider,
     model: source.model,
     usage: emptyPiUsage(),

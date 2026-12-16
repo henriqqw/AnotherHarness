@@ -13,8 +13,8 @@ import type {
   SDKResultMessage,
   SpawnOptions,
 } from '@anthropic-ai/claude-agent-sdk'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
 import * as yaml from 'js-yaml'
 import {
   afterEach,
@@ -25,17 +25,17 @@ import {
   type Mock,
   vi,
 } from 'vitest'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import SubagentRuntime from '@anotherharness/ah-subagent'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+import type { Agent } from '@squidharness/squid-agent'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import SubagentRuntime from '@squidharness/squid-subagent'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 import type {
   SubprocessHandle,
   SubprocessOutcome,
   SubprocessSpawnSpec,
-} from '@anotherharness/ah-subprocess'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
+} from '@squidharness/squid-subprocess'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
 import * as claudeCode from '../src/index.ts'
 import {
   claudeSpawnSpec,
@@ -348,9 +348,9 @@ describe('task admission and package contracts', () => {
     const manifest = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')) as {
       dependencies?: Record<string, string>
       files?: string[]
-      ah?: { bundle?: { patch?: string } }
+      squid?: { bundle?: { patch?: string } }
     }
-    expect(manifest.ah?.bundle?.patch).toBe('./cordis.patch.yml')
+    expect(manifest.squid?.bundle?.patch).toBe('./cordis.patch.yml')
     expect(manifest.files).toContain('cordis.patch.yml')
     expect(manifest.dependencies).toHaveProperty(
       '@anthropic-ai/claude-agent-sdk',
@@ -361,7 +361,7 @@ describe('task admission and package contracts', () => {
       '^1.31.0',
     )
     expect(manifest.dependencies).toHaveProperty('zod', '^4.4.3')
-    expect(manifest.dependencies).not.toHaveProperty('@anotherharness/ah-subagent-codex')
+    expect(manifest.dependencies).not.toHaveProperty('@squidharness/squid-subagent-codex')
 
     const sdkRoot = dirname(fileURLToPath(
       import.meta.resolve('@anthropic-ai/claude-agent-sdk'),
@@ -392,14 +392,14 @@ describe('task admission and package contracts', () => {
       )
     }
 
-    const parsed = yaml.load(readFileSync(resolve(root, manifest.ah!.bundle!.patch!), 'utf8'))
+    const parsed = yaml.load(readFileSync(resolve(root, manifest.squid!.bundle!.patch!), 'utf8'))
     expect(parsed).toEqual([{ insert: [
-      { id: 'subagent-claude-code', name: '@anotherharness/ah-subagent-claude-code' },
-      { id: 'tool-subagent-claude-code', name: '@anotherharness/ah-tool-subagent', config: {
+      { id: 'subagent-claude-code', name: '@squidharness/squid-subagent-claude-code' },
+      { id: 'tool-subagent-claude-code', name: '@squidharness/squid-tool-subagent', config: {
         provider: 'claude-code', toolName: 'subagent_claude_code', maxDepth: 'provider-managed',
       } },
     ] }])
-    expect(manifest.dependencies).toHaveProperty('@anotherharness/ah-tool-subagent', 'workspace:*')
+    expect(manifest.dependencies).toHaveProperty('@squidharness/squid-tool-subagent', 'workspace:*')
   })
 
   it('preserves text sequences and rejects empty, blank, and non-text tasks', () => {
@@ -481,7 +481,7 @@ describe('task admission and package contracts', () => {
     const spawnSpecs: SubprocessSpawnSpec[] = []
     vi.spyOn(ctx.subprocess, 'spawn').mockImplementation((spec) => {
       spawnSpecs.push(spec)
-      return spec.env?.AH_CLAUDE_INSTANCE === 'safe'
+      return spec.env?.SQUID_CLAUDE_INSTANCE === 'safe'
         ? safeChild.handle
         : bypassChild.handle
     })
@@ -509,14 +509,14 @@ describe('task admission and package contracts', () => {
     const safeFiber = await ctx.plugin(claudeCode, {
       providerName: 'claude-safe',
       model: 'claude-safe-model',
-      env: { AH_CLAUDE_INSTANCE: 'safe' },
+      env: { SQUID_CLAUDE_INSTANCE: 'safe' },
       permissionMode: 'dontAsk',
       disposeGraceMs: 11,
     })
     const bypassFiber = await ctx.plugin(claudeCode, {
       providerName: 'claude-bypass',
       model: 'claude-bypass-model',
-      env: { AH_CLAUDE_INSTANCE: 'bypass' },
+      env: { SQUID_CLAUDE_INSTANCE: 'bypass' },
       permissionMode: 'bypassPermissions',
       disposeGraceMs: 29,
     })
@@ -544,7 +544,7 @@ describe('task admission and package contracts', () => {
       stopReason: 'aborted',
     })
     expect(queryOptions.map(options => ({
-      instance: options.env?.AH_CLAUDE_INSTANCE,
+      instance: options.env?.SQUID_CLAUDE_INSTANCE,
       model: options.model,
       permissionMode: options.permissionMode,
     }))).toEqual([
@@ -552,7 +552,7 @@ describe('task admission and package contracts', () => {
       { instance: 'bypass', model: 'claude-bypass-model', permissionMode: 'bypassPermissions' },
     ])
     expect(spawnSpecs.map(spec => ({
-      instance: spec.env?.AH_CLAUDE_INSTANCE,
+      instance: spec.env?.SQUID_CLAUDE_INSTANCE,
       graceMs: spec.graceMs,
     }))).toEqual([
       { instance: 'safe', graceMs: 11 },
@@ -650,8 +650,8 @@ describe('task admission and package contracts', () => {
       model: 'claude-diagnostic-model',
       env: {
         ANTHROPIC_API_KEY: 'provider-fake-key',
-        CLAUDE_CONFIG_DIR: '/private/tmp/ah-claude-code-unit-config',
-        HOME: '/private/tmp/ah-claude-code-unit-home',
+        CLAUDE_CONFIG_DIR: '/private/tmp/squid-claude-code-unit-config',
+        HOME: '/private/tmp/squid-claude-code-unit-home',
       },
       permissionMode: 'auto',
       disposeGraceMs: 29,
@@ -836,7 +836,7 @@ describe('query options and result mapping', () => {
   it('builds the fixed unattended options over the scrubbed environment', async () => {
     vi.stubEnv('HOST_VISIBLE', 'visible')
     vi.stubEnv('HOST_SECRET_TOKEN', 'must-not-leak')
-    vi.stubEnv('AH_INTERNAL', 'must-not-leak')
+    vi.stubEnv('SQUID_INTERNAL', 'must-not-leak')
     const child = fakeChild()
     const spawn = vi.fn(() => child.handle)
     const captured: SubprocessHandle[] = []
@@ -878,7 +878,7 @@ describe('query options and result mapping', () => {
       ANTHROPIC_API_KEY: 'explicit-fake-key',
     })
     expect(options.env).not.toHaveProperty('HOST_SECRET_TOKEN')
-    expect(options.env).not.toHaveProperty('AH_INTERNAL')
+    expect(options.env).not.toHaveProperty('SQUID_INTERNAL')
     expect(options).not.toHaveProperty('settingSources')
 
     const callbackSignal = new AbortController().signal

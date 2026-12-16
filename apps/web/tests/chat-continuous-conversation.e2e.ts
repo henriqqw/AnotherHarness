@@ -9,9 +9,9 @@ import { join } from 'node:path'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import { ToolCallId, expandAssistantStream, type StreamChunk } from '@anotherharness/ah-llm'
-import type { ReplayEntry, ReplayOverrideDoc } from '@anotherharness/ah-llm-replay'
-import type { SessionEvent, SessionId } from '@anotherharness/ah-session'
+import { ToolCallId, expandAssistantStream, type StreamChunk } from '@squidharness/squid-llm'
+import type { ReplayEntry, ReplayOverrideDoc } from '@squidharness/squid-llm-replay'
+import type { SessionEvent, SessionId } from '@squidharness/squid-session'
 import {
   launchWebScaffold,
   watchConsole,
@@ -182,7 +182,7 @@ describe('web e2e: continuous conversation grown through the composer', () => {
   const specs = Array.from({ length: TURN_COUNT }, (_, offset) => turnSpec(offset + 1))
 
   beforeAll(async () => {
-    replayDir = await mkdtemp(join(tmpdir(), 'ah-continuous-chat-replay-'))
+    replayDir = await mkdtemp(join(tmpdir(), 'squid-continuous-chat-replay-'))
     const replayOverride = join(replayDir, 'replay.override.json')
     await writeFile(replayOverride, JSON.stringify(replayScript(specs)))
     scaffold = await launchWebScaffold({

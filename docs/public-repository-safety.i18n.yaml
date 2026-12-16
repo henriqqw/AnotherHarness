@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/public-repository-safety.md
 /public-repository-safety:
-  en: da9cf22e11543a9a
-  zh: 155445685732dbe6
+  en: 515a6c89acba5f7b
+  zh: 10f02564af81dedc
 /public-repository-safety/never-publish:
   en: 8dbd6d2b91ab4da6
   zh: 73578bfbe5c89a89

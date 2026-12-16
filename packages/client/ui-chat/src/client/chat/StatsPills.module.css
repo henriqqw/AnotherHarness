@@ -7,8 +7,8 @@
 .anchor {
   display: inline-flex;
   min-width: 0;
-  font-size: calc(var(--ah-content-font-size-secondary, 13px) - 1px);
-  line-height: calc(20px + var(--ah-content-font-delta-secondary, 0px));
+  font-size: calc(var(--squid-content-font-size-secondary, 13px) - 1px);
+  line-height: calc(20px + var(--squid-content-font-delta-secondary, 0px));
 }
 
 .pill {

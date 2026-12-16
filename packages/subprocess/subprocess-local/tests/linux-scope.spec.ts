@@ -2,7 +2,7 @@ import { EventEmitter } from 'node:events'
 import { existsSync, rmSync, unlinkSync, writeFileSync } from 'node:fs'
 import { PassThrough } from 'node:stream'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { SubprocessSpawnSpec } from '@anotherharness/ah-subprocess'
+import type { SubprocessSpawnSpec } from '@squidharness/squid-subprocess'
 import {
   launchLinuxScope,
   prepareLinuxTerminalScope,
@@ -76,7 +76,7 @@ afterEach(() => {
 })
 
 function missingUnit() {
-  return { status: 1, stdout: '', stderr: 'Unit ah.scope could not be found.' }
+  return { status: 1, stdout: '', stderr: 'Unit squid.scope could not be found.' }
 }
 
 function activeUnit(state = 'active') {
@@ -845,7 +845,7 @@ describe('Linux scope establishment and quiescence', () => {
   it('keeps signal failures scoped to final kill proof and stays idempotent after stop', async () => {
     const spawnSync = vi.fn()
       .mockReturnValueOnce({ status: 1, stdout: '', stderr: '' })
-      .mockReturnValueOnce({ status: 1, stderr: 'Unit ah.scope could not be found.' })
+      .mockReturnValueOnce({ status: 1, stderr: 'Unit squid.scope could not be found.' })
       .mockReturnValueOnce({ status: 1, stdout: '', stderr: '' })
       .mockReturnValueOnce({ status: 0, stdout: '', stderr: '' })
     const states = [activeUnit(), activeUnit('failed')]

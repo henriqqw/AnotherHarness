@@ -1,9 +1,9 @@
-/** End-to-end SDK continuation through built ah sdk-minimal with an explicitly mounted file editor. */
+/** End-to-end SDK continuation through built squid sdk-minimal with an explicitly mounted file editor. */
 
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { performance } from 'node:perf_hooks'
-import { AnotherHarness } from '@anotherharness/ah-sdk-client'
+import { SQUID } from '@squidharness/squid-sdk-client'
 import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
 import { PARENT_ID, resultText, WORKLOAD } from './workload.ts'
 
@@ -28,18 +28,18 @@ async function run(root: string): Promise<ProfileReport> {
     '- id: llm-deepseek', '  disabled: true',
     '- id: sessions', '  config:', '    root: ' + JSON.stringify(join(root, 'profile-sessions')), '    compression: zstd',
     '- insert:',
-    '    - id: fs-local', "      name: '@anotherharness/ah-fs-local'",
-    '    - id: str-replace-editor', "      name: '@anotherharness/ah-tool-str-replace-editor'",
+    '    - id: fs-local', "      name: '@squidharness/squid-fs-local'",
+    '    - id: str-replace-editor', "      name: '@squidharness/squid-tool-str-replace-editor'",
     '    - id: benchmark-model', '      name: ' + JSON.stringify(join(import.meta.dirname, 'profile-adapter.js')),
     '',
   ].join('\n'))
   const env: NodeJS.ProcessEnv = {
     PATH: process.env.PATH, HOME: home, USERPROFILE: home,
-    AH_AGENTS_HOME: join(home, 'agents'),
+    SQUID_AGENTS_HOME: join(home, 'agents'),
   }
-  const harness = new AnotherHarness({
-    ahBin: join(import.meta.dirname, '..', '..', '..', 'apps', 'cli', 'lib', 'bin.js'),
-    profile: 'sdk-minimal', ahHome: home, processCwd: cwd, cwd,
+  const harness = new SQUID({
+    squidBin: join(import.meta.dirname, '..', '..', '..', 'apps', 'cli', 'lib', 'bin.js'),
+    profile: 'sdk-minimal', squidHome: home, processCwd: cwd, cwd,
     provider: 'bench', model: 'bench', patches: [patch], env,
     initializeTimeoutMs: 15_000, requestTimeoutMs: 15_000,
   })
@@ -82,7 +82,7 @@ async function run(root: string): Promise<ProfileReport> {
   }
 }
 
-assertBuiltBenchmarkRuntime(import.meta.url, { '@anotherharness/ah-sdk-client': import.meta.resolve('@anotherharness/ah-sdk-client') })
+assertBuiltBenchmarkRuntime(import.meta.url, { '@squidharness/squid-sdk-client': import.meta.resolve('@squidharness/squid-sdk-client') })
 const [root] = process.argv.slice(2)
 if (root === undefined) throw new Error('usage: profile-continuation.worker.js <root>')
 process.stdout.write(JSON.stringify(await run(root)) + '\n')

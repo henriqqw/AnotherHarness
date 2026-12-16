@@ -3,12 +3,12 @@ import {
   RemoteStream,
   RemoteStreamCarrierError,
   type RemoteStreamOptions,
-} from '@anotherharness/ah-api-gateway/client'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import { streamHandle } from '@anotherharness/ah-remote-mock'
-import { LlmAttemptId } from '@anotherharness/ah-llm'
-import { SESSION_FORMAT_VERSION } from '@anotherharness/ah-session/types'
-import type { RemoteResult, RemoteStreamHandle } from '@anotherharness/ah-typert-protocol'
+} from '@squidharness/squid-api-gateway/client'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import { streamHandle } from '@squidharness/squid-remote-mock'
+import { LlmAttemptId } from '@squidharness/squid-llm'
+import { SESSION_FORMAT_VERSION } from '@squidharness/squid-session/types'
+import type { RemoteResult, RemoteStreamHandle } from '@squidharness/squid-typert-protocol'
 import {
   createSessionControlStream,
   SessionEventStream,

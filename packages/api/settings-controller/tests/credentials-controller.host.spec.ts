@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import type { CredentialInfo } from '@anotherharness/ah-credentials/types'
-import { remoteErrorOf, remoteMethods } from '@anotherharness/ah-typert-protocol'
+import { Context } from '@squidharness/cordis'
+import type { CredentialInfo } from '@squidharness/squid-credentials/types'
+import { remoteErrorOf, remoteMethods } from '@squidharness/squid-typert-protocol'
 import CredentialsController from '../src/credentials.ts'
 import { MemoryCredentials } from '../../../credentials/credentials/tests/memory.ts'
 
@@ -62,7 +62,7 @@ describe('the credentials Remote namespace a configuration surface calls', () =>
       const failure = await call().catch((error: unknown) => error)
       expect(remoteErrorOf(failure)).toMatchObject({
         code: 'gateway/internal',
-        message: 'credentials service is absent: this deployment does not mount a credential provider (e.g. @anotherharness/ah-credentials-local) in its composition',
+        message: 'credentials service is absent: this deployment does not mount a credential provider (e.g. @squidharness/squid-credentials-local) in its composition',
         details: {},
       })
     }

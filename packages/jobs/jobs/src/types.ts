@@ -2,10 +2,10 @@
  * Types shared by job producers, the registry, and its consumers. The
  * client-safe projection vocabulary lives in `./view.ts`; the service
  * implementation lives in `./index.ts`.
- * @module @anotherharness/ah-jobs/types
+ * @module @squidharness/squid-jobs/types
  */
 
-import type { SessionId } from '@anotherharness/ah-session'
+import type { SessionId } from '@squidharness/squid-session'
 import type { JobId } from './brand.ts'
 import type { JobChannel, JobChunk, JobKind, JobView } from './view.ts'
 

@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-host-open-in-app",
+  "name": "@squidharness/squid-host-open-in-app",
   "description": "Host half of open-in-app: resolved application catalog, icons, and the launch endpoint as three webServer routes",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -36,17 +36,17 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-launch-environment": "workspace:*",
-    "@anotherharness/ah-native-command": "workspace:*",
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/squid-launch-environment": "workspace:*",
+    "@squidharness/squid-native-command": "workspace:*",
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-host-webserver": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-host-webserver": "workspace:*"
   }
 }

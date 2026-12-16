@@ -9,14 +9,14 @@
  * covers everything the page shows.
  */
 
-import type { Context as ClientContext } from '@anotherharness/cordis'
+import type { Context as ClientContext } from '@squidharness/cordis'
 // Type-only: pulls the ctx.remote merge into this program.
-import type {} from '@anotherharness/ah-api-remotes/client'
-import type { SnapshotStore } from '@anotherharness/ah-client-store'
+import type {} from '@squidharness/squid-api-remotes/client'
+import type { SnapshotStore } from '@squidharness/squid-client-store'
 import {
   SettingsFormModel, settingsNumberField, settingsTextField,
   type SettingsFieldState, type SettingsFormActions, type SettingsFormShell, type SettingsFormScope, type SettingsFormScopeSnapshot,
-} from '@anotherharness/ah-client-ui-primitives'
+} from '@squidharness/squid-client-ui-primitives'
 
 /**
  * Namespace of the DeepSeek search provider. Spelled here rather than

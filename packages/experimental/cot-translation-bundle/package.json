@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-experimental-cot-translation-bundle",
+  "name": "@squidharness/squid-experimental-cot-translation-bundle",
   "description": "Experimental machine translation of expanded reasoning",
   "version": "0.2.1-alpha.2",
   "icon": "./icon.svg",
@@ -33,18 +33,18 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-experimental-translator": "workspace:*",
-    "@anotherharness/ah-experimental-client-ui-cot-translation": "workspace:*"
+    "@squidharness/squid-experimental-translator": "workspace:*",
+    "@squidharness/squid-experimental-client-ui-cot-translation": "workspace:*"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-include": "workspace:~",
     "js-yaml": "^4.3.2"
   },
-  "ah": {
+  "squid": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }

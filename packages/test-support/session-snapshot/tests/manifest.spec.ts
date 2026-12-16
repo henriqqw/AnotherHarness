@@ -86,7 +86,7 @@ describe('snapshot manifest', () => {
       'platform: posix',
       'permission: workspace-write',
       'environment:',
-      '  AH_SNAPSHOT_FAILURE: enabled',
+      '  SQUID_SNAPSHOT_FAILURE: enabled',
       'workspace:',
       '  setup: fixed-mtimes',
       '  final: true',
@@ -117,7 +117,7 @@ describe('snapshot manifest', () => {
       replay: { override: true },
       platform: 'posix',
       permission: 'workspace-write',
-      environment: { AH_SNAPSHOT_FAILURE: 'enabled' },
+      environment: { SQUID_SNAPSHOT_FAILURE: 'enabled' },
       workspace: { setup: 'fixed-mtimes', final: true, parent: 'outside-temp' },
       input: {
         task: 'Rejected before persistence.',

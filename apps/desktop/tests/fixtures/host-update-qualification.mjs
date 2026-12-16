@@ -13,13 +13,13 @@ const root = process.argv[2]
 assert.ok(root)
 const project = join(root, 'project')
 const require = createRequire(join(project, 'package.json'))
-const { LlmAdapter, createUserMessage } = await import(pathToFileURL(require.resolve('@anotherharness/ah-llm')).href)
+const { LlmAdapter, createUserMessage } = await import(pathToFileURL(require.resolve('@squidharness/squid-llm')).href)
 const observed = []
-const { runProfile } = await import(pathToFileURL(require.resolve('@anotherharness/ah/profile-boot')).href)
-const { loadLayeredEnv, loadProfileDirectory } = await import(pathToFileURL(require.resolve('@anotherharness/ah-app-boot')).href)
-const installAnchor = require.resolve('@anotherharness/ah/package.json')
-const running = await runProfile({ environment: loadLayeredEnv('ah'), profile: 'desktop',
-  resolvedProfile: { profile: loadProfileDirectory('ah', project, installAnchor), installAnchor },
+const { runProfile } = await import(pathToFileURL(require.resolve('@squidharness/squid/profile-boot')).href)
+const { loadLayeredEnv, loadProfileDirectory } = await import(pathToFileURL(require.resolve('@squidharness/squid-app-boot')).href)
+const installAnchor = require.resolve('@squidharness/squid/package.json')
+const running = await runProfile({ environment: loadLayeredEnv('squid'), profile: 'desktop',
+  resolvedProfile: { profile: loadProfileDirectory('squid', project, installAnchor), installAnchor },
   patchFiles: [], args: ['--no-open', '--port', '0'] })
 const host = { updateTasks: installDesktopUpdateTaskControl(running.ctx), dispose: () => running.shutdown.shutdown(0) }
 const applicationUrl = running.ctx.connection.authenticatedUrl(`http://127.0.0.1:${running.ctx.webServer.port}`)

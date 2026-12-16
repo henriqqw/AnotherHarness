@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
 import type {
   ChatConversationViewNode, ChatNodeSource,
-} from '@anotherharness/ah-client-ui-chat/client'
-import type { ConversationTimelineSnapshot } from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-chat/client'
+import type { ConversationTimelineSnapshot } from '@squidharness/squid-client-ui-conversation/client'
 import { ChatSnapshotBuilder } from '../src/client/conversation-nodes/chat-snapshot-builder.ts'
 
 const timeline: ConversationTimelineSnapshot = { turnOrder: [], turns: new Map() }

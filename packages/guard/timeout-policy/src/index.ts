@@ -3,17 +3,17 @@
  * promises to honor `exec.signal`; this wrapper arms that deadline and maps its
  * own expiry to `TOOL_TIMEOUT` without racing or abandoning the tool promise.
  *
- * FIXME: settle the intended `@anotherharness/ah-timeout-guard` rename before the
+ * FIXME: settle the intended `@squidharness/squid-timeout-guard` rename before the
  * first tagged release — suggestion only, aligning the name with its `guard/`
  * home; decide at resolution time
  * ([regrouping Agent Note](../../../../.agents/notes/archived/architecture/2026-07-29-package-regrouping.md)).
  *
- * @module @anotherharness/ah-tool-call-timeout-policy
+ * @module @squidharness/squid-tool-call-timeout-policy
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { deadline, timeoutOf } from '@anotherharness/ah-timeout'
-import type { ToolExecutionResult } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import { deadline, timeoutOf } from '@squidharness/squid-timeout'
+import type { ToolExecutionResult } from '@squidharness/squid-tools'
 
 /**
  * The code owned by this plugin, used BOTH as the internal {@link deadline}

@@ -12,7 +12,7 @@ const versions = ['0.1.6-nightly.20260914.1', '0.1.6-nightly.20260914.2'] as con
 const source = { version: '0.1.5-rc.2', commit: 'a'.repeat(40), dirtyFiles: [] }
 
 async function fixture<T>(body: (directory: string) => Promise<T>): Promise<T> {
-  const directory = await mkdtemp(join(tmpdir(), 'ah-update-bootstrap-'))
+  const directory = await mkdtemp(join(tmpdir(), 'squid-update-bootstrap-'))
   try { return await body(directory) }
   finally { await rm(directory, { recursive: true, force: true }) }
 }
@@ -35,34 +35,34 @@ export const app = {
 `)
       await writeFile(join(bootstrap, 'lib/main.js'), `
 import { app } from 'electron'
-console.log(JSON.stringify({ paths: app.paths, home: process.env.AH_HOME, journals: process.env.AH_DESKTOP_UPDATE_JOURNAL_DIR }))
+console.log(JSON.stringify({ paths: app.paths, home: process.env.SQUID_HOME, journals: process.env.SQUID_DESKTOP_UPDATE_JOURNAL_DIR }))
 `)
       const results = []
       for (const version of versions) {
-        await writeFile(join(bootstrap, 'package.json'), JSON.stringify({ type: 'module', version, ahDesktopAppId: run.appId }))
+        await writeFile(join(bootstrap, 'package.json'), JSON.stringify({ type: 'module', version, squidDesktopAppId: run.appId }))
         const { stdout, stderr } = await promisify(execFile)(process.execPath, [join(bootstrap, 'qualification-bootstrap.mjs')], {
           windowsHide: true, env: { SystemRoot: process.env.SystemRoot, PATH: process.env.PATH,
-            AH_HOME: 'must-not-be-used', AH_DESKTOP_UPDATE_JOURNAL_DIR: 'must-not-be-used' },
+            SQUID_HOME: 'must-not-be-used', SQUID_DESKTOP_UPDATE_JOURNAL_DIR: 'must-not-be-used' },
         })
         expect(stderr).toBe('')
         results.push(JSON.parse(stdout))
       }
-      const root = join(directory, 'application-data/ah-update-qualification', run.id)
+      const root = join(directory, 'application-data/squid-update-qualification', run.id)
       expect(results).toEqual([0, 1].map(() => ({ paths: { userData: join(root, 'user-data'), sessionData: join(root, 'user-data') },
-        home: join(root, 'ah-home'), journals: join(root, 'journals') })))
-      expect((await readdir(root)).sort()).toEqual(['ah-home', 'journals', 'user-data'])
+        home: join(root, 'squid-home'), journals: join(root, 'journals') })))
+      expect((await readdir(root)).sort()).toEqual(['journals', 'squid-home', 'user-data'])
       await expect(prepareInstalledUpdateBootstrap(join(run.root, 'run.json'))).rejects.toMatchObject({ code: 'EEXIST' })
     })
   })
 
   it('refuses foreign metadata before creating any data directory or changing the environment', async () => {
     await fixture(async (directory) => {
-      const env = { AH_HOME: 'existing' }
+      const env = { SQUID_HOME: 'existing' }
       const app = { getPath: () => directory, setPath: (): never => { throw new Error('unexpected path change') } }
       expect(() => configureInstalledUpdateIdentity(app, { id: 'a'.repeat(24), versions },
-        { version: versions[0], ahDesktopAppId: 'com.deepseek.ah' }, env)).toThrow('identity')
+        { version: versions[0], squidDesktopAppId: 'com.deepseek.squid' }, env)).toThrow('identity')
       expect(await readdir(directory)).toEqual([])
-      expect(env).toEqual({ AH_HOME: 'existing' })
+      expect(env).toEqual({ SQUID_HOME: 'existing' })
     })
   })
 

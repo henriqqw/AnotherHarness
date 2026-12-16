@@ -59,7 +59,7 @@ function fixtureSignature(
 
 describe('translation pairing index reads', () => {
   it('reads staged bytes independently of the working tree', () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-translation-pairing-index-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-translation-pairing-index-'))
     try {
       execFileSync('git', ['init', '--quiet', root], {
         env: { ...process.env, GIT_DEFAULT_HASH: 'sha1' },
@@ -78,7 +78,7 @@ describe('translation pairing index reads', () => {
   })
 
   it('lists exact index files without treating a directory prefix as one entry', () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-translation-pairing-index-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-translation-pairing-index-'))
     try {
       execFileSync('git', ['init', '--quiet', root], {
         env: { ...process.env, GIT_DEFAULT_HASH: 'sha1' },
@@ -165,7 +165,7 @@ describe('translation pairing switchers', () => {
   })
 
   it('excludes only the header switcher from the structural links', () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-translation-switcher-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-translation-switcher-'))
     try {
       writeFileSync(join(root, 'guide.md'), '# Guide\n')
       writeFileSync(join(root, 'guide.zh.md'), '# 指南\n')
@@ -310,7 +310,7 @@ describe('translation pairing records', () => {
       paths,
       record(en.replace(heading, english), zh.replace(heading === 'Intro.' ? '简介。' : '事件表。', chinese)),
     )
-    const root = mkdtempSync(join(tmpdir(), 'ah-translation-pairing-merge-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-translation-pairing-merge-'))
     try {
       writeFileSync(join(root, 'base'), renderTranslationPairingRecord(paths, record(en, zh)))
       writeFileSync(join(root, 'current'), edit('Intro.', 'New intro.', '新简介。'))
@@ -347,7 +347,7 @@ describe('translation scope discovery', () => {
     'docs/guide.md',
     'python/guide.md',
     'python/sdk-runtime/README.md',
-    'python/sdk-runtime/src/another_harness_runtime/README.md',
+    'python/sdk-runtime/src/squidharness_runtime/README.md',
   ])('includes %s', (file) => {
     expect(isTranslationScopeFile(file)).toBe(true)
   })
@@ -363,9 +363,9 @@ describe('translation scope discovery', () => {
     'packages/example/node_modules/dependency/README.md',
     'packages/example/lib/README.md',
     'coverage/report/README.md',
-    'python/sdk-runtime/src/another_harness_runtime/runtime/another-harness-sdk-runtime-macos-arm64/README.md',
-    'python/sdk-runtime/src/another_harness_runtime/runtime/node/README.md',
-    'python/sdk-runtime/src/another_harness_runtime/runtime/macos-arm64/office-skills/office-docx/SKILL.md',
+    'python/sdk-runtime/src/squidharness_runtime/runtime/squidharness-sdk-runtime-macos-arm64/README.md',
+    'python/sdk-runtime/src/squidharness_runtime/runtime/node/README.md',
+    'python/sdk-runtime/src/squidharness_runtime/runtime/macos-arm64/office-skills/office-docx/SKILL.md',
   ])('excludes non-source or non-README path %s', (file) => {
     expect(isTranslationScopeFile(file)).toBe(false)
   })
@@ -387,7 +387,7 @@ describe('translation structural signature', () => {
   })
 
   it('treats target-locale siblings as one semantic link target', () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-translation-structure-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-translation-structure-'))
     try {
       writeFileSync(join(root, 'reference.md'), '# Reference\n')
       writeFileSync(join(root, 'reference.zh.md'), '# 参考\n')
@@ -402,7 +402,7 @@ describe('translation structural signature', () => {
   })
 
   it('includes reference-style document links but excludes image-only definitions', () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-translation-structure-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-translation-structure-'))
     try {
       writeFileSync(join(root, 'reference.md'), '# Reference\n')
       writeFileSync(join(root, 'reference.zh.md'), '# 参考\n')
@@ -429,7 +429,7 @@ describe('translation structural signature', () => {
   })
 
   it('compares the first duplicate reference definition that CommonMark resolves', () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-translation-structure-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-translation-structure-'))
     try {
       for (const name of ['reference', 'different', 'other']) {
         writeFileSync(join(root, `${name}.md`), `# ${name}\n`)

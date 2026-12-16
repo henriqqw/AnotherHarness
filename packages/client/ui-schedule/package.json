@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-client-ui-schedule",
+  "name": "@squidharness/squid-client-ui-schedule",
   "description": "Host task management page and Session reminder catalog",
   "version": "0.2.1-alpha.2",
   "type": "module",
@@ -18,21 +18,21 @@
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json"
   },
-  "ah": {
+  "squid": {
     "client": {
       "inject": [
-        "@anotherharness/ah-api-remotes",
-        "@anotherharness/ah-api-session-controller",
-        "@anotherharness/ah-api-workspace-controller",
-        "@anotherharness/ah-client-connection",
-        "@anotherharness/ah-client-locale",
-        "@anotherharness/ah-client-ui-conversation",
-        "@anotherharness/ah-client-ui-layout",
-        "@anotherharness/ah-client-ui-sidebar",
-        "@anotherharness/ah-client-ui-sidebar-right",
-        "@anotherharness/ah-client-ui-tool",
-        "@anotherharness/ah-client-ui-workspace",
-        "@anotherharness/ah-client-ui-primitives"
+        "@squidharness/squid-api-remotes",
+        "@squidharness/squid-api-session-controller",
+        "@squidharness/squid-api-workspace-controller",
+        "@squidharness/squid-client-connection",
+        "@squidharness/squid-client-locale",
+        "@squidharness/squid-client-ui-conversation",
+        "@squidharness/squid-client-ui-layout",
+        "@squidharness/squid-client-ui-sidebar",
+        "@squidharness/squid-client-ui-sidebar-right",
+        "@squidharness/squid-client-ui-tool",
+        "@squidharness/squid-client-ui-workspace",
+        "@squidharness/squid-client-ui-primitives"
       ],
       "platform": "web"
     }
@@ -51,33 +51,33 @@
     "access": "public"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-api-remotes": "workspace:*",
-    "@anotherharness/ah-api-session-controller": "workspace:*",
-    "@anotherharness/ah-api-workspace-controller": "workspace:*",
-    "@anotherharness/ah-client-connection": "workspace:*",
-    "@anotherharness/ah-client-locale": "workspace:*",
-    "@anotherharness/ah-client-test-runtime": "workspace:*",
-    "@anotherharness/ah-client-ui-conversation": "workspace:*",
-    "@anotherharness/ah-client-ui-layout": "workspace:*",
-    "@anotherharness/ah-client-ui-primitives": "workspace:*",
-    "@anotherharness/ah-client-ui-renderer": "workspace:*",
-    "@anotherharness/ah-client-ui-session": "workspace:*",
-    "@anotherharness/ah-client-ui-sidebar": "workspace:*",
-    "@anotherharness/ah-client-ui-sidebar-right": "workspace:*",
-    "@anotherharness/ah-client-ui-slots": "workspace:*",
-    "@anotherharness/ah-client-ui-tool": "workspace:*",
-    "@anotherharness/ah-client-ui-workspace": "workspace:*",
-    "@anotherharness/ah-schedule": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-util-values": "workspace:*",
+    "@squidharness/squid-api-remotes": "workspace:*",
+    "@squidharness/squid-api-session-controller": "workspace:*",
+    "@squidharness/squid-api-workspace-controller": "workspace:*",
+    "@squidharness/squid-client-connection": "workspace:*",
+    "@squidharness/squid-client-locale": "workspace:*",
+    "@squidharness/squid-client-test-runtime": "workspace:*",
+    "@squidharness/squid-client-ui-conversation": "workspace:*",
+    "@squidharness/squid-client-ui-layout": "workspace:*",
+    "@squidharness/squid-client-ui-primitives": "workspace:*",
+    "@squidharness/squid-client-ui-renderer": "workspace:*",
+    "@squidharness/squid-client-ui-session": "workspace:*",
+    "@squidharness/squid-client-ui-sidebar": "workspace:*",
+    "@squidharness/squid-client-ui-sidebar-right": "workspace:*",
+    "@squidharness/squid-client-ui-slots": "workspace:*",
+    "@squidharness/squid-client-ui-tool": "workspace:*",
+    "@squidharness/squid-client-ui-workspace": "workspace:*",
+    "@squidharness/squid-schedule": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-util-values": "workspace:*",
     "@testing-library/react": "^16.3.3",
     "@types/react": "~18.3.1",
     "@types/react-dom": "~18.3.0",
     "clsx": "^2.1.1",
-    "@anotherharness/cordis": "workspace:~",
+    "@squidharness/cordis": "workspace:~",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },

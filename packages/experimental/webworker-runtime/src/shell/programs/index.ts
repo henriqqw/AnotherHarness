@@ -3,7 +3,7 @@
  * spawns no processes, so this table IS the machine's `/bin` — a name that is
  * not here reports `command not found`, exactly as a real shell would for a
  * binary that is not installed.
- * @module @anotherharness/ah-experimental-webworker-runtime/src/shell/programs
+ * @module @squidharness/squid-experimental-webworker-runtime/src/shell/programs
  */
 
 import type { ShellProgram } from '../types.ts'

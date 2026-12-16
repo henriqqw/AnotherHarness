@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { DraftStore, isDirty } from '../src/client/drafts.ts'
 import { decodeEditable, encodeEditable, type EditableText } from '../src/client/text-codec.ts'
 
-const A = 'ah-resource://file/session/s-1/src/a.ts'
+const A = 'squid-resource://file/session/s-1/src/a.ts'
 const text = (value: string): EditableText => ({ text: value, eol: 'LF', bom: false })
 
 describe('DraftStore', () => {

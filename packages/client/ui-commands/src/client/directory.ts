@@ -5,11 +5,11 @@
  * / epoch-guard behavior of the original global cache; the session-key axis
  * is the only extra dimension.
  */
-import type { CommandDescriptor } from '@anotherharness/ah-commands/types'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { CommandDescriptor } from '@squidharness/squid-commands/types'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { resolveCommand } from './resolution.ts'
 
-export type { CommandDescriptor } from '@anotherharness/ah-commands/types'
+export type { CommandDescriptor } from '@squidharness/squid-commands/types'
 
 /**
  * cold = never pulled; pending = pull in flight with nothing servable;

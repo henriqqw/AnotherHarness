@@ -1,19 +1,19 @@
 /** Agent activation, composition, and model-selection policy owned by API Session. */
 
 import { mkdir } from 'node:fs/promises'
-import type { Context } from '@anotherharness/cordis'
-import { installModelSelection } from '@anotherharness/ah-agent'
+import type { Context } from '@squidharness/cordis'
+import { installModelSelection } from '@squidharness/squid-agent'
 import type {
   Agent, AgentHandle, AgentOptions, AgentSetup, ModelSelection as AgentModelSelection, ModelSelectionRef,
-} from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-agent-default-model'
-import type {} from '@anotherharness/ah-agent-preset-registry'
-import { ReasoningEffortId } from '@anotherharness/ah-llm'
-import type { Session, SessionId } from '@anotherharness/ah-session'
-import type { SessionInspection } from '@anotherharness/ah-session-persistence'
-import { SessionQueryError, type SessionObservation } from '@anotherharness/ah-session-query'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import type {} from '@anotherharness/ah-typert-registry'
+} from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-agent-default-model'
+import type {} from '@squidharness/squid-agent-preset-registry'
+import { ReasoningEffortId } from '@squidharness/squid-llm'
+import type { Session, SessionId } from '@squidharness/squid-session'
+import type { SessionInspection } from '@squidharness/squid-session-persistence'
+import { SessionQueryError, type SessionObservation } from '@squidharness/squid-session-query'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import type {} from '@squidharness/squid-typert-registry'
 import type { ModelSelection } from './types.ts'
 
 /** Cold Session identity absent from persistence. */

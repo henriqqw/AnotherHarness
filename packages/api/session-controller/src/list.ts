@@ -2,14 +2,14 @@
 
 import { performance } from 'node:perf_hooks'
 import { scheduler } from 'node:timers/promises'
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-agent-preset-registry'
-import type { ImageAttachmentLimits } from '@anotherharness/ah-attachment'
-import type { Session, SessionEvent, SessionHeader, SessionId } from '@anotherharness/ah-session'
-import type { ProjectionSnapshot } from '@anotherharness/ah-session-projection'
-import type {} from '@anotherharness/ah-session-projection-cache'
-import { SessionQueryError, type SessionRecord, type SessionSearchCursor } from '@anotherharness/ah-session-query'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-agent-preset-registry'
+import type { ImageAttachmentLimits } from '@squidharness/squid-attachment'
+import type { Session, SessionEvent, SessionHeader, SessionId } from '@squidharness/squid-session'
+import type { ProjectionSnapshot } from '@squidharness/squid-session-projection'
+import type {} from '@squidharness/squid-session-projection-cache'
+import { SessionQueryError, type SessionRecord, type SessionSearchCursor } from '@squidharness/squid-session-query'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
 import { z } from 'zod'
 import {
   SESSION_SEARCH_RESULT_LIMIT,
@@ -193,7 +193,7 @@ export class ApiSessionList {
     if (provider === undefined) {
       throw new RemoteError(
         'gateway/internal',
-        'session search is unavailable: this deployment does not mount @anotherharness/ah-session-query',
+        'session search is unavailable: this deployment does not mount @squidharness/squid-session-query',
         {},
       )
     }

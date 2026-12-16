@@ -2,7 +2,7 @@
 /** The explorer-style directory dialog (spec workspace/0002, AC-9 – AC-17). */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import type { DirectoryEntry, DirectoryListing, DirectoryPlaces } from '@anotherharness/ah-api-remotes/client'
+import type { DirectoryEntry, DirectoryListing, DirectoryPlaces } from '@squidharness/squid-api-remotes/client'
 import type { DirectoryBrowserProps } from '../src/client/DirectoryBrowser.tsx'
 import { DirectoryBrowser, parentPath, visibleEntries } from '../src/client/DirectoryBrowser.tsx'
 import { FolderGlyph, folderTone, PlaceGlyph } from '../src/client/icons.tsx'

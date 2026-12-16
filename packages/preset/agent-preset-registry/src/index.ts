@@ -1,14 +1,14 @@
 /** Declarative Agent capability sets, activation and session binding. */
-import { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { Remote, RemoteError, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
-import { bindScopeParent, createScope, scopeOf, scopeParentOf, type Scope, type ScopeKey, type ScopeParentBinding } from '@anotherharness/ah-scope'
-import { entryListSchema } from '@anotherharness/cordis-plugin-include'
+import { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { Remote, RemoteError, TypertRemoteService } from '@squidharness/squid-typert-protocol'
+import { bindScopeParent, createScope, scopeOf, scopeParentOf, type Scope, type ScopeKey, type ScopeParentBinding } from '@squidharness/squid-scope'
+import { entryListSchema } from '@squidharness/cordis-plugin-include'
 import { dump } from 'js-yaml'
-import type { Agent } from '@anotherharness/ah-agent'
+import type { Agent } from '@squidharness/squid-agent'
 // Type-only: the optional `settings` service this registry keeps off the generated pages.
-import type {} from '@anotherharness/ah-settings'
-import type {} from '@anotherharness/ah-tools'
+import type {} from '@squidharness/squid-settings'
+import type {} from '@squidharness/squid-tools'
 import type { AgentPresetDocument, AgentPresetRoster } from './types.ts'
 import { entryListProblem, type PresetDefinition } from './definition.ts'
 import type { AgentPreset, Config } from './preset.ts'
@@ -22,7 +22,7 @@ export { auditRows, leakedServices, type PresetMount, type RowAudit } from './mo
 export type { AgentPresetInspection } from './composition-inventory.ts'
 export type { AgentPreset, Config } from './preset.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     agentPresets: AgentPresetRegistry
   }

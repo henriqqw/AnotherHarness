@@ -1,7 +1,7 @@
 import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { installProxyFromEnvironment } from '@anotherharness/ah-http-proxy'
+import { installProxyFromEnvironment } from '@squidharness/squid-http-proxy'
 
 let seen: string[] = []
 let proxy: Server
@@ -32,8 +32,8 @@ async function observe(run: () => Promise<unknown>): Promise<string[]> {
   return seen
 }
 import { vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import LlmRuntime from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import LlmRuntime from '@squidharness/squid-llm'
 import * as LlmPiAi from '../src/index.ts'
 import { discoverModels } from '../src/discovery.ts'
 import { OBSERVED_FETCH_APIS } from '../src/response-facts.ts'

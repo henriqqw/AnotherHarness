@@ -4,13 +4,13 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { TokenUsage } from '@anotherharness/ah-llm'
-import { AnotherHarness } from '@anotherharness/ah-sdk-client'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import type { TokenUsage } from '@squidharness/squid-llm'
+import { SQUID } from '@squidharness/squid-sdk-client'
+import type { SessionEvent } from '@squidharness/squid-session'
 import { describe, expect, it, onTestFinished } from 'vitest'
 
 const fixturePath = fileURLToPath(new URL('./fixtures/dynamic-tool-cache.mjs', import.meta.url))
-const ahBin = fileURLToPath(new URL('../../../lib/bin.js', import.meta.url))
+const squidBin = fileURLToPath(new URL('../../../lib/bin.js', import.meta.url))
 const sampleTool = 'cache_sample'
 const sampleLabelGuidance = 'Place each generated sample label on its own line.'
 // Provider cache blocks may leave a short uncached suffix of an unchanged request.
@@ -71,7 +71,7 @@ function registryChanges(previous: ObservedRequest, request: ObservedRequest): {
 
 describe.skipIf(!process.env.DEEPSEEK_API_KEY)('SDK native tool updates with real DeepSeek', () => {
   it.each([false, true])('keeps the preceding conversation cached after a tool addition (prompt update: %s)', { retry: 0 }, async (updatePrompt) => {
-    const root = await mkdtemp(join(tmpdir(), 'ah-sdk-tool-cache-'))
+    const root = await mkdtemp(join(tmpdir(), 'squid-sdk-tool-cache-'))
     onTestFinished(async () => { await rm(root, { recursive: true, force: true }) })
     const sampleLabel = `CACHE_SAMPLE_${randomUUID()}`
     const evidencePath = join(root, 'requests.jsonl')
@@ -86,10 +86,10 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('SDK native tool updates with rea
       { id: 'tools', config: { mode: 'native' } },
       { insert: [{ id: 'sdk-dynamic-tool-cache-fixture', name: fixturePath, config: { evidencePath, callsPath, sampleLabel, updatePrompt } }] },
     ]))
-    const harness = new AnotherHarness({
-      ahBin, profile: 'sdk', patches: [patch], ahHome: join(root, 'home'),
+    const harness = new SQUID({
+      squidBin, profile: 'sdk', patches: [patch], squidHome: join(root, 'home'),
       cwd: root, processCwd: root, provider: 'deepseek-official', model: 'deepseek-flash',
-      env: { ...process.env, AH_TELEMETRY_DISABLED: '1', AH_PERMISSION_MODE: 'danger-full-access' },
+      env: { ...process.env, SQUID_TELEMETRY_DISABLED: '1', SQUID_PERMISSION_MODE: 'danger-full-access' },
       initializeTimeoutMs: 30_000,
     })
     onTestFinished(async () => { await harness.close() })

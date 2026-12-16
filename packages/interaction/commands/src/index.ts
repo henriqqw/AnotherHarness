@@ -1,19 +1,19 @@
 /**
  * Plugin-owned human-command registry shared by interactive UI adapters.
- * @module @anotherharness/ah-commands
+ * @module @squidharness/squid-commands
  */
 
-import { Context } from '@anotherharness/cordis'
-import { randomUUID } from '@anotherharness/ah-util-crypto'
-import type { Agent } from '@anotherharness/ah-agent'
-import { AttachmentError, admitEncodedImages } from '@anotherharness/ah-attachment'
-import type { EncodedImageAttachment, FileAttachmentRef, ImageAttachmentRef } from '@anotherharness/ah-attachment/types'
-import type { FileBlock, ImageBlock } from '@anotherharness/ah-llm'
-import { NamedEntries, ScopedLayers } from '@anotherharness/ah-scope'
-import type { ScopeKey, ScopeLayer } from '@anotherharness/ah-scope'
-import { SessionSeq } from '@anotherharness/ah-session'
-import type { Session, SessionEvent, SessionEventMap } from '@anotherharness/ah-session'
-import { TypertRemoteService, Remote } from '@anotherharness/ah-typert-protocol'
+import { Context } from '@squidharness/cordis'
+import { randomUUID } from '@squidharness/squid-util-crypto'
+import type { Agent } from '@squidharness/squid-agent'
+import { AttachmentError, admitEncodedImages } from '@squidharness/squid-attachment'
+import type { EncodedImageAttachment, FileAttachmentRef, ImageAttachmentRef } from '@squidharness/squid-attachment/types'
+import type { FileBlock, ImageBlock } from '@squidharness/squid-llm'
+import { NamedEntries, ScopedLayers } from '@squidharness/squid-scope'
+import type { ScopeKey, ScopeLayer } from '@squidharness/squid-scope'
+import { SessionSeq } from '@squidharness/squid-session'
+import type { Session, SessionEvent, SessionEventMap } from '@squidharness/squid-session'
+import { TypertRemoteService, Remote } from '@squidharness/squid-typert-protocol'
 import { CommandId } from './brand.ts'
 import type { CommandDefinitionId } from './brand.ts'
 import type {
@@ -110,7 +110,7 @@ class CommandLayer implements ScopeLayer {
   }
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     commands: CommandRuntime
   }

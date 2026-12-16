@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { SessionFormatEventCollector } from '@anotherharness/ah-session-format'
-import type { SessionFormatEvent, SessionFormatJsonObject, SessionFormatJsonValue } from '@anotherharness/ah-session-format'
+import { SessionFormatEventCollector } from '@squidharness/squid-session-format'
+import type { SessionFormatEvent, SessionFormatJsonObject, SessionFormatJsonValue } from '@squidharness/squid-session-format'
 import { migrateV3Content, migrateV3EventContent } from '../src/content.ts'
 import { createSessionFormatV3ToV4, releasedV4SessionFormatCodec } from '../src/index.ts'
 import { assertV4MessageSources } from '../src/message-sources.ts'

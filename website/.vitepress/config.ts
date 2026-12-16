@@ -176,7 +176,7 @@ const base = process.env.DOCS_BASE ?? '/'
 
 /** Site identity shared by the VitePress configuration and the llms.txt index. */
 const siteIdentity = {
-  title: 'AnotherHarness',
+  title: 'SQUID',
   description: '用于构建 Agent Harness 的插件化 SDK',
 }
 
@@ -186,7 +186,7 @@ const siteIdentity = {
  */
 const wordmark = readFileSync(resolve(import.meta.dirname, '../public/wordmark.svg'), 'utf8')
   .trim()
-  .replace('<svg ', '<svg class="ah-wordmark" ')
+  .replace('<svg ', '<svg class="squid-wordmark" ')
 
 /**
  * Head-injected styles for the site identity and sidebar scrollbar.
@@ -199,9 +199,9 @@ const wordmark = readFileSync(resolve(import.meta.dirname, '../public/wordmark.s
  * stay behind a query only Firefox answers.
  */
 const siteStyle = `
-.ah-lockup { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
-.ah-wordmark { display: block; height: 22px; width: auto; color: var(--vp-c-text-1); }
-.ah-tag {
+.squid-lockup { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.squid-wordmark { display: block; height: 22px; width: auto; color: var(--vp-c-text-1); }
+.squid-tag {
   display: inline-flex;
   align-items: center;
   border: 1px solid var(--vp-c-brand-soft);
@@ -259,7 +259,7 @@ const scrollbarScript = `
  * @returns Markup placed beside the navigation-bar home link.
  */
 function siteTitle(previewTag: string): string {
-  return `<span class="ah-lockup">${wordmark}<span class="ah-tag">${previewTag}</span></span>`
+  return `<span class="squid-lockup">${wordmark}<span class="squid-tag">${previewTag}</span></span>`
 }
 
 export default withMermaid({
@@ -343,7 +343,7 @@ export default withMermaid({
     publicDir: resolve(import.meta.dirname, '../public'),
     plugins: [
       {
-        name: 'another-harness-doc-projector',
+        name: 'squidharness-doc-projector',
         configureServer(server) {
           watchCanonicalDocs(server)
           serveRawMarkdown(server)

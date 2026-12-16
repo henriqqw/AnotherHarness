@@ -1,7 +1,7 @@
 /** React-free contracts between the slot host and an installed renderer. */
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type { ReactNode } from 'react'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
 import type {
   SessionAreaProps, SlotEntryDef, SlotScope, SlotSpec, StoredEntry, StoredFactory, Translate,
 } from './index.ts'

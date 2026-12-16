@@ -3,9 +3,9 @@
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { AttachmentId } from '@anotherharness/ah-attachment'
+import { AttachmentId } from '@squidharness/squid-attachment'
 import type { ComponentProps } from 'react'
-import type { RenderMessageImages } from '@anotherharness/ah-client-ui-conversation/client'
+import type { RenderMessageImages } from '@squidharness/squid-client-ui-conversation/client'
 import { TrajectoryTable as LocalizedTrajectoryTable } from '../src/client/TrajectoryTable.tsx'
 import { deriveTrajectoryLayout, type TrajectoryTurnModel } from '../src/client/layout.ts'
 import { trajectoryRecordId } from '../src/client/trajectory-record.ts'

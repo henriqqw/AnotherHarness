@@ -8,7 +8,7 @@ import {
 } from './brand-artwork.ts'
 import type { IconProps } from './icons/props.ts'
 
-/** Display options for the AnotherHarness wordmark. */
+/** Display options for the SQUID wordmark. */
 export interface BrandWordmarkProps extends IconProps {
   /** Whether to include the leading jellyfish mark; defaults to true. */
   includeMark?: boolean | undefined
@@ -22,7 +22,7 @@ const WORDMARK_WIDTH = Number(WORDMARK_VIEWBOX.split(' ')[2])
 const MARK_WIDTH = (WORDMARK_HEIGHT * BRAND_MARK_WIDTH) / BRAND_MARK_HEIGHT
 
 /**
- * Render the two-tone "AnotherHarness" wordmark.
+ * Render the two-tone "SQUID" wordmark.
  *
  * "Another" uses `currentColor`; "Harness" uses `--dsw-alias-brand-accent-text`,
  * which the theme sets per light and dark mode.

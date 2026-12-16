@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-experimental-speech-to-text-sensevoice",
+  "name": "@squidharness/squid-experimental-speech-to-text-sensevoice",
   "description": "Local SenseVoice ONNX transcription with a managed sherpa-onnx process",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -35,21 +35,21 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~",
-    "@anotherharness/ah-timeout": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
+    "@squidharness/squid-timeout": "workspace:*",
     "zod": "^4.4.3",
     "sherpa-onnx-node": "1.13.8"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-experimental-speech-to-text": "workspace:*",
-    "@anotherharness/ah-subprocess": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-experimental-speech-to-text": "workspace:*",
+    "@squidharness/squid-subprocess": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-experimental-speech-to-text": "workspace:*",
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/ah-subprocess-local": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-experimental-speech-to-text": "workspace:*",
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/squid-subprocess-local": "workspace:*",
     "tsx": "^4.23.13"
   }
 }

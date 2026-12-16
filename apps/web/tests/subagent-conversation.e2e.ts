@@ -6,14 +6,14 @@ import { zstdCompressSync } from 'node:zlib'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed, vi } from 'vitest'
-import { prepareSessionSnapshotFixtureForComparison } from '@anotherharness/ah-llm-replay'
+import { prepareSessionSnapshotFixtureForComparison } from '@squidharness/squid-llm-replay'
 import {
   SESSION_FORMAT_VERSION, SessionId as sessionId, SessionLogOffset, SessionSeq,
   type SessionEvent, type SessionHeader, type SessionId,
-} from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-agent'
-import { snapshotSubagentDescriptor, SUBAGENT_DESCRIPTOR_VERSION } from '@anotherharness/ah-subagent'
-import { checkpointRecord, projectionCacheDomainSpec } from '@anotherharness/ah-session-projection-cache'
+} from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-agent'
+import { snapshotSubagentDescriptor, SUBAGENT_DESCRIPTOR_VERSION } from '@squidharness/squid-subagent'
+import { checkpointRecord, projectionCacheDomainSpec } from '@squidharness/squid-session-projection-cache'
 import {
   acknowledgeReloadConnectionLoss, captureExpandedTurnProcessAria, captureStableAria,
   compareOrRefreshGolden,
@@ -115,7 +115,7 @@ describe('web e2e: persisted subagent conversation and human continuation', () =
     const baseFixture = prepareSessionSnapshotFixtureForComparison(
       await readFile(selectedBaseFixture, 'utf8'),
     )
-    sidecarRoot = await mkdtemp(join(tmpdir(), 'ah-web-subagent-'))
+    sidecarRoot = await mkdtemp(join(tmpdir(), 'squid-web-subagent-'))
     const childFixturePath = join(sidecarRoot, 'child.jsonl')
     await writeFile(childFixturePath, childFixture(baseFixture, 'recorded-subagent', true))
     scaffold = await launchWebScaffold({

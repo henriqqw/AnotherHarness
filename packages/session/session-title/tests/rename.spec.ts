@@ -1,16 +1,16 @@
 // SessionTitleService.rename: user-source acceptance, normalization/rejection
 // boundaries, and the pin (a user-sourced latest title schedules no automatic
 // revision; explicit refresh stays the unpin).
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import SessionStore, { Session, SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+import { createUserMessage } from '@squidharness/squid-llm'
+import SessionStore, { Session, SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 import SessionTitleService, {
   SessionTitleProviderId,
   foldSessionTitle,
   type SessionTitleProviderRequest,
-} from '@anotherharness/ah-session-title'
+} from '@squidharness/squid-session-title'
 
 const CONFIG = {
   fallbackMaxWords: 5,

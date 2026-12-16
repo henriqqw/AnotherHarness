@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-plugin-manager",
-  "description": "Current-profile plugin and bundle management shared by ah CLI, Web and agent tools",
+  "name": "@squidharness/squid-plugin-manager",
+  "description": "Current-profile plugin and bundle management shared by squid CLI, Web and agent tools",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -56,53 +56,53 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-app-boot": "workspace:*",
-    "@anotherharness/ah-atomic-write": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/squid-app-boot": "workspace:*",
+    "@squidharness/squid-atomic-write": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
     "execa": "^10.0.1",
     "yaml": "^2.9.0",
     "zod": "^4.4.3",
-    "@anotherharness/ah-util-values": "workspace:*"
+    "@squidharness/squid-util-values": "workspace:*"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-host-plugin-inventory": "workspace:*",
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/ah-hmr": "workspace:*",
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-sandbox-policy": "workspace:*",
-    "@anotherharness/ah-sandbox": "workspace:*",
-    "@anotherharness/ah-user-approval": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-host-plugin-inventory": "workspace:*",
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/squid-hmr": "workspace:*",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-sandbox-policy": "workspace:*",
+    "@squidharness/squid-sandbox": "workspace:*",
+    "@squidharness/squid-user-approval": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@anotherharness/ah-hmr": {
+    "@squidharness/squid-hmr": {
       "optional": true
     },
-    "@anotherharness/ah-user-approval": {
+    "@squidharness/squid-user-approval": {
       "optional": true
     }
   },
   "devDependencies": {
     "chokidar": "^4.0.3",
-    "@anotherharness/ah-package-manifest": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-host-plugin-inventory": "workspace:*",
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-hmr": "workspace:*",
-    "@anotherharness/cordis-plugin-timer": "workspace:~",
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-sandbox-policy": "workspace:*",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-sandbox": "workspace:*",
-    "@anotherharness/ah-user-approval": "workspace:*"
+    "@squidharness/squid-package-manifest": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-host-plugin-inventory": "workspace:*",
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-hmr": "workspace:*",
+    "@squidharness/cordis-plugin-timer": "workspace:~",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-sandbox-policy": "workspace:*",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-sandbox": "workspace:*",
+    "@squidharness/squid-user-approval": "workspace:*"
   }
 }

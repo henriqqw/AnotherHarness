@@ -1,13 +1,13 @@
 /** Creates a new Git branch and checkout, then changes the calling Session's working directory. */
 
 import { randomUUID } from 'node:crypto'
-import { Context, Service } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { Agent } from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-fs'
-import type {} from '@anotherharness/ah-sandbox-policy'
-import type {} from '@anotherharness/ah-working-directory'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
+import { Context, Service } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { Agent } from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-fs'
+import type {} from '@squidharness/squid-sandbox-policy'
+import type {} from '@squidharness/squid-working-directory'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
 import { PREPARE_DIRECTORY } from './directory.ts'
 import { runCommand } from './process.ts'
 import type { ProcessConfig } from './process.ts'
@@ -40,7 +40,7 @@ interface WorktreeSpec {
   revision: string
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     worktrees: WorktreeService
   }

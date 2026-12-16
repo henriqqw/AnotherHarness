@@ -6,17 +6,17 @@
  *
  * - `read`, `readBytes`, `stat`, and `changes` name a file by its absolute path in the
  *   filesystem's execution world, because their consumer is the Client
- *   resource system, whose `ah-resource://file/session/<id>/<path>` address carries that
+ *   resource system, whose `squid-resource://file/session/<id>/<path>` address carries that
  *   same path.
  * - `list` speaks workspace paths — the same syntax its `path` argument accepts —
  *   because its consumer is a tree rooted at the workspace root.
  *
- * @module @anotherharness/ah-api-workspace-files/types
+ * @module @squidharness/squid-api-workspace-files/types
  */
 
 // Import the protocol module so the declaration at the end of this file
 // augments its error map rather than defining an unrelated ambient module.
-import type {} from '@anotherharness/ah-typert-protocol'
+import type {} from '@squidharness/squid-typert-protocol'
 
 /** One file's working-tree state, as source-control views letter it (M, A, D, U, C). */
 export type WorkspaceGitFileState = 'modified' | 'added' | 'deleted' | 'untracked' | 'conflicted'
@@ -58,8 +58,8 @@ export interface WorkspaceFileStat {
   /**
    * Absolute path of the file in the filesystem's execution world, symlinks
    * resolved: `/`-separated on POSIX, drive-rooted with the platform separator
-   * on Windows. What a `ah-resource://file/absolute/…` address carries, and
-   * what a `ah-resource://file/session/<sessionId>/…` address's
+   * on Windows. What a `squid-resource://file/absolute/…` address carries, and
+   * what a `squid-resource://file/session/<sessionId>/…` address's
    * workspace-relative path resolves to against that Session's root.
    */
   readonly absolutePath: string
@@ -185,7 +185,7 @@ export type WorkspaceFileWatchFrame =
   | { readonly kind: 'ready' }
   | { readonly kind: 'change'; readonly change: WorkspaceFileChange }
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** The filesystem provider cannot initialize a watch for this target. */
     'workspace-file/watch-unsupported': { readonly path: string }

@@ -1,19 +1,19 @@
 // @vitest-environment jsdom
 import { cleanup, render, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { SessionLiveEventEntry } from '@anotherharness/ah-api-session-controller/client'
+import type { SessionLiveEventEntry } from '@squidharness/squid-api-session-controller/client'
 import type {
   ConversationNodeDefinition, ConversationViewDefinition,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import { ConversationNodeAssembler } from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
+import { ConversationNodeAssembler } from '@squidharness/squid-client-ui-conversation/client'
 import type {
   ChatConversationViewNode, ChatSnapshot,
-} from '@anotherharness/ah-client-ui-chat/client'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { zh as commonZh } from '@anotherharness/ah-client-locale/src/locales/zh.ts'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
-import { commandDefinition } from '@anotherharness/ah-client-ui-chat/src/client/conversation-nodes/command.ts'
-import { chatViewDefinition } from '@anotherharness/ah-client-ui-chat/src/client/conversation-nodes/chat-snapshot-builder.ts'
+} from '@squidharness/squid-client-ui-chat/client'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { zh as commonZh } from '@squidharness/squid-client-locale/src/locales/zh.ts'
+import type { SessionEvent } from '@squidharness/squid-session/types'
+import { commandDefinition } from '@squidharness/squid-client-ui-chat/src/client/conversation-nodes/command.ts'
+import { chatViewDefinition } from '@squidharness/squid-client-ui-chat/src/client/conversation-nodes/chat-snapshot-builder.ts'
 import { GoalCommandInputView } from '../src/client/GoalCommandInputView.tsx'
 import {
   goalCommandInputDefinition, goalCommandText,

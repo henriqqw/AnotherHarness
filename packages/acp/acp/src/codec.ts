@@ -1,10 +1,10 @@
 /**
  * Pure translation between the harness lifecycle and the automation-only ACP wire.
- * @module @anotherharness/ah-acp/codec
+ * @module @squidharness/squid-acp/codec
  */
 
 import type { StopReason } from '@agentclientprotocol/sdk'
-import type { TurnEndReason } from '@anotherharness/ah-session'
+import type { TurnEndReason } from '@squidharness/squid-session'
 
 /**
  * Map a harness turn ending to ACP's terminal reason vocabulary.

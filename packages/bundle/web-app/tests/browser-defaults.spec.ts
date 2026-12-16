@@ -1,10 +1,10 @@
 /** Profile defaults and explicit overrides for the shipped Browser entry. */
 import { fileURLToPath } from 'node:url'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import { applyEntryPatches } from '@anotherharness/cordis-plugin-include'
-import { loadOverlayPatches } from '@anotherharness/ah-app-boot'
-import * as Browser from '@anotherharness/ah-client-ui-sidebar-browser'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import { applyEntryPatches } from '@squidharness/cordis-plugin-include'
+import { loadOverlayPatches } from '@squidharness/squid-app-boot'
+import * as Browser from '@squidharness/squid-client-ui-sidebar-browser'
 import { expect, it, onTestFinished } from 'vitest'
 
 it.each([
@@ -18,7 +18,7 @@ it.each([
   const rows = loadOverlayPatches('browser-defaults', fileURLToPath(new URL('../cordis.patch.yml', import.meta.url)))
     .flatMap(patch => patch.insert ?? []).filter(row => row.id === 'ui-sidebar-browser')
   expect(rows).toHaveLength(1)
-  expect(rows[0]!.name).toBe('@anotherharness/ah-client-ui-sidebar-browser')
+  expect(rows[0]!.name).toBe('@squidharness/squid-client-ui-sidebar-browser')
   const configured = applyEntryPatches(rows, override === undefined ? [] : [{ id: 'ui-sidebar-browser', disabled: override }],
     (message) => { throw new Error(message) })
   const ctx = new Context()

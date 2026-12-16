@@ -3,7 +3,7 @@ description: "在提供方报告的速率限制或配额重置时间继续对话
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-llm-limit-resume
+# @squidharness/squid-llm-limit-resume
 
 [English](README.md) | 中文
 
@@ -25,7 +25,7 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用本包
 
-随产品交付的 Web 组合在 schedule 之后挂载本服务；[`@anotherharness/ah-client-ui-llm-limits`](../../client/ui-llm-limits/README.zh.md) 提供模型设置中的模式控件与失败行上的按钮。
+随产品交付的 Web 组合在 schedule 之后挂载本服务；[`@squidharness/squid-client-ui-llm-limits`](../../client/ui-llm-limits/README.zh.md) 提供模型设置中的模式控件与失败行上的按钮。
 
 ### 何时选择
 
@@ -35,7 +35,7 @@ kind: "package-reference"
 
 ```yaml
 - id: llm-limit-resume
-  name: '@anotherharness/ah-llm-limit-resume'
+  name: '@squidharness/squid-llm-limit-resume'
 ```
 
 | 字段 | 默认值 | 含义 |
@@ -47,7 +47,7 @@ kind: "package-reference"
 | `maxConsecutiveResumes` | `3` | 自最近一条用户消息以来未取消的继续达到此数后 `auto` 停止；至少为 1 的整数 |
 | `maxDelayMs` | `86400000`（24 小时） | 可以获得继续的最长提供方延迟；至少为 1 的安全整数 |
 
-每个字段无需重新挂载，在下一次判断时生效。本服务关闭自动设置页面，因为客户端包渲染模式控件。生成的[配置目录](../../../docs/config-catalog.zh.md#anotherharnessah-llm-limit-resume)是每个受支持字段的穷尽式真源。
+每个字段无需重新挂载，在下一次判断时生效。本服务关闭自动设置页面，因为客户端包渲染模式控件。生成的[配置目录](../../../docs/config-catalog.zh.md#squidharnesssquid-llm-limit-resume)是每个受支持字段的穷尽式真源。
 
 ### 资格与安排
 

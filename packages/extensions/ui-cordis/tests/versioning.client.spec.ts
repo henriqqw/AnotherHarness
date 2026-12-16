@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { DynamicCordisLivePackage } from '@anotherharness/ah-cordis-client-runner/client'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+import type { DynamicCordisLivePackage } from '@squidharness/squid-cordis-client-runner/client'
+import { PartialArguments } from '@squidharness/squid-util-values'
 import type {
   CordisDynamicPackageId, CordisDynamicPluginId, CordisDynamicPluginRunId,
   DynamicCordisInventoryRow,

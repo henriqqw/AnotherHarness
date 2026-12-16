@@ -1,8 +1,8 @@
 import { describe, expect, expectTypeOf, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createDeveloperMessage, createSystemMessage, createUserMessage, ToolCallId, createMessage, createToolResultMessage, MessageId, ReasoningEffortId } from '@anotherharness/ah-llm'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import { createDeveloperMessage, createSystemMessage, createUserMessage, ToolCallId, createMessage, createToolResultMessage, MessageId, ReasoningEffortId } from '@squidharness/squid-llm'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
 import SessionStore, {
   adoptSessionEvent,
   SESSION_FORMAT_VERSION,
@@ -12,10 +12,10 @@ import SessionStore, {
   SessionLogOffset,
   SessionSeq,
   snapshotSessionEvent,
-} from '@anotherharness/ah-session'
-import type { CreateSessionOptions, SessionEventType, SessionHeader, SessionSurface } from '@anotherharness/ah-session'
+} from '@squidharness/squid-session'
+import type { CreateSessionOptions, SessionEventType, SessionHeader, SessionSurface } from '@squidharness/squid-session'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
     'watcher': { kind: 'watcher' } & ContextFormed

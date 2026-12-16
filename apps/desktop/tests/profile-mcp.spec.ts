@@ -5,27 +5,27 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
-import { composeEntries, loadProfileDirectory } from '@anotherharness/ah-app-boot'
+import { composeEntries, loadProfileDirectory } from '@squidharness/squid-app-boot'
 import { createPluginProfile } from '../src/project-manager.ts'
 
 it('retains one shared resource consumer in the Desktop Web profile', () => {
-  const home = mkdtempSync(join(tmpdir(), 'ah-desktop-profile-mcp-'))
+  const home = mkdtempSync(join(tmpdir(), 'squid-desktop-profile-mcp-'))
   try {
     const profileDir = join(home, 'profiles', 'desktop')
     createPluginProfile(profileDir)
     const installAnchor = fileURLToPath(new URL('../../cli/package.json', import.meta.url))
-    const profile = loadProfileDirectory('ah desktop', profileDir, installAnchor)
+    const profile = loadProfileDirectory('squid desktop', profileDir, installAnchor)
     const warnings: string[] = []
     const rows = composeEntries([
       ...profile.layers.map(layer => layer.patches),
       profile.patches,
     ], message => warnings.push(message))
 
-    expect(rows.filter(row => row.name === '@anotherharness/ah-mcp-resources')).toEqual([
-      { id: 'mcp-resources', name: '@anotherharness/ah-mcp-resources' },
+    expect(rows.filter(row => row.name === '@squidharness/squid-mcp-resources')).toEqual([
+      { id: 'mcp-resources', name: '@squidharness/squid-mcp-resources' },
     ])
-    expect(rows.filter(row => row.name === '@anotherharness/ah-mcp-client')).toEqual([])
-    expect(rows.find(row => row.id === 'webserver')).toMatchObject({ name: '@anotherharness/ah-host-webserver' })
+    expect(rows.filter(row => row.name === '@squidharness/squid-mcp-client')).toEqual([])
+    expect(rows.find(row => row.id === 'webserver')).toMatchObject({ name: '@squidharness/squid-host-webserver' })
     expect(rows.find(row => row.id === 'webserver')?.disabled).not.toBe(true)
     expect(warnings).toEqual([])
   } finally {

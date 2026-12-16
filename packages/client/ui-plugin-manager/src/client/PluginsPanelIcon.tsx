@@ -1,9 +1,9 @@
 /** The sidebar's Plugins entry icon; the sidebar owns the button, label, and selected state around it. */
 
 import type { ReactNode } from 'react'
-import { IconPluginPinwheelOutlineRegular } from '@anotherharness/ah-client-ui-primitives'
-import type { PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type {} from '@anotherharness/ah-client-ui-sidebar/client'
+import { IconPluginPinwheelOutlineRegular } from '@squidharness/squid-client-ui-primitives'
+import type { PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-sidebar/client'
 
 /**
  * Render the plugin glyph at the size the sidebar asks for.

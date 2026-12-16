@@ -1,9 +1,9 @@
 /** The Usage section's data: one summary fetch at a time, and the ratios the Host leaves to the client. */
 
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
-import { formatCacheHitPercent } from '@anotherharness/ah-client-ui-primitives'
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
-import type { UsageSummary, UsageSummaryRequest, UsageTotals } from '@anotherharness/ah-session-usage/client'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
+import { formatCacheHitPercent } from '@squidharness/squid-client-ui-primitives'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
+import type { UsageSummary, UsageSummaryRequest, UsageTotals } from '@squidharness/squid-session-usage/client'
 
 /** What the section renders. */
 export interface UsageSectionState {

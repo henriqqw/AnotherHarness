@@ -2,11 +2,11 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@anotherharness/cordis'
-import Group from '@anotherharness/cordis-plugin-group'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import { PluginPackages } from '@anotherharness/ah-app-boot'
-import z from '@anotherharness/schemastery'
+import { Context } from '@squidharness/cordis'
+import Group from '@squidharness/cordis-plugin-group'
+import Loader from '@squidharness/cordis-plugin-loader'
+import { PluginPackages } from '@squidharness/squid-app-boot'
+import z from '@squidharness/schemastery'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { queryLiveConfig } from '../src/config.ts'
 
@@ -29,7 +29,7 @@ interface Ids {
 
 /** A Loader tree whose base directory holds `node_modules/with-schema/package.json`, so the package lookup resolves that plugin. */
 async function loaded(): Promise<{ ctx: Context; ids: Ids; packageDir: string }> {
-  const dir = mkdtempSync(join(tmpdir(), 'ah-tool-cordis-config-'))
+  const dir = mkdtempSync(join(tmpdir(), 'squid-tool-cordis-config-'))
   onTestFinished(() => { rmSync(dir, { recursive: true, force: true }) })
   const packageDir = join(dir, 'node_modules', 'with-schema')
   mkdirSync(packageDir, { recursive: true })

@@ -13,15 +13,15 @@
  * projections. Direct driving is deliberate: this spec owns only the
  * source's own contract.
  */
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import { InputTriggerService } from '@anotherharness/ah-client-ui-input-trigger/client'
-import { RemoteError, TestRemote, TestSessions } from '@anotherharness/ah-client-test-runtime'
-import type { SessionFixture } from '@anotherharness/ah-client-test-runtime'
-import type { RemoteFailure } from '@anotherharness/ah-api-remotes/client'
-import type { ClientSessionContext, InputTriggerSource } from '@anotherharness/ah-client-ui-input-trigger/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import { InputTriggerService } from '@squidharness/squid-client-ui-input-trigger/client'
+import { RemoteError, TestRemote, TestSessions } from '@squidharness/squid-client-test-runtime'
+import type { SessionFixture } from '@squidharness/squid-client-test-runtime'
+import type { RemoteFailure } from '@squidharness/squid-api-remotes/client'
+import type { ClientSessionContext, InputTriggerSource } from '@squidharness/squid-client-ui-input-trigger/client'
 import { apply, inject } from '../src/client/index.ts'
 import { SkillRow as SkillToolRow } from '../src/client/SkillRow.tsx'
 
@@ -486,7 +486,7 @@ describe('reference preview', () => {
     await vi.waitFor(() => { expect(list).toHaveBeenCalledTimes(1) })
     gate.resolve({ ok: true, value: { skills: rows } })
     await candidates
-    expect(openResource).toHaveBeenCalledExactlyOnceWith('ah-resource://file/session/preview//skills/review/SKILL.md')
+    expect(openResource).toHaveBeenCalledExactlyOnceWith('squid-resource://file/session/preview//skills/review/SKILL.md')
     expect(source.openReference!(session, { ref: '/virtual' })).toBe(false)
     expect(source.openReference!(session, { ref: '/missing' })).toBe(false)
     expect(source.openReference!(session, { ref: '/review' })).toBe(true)
@@ -508,10 +508,10 @@ describe('reference preview', () => {
     const secondDone = source.candidates(proj('second'), req(''))
     second.resolve({ ok: true, value: { skills: [{ ...rows[0]!, path: '/second/SKILL.md' }] } })
     await secondDone
-    expect(openResource).toHaveBeenLastCalledWith('ah-resource://file/session/second//second/SKILL.md')
+    expect(openResource).toHaveBeenLastCalledWith('squid-resource://file/session/second//second/SKILL.md')
     first.resolve({ ok: true, value: { skills: rows } })
     await firstDone
-    expect(openResource).toHaveBeenLastCalledWith('ah-resource://file/session/first//skills/review/SKILL.md')
+    expect(openResource).toHaveBeenLastCalledWith('squid-resource://file/session/first//skills/review/SKILL.md')
     expect(list.mock.calls.map(([payload]) => payload)).toEqual([{ sessionId: 'first' }, { sessionId: 'second' }])
   })
 

@@ -1,9 +1,9 @@
 /** React-free Client Workspace service and command facade. */
 
-import { Service, type Context } from '@anotherharness/cordis'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { RemoteFailure } from '@anotherharness/ah-typert-protocol'
-import type { WorkspaceId } from '@anotherharness/ah-workspace/types'
+import { Service, type Context } from '@squidharness/cordis'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { RemoteFailure } from '@squidharness/squid-typert-protocol'
+import type { WorkspaceId } from '@squidharness/squid-workspace/types'
 import type { WorkspaceView } from '../types.ts'
 import type { ClientWorkspaceModel, WorkspaceSnapshot } from './model.ts'
 

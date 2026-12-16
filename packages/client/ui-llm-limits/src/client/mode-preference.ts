@@ -1,5 +1,5 @@
 /** Ordered resume-mode writes and the failure they leave visible. */
-import type { LimitResumeMode, LimitResumeSettings } from '@anotherharness/ah-llm-limit-resume/client'
+import type { LimitResumeMode, LimitResumeSettings } from '@squidharness/squid-llm-limit-resume/client'
 import { FieldPreference, type FieldMutation } from './field-preference.ts'
 
 /** The `llm-limit-resume` fields the browser reads: the ones the shared eligibility rule needs. */

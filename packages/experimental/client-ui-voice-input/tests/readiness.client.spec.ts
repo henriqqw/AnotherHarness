@@ -1,9 +1,9 @@
 /** All voice views share one readiness subscription, including reconnect and terminal failure. */
-import { Context } from '@anotherharness/cordis'
-import type { RemoteStreamOptions } from '@anotherharness/ah-api-gateway/client'
-import { RemoteStreamCarrierError } from '@anotherharness/ah-api-gateway/client'
-import type { SpeechProviderId } from '@anotherharness/ah-experimental-speech-to-text/types'
-import type { SpeechCatalog } from '@anotherharness/ah-experimental-api-speech-to-text/types'
+import { Context } from '@squidharness/cordis'
+import type { RemoteStreamOptions } from '@squidharness/squid-api-gateway/client'
+import { RemoteStreamCarrierError } from '@squidharness/squid-api-gateway/client'
+import type { SpeechProviderId } from '@squidharness/squid-experimental-speech-to-text/types'
+import type { SpeechCatalog } from '@squidharness/squid-experimental-api-speech-to-text/types'
 import { expect, it, vi, onTestFinished } from 'vitest'
 import { observeReadiness } from '../src/client/readiness.ts'
 

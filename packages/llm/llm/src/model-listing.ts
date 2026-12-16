@@ -4,7 +4,7 @@
  * listing parser live here once, so both callers ask an endpoint the same way
  * and read its answer the same way.
  *
- * @module @anotherharness/ah-llm/model-listing
+ * @module @squidharness/squid-llm/model-listing
  */
 
 import { attributionHeaders } from './attribution.ts'

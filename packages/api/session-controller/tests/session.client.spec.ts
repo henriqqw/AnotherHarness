@@ -6,13 +6,13 @@
  */
 
 import { describe, expect, onTestFinished, vi } from 'vitest'
-import { SessionSeq, type SessionEvent } from '@anotherharness/ah-session/types'
-import { AttachmentId } from '@anotherharness/ah-attachment'
-import type { SessionId } from '@anotherharness/ah-api-remotes/client'
-import { RemoteStreamCarrierError } from '@anotherharness/ah-api-gateway/client'
-import { RemoteError, type RemoteResult } from '@anotherharness/ah-typert-protocol'
-import { ok, type RemoteMock } from '@anotherharness/ah-remote-mock'
-import { createClientTest, type TestClient, webApp } from '@anotherharness/ah-client-test-runtime/src/assembly/index.ts'
+import { SessionSeq, type SessionEvent } from '@squidharness/squid-session/types'
+import { AttachmentId } from '@squidharness/squid-attachment'
+import type { SessionId } from '@squidharness/squid-api-remotes/client'
+import { RemoteStreamCarrierError } from '@squidharness/squid-api-gateway/client'
+import { RemoteError, type RemoteResult } from '@squidharness/squid-typert-protocol'
+import { ok, type RemoteMock } from '@squidharness/squid-remote-mock'
+import { createClientTest, type TestClient, webApp } from '@squidharness/squid-client-test-runtime/src/assembly/index.ts'
 import { Session } from '../src/client/sessions/session.ts'
 import { SessionEventStream } from '../src/client/transport.ts'
 import type { SessionFollowRequest, SessionPage, SessionPageRequest } from '../src/types.ts'
@@ -23,7 +23,7 @@ import {
 } from './remote/session.client.ts'
 
 /** A Session talks through the Gateway client; its dependency cone is the Typert registry and the Connection. */
-const API_ROSTER = webApp.closure(['@anotherharness/ah-api-gateway'])
+const API_ROSTER = webApp.closure(['@squidharness/squid-api-gateway'])
 const it = createClientTest({ roster: API_ROSTER })
 const SID = 'fk-s1' as SessionId
 const PARENT = 'fk-parent' as SessionId

@@ -1,9 +1,9 @@
 {
-  "organization": "another-harness",
-  "repository": "another-harness",
+  "organization": "squidharness",
+  "repository": "squidharness",
   "projectNumber": 1,
-  "projectTitle": "AH Issue Management",
-  "lifecycleActor": "ah-issue-management",
+  "projectTitle": "SQUID Issue Management",
+  "lifecycleActor": "squid-issue-management",
   "priorityField": "Priority",
   "startDateField": "Start Date",
   "projectTimeZone": "Asia/Shanghai",

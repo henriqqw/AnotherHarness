@@ -1,8 +1,8 @@
 /** Account-owned take-over of the frame-wide quota notice for account balances. */
 import { useEffect, useRef, useState } from 'react'
-import { Button, Modal, Toast, IconWarningOutlineRegular } from '@anotherharness/ah-client-ui-primitives'
-import type { InjectFace, HostObservable, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type { QuotaNoticeOwnerProps } from '@anotherharness/ah-client-ui-chat/client'
+import { Button, Modal, Toast, IconWarningOutlineRegular } from '@squidharness/squid-client-ui-primitives'
+import type { InjectFace, HostObservable, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type { QuotaNoticeOwnerProps } from '@squidharness/squid-client-ui-chat/client'
 import type { AccountSnapshot } from './AccountSection.tsx'
 import type { PlatformPageClaim, PlatformPages } from './platform-pages.ts'
 

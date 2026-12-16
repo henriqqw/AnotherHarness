@@ -1,9 +1,9 @@
 /** Fixed V0–V3 composition for released-edge tests, independent of the current writer. */
 
-import { KNOWN_SESSION_EVENT_TYPES } from '@anotherharness/ah-session'
-import { createSessionFormatCatalog } from '@anotherharness/ah-session-format'
-import { releasedV0SessionFormatCodec, releasedV1SessionFormatCodec, sessionFormatV0ToV1 } from '@anotherharness/ah-session-format-v0-to-v1'
-import { releasedV2SessionFormatCodec, sessionFormatV1ToV2 } from '@anotherharness/ah-session-format-v1-to-v2'
+import { KNOWN_SESSION_EVENT_TYPES } from '@squidharness/squid-session'
+import { createSessionFormatCatalog } from '@squidharness/squid-session-format'
+import { releasedV0SessionFormatCodec, releasedV1SessionFormatCodec, sessionFormatV0ToV1 } from '@squidharness/squid-session-format-v0-to-v1'
+import { releasedV2SessionFormatCodec, sessionFormatV1ToV2 } from '@squidharness/squid-session-format-v1-to-v2'
 import { assertReleasedV3Header, releasedV3SessionFormatCodec, restoreReleasedV3Artifact, sessionFormatV2ToV3 } from '../src/index.ts'
 
 /** Restore the released V3 result through its complete predecessor chain. */

@@ -4,13 +4,13 @@
  * accepted prompt.
  */
 import { describe, expect, it, vi } from 'vitest'
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type { InputTriggerController, SubmitOutcome, PickOutcome } from '../src/client/contract/input.ts'
 import { SessionInputShell } from '../src/client/input/facade.ts'
 import type { DraftAttachmentId } from '../src/client/contract/input.ts'
 
-const mention = '@[Research](ah-session:InNvdXJjZSI)'
-const spacedMention = '@[Research notes](ah-session:InNvdXJjZSI)'
+const mention = '@[Research](squid-session:InNvdXJjZSI)'
+const spacedMention = '@[Research notes](squid-session:InNvdXJjZSI)'
 const commandAttachments = {
   serialize: () => Promise.resolve([]),
   release: () => {},

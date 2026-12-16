@@ -1,12 +1,12 @@
 /** Execution-time authority checks for the model-facing goal tools. */
 
-import type { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { GoalView } from '@anotherharness/ah-goal'
-import { HarnessError } from '@anotherharness/ah-llm'
-import type { SessionEvent, SessionSeq } from '@anotherharness/ah-session'
-import type { ToolRunContext } from '@anotherharness/ah-tools'
-import type {} from '@anotherharness/ah-session-projection'
+import type { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import type { GoalView } from '@squidharness/squid-goal'
+import { HarnessError } from '@squidharness/squid-llm'
+import type { SessionEvent, SessionSeq } from '@squidharness/squid-session'
+import type { ToolRunContext } from '@squidharness/squid-tools'
+import type {} from '@squidharness/squid-session-projection'
 
 /** The calling agent plus the immutable event cut and open-turn start seq used for authority checks. */
 export interface GoalToolExecution {

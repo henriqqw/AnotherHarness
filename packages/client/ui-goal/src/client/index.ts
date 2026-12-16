@@ -8,25 +8,25 @@
  * for its initial history open to succeed before contacting the Host.
  * This plugin does not create goals; deployments may expose /goal separately.
  */
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { HostObservable } from '@anotherharness/ah-client-ui-slots'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { HostObservable } from '@squidharness/squid-client-ui-slots'
 // Type-only: pulls the generated Remote API and ctx.remote merge through the Client assembly boundary.
-import type {} from '@anotherharness/ah-api-remotes/client'
+import type {} from '@squidharness/squid-api-remotes/client'
 // Type-only: pulls the Session Controller service used for projected goal state.
-import type {} from '@anotherharness/ah-api-session-controller/client'
+import type {} from '@squidharness/squid-api-session-controller/client'
 // Type-only: pulls the Chat node slot and its keyed data map.
-import type {} from '@anotherharness/ah-client-ui-chat/client'
+import type {} from '@squidharness/squid-client-ui-chat/client'
 // Type-only: pulls the Conversation service and input-dock slot.
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@anotherharness/ah-client-locale/client'
+import type {} from '@squidharness/squid-client-locale/client'
 // Type-only: pulls the renderer-owned slots service.
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
 // Type-only: pulls the Session standard useProjection seat.
-import type {} from '@anotherharness/ah-client-ui-session/client'
+import type {} from '@squidharness/squid-client-ui-session/client'
 // Type-only: the `goal` SessionProjectionMap key merge (single source, the domain's pure outlet).
-import type { GoalProjection, GoalRef } from '@anotherharness/ah-goal/client'
+import type { GoalProjection, GoalRef } from '@squidharness/squid-goal/client'
 import type { GoalActionResult, GoalBarInjected } from './slots.ts'
 import { createGoalActivationSource } from './activation-source.ts'
 import { GoalDock } from './GoalBar.tsx'
@@ -40,14 +40,14 @@ export type {
 } from './slots.ts'
 export type { GoalKey } from './locales.ts'
 
-declare module '@anotherharness/ah-api-session-controller/client' {
+declare module '@squidharness/squid-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     /** A live goal read waiting for initial history and its RPC result. */
     goalActivation: unknown
   }
 }
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** The goal strip's copy. */
     goal: GoalKey

@@ -8,13 +8,13 @@
  * vocabulary, freshness, and torn-tail repair. Backend-specific behavior
  * (file layout, encodings, artifact export) stays in each backend's own spec.
  *
- * @module @anotherharness/ah-session-persistence/tests/contract
+ * @module @squidharness/squid-session-persistence/tests/contract
  */
 
 import { describe, expect, it } from 'vitest'
-import { SessionSeq, SESSION_FORMAT_VERSION, SessionId } from '@anotherharness/ah-session'
-import type { SessionEvent, SessionHeader } from '@anotherharness/ah-session'
-import { MessageId, freezeMessage } from '@anotherharness/ah-llm'
+import { SessionSeq, SESSION_FORMAT_VERSION, SessionId } from '@squidharness/squid-session'
+import type { SessionEvent, SessionHeader } from '@squidharness/squid-session'
+import { MessageId, freezeMessage } from '@squidharness/squid-llm'
 import {
   SessionAlreadyExistsError,
   SessionAlreadyOwnedError,

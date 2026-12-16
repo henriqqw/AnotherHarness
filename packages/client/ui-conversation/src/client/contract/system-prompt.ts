@@ -1,6 +1,6 @@
 /** Immutable system-only interpretation of the loaded Session surface. */
-import type { SessionEvent } from '@anotherharness/ah-session/types'
-import { isSurfaceEvent } from '@anotherharness/ah-session/surface'
+import type { SessionEvent } from '@squidharness/squid-session/types'
+import { isSurfaceEvent } from '@squidharness/squid-session/surface'
 import type { SystemPromptNode } from './request-inspection.ts'
 
 interface PositionedSystem {

@@ -2,15 +2,15 @@
  * Durable projection state for the two loop-owned surface messages the system
  * prompt plugin forms: the system prompt (surface node 0 and any in-history
  * replacement) and the dynamic runtime-context snapshot.
- * @module @anotherharness/ah-agent-loop/runtime-context
+ * @module @squidharness/squid-agent-loop/runtime-context
  */
 
-import { createSystemMessage, createUserMessage } from '@anotherharness/ah-llm'
-import type { ContextFormed, ContextSnapshotSection, Message } from '@anotherharness/ah-llm'
-import type { Session, SessionEvent, SessionSeq, SurfaceIntent, SystemMessage, UserMessage } from '@anotherharness/ah-session'
-import { isReplacementSurfaceEvent } from '@anotherharness/ah-session'
-import type { Context } from '@anotherharness/cordis'
-declare module '@anotherharness/ah-llm' {
+import { createSystemMessage, createUserMessage } from '@squidharness/squid-llm'
+import type { ContextFormed, ContextSnapshotSection, Message } from '@squidharness/squid-llm'
+import type { Session, SessionEvent, SessionSeq, SurfaceIntent, SystemMessage, UserMessage } from '@squidharness/squid-session'
+import { isReplacementSurfaceEvent } from '@squidharness/squid-session'
+import type { Context } from '@squidharness/cordis'
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'runtime-context': { kind: 'runtime-context' } & ContextFormed
   }

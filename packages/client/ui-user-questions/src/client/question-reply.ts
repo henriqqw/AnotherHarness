@@ -1,10 +1,10 @@
 /** Late-reply conversation node: the steered `user-question-reply` message projected as question and answer pairs. */
-import type {} from '@anotherharness/ah-client-ui-chat/client'
-import type { ConversationNodeDefinition } from '@anotherharness/ah-client-ui-conversation/client'
-import type { PropsLocale } from '@anotherharness/ah-client-ui-slots'
-import { isAppendSurfaceEvent } from '@anotherharness/ah-session/surface'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
-import type {} from '@anotherharness/ah-user-questions/types'
+import type {} from '@squidharness/squid-client-ui-chat/client'
+import type { ConversationNodeDefinition } from '@squidharness/squid-client-ui-conversation/client'
+import type { PropsLocale } from '@squidharness/squid-client-ui-slots'
+import { isAppendSurfaceEvent } from '@squidharness/squid-session/surface'
+import type { SessionEvent } from '@squidharness/squid-session/types'
+import type {} from '@squidharness/squid-user-questions/types'
 
 /** One asked question as echoed in the reply payload. */
 export interface QuestionReplyQuestion {
@@ -35,7 +35,7 @@ export interface QuestionReplyData {
   readonly time: number
 }
 
-declare module '@anotherharness/ah-client-ui-chat/client' {
+declare module '@squidharness/squid-client-ui-chat/client' {
   interface ChatNodeDataMap {
     /** Late answer to a continued question. */
     'question-reply': QuestionReplyData

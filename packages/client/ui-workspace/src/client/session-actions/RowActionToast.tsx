@@ -2,8 +2,8 @@
  * The `shell.overlay` entry for Workspace and Session notices.
  * One notice is visible at a time; a parent rerender does not extend its hold.
  */
-import { IconWarningOutlineRegular, Toast } from '@anotherharness/ah-client-ui-primitives'
-import { assertNever } from '@anotherharness/ah-util-values'
+import { IconWarningOutlineRegular, Toast } from '@squidharness/squid-client-ui-primitives'
+import { assertNever } from '@squidharness/squid-util-values'
 import type { RowToastProps, RowToastState } from '../contract/slots.ts'
 
 /**

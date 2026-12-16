@@ -3,10 +3,10 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Storage from '@anotherharness/ah-storage'
-import { DomainFacility } from '@anotherharness/ah-storage-domain'
-import { JsonStorageBackend } from '@anotherharness/ah-storage-json'
+import { Context } from '@squidharness/cordis'
+import Storage from '@squidharness/squid-storage'
+import { DomainFacility } from '@squidharness/squid-storage-domain'
+import { JsonStorageBackend } from '@squidharness/squid-storage-json'
 import { scheduleDomain } from '../src/storage.ts'
 import { ScheduleId, createAtScheduleRecord } from '../src/domain.ts'
 
@@ -27,7 +27,7 @@ async function open(root: string) {
 }
 
 it('refuses an array-shaped tables map instead of opening an empty task catalog', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'ah-schedule-malformed-')); roots.push(root)
+  const root = await mkdtemp(join(tmpdir(), 'squid-schedule-malformed-')); roots.push(root)
   const path = join(root, 'schedule.json')
   const task = {
     sessionId: 'session-1',

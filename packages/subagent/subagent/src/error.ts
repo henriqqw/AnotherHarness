@@ -1,10 +1,10 @@
 /**
  * Typed failures shared by subagent service and provider operations.
  *
- * @module @anotherharness/ah-subagent
+ * @module @squidharness/squid-subagent
  */
 
-import { HarnessError } from '@anotherharness/ah-llm'
+import { HarnessError } from '@squidharness/squid-llm'
 
 /** Typed failure for the subagent seam. */
 export class SubagentError extends HarnessError {

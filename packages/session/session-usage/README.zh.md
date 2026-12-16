@@ -3,7 +3,7 @@ description: "面向维护者的跨会话本地用量汇总说明，用于组合
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-session-usage
+# @squidharness/squid-session-usage
 
 [English](README.md) | 中文
 
@@ -30,7 +30,7 @@ kind: "package-reference"
 ### 组合
 
 ```yaml
-- name: '@anotherharness/ah-session-usage'
+- name: '@squidharness/squid-session-usage'
   config:
     backfillConcurrency: 2
     heatmapDays: 84

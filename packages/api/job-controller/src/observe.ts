@@ -1,7 +1,7 @@
 /** Per-job observation generations: anchor, coalesced output, terminal status. */
 
-import type { JobId } from '@anotherharness/ah-jobs/brand'
-import type { JobChunk, JobRegistry, JobStatus, JobView } from '@anotherharness/ah-jobs'
+import type { JobId } from '@squidharness/squid-jobs/brand'
+import type { JobChunk, JobRegistry, JobStatus, JobView } from '@squidharness/squid-jobs'
 import type { JobFollowFrame, JobFollowRequest } from './types.ts'
 import { OutputWaiter, sleep } from './wake.ts'
 

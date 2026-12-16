@@ -24,11 +24,11 @@ import type { DesktopRelease } from './release.ts'
 import { readDesktopRuntime } from './runtime-tree.ts'
 import {
   initProfile, PROFILE_TEMPLATES, removeLinkProjections, sanitizeProfile, type ProfileTemplate,
-} from '@anotherharness/ah-app-boot'
+} from '@squidharness/squid-app-boot'
 
-const PROJECT_NAME = '@anotherharness/ah-desktop-runtime'
-const AH_PACKAGE = '@anotherharness/ah'
-const CORE_BUILD_PACKAGE = '@anotherharness/ah-subprocess-local'
+const PROJECT_NAME = '@squidharness/squid-desktop-runtime'
+const SQUID_PACKAGE = '@squidharness/squid'
+const CORE_BUILD_PACKAGE = '@squidharness/squid-subprocess-local'
 const WEB_PROFILE = PROFILE_TEMPLATES.web as ProfileTemplate
 const WORKSPACE_SETTINGS = 'nodeLinker: hoisted\nautoInstallPeers: false\n'
 function writeJson(path: string, value: unknown): void {
@@ -65,7 +65,7 @@ export class DesktopProjectManager {
    */
   constructor(
     readonly paths: DesktopPaths,
-    readonly runtime: { readonly ah: string },
+    readonly runtime: { readonly squid: string },
   ) {}
 
   /**
@@ -74,7 +74,7 @@ export class DesktopProjectManager {
    * @returns Backup path after the locked profile write, or undefined if the patch was absent.
    */
   async disableAllPlugins(): Promise<string | undefined> {
-    return this.withLock(() => sanitizeProfile('ah', this.paths.profile, WEB_PROFILE.bundles))
+    return this.withLock(() => sanitizeProfile('squid', this.paths.profile, WEB_PROFILE.bundles))
   }
 
   /**
@@ -83,7 +83,7 @@ export class DesktopProjectManager {
   async applyRelease(): Promise<void> {
     await this.withLock(() => {
       // Validation only: an unreadable or mismatched runtime descriptor stops preparation before the Host starts.
-      readDesktopRuntime(this.runtime.ah)
+      readDesktopRuntime(this.runtime.squid)
       migrateProfileSettings(this.paths.profile)
       createPluginProfile(this.paths.profile)
       removeLinkProjections(this.paths.profile)
@@ -139,7 +139,7 @@ export function createRuntimeProjectMetadata(projectDir: string, release: Deskto
     private: true,
     version: '0.0.0',
     dependencies: desktopCorePackageOverrides(packageSet),
-    ah: { profile: { bundles: [...WEB_PROFILE.bundles] } },
+    squid: { profile: { bundles: [...WEB_PROFILE.bundles] } },
   }
   writeJson(join(projectDir, 'package.json'), manifest)
   writeFileSync(
@@ -161,10 +161,10 @@ export function createDevelopmentProjectMetadata(projectDir: string, release: De
     private: true,
     version: '0.0.0',
     dependencies: {
-      [AH_PACKAGE]: release.version,
+      [SQUID_PACKAGE]: release.version,
       [DESKTOP_HOST_PACKAGE]: release.version,
     },
-    ah: { profile: { bundles: [...WEB_PROFILE.bundles] } },
+    squid: { profile: { bundles: [...WEB_PROFILE.bundles] } },
   }
   writeJson(join(projectDir, 'package.json'), manifest)
   writeFileSync(join(projectDir, 'pnpm-workspace.yaml'), workspaceFile(), { mode: 0o600 })

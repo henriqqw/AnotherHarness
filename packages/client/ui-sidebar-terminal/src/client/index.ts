@@ -1,18 +1,18 @@
 /** Register interactive terminal tabs and explicit process cleanup with the sidebar. */
 // Type-only: the optional ctx.configForms Context merge used to store the default profile.
-import type {} from '@anotherharness/ah-client-ui-settings/client'
-import type { ShortcutCommandId } from '@anotherharness/ah-client-shortcuts/client'
-import type { Context } from '@anotherharness/cordis'
-import type { WebTerminalId } from '@anotherharness/ah-api-terminal-controller/types'
-import type { SidebarRightTabParamsMap, TabId } from '@anotherharness/ah-client-ui-sidebar-right/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type {} from '@anotherharness/ah-api-terminal-controller/client'
-import type {} from '@anotherharness/ah-client-ui-sidebar-right/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-locale/client'
-import type {} from '@anotherharness/ah-client-ui-session/client'
-import type {} from '@anotherharness/ah-client-ui-theme/client'
-import { PluginArtworkTerminal } from '@anotherharness/ah-client-ui-primitives'
+import type {} from '@squidharness/squid-client-ui-settings/client'
+import type { ShortcutCommandId } from '@squidharness/squid-client-shortcuts/client'
+import type { Context } from '@squidharness/cordis'
+import type { WebTerminalId } from '@squidharness/squid-api-terminal-controller/types'
+import type { SidebarRightTabParamsMap, TabId } from '@squidharness/squid-client-ui-sidebar-right/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type {} from '@squidharness/squid-api-terminal-controller/client'
+import type {} from '@squidharness/squid-client-ui-sidebar-right/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-locale/client'
+import type {} from '@squidharness/squid-client-ui-session/client'
+import type {} from '@squidharness/squid-client-ui-theme/client'
+import { PluginArtworkTerminal } from '@squidharness/squid-client-ui-primitives'
 import { TerminalGuide, type TerminalGuideInjected } from './TerminalGuide.tsx'
 import { AgentTerminalGuide, type AgentTerminalGuideInjected } from './AgentTerminalGuide.tsx'
 import { LazyTerminalBody } from './LazyTerminalBody.tsx'
@@ -58,7 +58,7 @@ export function apply(ctx: Context): void {
     return ctx.webTerminals.view(sessionId, key, contentId, terminalId(sessionId, key), launch)
   }
   const namespace = 'sidebarTerminal'
-  const id = '@anotherharness/ah-client-ui-sidebar-terminal'
+  const id = '@squidharness/squid-client-ui-sidebar-terminal'
   const t = ctx.locale.bind(namespace)
   ctx.effect(() => ctx.shortcuts.register({
     id: 'terminal.new' as ShortcutCommandId, label: () => t('new'), aliases: ['new terminal', 'shell'],

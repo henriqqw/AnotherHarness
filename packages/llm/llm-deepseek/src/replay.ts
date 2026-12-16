@@ -1,7 +1,7 @@
 /** Minimal native thinking metadata; durable Harness blocks own all response text. */
 
-import { LlmError } from '@anotherharness/ah-llm'
-import type { Message, ReplayEnvelope } from '@anotherharness/ah-llm'
+import { LlmError } from '@squidharness/squid-llm'
+import type { Message, ReplayEnvelope } from '@squidharness/squid-llm'
 
 /** Index-aligned metadata retained alongside each emitted Harness block. */
 export interface ReplayBlock {

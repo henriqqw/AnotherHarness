@@ -1,23 +1,23 @@
 /**
  * Caller identity, workspace authorization, and visible lineage projection.
  *
- * @module @anotherharness/ah-tool-session-query/workspace-access
+ * @module @squidharness/squid-tool-session-query/workspace-access
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { brandString } from '@anotherharness/ah-brand'
-import { HarnessError } from '@anotherharness/ah-llm'
+import type { Context } from '@squidharness/cordis'
+import { brandString } from '@squidharness/squid-brand'
+import { HarnessError } from '@squidharness/squid-llm'
 import {
   type SessionHeader,
   type SessionId as SessionIdValue,
-} from '@anotherharness/ah-session'
-import type { TurnBoundaryProjection } from '@anotherharness/ah-agent'
+} from '@squidharness/squid-session'
+import type { TurnBoundaryProjection } from '@squidharness/squid-agent'
 import type {
   SessionLineageNode,
   SessionRecord,
-} from '@anotherharness/ah-session-query'
-import type { ToolRunContext } from '@anotherharness/ah-tools'
-import type {} from '@anotherharness/ah-session-projection'
+} from '@squidharness/squid-session-query'
+import type { ToolRunContext } from '@squidharness/squid-tools'
+import type {} from '@squidharness/squid-session-projection'
 import { serviceBoundary } from './service-boundary.ts'
 
 interface Caller {

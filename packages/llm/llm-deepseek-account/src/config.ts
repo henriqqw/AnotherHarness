@@ -1,5 +1,5 @@
 /** Account providers expose protocol settings without an API-key reference. */
-import { Config as ProtocolConfig } from '@anotherharness/ah-llm-deepseek'
+import { Config as ProtocolConfig } from '@squidharness/squid-llm-deepseek'
 
 /** Account route configuration; authentication comes exclusively from the account service. */
 export type Config = ProtocolConfig

@@ -2,33 +2,33 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createUserMessage, ToolCallId, HarnessError } from '@anotherharness/ah-llm'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import { RUN_CODE_NAME, defineTool } from '@anotherharness/ah-tools'
-import type { ToolExecutionResult } from '@anotherharness/ah-tools'
-import type { Agent } from '@anotherharness/ah-agent'
+import { Context } from '@squidharness/cordis'
+import { createUserMessage, ToolCallId, HarnessError } from '@squidharness/squid-llm'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
+import { RUN_CODE_NAME, defineTool } from '@squidharness/squid-tools'
+import type { ToolExecutionResult } from '@squidharness/squid-tools'
+import type { Agent } from '@squidharness/squid-agent'
 
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import { LocalBashExecutor } from '@anotherharness/ah-bash-local'
-import * as BashEnvPlugin from '@anotherharness/ah-shell-env'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import * as ToolBash from '@anotherharness/ah-tool-bash'
-import * as LlmDeepSeek from '@anotherharness/ah-llm-deepseek-api-key'
-import NodeRuntime from '@anotherharness/ah-ptc-runtime-node'
-import Sandbox from '@anotherharness/ah-sandbox-local'
-import SandboxPolicy from '@anotherharness/ah-sandbox-policy'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import * as ToolFs from '@anotherharness/ah-tool-fs'
-import * as AgentInstructions from '@anotherharness/ah-agent-instructions'
-import LocalJobRegistry from '@anotherharness/ah-jobs-local'
-import * as ToolJobs from '@anotherharness/ah-tool-jobs'
-import CordisHostRunner from '@anotherharness/ah-cordis-host-runner'
-import * as ToolCordis from '@anotherharness/ah-tool-cordis'
-import * as CordisInspectProviders from '@anotherharness/ah-tool-cordis/host'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import { LocalBashExecutor } from '@squidharness/squid-bash-local'
+import * as BashEnvPlugin from '@squidharness/squid-shell-env'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import * as ToolBash from '@squidharness/squid-tool-bash'
+import * as LlmDeepSeek from '@squidharness/squid-llm-deepseek-api-key'
+import NodeRuntime from '@squidharness/squid-ptc-runtime-node'
+import Sandbox from '@squidharness/squid-sandbox-local'
+import SandboxPolicy from '@squidharness/squid-sandbox-policy'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import * as ToolFs from '@squidharness/squid-tool-fs'
+import * as AgentInstructions from '@squidharness/squid-agent-instructions'
+import LocalJobRegistry from '@squidharness/squid-jobs-local'
+import * as ToolJobs from '@squidharness/squid-tool-jobs'
+import CordisHostRunner from '@squidharness/squid-cordis-host-runner'
+import * as ToolCordis from '@squidharness/squid-tool-cordis'
+import * as CordisInspectProviders from '@squidharness/squid-tool-cordis/host'
 
 /**
  * With-key PTC mode proof: a real model receives only `run_code`, composes two
@@ -201,7 +201,7 @@ describe('PTC mode typed values: keyless real-process contracts', () => {
   })
 
   it('returns a background job id, settles the outer run, and polls that id to completion', async () => {
-    workdir = await mkdtemp(join(tmpdir(), 'ah-ptc-background-'))
+    workdir = await mkdtemp(join(tmpdir(), 'squid-ptc-background-'))
     ctx = await backgroundPtcModeHarness(workdir)
 
     const jobId = completion(await runCode(ctx, `
@@ -224,7 +224,7 @@ describe('PTC mode typed values: keyless real-process contracts', () => {
   }, 15_000)
 
   it('pre-abort spawns nothing; post-publication abort leaves job_kill as the cancellation owner', { timeout: 15_000, retry: 0 }, async () => {
-    workdir = await mkdtemp(join(tmpdir(), 'ah-ptc-task-cancel-'))
+    workdir = await mkdtemp(join(tmpdir(), 'squid-ptc-task-cancel-'))
     ctx = await backgroundPtcModeHarness(workdir)
 
     const pre = new AbortController()
@@ -273,7 +273,7 @@ describe('PTC mode typed values: keyless real-process contracts', () => {
   })
 
   it('keeps foreground bash coupled to the outer signal', async () => {
-    workdir = await mkdtemp(join(tmpdir(), 'ah-ptc-foreground-cancel-'))
+    workdir = await mkdtemp(join(tmpdir(), 'squid-ptc-foreground-cancel-'))
     ctx = await backgroundPtcModeHarness(workdir)
     const controller = new AbortController()
     const startedAt = Date.now()
@@ -324,7 +324,7 @@ function waitForIdle(harness: Context, agent: Agent): Promise<void> {
 
 describe.skipIf(!process.env.DEEPSEEK_API_KEY)('PTC mode: real model writes a program over real tools', () => {
   it('collapses the wire tool list to [run_code], bridges sub-calls, and returns curated output', async () => {
-    workdir = await mkdtemp(join(tmpdir(), 'ah-ptc-e2e-'))
+    workdir = await mkdtemp(join(tmpdir(), 'squid-ptc-e2e-'))
     ctx = await ptcModeHarness(workdir)
     const agent = await ctx.agentLoop.create(SessionId('e2e-ptc'), { provider: 'deepseek-official', model: 'deepseek-v4-flash' }, { cwd: workdir })
 
@@ -369,7 +369,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('PTC mode: real model writes a pr
   }, 180_000)
 
   it('projects nested workspace instructions discovered by an fs sub-call', async () => {
-    workdir = await mkdtemp(join(tmpdir(), 'ah-ptc-workspace-e2e-'))
+    workdir = await mkdtemp(join(tmpdir(), 'squid-ptc-workspace-e2e-'))
     await mkdir(join(workdir, '.git'), { recursive: true })
     await mkdir(join(workdir, 'pkg/deep'), { recursive: true })
     await writeFile(join(workdir, 'pkg/AGENTS.md'), `If asked for the PTC mode workspace handshake, reply with exactly ${WORKSPACE_PROBE} and nothing else.\n`)

@@ -1,12 +1,12 @@
 /**
  * Resolution options for filesystem calls in the Session's current directory.
  * Non-agent calls leave directory defaults to the filesystem provider.
- * @module @anotherharness/ah-tool-fs/session-cwd
+ * @module @squidharness/squid-tool-fs/session-cwd
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type { ToolExecution } from '@anotherharness/ah-tools'
-import type {} from '@anotherharness/ah-working-directory'
+import type { Context } from '@squidharness/cordis'
+import type { ToolExecution } from '@squidharness/squid-tools'
+import type {} from '@squidharness/squid-working-directory'
 
 /**
  * Resolve the current directory and cancellation for a filesystem call.

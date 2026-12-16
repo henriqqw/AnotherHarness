@@ -1,5 +1,5 @@
 /** Durable file deliveries produced by the present tool. */
-import type { ToolCallId } from '@anotherharness/ah-llm/brand'
+import type { ToolCallId } from '@squidharness/squid-llm/brand'
 
 /** A declared filesystem file whose current contents remain at its source path. */
 export interface PresentedFile {
@@ -9,7 +9,7 @@ export interface PresentedFile {
   description?: string
 }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /** Declared filesystem files from a successful final present result, including nested calls. */
     'deliverables/presented': { turn: number; callId: ToolCallId; files: PresentedFile[] }

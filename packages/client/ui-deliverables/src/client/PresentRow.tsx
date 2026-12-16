@@ -1,8 +1,8 @@
 /** Present call status and expandable durable result text. */
 import { useState } from 'react'
-import { DisclosureRow, IconDeliverDocRegular } from '@anotherharness/ah-client-ui-primitives'
-import type { ToolCallViewProps } from '@anotherharness/ah-client-ui-tool/client'
-import type { PropsLocale } from '@anotherharness/ah-client-ui-slots'
+import { DisclosureRow, IconDeliverDocRegular } from '@squidharness/squid-client-ui-primitives'
+import type { ToolCallViewProps } from '@squidharness/squid-client-ui-tool/client'
+import type { PropsLocale } from '@squidharness/squid-client-ui-slots'
 import type { NS } from './locales.ts'
 import css from './PresentRow.module.css'
 

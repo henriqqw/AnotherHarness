@@ -1,6 +1,6 @@
 /** Chat presentation derived from Host-backed detail and in-memory collapse timing. */
 
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
 import type { TranscriptViewMode } from '../chat-settings.ts'
 
 /** Available points when a completed Turn returns to its historical presentation. */

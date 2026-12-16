@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { AttachmentId, AttachmentStore, ImageVariantId } from '@anotherharness/ah-attachment'
+import { Context } from '@squidharness/cordis'
+import { AttachmentId, AttachmentStore, ImageVariantId } from '@squidharness/squid-attachment'
 import type {
   ImageAttachmentLimits,
   ImageAttachmentRef,
@@ -9,10 +9,10 @@ import type {
   RequestImageAttachment,
   SaveImageAttachment,
   StoredImageAttachment,
-} from '@anotherharness/ah-attachment'
-import LlmRuntime, { createToolResultMessage, createUserMessage, ToolCallId } from '@anotherharness/ah-llm'
-import type { Message, ToolSchema } from '@anotherharness/ah-llm'
-import * as LlmPiAi from '@anotherharness/ah-llm-pi-ai'
+} from '@squidharness/squid-attachment'
+import LlmRuntime, { createToolResultMessage, createUserMessage, ToolCallId } from '@squidharness/squid-llm'
+import type { Message, ToolSchema } from '@squidharness/squid-llm'
+import * as LlmPiAi from '@squidharness/squid-llm-pi-ai'
 import type { PiAiReplayResponse } from '../src/replay.ts'
 import { assemble, type AssembledResult } from './assemble.ts'
 
@@ -25,18 +25,18 @@ interface ProviderCase {
   headers?: Record<string, string>
 }
 
-const openAIBaseURL = process.env.AH_PI_AI_OPENAI_BASE_URL
+const openAIBaseURL = process.env.SQUID_PI_AI_OPENAI_BASE_URL
 const azureOpenAIKey = process.env.AZURE_OPENAI_API_KEY
 // Strictly ANTHROPIC_*: the DeepSeek endpoint does not serve the anthropic-messages
 // protocol, so falling back to DEEPSEEK_API_KEY turns the keyless skip into a 404.
 const anthropicApiKey = process.env.ANTHROPIC_API_KEY
-const anthropicBaseURL = process.env.AH_PI_AI_ANTHROPIC_BASE_URL
+const anthropicBaseURL = process.env.SQUID_PI_AI_ANTHROPIC_BASE_URL
 
 const providerCases: ProviderCase[] = [
   {
     provider: 'openai',
     api: 'openai-responses',
-    model: process.env.AH_PI_AI_OPENAI_MODEL ?? 'gpt-5.5',
+    model: process.env.SQUID_PI_AI_OPENAI_MODEL ?? 'gpt-5.5',
     ...azureOpenAIKey
       ? { apiKey: azureOpenAIKey, headers: { 'api-key': azureOpenAIKey, Authorization: '' } }
       : {},
@@ -45,7 +45,7 @@ const providerCases: ProviderCase[] = [
   {
     provider: 'anthropic',
     api: 'anthropic-messages',
-    model: process.env.AH_PI_AI_ANTHROPIC_MODEL ?? 'claude-opus-4-8',
+    model: process.env.SQUID_PI_AI_ANTHROPIC_MODEL ?? 'claude-opus-4-8',
     ...anthropicApiKey === undefined ? {} : { apiKey: anthropicApiKey },
     ...anthropicBaseURL === undefined ? {} : { baseURL: anthropicBaseURL },
   },

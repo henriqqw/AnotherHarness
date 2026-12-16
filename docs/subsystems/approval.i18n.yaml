@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/approval.md
 /user-approval:
-  en: c802321474978a4e
-  zh: d2026fa6948e2f16
+  en: e1bf90a8a12c4c6a
+  zh: 0d3741f67d0dd069
 /user-approval/identity-and-outcome:
   en: 3dd2094e3bd0f10f
   zh: 0a56f3add2e1fc57

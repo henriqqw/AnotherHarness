@@ -1,12 +1,12 @@
-import { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
+import { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
 import { describe, expect, it, vi } from 'vitest'
 import type {
   SettingsNamespaceView, SettingsPathOpView,
-} from '@anotherharness/ah-api-remotes/client'
-import { RemoteError, TestRemote } from '@anotherharness/ah-client-test-runtime'
-import type { JsonValue } from '@anotherharness/ah-util-values'
-import type { ConfigForm } from '@anotherharness/ah-client-ui-settings/client'
+} from '@squidharness/squid-api-remotes/client'
+import { RemoteError, TestRemote } from '@squidharness/squid-client-test-runtime'
+import type { JsonValue } from '@squidharness/squid-util-values'
+import type { ConfigForm } from '@squidharness/squid-client-ui-settings/client'
 import { SettingsSchemaService } from '../src/client/schema.ts'
 import { ConfigFormController, ConfigForms } from '../src/client/config-form.ts'
 import { SettingsDescribeMirror } from '../src/client/settings-mirror.ts'

@@ -2,7 +2,7 @@
  * Public records for exact reads and relationship traces over the
  * live-preferred logical session corpus.
  *
- * @module @anotherharness/ah-session-query/types
+ * @module @squidharness/squid-session-query/types
  */
 
 import type {
@@ -14,8 +14,8 @@ import type {
   SessionSeq,
   OptionalSessionSeq,
   SurfaceEvent,
-} from '@anotherharness/ah-session'
-import type { SessionTitleSnapshot } from '@anotherharness/ah-session-title'
+} from '@squidharness/squid-session'
+import type { SessionTitleSnapshot } from '@squidharness/squid-session-title'
 import type { SessionSearchCursor } from './cursor.ts'
 
 export type { SessionSearchCursor } from './cursor.ts'

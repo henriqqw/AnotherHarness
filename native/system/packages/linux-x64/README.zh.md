@@ -2,7 +2,7 @@
 description: "为 Linux x64 提供预编译 Landlock 启动器和 POSIX flock addon。"
 kind: "package-library"
 ---
-# @anotherharness/node-addon-system-linux-x64
+# @squidharness/node-addon-system-linux-x64
 
 [English](README.md) | 中文
 

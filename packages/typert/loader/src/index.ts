@@ -22,19 +22,19 @@
  * that do not use a `./typert` artifact (hand-written wire schemas,
  * tests, non-loader compositions).
  *
- * @module @anotherharness/ah-typert-loader
+ * @module @squidharness/squid-typert-loader
  */
 
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type {} from '@anotherharness/cordis-plugin-loader'
-import type {} from '@anotherharness/ah-app-boot'
-import type {} from '@anotherharness/ah-typert-registry'
-import type { TypertContribution } from '@anotherharness/ah-typert-registry/types'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type {} from '@squidharness/cordis-plugin-loader'
+import type {} from '@squidharness/squid-app-boot'
+import type {} from '@squidharness/squid-typert-registry'
+import type { TypertContribution } from '@squidharness/squid-typert-registry/types'
 
 /** The package.json exports key naming a package's host-face typert artifact. */
 export const TYPERT_HOST_EXPORT = './typert'

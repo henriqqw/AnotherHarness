@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { StreamChunk, TokenUsage } from '@anotherharness/ah-llm'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import type { StreamChunk, TokenUsage } from '@squidharness/squid-llm'
+import type { SessionEvent } from '@squidharness/squid-session'
 import { deriveTurnTokenUsage, normalizeAttemptUsage } from '../src/turn-usage.ts'
 
 function event(seq: number, type: string, data: unknown): SessionEvent {

@@ -1,8 +1,8 @@
 /** Shared event metadata and semantic-document projection. */
 
-import { currentSessionMessageProjections } from '@anotherharness/ah-session-format-catalog/message-projections'
-import { foldSurface } from '@anotherharness/ah-session'
-import type { SessionEvent, SessionId, SessionSeq } from '@anotherharness/ah-session'
+import { currentSessionMessageProjections } from '@squidharness/squid-session-format-catalog/message-projections'
+import { foldSurface } from '@squidharness/squid-session'
+import type { SessionEvent, SessionId, SessionSeq } from '@squidharness/squid-session'
 import type { SessionEventRecord, SessionEventSearchDocument, SessionEventSurface } from './types.ts'
 import { SessionQueryError } from './config.ts'
 import { extractSessionEventText } from './extraction.ts'

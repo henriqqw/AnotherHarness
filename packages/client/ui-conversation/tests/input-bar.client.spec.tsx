@@ -9,8 +9,8 @@
 // the shell (jsdom's beforeinput lacks the ranges Lexical needs).
 
 import './control-row-dom.ts'
-import type { InboxState } from '@anotherharness/ah-agent/types'
-import type { GlobalStandardProps } from '@anotherharness/ah-client-ui-slots'
+import type { InboxState } from '@squidharness/squid-agent/types'
+import type { GlobalStandardProps } from '@squidharness/squid-client-ui-slots'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import { createPortal } from 'react-dom'
@@ -18,13 +18,13 @@ import { $getRoot, $isTextNode } from 'lexical'
 import {
   bindSnapshotSelector, conversationSnapshot as conversationFixture, makeTranslate, RemoteError,
   sessionSnapshot as sessionFixture,
-} from '@anotherharness/ah-client-test-runtime'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { SessionListState, SessionSnapshot } from '@anotherharness/ah-api-session-controller/client'
-import type { ContextPressureProjection } from '@anotherharness/ah-token-meter/client'
-import { zh as commonZh } from '@anotherharness/ah-client-locale/src/locales/zh.ts'
-import type { Context } from '@anotherharness/cordis'
-import type { SessionId } from '@anotherharness/ah-session/types'
+} from '@squidharness/squid-client-test-runtime'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { SessionListState, SessionSnapshot } from '@squidharness/squid-api-session-controller/client'
+import type { ContextPressureProjection } from '@squidharness/squid-token-meter/client'
+import { zh as commonZh } from '@squidharness/squid-client-locale/src/locales/zh.ts'
+import type { Context } from '@squidharness/cordis'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type { SubmitOutcome } from '../src/client/contract/input.ts'
 import { SessionInputShell } from '../src/client/input/facade.ts'
 import { $replaceDetectSpanWithText, $selectDetectSpan } from '../src/client/input/editor/span-map.ts'
@@ -1523,11 +1523,11 @@ describe('decorations', () => {
       shell.editor.update(() => {}, { discrete: true }) // flush the queued decoration refresh
     })
     expect(tokenSpanOf(view.container)?.textContent).toBe('/goal ')
-    expect(textarea.style.getPropertyValue('--ah-composer-hint')).toBe(JSON.stringify('目标内容'))
+    expect(textarea.style.getPropertyValue('--squid-composer-hint')).toBe(JSON.stringify('目标内容'))
     // Args typed: the hint disappears, the token style stays.
     act(() => { shell.setDraft('/goal 发布') })
     act(() => { shell.editor.update(() => {}, { discrete: true }) }) // flush the queued decoration refresh
-    expect(textarea.style.getPropertyValue('--ah-composer-hint')).toBe('')
+    expect(textarea.style.getPropertyValue('--squid-composer-hint')).toBe('')
     expect(tokenSpanOf(view.container)).not.toBeNull()
   })
 
@@ -1540,7 +1540,7 @@ describe('decorations', () => {
         { start: 0, end: 6, draftRev: shell.snapshot.draftRev },
       )
     })
-    expect(textarea.style.getPropertyValue('--ah-composer-hint')).toBe(JSON.stringify('输入目标，智能体将持续执行'))
+    expect(textarea.style.getPropertyValue('--squid-composer-hint')).toBe(JSON.stringify('输入目标，智能体将持续执行'))
   })
 
   it('the hint lookup keys on the claim name, so a localized claim token keeps the locale entry', () => {
@@ -1552,7 +1552,7 @@ describe('decorations', () => {
         { start: 0, end: 4, draftRev: shell.snapshot.draftRev },
       )
     })
-    expect(textarea.style.getPropertyValue('--ah-composer-hint')).toBe(JSON.stringify('输入目标，智能体将持续执行'))
+    expect(textarea.style.getPropertyValue('--squid-composer-hint')).toBe(JSON.stringify('输入目标，智能体将持续执行'))
   })
 
   it('suppresses placeholders throughout native composition, including a temporarily empty draft', async () => {
@@ -1583,7 +1583,7 @@ describe('decorations', () => {
     act(() => { shell.setDraft('/目标 这') })
     await act(async () => {})
     expect(textarea.hasAttribute('data-composer-composing')).toBe(false)
-    expect(textarea.style.getPropertyValue('--ah-composer-hint')).toBe('')
+    expect(textarea.style.getPropertyValue('--squid-composer-hint')).toBe('')
   })
 
   it('an inserted reference renders a real chip capsule with its icon and label', () => {

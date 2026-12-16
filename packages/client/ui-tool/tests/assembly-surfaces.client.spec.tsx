@@ -1,21 +1,21 @@
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import { toolSessionEvents } from './tool-fixtures.client.ts'
 // @vitest-environment jsdom
 /** Tool assembly acceptance through the real ui-conversation host. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, waitFor } from '@testing-library/react'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import type { ISession } from '@anotherharness/ah-api-session-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { WorkspaceId } from '@anotherharness/ah-workspace/types'
-import type { TodoItem } from '@anotherharness/ah-client-ui-conversation/client'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import type { ISession } from '@squidharness/squid-api-session-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { WorkspaceId } from '@squidharness/squid-workspace/types'
+import type { TodoItem } from '@squidharness/squid-client-ui-conversation/client'
 import {
   apply as applyChat, inject as injectChat, type ToolResultNode,
-} from '@anotherharness/ah-client-ui-chat/client'
-import type { PropsRenderSlots } from '@anotherharness/ah-client-ui-slots'
-import { SlotTestRuntime, usePinnedBrowserLanguages, stubConfigForm } from '@anotherharness/ah-client-test-runtime'
-import { apply as applyConversation, inject as injectConversation } from '@anotherharness/ah-client-ui-conversation/client'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-client-ui-chat/client'
+import type { PropsRenderSlots } from '@squidharness/squid-client-ui-slots'
+import { SlotTestRuntime, usePinnedBrowserLanguages, stubConfigForm } from '@squidharness/squid-client-test-runtime'
+import { apply as applyConversation, inject as injectConversation } from '@squidharness/squid-client-ui-conversation/client'
+import { PartialArguments } from '@squidharness/squid-util-values'
 import { apply as applyTool, inject as injectTool } from '../src/client/apply.ts'
 
 // The service reads its initial locale from the browser; these specs assert

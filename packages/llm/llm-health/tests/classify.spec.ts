@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { LlmHealthRequest } from '@anotherharness/ah-llm'
+import type { LlmHealthRequest } from '@squidharness/squid-llm'
 import { probe } from '../src/probe.ts'
 import { listing, stubFetch } from './harness.ts'
 

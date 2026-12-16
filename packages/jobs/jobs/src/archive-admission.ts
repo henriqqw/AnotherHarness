@@ -5,12 +5,12 @@
  * implementation through the seam's constructor, so it holds for each of
  * them through the abstract `list` and `kill` alone.
  *
- * @module @anotherharness/ah-jobs
+ * @module @squidharness/squid-jobs
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type { SessionId } from '@anotherharness/ah-session'
-import type { SessionActivity } from '@anotherharness/ah-workspace'
+import type { Context } from '@squidharness/cordis'
+import type { SessionId } from '@squidharness/squid-session'
+import type { SessionActivity } from '@squidharness/squid-workspace'
 import type { JobRegistry } from './index.ts'
 import type { JobView } from './view.ts'
 

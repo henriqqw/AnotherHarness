@@ -7,10 +7,10 @@
  * through the Workspace registry's archive-admission events.
  */
 
-import type { Context, Plugin } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { SessionId } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-workspace'
+import type { Context, Plugin } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import type { SessionId } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-workspace'
 
 /**
  * The gate as a plugin for `ctx.plugin(...)`: it loads once the Agent

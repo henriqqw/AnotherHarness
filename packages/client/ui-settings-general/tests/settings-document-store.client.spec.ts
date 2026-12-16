@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
-import { SettingsDescribeMirror } from '@anotherharness/ah-client-ui-settings/src/client/settings-mirror.ts'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
+import { SettingsDescribeMirror } from '@squidharness/squid-client-ui-settings/src/client/settings-mirror.ts'
 import { SettingsDocumentStore } from '../src/client/settings-document-store.ts'
 
 /** Store over a real mirror derived from the same scripted context. */

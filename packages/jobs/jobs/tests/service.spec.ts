@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { SessionId } from '@anotherharness/ah-session'
-import { JobId, JobRegistry } from '@anotherharness/ah-jobs'
+import { Context } from '@squidharness/cordis'
+import { SessionId } from '@squidharness/squid-session'
+import { JobId, JobRegistry } from '@squidharness/squid-jobs'
 import type {
   JobEvent, JobEventFilter, JobEventListener, JobHooks, JobOutputSource, JobOutputRead, JobRead, JobSpec, JobView,
-} from '@anotherharness/ah-jobs'
+} from '@squidharness/squid-jobs'
 
 /** Compile-time probe: does `Shape` carry a `Key` member? */
 type HasKey<Shape, Key extends string> = Key extends keyof Shape ? true : false
@@ -12,7 +12,7 @@ type HasKey<Shape, Key extends string> = Key extends keyof Shape ? true : false
 /**
  * Minimal concrete registry: one canned row. The Service Definition owns the
  * contract only (ids, caller-scoped operations, the event stream); the registry
- * behavior suite lives with `@anotherharness/ah-jobs-local`.
+ * behavior suite lives with `@squidharness/squid-jobs-local`.
  */
 class StubJobRegistry extends JobRegistry {
   readonly subscriptions: { filter: JobEventFilter; listener: JobEventListener }[] = []
@@ -147,6 +147,6 @@ describe('JobRegistry seam', () => {
   it('mounting the abstract seam directly fails loudly at load (stale-composition fence)', async () => {
     const ctx = new Context()
     await expect(ctx.plugin(JobRegistry as typeof StubJobRegistry))
-      .rejects.toThrow(/abstract job registry seam; load an implementation such as @anotherharness\/ah-jobs-local/)
+      .rejects.toThrow(/abstract job registry seam; load an implementation such as @squidharness\/squid-jobs-local/)
   })
 })

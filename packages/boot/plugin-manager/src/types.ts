@@ -1,19 +1,19 @@
 /** Public plugin management records shared with clients. */
-import type { Branded } from '@anotherharness/ah-brand'
-import type { PluginLocalizedMeta } from '@anotherharness/ah-package-manifest'
-import type { PluginInventoryEntry } from '@anotherharness/ah-host-plugin-inventory/types'
-export type { PluginEntryId } from '@anotherharness/ah-host-plugin-inventory/types'
-import type { PluginEntryId } from '@anotherharness/ah-host-plugin-inventory/types'
+import type { Branded } from '@squidharness/squid-brand'
+import type { PluginLocalizedMeta } from '@squidharness/squid-package-manifest'
+import type { PluginInventoryEntry } from '@squidharness/squid-host-plugin-inventory/types'
+export type { PluginEntryId } from '@squidharness/squid-host-plugin-inventory/types'
+import type { PluginEntryId } from '@squidharness/squid-host-plugin-inventory/types'
 
 /** Reasons a profile control cannot modify its target. */
 export type ReadOnlyReason = 'management-required' | 'unaddressable'
 
-/** A package whose declared AH peers reject the running AH version, without an exemption for the exact pair. */
+/** A package whose declared SQUID peers reject the running SQUID version, without an exemption for the exact pair. */
 export interface IncompatiblePlugin {
   name: string
   version: string
   runtimeVersion: string
-  /** Only the AH peer ranges the running version does not satisfy. */
+  /** Only the SQUID peer ranges the running version does not satisfy. */
   peers: Record<string, string>
 }
 
@@ -21,7 +21,7 @@ export interface IncompatiblePlugin {
 export interface ManagementError {
   code: ReadOnlyReason | 'unknown-plugin' | 'invalid-spec' | 'ambiguous-install' | 'not-bundle' | 'not-removable' | 'stop-profile' | 'bundle-in-use' | 'stale-approval' | 'incompatible-version' | 'operation-error'
   diagnostic?: string
-  /** Present with `incompatible-version`: the packages the running AH version rejects. */
+  /** Present with `incompatible-version`: the packages the running SQUID version rejects. */
   incompatible?: IncompatiblePlugin[]
 }
 
@@ -114,7 +114,7 @@ export interface PackageResult {
   kind?: PluginInstallFailureKind
   /** The manager terminated the run after it printed nothing for its silence bound; `exitCode` still reports how it ended. */
   timedOut?: boolean
-  /** Present when a compatibility check refused the run: the packages the running AH version rejects. */
+  /** Present when a compatibility check refused the run: the packages the running SQUID version rejects. */
   incompatible?: IncompatiblePlugin[]
 }
 
@@ -246,7 +246,7 @@ export interface PluginChange {
   readonly reason: 'plugin' | 'bundle' | 'install' | 'remove'
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /**
      * The profile's plugins, bundles, or composition changed: a manager

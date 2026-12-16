@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import type {
   ConversationLocationDataSource, ConversationLocationDataStore, ConversationTurnDataMap,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 
 const EMPTY_SOURCE: ConversationLocationDataSource<undefined> = {
   getSnapshot: () => undefined,

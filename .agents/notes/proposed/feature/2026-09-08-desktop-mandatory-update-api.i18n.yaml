@@ -15,8 +15,8 @@
   en: 466a06aa9765ce56
   zh: c8da26fc7d270b33
 /agent-note-desktop-mandatory-update-api/proposal/request:
-  en: eea60dc77ab14210
-  zh: 2631ec9d202b07c7
+  en: 0afd095dc79c4ade
+  zh: a1c92229110afd0a
 /agent-note-desktop-mandatory-update-api/proposal/no-mandatory-update:
   en: 4814b1bd7002d6ed
   zh: 3f0d77beb046e2fc
@@ -24,8 +24,8 @@
   en: d3ae240665143695
   zh: 486115cd2fdf35ed
 /agent-note-desktop-mandatory-update-api/proposal/errors-and-policy-matching:
-  en: ec234f9558f09682
-  zh: 3cf510a0693fc7d5
+  en: 0c5c47c246120ef6
+  zh: 0a69b31b5bc36f1f
 /agent-note-desktop-mandatory-update-api/proposal/policy-publication-and-current-decisions:
   en: d4d70e1541b2c2d1
   zh: a1b6e62a05b239be
@@ -33,11 +33,11 @@
   en: d176fc8d0eb355db
   zh: b9f60de3e4f0a3fc
 /agent-note-desktop-mandatory-update-api/alternatives-considered:
-  en: 3f46f98e44c1d211
-  zh: f364caffa7e9f74e
+  en: f881309b5bb72c0f
+  zh: 8b78cabd513b2429
 /agent-note-desktop-mandatory-update-api/acceptance-criteria:
-  en: 6804df92188f2712
-  zh: 0329da8cb0da92a7
+  en: 5f6150054aee6e30
+  zh: e7f7750914e00b8b
 /agent-note-desktop-mandatory-update-api/risks:
   en: a5689674032b188e
   zh: 06b83a878fba55b3

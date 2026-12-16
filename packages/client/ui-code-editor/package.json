@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-client-ui-code-editor",
+  "name": "@squidharness/squid-client-ui-code-editor",
   "description": "CodeMirror 6 code editor for workspace files: edit and save from the file preview with VS Code keys, conflict handling, minimap, and autocomplete",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -36,45 +36,45 @@
     "watch": "tsdown --watch"
   },
   "license": "MIT",
-  "ah": {
+  "squid": {
     "client": {
       "inject": [
-        "@anotherharness/ah-api-gateway",
-        "@anotherharness/ah-api-remotes",
-        "@anotherharness/ah-api-workspace-files",
-        "@anotherharness/ah-client-locale",
-        "@anotherharness/ah-client-resources",
-        "@anotherharness/ah-client-ui-layout",
-        "@anotherharness/ah-client-ui-renderer",
-        "@anotherharness/ah-client-ui-sidebar-documentpreview",
-        "@anotherharness/ah-client-ui-sidebar-files",
-        "@anotherharness/ah-client-ui-sidebar-right"
+        "@squidharness/squid-api-gateway",
+        "@squidharness/squid-api-remotes",
+        "@squidharness/squid-api-workspace-files",
+        "@squidharness/squid-client-locale",
+        "@squidharness/squid-client-resources",
+        "@squidharness/squid-client-ui-layout",
+        "@squidharness/squid-client-ui-renderer",
+        "@squidharness/squid-client-ui-sidebar-documentpreview",
+        "@squidharness/squid-client-ui-sidebar-files",
+        "@squidharness/squid-client-ui-sidebar-right"
       ],
       "platform": "web"
     }
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-api-gateway": "workspace:*",
-    "@anotherharness/ah-api-remotes": "workspace:*",
-    "@anotherharness/ah-api-workspace-files": "workspace:*",
-    "@anotherharness/ah-client-locale": "workspace:*",
-    "@anotherharness/ah-client-resources": "workspace:*",
-    "@anotherharness/ah-client-store": "workspace:*",
-    "@anotherharness/ah-client-test-runtime": "workspace:*",
-    "@anotherharness/ah-client-ui-dockkit": "workspace:*",
-    "@anotherharness/ah-client-ui-layout": "workspace:*",
-    "@anotherharness/ah-client-ui-primitives": "workspace:*",
-    "@anotherharness/ah-client-ui-renderer": "workspace:*",
-    "@anotherharness/ah-client-ui-sidebar-documentpreview": "workspace:*",
-    "@anotherharness/ah-client-ui-sidebar-files": "workspace:*",
-    "@anotherharness/ah-client-ui-sidebar-right": "workspace:*",
-    "@anotherharness/ah-client-ui-slots": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-util-workspace-path": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
+    "@squidharness/squid-api-gateway": "workspace:*",
+    "@squidharness/squid-api-remotes": "workspace:*",
+    "@squidharness/squid-api-workspace-files": "workspace:*",
+    "@squidharness/squid-client-locale": "workspace:*",
+    "@squidharness/squid-client-resources": "workspace:*",
+    "@squidharness/squid-client-store": "workspace:*",
+    "@squidharness/squid-client-test-runtime": "workspace:*",
+    "@squidharness/squid-client-ui-dockkit": "workspace:*",
+    "@squidharness/squid-client-ui-layout": "workspace:*",
+    "@squidharness/squid-client-ui-primitives": "workspace:*",
+    "@squidharness/squid-client-ui-renderer": "workspace:*",
+    "@squidharness/squid-client-ui-sidebar-documentpreview": "workspace:*",
+    "@squidharness/squid-client-ui-sidebar-files": "workspace:*",
+    "@squidharness/squid-client-ui-sidebar-right": "workspace:*",
+    "@squidharness/squid-client-ui-slots": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-util-workspace-path": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
     "@codemirror/autocomplete": "6.20.4",
     "@codemirror/commands": "6.11.1",
     "@codemirror/lang-cpp": "6.0.3",

@@ -5,14 +5,14 @@
  */
 import {
   type SessionListState, type SessionSearchResultItem, type SessionSummary,
-} from '@anotherharness/ah-api-session-controller/client'
-import type { WorkspaceId, WorkspaceView } from '@anotherharness/ah-api-workspace-controller/client'
+} from '@squidharness/squid-api-session-controller/client'
+import type { WorkspaceId, WorkspaceView } from '@squidharness/squid-api-workspace-controller/client'
 import type {
   SessionStatusSnapshot,
-} from '@anotherharness/ah-client-ui-session/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { assertNever } from '@anotherharness/ah-util-values'
-import { workspaceTitleOf } from '@anotherharness/ah-util-workspace-path'
+} from '@squidharness/squid-client-ui-session/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { assertNever } from '@squidharness/squid-util-values'
+import { workspaceTitleOf } from '@squidharness/squid-util-workspace-path'
 
 /** Group key for Sessions outside every Workspace. */
 export const UNGROUPED_KEY = ''

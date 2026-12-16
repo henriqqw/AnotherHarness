@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-terminal-bash",
-  "description": "Persistent shell PTY backend over the AnotherHarness subprocess terminal primitive",
+  "name": "@squidharness/squid-terminal-bash",
+  "description": "Persistent shell PTY backend over the SQUID subprocess terminal primitive",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -27,32 +27,32 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-terminal": "workspace:*",
-    "@anotherharness/ah-sandbox": "workspace:*",
-    "@anotherharness/ah-sandbox-policy": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-working-directory": "workspace:*"
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-terminal": "workspace:*",
+    "@squidharness/squid-sandbox": "workspace:*",
+    "@squidharness/squid-sandbox-policy": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-working-directory": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/ah-lazy-require": "workspace:*",
-    "@anotherharness/ah-pwsh-local": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/squid-lazy-require": "workspace:*",
+    "@squidharness/squid-pwsh-local": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
     "@xterm/headless": "^6.0.0"
   },
   "devDependencies": {
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-agent-loop-testkit": "workspace:*",
-    "@anotherharness/ah-terminal": "workspace:*",
-    "@anotherharness/ah-sandbox": "workspace:*",
-    "@anotherharness/ah-sandbox-policy": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/ah-subprocess-local": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-working-directory": "workspace:*"
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-agent-loop-testkit": "workspace:*",
+    "@squidharness/squid-terminal": "workspace:*",
+    "@squidharness/squid-sandbox": "workspace:*",
+    "@squidharness/squid-sandbox-policy": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/squid-subprocess-local": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-working-directory": "workspace:*"
   }
 }

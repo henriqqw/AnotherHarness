@@ -1,10 +1,10 @@
 /** Resolve CWD-keyed Electron storage after the authoritative Workspace list has arrived. */
-import type { WorkspaceSource } from '@anotherharness/ah-api-workspace-controller/client'
+import type { WorkspaceSource } from '@squidharness/squid-api-workspace-controller/client'
 
 /**
  * Use the Workspace's canonical CWD, not its record id; ungrouped Sessions remain isolated.
  * @param source - authoritative Workspace membership.
- * @param sessionId - owning AH Session.
+ * @param sessionId - owning SQUID Session.
  * @param signal - guest initialization lifetime.
  * @returns the storage account for this occurrence.
  */

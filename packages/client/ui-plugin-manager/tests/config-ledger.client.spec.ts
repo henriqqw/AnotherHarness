@@ -57,13 +57,13 @@ describe('configLedgerSource', () => {
     let title = 'Shell'
     b.register('plugins.item', { id: 'bash', label: () => title })
     b.register('plugins.item', { id: 'loop', label: 'Agent loop' })
-    b.register('plugins.bundle.config', { key: 'ah-x' })
-    b.register('plugins.row.config', { key: rowConfigKey('ah-x', 'row') })
+    b.register('plugins.bundle.config', { key: 'squid-x' })
+    b.register('plugins.row.config', { key: rowConfigKey('squid-x', 'row') })
 
     expect(source.getSnapshot()).toEqual({
       items: [{ id: 'bash', label: 'Shell' }, { id: 'loop', label: 'Agent loop' }],
-      bundles: new Set(['ah-x']),
-      rows: new Set(['ah-x#row']),
+      bundles: new Set(['squid-x']),
+      rows: new Set(['squid-x#row']),
     })
     // A label thunk is re-read when the locale moves, not before.
     title = '终端'

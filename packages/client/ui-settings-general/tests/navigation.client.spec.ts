@@ -4,15 +4,15 @@
  * the assembled web client (spec client/0004 AC-2, AC-3, AC-4, AC-5).
  */
 import { describe, expect, vi } from 'vitest'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-settings/client'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { createClientTest, type TestClient, webApp } from '@anotherharness/ah-client-test-runtime/src/assembly/index.ts'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-settings/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { createClientTest, type TestClient, webApp } from '@squidharness/squid-client-test-runtime/src/assembly/index.ts'
 import type { SettingsRootInjected } from '../src/client/shell-contract.ts'
 import type { GeneralSectionInjected } from '../src/client/GeneralSection.tsx'
 import type { createSettingsShellStore } from '../src/client/shell-store.ts'
 
-const SELF = '@anotherharness/ah-client-ui-settings-general'
+const SELF = '@squidharness/squid-client-ui-settings-general'
 const it = createClientTest({ roster: webApp })
 /** The whole roster's first boot pays the cold module transform of every plugin package. */
 const COLD_BOOT_TIMEOUT_MS = 60_000

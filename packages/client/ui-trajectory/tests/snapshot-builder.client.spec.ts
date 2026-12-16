@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { RequestView } from '@anotherharness/ah-client-ui-conversation/client'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+import type { RequestView } from '@squidharness/squid-client-ui-conversation/client'
+import { PartialArguments } from '@squidharness/squid-util-values'
 import type {
   TrajectoryContribution, TrajectoryConversationViewNode, TrajectoryRequestHeaderState,
 } from '../src/client/trajectory-contract.ts'

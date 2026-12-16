@@ -1,5 +1,5 @@
 /**
- * User patch-layer behavior of `ah-app-boot`: the optional patch-list loader
+ * User patch-layer behavior of `squid-app-boot`: the optional patch-list loader
  * (a profile's `cordis.patch.yml`) and `boot()` applying the user layer over
  * a real Loader tree with live file watching.
  */
@@ -9,17 +9,17 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { FSWatcher, type ChokidarOptions } from 'chokidar'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import Hmr from '../src/index.ts'
-import Timer from '@anotherharness/cordis-plugin-timer'
+import Timer from '@squidharness/cordis-plugin-timer'
 import {
   boot,
   loadOptionalPatches,
   PROFILE_PATCH_FILENAME,
   reconcileProfilePatches,
-} from '@anotherharness/ah-app-boot'
+} from '@squidharness/squid-app-boot'
 
-const NAME = 'ah-test-bin'
+const NAME = 'squid-test-bin'
 
 const configWatch = vi.hoisted(() => ({
   create: undefined as ((options?: ChokidarOptions) => FSWatcher) | undefined,
@@ -41,7 +41,7 @@ afterAll(() => {
 })
 
 const tmp = (): string => {
-  const dir = mkdtempSync(join(tmpdir(), 'ah-user-patches-'))
+  const dir = mkdtempSync(join(tmpdir(), 'squid-user-patches-'))
   tempRoots.push(dir)
   return dir
 }

@@ -1,11 +1,11 @@
 /** Live Session projection state with reconnect baselines. */
 
-import type { Context } from '@anotherharness/cordis'
-import { Deque } from '@anotherharness/ah-deque'
+import type { Context } from '@squidharness/cordis'
+import { Deque } from '@squidharness/squid-deque'
 import type {
   Session, SessionId,
-} from '@anotherharness/ah-session'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-session'
+import type { JsonValue } from '@squidharness/squid-util-values'
 import type {
   SessionControlBaseline,
   SessionControlFrame,

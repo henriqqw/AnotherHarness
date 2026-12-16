@@ -6,15 +6,15 @@
  * roster's Connection, and it survives a Loader rebuild of the declarer.
  */
 import { describe, expect, onTestFinished, vi } from 'vitest'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import { createClientTest, type TestClient, webApp } from '@anotherharness/ah-client-test-runtime/src/assembly/index.ts'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import { createClientTest, type TestClient, webApp } from '@squidharness/squid-client-test-runtime/src/assembly/index.ts'
 import { inject } from '../src/client/index.ts'
 import type { SettingsRootInjected } from '../src/client/shell-contract.ts'
 import { SettingsRoot } from '../src/client/SettingsRoot.tsx'
 import type { DesktopUpdatePresentation } from '../src/types.ts'
 
-const SELF = '@anotherharness/ah-client-ui-settings-general'
-const SIDEBAR = '@anotherharness/ah-client-ui-sidebar'
+const SELF = '@squidharness/squid-client-ui-settings-general'
+const SIDEBAR = '@squidharness/squid-client-ui-sidebar'
 const it = createClientTest({ roster: webApp })
 /** The whole roster's first boot pays the cold module transform of every plugin package. */
 const COLD_BOOT_TIMEOUT_MS = 60_000
@@ -55,7 +55,7 @@ describe('ui-settings-general shell', () => {
     const off = vi.fn()
     const subscribe = vi.fn((listener: typeof publish) => { publish = listener; return off })
     const open = vi.fn(async () => {})
-    vi.stubGlobal('ahDesktop', { protocolVersion: 1, updates: { status: () => initial.promise, subscribe, open } })
+    vi.stubGlobal('squidDesktop', { protocolVersion: 1, updates: { status: () => initial.promise, subscribe, open } })
     onTestFinished(() => { vi.unstubAllGlobals(); initial.resolve({ phase: 'idle' }) })
     const c = await start()
     const row = injectedOf(c)
@@ -110,7 +110,7 @@ describe('ui-settings-general shell', () => {
   })
 
   it('shows Account first in Desktop while signed in and removes it on sign-out', async ({ start }) => {
-    vi.stubGlobal('ahDesktop', {})
+    vi.stubGlobal('squidDesktop', {})
     onTestFinished(() => { vi.unstubAllGlobals() })
     const c = await start()
     const { sections } = injectedOf(c).hooks

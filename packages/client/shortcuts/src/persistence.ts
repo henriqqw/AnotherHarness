@@ -1,6 +1,6 @@
 /** Serialized preference transactions; storage owners publish only accepted writes or read diagnostics. */
-import { randomUUID } from '@anotherharness/ah-util-crypto'
-import type { Branded } from '@anotherharness/ah-brand'
+import { randomUUID } from '@squidharness/squid-util-crypto'
+import type { Branded } from '@squidharness/squid-brand'
 import { editShortcutDocument, effectiveShortcuts, parseShortcutDocument } from './configuration.ts'
 import type { BindingIssue, ShortcutDefinition, ShortcutDocument, ShortcutEdit } from './configuration.ts'
 import type { ShortcutCommandId, ShortcutPlatform, ShortcutRuntime } from './binding.ts'

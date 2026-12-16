@@ -1,8 +1,8 @@
 import {
   type AssistantLiveChunkEvent, type SessionEventLike, type SessionEventLikeEntry,
-} from '@anotherharness/ah-api-session-controller/client'
-import { notifySubscribers } from '@anotherharness/ah-client-store'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
+} from '@squidharness/squid-api-session-controller/client'
+import { notifySubscribers } from '@squidharness/squid-client-store'
+import type { SessionEvent } from '@squidharness/squid-session/types'
 import type {
   ConversationLocation, ConversationLocationData,
   ConversationLocationDataSource, ConversationLocationDataStore, ConversationStepDataMap,

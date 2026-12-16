@@ -10,7 +10,7 @@ Status: implemented
 
 ## 决策
 
-`@anotherharness/ah-session-usage` 注册仅 Host 的投影单元 `usageLedger`，并提供 `usage` Remote 命名空间。[包 README](../../../../packages/session/session-usage/README.zh.md) 负责其 Config 和 Remote 参考。
+`@squidharness/squid-session-usage` 注册仅 Host 的投影单元 `usageLedger`，并提供 `usage` Remote 命名空间。[包 README](../../../../packages/session/session-usage/README.zh.md) 负责其 Config 和 Remote 参考。
 
 - 该单元只计算位于会话继承切点及之后的事件；路由和步骤跟踪也读取继承事件，因此分叉会话自己的首次尝试也有路由。
 - 行按 UTC 小时、类型（`chat` | `compaction`）、提供方和模型为键，只保存计数器。Host 按请求的时区把小时换算为本地日期；比率由客户端推导。

@@ -19,10 +19,10 @@
 
 - insert:
     - id: replay
-      name: '@anotherharness/ah-llm-replay'
+      name: '@squidharness/squid-llm-replay'
       config:
-        file: !!js process.env.AH_SNAPSHOT_FILE
-        overrideFile: !!js process.env.AH_SNAPSHOT_OVERRIDE
+        file: !!js process.env.SQUID_SNAPSHOT_FILE
+        overrideFile: !!js process.env.SQUID_SNAPSHOT_OVERRIDE
 
     # Publish the persisted agent before the driver selects the single root.
     - id: resumed-agent

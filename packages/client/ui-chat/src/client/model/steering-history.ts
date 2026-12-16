@@ -1,7 +1,7 @@
 /** Reconstruct durable steering identity from the event-sourced agent inbox. */
 
-import type { SessionEvent } from '@anotherharness/ah-session/types'
-import type { InboxTarget } from '@anotherharness/ah-agent/types'
+import type { SessionEvent } from '@squidharness/squid-session/types'
+import type { InboxTarget } from '@squidharness/squid-agent/types'
 
 /** Minimal pending identity retained while replaying durable inbox splices. */
 interface PendingIdentity {

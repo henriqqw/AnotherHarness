@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createScope, scopeOf } from '@anotherharness/ah-scope'
-import type { Scope, ScopeKey } from '@anotherharness/ah-scope'
-import SystemPrompt, { TOOL_ORDER_REST, renderContextSnapshot, renderPrompt } from '@anotherharness/ah-system-prompt'
-import type { Config, PromptAssembly } from '@anotherharness/ah-system-prompt'
+import { Context } from '@squidharness/cordis'
+import { createScope, scopeOf } from '@squidharness/squid-scope'
+import type { Scope, ScopeKey } from '@squidharness/squid-scope'
+import SystemPrompt, { TOOL_ORDER_REST, renderContextSnapshot, renderPrompt } from '@squidharness/squid-system-prompt'
+import type { Config, PromptAssembly } from '@squidharness/squid-system-prompt'
 
 async function mount(config: Config = {}): Promise<Context> {
   const ctx = new Context()

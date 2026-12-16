@@ -1,6 +1,6 @@
 /** Realm-local retention and identity for live objects referenced by Inspector snapshots. */
 
-import { randomUUID } from '@anotherharness/ah-util-crypto'
+import { randomUUID } from '@squidharness/squid-util-crypto'
 import { inspectorId } from '../identity.ts'
 import {
   type InspectorObjectHandle,
@@ -8,7 +8,7 @@ import {
 } from './ids.ts'
 import type { InspectorObjectReference } from './object-reference.ts'
 
-const REGISTRIES_SYMBOL = 'ah.inspector.realm-object-registries'
+const REGISTRIES_SYMBOL = 'squid.inspector.realm-object-registries'
 const MAX_FIBER_WRAPPER_DEPTH = 8
 
 /** Self-contained function sent through CDP to identify its `this` object in the inspected realm. */

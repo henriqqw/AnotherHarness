@@ -3,7 +3,7 @@ description: "Computer-use provider registration for deployments that enable one
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-computer-use
+# @squidharness/squid-computer-use
 
 English | [中文](README.zh.md)
 
@@ -28,10 +28,10 @@ A deployment can enable one computer-use provider at a time. Loading another pro
 Mount the service once beside the chosen provider in a Cordis composition:
 
 ```yaml
-- name: '@anotherharness/ah-computer-use'
+- name: '@squidharness/squid-computer-use'
 ```
 
-The service has no configuration. Provider plugins inject `computerUse` and call `ctx.computerUse.register(ComputerUseProviderName(name))`; the brand is exported from `@anotherharness/ah-computer-use/brand`. The returned effect disposer releases that registration.
+The service has no configuration. Provider plugins inject `computerUse` and call `ctx.computerUse.register(ComputerUseProviderName(name))`; the brand is exported from `@squidharness/squid-computer-use/brand`. The returned effect disposer releases that registration.
 
 Providers stop admitting tool calls, close their resources, and await owned work before releasing the registration. `ctx.computerUse.providerName` reports the registered name until release.
 
@@ -73,7 +73,7 @@ Registration does not alter model requests. Provider-owned tools and guidance de
 
 The service limits registrations within its Cordis service instance.
 
-- **Shared desktop** — concurrent Sessions and separate AH processes can operate the same desktop; callers coordinate whole computer-use workflows.
+- **Shared desktop** — concurrent Sessions and separate SQUID processes can operate the same desktop; callers coordinate whole computer-use workflows.
 - **Provider selection** — configuration selects the provider; the model cannot switch registered drivers at runtime.
 
 <a id="dev-note"></a>

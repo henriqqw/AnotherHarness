@@ -287,8 +287,8 @@
   background: var(--dsw-alias-bg-layer-2);
   /* Elevated surface: the scrollbar thumb takes the l2 elevation tokens
      (see ui-theme styles/scrollbar.css for the rebinding contract). */
-  --ah-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
-  --ah-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
+  --squid-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
+  --squid-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
   font-family: var(--ds-font-family-code);
   font-size: 12px;
   line-height: 1.5;

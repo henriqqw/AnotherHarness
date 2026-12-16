@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { jsonSchemaToPy, renderToolsSdkPy } from '@anotherharness/ah-tools/src/py-types.ts'
-import { parameterSchemaSpecToJsonSchema } from '@anotherharness/ah-tools'
-import type { ToolSdkSchema } from '@anotherharness/ah-tools/src/ts-types.ts'
+import { jsonSchemaToPy, renderToolsSdkPy } from '@squidharness/squid-tools/src/py-types.ts'
+import { parameterSchemaSpecToJsonSchema } from '@squidharness/squid-tools'
+import type { ToolSdkSchema } from '@squidharness/squid-tools/src/ts-types.ts'
 
 describe('jsonSchemaToPy', () => {
   it('maps the defineTool DSL subset', () => {

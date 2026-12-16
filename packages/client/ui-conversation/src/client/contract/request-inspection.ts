@@ -1,5 +1,5 @@
-import type { ContentBlock, ToolSchema } from '@anotherharness/ah-llm/types'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
+import type { ContentBlock, ToolSchema } from '@squidharness/squid-llm/types'
+import type { SessionEvent } from '@squidharness/squid-session/types'
 import type {
   AssistantProviderMetadataView, AssistantRequestConfig,
 } from './records.ts'

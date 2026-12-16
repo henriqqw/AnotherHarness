@@ -3,9 +3,9 @@
 
 import { act, cleanup, fireEvent, render, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, onTestFinished, vi } from 'vitest'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { bindSnapshotSelector, makeTranslate, sessionSnapshot } from '@anotherharness/ah-client-test-runtime'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { bindSnapshotSelector, makeTranslate, sessionSnapshot } from '@squidharness/squid-client-test-runtime'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { SessionInspectorView, type SessionInspectorProps } from '../src/client/views/View.tsx'
 import type { InspectorChatTarget, InspectorObjectReference } from '../src/client/views/objects.ts'
 import type { InspectorRecord, InspectorRow } from '../src/client/views/table-model.ts'

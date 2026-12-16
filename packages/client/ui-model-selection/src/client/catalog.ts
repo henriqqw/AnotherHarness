@@ -1,8 +1,8 @@
 /** One Host-generation model catalog shared by every Session selector. */
 
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type { ModelCatalog, ModelSelection, ModelProviderGroup } from '@anotherharness/ah-api-remotes/client'
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type { ModelCatalog, ModelSelection, ModelProviderGroup } from '@squidharness/squid-api-remotes/client'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
 
 /** Observable lifecycle of the shared model catalog. */
 export interface ModelCatalogState {

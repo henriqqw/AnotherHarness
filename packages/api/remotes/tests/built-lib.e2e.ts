@@ -47,7 +47,7 @@ describe.skipIf(!requiredArtifacts)('Goal Remote built LIB chain', () => {
     }).map(([key, path]) => [key, artifactUrl(path)]))
     const script = `
       import { createServer } from 'node:http'
-      import * as cordis from '@anotherharness/cordis'
+      import * as cordis from '@squidharness/cordis'
       import * as zod from 'zod'
 
       const urls = ${JSON.stringify(urls)}
@@ -162,17 +162,17 @@ describe.skipIf(!requiredArtifacts)('Goal Remote built LIB chain', () => {
           const handoff = handoffs.get(id)
           if (handoff === undefined) throw new Error('missing Client bundle handoff ' + id)
           return handoff.factory(specifier => {
-            if (specifier === '@anotherharness/cordis') return cordis
+            if (specifier === '@squidharness/cordis') return cordis
             if (specifier === 'zod') return zod
             throw new Error('unexpected Client external ' + specifier)
           })
         }
         const client = new Context()
         for (const id of [
-          '@anotherharness/ah-typert-registry',
-          '@anotherharness/ah-client-connection',
-          '@anotherharness/ah-api-gateway',
-          '@anotherharness/ah-api-remotes',
+          '@squidharness/squid-typert-registry',
+          '@squidharness/squid-client-connection',
+          '@squidharness/squid-api-gateway',
+          '@squidharness/squid-api-remotes',
         ]) {
           const plugin = instantiate(id)
           await client.plugin({ inject: plugin.inject, apply: plugin.apply })

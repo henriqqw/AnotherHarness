@@ -13,10 +13,10 @@ import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, vi } from 'vitest'
-import { bootInjections, orderByModuleGraph } from '@anotherharness/ah-client-modules'
-import type { ClientModuleLoaderTarget, WebBootEntry, WebBootGraph } from '@anotherharness/ah-client-modules/client'
-import type { RemoteMock } from '@anotherharness/ah-remote-mock'
-import { AppWebEntry } from '@anotherharness/ah-client-web'
+import { bootInjections, orderByModuleGraph } from '@squidharness/squid-client-modules'
+import type { ClientModuleLoaderTarget, WebBootEntry, WebBootGraph } from '@squidharness/squid-client-modules/client'
+import type { RemoteMock } from '@squidharness/squid-remote-mock'
+import { AppWebEntry } from '@squidharness/squid-client-web'
 import {
   createAssembledRemote, type AssembledRemote, type AssembledRemoteOptions,
 } from './assembled-remote.ts'
@@ -36,7 +36,7 @@ interface AssembledBootOptions {
 interface ClientPackageManifest {
   name?: string
   exports?: Record<string, string | { default?: string }>
-  ah?: {
+  squid?: {
     client?: {
       platform?: string
       inject?: string[]
@@ -71,7 +71,7 @@ const workspacePackageManifests = new Map(globSync('packages/*/*/package.json', 
   if (pkg.name === undefined) throw new Error(`assembled boot: workspace package has no name: ${path}`)
   return [pkg.name, path]
 }))
-const appBoot = await import(pathToFileURL(webBundleResolver.resolve('@anotherharness/ah-app-boot')).href) as unknown as BootComposition
+const appBoot = await import(pathToFileURL(webBundleResolver.resolve('@squidharness/squid-app-boot')).href) as unknown as BootComposition
 
 function resolvePackageManifest(specifier: string): string | undefined {
   return workspacePackageManifests.get(specifier)
@@ -81,7 +81,7 @@ function resolveClientExport(packagePath: string, pkg: ClientPackageManifest): s
   const declared = pkg.exports?.['./client']
   const relative = typeof declared === 'string' ? declared : declared?.default
   if (relative === undefined) {
-    throw new Error(`assembled boot: ${pkg.name ?? packagePath} declares ah.client without a ./client export`)
+    throw new Error(`assembled boot: ${pkg.name ?? packagePath} declares squid.client without a ./client export`)
   }
   return resolve(dirname(packagePath), relative)
 }
@@ -90,10 +90,10 @@ function resolveClientExport(packagePath: string, pkg: ClientPackageManifest): s
 const comboReference = (ids: readonly string[], rev: string): string =>
   `plugins/??${ids.map(id => `${id}/client.js`).join(',')}&rev=${rev}`
 
-/** Derive the assembled browser graph from the same bundle patches and package declarations as `ah web`. */
+/** Derive the assembled browser graph from the same bundle patches and package declarations as `squid web`. */
 function loadAssembledPlugins(): readonly AssembledPlugin[] {
   const entries = appBoot.composeEntries(BUNDLE_LAYERS.map((layer) => {
-    const declared = (JSON.parse(readFileSync(layer.manifest, 'utf8')) as { ah: { bundle: { patch: string | string[] } } }).ah.bundle
+    const declared = (JSON.parse(readFileSync(layer.manifest, 'utf8')) as { squid: { bundle: { patch: string | string[] } } }).squid.bundle
     return appBoot.bundlePatchPaths(layer.dir, declared).flatMap(patch => appBoot.loadOverlayPatches('assembled boot', patch))
   }))
   const plugins = new Map<string, AssembledPlugin>()
@@ -102,7 +102,7 @@ function loadAssembledPlugins(): readonly AssembledPlugin[] {
     const packagePath = resolvePackageManifest(entry.name)
     if (packagePath === undefined) continue
     const pkg = JSON.parse(readFileSync(packagePath, 'utf8')) as ClientPackageManifest
-    const declaration = pkg.ah?.client
+    const declaration = pkg.squid?.client
     if (declaration?.platform !== 'web') continue
     if (pkg.name !== entry.name) {
       throw new Error(`assembled boot: ${entry.name} resolved package ${pkg.name ?? '<unnamed>'}`)
@@ -127,7 +127,7 @@ function loadAssembledPlugins(): readonly AssembledPlugin[] {
 
 const PLUGINS = loadAssembledPlugins()
 
-const BOOTSTRAP_IDS = ['@anotherharness/ah-client-modules'] as const
+const BOOTSTRAP_IDS = ['@squidharness/squid-client-modules'] as const
 
 /** Build the fixture graph after applying per-scenario package exclusions. */
 function bootGraph(plugins: readonly AssembledPlugin[]): WebBootGraph {
@@ -176,9 +176,9 @@ function bundleTable(graph: WebBootGraph, plugins: readonly AssembledPlugin[]): 
 }
 
 interface FixtureWindow extends Window {
-  __AH_BOOT__?: WebBootGraph
+  __SQUID_BOOT__?: WebBootGraph
   __ModuleLoader__?: ClientModuleLoaderTarget
-  __AH_TRANSPORT__?: { readonly rpc: RemoteMock['rpc'] }
+  __SQUID_TRANSPORT__?: { readonly rpc: RemoteMock['rpc'] }
 }
 
 class ResizeObserverStub {
@@ -227,7 +227,7 @@ export function installAssembledBootEnv(): void {
     // locale setting, so pinning the navigator selects English.
     Object.defineProperty(navigator, 'languages', { value: ['en-US'], configurable: true })
     Object.defineProperty(navigator, 'language', { value: 'en-US', configurable: true })
-    document.title = 'AnotherHarness'
+    document.title = 'SQUID'
     vi.stubGlobal('ResizeObserver', ResizeObserverStub)
     vi.stubGlobal('EventSource', EventSourceStub)
     vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) =>
@@ -250,9 +250,9 @@ export function installAssembledBootEnv(): void {
     unmount = undefined
     mountedRemote = undefined
     cleanup()
-    delete win.__AH_BOOT__
+    delete win.__SQUID_BOOT__
     delete win.__ModuleLoader__
-    delete win.__AH_TRANSPORT__
+    delete win.__SQUID_TRANSPORT__
     document.body.innerHTML = ''
     document.head.querySelectorAll('style[data-plugin]').forEach((style) => { style.remove() })
     document.title = ''
@@ -280,15 +280,15 @@ export function mountAssembledApp(options: AssembledBootOptions = {}): Assembled
   const plugins = PLUGINS.filter(plugin => !excluded.has(plugin.id))
   const remote = createAssembledRemote(options.remote)
   mountedRemote = remote.mock
-  win.__AH_TRANSPORT__ = { rpc: remote.mock.rpc }
+  win.__SQUID_TRANSPORT__ = { rpc: remote.mock.rpc }
   history.replaceState(null, '', '/')
   const root = document.createElement('div')
   root.id = 'root'
   document.body.appendChild(root)
   const graph = bootGraph(plugins)
   const bundles = bundleTable(graph, plugins)
-  win.__AH_BOOT__ = graph
-  const [facadeRow] = bootInjections(win.__AH_BOOT__)
+  win.__SQUID_BOOT__ = graph
+  const [facadeRow] = bootInjections(win.__SQUID_BOOT__)
   if (facadeRow?.kind !== 'script') throw new Error('missing injected ModuleLoader facade row')
   ;(0, eval)(facadeRow.text)
   // Mirror the blocking Host-injected bootstrap batch before the Vite entry calls create().
@@ -349,7 +349,7 @@ export function hasClass(el: Element, name: string): boolean {
 
 /**
  * Whether this run rewrites its golden instead of comparing against it, set by
- * the snapshot gate's `AH_SNAPSHOT` mode (`record` re-runs the scenarios from
+ * the snapshot gate's `SQUID_SNAPSHOT` mode (`record` re-runs the scenarios from
  * scratch, `refresh` re-derives the expected text from the existing ones).
  */
-export const REFRESHING_GOLDEN = process.env.AH_SNAPSHOT === 'record' || process.env.AH_SNAPSHOT === 'refresh'
+export const REFRESHING_GOLDEN = process.env.SQUID_SNAPSHOT === 'record' || process.env.SQUID_SNAPSHOT === 'refresh'

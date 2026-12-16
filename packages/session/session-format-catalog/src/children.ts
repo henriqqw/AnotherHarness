@@ -1,8 +1,8 @@
 /** Bind parent-specific child evidence into the static first-party migration inventory. */
 
-import { createSessionFormatCatalog } from '@anotherharness/ah-session-format'
-import type { SessionFormatCatalog, SessionFormatJsonValue } from '@anotherharness/ah-session-format'
-import { createSessionFormatV3ToV4, sessionFormatV3ToV4 } from '@anotherharness/ah-session-format-v3-to-v4'
+import { createSessionFormatCatalog } from '@squidharness/squid-session-format'
+import type { SessionFormatCatalog, SessionFormatJsonValue } from '@squidharness/squid-session-format'
+import { createSessionFormatV3ToV4, sessionFormatV3ToV4 } from '@squidharness/squid-session-format-v3-to-v4'
 import { sessionFormatCatalogOptions } from './generated.ts'
 
 /**

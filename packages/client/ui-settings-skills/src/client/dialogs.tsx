@@ -1,7 +1,7 @@
 /** The Skills section's dialogs: the install review, the installed-skill viewer, and the removal confirmation. */
 import type { ReactNode } from 'react'
-import type { InstalledSkillView, SkillFileView } from '@anotherharness/ah-api-remotes/client'
-import { Button, fileSizeText, Modal, Tag } from '@anotherharness/ah-client-ui-primitives'
+import type { InstalledSkillView, SkillFileView } from '@squidharness/squid-api-remotes/client'
+import { Button, fileSizeText, Modal, Tag } from '@squidharness/squid-client-ui-primitives'
 import type { SkillReviewState, SkillsFailure } from './skills-store.ts'
 import { failureText, sourceLocation, type SkillsTranslate } from './text.ts'
 import css from './SkillsSection.module.css'

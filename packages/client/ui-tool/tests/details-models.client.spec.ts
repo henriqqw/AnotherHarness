@@ -1,19 +1,19 @@
 // @vitest-environment jsdom
 /** Detail adapters accept the exact recorded result text and retain safe fallback paths. */
 import { describe, expect, it } from 'vitest'
-import type { ToolResultNode } from '@anotherharness/ah-client-ui-chat/client'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { en, zh } from '@anotherharness/ah-client-ui-conversation/src/client/locales.ts'
-import { en as commonEn } from '@anotherharness/ah-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@anotherharness/ah-client-locale/src/locales/zh.ts'
-import { statusLine } from '@anotherharness/ah-tool-jobs/src/render.ts'
-import { presentation } from '@anotherharness/ah-tool-session-query/src/presentation.ts'
-import { renderList, renderRead, renderSpawn } from '@anotherharness/ah-tool-terminal/src/render.ts'
-import { formatSpillNotice } from '@anotherharness/ah-spill-policy/notice'
+import type { ToolResultNode } from '@squidharness/squid-client-ui-chat/client'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { en, zh } from '@squidharness/squid-client-ui-conversation/src/client/locales.ts'
+import { en as commonEn } from '@squidharness/squid-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@squidharness/squid-client-locale/src/locales/zh.ts'
+import { statusLine } from '@squidharness/squid-tool-jobs/src/render.ts'
+import { presentation } from '@squidharness/squid-tool-session-query/src/presentation.ts'
+import { renderList, renderRead, renderSpawn } from '@squidharness/squid-tool-terminal/src/render.ts'
+import { formatSpillNotice } from '@squidharness/squid-spill-policy/notice'
 import { detailBadge, detailJson, detailList, detailRecord, inspectionItems, nonempty } from '../src/client/tool/models/detail-model-shared.ts'
 import { detailsCardModel } from '../src/client/tool/models/details-card-model.ts'
-import { SpillLocator } from '@anotherharness/ah-spill'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+import { SpillLocator } from '@squidharness/squid-spill'
+import { PartialArguments } from '@squidharness/squid-util-values'
 
 const t = makeTranslate(en, commonEn)
 

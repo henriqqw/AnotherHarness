@@ -1,7 +1,7 @@
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type {
   ConversationNodeDefinition, ConversationPreviousContext,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 
 interface InboxIdentity {
   readonly id: string

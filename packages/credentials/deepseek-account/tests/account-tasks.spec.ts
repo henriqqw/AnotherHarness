@@ -1,6 +1,6 @@
 /** Account cancellation follows logged routes and the owning plugin lifetime. */
-import { Context } from '@anotherharness/cordis'
-import { LlmError } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import { LlmError } from '@squidharness/squid-llm'
 import { expect, it, vi } from 'vitest'
 import { installAccountTaskCancellation } from '../src/account-tasks.ts'
 

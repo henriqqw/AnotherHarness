@@ -1,18 +1,18 @@
 /**
  * Continuation integration markers and host adapters outside the public
  * Service Definition and model-facing Agent messaging contract.
- * @module @anotherharness/ah-subagent/internal
+ * @module @squidharness/squid-subagent/internal
  */
 
-import type { Agent } from '@anotherharness/ah-agent'
-import type { ContentBlock, MessageId, MessageSource } from '@anotherharness/ah-llm'
-import type { SessionId } from '@anotherharness/ah-session'
-import type { ToolDefinition } from '@anotherharness/ah-tools'
+import type { Agent } from '@squidharness/squid-agent'
+import type { ContentBlock, MessageId, MessageSource } from '@squidharness/squid-llm'
+import type { SessionId } from '@squidharness/squid-session'
+import type { ToolDefinition } from '@squidharness/squid-tools'
 import type SubagentRuntime from './index.ts'
 import type { SubagentDelivery } from './control-types.ts'
 
 /** Process-stable identity carried only by the standard adjacent-Agent messaging tool. */
-export const adjacentAgentSendMessageTool = Symbol.for('ah.subagent.adjacentAgentSendMessageTool')
+export const adjacentAgentSendMessageTool = Symbol.for('squid.subagent.adjacentAgentSendMessageTool')
 
 /**
  * Mark the standard adjacent-Agent messaging tool without changing its model-visible schema.
@@ -39,7 +39,7 @@ export function isAdjacentAgentSendMessageTool(definition: ToolDefinition | unde
  * entry and this unbundled internal subpath.
  * @internal
  */
-export const deliverSubagentPrompt = Symbol.for('ah.subagent.deliverPrompt')
+export const deliverSubagentPrompt = Symbol.for('squid.subagent.deliverPrompt')
 
 /** Runtime face required by the host-only prompt adapters. */
 export interface HostPromptDeliverer {

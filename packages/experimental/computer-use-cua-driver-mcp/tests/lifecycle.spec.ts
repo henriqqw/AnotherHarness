@@ -1,10 +1,10 @@
 /** The external MCP process is replaced by barriers to pin disposal ordering. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import ComputerUse from '@anotherharness/ah-computer-use'
-import { ComputerUseProviderName } from '@anotherharness/ah-computer-use/brand'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
+import { Context } from '@squidharness/cordis'
+import ComputerUse from '@squidharness/squid-computer-use'
+import { ComputerUseProviderName } from '@squidharness/squid-computer-use/brand'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
 
 const fake = vi.hoisted(() => ({
   start: vi.fn<() => Promise<void>>(),
@@ -12,8 +12,8 @@ const fake = vi.hoisted(() => ({
   configurations: [] as unknown[],
 }))
 
-vi.mock('@anotherharness/ah-mcp-client', async (importOriginal) => {
-  const original = await importOriginal<typeof import('@anotherharness/ah-mcp-client')>()
+vi.mock('@squidharness/squid-mcp-client', async (importOriginal) => {
+  const original = await importOriginal<typeof import('@squidharness/squid-mcp-client')>()
   return {
     ...original,
     async apply(ctx: Context, config: unknown) {

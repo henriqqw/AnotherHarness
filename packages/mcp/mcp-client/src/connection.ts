@@ -16,10 +16,10 @@
  */
 
 import { Client, type Transport } from '@modelcontextprotocol/client'
-import type { Context } from '@anotherharness/cordis'
-import { assertNever, type JsonValue } from '@anotherharness/ah-util-values'
+import type { Context } from '@squidharness/cordis'
+import { assertNever, type JsonValue } from '@squidharness/squid-util-values'
 import type { ServerContext } from './server-context.ts'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
 import { createTransport } from './transport.ts'
 import { syncTools } from './tools.ts'
 import type { ToolBridgeOptions, ToolDisposers } from './tools.ts'
@@ -256,7 +256,7 @@ export function startConnection(ctx: Context, config: Config, policy: ResolvedRe
    */
   async function connectGeneration(startup: boolean): Promise<void> {
     const generation = new Client(
-      { name: 'ah-mcp-client', version: '0.0.1' },
+      { name: 'squid-mcp-client', version: '0.0.1' },
       {
         capabilities: {},
         versionNegotiation: { mode: 'auto' },

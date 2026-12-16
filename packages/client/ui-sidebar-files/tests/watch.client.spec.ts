@@ -1,8 +1,8 @@
 /** Directory notifications and disposal through the shared scripted Remote transport. */
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import type { ClientRemote } from '@anotherharness/ah-api-remotes/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { SupervisedStreamOptions } from '@anotherharness/ah-api-workspace-files/src/client/remote.ts'
+import type { ClientRemote } from '@squidharness/squid-api-remotes/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { SupervisedStreamOptions } from '@squidharness/squid-api-workspace-files/src/client/remote.ts'
 import { FakeRemote } from '../../../api/workspace-files/tests/fake-remote.client.ts'
 import { createWatch } from '../src/client/face.ts'
 

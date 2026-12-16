@@ -1,8 +1,8 @@
 /** General settings row and persistent shell notice for API log uploads. */
-import { Switch, Toast } from '@anotherharness/ah-client-ui-primitives'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
-import type { ConfigFormSnapshot } from '@anotherharness/ah-client-ui-settings/client'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import { Switch, Toast } from '@squidharness/squid-client-ui-primitives'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
+import type { ConfigFormSnapshot } from '@squidharness/squid-client-ui-settings/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import type { UploadMutation, UploadSettings } from './upload-preference.ts'
 import css from './UploadRow.module.css'
 

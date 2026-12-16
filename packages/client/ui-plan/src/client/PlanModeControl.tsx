@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import { IconCloseCircleFillRegular, IconPlanOutlineRegular } from '@anotherharness/ah-client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import { IconCloseCircleFillRegular, IconPlanOutlineRegular } from '@squidharness/squid-client-ui-primitives'
 // Type-only: pulls the ui-conversation SlotMap merge (the input.plan seat and
 // its {locked} owner share).
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
 import type { PlanChipInjected } from './index.ts'
 import css from './PlanModeControl.module.css'
 

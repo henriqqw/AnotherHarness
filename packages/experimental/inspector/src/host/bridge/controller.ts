@@ -185,7 +185,7 @@ export function resolveInspectorOptions(options: InspectorOptions = {}): Inspect
 export async function startInspector(options: InspectorOptions = {}): Promise<InspectorHandle> {
   const spec = resolveInspectorOptions(options)
   const channel = new MessageChannel()
-  const clientProtocol = `ah-inspector-v${String(INSPECTOR_PROTOCOL_VERSION)}-${randomBytes(32).toString('base64url')}`
+  const clientProtocol = `squid-inspector-v${String(INSPECTOR_PROTOCOL_VERSION)}-${randomBytes(32).toString('base64url')}`
   const config: InspectorWorkerConfig = {
     host: spec.host,
     startPort: spec.port,
@@ -266,12 +266,12 @@ export async function startInspector(options: InspectorOptions = {}): Promise<In
     try {
       source.close()
     } catch (closeError) {
-      console.error('ah inspector: Host source cleanup after Worker failure failed', closeError)
+      console.error('squid inspector: Host source cleanup after Worker failure failed', closeError)
     }
     void fetchObserver?.stop().catch((stopError: unknown) => {
-      console.error('ah inspector: fetch cleanup after Worker failure failed', stopError)
+      console.error('squid inspector: fetch cleanup after Worker failure failed', stopError)
     })
-    console.error('ah inspector: Worker stopped unexpectedly', error)
+    console.error('squid inspector: Worker stopped unexpectedly', error)
   })
 
   let closing: Promise<void> | undefined

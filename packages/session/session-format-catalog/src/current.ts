@@ -5,9 +5,9 @@ import {
   Session,
   SessionId,
   SessionLogOffset,
-} from '@anotherharness/ah-session'
-import type { SessionEvent, SessionHeader } from '@anotherharness/ah-session'
-import type { SessionFormatArtifact, SessionFormatHeader } from '@anotherharness/ah-session-format'
+} from '@squidharness/squid-session'
+import type { SessionEvent, SessionHeader } from '@squidharness/squid-session'
+import type { SessionFormatArtifact, SessionFormatHeader } from '@squidharness/squid-session-format'
 import { currentSessionMessageProjections } from './message-projections.ts'
 
 /**

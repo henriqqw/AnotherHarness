@@ -1,7 +1,7 @@
 /** Spec session/0001 AC-5 and AC-6: edit-and-continue orchestration. */
 import { describe, expect, it, vi } from 'vitest'
-import type { Context } from '@anotherharness/cordis'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { Context } from '@squidharness/cordis'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { continueFromEdit, editBoundary } from '../src/client/message-edit.ts'
 import type { ChatSnapshot } from '../src/client/contract/snapshot.ts'
 

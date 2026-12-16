@@ -3,29 +3,29 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/user/develop/basic/publish.md
 /package-and-install-a-plugin:
-  en: 83ec8631a6468fb1
-  zh: 49c4f9efdfc1c9e9
+  en: f94f9121e526a0e8
+  zh: 0d4f1a7abca2a068
 /package-and-install-a-plugin/two-concepts-two-manifests:
-  en: 5b57cffaaeb53ae5
-  zh: eb8180b1feb4a0c6
+  en: 64042a1bdb955ed9
+  zh: 1efa4b45b3346a68
 /package-and-install-a-plugin/two-concepts-two-manifests/the-bundle-manifest:
-  en: 5fed0ed0d3465a8a
-  zh: 63ba0214bbc927d9
+  en: 4476528d113eb3be
+  zh: d08daf1da0655535
 /package-and-install-a-plugin/two-concepts-two-manifests/the-profile-manifest:
-  en: a2c5aa036cdf2667
-  zh: 4f5067f36d82f784
+  en: 9501b3087e06f7f5
+  zh: e794b1e2dcd56d74
 /package-and-install-a-plugin/install-into-a-profile:
-  en: 8c89040d013f24fd
-  zh: c996310b888a9878
+  en: d077ea654c8e113f
+  zh: 524d11678092a3b3
 /package-and-install-a-plugin/the-loading-order:
-  en: c73ca878d283578a
-  zh: 082e0e7d2fc835f4
+  en: 6765fca8072d230d
+  zh: 8603967f81b79eb7
 /package-and-install-a-plugin/give-a-surface-bundle-its-own-command-line:
-  en: 450924ea1b5cc2bb
-  zh: fbd6242c68b02d68
+  en: 6e050361f1e95273
+  zh: d222d72b3449282c
 /package-and-install-a-plugin/installing-from-github-the-build-script-catch:
-  en: 344a9a6daba87c76
-  zh: 6b5c76bc51044ce4
+  en: 6d691c6cf167a84f
+  zh: cc25cb6bc66e674b
 /package-and-install-a-plugin/next-steps:
   en: 6ff20f541c649c66
   zh: 6008d81ee938d981

@@ -11,12 +11,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import * as Connection from '@anotherharness/ah-client-connection'
-import LocalCredentials from '@anotherharness/ah-credentials-local'
-import HttpServer from '@anotherharness/ah-host-webserver'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import * as Connection from '@squidharness/squid-client-connection'
+import LocalCredentials from '@squidharness/squid-credentials-local'
+import HttpServer from '@squidharness/squid-host-webserver'
 import * as FrontendStatic from '../src/index.ts'
 
 let root: string | undefined
@@ -31,7 +31,7 @@ afterEach(async () => {
 
 /** Write a dist fixture and the authenticated Web rows, then boot them through the real Loader. */
 async function loadComposition(): Promise<Context> {
-  root = await mkdtemp(join(tmpdir(), 'ah-frontend-static-'))
+  root = await mkdtemp(join(tmpdir(), 'squid-frontend-static-'))
   const dist = join(root, 'dist')
   await mkdir(dist)
   const distIndex = join(dist, 'index.html')
@@ -42,17 +42,17 @@ async function loadComposition(): Promise<Context> {
   await mkdir(join(dist, 'empty'))
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [
-    "- name: '@anotherharness/ah-credentials-local'",
+    "- name: '@squidharness/squid-credentials-local'",
     '  config:',
     `    path: '${join(root, '.credentials.yaml')}'`,
     '    watch: false',
-    "- name: '@anotherharness/ah-host-webserver'",
+    "- name: '@squidharness/squid-host-webserver'",
     '  config:',
     "    host: '127.0.0.1'",
     '    port: 0',
-    "- name: '@anotherharness/ah-client-connection'",
+    "- name: '@squidharness/squid-client-connection'",
     '- id: frontend',
-    "  name: '@anotherharness/ah-host-frontend-static'",
+    "  name: '@squidharness/squid-host-frontend-static'",
     '  config:',
     `    distIndex: '${distIndex}'`,
     '',
@@ -63,10 +63,10 @@ async function loadComposition(): Promise<Context> {
   await context.plugin(Loader)
   context.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@anotherharness/ah-credentials-local', LocalCredentials],
-    ['@anotherharness/ah-host-webserver', HttpServer],
-    ['@anotherharness/ah-client-connection', Connection],
-    ['@anotherharness/ah-host-frontend-static', FrontendStatic],
+    ['@squidharness/squid-credentials-local', LocalCredentials],
+    ['@squidharness/squid-host-webserver', HttpServer],
+    ['@squidharness/squid-client-connection', Connection],
+    ['@squidharness/squid-host-frontend-static', FrontendStatic],
   ])
   context.loader.internal = {
     version: 'v2',
@@ -118,7 +118,7 @@ describe('real Loader composition', () => {
     expect(await request(port, '/')).toMatchObject({
       status: 401,
       type: 'text/plain; charset=utf-8',
-      body: 'ah web authentication required; reopen the URL printed by ah web.\n',
+      body: 'squid web authentication required; reopen the URL printed by squid web.\n',
     })
 
     // Real assets with their MIME types; a live rebuild is served on the next read.

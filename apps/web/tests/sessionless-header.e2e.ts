@@ -3,7 +3,7 @@ import { chromium, type Browser } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { launchWebScaffold, watchConsole, type WebScaffold } from './scaffold.ts'
 import { newEnglishPage, saveFailureShot } from './support.ts'
-import { initialShortcutConfig } from '@anotherharness/ah-client-shortcuts/protocol'
+import { initialShortcutConfig } from '@squidharness/squid-client-shortcuts/protocol'
 
 let scaffold: WebScaffold
 let browser: Browser
@@ -24,7 +24,7 @@ describe('navigation without a selected Session', () => {
     try {
       if (platform !== 'web') {
         await page.addInitScript(({ value, snapshot }) => {
-          Object.assign(window, { ahDesktop: { protocolVersion: 1,
+          Object.assign(window, { squidDesktop: { protocolVersion: 1,
             keyboard: { subscribe: () => () => {}, closeWindow: async () => {} },
             shortcuts: { get: async () => ({ ...snapshot, status: 'ready' }),
               subscribe: () => () => {}, recording: async () => {},

@@ -199,7 +199,7 @@
         }
       },
       {
-        "definitionId": "@anotherharness/ah-command-goal",
+        "definitionId": "@squidharness/squid-command-goal",
         "name": "goal",
         "description": "Set or view the goal for a long-running task",
         "input": {
@@ -208,7 +208,7 @@
         }
       },
       {
-        "definitionId": "@anotherharness/ah-permission-presets",
+        "definitionId": "@squidharness/squid-permission-presets",
         "name": "permission",
         "description": "Switch the permission preset (sandbox mode + approval policy)",
         "input": {
@@ -216,7 +216,7 @@
         }
       },
       {
-        "definitionId": "@anotherharness/ah-plan-mode",
+        "definitionId": "@squidharness/squid-plan-mode",
         "name": "plan",
         "description": "Enter or leave plan mode",
         "input": {
@@ -4728,7 +4728,7 @@
                   "type": "tool-call",
                   "id": "fx-call-70",
                   "name": "web_search",
-                  "arguments": "{\"queries\":[\"AnotherHarness architecture\"]}"
+                  "arguments": "{\"queries\":[\"SQUID architecture\"]}"
                 }
               ],
               "source": {
@@ -4764,7 +4764,7 @@
                     "type": "tool-call",
                     "id": "fx-call-70",
                     "name": "web_search",
-                    "arguments": "{\"queries\":[\"AnotherHarness architecture\"]}"
+                    "arguments": "{\"queries\":[\"SQUID architecture\"]}"
                   }
                 }
               },
@@ -4806,7 +4806,7 @@
             "step": 0,
             "callId": "fx-call-70",
             "name": "web_search",
-            "arguments": "{\"queries\":[\"AnotherHarness architecture\"]}"
+            "arguments": "{\"queries\":[\"SQUID architecture\"]}"
           }
         }
       },
@@ -4831,17 +4831,17 @@
               "content": [
                 {
                   "type": "text",
-                  "text": "Search results for AnotherHarness architecture."
+                  "text": "Search results for SQUID architecture."
                 }
               ],
               "isError": false
             },
             "meta": {
-              "answer": "AnotherHarness is a plugin-based agent harness on vendored Cordis where **every capability is a plugin**.",
+              "answer": "SQUID is a plugin-based agent harness on vendored Cordis where **every capability is a plugin**.",
               "sources": [
                 {
                   "url": "https://github.com/henriqqw/AnotherHarness",
-                  "title": "AnotherHarness — plugin-based agent harness",
+                  "title": "SQUID — plugin-based agent harness",
                   "snippet": "Everything is a plugin: session, tools, agent-loop, and LLM adapters all mount on the same Cordis context.",
                   "publishedAt": "2026-07-01"
                 },

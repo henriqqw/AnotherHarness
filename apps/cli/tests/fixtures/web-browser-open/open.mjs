@@ -32,18 +32,18 @@ export default async function open(url) {
     headers: { cookie: setCookie.split(';', 1)[0] },
   })
   const html = await response.text()
-  console.log(`ah browser-open: ${JSON.stringify({
+  console.log(`squid browser-open: ${JSON.stringify({
     url,
     status: response.status,
-    bootManifest: html.includes('__AH_BOOT__'),
+    bootManifest: html.includes('__SQUID_BOOT__'),
     apiKeyPresent: process.env.DEEPSEEK_API_KEY !== undefined,
-    ahHomePresent: process.env.AH_HOME !== undefined,
+    squidHomePresent: process.env.SQUID_HOME !== undefined,
   })}`)
   // The Windows launcher writes the server-exit marker only while its helper
   // remains alive, so the assembled test detects an early helper exit.
   const launcher = spawn(process.execPath, [
     '--eval', handoffProbe,
-    '--', join(process.cwd(), `.ah-browser-open-${process.ppid}`), String(process.pid),
+    '--', join(process.cwd(), `.squid-browser-open-${process.ppid}`), String(process.pid),
   ], { stdio: 'ignore' })
   launcher.unref()
   return launcher

@@ -1,6 +1,6 @@
 /**
  * Zero-dependency circular deque for queues that retain entries across asynchronous work.
- * @module @anotherharness/ah-deque
+ * @module @squidharness/squid-deque
  */
 
 const MIN_CAPACITY = 16

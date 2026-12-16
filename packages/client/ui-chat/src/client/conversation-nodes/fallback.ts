@@ -1,8 +1,8 @@
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type {
   ConversationNodeDefinition, UnknownSurfaceNode,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import { isAppendSurfaceEvent } from '@anotherharness/ah-session/surface'
+} from '@squidharness/squid-client-ui-conversation/client'
+import { isAppendSurfaceEvent } from '@squidharness/squid-session/surface'
 import { chatNode } from './common.ts'
 
 declare module '../contract/chat-nodes.ts' {

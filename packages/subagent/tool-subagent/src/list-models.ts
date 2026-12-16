@@ -1,9 +1,9 @@
 /** Model-facing discovery of LLM routes available to child Agents. */
 
-import type { Context } from '@anotherharness/cordis'
-import type LlmRuntime from '@anotherharness/ah-llm'
-import type { LlmProviderInfo } from '@anotherharness/ah-llm'
-import { defineTool } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import type LlmRuntime from '@squidharness/squid-llm'
+import type { LlmProviderInfo } from '@squidharness/squid-llm'
+import { defineTool } from '@squidharness/squid-tools'
 import type { ModelSelectionPolicy } from './model-selection.ts'
 
 interface ListSubagentModelsRequest {

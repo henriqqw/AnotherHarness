@@ -7,11 +7,11 @@
  * must stub); implementation-internal entry points (history staging, wire-frame
  * dispatch) stay on the class, invisible out here.
  */
-import type { AttachmentIdType, FileAttachmentRef, ImageAttachmentRef } from '@anotherharness/ah-attachment'
-import type { MessageId } from '@anotherharness/ah-llm/brand'
-import type { SessionId, SessionSeq } from '@anotherharness/ah-session/types'
-import type { RemoteResult } from '@anotherharness/ah-typert-protocol'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
+import type { AttachmentIdType, FileAttachmentRef, ImageAttachmentRef } from '@squidharness/squid-attachment'
+import type { MessageId } from '@squidharness/squid-llm/brand'
+import type { SessionId, SessionSeq } from '@squidharness/squid-session/types'
+import type { RemoteResult } from '@squidharness/squid-typert-protocol'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
 import type { PromptContentPart, QueueAction, SessionRequestId } from '../../types.ts'
 import type { PendingSubmissionAttachment, SessionSnapshot } from './snapshot.ts'
 

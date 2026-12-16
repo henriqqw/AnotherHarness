@@ -3,7 +3,7 @@
 # /tmp. A workspace-write mutation can therefore succeed only when the calling
 # session's cwd replaces the process-level fallback root.
 - id: sandbox-policy
-  name: '@anotherharness/ah-sandbox-policy'
+  name: '@squidharness/squid-sandbox-policy'
   config:
-    mode: !!js "process.env.AH_PERMISSION_MODE ?? (process.env.AH_SNAPSHOT === undefined ? 'workspace-write' : 'danger-full-access')"
+    mode: !!js "process.env.SQUID_PERMISSION_MODE ?? (process.env.SQUID_SNAPSHOT === undefined ? 'workspace-write' : 'danger-full-access')"
     workspaceRoot: /tmp

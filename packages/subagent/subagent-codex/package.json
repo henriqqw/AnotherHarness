@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-subagent-codex",
+  "name": "@squidharness/squid-subagent-codex",
   "description": "One-shot Codex subagent provider over the official app-server protocol",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -31,43 +31,43 @@
     "lib/types/**/*.d.ts"
   ],
   "license": "MIT",
-  "ah": {
+  "squid": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-subagent": "workspace:*",
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/ah-timeout": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-subagent": "workspace:*",
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/squid-timeout": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-sdk-protocol": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-sdk-protocol": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
     "@openai/codex": "0.153.4",
-    "@anotherharness/ah-tool-subagent": "workspace:*"
+    "@squidharness/squid-tool-subagent": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-app-boot": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-loader-smoke": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-checkpoint-policy": "workspace:*",
-    "@anotherharness/ah-session-persistence-jsonl": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-subagent": "workspace:*",
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/ah-subprocess-local": "workspace:*",
-    "@anotherharness/ah-timeout": "workspace:*",
-    "@anotherharness/ah-tool-jobs": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-app-boot": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-loader-smoke": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-checkpoint-policy": "workspace:*",
+    "@squidharness/squid-session-persistence-jsonl": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-subagent": "workspace:*",
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/squid-subprocess-local": "workspace:*",
+    "@squidharness/squid-timeout": "workspace:*",
+    "@squidharness/squid-tool-jobs": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*"
   },
   "icon": "./icon.svg"
 }

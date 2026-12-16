@@ -5,8 +5,8 @@
  */
 import clsx from 'clsx'
 import type { ReactNode } from 'react'
-import { ReferenceIconRegular } from '@anotherharness/ah-client-ui-primitives'
-import type { ReferenceIconKind } from '@anotherharness/ah-client-ui-primitives'
+import { ReferenceIconRegular } from '@squidharness/squid-client-ui-primitives'
+import type { ReferenceIconKind } from '@squidharness/squid-client-ui-primitives'
 import css from './ReferenceChip.module.css'
 import referenceCss from './composer-editor.module.css'
 

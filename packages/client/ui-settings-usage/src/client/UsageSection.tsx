@@ -1,10 +1,10 @@
 /** The Usage settings section: totals, the daily heatmap, streaks, efficiency, and the model table. */
 
 import { useEffect, type ReactNode } from 'react'
-import { compactTokenCount, tokenDigitGroups, tokensPerSecondText, Tooltip } from '@anotherharness/ah-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime, TranslateNS } from '@anotherharness/ah-client-ui-slots'
-import type { UsageHeatmapDay, UsageModelRow, UsageSummary, UsageTotals } from '@anotherharness/ah-session-usage/client'
-import type {} from '@anotherharness/ah-client-ui-settings/client'
+import { compactTokenCount, tokenDigitGroups, tokensPerSecondText, Tooltip } from '@squidharness/squid-client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRuntime, TranslateNS } from '@squidharness/squid-client-ui-slots'
+import type { UsageHeatmapDay, UsageModelRow, UsageSummary, UsageTotals } from '@squidharness/squid-session-usage/client'
+import type {} from '@squidharness/squid-client-ui-settings/client'
 import { usageEfficiency, type UsageEfficiency, type UsageSectionFace } from './usage-controller.ts'
 import css from './UsageSection.module.css'
 

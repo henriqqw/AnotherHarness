@@ -1,14 +1,14 @@
 /** Cold parent-catalog observations beside fork children with tool-heavy inherited histories. */
 
 import { performance } from 'node:perf_hooks'
-import { Context } from '@anotherharness/cordis'
-import { provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
-import SessionStore, { SESSION_FORMAT_VERSION, SessionId, SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SessionQueryEngine from '@anotherharness/ah-session-query'
-import SubagentRuntime, { SUBAGENT_DESCRIPTOR_VERSION } from '@anotherharness/ah-subagent'
+import { Context } from '@squidharness/cordis'
+import { provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
+import SessionStore, { SESSION_FORMAT_VERSION, SessionId, SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SessionQueryEngine from '@squidharness/squid-session-query'
+import SubagentRuntime, { SUBAGENT_DESCRIPTOR_VERSION } from '@squidharness/squid-subagent'
 import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
 import { PARENT_ID, syntheticHistory, TIME_ZERO, WORKLOAD } from './workload.ts'
 
@@ -101,8 +101,8 @@ async function run(root: string, mode: string): Promise<CatalogReport | { seeded
 }
 
 assertBuiltBenchmarkRuntime(import.meta.url, Object.fromEntries([
-  '@anotherharness/ah-subagent', '@anotherharness/ah-session-query',
-  '@anotherharness/ah-session-persistence-jsonl',
+  '@squidharness/squid-subagent', '@squidharness/squid-session-query',
+  '@squidharness/squid-session-persistence-jsonl',
 ].map(name => [name, import.meta.resolve(name)])))
 const [root, mode] = process.argv.slice(2)
 if (root === undefined || (mode !== 'seed' && mode !== 'catalog')) {

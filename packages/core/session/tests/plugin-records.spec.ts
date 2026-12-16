@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createUserMessage } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import { createUserMessage } from '@squidharness/squid-llm'
 import SessionStore, {
   appendPluginRecord,
   buildForkSeed,
@@ -9,8 +9,8 @@ import SessionStore, {
   SessionId,
   SessionLogOffset,
   SessionSeq,
-} from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
+} from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
 import type { PluginRequestFixture } from './plugin-records.type-test.ts'
 
 /** One user turn opening, so a record lands between model-visible events. */

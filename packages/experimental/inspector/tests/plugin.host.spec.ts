@@ -1,10 +1,10 @@
 import { createServer, type IncomingMessage } from 'node:http'
 import { PassThrough } from 'node:stream'
 import type { AddressInfo } from 'node:net'
-import { Context } from '@anotherharness/cordis'
-import type { IndexInjection, WebServer, WebUpgradeRoute } from '@anotherharness/ah-host-webserver'
-import { HostConnectionService } from '@anotherharness/ah-client-connection'
-import type { BrowserAuth } from '@anotherharness/ah-client-connection/src/browser-auth.ts'
+import { Context } from '@squidharness/cordis'
+import type { IndexInjection, WebServer, WebUpgradeRoute } from '@squidharness/squid-host-webserver'
+import { HostConnectionService } from '@squidharness/squid-client-connection'
+import type { BrowserAuth } from '@squidharness/squid-client-connection/src/browser-auth.ts'
 import open from 'open'
 import WebSocket, { type RawData } from 'ws'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -49,9 +49,9 @@ describe('experimental Inspector Host plugin', () => {
 
     const rows: IndexInjection[] = []
     context.emit('webserver/index-inject', rows)
-    const bootstrap = rows.find(row => row.kind === 'global' && row.name === '__AH_INSPECTOR__')
-    expect(bootstrap).toMatchObject({ kind: 'global', name: '__AH_INSPECTOR__' })
-    expect(log).toHaveBeenCalledWith(expect.stringMatching(/^ah inspector: devtools:\/\//u))
+    const bootstrap = rows.find(row => row.kind === 'global' && row.name === '__SQUID_INSPECTOR__')
+    expect(bootstrap).toMatchObject({ kind: 'global', name: '__SQUID_INSPECTOR__' })
+    expect(log).toHaveBeenCalledWith(expect.stringMatching(/^squid inspector: devtools:\/\//u))
     expect(context.inspector).toBeDefined()
     expect(registerRoute).toHaveBeenCalledWith(expect.objectContaining({ kind: 'prefix', path: '/inspector/devtools' }))
     expect(registerUpgrade).toHaveBeenCalledWith(expect.objectContaining({ path: '/inspector/devtools/cdp' }))

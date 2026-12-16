@@ -4,14 +4,14 @@
  * Session's durable selection projection, then submit through the same
  * selectModel call. A switch made in either entry updates this shared state.
  */
-import type { TrackProductEvent } from '@anotherharness/ah-client-product-analytics/client'
+import type { TrackProductEvent } from '@squidharness/squid-client-product-analytics/client'
 import type {
   ModelCatalogFailure, ModelProviderGroup, ModelSelection, ModelSelectionProjection,
-} from '@anotherharness/ah-api-session-controller/types'
-import type { SessionId } from '@anotherharness/ah-api-remotes/client'
-import type { RemoteResult, TypertClientRemote } from '@anotherharness/ah-typert-protocol'
-import type { ObservableSnapshot, SnapshotStore } from '@anotherharness/ah-client-store'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+} from '@squidharness/squid-api-session-controller/types'
+import type { SessionId } from '@squidharness/squid-api-remotes/client'
+import type { RemoteResult, TypertClientRemote } from '@squidharness/squid-typert-protocol'
+import type { ObservableSnapshot, SnapshotStore } from '@squidharness/squid-client-store'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import type { ModelCatalogDirectory } from './catalog.ts'
 
 /** Directory snapshot both entries render from. */

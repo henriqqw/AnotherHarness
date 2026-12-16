@@ -143,7 +143,7 @@ export const TRANSLATION_SCOPE_GLOB_EXCLUDES = [
   '**/.pytest_cache/**',
   'apps/web/dist/**',
   '.artifacts/**',
-  'python/sdk-runtime/src/another_harness_runtime/runtime/**',
+  'python/sdk-runtime/src/squidharness_runtime/runtime/**',
   'vendor/**',
 ]
 
@@ -154,7 +154,7 @@ function isTranslationSourceExcluded(file: string): boolean {
       || segment.startsWith('.doc-typecheck-')
     || segment.startsWith('.node-next-types-'))
     || file.startsWith('apps/web/dist/')
-    || file.startsWith('python/sdk-runtime/src/another_harness_runtime/runtime/')
+    || file.startsWith('python/sdk-runtime/src/squidharness_runtime/runtime/')
 }
 
 /** Whether one discovered Markdown or sidecar path belongs to the bilingual source corpus. */

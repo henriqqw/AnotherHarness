@@ -2,15 +2,15 @@
  * Client-safe recursive catalog rows and browser continuation requests,
  * receipts, and failures.
  *
- * @module @anotherharness/ah-subagent/control-types
+ * @module @squidharness/squid-subagent/control-types
  */
 
-import type { PromptContentPart } from '@anotherharness/ah-attachment/types'
-import type { Branded } from '@anotherharness/ah-brand'
-import type { MessageId } from '@anotherharness/ah-llm/brand'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { PromptContentPart } from '@squidharness/squid-attachment/types'
+import type { Branded } from '@squidharness/squid-brand'
+import type { MessageId } from '@squidharness/squid-llm/brand'
+import type { SessionId } from '@squidharness/squid-session/types'
 // Type-only: the Workspace registry's archive-admission family map this runtime merges `subagent` into.
-import type {} from '@anotherharness/ah-workspace/types'
+import type {} from '@squidharness/squid-workspace/types'
 
 /**
  * Client-minted identity of one browser prompt, persisted on the exact accepted
@@ -124,14 +124,14 @@ export interface SubagentInterruptReceipt {
  * Failure details the control surface answers with. Prompts and interrupts
  * share these failures with the Client Remote result.
  */
-declare module '@anotherharness/ah-workspace/types' {
+declare module '@squidharness/squid-workspace/types' {
   interface SessionActivityKindMap {
     /** A subagent session delegated from this session (at any depth) is inside a turn. */
     subagent: true
   }
 }
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** A browser-supplied zone is neither UTC nor a canonical IANA name. */
     'subagent/invalid-time-zone': { readonly value: string }

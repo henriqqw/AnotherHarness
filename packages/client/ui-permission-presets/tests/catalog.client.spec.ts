@@ -1,10 +1,10 @@
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, vi } from 'vitest'
 import type {
   ConnectionGeneration, ConnectionHandle,
-} from '@anotherharness/ah-client-connection/client'
-import { TestRemote } from '@anotherharness/ah-client-test-runtime'
-import type { PermissionCatalog } from '@anotherharness/ah-permission-presets/client'
+} from '@squidharness/squid-client-connection/client'
+import { TestRemote } from '@squidharness/squid-client-test-runtime'
+import type { PermissionCatalog } from '@squidharness/squid-permission-presets/client'
 import { PermissionCatalogDirectory } from '../src/client/catalog.ts'
 
 const FIRST: PermissionCatalog = {

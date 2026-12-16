@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
-import type { Context } from '@anotherharness/cordis'
-import { projectToolUpdates } from '@anotherharness/ah-llm'
-import { defineContentToolFixture } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import { projectToolUpdates } from '@squidharness/squid-llm'
+import { defineContentToolFixture } from '@squidharness/squid-tools'
 
 export const name = 'snapshot-dynamic-tool-updates'
 export const inject = ['tools']

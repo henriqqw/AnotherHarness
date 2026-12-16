@@ -3,9 +3,9 @@ import {
   createProcessInspector,
   linuxProcessGroupHasLiveMembers,
   parseProcStat,
-} from '@anotherharness/ah-subprocess-local/src/process-inspector.ts'
-import type { ProcessInspectorInternals } from '@anotherharness/ah-subprocess-local/src/process-inspector.ts'
-import { WindowsProcessInspector } from '@anotherharness/ah-subprocess-local/src/windows-inspector.ts'
+} from '@squidharness/squid-subprocess-local/src/process-inspector.ts'
+import type { ProcessInspectorInternals } from '@squidharness/squid-subprocess-local/src/process-inspector.ts'
+import { WindowsProcessInspector } from '@squidharness/squid-subprocess-local/src/windows-inspector.ts'
 
 function stat(
   pid: number,

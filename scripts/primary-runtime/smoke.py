@@ -53,7 +53,7 @@ def main():
         for file, _hash, _size in csv.reader(io.StringIO(record)):
             assert distribution.locate_file(file).is_file(), file
 
-    with tempfile.TemporaryDirectory(prefix="ah-office-smoke-") as directory:
+    with tempfile.TemporaryDirectory(prefix="squid-office-smoke-") as directory:
         root = Path(directory)
         image = root / "chart.png"
         Image.new("RGB", (80, 40), "#2878bc").save(image)

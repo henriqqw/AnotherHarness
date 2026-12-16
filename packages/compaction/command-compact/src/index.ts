@@ -1,12 +1,12 @@
 /**
  * Human-facing `/compact` command over the backend-independent compaction seam.
- * @module @anotherharness/ah-command-compact
+ * @module @squidharness/squid-command-compact
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { CommandDefinitionId } from '@anotherharness/ah-commands/brand'
-import { ManualCompactionError } from '@anotherharness/ah-compaction'
-import type { CommandInvocation, CommandResult } from '@anotherharness/ah-commands'
+import type { Context } from '@squidharness/cordis'
+import { CommandDefinitionId } from '@squidharness/squid-commands/brand'
+import { ManualCompactionError } from '@squidharness/squid-compaction'
+import type { CommandInvocation, CommandResult } from '@squidharness/squid-commands'
 
 export const name = 'command-compact'
 export const inject = ['commands', 'compaction']
@@ -99,7 +99,7 @@ export function apply(ctx: Context): void {
     // invocation can enter while already-started handler promises quiesce.
     yield async () => { await Promise.allSettled(active) }
     yield ctx.commands.register({
-      definitionId: CommandDefinitionId('@anotherharness/ah-command-compact'),
+      definitionId: CommandDefinitionId('@squidharness/squid-command-compact'),
       name: 'compact',
       description: 'Compact older conversation history',
       handler,

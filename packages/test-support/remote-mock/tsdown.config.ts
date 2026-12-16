@@ -1,6 +1,6 @@
 import { clientLibrary } from '../../client/tsdown.client.ts'
 
 export default clientLibrary(
-  '@anotherharness/ah-remote-mock',
+  '@squidharness/squid-remote-mock',
   ['lib/types/index.js'],
 )

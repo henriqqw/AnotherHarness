@@ -1,7 +1,7 @@
 /** Process-realm lazy access to Koffi's CommonJS entry. */
 
 import type koffi from 'koffi'
-import { createLazyRequire } from '@anotherharness/ah-lazy-require'
+import { createLazyRequire } from '@squidharness/squid-lazy-require'
 
 /** Koffi runtime export type. */
 export type Koffi = typeof koffi

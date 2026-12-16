@@ -1,15 +1,15 @@
 /** Authenticated, cancellation-aware Client access to the speech capability. */
-import { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { Remote, RemoteError, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
-import type {} from '@anotherharness/ah-experimental-speech-to-text'
-import type { SpeechPreparationOptions, SpeechProviderId, SpeechSelectionPatch, Transcript } from '@anotherharness/ah-experimental-speech-to-text/types'
+import { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { Remote, RemoteError, TypertRemoteService } from '@squidharness/squid-typert-protocol'
+import type {} from '@squidharness/squid-experimental-speech-to-text'
+import type { SpeechPreparationOptions, SpeechProviderId, SpeechSelectionPatch, Transcript } from '@squidharness/squid-experimental-speech-to-text/types'
 import type { SpeechCatalog, TranscriptionRequest } from './types.ts'
-import { validateWave } from '@anotherharness/ah-experimental-speech-to-text/wave'
+import { validateWave } from '@squidharness/squid-experimental-speech-to-text/wave'
 
 export type * from './types.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Experimental speech Remote controller. */
     speechController: SpeechController

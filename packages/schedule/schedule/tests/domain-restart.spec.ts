@@ -3,12 +3,12 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Storage from '@anotherharness/ah-storage'
-import { DomainFacility } from '@anotherharness/ah-storage-domain'
-import { JsonStorageBackend } from '@anotherharness/ah-storage-json'
-import { SessionId } from '@anotherharness/ah-session'
-import { MessageId } from '@anotherharness/ah-llm/brand'
+import { Context } from '@squidharness/cordis'
+import Storage from '@squidharness/squid-storage'
+import { DomainFacility } from '@squidharness/squid-storage-domain'
+import { JsonStorageBackend } from '@squidharness/squid-storage-json'
+import { SessionId } from '@squidharness/squid-session'
+import { MessageId } from '@squidharness/squid-llm/brand'
 import { scheduleDomain, scheduleTaskSchema, type ScheduleTask } from '../src/storage.ts'
 import {
   createAfterScheduleRecord, createAtScheduleRecord, createDailyScheduleRecord, createEveryScheduleRecord,
@@ -34,7 +34,7 @@ async function open(root: string) {
 }
 
 it('reopens persisted task bindings and coalesces an overdue recurring schedule', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'ah-schedule-domain-')); roots.push(root)
+  const root = await mkdtemp(join(tmpdir(), 'squid-schedule-domain-')); roots.push(root)
   const createdAt = Date.parse('2026-09-16T00:00:00Z')
   const record = createEveryScheduleRecord(ScheduleId('persisted'), 'Check progress', 300, createdAt, 'Check progress')
   const first = await open(root)
@@ -54,7 +54,7 @@ it('reopens persisted task bindings and coalesces an overdue recurring schedule'
 })
 
 it('retains an ended task and receipt in JSON storage until explicit deletion', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'ah-schedule-ended-')); roots.push(root)
+  const root = await mkdtemp(join(tmpdir(), 'squid-schedule-ended-')); roots.push(root)
   const record = createAfterScheduleRecord(ScheduleId('ended'), 'Delivered', 1, Date.parse('2026-09-16T00:00:00Z'), 'Delivered')
   const task = {
     sessionId: SessionId('original'), record, status: 'inactive' as const,
@@ -75,7 +75,7 @@ it('retains an ended task and receipt in JSON storage until explicit deletion', 
 })
 
 it('reopens active and ended daily tasks with their rules and receipts alongside all three existing kinds', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'ah-schedule-daily-')); roots.push(root)
+  const root = await mkdtemp(join(tmpdir(), 'squid-schedule-daily-')); roots.push(root)
   const createdAt = Date.parse('2026-09-16T00:00:00.000Z')
   const daily = createDailyScheduleRecord(ScheduleId('daily-active'), 'Daily check', {
     time: '08:30:00.125', time_zone: 'Asia/Shanghai',
@@ -126,7 +126,7 @@ it('reopens active and ended daily tasks with their rules and receipts alongside
 })
 
 it('preserves a stored daily zone alias and pinned UTC target across JSON reopen', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'ah-schedule-daily-alias-')); roots.push(root)
+  const root = await mkdtemp(join(tmpdir(), 'squid-schedule-daily-alias-')); roots.push(root)
   const task: ScheduleTask = {
     sessionId: SessionId('alias-session'), status: 'active',
     record: {
@@ -150,7 +150,7 @@ it('preserves a stored daily zone alias and pinned UTC target across JSON reopen
 })
 
 it('reopens a weekly task with its stored zone alias, weekday set, receipts, and history', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'ah-schedule-weekly-alias-')); roots.push(root)
+  const root = await mkdtemp(join(tmpdir(), 'squid-schedule-weekly-alias-')); roots.push(root)
   const task: ScheduleTask = {
     sessionId: SessionId('weekly-session'), status: 'active',
     record: {

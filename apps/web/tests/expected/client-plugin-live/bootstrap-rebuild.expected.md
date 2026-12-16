@@ -1,4 +1,4 @@
 - alert: 本页面的插件未能完成同步；服务端的启用状态保持不变。
 - list:
-  - listitem: "@anotherharness/ah-client-modules: Error: client-modules: replacing bootstrap module @anotherharness/ah-client-modules requires a page reload"
+  - listitem: "@squidharness/squid-client-modules: Error: client-modules: replacing bootstrap module @squidharness/squid-client-modules requires a page reload"
 - button "重试本页面同步"

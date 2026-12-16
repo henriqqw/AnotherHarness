@@ -2,10 +2,10 @@
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { Context } from '@anotherharness/cordis'
-import type { DomainFacility } from '@anotherharness/ah-storage-domain'
-import { JsonStorageBackend } from '@anotherharness/ah-storage-json'
-import { SessionId } from '@anotherharness/ah-session'
+import type { Context } from '@squidharness/cordis'
+import type { DomainFacility } from '@squidharness/squid-storage-domain'
+import { JsonStorageBackend } from '@squidharness/squid-storage-json'
+import { SessionId } from '@squidharness/squid-session'
 import { afterEach, beforeEach, expect, it, vi, type MockInstance } from 'vitest'
 import ScheduleService from '../src/index.ts'
 import { scheduleDomain } from '../src/storage.ts'
@@ -29,7 +29,7 @@ afterEach(async () => {
   if (errors.length > 0) throw new AggregateError(errors, 'Schedule recovery cleanup failed')
 })
 async function rootWith(tasks: Record<string, unknown>, bytes?: string) {
-  const root = await mkdtemp(join(tmpdir(), 'ah-schedule-recovery-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-schedule-recovery-'))
   roots.push(root)
   const path = join(root, 'schedule.json')
   if (bytes !== undefined || Object.keys(tasks).length > 0) {

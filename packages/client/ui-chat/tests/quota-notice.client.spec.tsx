@@ -3,19 +3,19 @@
  * that outlives the Chat panel, and history scrollback never does.
  */
 // @vitest-environment jsdom
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, screen } from '@testing-library/react'
-import { SlotTestRuntime, stubConfigForm, usePinnedBrowserLanguages } from '@anotherharness/ah-client-test-runtime'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import type { SessionLiveEventEntry, SessionReference } from '@anotherharness/ah-api-session-controller/client'
-import type { SessionId, SessionSeq } from '@anotherharness/ah-session/types'
-import type { WorkspaceId } from '@anotherharness/ah-workspace/types'
+import { SlotTestRuntime, stubConfigForm, usePinnedBrowserLanguages } from '@squidharness/squid-client-test-runtime'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import type { SessionLiveEventEntry, SessionReference } from '@squidharness/squid-api-session-controller/client'
+import type { SessionId, SessionSeq } from '@squidharness/squid-session/types'
+import type { WorkspaceId } from '@squidharness/squid-workspace/types'
 import {
   apply as applyConversation, inject as injectConversation,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import { apply as applyChat, inject as injectChat } from '@anotherharness/ah-client-ui-chat/client'
-import type { QuotaNoticeInjected } from '@anotherharness/ah-client-ui-chat/client'
+} from '@squidharness/squid-client-ui-conversation/client'
+import { apply as applyChat, inject as injectChat } from '@squidharness/squid-client-ui-chat/client'
+import type { QuotaNoticeInjected } from '@squidharness/squid-client-ui-chat/client'
 import { CHAT_SETTINGS_NAMESPACE, type ChatSettings } from '../src/chat-settings.ts'
 
 usePinnedBrowserLanguages('en')

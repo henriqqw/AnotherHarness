@@ -5,17 +5,17 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { monitorEventLoopDelay, performance } from 'node:perf_hooks'
 import { scheduler, setTimeout as delay } from 'node:timers/promises'
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry from '@anotherharness/ah-agent'
-import SessionController from '@anotherharness/ah-api-session-controller'
-import SessionStore, { SESSION_FORMAT_VERSION, SessionId, SessionLogOffset, type SessionHeader } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SessionProjectionCache, { projectionCacheDomainSpec } from '@anotherharness/ah-session-projection-cache'
-import SqliteSessionQueryEngine from '@anotherharness/ah-session-query-sqlite'
-import Storage from '@anotherharness/ah-storage'
-import * as StorageDomain from '@anotherharness/ah-storage-domain'
-import * as StorageJson from '@anotherharness/ah-storage-json'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry from '@squidharness/squid-agent'
+import SessionController from '@squidharness/squid-api-session-controller'
+import SessionStore, { SESSION_FORMAT_VERSION, SessionId, SessionLogOffset, type SessionHeader } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SessionProjectionCache, { projectionCacheDomainSpec } from '@squidharness/squid-session-projection-cache'
+import SqliteSessionQueryEngine from '@squidharness/squid-session-query-sqlite'
+import Storage from '@squidharness/squid-storage'
+import * as StorageDomain from '@squidharness/squid-storage-domain'
+import * as StorageJson from '@squidharness/squid-storage-json'
 import { z } from 'zod'
 import { generationLogPath, sessionDir, toHeaderLine } from '../../packages/session/session-persistence-jsonl/src/format.ts'
 import { compressZstdFrame } from '../../packages/session/session-persistence-jsonl/src/zstd.ts'
@@ -51,7 +51,7 @@ const stateSchema = z.object({
 const viewSchema = z.object({ sessionOrdinal: z.number().int(), rows: z.number().int(), requests: z.number().int(), tokens: z.number().int() })
 type ProjectionState = z.infer<typeof stateSchema>
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap { syntheticProjectionList: ProjectionState }
   interface SessionProjectionMap { syntheticProjectionList: z.infer<typeof viewSchema> }
 }
@@ -283,10 +283,10 @@ async function measure(controller: SessionController, observation: ViewObservati
 }
 
 assertBuiltBenchmarkRuntime(import.meta.url, {
-  controller: import.meta.resolve('@anotherharness/ah-api-session-controller'),
-  registry: import.meta.resolve('@anotherharness/ah-session-projection'),
-  cache: import.meta.resolve('@anotherharness/ah-session-projection-cache'),
-  persistence: import.meta.resolve('@anotherharness/ah-session-persistence-jsonl'),
+  controller: import.meta.resolve('@squidharness/squid-api-session-controller'),
+  registry: import.meta.resolve('@squidharness/squid-session-projection'),
+  cache: import.meta.resolve('@squidharness/squid-session-projection-cache'),
+  persistence: import.meta.resolve('@squidharness/squid-session-persistence-jsonl'),
 })
 const [root, workload, sliceArgument] = process.argv.slice(2)
 if (root === undefined || (workload !== 'modest' && workload !== 'tail' && workload !== 'cheap')) throw new Error('usage: projection-list.worker.js <private-root> <modest|tail|cheap> [work-slice-ms]')

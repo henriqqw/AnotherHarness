@@ -7,13 +7,13 @@
  * re-renders from the next describe, pushed or refetched.
  */
 
-import type { Context as ClientContext } from '@anotherharness/cordis'
+import type { Context as ClientContext } from '@squidharness/cordis'
 import type {
   CredentialInfo, LlmConfigurableProvider, LlmProviderInfo, SettingsNamespaceView,
-} from '@anotherharness/ah-api-remotes/client'
-import type { SnapshotStore } from '@anotherharness/ah-client-store'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { SettingsDescribeFace } from '@anotherharness/ah-client-ui-settings/client'
+} from '@squidharness/squid-api-remotes/client'
+import type { SnapshotStore } from '@squidharness/squid-client-store'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { SettingsDescribeFace } from '@squidharness/squid-client-ui-settings/client'
 import type { SettingsSchemaOperations } from './schema-operations.ts'
 
 /**

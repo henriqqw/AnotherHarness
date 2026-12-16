@@ -1,6 +1,6 @@
-/** Computer-use provider identities. @module @anotherharness/ah-computer-use/brand */
+/** Computer-use provider identities. @module @squidharness/squid-computer-use/brand */
 
-import type { Branded } from '@anotherharness/ah-brand'
+import type { Branded } from '@squidharness/squid-brand'
 
 /** Provider-owned name identifying a computer-use registration. */
 export type ComputerUseProviderName = Branded<'ComputerUseProviderName'>

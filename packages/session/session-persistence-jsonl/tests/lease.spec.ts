@@ -16,15 +16,15 @@ import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { SESSION_FORMAT_VERSION, SessionId, SessionSeq } from '@anotherharness/ah-session'
-import type { SessionHeader } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import { SESSION_FORMAT_VERSION, SessionId, SessionSeq } from '@squidharness/squid-session'
+import type { SessionHeader } from '@squidharness/squid-session'
 import {
   SessionAlreadyExistsError,
   SessionAlreadyOwnedError,
   SessionPersistenceNotFoundError,
-} from '@anotherharness/ah-session-persistence'
-import type { SessionPersistence } from '@anotherharness/ah-session-persistence'
+} from '@squidharness/squid-session-persistence'
+import type { SessionPersistence } from '@squidharness/squid-session-persistence'
 import JsonlSessionPersistence from '../src/index.ts'
 import { LEASE_FILENAME, SessionWriteLease } from '../src/lease.ts'
 import type { JsonlSessionHandle } from '../src/storage.ts'
@@ -84,8 +84,8 @@ vi.mock('node:fs/promises', async (importOriginal) => {
   }
 })
 
-vi.mock('@anotherharness/node-addon-system/flock', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@anotherharness/node-addon-system/flock')>()
+vi.mock('@squidharness/node-addon-system/flock', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@squidharness/node-addon-system/flock')>()
   return {
     tryLockExclusive: async (fd: number): Promise<void> => {
       if (refuse.flock) {
@@ -120,7 +120,7 @@ function meta(id: string, cwd = '/work'): SessionHeader {
 }
 
 async function freshRoot(): Promise<string> {
-  const root = await mkdtemp(join(tmpdir(), 'ah-jsonl-lease-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-jsonl-lease-'))
   dirs.push(root)
   return root
 }

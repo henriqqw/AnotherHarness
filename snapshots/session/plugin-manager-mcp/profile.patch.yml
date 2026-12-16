@@ -1,9 +1,9 @@
 - insert:
     - id: demo
-      name: '@anotherharness/ah-mcp-client'
+      name: '@squidharness/squid-mcp-client'
       disabled: true
       config:
         serverName: demo
         transport: streamable-http
-        url: !!js process.env.AH_MCP_DEMO_URL
+        url: !!js process.env.SQUID_MCP_DEMO_URL
         failOnStartupError: true

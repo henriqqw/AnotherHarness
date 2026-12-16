@@ -3,9 +3,9 @@
 import { useId, useState } from 'react'
 import {
   CodeBlock, DisclosureRow, IconCodeOutlineRegular, IconInspectOutlineRegular,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { InjectFace, PropsLocale } from '@anotherharness/ah-client-ui-slots'
-import type { ToolCallViewProps } from '@anotherharness/ah-client-ui-tool/client'
+} from '@squidharness/squid-client-ui-primitives'
+import type { InjectFace, PropsLocale } from '@squidharness/squid-client-ui-slots'
+import type { ToolCallViewProps } from '@squidharness/squid-client-ui-tool/client'
 import { cordisDefineCard, type CordisToolState } from './card-model.ts'
 import type { CordisCardFace } from './slots.ts'
 import { cordisVisibleStatus, type CordisVisibleStatus } from './status.ts'

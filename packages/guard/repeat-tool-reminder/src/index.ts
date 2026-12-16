@@ -3,23 +3,23 @@
  * with logged model context without vetoing or rewriting calls. Configuration
  * and chain semantics live in the package README; rationale lives in the
  * repeat-tool-reminder Agent Note.
- * @module @anotherharness/ah-repeat-tool-reminder
+ * @module @squidharness/squid-repeat-tool-reminder
  */
 
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { Agent, PreStepDecision } from '@anotherharness/ah-agent'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-declare module '@anotherharness/ah-llm' {
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { Agent, PreStepDecision } from '@squidharness/squid-agent'
+import { createUserMessage } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'repeat-tool-reminder': { kind: 'repeat-tool-reminder' } & ContextFormed
   }
 }
 
-import type { MessageSource } from '@anotherharness/ah-llm'
-import type { UserMessage } from '@anotherharness/ah-session'
-import type { PostToolDecision, ToolExecution } from '@anotherharness/ah-tools'
+import type { MessageSource } from '@squidharness/squid-llm'
+import type { UserMessage } from '@squidharness/squid-session'
+import type { PostToolDecision, ToolExecution } from '@squidharness/squid-tools'
 
 export const name = 'repeat-tool-reminder'
 

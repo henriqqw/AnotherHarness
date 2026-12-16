@@ -4,8 +4,8 @@
  * @module subagent-send-message-fence
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-agent-loop'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-agent-loop'
 
 /** Fixture plugin name. */
 export const name = 'subagent-send-message-fence'

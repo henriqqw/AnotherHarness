@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from 'vitest'
 import { fireEvent } from '@testing-library/dom'
-import { Context } from '@anotherharness/cordis'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
+import { Context } from '@squidharness/cordis'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
 import { installKeyboard } from '../src/client/dom.ts'
 import ShortcutsService from '../src/client/index.ts'
 import { ShortcutRegistry } from '../src/client/registry.ts'

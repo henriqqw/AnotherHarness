@@ -1,14 +1,14 @@
 /** Spec workspace/0001 AC-7, AC-10, AC-11, AC-12: close prompt, Save all, following moves, and navigation targets. */
 import { describe, expect, it, vi } from 'vitest'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
 import { createCloseFlow } from '../src/client/close-prompt.ts'
 import { DraftStore } from '../src/client/drafts.ts'
 import { createEditorFiles, type EditorFiles, type EditorRemote, type EditorSaveResult } from '../src/client/files.ts'
 import { followMove, movedAddress, nameOfAddress, type OpenTab } from '../src/client/follow-moves.ts'
 import { targetsOf, workspaceRootOf } from '../src/client/navigation.ts'
 
-const A = 'ah-resource://file/session/s-1/src/a.ts'
-const B = 'ah-resource://file/session/s-1/src/b.ts'
+const A = 'squid-resource://file/session/s-1/src/a.ts'
+const B = 'squid-resource://file/session/s-1/src/b.ts'
 const signal = new AbortController().signal
 const loaded = (drafts: DraftStore, address: string, text = 'x'): void => {
   drafts.loaded(address, { text, eol: 'LF', bom: false }, 'v1')
@@ -100,30 +100,30 @@ describe('close flow', () => {
 describe('following moves', () => {
   const tabs: OpenTab[] = [
     { sessionId: 's-1', tabId: 't1', contentId: A },
-    { sessionId: 's-1', tabId: 't2', contentId: 'ah-resource://file/session/s-1/src/deep/c.ts' },
-    { sessionId: 's-1', tabId: 't3', contentId: 'ah-resource://file/session/s-1/srcx/d.ts' },
+    { sessionId: 's-1', tabId: 't2', contentId: 'squid-resource://file/session/s-1/src/deep/c.ts' },
+    { sessionId: 's-1', tabId: 't3', contentId: 'squid-resource://file/session/s-1/srcx/d.ts' },
     { sessionId: 's-2', tabId: 't4', contentId: A },
   ]
 
   it('maps addresses under a moved entry and names files', () => {
-    const src = 'ah-resource://file/session/s-1/src'
-    const lib = 'ah-resource://file/session/s-1/lib'
-    expect(movedAddress(A, src, lib)).toBe('ah-resource://file/session/s-1/lib/a.ts')
+    const src = 'squid-resource://file/session/s-1/src'
+    const lib = 'squid-resource://file/session/s-1/lib'
+    expect(movedAddress(A, src, lib)).toBe('squid-resource://file/session/s-1/lib/a.ts')
     expect(movedAddress(A, A, B)).toBe(B)
     expect(movedAddress(A, src, undefined)).toBeUndefined()
-    expect(movedAddress('ah-resource://file/session/s-1/srcx/d.ts', src, lib)).toBeNull()
-    expect(nameOfAddress('ah-resource://file/session/s-1/src/my%20file.ts?x=1')).toBe('my file.ts')
+    expect(movedAddress('squid-resource://file/session/s-1/srcx/d.ts', src, lib)).toBeNull()
+    expect(nameOfAddress('squid-resource://file/session/s-1/src/my%20file.ts?x=1')).toBe('my file.ts')
     expect(nameOfAddress(A)).toBe('a.ts')
   })
 
   it('AC-11: moves drafts and reopens tabs after a rename, and closes tabs after a delete', () => {
     const drafts = new DraftStore()
     loaded(drafts, A)
-    loaded(drafts, 'ah-resource://file/session/s-1/other.ts')
+    loaded(drafts, 'squid-resource://file/session/s-1/other.ts')
     drafts.setView(A, { kind: 'reveal', line: 3, column: 1 })
     const effects = { tabs: () => tabs, close: vi.fn(), replace: vi.fn() }
-    const src = 'ah-resource://file/session/s-1/src'
-    const lib = 'ah-resource://file/session/s-1/lib'
+    const src = 'squid-resource://file/session/s-1/src'
+    const lib = 'squid-resource://file/session/s-1/lib'
     followMove(drafts, effects, 's-1', src, lib)
     expect(drafts.get(A)).toBeUndefined()
     expect(drafts.get(`${lib}/a.ts`)?.address).toBe(`${lib}/a.ts`)
@@ -159,8 +159,8 @@ describe('editor files: Save all and navigate', () => {
     const r = remote()
     const files = createEditorFiles(r)
     const drafts = new DraftStore()
-    const C = 'ah-resource://file/session/s-1/c.ts'
-    const D = 'ah-resource://file/session/s-1/d.ts'
+    const C = 'squid-resource://file/session/s-1/c.ts'
+    const D = 'squid-resource://file/session/s-1/d.ts'
     for (const address of [A, B, C, D]) loaded(drafts, address)
     for (const address of [A, C, D]) drafts.edit(address, 'changed')
     drafts.conflicted(C, 'v3')

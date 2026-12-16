@@ -2,13 +2,13 @@
  * The operator Peer: the one party this Host answers to. Connection owns it
  * for its own lifetime, admits every request as it, and hands it to each
  * Remote call as `invocation.peer`.
- * @module @anotherharness/ah-client-connection/src/operator-peer
+ * @module @squidharness/squid-client-connection/src/operator-peer
  */
 
 import { randomUUID } from 'node:crypto'
-import type { Context } from '@anotherharness/cordis'
-import { createScope, type Scope } from '@anotherharness/ah-scope'
-import type { PeerId, PeerScope } from '@anotherharness/ah-typert-protocol'
+import type { Context } from '@squidharness/cordis'
+import { createScope, type Scope } from '@squidharness/squid-scope'
+import type { PeerId, PeerScope } from '@squidharness/squid-typert-protocol'
 
 /**
  * The operator's scope. The instance is its own scope key, so `scopeOf(peer.ctx)`

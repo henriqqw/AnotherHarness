@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createUserMessage, ToolCallId  } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import { SessionId, type SessionEvent } from '@anotherharness/ah-session'
-import { defineContentToolFixture } from '@anotherharness/ah-tools'
-import type { Agent } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import * as RepeatToolGuard from '@anotherharness/ah-repeat-tool-reminder'
-import type { Config } from '@anotherharness/ah-repeat-tool-reminder'
+import { Context } from '@squidharness/cordis'
+import { createUserMessage, ToolCallId  } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import { SessionId, type SessionEvent } from '@squidharness/squid-session'
+import { defineContentToolFixture } from '@squidharness/squid-tools'
+import type { Agent } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import * as RepeatToolGuard from '@squidharness/squid-repeat-tool-reminder'
+import type { Config } from '@squidharness/squid-repeat-tool-reminder'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

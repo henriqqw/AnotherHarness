@@ -3,10 +3,10 @@
  * opened `changes` generation, and a supervisor that runs one generation and
  * classifies its end the way the real one does.
  */
-import type { RemoteResult, RemoteStreamHandle } from '@anotherharness/ah-typert-protocol'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import { streamHandle } from '@anotherharness/ah-remote-mock'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { RemoteResult, RemoteStreamHandle } from '@squidharness/squid-typert-protocol'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import { streamHandle } from '@squidharness/squid-remote-mock'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type { WorkspaceFileWatchFrame, WorkspaceFileStat } from '../src/types.ts'
 import type { SupervisedStream, SupervisedStreamOptions, WorkspaceFilesRemote } from '../src/client/remote.ts'
 

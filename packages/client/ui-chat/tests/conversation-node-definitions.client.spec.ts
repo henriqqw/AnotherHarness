@@ -1,20 +1,20 @@
 import { describe, expect, it } from 'vitest'
 import type {
   ChatConversationViewNode, ChatSnapshot,
-} from '@anotherharness/ah-client-ui-chat/client'
+} from '@squidharness/squid-client-ui-chat/client'
 import type {
   SessionEventLikeEntry, SessionLiveEventEntry,
-} from '@anotherharness/ah-api-session-controller/client'
+} from '@squidharness/squid-api-session-controller/client'
 import {
   ConversationNodeAssembler,
   type ConversationNodeDefinition,
   type ConversationViewDefinition,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type { SessionEvent } from '@squidharness/squid-session/types'
 import { inspectSystemPrompt } from '../../ui-conversation/src/client/contract/system-prompt.ts'
-import { AssistantStreamAccumulator } from '@anotherharness/ah-llm/assistant-stream'
-import { LlmAttemptId } from '@anotherharness/ah-llm/brand'
-import type { StreamChunk } from '@anotherharness/ah-llm'
+import { AssistantStreamAccumulator } from '@squidharness/squid-llm/assistant-stream'
+import { LlmAttemptId } from '@squidharness/squid-llm/brand'
+import type { StreamChunk } from '@squidharness/squid-llm'
 import { hasAssistantReplyContent } from '../src/client/contract/assistant-content.ts'
 import { assistantDefinition } from '../src/client/conversation-nodes/assistant.ts'
 import { chatViewDefinition } from '../src/client/conversation-nodes/chat-snapshot-builder.ts'
@@ -23,7 +23,7 @@ import { compactionDefinition } from '../src/client/conversation-nodes/compactio
 import { unknownFallbackDefinition } from '../src/client/conversation-nodes/fallback.ts'
 import { nextStepInboxDefinition, nextTurnInboxDefinition } from '../src/client/conversation-nodes/inbox.ts'
 import { developerMessageDefinition, messageDefinition } from '../src/client/conversation-nodes/message.ts'
-import { inspectRequestPrompt } from '@anotherharness/ah-client-ui-conversation/client'
+import { inspectRequestPrompt } from '@squidharness/squid-client-ui-conversation/client'
 import { requestPromptDefinition, systemMessageDefinition } from '../src/client/conversation-nodes/request-prompt.ts'
 import { retryDefinition } from '../src/client/conversation-nodes/retry.ts'
 import { toolDefinition } from '../src/client/conversation-nodes/tool.ts'

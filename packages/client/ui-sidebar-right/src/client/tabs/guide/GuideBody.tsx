@@ -17,11 +17,11 @@
  * in this tab's place, so the guide is a doorway rather than a page that stays
  * open.
  */
-import { ShortcutKeys } from '@anotherharness/ah-client-ui-primitives'
-import type { ShortcutCatalogEntry } from '@anotherharness/ah-client-shortcuts/client'
+import { ShortcutKeys } from '@squidharness/squid-client-ui-primitives'
+import type { ShortcutCatalogEntry } from '@squidharness/squid-client-shortcuts/client'
 import type { ReactNode } from 'react'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
-import type { ChainRenderOpts, HookContextOf, InjectFace, PropsRenderSlots, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
+import type { ChainRenderOpts, HookContextOf, InjectFace, PropsRenderSlots, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import type { SidebarRightGuideBox } from '../../tab-registry.ts'
 import { CompassGlyph, CubeGlyph } from './GuideTitle.tsx'
 import css from './GuideBody.module.css'

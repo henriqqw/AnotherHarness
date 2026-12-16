@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /** Snapshot-only Loader driver: stream one fixture turn as canonical JSONL. */
 
-import type { Context, FiberState } from '@anotherharness/cordis'
-import { installFailLoud, loadEnv, resolveConfigPath } from '@anotherharness/ah-app-boot'
-import { runFixtureTurn } from '@anotherharness/ah-loader-smoke'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import type { Context, FiberState } from '@squidharness/cordis'
+import { installFailLoud, loadEnv, resolveConfigPath } from '@squidharness/squid-app-boot'
+import { runFixtureTurn } from '@squidharness/squid-loader-smoke'
+import type { SessionEvent } from '@squidharness/squid-session'
 import { bootProductionProfile } from './production-profile.ts'
 
 const NAME = 'headless-test-driver'
-const REQUIRED_ENTRY_ENV = 'AH_LOADER_SMOKE_REQUIRED_ENTRY_ID'
+const REQUIRED_ENTRY_ENV = 'SQUID_LOADER_SMOKE_REQUIRED_ENTRY_ID'
 const FIBER_ACTIVE = 2 as FiberState.ACTIVE
 const [configPath, ...taskParts] = process.argv.slice(2)
 if (configPath === undefined || taskParts.length === 0 || taskParts.every(part => part.trim() === '')) {

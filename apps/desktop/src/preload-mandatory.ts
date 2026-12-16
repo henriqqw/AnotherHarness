@@ -13,4 +13,4 @@ const api: MandatoryUpdateApi = {
     return () => { ipcRenderer.off(MANDATORY_IPC.state, handle) }
   },
 }
-if (location.href === 'ah-app://shell/mandatory-update.html') contextBridge.exposeInMainWorld('ahMandatoryUpdate', api)
+if (location.href === 'squid-app://shell/mandatory-update.html') contextBridge.exposeInMainWorld('squidMandatoryUpdate', api)

@@ -5,10 +5,10 @@
  * for. Stopping needs no helper — a host half unwinds through an ordinary
  * awaited `fiber.dispose()`, because everything the plugin registered is an
  * effect on its fiber.
- * @module @anotherharness/ah-cordis-host-runner/lifecycle
+ * @module @squidharness/squid-cordis-host-runner/lifecycle
  */
 
-import type { Context, Fiber, Plugin } from '@anotherharness/cordis'
+import type { Context, Fiber, Plugin } from '@squidharness/cordis'
 import { guardedPlugin } from './guard.ts'
 
 /**

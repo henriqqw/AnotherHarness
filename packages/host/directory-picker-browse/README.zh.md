@@ -3,13 +3,13 @@ description: "目录选择 seam 的应用内浏览后端：为 web GUI 宿主提
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-host-directory-picker-browse
+# @squidharness/squid-host-directory-picker-browse
 
 [English](README.md) | 中文
 
 ## 概述
 
-无法触达 OS 选择器的用户仍能通过 `ah-host-directory-picker-browse` 选择工作区目录：它基于 Node 标准库提供单层目录列举与子目录创建，宿主屏幕上不渲染任何东西——因此它能服务原生后端无法触及的远程客户端。列举只返回目录、按名称排序，跟随指向目录的符号链接，并携带宿主判定的 `hidden` 标志；创建不递归，且把名称校验为单个路径段。一行组合配置还会用应用内**选择工作区目录**对话框填满工作区流程的目录扩展位。
+无法触达 OS 选择器的用户仍能通过 `squid-host-directory-picker-browse` 选择工作区目录：它基于 Node 标准库提供单层目录列举与子目录创建，宿主屏幕上不渲染任何东西——因此它能服务原生后端无法触及的远程客户端。列举只返回目录、按名称排序，跟随指向目录的符号链接，并携带宿主判定的 `hidden` 标志；创建不递归，且把名称校验为单个路径段。一行组合配置还会用应用内**选择工作区目录**对话框填满工作区流程的目录扩展位。
 
 ## 目录
 
@@ -56,7 +56,7 @@ kind: "package-reference"
 | `probeTimeoutMs` | `3,000` | 每个发现步骤（一次 `wsl.exe` 命令、一次盘符探测）的上限；至少 100 |
 | `listTimeoutMs` | `15,000` | 单次列举在判定为不可达前的上限；至少 1,000 |
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#anotherharnessah-host-directory-picker-browse)是每个受支持字段及其 JSDoc 的穷尽式真源。
+生成的[配置目录](../../../docs/config-catalog.zh.md#squidharnesssquid-host-directory-picker-browse)是每个受支持字段及其 JSDoc 的穷尽式真源。
 
 -----
 
@@ -102,7 +102,7 @@ kind: "package-reference"
 - [目录选择能力 seam 决策](../../../.agents/notes/archived/architecture/2026-07-28-directory-picker-capability-seam.md)——列举与创建背后的策略裁决。
 - [原生后端](../directory-picker-native/README.zh.md)——面向本地操作者的 OS 选择器替代方案。
 - [自适应选择器](../directory-picker-auto/README.zh.md)——两个后端之间的启动时判定。
-- [生成配置目录](../../../docs/config-catalog.zh.md#anotherharnessah-host-directory-picker-browse)——每个受支持配置字段及其源声明。
+- [生成配置目录](../../../docs/config-catalog.zh.md#squidharnesssquid-host-directory-picker-browse)——每个受支持配置字段及其源声明。
 
 -----
 

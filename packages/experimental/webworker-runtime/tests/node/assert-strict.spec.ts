@@ -54,10 +54,10 @@ describe('Worker strict assertions', () => {
 
   it.each(['node:assert/strict', 'assert/strict'])('resolves and executes a lowered default import from %s', (specifier) => {
     const vfs = new MemoryVfs()
-    vfs.seedDirectory('/ah')
-    const loader = new WorkerModuleLoader({ vfs, root: '/ah', staticModules: createNodeBuiltins() })
+    vfs.seedDirectory('/squid')
+    const loader = new WorkerModuleLoader({ vfs, root: '/squid', staticModules: createNodeBuiltins() })
     const transformed = lowerModuleSource({
-      filename: '/ah/probe.js',
+      filename: '/squid/probe.js',
       source: `import assert, { ok } from '${specifier}';
         assert({ getNamespace() {} }, 'HMR pending module is missing');
         ok(true);
@@ -65,11 +65,11 @@ describe('Worker strict assertions', () => {
         export function reject() { assert(undefined, 'HMR pending module is missing'); }`,
     })
     expect(transformed.moduleRequests).toContain(specifier)
-    expect(loader.resolve(specifier, '/ah')).toMatchObject({ kind: 'static' })
+    expect(loader.resolve(specifier, '/squid')).toMatchObject({ kind: 'static' })
     expect(isBuiltin(specifier)).toBe(true)
     expect(MODULE_PROXIES[specifier]).toBe('./node/builtin_modules/implemented/assert/strict.ts')
-    vfs.writeFileSync('/ah/probe.js', transformed.code)
-    const require = loader.createRequire('/ah/')
+    vfs.writeFileSync('/squid/probe.js', transformed.code)
+    const require = loader.createRequire('/squid/')
     expect(require('assert/strict')).toBe(require('node:assert/strict'))
     const probe = require('./probe.js') as { same: boolean; reject: () => void }
     expect(probe.same).toBe(true)

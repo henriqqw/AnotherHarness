@@ -3,16 +3,16 @@
  * version it was loaded at. Views get these functions injected, so they never
  * hold the Remote client.
  */
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
 import type {
   WorkspaceFileBytes, WorkspaceFileStat, WorkspaceNavigation, WorkspaceNavigationOperation, WorkspaceNavigationPosition,
-} from '@anotherharness/ah-api-workspace-files/types'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { parseFileAddress } from '@anotherharness/ah-util-workspace-path'
+} from '@squidharness/squid-api-workspace-files/types'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { parseFileAddress } from '@squidharness/squid-util-workspace-path'
 import { decodeEditable, encodeEditable, type DecodeRefusal, type EditableText } from './text-codec.ts'
 import type { DraftStore, FileDraft } from './drafts.ts'
 import { targetsOf, workspaceRootOf, type EditorTarget } from './navigation.ts'
-import type { WorkspaceNavigationLocation } from '@anotherharness/ah-api-workspace-files/types'
+import type { WorkspaceNavigationLocation } from '@squidharness/squid-api-workspace-files/types'
 
 /** Largest file the editor opens, matching the Host's default save cap; larger files stay in the read-only viewers. */
 export const MAX_EDITABLE_BYTES = 1024 * 1024
@@ -103,7 +103,7 @@ export interface EditorFiles {
 
 /**
  * The Session and path a session file address names.
- * @param address - an `ah-resource://file/session/…` address.
+ * @param address - an `squid-resource://file/session/…` address.
  * @returns the Session id and path.
  */
 export function sessionFileOf(address: string): { readonly sessionId: SessionId; readonly path: string } {

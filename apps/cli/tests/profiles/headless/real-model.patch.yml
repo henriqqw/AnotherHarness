@@ -29,4 +29,4 @@
 - id: session-persistence-jsonl
   config:
     root: './.sessions'
-    compression: !!js "process.env.AH_SNAPSHOT === undefined ? 'zstd' : 'none'"
+    compression: !!js "process.env.SQUID_SNAPSHOT === undefined ? 'zstd' : 'none'"

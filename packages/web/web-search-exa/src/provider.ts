@@ -3,17 +3,17 @@
  * highlight contents). It maps the first non-blank highlight to `snippet`, maps
  * `publishedDate` to `publishedAt`, drops entries without a snippet, and omits `content`
  * because Exa returns no generated answer.
- * @module @anotherharness/ah-web-search-exa/provider
+ * @module @squidharness/squid-web-search-exa/provider
  */
 
-import { attributionHeaders } from '@anotherharness/ah-llm'
-import { WebError } from '@anotherharness/ah-web'
+import { attributionHeaders } from '@squidharness/squid-llm'
+import { WebError } from '@squidharness/squid-web'
 import type {
   WebSearchProvider,
   WebSearchRequest,
   WebSearchResult,
   WebSearchSource,
-} from '@anotherharness/ah-web'
+} from '@squidharness/squid-web'
 import type { ExaError, ExaResult, ExaSearchResponse } from './types.ts'
 
 /** Stable id this provider registers under. */
@@ -103,7 +103,7 @@ export class ExaSearchProvider implements WebSearchProvider {
           'authorization': `Bearer ${this.options.apiKey}`,
           'content-type': 'application/json',
           'accept': 'application/json',
-          // The harness attribution the LLM adapters send; ah-llm sources its version.
+          // The harness attribution the LLM adapters send; squid-llm sources its version.
           ...attributionHeaders(),
         },
         body: JSON.stringify({
@@ -161,7 +161,7 @@ function isPositiveInteger(value: number): boolean {
 /**
  * The cancellation error for a rejection that arrives while the caller's signal
  * is aborted. `fetch` and the body read reject with the signal's own reason, such
- * as an `ah-timeout` `TimeoutReason`, so the signal's state decides, not the
+ * as an `squid-timeout` `TimeoutReason`, so the signal's state decides, not the
  * rejection's type, and the reason stays recoverable as `cause`.
  *
  * @param signal - the caller's aborted signal.

@@ -1,8 +1,8 @@
 /** Serialized Team transactions over the exact live Lead Session log. */
 
-import type { Agent } from '@anotherharness/ah-agent'
-import type { Context } from '@anotherharness/cordis'
-import type { SessionEventMap, SessionId } from '@anotherharness/ah-session'
+import type { Agent } from '@squidharness/squid-agent'
+import type { Context } from '@squidharness/cordis'
+import type { SessionEventMap, SessionId } from '@squidharness/squid-session'
 import type { TeamEventType, TeamState } from './projection.ts'
 
 type AppendTeamEvent = <T extends TeamEventType>(type: T, data: SessionEventMap[T]) => void

@@ -1,6 +1,6 @@
 /** Live DOM ownership for docked and floating sidebar pages. */
-import type { LayoutState, PaneId, TabId } from '@anotherharness/ah-client-ui-dockkit'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { LayoutState, PaneId, TabId } from '@squidharness/squid-client-ui-dockkit'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type { TabOccurrence } from './tab-domain.ts'
 
 /** A page captured from the currently mounted Session and its current occurrence. */

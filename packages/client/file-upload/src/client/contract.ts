@@ -1,5 +1,5 @@
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { RemoteResult } from '@anotherharness/ah-typert-protocol'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { RemoteResult } from '@squidharness/squid-typert-protocol'
 import type { FileUploadValue } from '../types.ts'
 
 /** Browser request body accepted by the background file-upload service. */

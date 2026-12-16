@@ -2,24 +2,24 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import { ToolCallId, createUserMessage } from '@anotherharness/ah-llm'
-import { scopeOf } from '@anotherharness/ah-scope'
-import { SessionId, SessionLogOffset } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import SessionQueryEngine from '@anotherharness/ah-session-query'
-import SubagentService from '@anotherharness/ah-subagent'
-import * as SubagentFork from '@anotherharness/ah-subagent-fork-in-process'
-import * as SubagentSpawn from '@anotherharness/ah-subagent-spawn-in-process'
-import { renderPrompt, renderContextSnapshot } from '@anotherharness/ah-system-prompt'
-import * as ToolSubagentControl from '@anotherharness/ah-tool-subagent-control'
-import { defineContentToolFixture } from '@anotherharness/ah-tools'
-import { resolveAdapterOptions } from '@anotherharness/ah-llm-deepseek'
-import { serialize } from '@anotherharness/ah-llm-deepseek/src/serialize.ts'
-import type { GenerateOptions } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import { ToolCallId, createUserMessage } from '@squidharness/squid-llm'
+import { scopeOf } from '@squidharness/squid-scope'
+import { SessionId, SessionLogOffset } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import SessionQueryEngine from '@squidharness/squid-session-query'
+import SubagentService from '@squidharness/squid-subagent'
+import * as SubagentFork from '@squidharness/squid-subagent-fork-in-process'
+import * as SubagentSpawn from '@squidharness/squid-subagent-spawn-in-process'
+import { renderPrompt, renderContextSnapshot } from '@squidharness/squid-system-prompt'
+import * as ToolSubagentControl from '@squidharness/squid-tool-subagent-control'
+import { defineContentToolFixture } from '@squidharness/squid-tools'
+import { resolveAdapterOptions } from '@squidharness/squid-llm-deepseek'
+import { serialize } from '@squidharness/squid-llm-deepseek/src/serialize.ts'
+import type { GenerateOptions } from '@squidharness/squid-llm'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import { mountWorkingDirectoryFixture } from '../../../subagent/subagent/tests/working-directory-fixture.ts'
 import TeamService from '../../agent-team/src/index.ts'
@@ -69,7 +69,7 @@ async function setup(script: ConstructorParameters<typeof MockAdapter>[0], legac
   contexts.add(ctx)
   await mountAgentLoopTestDependencies(ctx)
   await mountWorkingDirectoryFixture(ctx)
-  const storageRoot = mkdtempSync(join(tmpdir(), 'ah-tool-team-'))
+  const storageRoot = mkdtempSync(join(tmpdir(), 'squid-tool-team-'))
   roots.push(storageRoot)
   await ctx.plugin(JsonlSessionPersistence, { root: storageRoot })
   await ctx.plugin(TestSessionQuery)
@@ -136,7 +136,7 @@ async function waitNoAgent(ctx: Context, id: SessionId): Promise<void> {
   await vi.waitFor(() => { expect(ctx.agents.get(id)).toBeUndefined() }, { timeout: 5_000 })
 }
 
-describe('ah-tool-team', () => {
+describe('squid-tool-team', () => {
   it.each(['running', 'inactive', 'provisioning', 'failed'] as const)(
     'projects %s members consistently in creation, listing, and schemas', async (status) => {
       const { ctx, lead } = await setup([])

@@ -1,4 +1,4 @@
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
 /** Browser owner for the Gateway multiplexed Remote stream socket. */
 
 import {
@@ -7,8 +7,8 @@ import {
   type RemoteStreamClientMessage,
   type RemoteStreamServerMessage,
 } from '../stream-protocol.ts'
-import { Deque } from '@anotherharness/ah-deque'
-import { randomUUID } from '@anotherharness/ah-util-crypto'
+import { Deque } from '@squidharness/squid-deque'
+import { randomUUID } from '@squidharness/squid-util-crypto'
 
 /** Physical Remote stream socket failure that may be retried by a domain transport. */
 export class RemoteStreamCarrierError extends Error {
@@ -473,8 +473,8 @@ function remoteStreamUrl(): string {
   // The mux route is registered absolute; a page resolves its document-relative
   // form against its own document base. A shell-owned Host on another origin
   // supplies that base through the transport.
-  const globals = globalThis as { __AH_TRANSPORT__?: { streamBaseUrl?: string } }
-  const url = new URL(REMOTE_STREAM_MUX_PATH.slice(1), globals.__AH_TRANSPORT__?.streamBaseUrl ?? document.baseURI)
+  const globals = globalThis as { __SQUID_TRANSPORT__?: { streamBaseUrl?: string } }
+  const url = new URL(REMOTE_STREAM_MUX_PATH.slice(1), globals.__SQUID_TRANSPORT__?.streamBaseUrl ?? document.baseURI)
   url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:'
   return url.href
 }

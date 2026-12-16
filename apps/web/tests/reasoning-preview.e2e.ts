@@ -2,8 +2,8 @@
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import { expect, it } from 'vitest'
-import { LlmAdapter, type GenerateOptions, type StreamChunk } from '@anotherharness/ah-llm'
-import type {} from '@anotherharness/ah-agent-default-model'
+import { LlmAdapter, type GenerateOptions, type StreamChunk } from '@squidharness/squid-llm'
+import type {} from '@squidharness/squid-agent-default-model'
 import {
   captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode,
 } from './scaffold.ts'

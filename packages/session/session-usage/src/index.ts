@@ -5,20 +5,20 @@
  * their registry cell, stored Sessions their projection-cache row, and
  * Sessions without a stored row are indexed in the background.
  *
- * @module @anotherharness/ah-session-usage
+ * @module @squidharness/squid-session-usage
  */
 
-import { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { Remote, RemoteError, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
-import type { Session, SessionEvent, SessionHeader, SessionId, SessionLogOffset } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { Remote, RemoteError, TypertRemoteService } from '@squidharness/squid-typert-protocol'
+import type { Session, SessionEvent, SessionHeader, SessionId, SessionLogOffset } from '@squidharness/squid-session'
 // Type-only: activates the ctx.sessionProjections, ctx.sessionProjectionCache, and ctx.sessionQuery declarations.
-import type {} from '@anotherharness/ah-session-projection'
-import type {} from '@anotherharness/ah-session-projection-cache'
-import type { SessionRecord } from '@anotherharness/ah-session-query'
+import type {} from '@squidharness/squid-session-projection'
+import type {} from '@squidharness/squid-session-projection-cache'
+import type { SessionRecord } from '@squidharness/squid-session-query'
 // Type-only: merges the `compaction/end` event and the `api-session/deleted` Host event.
-import type {} from '@anotherharness/ah-compaction/types'
-import type {} from '@anotherharness/ah-api-session-controller/types'
+import type {} from '@squidharness/squid-compaction/types'
+import type {} from '@squidharness/squid-api-session-controller/types'
 import { applyUsageLedger, usageLedgerProjectionDefinition } from './ledger.ts'
 import type { UsageLedgerRow, UsageLedgerState } from './ledger.ts'
 import { aggregateUsage, LocalDays } from './summary.ts'

@@ -1,11 +1,11 @@
-import type { AccountView, SignInAttemptId } from '@anotherharness/ah-deepseek-account/types'
+import type { AccountView, SignInAttemptId } from '@squidharness/squid-deepseek-account/types'
 /** Localized welcome copy and write-only credential actions. */
 
 import { contextBridge, ipcRenderer } from 'electron'
 import { resolveDesktopLocale } from './locale.ts'
 import { WELCOME_IPC, type WelcomeApi, type WelcomeNotice, type WelcomeSaveResult } from './welcome-api.ts'
 
-const prefix = '--ah-welcome-locale='
+const prefix = '--squid-welcome-locale='
 const locale = process.argv.find(argument => argument.startsWith(prefix))?.slice(prefix.length)
 if (locale === undefined) throw new Error('desktop welcome: missing window locale')
 const api: WelcomeApi = {
@@ -26,4 +26,4 @@ const api: WelcomeApi = {
   saveApiKey: (value: string) => ipcRenderer.invoke(WELCOME_IPC.saveApiKey, value) as Promise<WelcomeSaveResult>,
   skip: () => ipcRenderer.invoke(WELCOME_IPC.skip) as Promise<void>,
 }
-contextBridge.exposeInMainWorld('ahWelcome', api)
+contextBridge.exposeInMainWorld('squidWelcome', api)

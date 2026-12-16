@@ -124,9 +124,9 @@ function mirrorWorkspaceDependencies(roots: readonly string[], destinationRoot: 
  */
 export function prepareDevelopmentProject(options: DevelopmentProjectOptions): string {
   const cliManifest = readManifest(join(options.cliDir, 'package.json'))
-  if (cliManifest.name !== '@anotherharness/ah' || cliManifest.version !== options.release.version) {
+  if (cliManifest.name !== '@squidharness/squid' || cliManifest.version !== options.release.version) {
     throw new Error(
-      `desktop development: apps/cli must be @anotherharness/ah@${options.release.version}, found `
+      `desktop development: apps/cli must be @squidharness/squid@${options.release.version}, found `
       + `${String(cliManifest.name)}@${String(cliManifest.version)}`,
     )
   }
@@ -134,9 +134,9 @@ export function prepareDevelopmentProject(options: DevelopmentProjectOptions): s
     throw new Error('desktop development: workspace dependency links are missing; run pnpm install')
   }
   const hostManifest = readManifest(join(options.hostDir, 'package.json'))
-  if (hostManifest.name !== '@anotherharness/ah-desktop-host' || hostManifest.version !== options.release.version) {
+  if (hostManifest.name !== '@squidharness/squid-desktop-host' || hostManifest.version !== options.release.version) {
     throw new Error(
-      `desktop development: apps/desktop-host must be @anotherharness/ah-desktop-host@${options.release.version}, found `
+      `desktop development: apps/desktop-host must be @squidharness/squid-desktop-host@${options.release.version}, found `
       + `${String(hostManifest.name)}@${String(hostManifest.version)}`,
     )
   }
@@ -152,13 +152,13 @@ export function prepareDevelopmentProject(options: DevelopmentProjectOptions): s
     ...mirrorDependencyLinks(options.dependencyDir, destinationModules),
     ...mirrorWorkspaceDependencies([options.cliDir, options.hostDir], destinationModules),
   ]
-  const ahLink = join(destinationModules, '@anotherharness', 'ah')
-  removeOwnedPath(ahLink)
-  linkDirectory(options.cliDir, ahLink)
-  const hostLink = join(destinationModules, '@anotherharness', 'ah-desktop-host')
+  const squidLink = join(destinationModules, '@squidharness', 'squid')
+  removeOwnedPath(squidLink)
+  linkDirectory(options.cliDir, squidLink)
+  const hostLink = join(destinationModules, '@squidharness', 'squid-desktop-host')
   removeOwnedPath(hostLink)
   linkDirectory(options.hostDir, hostLink)
-  const sharedPackages = [...new Set([...names, '@anotherharness/ah', '@anotherharness/ah-desktop-host'])].flatMap((name) => {
+  const sharedPackages = [...new Set([...names, '@squidharness/squid', '@squidharness/squid-desktop-host'])].flatMap((name) => {
     const manifest = readManifest(join(destinationModules, name, 'package.json'))
     return typeof manifest.version === 'string' ? [{ name, version: manifest.version, path: `node_modules/${name}` }] : []
   })

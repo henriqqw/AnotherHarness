@@ -1,7 +1,7 @@
 /** Completed-Turn token usage action and its accounting details dialog. */
 
 import { createPortal } from 'react-dom'
-import { formatCacheHitPercent, IconDatabaseOutlineRegular } from '@anotherharness/ah-client-ui-primitives'
+import { formatCacheHitPercent, IconDatabaseOutlineRegular } from '@squidharness/squid-client-ui-primitives'
 import type { TurnTokenUsage } from '../contract/chat-nodes.ts'
 import type { ChatViewSlotProps } from '../contract/slots.ts'
 import { formatExactTokens, formatTokens } from './token-format.ts'

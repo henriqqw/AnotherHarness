@@ -2,90 +2,90 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write apps/desktop/README.md
-/anotherharness-desktop:
-  en: 2e1182ddfd000dc0
-  zh: 2c46c1f5b5570896
-/anotherharness-desktop/terminal-command:
-  en: a224f439ceecfb7d
-  zh: bce12494d8bddd0a
-/anotherharness-desktop/closing-the-window-and-quitting:
-  en: 271b0309665749df
-  zh: e0fad9bb54089297
-/anotherharness-desktop/key-technical-decisions:
-  en: de465bc490b6d189
-  zh: a4a6a60bae169056
-/anotherharness-desktop/key-technical-decisions/bundled-workspace-dependencies:
-  en: 2810da9e7b67b716
-  zh: eea054410da4dc58
-/anotherharness-desktop/bundled-command-runtime:
-  en: 8d3f1cd522b65082
-  zh: aa95460ad3f6e247
-/anotherharness-desktop/installation-ownership:
-  en: 558fbf2d5196ec72
-  zh: d05e76a1dda95e7d
-/anotherharness-desktop/installation-ownership/runtime-and-plugin-activation:
-  en: 669fa6619b0b4e1f
-  zh: 6cfb712317397107
-/anotherharness-desktop/installation-ownership/host-environment:
-  en: bcb5def6cda6c99d
-  zh: 095ee52a30dc0832
-/anotherharness-desktop/develop:
-  en: b6d54cfe8377a6ea
-  zh: edda815df660b53a
-/anotherharness-desktop/develop/startup-onboarding:
-  en: 332ecda1f2df7b09
-  zh: 26abe66ac5991a9a
-/anotherharness-desktop/develop/welcome-window-appearance:
+/squid-desktop:
+  en: 163637538dddd1ca
+  zh: 98b9fad911e253e1
+/squid-desktop/terminal-command:
+  en: 40e3ffca28e651ea
+  zh: 308cc5afc2c596f6
+/squid-desktop/closing-the-window-and-quitting:
+  en: a4eb0b41cd180895
+  zh: 49ab5e852d35ca26
+/squid-desktop/key-technical-decisions:
+  en: 6edc9bfbb7c14714
+  zh: e6a74f2c82beaa91
+/squid-desktop/key-technical-decisions/bundled-workspace-dependencies:
+  en: 8ba1fba4a6d74599
+  zh: 4f5308c0e9c98c4e
+/squid-desktop/bundled-command-runtime:
+  en: f369ede9ac010459
+  zh: e32a2a9961a5c827
+/squid-desktop/installation-ownership:
+  en: d0e8ebdc46fa7b75
+  zh: 7e88b8230bfa29d2
+/squid-desktop/installation-ownership/runtime-and-plugin-activation:
+  en: 482fbf2d090757a6
+  zh: 7d500a357d62056c
+/squid-desktop/installation-ownership/host-environment:
+  en: acaa5777f6f097cb
+  zh: b5212e91e6ec1b6e
+/squid-desktop/develop:
+  en: 9cb29e0637b7f28e
+  zh: bfcacc4d0d559383
+/squid-desktop/develop/startup-onboarding:
+  en: 890ce22d50549154
+  zh: 6fe0dd4e997ae6ef
+/squid-desktop/develop/welcome-window-appearance:
   en: 4689503fa7b5f322
   zh: 7e303507acb6a95d
-/anotherharness-desktop/package:
+/squid-desktop/package:
   en: 4cd8a8da6977928d
   zh: 9f624855a2edac37
-/anotherharness-desktop/package/release-versions:
-  en: 7eb37616740a8ab2
-  zh: 3a22d69134088b94
-/anotherharness-desktop/package/local-macos-dmg-without-release-signing:
-  en: 65a0cc39b896203b
-  zh: 1ea9b869479f07cb
-/anotherharness-desktop/package/local-official-bundles-from-a-loopback-registry:
-  en: 0fa665a1a8ceae05
-  zh: 82391f987937a616
-/anotherharness-desktop/package/runtime-file-selection:
-  en: 8a9379f8539ad495
-  zh: ee3656d5b9e34e03
-/anotherharness-desktop/package/upload-updates:
-  en: f1a7b8ddd78e1a95
-  zh: 7e31f71fe5338fd8
-/anotherharness-desktop/package/unsigned-windows-test-installer:
-  en: f3c4b4a21bc16774
-  zh: a5b14a34dc79b6eb
-/anotherharness-desktop/package/windows-installer-interface:
-  en: c05a50957cb268e2
-  zh: 536326d09f05ec6f
-/anotherharness-desktop/package/windows-ev-signing:
-  en: e184f87fe9679a7a
-  zh: 94e41d2824c1085b
-/anotherharness-desktop/package/desktop-runtime-preparation:
-  en: 695c17b0c904721a
-  zh: 27af40ec999c7ab8
-/anotherharness-desktop/updates:
-  en: 7bb72954fb8d1570
-  zh: 578c95cfa1c2edae
-/anotherharness-desktop/updates/local-desktop-settings:
-  en: 89ab75999925a675
-  zh: e8a5be8394a8fe40
-/anotherharness-desktop/updates/mandatory-update-policy:
-  en: 11c105ad06e3fdaf
-  zh: 50c6692e0c941c86
-/anotherharness-desktop/updates/local-updater-qualification:
-  en: 39a70f117d9d89d6
-  zh: df8a2b9ddaa3b58e
-/anotherharness-desktop/low-level-development-overrides:
-  en: 9ef7dc734acc3910
-  zh: 61846220fc40de2f
-/anotherharness-desktop/known-limitations:
-  en: f5b84865e92e3f7a
-  zh: 22f6428027117c30
-/anotherharness-desktop/dev-note:
+/squid-desktop/package/release-versions:
+  en: 4f2fd2227cb8c031
+  zh: 62fd6d8c93580266
+/squid-desktop/package/local-macos-dmg-without-release-signing:
+  en: bd1beeeb7cd8e14c
+  zh: 230bd3d5cbf4ad2b
+/squid-desktop/package/local-official-bundles-from-a-loopback-registry:
+  en: a564971396283f02
+  zh: 3a1f9ffd91cab233
+/squid-desktop/package/runtime-file-selection:
+  en: 907531c8a32f1898
+  zh: c705e6ce679abe88
+/squid-desktop/package/upload-updates:
+  en: 7deb97a73bc28863
+  zh: fc1bbb86dd57e895
+/squid-desktop/package/unsigned-windows-test-installer:
+  en: 93973af286752889
+  zh: 005c9a1170fd0fc2
+/squid-desktop/package/windows-installer-interface:
+  en: 6aa12bb378fd8b5e
+  zh: dfe8aab6b9d15164
+/squid-desktop/package/windows-ev-signing:
+  en: 004d921c2069dbde
+  zh: efabc6bf0c13c368
+/squid-desktop/package/desktop-runtime-preparation:
+  en: 401760518701ae29
+  zh: e6a5704529b21967
+/squid-desktop/updates:
+  en: bcf742970e90d1d1
+  zh: 11cdc60572e9ea8f
+/squid-desktop/updates/local-desktop-settings:
+  en: 54f01b5bfb420508
+  zh: 4af220eb0edae00e
+/squid-desktop/updates/mandatory-update-policy:
+  en: 2962ab3f5c1ea1f5
+  zh: a39ea718ed5f35b2
+/squid-desktop/updates/local-updater-qualification:
+  en: 48d2d1148e243ebb
+  zh: 58d4cc2ecbc08584
+/squid-desktop/low-level-development-overrides:
+  en: 503ba8c5956c9bd5
+  zh: a506e5ceff365f9b
+/squid-desktop/known-limitations:
+  en: 02ac1884fee8f5b8
+  zh: 5a7deb71ee9cae15
+/squid-desktop/dev-note:
   en: 1776404a8ab6ce67
   zh: c8358a07619d20ba

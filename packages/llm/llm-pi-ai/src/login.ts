@@ -4,13 +4,13 @@
  * vocabulary and pi-ai's `AuthInteraction`; nothing above it knows which
  * library ran the conversation.
  *
- * @module ah-llm-pi-ai/login
+ * @module squid-llm-pi-ai/login
  */
 
 import type { AuthEvent, AuthPrompt, AuthType, Provider } from '@earendil-works/pi-ai'
-import type { Context } from '@anotherharness/cordis'
-import type { AuthorizationMethod, AuthorizationPrompt, AuthorizationSession } from '@anotherharness/ah-authorization'
-import { isCredentialKeySegment } from '@anotherharness/ah-credentials'
+import type { Context } from '@squidharness/cordis'
+import type { AuthorizationMethod, AuthorizationPrompt, AuthorizationSession } from '@squidharness/squid-authorization'
+import { isCredentialKeySegment } from '@squidharness/squid-credentials'
 import { catalogProvider, catalogProviderIds } from './catalog.ts'
 import { recordKeyFor } from './auth.ts'
 import type { PiAiAuthInjection } from './adapter.ts'

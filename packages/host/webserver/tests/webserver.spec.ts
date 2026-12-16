@@ -18,9 +18,9 @@ import { dirname, join } from 'node:path'
 import type { Duplex } from 'node:stream'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context, FiberState } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
+import { Context, FiberState } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
 import HttpServer, { isLoopbackHost, normalizeBindAddress, renderIndexInjections, type TlsConfig } from '../src/index.ts'
 import { materializeTlsFixture, type TlsFixture } from './tls-fixture.ts'
 
@@ -74,7 +74,7 @@ afterEach(async () => {
 
 /** Materialize the generated TLS fixture into a temp root this file cleans up. */
 async function tlsFixture(): Promise<TlsFixture> {
-  tlsRoot ??= await mkdtemp(join(tmpdir(), 'ah-webserver-tls-'))
+  tlsRoot ??= await mkdtemp(join(tmpdir(), 'squid-webserver-tls-'))
   return materializeTlsFixture(tlsRoot)
 }
 
@@ -90,10 +90,10 @@ async function loadComposition(
   host = '127.0.0.1',
   tls?: Partial<TlsConfig> | null,
 ): Promise<Context> {
-  const root = await mkdtemp(join(tmpdir(), 'ah-webserver-loader-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-webserver-loader-'))
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [
-    "- name: '@anotherharness/ah-host-webserver'",
+    "- name: '@squidharness/squid-host-webserver'",
     '  config:',
     `    host: '${host}'`,
     `    port: ${String(port)}`,
@@ -122,7 +122,7 @@ async function loadComposition(
   await context.plugin(Loader)
   context.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@anotherharness/ah-host-webserver', HttpServer],
+    ['@squidharness/squid-host-webserver', HttpServer],
   ])
   context.loader.internal = {
     version: 'v2',
@@ -141,7 +141,7 @@ async function loadComposition(
 
 /** The webserver row's fiber in a Loaded composition. */
 function webserverFiber(context: Context) {
-  return [...context.loader.entries()].find(entry => entry.options.name === '@anotherharness/ah-host-webserver')?.fiber
+  return [...context.loader.entries()].find(entry => entry.options.name === '@squidharness/squid-host-webserver')?.fiber
 }
 
 /** GET (by default) one path against the running server; returns status plus a body prefix. */
@@ -163,7 +163,7 @@ async function upgrade(port: number, path: string): Promise<ReturnType<typeof co
     `GET ${path} HTTP/1.1`,
     `Host: 127.0.0.1:${String(port)}`,
     'Connection: Upgrade',
-    'Upgrade: ah-test',
+    'Upgrade: squid-test',
     '',
     '',
   ].join('\r\n'))
@@ -208,7 +208,7 @@ function tlsUpgrade(port: number, path: string, ca: string): Promise<{ status: n
     port,
     path,
     ca,
-    headers: { Connection: 'Upgrade', Upgrade: 'ah-test' },
+    headers: { Connection: 'Upgrade', Upgrade: 'squid-test' },
   })
   request.on('upgrade', (response, socket) => {
     resolve({ status: response.statusCode ?? 0, socket })
@@ -447,7 +447,7 @@ describe('real Loader composition', () => {
       path: '/events',
       handler: (_req, socket) => {
         socket.once('close', () => { upgradedServerClosed = true })
-        socket.write('HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\nUpgrade: ah-test\r\n\r\n')
+        socket.write('HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\nUpgrade: squid-test\r\n\r\n')
       },
     })
     expect(() => server.registerUpgrade({ path: '/events', handler: () => {} }))
@@ -473,7 +473,7 @@ describe('real Loader composition', () => {
       'GET /upgrade-error HTTP/1.1',
       `Host: 127.0.0.1:${String(port)}`,
       'Connection: Upgrade',
-      'Upgrade: ah-test',
+      'Upgrade: squid-test',
       '',
       '',
     ].join('\r\n'))
@@ -496,7 +496,7 @@ describe('real Loader composition', () => {
         { kind: 'script', placement: 'head', text: 'window.__Q__=1' },
         { kind: 'script-src', placement: 'head', src: '/plugins/a.js?rev="1"&x=<y>' },
         { kind: 'script-preload', src: '/plugins/b.js?rev="2"&x=<z>' },
-        { kind: 'global', name: '__AH_BOOT__', value: { rev: '</script><b>' } },
+        { kind: 'global', name: '__SQUID_BOOT__', value: { rev: '</script><b>' } },
         { kind: 'style', text: 'body{margin:0}' },
         { kind: 'html', placement: 'head', html: '<meta name="probe">' },
         { kind: 'script', placement: 'body', text: `window.__P__=${JSON.stringify(flag)}` },
@@ -511,7 +511,7 @@ describe('real Loader composition', () => {
       '<script>window.__Q__=1</script>',
       '<script src="/plugins/a.js?rev=&quot;1&quot;&amp;x=&lt;y&gt;"></script>',
       '<link rel="preload" as="script" href="/plugins/b.js?rev=&quot;2&quot;&amp;x=&lt;z&gt;">',
-      'globalThis["__AH_BOOT__"] = {"rev":"\\u003c/script>\\u003cb>"}',
+      'globalThis["__SQUID_BOOT__"] = {"rev":"\\u003c/script>\\u003cb>"}',
       '<style>body{margin:0}</style>',
       '<meta name="probe">',
       '<body>',
@@ -536,7 +536,7 @@ describe('real Loader composition', () => {
       { kind: 'script', placement: 'head', text: 'H' },
       { kind: 'script', placement: 'body', text: 'B' },
     ])).toBe('<script>H</script><main>x</main><script>B</script>'
-      + '<script>(globalThis.__AH_BOOT_READY__ ??= Promise.withResolvers()).resolve()</script>')
+      + '<script>(globalThis.__SQUID_BOOT_READY__ ??= Promise.withResolvers()).resolve()</script>')
   })
 
   it('serves HTTPS to a verifying client and reports the https protocol', { timeout: 60_000 }, async () => {
@@ -654,7 +654,7 @@ describe('real Loader composition', () => {
       path: '/events',
       handler: (_req, socket) => {
         socket.once('close', () => { upgradeClosed = true })
-        socket.write('HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\nUpgrade: ah-test\r\n\r\n')
+        socket.write('HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\nUpgrade: squid-test\r\n\r\n')
       },
     })
     server.register({ kind: 'exact', path: '/probe', handler: (_req, res) => { res.writeHead(200); res.end('EXACT') } })

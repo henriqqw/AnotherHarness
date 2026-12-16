@@ -4,8 +4,8 @@
  * tab being closed may not be on screen.
  */
 import { useSyncExternalStore, type ReactNode } from 'react'
-import { Button, Modal } from '@anotherharness/ah-client-ui-primitives'
-import type { InjectFace, PropsLocale } from '@anotherharness/ah-client-ui-slots'
+import { Button, Modal } from '@squidharness/squid-client-ui-primitives'
+import type { InjectFace, PropsLocale } from '@squidharness/squid-client-ui-slots'
 import type { CloseFlow } from './close-prompt.ts'
 import { nameOfAddress } from './follow-moves.ts'
 import type {} from './locales.ts'

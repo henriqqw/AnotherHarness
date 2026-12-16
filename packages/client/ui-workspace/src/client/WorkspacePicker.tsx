@@ -12,12 +12,12 @@ import type { ReactNode, RefObject } from 'react'
 import { useCallback, useEffect, useState } from 'react'
 import {
   Button, IconFolderCloseRegular, IconPlusOutlineRegular, Menu, Modal, type MenuEntry,
-} from '@anotherharness/ah-client-ui-primitives'
+} from '@squidharness/squid-client-ui-primitives'
 import type {
   WorkspaceId, WorkspaceSnapshot, WorkspaceView,
-} from '@anotherharness/ah-api-workspace-controller/client'
-import { workspaceDisplayTitle } from '@anotherharness/ah-api-workspace-controller/default-workspace'
-import type { SnapshotSelectorHook } from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-api-workspace-controller/client'
+import { workspaceDisplayTitle } from '@squidharness/squid-api-workspace-controller/default-workspace'
+import type { SnapshotSelectorHook } from '@squidharness/squid-client-ui-slots'
 import type { DirectoryFlowOwnerProps, WorkspacePickerProps } from './contract/slots.ts'
 import css from './WorkspacePicker.module.css'
 

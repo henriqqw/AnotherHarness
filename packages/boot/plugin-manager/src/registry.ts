@@ -4,7 +4,7 @@
  * `null` is the one pnpm's own configuration names. This module runs in the
  * browser too, through the package's `./registry` entry, so the dialog and
  * the Host follow one rule.
- * @module @anotherharness/ah-plugin-manager/registry
+ * @module @squidharness/squid-plugin-manager/registry
  */
 
 import type { ParsedInstallSpec } from './install-spec.ts'

@@ -3,24 +3,24 @@
  * QueueDock rendering and operations: authoritative rows, inline editing,
  * collapse state, removal, QueueDock Steer, failure notices, and live retirement.
  */
-import type { GlobalStandardProps } from '@anotherharness/ah-client-ui-slots'
+import type { GlobalStandardProps } from '@squidharness/squid-client-ui-slots'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react'
 import { useSyncExternalStore } from 'react'
 import type {
   SessionListState, SessionSnapshot, UseProjection,
-} from '@anotherharness/ah-api-session-controller/client'
-import type { InboxState } from '@anotherharness/ah-agent/types'
-import type { UserMessage } from '@anotherharness/ah-llm/types'
-import type { MessageId } from '@anotherharness/ah-llm/brand'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { SnapshotSelectorHook } from '@anotherharness/ah-client-ui-slots'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+} from '@squidharness/squid-api-session-controller/client'
+import type { InboxState } from '@squidharness/squid-agent/types'
+import type { UserMessage } from '@squidharness/squid-llm/types'
+import type { MessageId } from '@squidharness/squid-llm/brand'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { SnapshotSelectorHook } from '@squidharness/squid-client-ui-slots'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import {
   bindSnapshotSelector, conversationSnapshot, makeTranslate,
-} from '@anotherharness/ah-client-test-runtime'
-import type { SessionStatusSnapshot } from '@anotherharness/ah-client-ui-session/client'
-import { zh as commonZh } from '@anotherharness/ah-client-locale/src/locales/zh.ts'
+} from '@squidharness/squid-client-test-runtime'
+import type { SessionStatusSnapshot } from '@squidharness/squid-client-ui-session/client'
+import { zh as commonZh } from '@squidharness/squid-client-locale/src/locales/zh.ts'
 import type { InputState } from '../src/client/contract/input.ts'
 import { zh } from '../src/client/locales.ts'
 import { QueueDock, queueDockEntry, type QueueDockInjected, type QueueDockProps } from '../src/client/queue/QueueDock.tsx'

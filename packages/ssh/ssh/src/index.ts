@@ -4,10 +4,10 @@ import { spawn, execFile, type ChildProcessWithoutNullStreams } from 'node:child
 import { mkdtemp, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { createConnection, type Socket } from 'node:net'
-import { Context, Service } from '@anotherharness/cordis'
-import schema from '@anotherharness/schemastery'
+import { Context, Service } from '@squidharness/cordis'
+import schema from '@squidharness/schemastery'
 import { z } from 'zod'
-import { assertNever } from '@anotherharness/ah-util-values'
+import { assertNever } from '@squidharness/squid-util-values'
 import { SshRpcPeer, SSH_PROTOCOL_VERSION } from './protocol.ts'
 import { helloSchema, type SshStreamEndpoint } from './schemas.ts'
 import { authenticateStream } from './stream-security.ts'
@@ -51,7 +51,7 @@ export interface Config {
   leaseMs?: number
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context { ssh: SshConnection }
 }
 
@@ -277,7 +277,7 @@ export class SshConnection extends Service {
   }
 
   private async start(): Promise<Hello> {
-    this.directory = await mkdtemp('/tmp/ah-ssh-')
+    this.directory = await mkdtemp('/tmp/squid-ssh-')
     if (this.closed) throw new Error('SSH connection closed before startup')
     const quote = (value: string): string => `'${value.replaceAll("'", "'\\''")}'`
     const launch = this.config.launch

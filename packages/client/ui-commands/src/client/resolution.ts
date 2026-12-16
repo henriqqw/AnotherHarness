@@ -1,15 +1,15 @@
 /** Command identity and localized input spelling over the effective Host catalog. */
-import type { CommandDescriptor } from '@anotherharness/ah-commands/types'
-import type { TranslateNS } from '@anotherharness/ah-client-locale/client'
+import type { CommandDescriptor } from '@squidharness/squid-commands/types'
+import type { TranslateNS } from '@squidharness/squid-client-locale/client'
 import { en, zh } from './locales.ts'
 
 const BUILTINS = {
-  goal: '@anotherharness/ah-command-goal',
-  plan: '@anotherharness/ah-plan-mode',
-  feedback: '@anotherharness/ah-command-feedback',
-  compact: '@anotherharness/ah-command-compact',
-  permission: '@anotherharness/ah-permission-presets',
-  export: '@anotherharness/ah-session-log-export',
+  goal: '@squidharness/squid-command-goal',
+  plan: '@squidharness/squid-plan-mode',
+  feedback: '@squidharness/squid-command-feedback',
+  compact: '@squidharness/squid-command-compact',
+  permission: '@squidharness/squid-permission-presets',
+  export: '@squidharness/squid-session-log-export',
 } as const
 
 /** Names whose first-party definitions have localized client presentation. */

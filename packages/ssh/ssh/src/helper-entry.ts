@@ -16,7 +16,7 @@ try {
     kind: packaged ? 'executable' : 'node-script', signal: controller.signal,
   })
 } catch (error) {
-  process.stderr.write(`ah-ssh-sandbox: ${error instanceof Error ? error.message : String(error)}\n`)
+  process.stderr.write(`squid-ssh-sandbox: ${error instanceof Error ? error.message : String(error)}\n`)
   process.exitCode = 127
 } finally {
   for (const signal of ['SIGTERM', 'SIGHUP', 'SIGINT'] as const) process.off(signal, stop)

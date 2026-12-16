@@ -5,19 +5,19 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import AgentRegistry from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import CommandRuntime from '@anotherharness/ah-commands'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import WorkingDirectory from '@anotherharness/ah-working-directory'
-import LlmRuntime, { createUserMessage } from '@anotherharness/ah-llm'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { defineContentToolFixture } from '@anotherharness/ah-tools'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import AgentRegistry from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import CommandRuntime from '@squidharness/squid-commands'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import WorkingDirectory from '@squidharness/squid-working-directory'
+import LlmRuntime, { createUserMessage } from '@squidharness/squid-llm'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { defineContentToolFixture } from '@squidharness/squid-tools'
 import * as ClaudeCodeMods from '../src/index.ts'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
@@ -34,20 +34,20 @@ afterEach(async () => {
 })
 
 it('loads from cordis.yml, counts the model\'s tool calls, and answers /tally through the composed command registry', async () => {
-  root = await mkdtemp(join(tmpdir(), 'ah-cc-mods-composition-'))
+  root = await mkdtemp(join(tmpdir(), 'squid-cc-mods-composition-'))
   const configPath = join(root, 'cordis.yml')
   const modules = new Map<string, unknown>([
-    ['@anotherharness/ah-llm', LlmRuntime],
-    ['@anotherharness/ah-session', SessionStore],
-    ['@anotherharness/ah-session-projection', SessionProjectionRegistry],
-    ['@anotherharness/ah-system-prompt', SystemPrompt],
-    ['@anotherharness/ah-fs-local', LocalFileSystem],
-    ['@anotherharness/ah-working-directory', WorkingDirectory],
-    ['@anotherharness/ah-tools', ToolRuntime],
-    ['@anotherharness/ah-agent', AgentRegistry],
-    ['@anotherharness/ah-agent-loop', AgentLoop],
-    ['@anotherharness/ah-commands', CommandRuntime],
-    ['@anotherharness/ah-experimental-claude-code-mods', ClaudeCodeMods],
+    ['@squidharness/squid-llm', LlmRuntime],
+    ['@squidharness/squid-session', SessionStore],
+    ['@squidharness/squid-session-projection', SessionProjectionRegistry],
+    ['@squidharness/squid-system-prompt', SystemPrompt],
+    ['@squidharness/squid-fs-local', LocalFileSystem],
+    ['@squidharness/squid-working-directory', WorkingDirectory],
+    ['@squidharness/squid-tools', ToolRuntime],
+    ['@squidharness/squid-agent', AgentRegistry],
+    ['@squidharness/squid-agent-loop', AgentLoop],
+    ['@squidharness/squid-commands', CommandRuntime],
+    ['@squidharness/squid-experimental-claude-code-mods', ClaudeCodeMods],
   ])
   // A mod is a plugin like any other: here the tutorial mod's `defineMod` wrapper, mounted by file URL after the bridge.
   const firstMod = pathToFileURL(resolve(FIXTURES, 'first-mod.ts')).href

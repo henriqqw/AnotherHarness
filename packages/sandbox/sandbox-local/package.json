@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-sandbox-local",
-  "description": "Local process-sandbox backends for the AnotherHarness sandbox seam: bwrap, the npm-distributed landlock-run launcher, macOS Seatbelt, or the Windows ACL restricted-token runner — functionally probed, fail-closed",
+  "name": "@squidharness/squid-sandbox-local",
+  "description": "Local process-sandbox backends for the SQUID sandbox seam: bwrap, the npm-distributed landlock-run launcher, macOS Seatbelt, or the Windows ACL restricted-token runner — functionally probed, fail-closed",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -27,21 +27,21 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-sandbox": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-sandbox": "workspace:*",
+    "@squidharness/squid-session": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/ah-sandbox-windows-acl": "workspace:*",
-    "@anotherharness/ah-util-values": "workspace:*",
-    "@anotherharness/node-addon-system": "workspace:~",
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/squid-sandbox-windows-acl": "workspace:*",
+    "@squidharness/squid-util-values": "workspace:*",
+    "@squidharness/node-addon-system": "workspace:~",
+    "@squidharness/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-sandbox": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-sandbox": "workspace:*",
+    "@squidharness/squid-session": "workspace:*"
   }
 }

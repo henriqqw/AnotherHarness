@@ -1,11 +1,11 @@
 /** Context and Fiber identities collected from live Cordis plugins. */
 
-import { Context, Service, type Fiber } from '@anotherharness/cordis'
+import { Context, Service, type Fiber } from '@squidharness/cordis'
 import { assert, describe, expect, it, type TestContext } from 'vitest'
 import { CordisTreeCollector } from '../src/shared/cordis/collector.ts'
 import type { CordisTreeNode } from '../src/shared/cordis/snapshot.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     collectorSpawner: CollectorSpawner
   }

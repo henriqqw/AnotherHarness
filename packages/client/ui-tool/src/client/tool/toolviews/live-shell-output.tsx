@@ -1,8 +1,8 @@
 /** Live output of a running foreground shell command, followed through the client jobs service. */
 import { useEffect, type ReactNode } from 'react'
-import type { IJobs } from '@anotherharness/ah-api-job-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { InjectFace } from '@anotherharness/ah-client-ui-slots'
+import type { IJobs } from '@squidharness/squid-api-job-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { InjectFace } from '@squidharness/squid-client-ui-slots'
 import css from './bash-sample.module.css'
 
 /** Lines of the running output shown in the card. */

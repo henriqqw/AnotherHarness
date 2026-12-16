@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { SessionId } from '@anotherharness/ah-session'
+import { SessionId } from '@squidharness/squid-session'
 import { routeKey } from '../src/index.ts'
 import { agentOnPrimary, comboEvents, fallbackEvents, harness, rateLimit, text, turn, type Harness } from './harness.ts'
 

@@ -1,14 +1,14 @@
-import OTel from '@anotherharness/ah-otel'
+import OTel from '@squidharness/squid-otel'
 import { createServer, type Server } from 'node:http'
 import { once } from 'node:events'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { installProxyFromEnvironment } from '@anotherharness/ah-http-proxy'
-import { recordFeedback } from '@anotherharness/ah-command-feedback'
-import { Context } from '@anotherharness/cordis'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
+import { installProxyFromEnvironment } from '@squidharness/squid-http-proxy'
+import { recordFeedback } from '@squidharness/squid-command-feedback'
+import { Context } from '@squidharness/cordis'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
 import OpenTelemetrySessionBackend, { SessionTelemetryMode } from '../src/index.ts'
 
 const seen: string[] = []
@@ -29,9 +29,9 @@ async function listen(server: Server): Promise<string> {
 }
 
 beforeAll(async () => {
-  home = mkdtempSync(join(tmpdir(), 'ah-otel-egress-'))
-  previousHome = process.env.AH_HOME
-  process.env.AH_HOME = home
+  home = mkdtempSync(join(tmpdir(), 'squid-otel-egress-'))
+  previousHome = process.env.SQUID_HOME
+  process.env.SQUID_HOME = home
   const proxy = createServer((request, response) => {
     seen.push(request.url ?? '')
     response.writeHead(502).end('fake-proxy')
@@ -62,8 +62,8 @@ afterAll(async () => {
       server.closeAllConnections()
     })))
   } finally {
-    if (previousHome === undefined) delete process.env.AH_HOME
-    else process.env.AH_HOME = previousHome
+    if (previousHome === undefined) delete process.env.SQUID_HOME
+    else process.env.SQUID_HOME = previousHome
     rmSync(home, { recursive: true, force: true })
   }
 })

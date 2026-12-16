@@ -7,10 +7,10 @@
  */
 
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import type { ToolExecution } from '@anotherharness/ah-tools'
-import { resolveRgPath, runRipgrep } from '@anotherharness/ah-tool-fs-search'
+import { Context } from '@squidharness/cordis'
+import { ToolCallId } from '@squidharness/squid-llm'
+import type { ToolExecution } from '@squidharness/squid-tools'
+import { resolveRgPath, runRipgrep } from '@squidharness/squid-tool-fs-search'
 
 // Any access to the mocked module's surface throws — the shape a missing
 // platform package produces at module evaluation.

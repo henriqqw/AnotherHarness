@@ -2,12 +2,12 @@
  * Anonymous public HTTP(S) `WebFetchProvider` plugin. It contributes to the
  * `ctx.web` registry without owning the service.
  *
- * @module @anotherharness/ah-web-fetch-http
+ * @module @squidharness/squid-web-fetch-http
  */
 
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type {} from '@anotherharness/ah-web'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type {} from '@squidharness/squid-web'
 import { HttpFetchProvider } from './provider.ts'
 import type { HttpFetchLimits } from './provider.ts'
 

@@ -10,13 +10,13 @@ import {
   type SessionHeader,
   type SessionLogOffset as SessionLogOffsetType,
   type SessionSeq as SessionSeqType,
-} from '@anotherharness/ah-session'
+} from '@squidharness/squid-session'
 import {
   eventLines, generationLogFilename, projectKey, toHeaderLine,
-} from '@anotherharness/ah-session-persistence-jsonl/src/format.ts'
-import { projectionCacheDomainSpec } from '@anotherharness/ah-session-projection-cache'
-import { scheduleDomain } from '@anotherharness/ah-schedule'
-import { snapshotSubagentDescriptor, SUBAGENT_DESCRIPTOR_VERSION } from '@anotherharness/ah-subagent'
+} from '@squidharness/squid-session-persistence-jsonl/src/format.ts'
+import { projectionCacheDomainSpec } from '@squidharness/squid-session-projection-cache'
+import { scheduleDomain } from '@squidharness/squid-schedule'
+import { snapshotSubagentDescriptor, SUBAGENT_DESCRIPTOR_VERSION } from '@squidharness/squid-subagent'
 
 /** Root copied by the preview image's repository adapter. */
 export const VFS_EXAMPLE_ROOT = fileURLToPath(new URL('./fixtures/vfs-example', import.meta.url))
@@ -37,13 +37,13 @@ export const VFS_EXAMPLE_OLDEST_MESSAGE = 'History checkpoint 01: verify determi
 /** Settled tail marker used by browser acceptance and the demonstration GIF. */
 export const VFS_EXAMPLE_TAIL_MESSAGE = 'Preview tour complete'
 
-/** Durable task ids for the Host Schedule rows seeded into the preview's `AH_HOME`. */
+/** Durable task ids for the Host Schedule rows seeded into the preview's `SQUID_HOME`. */
 export const VFS_EXAMPLE_SCHEDULE_IDS = {
   daily: 'preview-daily-digest',
   once: 'preview-release-window',
 } as const
 
-const WORKSPACE = '/ah/workspace'
+const WORKSPACE = '/squid/workspace'
 const CREATED_AT = 1_787_472_000_000
 const HISTORICAL_TURNS = 28
 
@@ -445,7 +445,7 @@ function renderLog(
 }
 
 /**
- * Host Schedule task rows the preview's `AH_HOME` carries, keyed by durable
+ * Host Schedule task rows the preview's `SQUID_HOME` carries, keyed by durable
  * task id.
  *
  * The schedule domain opens this whole-unit document at Host startup and

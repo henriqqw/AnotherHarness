@@ -1,29 +1,29 @@
 import { describe, expect, it, vi } from 'vitest'
-import { provideWorkingDirectoryFixture, unsupportedInbox } from '@anotherharness/ah-agent-loop-testkit'
+import { provideWorkingDirectoryFixture, unsupportedInbox } from '@squidharness/squid-agent-loop-testkit'
 import { PassThrough } from 'node:stream'
 import { resolve } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import SessionStore, { SESSION_FORMAT_VERSION, Session, SessionId } from '@anotherharness/ah-session'
-import AgentRegistry, { type Agent } from '@anotherharness/ah-agent'
-import SandboxProvider from '@anotherharness/ah-sandbox'
-import type { ConfinedArgv, SandboxPolicy } from '@anotherharness/ah-sandbox'
-import SandboxPolicyService, { setSandboxMode } from '@anotherharness/ah-sandbox-policy'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import TerminalSessionService, { TerminalBackendCleanupError, TerminalSessionId } from '@anotherharness/ah-terminal'
-import type { TerminalSendRequest, TerminalWaitReason } from '@anotherharness/ah-terminal'
-import { BashTerminalBackend, PWSH_PROMPT_SETUP } from '@anotherharness/ah-terminal-bash'
-import { ENCODING_PREAMBLE } from '@anotherharness/ah-pwsh-local'
-import * as ptyLocal from '@anotherharness/ah-terminal-bash'
-import type { ResolvedConfig } from '@anotherharness/ah-terminal-bash/src/config.ts'
-import type { LocalPtySession } from '@anotherharness/ah-terminal-bash/src/session.ts'
-import { SubprocessRuntime } from '@anotherharness/ah-subprocess'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import SessionStore, { SESSION_FORMAT_VERSION, Session, SessionId } from '@squidharness/squid-session'
+import AgentRegistry, { type Agent } from '@squidharness/squid-agent'
+import SandboxProvider from '@squidharness/squid-sandbox'
+import type { ConfinedArgv, SandboxPolicy } from '@squidharness/squid-sandbox'
+import SandboxPolicyService, { setSandboxMode } from '@squidharness/squid-sandbox-policy'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import TerminalSessionService, { TerminalBackendCleanupError, TerminalSessionId } from '@squidharness/squid-terminal'
+import type { TerminalSendRequest, TerminalWaitReason } from '@squidharness/squid-terminal'
+import { BashTerminalBackend, PWSH_PROMPT_SETUP } from '@squidharness/squid-terminal-bash'
+import { ENCODING_PREAMBLE } from '@squidharness/squid-pwsh-local'
+import * as ptyLocal from '@squidharness/squid-terminal-bash'
+import type { ResolvedConfig } from '@squidharness/squid-terminal-bash/src/config.ts'
+import type { LocalPtySession } from '@squidharness/squid-terminal-bash/src/session.ts'
+import { SubprocessRuntime } from '@squidharness/squid-subprocess'
 import type {
   SubprocessHandle,
   SubprocessSpawnSpec,
   SubprocessTerminalHandle,
   SubprocessTerminalSpawnSpec,
-} from '@anotherharness/ah-subprocess'
+} from '@squidharness/squid-subprocess'
 
 class EmptySandbox extends SandboxProvider {
   async confine(_argv: readonly string[], _policy: SandboxPolicy): Promise<ConfinedArgv> {
@@ -285,9 +285,9 @@ describe('BashTerminalBackend startup rollback', () => {
       cwd: '/work',
       graceMs: 10,
       env: {
-        TERM: 'dumb', PAGER: 'cat', GIT_PAGER: 'cat', PS1: 'ah> ', BASH_SILENCE_DEPRECATION_WARNING: '1',
-        PROMPT_COMMAND: 'printf "\\033]133;D;%s\\007" "$?"; PS1=\'ah> \'',
-        AH_SHELL: '1', AH_SESSION_ID: 'agent', AH_PTY_SESSION_ID: 'pty-1',
+        TERM: 'dumb', PAGER: 'cat', GIT_PAGER: 'cat', PS1: 'squid> ', BASH_SILENCE_DEPRECATION_WARNING: '1',
+        PROMPT_COMMAND: 'printf "\\033]133;D;%s\\007" "$?"; PS1=\'squid> \'',
+        SQUID_SHELL: '1', SQUID_SESSION_ID: 'agent', SQUID_PTY_SESSION_ID: 'pty-1',
       },
     })
     expect(spawned?.env?.PTY_TEST_SECRET).toBeUndefined()
@@ -416,14 +416,14 @@ describe('BashTerminalBackend startup rollback', () => {
         outcome.resolve({ exitCode: null, signal: 'SIGTERM' })
       },
     }
-    queueMicrotask(() => { output.write(Buffer.from('\x1b]133;D;0\x07ah> ')) })
+    queueMicrotask(() => { output.write(Buffer.from('\x1b]133;D;0\x07squid> ')) })
     const backend = new BashTerminalBackend(
       ctx,
       config(),
       async () => terminal,
     )
     const session = await backend.spawn(spec(agent(ctx)))
-    expect(session.motd).toBe('ah> ')
+    expect(session.motd).toBe('squid> ')
     await session.close('test complete')
   })
 
@@ -441,7 +441,7 @@ describe('BashTerminalBackend startup rollback', () => {
         sent = request
         return {
           done: Promise.resolve({
-            viewport: 'setup-echo ah> ', waitReason: 'stdin_read' as const,
+            viewport: 'setup-echo squid> ', waitReason: 'stdin_read' as const,
             sessionStatus: { kind: 'running' as const }, truncated: false,
           }),
           readOutput: () => ({ delta: '', truncated: false }),
@@ -458,9 +458,9 @@ describe('BashTerminalBackend startup rollback', () => {
     )
     expect(await backend.spawn(spec(agent(ctx)))).toBe(session)
     expect(sent).toMatchObject({ text: ENCODING_PREAMBLE + PWSH_PROMPT_SETUP, submit: true })
-    expect(session.motd).toBe('setup-echo ah> ')
+    expect(session.motd).toBe('setup-echo squid> ')
     expect(spawned?.env).toMatchObject({
-      TERM: 'dumb', NO_COLOR: '1', AH_SHELL: '1', AH_SESSION_ID: 'agent', AH_PTY_SESSION_ID: 'pty-1',
+      TERM: 'dumb', NO_COLOR: '1', SQUID_SHELL: '1', SQUID_SESSION_ID: 'agent', SQUID_PTY_SESSION_ID: 'pty-1',
     })
     expect(spawned?.env?.PS1).toBeUndefined()
     expect(spawned?.env?.PROMPT_COMMAND).toBeUndefined()
@@ -480,7 +480,7 @@ describe('BashTerminalBackend startup rollback', () => {
         const second = sends.length > 1
         return {
           done: Promise.resolve({
-            viewport: second ? 'ah> ' : "function prompt { 'ah> ' }\n",
+            viewport: second ? 'squid> ' : "function prompt { 'squid> ' }\n",
             waitReason: second ? 'stdin_read' as const : 'inferred_idle' as const,
             sessionStatus: { kind: 'running' as const }, truncated: false,
           }),
@@ -499,7 +499,7 @@ describe('BashTerminalBackend startup rollback', () => {
     await backend.spawn(spec(agent(ctx)))
     expect(sends).toHaveLength(2)
     expect(sends[1]).toMatchObject({ text: '', submit: false })
-    expect(session.motd).toBe('ah> ')
+    expect(session.motd).toBe('squid> ')
   })
 
   it('rejects a pwsh bootstrap whose shell exits or times out', async () => {
@@ -595,7 +595,7 @@ describe('BashTerminalBackend startup rollback', () => {
         sends.push(request)
         return {
           done: Promise.resolve({
-            viewport: 'ah> ', waitReason: 'stdin_read' as const,
+            viewport: 'squid> ', waitReason: 'stdin_read' as const,
             sessionStatus: { kind: 'running' as const }, truncated: false,
           }),
           readOutput: () => ({ delta: '', truncated: false }),
@@ -612,7 +612,7 @@ describe('BashTerminalBackend startup rollback', () => {
     )
     const signal = new AbortController().signal
     const spawned = await backend.spawn({ ...spec(agent(ctx)), signal })
-    expect(spawned.motd).toBe('ah> ')
+    expect(spawned.motd).toBe('squid> ')
     expect(sends).toHaveLength(1)
     expect(sends[0]?.signal).toBe(signal)
   })

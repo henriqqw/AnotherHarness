@@ -11,10 +11,10 @@
 import { mkdir, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import { LocalFileSystem } from '@anotherharness/ah-fs-local'
-import { SessionId } from '@anotherharness/ah-session/types'
-import { remoteErrorOf } from '@anotherharness/ah-typert-protocol'
+import { Context } from '@squidharness/cordis'
+import { LocalFileSystem } from '@squidharness/squid-fs-local'
+import { SessionId } from '@squidharness/squid-session/types'
+import { remoteErrorOf } from '@squidharness/squid-typert-protocol'
 import { WorkspaceFiles, type Config, type WorkspaceFileScope } from '../src/index.ts'
 
 /** Build the header-derived scope that direct service calls receive after Typert lookup. */

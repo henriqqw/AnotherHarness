@@ -2,14 +2,14 @@
  * Authenticated GET/HEAD /api/file reads bounded file responses through
  * the composed filesystem provider. Paths and MIME types do not restrict access;
  * the connection service authenticates requests before this handler.
- * @module @anotherharness/ah-api-session-controller/media-references
+ * @module @squidharness/squid-api-session-controller/media-references
  */
 
 import { isAbsolute } from 'node:path'
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-client-connection'
-import type {} from '@anotherharness/ah-attachment'
-import { FsError, type FileSystem } from '@anotherharness/ah-fs'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-client-connection'
+import type {} from '@squidharness/squid-attachment'
+import { FsError, type FileSystem } from '@squidharness/squid-fs'
 import mime from 'mime-types'
 
 const BASE_HEADERS = {

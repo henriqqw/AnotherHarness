@@ -1,37 +1,37 @@
 // @vitest-environment jsdom
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { act, fireEvent, render } from '@testing-library/react'
 import { useRef } from 'react'
 import {
   SlotTestRuntime, stubConfigForm, usePinnedBrowserLanguages,
-} from '@anotherharness/ah-client-test-runtime'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { resolveSlotLabel } from '@anotherharness/ah-client-ui-slots'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
-import type { SessionBinding } from '@anotherharness/ah-api-session-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { WorkspaceId } from '@anotherharness/ah-workspace/types'
+} from '@squidharness/squid-client-test-runtime'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { resolveSlotLabel } from '@squidharness/squid-client-ui-slots'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
+import type { SessionBinding } from '@squidharness/squid-api-session-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { WorkspaceId } from '@squidharness/squid-workspace/types'
 import {
   apply as applyConversation, inject as injectConversation,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 import type {
   ConversationLocationDataSource, ConversationLocationDataStore, ConversationTurnDataMap,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 import {
   apply as applyChat, EMPTY_CHAT_SNAPSHOT, inject as injectChat,
-} from '@anotherharness/ah-client-ui-chat/client'
+} from '@squidharness/squid-client-ui-chat/client'
 import type {
   ChatFlowInjected, ChatNodeInjected, ChatSnapshot, TranscriptViewRowInjected, UseChatNodeTurnData, UseDisclosure,
-} from '@anotherharness/ah-client-ui-chat/client'
-import type { QuotaNoticeInjected } from '@anotherharness/ah-client-ui-chat/client'
+} from '@squidharness/squid-client-ui-chat/client'
+import type { QuotaNoticeInjected } from '@squidharness/squid-client-ui-chat/client'
 import type { PerformanceUsageRowInjected } from '../src/client/settings/PerformanceUsageRow.tsx'
 import { CHAT_SETTINGS_NAMESPACE, type ChatSettings } from '../src/chat-settings.ts'
 import { ActivityPill, UsagePill } from '../src/client/chat/StatsPills.tsx'
 import { createFlowMotion } from '../src/client/chat/flow-motion.ts'
 import { CHAT_FLOW_INJECT, CHAT_NODE_INJECT } from '../src/client/apply.ts'
 
-declare module '@anotherharness/ah-client-ui-conversation/client' {
+declare module '@squidharness/squid-client-ui-conversation/client' {
   interface ConversationTurnDataMap {
     metric: number
   }
@@ -181,7 +181,7 @@ describe('Chat apply wiring', () => {
     { desktop: true, initial: 'standard', choice: 'detailed' },
   ] as const)('mirrors the Host transcript preference into its Settings row (desktop: $desktop)', async ({ desktop, initial, choice }) => {
     if (desktop) {
-      vi.stubGlobal('ahDesktop', {})
+      vi.stubGlobal('squidDesktop', {})
       onTestFinished(() => { vi.unstubAllGlobals() })
     }
     const b = await bench()

@@ -9,12 +9,12 @@
 import type { Transport } from '@modelcontextprotocol/client'
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
-import { scrubbedParentEnv } from '@anotherharness/ah-subprocess'
+import { scrubbedParentEnv } from '@squidharness/squid-subprocess'
 import type { Config } from './index.ts'
 
 /**
  * The subprocess seam's scrubbed parent env (credential-shaped and stale
- * `AH_*` names dropped), plus the spec's explicit env. The MCP SDK owns the
+ * `SQUID_*` names dropped), plus the spec's explicit env. The MCP SDK owns the
  * actual spawn, so this transport shares the scrub definition rather than the
  * spawn path.
  */

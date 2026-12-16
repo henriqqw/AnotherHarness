@@ -1,9 +1,9 @@
 /** Chromium inspection and automation through the pinned Chrome DevTools MCP server. @module */
 
 import { fileURLToPath } from 'node:url'
-import type { Context } from '@anotherharness/cordis'
-import { BrowserMcpConfig, mountSessionMcp, validateBrowserMcpConfig } from '@anotherharness/ah-experimental-browser-use-runtime/mcp'
-import type {} from '@anotherharness/ah-working-directory'
+import type { Context } from '@squidharness/cordis'
+import { BrowserMcpConfig, mountSessionMcp, validateBrowserMcpConfig } from '@squidharness/squid-experimental-browser-use-runtime/mcp'
+import type {} from '@squidharness/squid-working-directory'
 
 /** Cordis identity for the Chrome DevTools MCP browser provider. */
 export const name = 'experimental-browser-use-chrome-devtools-mcp'

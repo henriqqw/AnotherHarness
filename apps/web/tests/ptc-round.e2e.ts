@@ -1,12 +1,12 @@
 // PTC mode browser round trip with nested sub-calls and details selection.
-// Record: AH_SNAPSHOT=record writes the current Session generation, then a keyless
-// AH_SNAPSHOT=refresh regenerates ui.expected.md.
+// Record: SQUID_SNAPSHOT=record writes the current Session generation, then a keyless
+// SQUID_SNAPSHOT=refresh regenerates ui.expected.md.
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import type { SessionEvent } from '@squidharness/squid-session'
 import {
   acknowledgeReloadConnectionLoss, captureExpandedTurnProcessAria, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts,
   launchWebScaffold, recordFixture, watchConsole, webSnapshotMode, type WebScaffold,

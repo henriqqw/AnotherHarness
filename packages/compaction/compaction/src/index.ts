@@ -4,12 +4,12 @@
  * {@link CompactionEngine}. This interface necessarily depends on session and LLM
  * vocabulary; the dependency rule is documented in the
  * [compaction reference](../README.md#understand-the-implementation).
- * @module @anotherharness/ah-compaction
+ * @module @squidharness/squid-compaction
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import type { Session, SessionSeq } from '@anotherharness/ah-session'
-import type { CommandId } from '@anotherharness/ah-commands/brand'
+import { Context, Service } from '@squidharness/cordis'
+import type { Session, SessionSeq } from '@squidharness/squid-session'
+import type { CommandId } from '@squidharness/squid-commands/brand'
 import type { CompactionResult } from './types.ts'
 import type { CompactionCheckpointSource } from './checkpoint.ts'
 
@@ -22,7 +22,7 @@ export { toolPairingBalancedAfter, toolPairingBalancedBefore } from './tool-pair
 export { compactCheckpointSource, isCompactCheckpointSource } from './checkpoint.ts'
 export type { CompactionCheckpointSource } from './checkpoint.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'compact-checkpoint': CompactionCheckpointSource
   }
@@ -85,7 +85,7 @@ export interface ManualCompactAgentContext extends CompactionAgentContext {
   runMaintenance<T>(task: (signal: AbortSignal) => Promise<T>): Promise<T>
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     compaction: CompactionEngine
   }

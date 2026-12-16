@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context, type Fiber } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import { createUserMessage, ToolCallId, HarnessError , createMessage } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import { MAX_TIMER_DELAY_MS, TimeoutReason } from '@anotherharness/ah-timeout'
-import * as TimeoutPolicy from '@anotherharness/ah-tool-call-timeout-policy'
+import { Context, type Fiber } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import { createUserMessage, ToolCallId, HarnessError , createMessage } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import { MAX_TIMER_DELAY_MS, TimeoutReason } from '@squidharness/squid-timeout'
+import * as TimeoutPolicy from '@squidharness/squid-tool-call-timeout-policy'
 import SessionStore, {
   SESSION_FORMAT_VERSION,
   SessionId,
@@ -13,9 +13,9 @@ import SessionStore, {
   type SessionEvent,
   type SessionHeader,
   type SessionId as SessionIdValue,
-} from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import { turnBoundaryProjectionDefinition } from '@anotherharness/ah-agent-loop'
+} from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import { turnBoundaryProjectionDefinition } from '@squidharness/squid-agent-loop'
 import SessionQueryEngine, {
   SessionQueryError,
   SessionSearchCursor,
@@ -28,12 +28,12 @@ import SessionQueryEngine, {
   type SessionSearchPage,
   type SessionSearchRequest,
   type SessionTitleObservationResult,
-} from '@anotherharness/ah-session-query'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { type ToolExecutionResult } from '@anotherharness/ah-tools'
-import * as ToolSessionQuery from '@anotherharness/ah-tool-session-query'
+} from '@squidharness/squid-session-query'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { type ToolExecutionResult } from '@squidharness/squid-tools'
+import * as ToolSessionQuery from '@squidharness/squid-tool-session-query'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

@@ -1,8 +1,8 @@
 /** Directory-node lifecycle tests with controlled stream delivery and deferred reads. */
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import type { MockInstance } from 'vitest'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { DirectoryNode } from '../src/client/directory-node.ts'
 import type { DirLevel } from '../src/client/store.ts'
 import { scriptedList } from './scripted-list.client.ts'

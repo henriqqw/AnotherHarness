@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-web-search-searxng",
-  "description": "SearXNG-backed search provider for the AnotherHarness web capability seam (ctx.web) — self-hosted, no API key required",
+  "name": "@squidharness/squid-web-search-searxng",
+  "description": "SearXNG-backed search provider for the SQUID web capability seam (ctx.web) — self-hosted, no API key required",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -27,18 +27,18 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-launch-environment": "workspace:*",
-    "@anotherharness/ah-web": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-launch-environment": "workspace:*",
+    "@squidharness/squid-web": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/schemastery": "workspace:~",
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@anotherharness/ah-launch-environment": "workspace:*",
-    "@anotherharness/ah-timeout": "workspace:*",
-    "@anotherharness/ah-web": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-launch-environment": "workspace:*",
+    "@squidharness/squid-timeout": "workspace:*",
+    "@squidharness/squid-web": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

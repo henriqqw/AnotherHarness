@@ -103,7 +103,7 @@ int wmain() {
     WCHAR temp[MAX_PATH];
     const DWORD tempLength = GetTempPathW(MAX_PATH, temp);
     assert(tempLength);
-    const std::wstring root = std::wstring(temp) + L"ah-extract-report-" + std::to_wstring(GetCurrentProcessId());
+    const std::wstring root = std::wstring(temp) + L"squid-extract-report-" + std::to_wstring(GetCurrentProcessId());
     const BOOL created = CreateDirectoryW(root.c_str(), nullptr);
     assert(created);
     const std::wstring log = root + L"\\extract.log";

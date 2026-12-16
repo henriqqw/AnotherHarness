@@ -1,10 +1,10 @@
 /** Client Session object layer, Agent scopes, and Remote lifecycle wiring. */
 
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-agent/types'
-import type { ConnectionHandle } from '@anotherharness/ah-client-connection/client'
-import type {} from '@anotherharness/ah-client-file-upload/client'
-import { typertOwnedValue } from '@anotherharness/ah-typert-protocol'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-agent/types'
+import type { ConnectionHandle } from '@squidharness/squid-client-connection/client'
+import type {} from '@squidharness/squid-client-file-upload/client'
+import { typertOwnedValue } from '@squidharness/squid-typert-protocol'
 import { createSessionControlStream } from './transport.ts'
 import { ClientSessions } from './sessions/service.ts'
 import type { SessionRemotes } from './sessions/remotes.ts'
@@ -87,7 +87,7 @@ export interface SessionReferenceSourceMap {
 /** Declaration-merge-extensible labels carried by independent Client references. */
 export type SessionReferenceSource = Extract<keyof SessionReferenceSourceMap, string>
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Client Session object layer and Agent scope owner. */
     sessions: import('./contract/sessions.ts').ISessions

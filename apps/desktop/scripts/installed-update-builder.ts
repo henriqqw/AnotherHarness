@@ -15,24 +15,24 @@ import { verifyDesktopRuntime } from '../src/runtime-tree.ts'
 export async function createInstalledUpdateBuilderConfig(manifest: string, version: string, environment: NodeJS.ProcessEnv) {
   const run = await readInstalledUpdateRun(manifest)
   if (!run.versions.includes(version)) throw new Error('installed update: package version is outside the qualification run')
-  if (environment.AH_DESKTOP_AUTO_UPDATE_ENV !== 'test' || environment.AH_DESKTOP_UNSIGNED === '1'
+  if (environment.SQUID_DESKTOP_AUTO_UPDATE_ENV !== 'test' || environment.SQUID_DESKTOP_UNSIGNED === '1'
     || environment.DOWNLOAD_TEST_ORIGIN !== run.origin || environment.DOWNLOAD_TEST_COS_BUCKET !== run.bucket) {
     throw new Error('installed update: signed ordinary-update qualification requires matching test deployment settings')
   }
   const application = await verifyInstalledUpdateApplication(run.root)
-  const ah = join(run.root, version, 'ah')
-  await verifyDesktopRuntime(ah, version, { platform: 'win32', arch: 'x64' })
-  const config = createElectronBuilderConfig({ ...environment, AH_DESKTOP_APP_ID: run.appId,
-    AH_DESKTOP_TARGET_PLATFORM: 'win32', AH_DESKTOP_TARGET_ARCH: 'x64', AH_DESKTOP_UNSIGNED: '0' }, 'win32', 'x64', ah, version)
+  const squid = join(run.root, version, 'squid')
+  await verifyDesktopRuntime(squid, version, { platform: 'win32', arch: 'x64' })
+  const config = createElectronBuilderConfig({ ...environment, SQUID_DESKTOP_APP_ID: run.appId,
+    SQUID_DESKTOP_TARGET_PLATFORM: 'win32', SQUID_DESKTOP_TARGET_ARCH: 'x64', SQUID_DESKTOP_UNSIGNED: '0' }, 'win32', 'x64', squid, version)
   return { ...config,
     productName: run.productName,
     directories: { ...config.directories, output: join(run.root, version, 'installer') },
-    extraMetadata: { ...config.extraMetadata, name: `ah-update-test-${run.id}`, version, main: 'qualification-bootstrap.mjs' },
+    extraMetadata: { ...config.extraMetadata, name: `squid-update-test-${run.id}`, version, main: 'qualification-bootstrap.mjs' },
     files: [
       { from: application, to: '.', filter: ['lib/*.js', 'lib/*.cjs', 'renderer/**/*', 'qualification-bootstrap.mjs', 'installed-update-identity.mjs'] },
       'package.json',
-      { from: ah, to: 'ah', filter: ['**/*'] },
-      { from: join(ah, 'node_modules'), to: 'ah/node_modules', filter: ['**/*'] },
+      { from: squid, to: 'squid', filter: ['**/*'] },
+      { from: join(squid, 'node_modules'), to: 'squid/node_modules', filter: ['**/*'] },
     ],
     publish: [{ provider: 'generic' as const, url: `${run.origin}/${run.feedKey.slice(0, -'nightly.yml'.length)}`, channel: 'nightly' }],
   }

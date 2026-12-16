@@ -1,6 +1,6 @@
 /**
  * Named backend registry of the storage hub.
- * @module @anotherharness/ah-storage/src/registry
+ * @module @squidharness/squid-storage/src/registry
  */
 
 import type { StorageBackend } from './backend.ts'

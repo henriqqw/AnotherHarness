@@ -1,6 +1,6 @@
 - insert:
     - id: workspace-dependencies
-      name: '@anotherharness/ah-tool-workspace-dependencies'
+      name: '@squidharness/squid-tool-workspace-dependencies'
       config:
         source: !!js process.cwd() + '/runtime-source'
         root: !!js process.cwd() + '/runtime-installed'

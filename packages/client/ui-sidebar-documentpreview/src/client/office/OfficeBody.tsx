@@ -1,10 +1,10 @@
 /** Office presents retained conversion results and font notices around the shared PDF view. */
 import { useEffect, type ReactNode } from 'react'
-import type { PropsLocale, PropsRenderSlots, PropsStore, SlotHookFactory } from '@anotherharness/ah-client-ui-slots'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
-import { Button, FileTypeIcon, classifyFileType } from '@anotherharness/ah-client-ui-primitives'
-import { pathPartsOf } from '@anotherharness/ah-util-workspace-path'
-import type { UseSidebarRightTabInfo } from '@anotherharness/ah-client-ui-sidebar-right/client'
+import type { PropsLocale, PropsRenderSlots, PropsStore, SlotHookFactory } from '@squidharness/squid-client-ui-slots'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
+import { Button, FileTypeIcon, classifyFileType } from '@squidharness/squid-client-ui-primitives'
+import { pathPartsOf } from '@squidharness/squid-util-workspace-path'
+import type { UseSidebarRightTabInfo } from '@squidharness/squid-client-ui-sidebar-right/client'
 import type { DocumentBodyOwner, DocumentPreviewProps } from '../document/contract.ts'
 import { hostFileOf } from '../rpc.ts'
 import { LoadingIndicator } from '../LoadingIndicator.tsx'
@@ -13,7 +13,7 @@ import type { OfficeStore } from './store.ts'
 import common from '../TextPreview.module.css'
 import css from './OfficeBody.module.css'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface SlotMap {
     /** PDF presentation supplied with Office-owned converted bytes. */
     'sidebar.right.tab.document.office.pdf': {
@@ -73,6 +73,6 @@ export function OfficeBody(props: OfficeBodyProps): ReactNode {
     {props.renderSlot('sidebar.right.tab.document.office.pdf', {
       resourceAddress, content: { kind: 'bytes', data: file.data }, wrap: props.wrap, scrollportRef: props.scrollportRef,
       addResource: props.addResource, setResources: props.setResources,
-    }, { entryKey: '@anotherharness/ah-client-ui-sidebar-documentpreview/office', hookContext: props.useTabInfo })}
+    }, { entryKey: '@squidharness/squid-client-ui-sidebar-documentpreview/office', hookContext: props.useTabInfo })}
   </div>
 }

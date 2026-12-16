@@ -1,18 +1,18 @@
 /** Browser-safe request, result, and lifecycle vocabulary for the Session Remote service. */
-import type { NativeFileApplication } from '@anotherharness/ah-native-command/types'
+import type { NativeFileApplication } from '@squidharness/squid-native-command/types'
 
 import type {
   AttachmentIdType, ImageAttachmentLimits, ImageAttachmentRef, ImageMediaType,
-} from '@anotherharness/ah-attachment'
-import type { Branded } from '@anotherharness/ah-brand'
-import type { LlmAttemptId, MessageId } from '@anotherharness/ah-llm/brand'
-import type { TextBlock } from '@anotherharness/ah-llm'
-import type { SessionId, SessionSeqCursor } from '@anotherharness/ah-session/types'
-import type { SessionProjectionMap } from '@anotherharness/ah-session-projection/types'
-import type { JsonValue } from '@anotherharness/ah-util-values'
-import type { WorkspaceId } from '@anotherharness/ah-workspace/types'
+} from '@squidharness/squid-attachment'
+import type { Branded } from '@squidharness/squid-brand'
+import type { LlmAttemptId, MessageId } from '@squidharness/squid-llm/brand'
+import type { TextBlock } from '@squidharness/squid-llm'
+import type { SessionId, SessionSeqCursor } from '@squidharness/squid-session/types'
+import type { SessionProjectionMap } from '@squidharness/squid-session-projection/types'
+import type { JsonValue } from '@squidharness/squid-util-values'
+import type { WorkspaceId } from '@squidharness/squid-workspace/types'
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     /** Host state persisted for cold Session list summaries. */
     sessionListMetadata: SessionListMetadata
@@ -31,7 +31,7 @@ declare module '@anotherharness/ah-session-projection/types' {
   }
 }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /**
      * Complete validated model selection requested for subsequent prompt
@@ -201,7 +201,7 @@ export const SESSION_SEARCH_RESULT_LIMIT = 20
 /** Maximum search snippet length in Unicode code points. */
 export const SESSION_SEARCH_SNIPPET_MAX_CODE_POINTS = 240
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     'session/provider-credentials-unavailable': Record<string, never>
     'session/provider-models-unavailable': { readonly provider: string }
@@ -413,7 +413,7 @@ export interface SessionOpenWorkspacePathValue {
 /** Client-minted prompt identity used to reconcile optimistic and durable messages. */
 export type SessionRequestId = Branded<'session-request-id'>
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     /** Browser prompt correlation and optional Host-validated time zone. */
     'user-rpc': { kind: 'user'; rpcId: SessionRequestId; clientTimeZone?: string }
@@ -599,7 +599,7 @@ export type SessionControlFrame =
   | { readonly type: 'baseline'; readonly value: SessionControlBaseline }
   | ({ readonly type: 'projection' } & SessionProjectionUpdate)
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /**
      * A Session became visible or its Agent was created or disposed.

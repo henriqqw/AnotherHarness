@@ -1,6 +1,6 @@
 /** Performance detail preference with process-local choices on memory-only settings scopes. */
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { ConfigForm } from '@anotherharness/ah-client-ui-settings/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { ConfigForm } from '@squidharness/squid-client-ui-settings/client'
 import { DEFAULT_PERFORMANCE_USAGE, type ChatSettings, type PerformanceUsageMode } from '../chat-settings.ts'
 
 /** Shared live preference for the settings row and chat statistics. */

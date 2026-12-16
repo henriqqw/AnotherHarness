@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-sdk-minimal",
+  "name": "@squidharness/squid-sdk-minimal",
   "description": "The standalone minimal SDK profile bundle: JSON-RPC, one DeepSeek adapter, persistent shell, and JSONL sessions",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -28,44 +28,44 @@
     "lib/types/**/*.d.ts"
   ],
   "license": "MIT",
-  "ah": {
+  "squid": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
   },
   "dependencies": {
-    "@anotherharness/cordis-plugin-timer": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-agent-loop": "workspace:*",
-    "@anotherharness/ah-deepseek-llm-api-extensions": "workspace:*",
-    "@anotherharness/ah-jobs-local": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-llm-deepseek-api-key": "workspace:*",
-    "@anotherharness/ah-llm-retry": "workspace:*",
-    "@anotherharness/ah-mcp-resources": "workspace:*",
-    "@anotherharness/ah-sandbox-local": "workspace:*",
-    "@anotherharness/ah-sandbox-policy": "workspace:*",
-    "@anotherharness/ah-sdk-app": "workspace:*",
-    "@anotherharness/ah-sdk-jsonrpc-server": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-persistence-jsonl": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-session-title": "workspace:*",
-    "@anotherharness/ah-subprocess-local": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-terminal": "workspace:*",
-    "@anotherharness/ah-terminal-bash": "workspace:*",
-    "@anotherharness/ah-tool-bash-persistent": "workspace:*",
-    "@anotherharness/ah-tool-pwsh-persistent": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/ah-working-directory": "workspace:*",
-    "@anotherharness/ah-tool-working-directory": "workspace:*",
-    "@anotherharness/ah-fs-local": "workspace:*"
+    "@squidharness/cordis-plugin-timer": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-agent-loop": "workspace:*",
+    "@squidharness/squid-deepseek-llm-api-extensions": "workspace:*",
+    "@squidharness/squid-jobs-local": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-llm-deepseek-api-key": "workspace:*",
+    "@squidharness/squid-llm-retry": "workspace:*",
+    "@squidharness/squid-mcp-resources": "workspace:*",
+    "@squidharness/squid-sandbox-local": "workspace:*",
+    "@squidharness/squid-sandbox-policy": "workspace:*",
+    "@squidharness/squid-sdk-app": "workspace:*",
+    "@squidharness/squid-sdk-jsonrpc-server": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-persistence-jsonl": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-session-title": "workspace:*",
+    "@squidharness/squid-subprocess-local": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-terminal": "workspace:*",
+    "@squidharness/squid-terminal-bash": "workspace:*",
+    "@squidharness/squid-tool-bash-persistent": "workspace:*",
+    "@squidharness/squid-tool-pwsh-persistent": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/squid-working-directory": "workspace:*",
+    "@squidharness/squid-tool-working-directory": "workspace:*",
+    "@squidharness/squid-fs-local": "workspace:*"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   }
 }

@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { stubConfigForm, type StubConfigForm } from '@anotherharness/ah-client-test-runtime'
-import type { LocaleSettings, LocaleSnapshot } from '@anotherharness/ah-client-locale/client'
-import { FALLBACK_LOCALE, LocaleRuntime } from '@anotherharness/ah-client-locale/client'
+import { Context } from '@squidharness/cordis'
+import { stubConfigForm, type StubConfigForm } from '@squidharness/squid-client-test-runtime'
+import type { LocaleSettings, LocaleSnapshot } from '@squidharness/squid-client-locale/client'
+import { FALLBACK_LOCALE, LocaleRuntime } from '@squidharness/squid-client-locale/client'
 const make = (host?: StubConfigForm<LocaleSettings>): {
   ctx: Context
   svc: LocaleRuntime
@@ -18,7 +18,7 @@ const make = (host?: StubConfigForm<LocaleSettings>): {
 /**
  * Pin the browser environment a fresh service reads its initial locale from.
  * This package's own specs stub the globals directly instead of using
- * `usePinnedBrowserLanguages` (ah-client-test-runtime): they need the shapes
+ * `usePinnedBrowserLanguages` (squid-client-test-runtime): they need the shapes
  * that helper deliberately cannot express — a missing `languages` list, a
  * list decoupled from `language`, and a non-browser run with no `window`.
  */
@@ -157,7 +157,7 @@ describe('LocaleRuntime', () => {
     expect(host.set).toHaveBeenLastCalledWith('preference', 'en')
   })
 
-  it('persists an explicit pick of the provisional locale, so a shared AH home agrees', () => {
+  it('persists an explicit pick of the provisional locale, so a shared SQUID home agrees', () => {
     // A browser naming no shipped language opens at FALLBACK_LOCALE with
     // nothing stored. Choosing that same language in the menu must become
     // durable, or a Chinese browser sharing the home still opens Chinese.

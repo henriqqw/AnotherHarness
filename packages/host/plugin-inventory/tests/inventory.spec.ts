@@ -3,11 +3,11 @@ import { lstatSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context, FiberState, type Plugin } from '@anotherharness/cordis'
-import { PluginPackages, readPluginMeta, type RuntimeResolution } from '@anotherharness/ah-app-boot'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import { remoteMethods } from '@anotherharness/ah-typert-protocol'
-import type { AgentPresetRegistry } from '@anotherharness/ah-agent-preset-registry'
+import { Context, FiberState, type Plugin } from '@squidharness/cordis'
+import { PluginPackages, readPluginMeta, type RuntimeResolution } from '@squidharness/squid-app-boot'
+import Loader from '@squidharness/cordis-plugin-loader'
+import { remoteMethods } from '@squidharness/squid-typert-protocol'
+import type { AgentPresetRegistry } from '@squidharness/squid-agent-preset-registry'
 import PluginInventoryGateway from '../src/index.ts'
 
 const contexts: Context[] = []
@@ -40,7 +40,7 @@ async function harness(baseUrl?: string): Promise<{
 }
 
 function metadataFixture(mode: 'native' | 'runtime') {
-  const root = mkdtempSync(join(tmpdir(), 'ah-inventory-meta-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid-inventory-meta-'))
   roots.push(root)
   const profilesDir = join(root, 'profiles')
   const profileDir = join(profilesDir, 'test')
@@ -59,7 +59,7 @@ function metadataFixture(mode: 'native' | 'runtime') {
     expect(lstatSync(dir).isDirectory()).toBe(true)
     for (const path of [
       join(profileDir, 'node_modules'), join(profilesDir, 'node_modules'),
-      join(root, 'node_modules'), join(profileDir, '.ah-module-fallback'),
+      join(root, 'node_modules'), join(profileDir, '.squid-module-fallback'),
     ]) expect(lstatSync(path, { throwIfNoEntry: false }), path).toBeUndefined()
   }
   return { dir, baseUrl, resolution, expectUnlinked }

@@ -1,6 +1,6 @@
-import { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { FileReferenceCandidate } from '@anotherharness/ah-file-reference/types'
+import { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import type { FileReferenceCandidate } from '@squidharness/squid-file-reference/types'
 import { describe, expect, it, vi } from 'vitest'
 import { SessionFileReferences } from '../src/file-references.ts'
 

@@ -15,16 +15,16 @@ function write(root: string, path: string, content: unknown): void {
   writeFileSync(join(root, path), typeof content === 'string' ? content : `${JSON.stringify(content)}\n`)
 }
 
-function directory(name: string): string { return `packages/subagent/${name.slice('@anotherharness/ah-'.length)}` }
+function directory(name: string): string { return `packages/subagent/${name.slice('@squidharness/squid-'.length)}` }
 
 function fixture(): string {
-  const root = mkdtempSync(join(tmpdir(), 'ah-official-catalog-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid-official-catalog-'))
   roots.push(root)
-  write(root, 'apps/cli/package.json', { name: '@anotherharness/ah' })
+  write(root, 'apps/cli/package.json', { name: '@squidharness/squid' })
   for (const name of ON_DEMAND_BUNDLES) {
     const dir = directory(name)
     write(root, `${dir}/package.json`, {
-      name, type: 'module', version: '1.2.3', icon: './icon.svg', ah: { bundle: { patch: './cordis.patch.yml' } },
+      name, type: 'module', version: '1.2.3', icon: './icon.svg', squid: { bundle: { patch: './cordis.patch.yml' } },
       exports: { '.': './must-not-run.js', './package.json': './package.json', './locale/*.json': './locale/*.json' },
     })
     write(root, `${dir}/must-not-run.js`, "throw new Error('metadata must not evaluate a provider')")
@@ -59,18 +59,18 @@ describe('Official bundle catalog generation', () => {
     const root = fixture()
     const name = ON_DEMAND_BUNDLES[0]!
     if (kind === 'private') updateManifest(root, name, { private: true })
-    if (kind === 'not-bundle') updateManifest(root, name, { ah: {} })
+    if (kind === 'not-bundle') updateManifest(root, name, { squid: {} })
     if (kind === 'missing') rmSync(join(root, directory(name)), { recursive: true })
     if (kind === 'duplicate') write(root, 'packages/subagent/duplicate/package.json', { name })
-    expect(() => generateOfficialBundleCatalog(root)).toThrow(/public AH bundle|duplicate workspace/)
+    expect(() => generateOfficialBundleCatalog(root)).toThrow(/public SQUID bundle|duplicate workspace/)
   })
 
   it.each([false, true])('rejects an on-demand provider in the installed dependency closure (indirect=%s)', (indirect) => {
     const root = fixture()
     const name = ON_DEMAND_BUNDLES[0]!
-    write(root, 'apps/cli/package.json', { name: '@anotherharness/ah', dependencies: { [indirect ? '@anotherharness/ah-layer' : name]: '*' } })
-    if (indirect) write(root, 'packages/bundle/layer/package.json', { name: '@anotherharness/ah-layer', dependencies: { [name]: '*' } })
-    expect(() => generateOfficialBundleCatalog(root)).toThrow('must not be installed by the AH distribution')
+    write(root, 'apps/cli/package.json', { name: '@squidharness/squid', dependencies: { [indirect ? '@squidharness/squid-layer' : name]: '*' } })
+    if (indirect) write(root, 'packages/bundle/layer/package.json', { name: '@squidharness/squid-layer', dependencies: { [name]: '*' } })
+    expect(() => generateOfficialBundleCatalog(root)).toThrow('must not be installed by the SQUID distribution')
   })
 
   it('requires distinct nonempty catalog admission', () => {

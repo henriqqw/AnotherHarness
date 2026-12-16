@@ -5,10 +5,10 @@
  * Browser-safe: web clients consume this subpath export, so it must stay free
  * of `node:` imports (they break the vite bundle).
  *
- * @module @anotherharness/ah-session/surface
+ * @module @squidharness/squid-session/surface
  */
 
-import type { Message, ToolSchema } from '@anotherharness/ah-llm'
+import type { Message, ToolSchema } from '@squidharness/squid-llm'
 import { SessionLogOffset, SessionSeq } from './types.ts'
 import { KNOWN_SESSION_EVENT_TYPES, MESSAGE_PROJECTION_EVENT_TYPES } from './known-event-types.ts'
 import type {

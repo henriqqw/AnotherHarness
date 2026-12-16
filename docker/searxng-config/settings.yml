@@ -1,18 +1,18 @@
-# SearXNG settings for AnotherHarness
+# SearXNG settings for SQUID
 # Docs: https://docs.searxng.org/admin/settings/index.html
 
 use_default_settings: true
 
 general:
   debug: false
-  instance_name: "AnotherHarness Search"
+  instance_name: "SQUID Search"
   privacypolicy_url: false
   donation_url: false
   contact_url: false
   enable_metrics: false
 
 server:
-  secret_key: "anotherharness-searxng-local-only"
+  secret_key: "squidharness-searxng-local-only"
   limiter: false
   image_proxy: false
   method: "GET"
@@ -23,7 +23,7 @@ ui:
   theme_args:
     simple_style: dark
 
-# Enable JSON output format (required for the ah-web-search-searxng provider)
+# Enable JSON output format (required for the squid-web-search-searxng provider)
 search:
   safe_search: 0
   autocomplete: ""

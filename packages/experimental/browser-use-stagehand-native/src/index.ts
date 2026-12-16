@@ -1,22 +1,22 @@
 /**
  * Stagehand browser tools with one native browser runtime per live Session.
- * @module @anotherharness/ah-experimental-browser-use-stagehand-native
+ * @module @squidharness/squid-experimental-browser-use-stagehand-native
  */
 
-import type { Context } from '@anotherharness/cordis'
-import Schema from '@anotherharness/schemastery'
-import { BrowserUseProviderName } from '@anotherharness/ah-browser-use/brand'
-import { SessionResources } from '@anotherharness/ah-experimental-browser-use-runtime'
-import { createMcpToolDefinition } from '@anotherharness/ah-mcp-client'
+import type { Context } from '@squidharness/cordis'
+import Schema from '@squidharness/schemastery'
+import { BrowserUseProviderName } from '@squidharness/squid-browser-use/brand'
+import { SessionResources } from '@squidharness/squid-experimental-browser-use-runtime'
+import { createMcpToolDefinition } from '@squidharness/squid-mcp-client'
 import { z } from 'zod'
 import { browserInputs, stagehandModelSchema, StagehandDrainError } from './native.ts'
 import type { BrowserMethod, NativeBrowserRuntime, StagehandModelConfig } from './native.ts'
 import { openBrowserWorker } from './worker-client.ts'
 import { launchChromium } from './launch.ts'
-import type {} from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-browser-use'
-import type {} from '@anotherharness/ah-system-prompt'
-import type {} from '@anotherharness/ah-tools'
+import type {} from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-browser-use'
+import type {} from '@squidharness/squid-system-prompt'
+import type {} from '@squidharness/squid-tools'
 
 /** Cordis identity for the native Stagehand provider. */
 export const name = 'experimental-browser-use-stagehand-native'

@@ -1,9 +1,9 @@
 /** Authenticated Remote operations for account UI consumers. */
-import { Context } from '@anotherharness/cordis'
-import { Remote, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
-import { isRunningAccountTask } from '@anotherharness/ah-deepseek-account'
-import type {} from '@anotherharness/ah-agent'
-import type { AccountBonusBatch, AccountBonusOrderId, AccountClientMetadata, AccountDetails, AccountUserId } from '@anotherharness/ah-deepseek-account/types'
+import { Context } from '@squidharness/cordis'
+import { Remote, TypertRemoteService } from '@squidharness/squid-typert-protocol'
+import { isRunningAccountTask } from '@squidharness/squid-deepseek-account'
+import type {} from '@squidharness/squid-agent'
+import type { AccountBonusBatch, AccountBonusOrderId, AccountClientMetadata, AccountDetails, AccountUserId } from '@squidharness/squid-deepseek-account/types'
 import type { AccountView, SignInAttemptId } from './types.ts'
 
 /** Account commands and reconnect-safe state stream. */

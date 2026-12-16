@@ -3,13 +3,13 @@
  *
  * Content is the consumer's business: the `file` resource carries metadata only,
  * and the text arrives here one page of lines at a time. The endpoint takes a
- * session and a workspace path while a tab carries a `ah-resource://file/`
+ * session and a workspace path while a tab carries a `squid-resource://file/`
  * session address, so this module also owns that translation.
  */
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { WorkspaceFileBytes, WorkspaceFileRange, WorkspaceFileText } from '@anotherharness/ah-api-workspace-files/types'
-import { parseFileAddress } from '@anotherharness/ah-util-workspace-path'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { WorkspaceFileBytes, WorkspaceFileRange, WorkspaceFileText } from '@squidharness/squid-api-workspace-files/types'
+import { parseFileAddress } from '@squidharness/squid-util-workspace-path'
 
 /** The slice of the Client Remote this package calls. */
 export interface WorkspaceFilesReadRemote {
@@ -54,14 +54,14 @@ export interface SessionFile {
 }
 
 /**
- * The session and path one `ah-resource://file/…` address names.
+ * The session and path one `squid-resource://file/…` address names.
  *
  * A `session` address names its own session and a relative or absolute path, so
  * a tab addressed into another session reads from that session. An `absolute`
  * address carries no session and cannot be read here. The registry routes only
  * session-scoped `file` addresses to this type, so an address `parseFileAddress`
  * rejects or that carries no session is a programming error and throws.
- * @param address - a tab's `ah-resource://file/…` address.
+ * @param address - a tab's `squid-resource://file/…` address.
  * @returns the session and the path to hand the endpoint.
  */
 export function hostFileOf(address: string): SessionFile {

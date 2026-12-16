@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { LlmAttemptId, createAssistantMessage } from '@anotherharness/ah-llm'
-import { SessionSeq, type SessionEvent } from '@anotherharness/ah-session'
+import { LlmAttemptId, createAssistantMessage } from '@squidharness/squid-llm'
+import { SessionSeq, type SessionEvent } from '@squidharness/squid-session'
 import type {
   SessionAssistantStreamBaseline,
   SessionAssistantStreamFrame,

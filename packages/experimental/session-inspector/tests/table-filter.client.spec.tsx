@@ -2,9 +2,9 @@
 /** Confirmed type filters compose with folding, live rows, raw details, and picked-row navigation. */
 
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { bindSnapshotSelector, makeTranslate, sessionSnapshot } from '@anotherharness/ah-client-test-runtime'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { bindSnapshotSelector, makeTranslate, sessionSnapshot } from '@squidharness/squid-client-test-runtime'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { afterEach, beforeEach, expect, it, onTestFinished, vi } from 'vitest'
 import { InspectorTable, type InspectorTableProps } from '../src/client/views/InspectorTable.tsx'
 import type { InspectorRecord, InspectorRow } from '../src/client/views/table-model.ts'

@@ -1,9 +1,9 @@
 /** Runtime plugin trees shared by Agents selecting one preset revision. */
-import { Context, type Fiber } from '@anotherharness/cordis'
-import { EntryTree, type EntryOptions } from '@anotherharness/cordis-plugin-loader'
-import { prepareProfileEntries } from '@anotherharness/ah-app-boot'
+import { Context, type Fiber } from '@squidharness/cordis'
+import { EntryTree, type EntryOptions } from '@squidharness/cordis-plugin-loader'
+import { prepareProfileEntries } from '@squidharness/squid-app-boot'
 import type { PresetDefinition } from './definition.ts'
-import { scopeOf, type ScopeKey } from '@anotherharness/ah-scope'
+import { scopeOf, type ScopeKey } from '@squidharness/squid-scope'
 
 /** In-memory Loader tree; only the profile configuration editor persists definitions. */
 class PresetTree extends EntryTree {

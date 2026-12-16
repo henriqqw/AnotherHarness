@@ -1,17 +1,17 @@
 // @vitest-environment jsdom
-import type { GlobalStandardProps } from '@anotherharness/ah-client-ui-slots'
+import type { GlobalStandardProps } from '@squidharness/squid-client-ui-slots'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, createEvent, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { bindSnapshotSelector, makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import type { SessionListState, SessionSummary } from '@anotherharness/ah-api-session-controller/client'
+import { bindSnapshotSelector, makeTranslate } from '@squidharness/squid-client-test-runtime'
+import type { SessionListState, SessionSummary } from '@squidharness/squid-api-session-controller/client'
 import type {
   WorkspaceId, WorkspaceSnapshot, WorkspaceView,
-} from '@anotherharness/ah-api-workspace-controller/client'
-import type { SessionStatusSnapshot } from '@anotherharness/ah-client-ui-session/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { MainPanelId } from '@anotherharness/ah-client-ui-layout/client'
-import { zh as commonZh } from '@anotherharness/ah-client-locale/src/locales/zh.ts'
-import { en as commonEn } from '@anotherharness/ah-client-locale/src/locales/en.ts'
+} from '@squidharness/squid-api-workspace-controller/client'
+import type { SessionStatusSnapshot } from '@squidharness/squid-client-ui-session/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { MainPanelId } from '@squidharness/squid-client-ui-layout/client'
+import { zh as commonZh } from '@squidharness/squid-client-locale/src/locales/zh.ts'
+import { en as commonEn } from '@squidharness/squid-client-locale/src/locales/en.ts'
 import type { DirectoryFlowOwnerProps, WorkspaceBrowserProps } from '../src/client/contract/slots.ts'
 import { createWorkspaceShortcutControls } from '../src/client/shortcuts.ts'
 import { createWorkspaceViewStore, FLAT_SESSION_ORDER_KEY } from '../src/client/stores.ts'
@@ -175,7 +175,7 @@ describe('WorkspaceBrowser', () => {
     preferences.actions.setSessionOrder(FLAT_SESSION_ORDER_KEY, ['older', 'newer'], {})
     preferences.actions.setGroupExpanded(account, true)
     preferences.actions.setGroupExpanded(UNGROUPED_KEY, true)
-    localStorage.setItem('ah.workspace.view.v5', JSON.stringify({ ...preferences.getSnapshot(), orderBy: 'updated' }))
+    localStorage.setItem('squid.workspace.view.v5', JSON.stringify({ ...preferences.getSnapshot(), orderBy: 'updated' }))
     const b = mount({
       useSessions: hook(sessionState([summary('newer', 100)])),
       useWorkspaces: hook(workspaceState(mode === 'ungrouped' ? [] : [workspace(account, ['older', 'newer'])])),
@@ -408,7 +408,7 @@ describe('WorkspaceBrowser', () => {
 
   it('drops the obsolete timestamp ledger from persisted viewing state', async () => {
     localStorage.clear()
-    localStorage.setItem('ah.workspace.view.v5', JSON.stringify({
+    localStorage.setItem('squid.workspace.view.v5', JSON.stringify({
       groupBy: 'workspace',
       orderBy: 'manual',
       groupExpansion: {},
@@ -417,13 +417,13 @@ describe('WorkspaceBrowser', () => {
     }))
     mount()
     await waitFor(() => {
-      const persisted = JSON.parse(localStorage.getItem('ah.workspace.view.v5') ?? '{}') as Record<string, unknown>
+      const persisted = JSON.parse(localStorage.getItem('squid.workspace.view.v5') ?? '{}') as Record<string, unknown>
       expect(persisted).not.toHaveProperty('sessionUpdatedAtByAccount')
     })
   })
 
   it('hides archived Sessions when a persisted v5 view has no archived filter', () => {
-    const key = 'ah.workspace.view.v5'
+    const key = 'squid.workspace.view.v5'
     const previous = localStorage.getItem(key)
     try {
       localStorage.setItem(key, JSON.stringify({

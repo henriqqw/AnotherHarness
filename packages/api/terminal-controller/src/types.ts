@@ -1,8 +1,8 @@
 /** Browser terminal identities, metadata and screen-stream frames. */
-import type { Branded } from '@anotherharness/ah-brand'
-import type {} from '@anotherharness/ah-typert-protocol'
+import type { Branded } from '@squidharness/squid-brand'
+import type {} from '@squidharness/squid-typert-protocol'
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** The terminal identity is missing or has begun process cleanup. */
     'terminal/unavailable': Record<string, never>

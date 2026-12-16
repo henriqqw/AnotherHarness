@@ -2,16 +2,16 @@
  * Agent service: live registry, factory delegation, and process-local
  * initiator scope. Concrete creation and driving belong to the loop.
  *
- * @module @anotherharness/ah-agent
+ * @module @squidharness/squid-agent
  */
 
-import { Context, FiberState, getTraceable, Service, symbols } from '@anotherharness/cordis'
-import type { Fiber } from '@anotherharness/cordis'
+import { Context, FiberState, getTraceable, Service, symbols } from '@squidharness/cordis'
+import type { Fiber } from '@squidharness/cordis'
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { isPromise } from 'node:util/types'
-import { scopeTarget } from '@anotherharness/ah-scope'
-import type { Scoped } from '@anotherharness/ah-scope'
-import type { SessionEvent, SessionId, SessionLogOffset } from '@anotherharness/ah-session'
+import { scopeTarget } from '@squidharness/squid-scope'
+import type { Scoped } from '@squidharness/squid-scope'
+import type { SessionEvent, SessionId, SessionLogOffset } from '@squidharness/squid-session'
 import { installTurnArchiveAdmission } from './archive-admission.ts'
 import type { Agent } from './types.ts'
 import type { AgentOptions, SessionStartSource } from './runtime-types.ts'
@@ -24,7 +24,7 @@ export * from './model-selection.ts'
 export { agentCarrier, agentEvents, assembleContextFor, emitAgentEvent } from './dispatch.ts'
 export type { AgentEventDispatch, AgentSubjectEvent } from './dispatch.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     agents: AgentRegistry
   }
@@ -70,7 +70,7 @@ export interface CreateAgentOptions {
    * fork lineage, the `isSeeded` fork marker, the coarse `origin`
    * classification, and the `delegationDepth` recursion budget. Mirrors the
    * `cwd`/`parentSession`/`isSeeded`/`origin`/`delegationDepth` fields of
-   * {@link CreateSessionOptions.meta} in ah-session (the internal-only
+   * {@link CreateSessionOptions.meta} in squid-session (the internal-only
    * `createdAt`, used when reconstructing a persisted session, is deliberately
    * excluded — a factory caller never sets it). This is durable session data,
    * so the session boundary validates and snapshots it before asynchronous
@@ -164,9 +164,9 @@ export interface AgentHandle {
 
 /**
  * The agent-creation factory the loop implementation provides to the registry
- * via {@link AgentRegistry.setFactory}. Kept on the `ah-agent` interface so
+ * via {@link AgentRegistry.setFactory}. Kept on the `squid-agent` interface so
  * consumers (e.g. the ACP bridge) program against `ctx.agents` without
- * depending on the concrete `ah-agent-loop` package.
+ * depending on the concrete `squid-agent-loop` package.
  */
 export interface AgentFactory {
   /**
@@ -234,7 +234,7 @@ interface FactorySlot {
  * Agent service (`ctx.agents`): tracks live agents and carries the initiating
  * Agent through one process-local asynchronous driver chain. Agent *creation*
  * is provided by whichever plugin implements the {@link AgentFactory}
- * (`@anotherharness/ah-agent-loop`), registered via {@link setFactory}.
+ * (`@squidharness/squid-agent-loop`), registered via {@link setFactory}.
  *
  * Initiator methods provide same-process causal attribution only. Ambient
  * presence is neither liveness proof nor authorization; subjects and owners
@@ -258,13 +258,13 @@ export class AgentRegistry extends Service {
       typeCtx.typert.lookups.register('agent', {
         parameter: 'agent',
         wire: 'agentId',
-        hostTypeSymbol: '@anotherharness/ah-agent#Agent',
-        wireTypeSymbol: '@anotherharness/ah-session/types#SessionId',
+        hostTypeSymbol: '@squidharness/squid-agent#Agent',
+        wireTypeSymbol: '@squidharness/squid-session/types#SessionId',
         resolve: sessionId => this.get(sessionId),
       })
       typeCtx.typert.contexts.registerHost('agent', {
         wire: 'agentId',
-        wireTypeSymbol: '@anotherharness/ah-session/types#SessionId',
+        wireTypeSymbol: '@squidharness/squid-session/types#SessionId',
         resolve: sessionId => this.get(sessionId)?.ctx,
       })
     })

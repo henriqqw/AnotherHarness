@@ -1,7 +1,7 @@
 import { defineMod } from '../../src/define-mod.ts'
 import { register } from './hooks/blast-radius.mjs'
 
-/** Blast Radius as a AH plugin, using the running Node executable for its cancellable hold timer. */
+/** Blast Radius as a SQUID plugin, using the running Node executable for its cancellable hold timer. */
 export default defineMod({
   name: 'blast-radius',
   version: '0.1.0',

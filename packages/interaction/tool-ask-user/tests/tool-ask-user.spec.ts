@@ -1,18 +1,18 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createToolResultMessage, ToolCallId, type ToolSchema } from '@anotherharness/ah-llm'
-import AgentRegistry, { type Agent } from '@anotherharness/ah-agent'
-import { Session, SessionId, SessionSeq, SESSION_FORMAT_VERSION, type SessionEvent } from '@anotherharness/ah-session'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
+import { Context } from '@squidharness/cordis'
+import { createToolResultMessage, ToolCallId, type ToolSchema } from '@squidharness/squid-llm'
+import AgentRegistry, { type Agent } from '@squidharness/squid-agent'
+import { Session, SessionId, SessionSeq, SESSION_FORMAT_VERSION, type SessionEvent } from '@squidharness/squid-session'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
 import UserQuestionService, {
   isTimedAskUserQuestionSchema,
   type AskUserQuestionAnswer,
   type AskUserQuestionRequest,
-} from '@anotherharness/ah-user-questions'
+} from '@squidharness/squid-user-questions'
 // The fold is the projection's own reader of a recorded result, not a service method.
-import { foldUserQuestions } from '@anotherharness/ah-user-questions/src/projection.ts'
-import * as toolAskUser from '@anotherharness/ah-tool-ask-user'
+import { foldUserQuestions } from '@squidharness/squid-user-questions/src/projection.ts'
+import * as toolAskUser from '@squidharness/squid-tool-ask-user'
 
 const testToolSignal = new AbortController().signal
 

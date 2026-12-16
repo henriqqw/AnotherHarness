@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SessionStore from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SessionStore from '@squidharness/squid-session'
 import * as fallback from '../src/index.ts'
 
 describe('Config', () => {

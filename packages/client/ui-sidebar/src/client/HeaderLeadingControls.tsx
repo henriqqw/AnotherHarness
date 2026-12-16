@@ -1,10 +1,10 @@
 /** Window-chrome controls for the fully hidden sidebar (frame shell.leading seat). */
 import {
   IconNewChatOutlineRegular, IconPanelLeftOutlineRegular, Tooltip,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 // Type-only: pulls the frame's shell.leading slot declaration.
-import type {} from '@anotherharness/ah-client-ui-layout/client'
+import type {} from '@squidharness/squid-client-ui-layout/client'
 import type { SidebarRootInjected } from './contract/slots.ts'
 import css from './HeaderLeadingControls.module.css'
 

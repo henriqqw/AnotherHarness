@@ -1,12 +1,12 @@
 /** What the browser half registers, and that it all leaves with the fiber. */
 
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import { resolveSlotLabel } from '@anotherharness/ah-client-ui-slots'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { apply, inject } from '@anotherharness/ah-client-ui-settings-plugins/client'
-import type { PluginsSettingsSectionInjected } from '@anotherharness/ah-client-ui-settings-plugins/client'
+import { resolveSlotLabel } from '@squidharness/squid-client-ui-slots'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { apply, inject } from '@squidharness/squid-client-ui-settings-plugins/client'
+import type { PluginsSettingsSectionInjected } from '@squidharness/squid-client-ui-settings-plugins/client'
 import { apply as hostApply } from '../src/index.ts'
 
 // These specs assert the shipped Chinese copy. The lane has no jsdom `window`,

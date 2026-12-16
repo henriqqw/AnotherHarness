@@ -11,9 +11,9 @@
  */
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
-import type { OwnerOf } from '@anotherharness/ah-client-ui-slots'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
+import type { OwnerOf } from '@squidharness/squid-client-ui-slots'
 import { TextPreview } from '../src/client/TextPreview.tsx'
 import type { TextPreviewProps } from '../src/client/TextPreview.tsx'
 import { CodeBody } from '../src/client/code/CodeBody.tsx'

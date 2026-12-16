@@ -1,8 +1,8 @@
 import { readdirSync, renameSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it, vi, type MockInstance } from 'vitest'
-import type { Context } from '@anotherharness/cordis'
-import type { SubprocessHandle, SubprocessSpawnSpec } from '@anotherharness/ah-subprocess'
+import type { Context } from '@squidharness/cordis'
+import type { SubprocessHandle, SubprocessSpawnSpec } from '@squidharness/squid-subprocess'
 import { GIT_ENV, hardeningArgs } from '../src/index.ts'
 import {
   catalogHarness, failure, GIT_SUITE_TIMEOUT_MS, gitRepo, installFrom, scratch, skillText, sourceId, writeTree,
@@ -34,7 +34,7 @@ function hangingHandle(spec: SubprocessSpawnSpec): SubprocessHandle {
 describe('skill catalog Git boundary', { timeout: GIT_SUITE_TIMEOUT_MS }, () => {
   it('AC-2: start, listing, review, install, view, enable, disable, remove, and a local Refresh spawn no subprocess', async () => {
     const repo = gitRepo({ 'x/SKILL.md': skillText('remote-skill') })
-    const folder = scratch('ah-skill-catalog-local-')
+    const folder = scratch('squid-skill-catalog-local-')
     writeTree(folder, { 'tool/SKILL.md': skillText('local-tool'), 'tool/run.sh': 'echo hi\n' })
     const spies: Spies = {}
     const { catalog } = await catalogHarness({
@@ -94,7 +94,7 @@ describe('skill catalog Git boundary', { timeout: GIT_SUITE_TIMEOUT_MS }, () => 
 
   it('AC-2: a missing Git fails the Refresh with git-unavailable while local folders keep working', async () => {
     const repo = gitRepo({ 'x/SKILL.md': skillText('remote-skill') })
-    const folder = scratch('ah-skill-catalog-local-')
+    const folder = scratch('squid-skill-catalog-local-')
     writeTree(folder, { 'tool/SKILL.md': skillText('local-tool') })
     const spies: Spies = {}
     const { catalog } = await catalogHarness({
@@ -158,7 +158,7 @@ describe('skill catalog Git boundary', { timeout: GIT_SUITE_TIMEOUT_MS }, () => 
     expect(readdirSync(join(root, 'tmp'))).toEqual([])
     const late: Spies = {}
     const { catalog: other } = await catalogHarness({ before: spyOn(late), config: { sources: [{ id: 'remote', kind: 'git', url: repo.url }] } })
-    late.resolve!.mockResolvedValueOnce(join(scratch('ah-skill-catalog-missing-'), 'no-git.exe'))
+    late.resolve!.mockResolvedValueOnce(join(scratch('squid-skill-catalog-missing-'), 'no-git.exe'))
     expect((await failure(other.refresh({ sourceId: sourceId('remote') }))).code).toBe('skill-catalog/git-unavailable')
     late.spawn!.mockImplementationOnce(spec => ({
       ...hangingHandle(spec), done: Promise.resolve({ exitCode: 2, signal: null }),

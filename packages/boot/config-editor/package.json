@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-config-editor",
+  "name": "@squidharness/squid-config-editor",
   "description": "Persist plugin configuration through profile patches and Loader reconciliation",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -27,27 +27,27 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-hmr": "workspace:*",
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/ah-app-boot": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-hmr": "workspace:*",
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/squid-app-boot": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/ah-atomic-write": "workspace:*",
+    "@squidharness/squid-atomic-write": "workspace:*",
     "yaml": "^2.8.1",
     "js-yaml": "^4.3.2"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-hmr": "workspace:*",
-    "@anotherharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-hmr": "workspace:*",
+    "@squidharness/cordis-plugin-include": "workspace:~",
     "@types/js-yaml": "^4.0.9",
-    "@anotherharness/ah-app-boot": "workspace:*"
+    "@squidharness/squid-app-boot": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@anotherharness/ah-hmr": {
+    "@squidharness/squid-hmr": {
       "optional": true
     }
   }

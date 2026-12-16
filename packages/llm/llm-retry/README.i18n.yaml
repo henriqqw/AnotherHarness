@@ -5,66 +5,66 @@
 /:
   en: 48b7b8ee60e92601
   zh: 28dfac5ed11f58ce
-/anotherharness-ah-llm-retry:
-  en: 3f1823c9e670a248
-  zh: 016c17ad798116bb
-/anotherharness-ah-llm-retry/summary:
-  en: ba9fc336ba6580b8
-  zh: 36eed2df6ec17c2c
-/anotherharness-ah-llm-retry/table-of-contents:
+/squidharness-squid-llm-retry:
+  en: 412f3a583530be0a
+  zh: fd5f98a3dd967664
+/squidharness-squid-llm-retry/summary:
+  en: acc4fcf63c0adf52
+  zh: e36e51420d0c143e
+/squidharness-squid-llm-retry/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-llm-retry/use-this-package:
+/squidharness-squid-llm-retry/use-this-package:
   en: ecee4f255eaa53bd
   zh: 2e7983fd7668fa00
-/anotherharness-ah-llm-retry/use-this-package/when-to-choose-it:
-  en: 2f2db6b4a5828f30
-  zh: d05c6b59d70df655
-/anotherharness-ah-llm-retry/use-this-package/minimal-configuration:
+/squidharness-squid-llm-retry/use-this-package/when-to-choose-it:
+  en: 394e4192732d4cb5
+  zh: d597b5ae87953377
+/squidharness-squid-llm-retry/use-this-package/minimal-configuration:
   en: 95b1cf09ee2c77a9
   zh: 4d45e437db4988c7
-/anotherharness-ah-llm-retry/use-this-package/what-you-can-observe:
+/squidharness-squid-llm-retry/use-this-package/what-you-can-observe:
   en: 21267b22ad48e012
   zh: 521bfad2c2d8e418
-/anotherharness-ah-llm-retry/use-this-package/failures-and-recovery:
+/squidharness-squid-llm-retry/use-this-package/failures-and-recovery:
   en: 730567739a21a4d2
   zh: 3ea222c68d960948
-/anotherharness-ah-llm-retry/understand-the-implementation:
+/squidharness-squid-llm-retry/understand-the-implementation:
   en: cef3289094f94c25
   zh: c7f40ff6e4e56de6
-/anotherharness-ah-llm-retry/understand-the-implementation/design-philosophy:
+/squidharness-squid-llm-retry/understand-the-implementation/design-philosophy:
   en: fc4f15a14435698c
   zh: 3c6d83f5ba04ec0e
-/anotherharness-ah-llm-retry/understand-the-implementation/source-map:
+/squidharness-squid-llm-retry/understand-the-implementation/source-map:
   en: 9b79cdd6597930e0
   zh: 0838f3efbc1e83ac
-/anotherharness-ah-llm-retry/understand-the-implementation/recovery-flow:
+/squidharness-squid-llm-retry/understand-the-implementation/recovery-flow:
   en: 85bace285b029101
   zh: 6e0237450ca6ccc0
-/anotherharness-ah-llm-retry/understand-the-implementation/waterfall-composition:
+/squidharness-squid-llm-retry/understand-the-implementation/waterfall-composition:
   en: 388e8db333e03cb1
   zh: 54b6446ac3584724
-/anotherharness-ah-llm-retry/further-exploration:
-  en: a8ea9b8b61db2d8b
-  zh: 494135fb88d13193
-/anotherharness-ah-llm-retry/model-experience:
+/squidharness-squid-llm-retry/further-exploration:
+  en: 0d11401fdf6a8920
+  zh: f8f9069a9a734704
+/squidharness-squid-llm-retry/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/anotherharness-ah-llm-retry/model-experience/model-request-recovery:
+/squidharness-squid-llm-retry/model-experience/model-request-recovery:
   en: 8496b7aefbe6fa20
   zh: ed7b60ef09380ec4
-/anotherharness-ah-llm-retry/model-experience/model-request-recovery/what-the-model-sees:
+/squidharness-squid-llm-retry/model-experience/model-request-recovery/what-the-model-sees:
   en: 9772b77e48e70dba
   zh: df3d4105f7b8c256
-/anotherharness-ah-llm-retry/model-experience/model-request-recovery/token-effect:
+/squidharness-squid-llm-retry/model-experience/model-request-recovery/token-effect:
   en: f86254d7c2ed2444
   zh: 7e0f7b9e026e0bf2
-/anotherharness-ah-llm-retry/model-experience/model-request-recovery/kv-cache-effect:
+/squidharness-squid-llm-retry/model-experience/model-request-recovery/kv-cache-effect:
   en: 82d6bdfc0ec747ea
   zh: 14269c9dcd086611
-/anotherharness-ah-llm-retry/known-limitations-and-deferred-work:
+/squidharness-squid-llm-retry/known-limitations-and-deferred-work:
   en: bef1baa545592b9c
   zh: 61984a1e10de8294
-/anotherharness-ah-llm-retry/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-llm-retry/known-limitations-and-deferred-work/dev-note:
   en: add61ee91e4ae8e4
   zh: 3877c147b541b2c9

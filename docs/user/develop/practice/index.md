@@ -12,13 +12,13 @@ When a capability is general enough to need replaceable providers, such as Bash 
 
 The Bash execution capability consists of:
 
-- **Service Definition** (`ah-shell`) — defines the Cordis service and Bash request and result types
-- **Service Provider** (`ah-bash-local`) — executes commands on the local machine
-- **Consumer** (`ah-tool-bash`) — exposes the capability as a model-callable tool
+- **Service Definition** (`squid-shell`) — defines the Cordis service and Bash request and result types
+- **Service Provider** (`squid-bash-local`) — executes commands on the local machine
+- **Consumer** (`squid-tool-bash`) — exposes the capability as a model-callable tool
 
 ```
 ┌─────────────┐     ┌──────────────────┐     ┌──────────────┐
-│  ah-shell   │────▶│  ah-bash-local  │     │ ah-tool-bash│
+│  squid-shell   │────▶│  squid-bash-local  │     │ squid-tool-bash│
 │(definition) │     │    (provider)     │     │(consumer/tool)│
 └─────────────┘     └──────────────────┘     └──────────────┘
        ▲                                            │
@@ -34,7 +34,7 @@ One Service Definition can have multiple providers selected through `cordis.yml`
 
 ```yaml
 # Local execution
-- name: '@anotherharness/ah-bash-local'
+- name: '@squidharness/squid-bash-local'
 
 # Replace this row with another package that provides the same service.
 ```
@@ -61,9 +61,9 @@ The [capability-seam reference](../../../capability-seams.md) owns the current b
 
 ```ts ignore-check
 // packages/my-cap/my-cap/src/index.ts
-import { Service, type Context } from '@anotherharness/cordis'
+import { Service, type Context } from '@squidharness/cordis'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     myCap: MyCapService
   }
@@ -91,8 +91,8 @@ export interface MyCapResult {
 
 ```ts ignore-check
 // packages/my-cap/my-cap-local/src/index.ts
-import type { Context } from '@anotherharness/cordis'
-import { MyCapService, type MyCapRequest, type MyCapResult } from '@anotherharness/ah-my-cap'
+import type { Context } from '@squidharness/cordis'
+import { MyCapService, type MyCapRequest, type MyCapResult } from '@squidharness/squid-my-cap'
 
 class MyCapLocal extends MyCapService {
   async execute(request: MyCapRequest): Promise<MyCapResult> {
@@ -112,8 +112,8 @@ export function apply(ctx: Context) {
 
 ```ts ignore-check
 // packages/my-cap/tool-my-cap/src/index.ts
-import type { Context } from '@anotherharness/cordis'
-import { defineTool } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import { defineTool } from '@squidharness/squid-tools'
 
 export const name = 'tool-my-cap'
 export const inject = ['tools', 'myCap']
@@ -140,8 +140,8 @@ export function apply(ctx: Context) {
 ### Compose them in cordis.yml
 
 ```yaml
-- name: '@anotherharness/ah-my-cap-local'
-- name: '@anotherharness/ah-tool-my-cap'
+- name: '@squidharness/squid-my-cap-local'
+- name: '@squidharness/squid-tool-my-cap'
 ```
 
 ## Design points

@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/workflow.md
 /workflow:
-  en: 1662fe51c6321e2e
-  zh: f7b1705348070ba3
+  en: 28781f79ad3561dc
+  zh: 0ad381e61fbd0f55
 /workflow/the-start-request:
   en: 6261895c44fc4ac8
   zh: 8c20124862ddec3c
@@ -24,5 +24,5 @@
   en: de123821a128c1d1
   zh: e50bcaea2812575a
 /workflow/durable-chat-records:
-  en: be3f503d8a89c95e
-  zh: 4f204d05baf54d80
+  en: 1795a0505b6429b1
+  zh: d099f16e42720107

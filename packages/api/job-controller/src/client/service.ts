@@ -4,14 +4,14 @@
  * `job.follow` stream per observed job — so overlapping viewers share a
  * stream, rosters resume whole after a reconnect, and observations resume
  * from the model's cursor, plus the human kill passthrough over `job.kill`.
- * @module @anotherharness/ah-api-job-controller/client/service
+ * @module @squidharness/squid-api-job-controller/client/service
  */
 
-import { Service, type Context } from '@anotherharness/cordis'
-import { RemoteStreamCarrierError, type ClientRemote } from '@anotherharness/ah-api-gateway/client'
-import type { RemoteResult } from '@anotherharness/ah-typert-protocol'
-import type { JobId } from '@anotherharness/ah-jobs/brand'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { Service, type Context } from '@squidharness/cordis'
+import { RemoteStreamCarrierError, type ClientRemote } from '@squidharness/squid-api-gateway/client'
+import type { RemoteResult } from '@squidharness/squid-typert-protocol'
+import type { JobId } from '@squidharness/squid-jobs/brand'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type { JobKillRequest, JobKillValue, JobFollowFrame, JobFollowRequest, JobListFrame, JobListRequest } from '../types.ts'
 import type { ClientJobsModel, JobsSource } from './model.ts'
 
@@ -82,7 +82,7 @@ interface StreamEntry {
   dispose: () => Promise<void>
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** React-free client job rosters and observation control. */
     jobs: IJobs

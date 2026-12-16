@@ -6,11 +6,11 @@
         workflowEngine: true
       config:
         - id: optional-ralph-workflow
-          name: '@anotherharness/ah-workflow-ptc'
+          name: '@squidharness/squid-workflow-ptc'
           config:
             provider: spawn
         - id: tool-ralph
-          name: '@anotherharness/ah-tool-ralph'
+          name: '@squidharness/squid-tool-ralph'
           config:
             subagentProvider: spawn
             maxRounds: 64

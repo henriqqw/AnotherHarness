@@ -1,6 +1,6 @@
 /**
  * Ownership of one unpublished Session before registry publication.
- * @module @anotherharness/ah-session/preparation
+ * @module @squidharness/squid-session/preparation
  */
 
 import type { Session } from './index.ts'

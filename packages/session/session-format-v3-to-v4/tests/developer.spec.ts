@@ -1,7 +1,7 @@
 /** Developer messages and deferred schemas survive native V4 persistence. */
 import { describe, expect, it } from 'vitest'
-import { SessionFormatEventCollector } from '@anotherharness/ah-session-format'
-import type { SessionFormatEvent, SessionFormatJsonObject } from '@anotherharness/ah-session-format'
+import { SessionFormatEventCollector } from '@squidharness/squid-session-format'
+import type { SessionFormatEvent, SessionFormatJsonObject } from '@squidharness/squid-session-format'
 import { assertV4RowAdmission, releasedV4SessionFormatCodec as codec, restoreReleasedV4Artifact } from '../src/index.ts'
 
 const header = { version: 4, id: 'developer', createdAt: 1, isSeeded: false, delegationDepth: 0 }

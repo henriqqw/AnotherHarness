@@ -1,8 +1,8 @@
 /** Turn/Step intervals preserve original log rows, sticky ancestry, and live stream identities. */
 
-import { MutableSessionEventSource, type SessionEventLikeEntry } from '@anotherharness/ah-api-session-controller/client'
-import { SessionSeq, type SessionEvent } from '@anotherharness/ah-session/types'
-import type { LlmAttemptId, MessageId, ToolCallId } from '@anotherharness/ah-llm'
+import { MutableSessionEventSource, type SessionEventLikeEntry } from '@squidharness/squid-api-session-controller/client'
+import { SessionSeq, type SessionEvent } from '@squidharness/squid-session/types'
+import type { LlmAttemptId, MessageId, ToolCallId } from '@squidharness/squid-llm'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { SessionLogModel } from '../src/client/views/session-log/model.ts'
 import { InspectorTableHierarchy } from '../src/client/views/table-model.ts'

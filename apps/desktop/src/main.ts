@@ -1,4 +1,4 @@
-import type { ProductEventMap, ProductEvent } from '@anotherharness/ah-client-product-analytics/types'
+import type { ProductEventMap, ProductEvent } from '@squidharness/squid-client-product-analytics/types'
 import { WINDOWS_TITLEBAR_HEIGHT } from './windows-layout.ts'
 /** Electron shell: desktop project ownership, custom protocol, windows, and lifecycle. */
 
@@ -60,6 +60,7 @@ import { DesktopUpdateOverlays } from './update-overlay.ts'
 import { DesktopQuitConfirmation } from './quit-confirmation.ts'
 import { DesktopTray } from './tray.ts'
 import { DesktopBackgroundNotice } from './background-notice.ts'
+import { migrateLegacyUserData } from './legacy-user-data.ts'
 
 let focusPrimaryWindow = (): void => {}
 let stopForRecovery = async (): Promise<void> => {}
@@ -78,7 +79,7 @@ let windowsLanguage: string | undefined
 let backendReady = false
 /** Error-level console output of the primary window, attached to crash reports. */
 const rendererConsole = new RendererConsoleTail()
-/** Root files of the Web dist that `index.html` and the manifest reference, served from `ah://app`. */
+/** Root files of the Web dist that `index.html` and the manifest reference, served from `squid://app`. */
 const WEB_PUBLIC_FILES: ReadonlySet<string> = new Set([
   '/favicon.svg', '/favicon-dark.svg', '/favicon.ico', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/manifest.webmanifest',
 ])
@@ -150,35 +151,35 @@ interface RuntimeResources {
   readonly nodeBin: string
   readonly node: string
   readonly pnpm: string
-  readonly ah: string
+  readonly squid: string
 }
 
 function runtimeResources(): RuntimeResources {
   const development = !app.isPackaged
   const node = process.execPath
   const nodeBin = development ? join(app.getAppPath(), 'scripts', 'node-bin') : join(process.resourcesPath, 'runtime', 'bin')
-  const pnpm = (development ? process.env.AH_DESKTOP_PNPM_ENTRY : undefined)
+  const pnpm = (development ? process.env.SQUID_DESKTOP_PNPM_ENTRY : undefined)
     ?? (development ? join(app.getAppPath(), 'node_modules', 'pnpm', 'bin', 'pnpm.mjs')
       : join(process.resourcesPath, 'runtime', 'primary-runtime', 'dependencies', 'pnpm', 'bin', 'pnpm.mjs'))
-  const ah = (development ? process.env.AH_DESKTOP_AH_DIR : undefined)
-    ?? (development ? join(app.getAppPath(), '.desktop-build', 'development', 'project') : join(app.getAppPath(), 'ah'))
-  return { node, nodeBin, pnpm, ah }
+  const squid = (development ? process.env.SQUID_DESKTOP_SQUID_DIR : undefined)
+    ?? (development ? join(app.getAppPath(), '.desktop-build', 'development', 'project') : join(app.getAppPath(), 'squid'))
+  return { node, nodeBin, pnpm, squid }
 }
 
 function developmentPrimaryRuntime(): string {
-  const directory = process.env.AH_DESKTOP_PRIMARY_RUNTIME_DIR
+  const directory = process.env.SQUID_DESKTOP_PRIMARY_RUNTIME_DIR
   if (directory === undefined || directory === '') {
-    throw new Error('ah desktop: AH_DESKTOP_PRIMARY_RUNTIME_DIR is required for an unpackaged launch')
+    throw new Error('squid desktop: SQUID_DESKTOP_PRIMARY_RUNTIME_DIR is required for an unpackaged launch')
   }
   return directory
 }
 
 function developmentHostInspectPort(enabled: boolean): number | undefined {
-  const configured = process.env.AH_DESKTOP_HOST_INSPECT_PORT
+  const configured = process.env.SQUID_DESKTOP_HOST_INSPECT_PORT
   if (!enabled || configured === undefined || configured === '') return undefined
   const port = Number(configured)
   if (!Number.isSafeInteger(port) || port < 1 || port > 65_535) {
-    throw new Error('ah desktop: AH_DESKTOP_HOST_INSPECT_PORT must be an integer from 1 through 65535')
+    throw new Error('squid desktop: SQUID_DESKTOP_HOST_INSPECT_PORT must be an integer from 1 through 65535')
   }
   return port
 }
@@ -320,7 +321,7 @@ function createWindow(preload: string, show = false, primary = false): BrowserWi
 async function main(): Promise<void> {
   const desktopSettings = readDesktopSettings(app.getPath('userData'))
   void pruneCrashReports(app.getPath('logs'))
-  const journalDirectory = process.env.AH_DESKTOP_UPDATE_JOURNAL_DIR
+  const journalDirectory = process.env.SQUID_DESKTOP_UPDATE_JOURNAL_DIR
   const updateJournal = journalDirectory === undefined ? undefined : new DesktopUpdateJournal(journalDirectory, app.getVersion())
   const resources = runtimeResources()
   const paths = resolveDesktopPaths()
@@ -425,7 +426,7 @@ async function main(): Promise<void> {
     assertDesktopSender(event, ['app'])
     if (mainWindow === undefined || mainWindow.isDestroyed() || event.sender !== mainWindow.webContents
       || event.senderFrame === null || event.senderFrame !== mainWindow.webContents.mainFrame) {
-      throw new Error('ah desktop: rejected IPC from an unowned renderer')
+      throw new Error('squid desktop: rejected IPC from an unowned renderer')
     }
   }
   let navigation: { window: BrowserWindow; url: string; promise: Promise<void> } | undefined
@@ -447,8 +448,8 @@ async function main(): Promise<void> {
     () => locale.id === 'zh-CN' ? 'zh_CN' : 'en_US', process.platform === 'win32' ? 'win32' : 'darwin')
   const backend = new DesktopBackendController((onFailure) => {
     const hostInspectPort = developmentHostInspectPort(development)
-    const host = new DesktopHostProcess(resources.node, resources.ah, activeProject,
-      hostInspectPort, { ...hostEnvironment, AH_CLIENT_VERSION: desktopClientVersion() }, onFailure,
+    const host = new DesktopHostProcess(resources.node, resources.squid, activeProject,
+      hostInspectPort, { ...hostEnvironment, SQUID_CLIENT_VERSION: desktopClientVersion() }, onFailure,
       primaryRuntime,
       resources, (next) => { platformView.setSession(next) })
     return {
@@ -672,7 +673,7 @@ async function main(): Promise<void> {
     if (url.hostname === 'app') {
       if (url.pathname === '/' || url.pathname === '/index.html' || url.pathname.startsWith('/assets/')
         || WEB_PUBLIC_FILES.has(url.pathname)) {
-        return serveWebDocument(request, join(resources.ah, 'node_modules', '@anotherharness', 'ah-web-frontend', 'dist'))
+        return serveWebDocument(request, join(resources.squid, 'node_modules', '@squidharness', 'squid-web-frontend', 'dist'))
       }
       if (backend.host === undefined || hostUrl === undefined || hostCookie === undefined) {
         return Promise.resolve(new Response(null, { status: 503 }))
@@ -698,9 +699,9 @@ async function main(): Promise<void> {
   ipcMain.handle(DESKTOP_IPC.bootFailed, (event, message: unknown) => {
     assertDesktopSender(event, ['app'])
     if (event.sender !== mainWindow?.webContents || event.senderFrame !== event.sender.mainFrame) {
-      throw new Error('ah desktop: rejected startup failure from a non-primary frame')
+      throw new Error('squid desktop: rejected startup failure from a non-primary frame')
     }
-    if (typeof message !== 'string') throw new Error('ah desktop: startup failure must be text')
+    if (typeof message !== 'string') throw new Error('squid desktop: startup failure must be text')
     reportFatal(new Error(message), 'web-boot')
   })
 
@@ -722,14 +723,14 @@ async function main(): Promise<void> {
     const requested = new URL(details.url)
     if (requested.host !== target.host || requested.protocol !== (target.protocol === 'https:' ? 'wss:' : 'ws:')) { callback({}); return }
     const headers = Object.fromEntries(Object.entries(details.requestHeaders).map(([name, value]) => [name.toLowerCase(), value]))
-    if (headers.origin !== 'ah-app://app') { callback({ cancel: true }); return }
+    if (headers.origin !== 'squid-app://app') { callback({ cancel: true }); return }
     callback({ requestHeaders: { ...headers, origin: target.origin, cookie: hostCookie, 'sec-fetch-site': 'same-origin' } })
   })
 
   const assertMainApplication = (event: IpcMainInvokeEvent): BrowserWindow => {
     const owner = mainWindow
     if (owner === undefined || event.sender !== owner.webContents || event.senderFrame !== owner.webContents.mainFrame
-      || !event.senderFrame.url.startsWith('ah-app://app/')) throw new Error('Rejected Platform command')
+      || !event.senderFrame.url.startsWith('squid-app://app/')) throw new Error('Rejected Platform command')
     return owner
   }
   ipcMain.on(PLATFORM_IPC.bootstrap, (event) => {
@@ -933,7 +934,7 @@ async function main(): Promise<void> {
   const applicationIconPath = development ? join(app.getAppPath(), 'resources', 'icon-windows.png')
     : join(process.resourcesPath, 'icon.png')
   app.setAboutPanelOptions({
-    applicationName: 'AnotherHarness',
+    applicationName: 'SQUID',
     applicationVersion: app.getVersion(),
     // The release has no separate build number; omit Electron's bundle version.
     version: '',
@@ -1136,7 +1137,7 @@ async function main(): Promise<void> {
       window.moveTop()
       window.focus()
     }
-    if (activate && development && process.env.AH_DESKTOP_OPEN_DEVTOOLS !== '0') {
+    if (activate && development && process.env.SQUID_DESKTOP_OPEN_DEVTOOLS !== '0') {
       window.webContents.openDevTools({ mode: 'detach' })
     }
   }
@@ -1233,10 +1234,10 @@ async function main(): Promise<void> {
     window.focus()
   }
 
-  if (app.isPackaged || process.env.AH_DESKTOP_DEV_APP === '1') app.setAsDefaultProtocolClient('ah')
+  if (app.isPackaged || process.env.SQUID_DESKTOP_DEV_APP === '1') app.setAsDefaultProtocolClient('squid')
   app.on('open-url', (event, url) => {
     event.preventDefault()
-    if (url === 'ah://open' || url === 'ah://open/') focusPrimaryWindow()
+    if (url === 'squid://open' || url === 'squid://open/') focusPrimaryWindow()
   })
 
   app.on('activate', (_event, hasVisibleWindows) => {
@@ -1291,9 +1292,9 @@ async function main(): Promise<void> {
   mainWindow = createMainWindow()
   const manifest: unknown = JSON.parse(await readFile(join(app.getAppPath(), 'package.json'), 'utf8'))
   if (typeof manifest !== 'object' || manifest === null) throw new Error('desktop policy: invalid application manifest')
-  const developmentPolicy = app.isPackaged ? undefined : process.env.AH_DESKTOP_MANDATORY_UPDATE_CONFIG
+  const developmentPolicy = app.isPackaged ? undefined : process.env.SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG
   const policyInput: unknown = app.isPackaged
-    ? ('ahMandatoryUpdatePolicy' in manifest ? manifest.ahMandatoryUpdatePolicy : undefined)
+    ? ('squidMandatoryUpdatePolicy' in manifest ? manifest.squidMandatoryUpdatePolicy : undefined)
     : developmentPolicy === undefined ? undefined : JSON.parse(developmentPolicy) as unknown
   const policyConfig = resolveDesktopPolicyConfig(policyInput, !app.isPackaged)
   if (policyConfig !== undefined) {
@@ -1306,7 +1307,7 @@ async function main(): Promise<void> {
     let wasBlocking = false
     mandatoryPolicy = new DesktopMandatoryUpdatePolicy(policyConfig, {
       platform: process.platform as 'win32' | 'darwin', arch: process.arch as 'x64' | 'arm64',
-      bundledAhVersion: app.isPackaged ? readDesktopRuntime(resources.ah).release.version : app.getVersion(),
+      bundledSquidVersion: app.isPackaged ? readDesktopRuntime(resources.squid).release.version : app.getVersion(),
     }, (state) => {
       if (state.error !== 'authentication-required') policyAuthenticationQueued = false
       if (state.blocking) {
@@ -1335,10 +1336,19 @@ async function main(): Promise<void> {
   // Window lifecycle callbacks run while backend startup is pending.
   if (isQuitting()) return
   const window = currentMainWindow()
-  if (window !== undefined && development && process.env.AH_DESKTOP_OPEN_DEVTOOLS !== '0') {
+  if (window !== undefined && development && process.env.SQUID_DESKTOP_OPEN_DEVTOOLS !== '0') {
     window.webContents.openDevTools({ mode: 'detach' })
   }
   publishUpdate(updateState)
+}
+
+try {
+  migrateLegacyUserData(app)
+} catch (error) {
+  // The old directory is left in place; starting without it would hide the user's settings and sessions.
+  console.error(error)
+  dialog.showErrorBox('SQUID', error instanceof Error ? error.message : String(error))
+  app.exit(1)
 }
 
 const ownsDesktopInstance = claimDesktopSingleInstance(app, () => { focusPrimaryWindow() })
@@ -1346,7 +1356,7 @@ const ownsDesktopInstance = claimDesktopSingleInstance(app, () => { focusPrimary
 if (ownsDesktopInstance) void app.whenReady().then(main).catch(async (error: unknown) => {
   const message = error instanceof Error ? error.message : String(error)
   console.error(error)
-  const diagnosticFile = process.env.AH_DESKTOP_DIAGNOSTIC_FILE
+  const diagnosticFile = process.env.SQUID_DESKTOP_DIAGNOSTIC_FILE
   if (diagnosticFile !== undefined) {
     await writeFile(diagnosticFile, `${error instanceof Error ? error.stack ?? message : message}\n`).catch(() => undefined)
   }

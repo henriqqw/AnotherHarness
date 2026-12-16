@@ -1,19 +1,19 @@
-- name: '@anotherharness/ah-session'
-- name: '@anotherharness/ah-system-prompt'
-- name: '@anotherharness/ah-tools'
-- name: '@anotherharness/ah-fs-local'
-- name: '@anotherharness/ah-session-projection'
-- name: '@anotherharness/ah-working-directory'
-- name: '@anotherharness/ah-tool-fs'
-- name: '@anotherharness/ah-session-query-sqlite'
+- name: '@squidharness/squid-session'
+- name: '@squidharness/squid-system-prompt'
+- name: '@squidharness/squid-tools'
+- name: '@squidharness/squid-fs-local'
+- name: '@squidharness/squid-session-projection'
+- name: '@squidharness/squid-working-directory'
+- name: '@squidharness/squid-tool-fs'
+- name: '@squidharness/squid-session-query-sqlite'
   config:
     path: ':memory:'
     openAt: never
-- name: '@anotherharness/ah-session-reference'
+- name: '@squidharness/squid-session-reference'
   config:
     maxReferenceBytes: 360
 - name: './source-session.ts'
-- name: '@anotherharness/ah-spill-local'
+- name: '@squidharness/squid-spill-local'
   config:
     root: '{{spillRoot}}'
     cleanupPeriodDays: 0

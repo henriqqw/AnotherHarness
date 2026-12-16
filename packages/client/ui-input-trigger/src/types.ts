@@ -10,15 +10,15 @@
 import type { ComponentType } from 'react'
 import type {
   PickOutcome, ReferenceInsert, TokenSpan,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type { IconProps } from '@anotherharness/ah-client-ui-primitives'
-import type { SessionId } from '@anotherharness/ah-session/types'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type { IconProps } from '@squidharness/squid-client-ui-primitives'
+import type { SessionId } from '@squidharness/squid-session/types'
 
 export type {
   ArbitrateKey, ArbitrateOutcome, BeginCommandRequest, CommandClaim, ConsumeTokenRequest,
   InsertReferenceRequest, InsertTextRequest, PickOutcome, ReferenceInsert, SubmitAttachment,
   SubmitOutcome, TokenSpan,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 
 /**
  * The provider-facing projection of one client session. It carries stable

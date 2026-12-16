@@ -1,5 +1,5 @@
-import { defineProperty, isNullable } from '@anotherharness/cosmokit'
-import type { Dict } from '@anotherharness/cosmokit'
+import { defineProperty, isNullable } from '@squidharness/cosmokit'
+import type { Dict } from '@squidharness/cosmokit'
 import { Context } from './context.ts'
 import { getTraceable, symbols, withProps } from './utils.ts'
 import { Fiber, FiberState } from './fiber.ts'

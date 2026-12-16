@@ -14,7 +14,7 @@ const ledgerFailure = async (): Promise<never> => { throw new Error('ledger writ
 
 describe('managed copy publishing', () => {
   it('AC-5: an update replaces the managed copy and deletes the previous one', async () => {
-    const root = scratch('ah-skill-catalog-publish-')
+    const root = scratch('squid-skill-catalog-publish-')
     const target = directory(join(root, 'installed'), 'old')
     await publishDirectory(directory(join(root, 'staging'), 'new'), target, join(root, 'aside'), async () => {})
     expect(readFileSync(join(target, 'SKILL.md'), 'utf8')).toBe('new')
@@ -23,7 +23,7 @@ describe('managed copy publishing', () => {
   })
 
   it('AC-5: an update whose ledger write fails restores the previous copy', async () => {
-    const root = scratch('ah-skill-catalog-publish-')
+    const root = scratch('squid-skill-catalog-publish-')
     const target = directory(join(root, 'installed'), 'old')
     await expect(publishDirectory(directory(join(root, 'staging'), 'new'), target, join(root, 'aside'), ledgerFailure))
       .rejects.toThrow('ledger write failed')
@@ -32,14 +32,14 @@ describe('managed copy publishing', () => {
   })
 
   it('AC-5: a first install whose ledger write fails leaves no managed copy', async () => {
-    const root = scratch('ah-skill-catalog-publish-')
+    const root = scratch('squid-skill-catalog-publish-')
     await expect(publishDirectory(directory(join(root, 'staging'), 'new'), join(root, 'installed'), join(root, 'aside'), ledgerFailure))
       .rejects.toThrow('ledger write failed')
     expect(existsSync(join(root, 'installed'))).toBe(false)
   })
 
   it('AC-5: a staging directory that cannot move into place keeps the previous copy and writes no ledger entry', async () => {
-    const root = scratch('ah-skill-catalog-publish-')
+    const root = scratch('squid-skill-catalog-publish-')
     const target = directory(join(root, 'installed'), 'old')
     let committed = false
     await expect(publishDirectory(join(root, 'missing'), target, join(root, 'aside'), async () => { committed = true })).rejects.toThrow()

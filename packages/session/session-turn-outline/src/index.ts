@@ -6,10 +6,10 @@
  * turn of a session and target history paging at exact seqs without holding
  * the events. The plugin owns only the fold; delivery is the seam's.
  *
- * @module @anotherharness/ah-session-turn-outline
+ * @module @squidharness/squid-session-turn-outline
  */
 
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import { turnOutlineProjectionDefinition } from './projection.ts'
 
 export type * from './types.ts'

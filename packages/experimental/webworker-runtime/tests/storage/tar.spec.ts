@@ -31,28 +31,28 @@ describe('tar codec', () => {
     const vfs = loadVfsImage(packTar({
       'config/cordis.yml': encoder.encode('- id: subject\n'),
       'workspace/': new Uint8Array(0),
-    }), '/ah')
-    expect(vfs.existsSync('/ah/config/cordis.yml')).toBe(true)
-    expect(vfs.readFileSync('/ah/config/cordis.yml', 'utf8')).toBe('- id: subject\n')
-    expect(vfs.existsSync('/ah/config')).toBe(true)
-    expect(vfs.existsSync('/ah/workspace')).toBe(true)
-    expect(vfs.existsSync('/ah/absent')).toBe(false)
+    }), '/squid')
+    expect(vfs.existsSync('/squid/config/cordis.yml')).toBe(true)
+    expect(vfs.readFileSync('/squid/config/cordis.yml', 'utf8')).toBe('- id: subject\n')
+    expect(vfs.existsSync('/squid/config')).toBe(true)
+    expect(vfs.existsSync('/squid/workspace')).toBe(true)
+    expect(vfs.existsSync('/squid/absent')).toBe(false)
   })
 
   it('applies ordered data overlays without exposing runtime paths', () => {
     const vfs = loadVfsImage(packTar({
       'config/cordis.yml': encoder.encode('- id: subject\n'),
       'workspace/status.txt': encoder.encode('base'),
-    }), '/ah')
+    }), '/squid')
     loadVfsOverlay(packTar({
       'workspace/status.txt': encoder.encode('fixture'),
       'home/sessions/example/session.jsonl': encoder.encode('{}\n'),
-    }), '/ah', vfs)
-    expect(vfs.readFileSync('/ah/workspace/status.txt', 'utf8')).toBe('fixture')
-    expect(vfs.readFileSync('/ah/home/sessions/example/session.jsonl', 'utf8')).toBe('{}\n')
+    }), '/squid', vfs)
+    expect(vfs.readFileSync('/squid/workspace/status.txt', 'utf8')).toBe('fixture')
+    expect(vfs.readFileSync('/squid/home/sessions/example/session.jsonl', 'utf8')).toBe('{}\n')
     expect(() => loadVfsOverlay(packTar({
       'config/cordis.yml': encoder.encode('replaced'),
-    }), '/ah', vfs)).toThrow(/overlay entry must stay under home\/ or workspace/)
-    expect(vfs.readFileSync('/ah/config/cordis.yml', 'utf8')).toBe('- id: subject\n')
+    }), '/squid', vfs)).toThrow(/overlay entry must stay under home\/ or workspace/)
+    expect(vfs.readFileSync('/squid/config/cordis.yml', 'utf8')).toBe('- id: subject\n')
   })
 })

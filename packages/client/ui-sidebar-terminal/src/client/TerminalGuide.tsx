@@ -1,11 +1,11 @@
 /** Terminal profile menu owned by the terminal provider's guide entry. */
 import { useEffect, useState, type ReactNode } from 'react'
-import type { ShortcutCatalogEntry } from '@anotherharness/ah-client-shortcuts/client'
-import type { HostObservable } from '@anotherharness/ah-client-ui-slots'
-import { PluginArtworkTerminal, ShortcutKeys, Button, IconChevronDownOutlineRegular, Menu } from '@anotherharness/ah-client-ui-primitives'
-import type { TerminalLaunchShells } from '@anotherharness/ah-api-terminal-controller/client'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type {} from '@anotherharness/ah-client-ui-sidebar-right/client'
+import type { ShortcutCatalogEntry } from '@squidharness/squid-client-shortcuts/client'
+import type { HostObservable } from '@squidharness/squid-client-ui-slots'
+import { PluginArtworkTerminal, ShortcutKeys, Button, IconChevronDownOutlineRegular, Menu } from '@squidharness/squid-client-ui-primitives'
+import type { TerminalLaunchShells } from '@squidharness/squid-api-terminal-controller/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-sidebar-right/client'
 import type {} from './locales.ts'
 import css from './TerminalGuide.module.css'
 

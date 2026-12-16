@@ -11,7 +11,7 @@ const versions = ['0.1.6-nightly.20260914.1', '0.1.6-nightly.20260914.2'] as con
 const source = { version: '0.1.5-rc.2', commit: 'a'.repeat(40), dirtyFiles: [] }
 
 async function fixture<T>(body: (directory: string) => Promise<T>): Promise<T> {
-  const directory = await mkdtemp(join(tmpdir(), 'ah-update-materials-'))
+  const directory = await mkdtemp(join(tmpdir(), 'squid-update-materials-'))
   try { return await body(directory) }
   finally { await rm(directory, { recursive: true, force: true }) }
 }
@@ -26,15 +26,15 @@ describe('installed-update runtime preparation', () => {
       const result = await prepareInstalledUpdateRuntime(join(run.root, 'run.json'), original)
       expect(result).toMatchObject({ signed: false, bootTested: false })
       for (const version of versions) {
-        const runtime = join(run.root, version, 'ah')
+        const runtime = join(run.root, version, 'squid')
         const descriptor = await verifyDesktopRuntime(runtime, version)
-        expect(descriptor.sharedPackages.find(entry => entry.name === '@anotherharness/cordis')?.version).toBe(source.version)
-        expect(descriptor.sharedPackages.find(entry => entry.name === '@anotherharness/ah')?.version).toBe(version)
-        const metadata = JSON.parse(await readFile(join(runtime, 'node_modules/@anotherharness/ah/package.json'), 'utf8')) as {
+        expect(descriptor.sharedPackages.find(entry => entry.name === '@squidharness/cordis')?.version).toBe(source.version)
+        expect(descriptor.sharedPackages.find(entry => entry.name === '@squidharness/squid')?.version).toBe(version)
+        const metadata = JSON.parse(await readFile(join(runtime, 'node_modules/@squidharness/squid/package.json'), 'utf8')) as {
           dependencies: Record<string, string>
         }
-        expect(metadata.dependencies['@anotherharness/ah-desktop-host']).toBe(version)
-        expect(metadata.dependencies['@anotherharness/cordis']).toBe(source.version)
+        expect(metadata.dependencies['@squidharness/squid-desktop-host']).toBe(version)
+        expect(metadata.dependencies['@squidharness/cordis']).toBe(source.version)
       }
       expect(await readFile(join(original, 'desktop-runtime.json'))).toEqual(before)
       await expect(verifyDesktopRuntime(original, source.version)).resolves.toBeDefined()

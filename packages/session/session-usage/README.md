@@ -3,7 +3,7 @@ description: "Local usage aggregation across Sessions for maintainers composing 
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-session-usage
+# @squidharness/squid-session-usage
 
 English | [中文](README.zh.md)
 
@@ -30,7 +30,7 @@ Mount the service beside the Session store, the projection registry, the project
 ### Composition
 
 ```yaml
-- name: '@anotherharness/ah-session-usage'
+- name: '@squidharness/squid-session-usage'
   config:
     backfillConcurrency: 2
     heatmapDays: 84

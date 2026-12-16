@@ -3,9 +3,9 @@
  * gets its state letter and color, and each folder above it takes the color
  * of its most significant change. Pure functions over the Host's status.
  */
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
-import type { WorkspaceGitFileState, WorkspaceGitStatus } from '@anotherharness/ah-api-workspace-files/types'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
+import type { WorkspaceGitFileState, WorkspaceGitStatus } from '@squidharness/squid-api-workspace-files/types'
+import type { SessionId } from '@squidharness/squid-session/types'
 
 /** The slice of the Client Remote the decorations read. */
 export interface WorkspaceGitStatusRemote {

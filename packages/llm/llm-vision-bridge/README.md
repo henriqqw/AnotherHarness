@@ -3,7 +3,7 @@ description: "Image descriptions from an image-capable model route, for deployme
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-llm-vision-bridge
+# @squidharness/squid-llm-vision-bridge
 
 English | [中文](README.zh.md)
 
@@ -28,7 +28,7 @@ Users can attach images even when the selected model accepts only text. Prompt a
 Mount the service once with an explicit route. The shipped base mounts it with DeepSeek-V4.1-Flash:
 
 ```yaml
-- name: '@anotherharness/ah-llm-vision-bridge'
+- name: '@squidharness/squid-llm-vision-bridge'
   config:
     provider: deepseek-official
     model: deepseek-flash

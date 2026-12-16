@@ -6,7 +6,7 @@
  * browser half-entry's re-export) for client aggregates — with zero content
  * duplication.
  *
- * @module @anotherharness/ah-permission-presets/types
+ * @module @squidharness/squid-permission-presets/types
  */
 
 /** Presentation for an available preset or the derived `custom` current value. */
@@ -38,7 +38,7 @@ export interface PermissionSelection {
   currentValue: string
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /**
      * The selectable process catalog changed. Payload-free by design:
@@ -49,7 +49,7 @@ declare module '@anotherharness/cordis' {
   }
 }
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionMap {
     /**
      * The session's current permission, folded from the three whole-value

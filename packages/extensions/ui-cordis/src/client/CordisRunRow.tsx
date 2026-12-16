@@ -3,9 +3,9 @@
 import { useEffect } from 'react'
 import {
   IconCodeOutlineRegular, IconInspectOutlineRegular,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRenderSlots } from '@anotherharness/ah-client-ui-slots'
-import type { ToolCallViewProps } from '@anotherharness/ah-client-ui-tool/client'
+} from '@squidharness/squid-client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRenderSlots } from '@squidharness/squid-client-ui-slots'
+import type { ToolCallViewProps } from '@squidharness/squid-client-ui-tool/client'
 import { cordisRunCard } from './card-model.ts'
 import { cordisToolViewKey } from './run-card-index.ts'
 import type { CordisRunCardFace } from './slots.ts'

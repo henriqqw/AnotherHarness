@@ -1,15 +1,15 @@
 ---
-description: "The shared ah core: model access, tools, durable sessions, and safety defaults for every ah --profile surface, for users composing or customizing a profile."
+description: "The shared squid core: model access, tools, durable sessions, and safety defaults for every squid --profile surface, for users composing or customizing a profile."
 kind: "package-bundle"
 ---
 
-# @anotherharness/ah-base
+# @squidharness/squid-base
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-Every base-backed `ah --profile` surface runs on `ah-base`, so those surfaces share a model connection, the full tool set, durable session history, and workspace safety defaults. The shipped `sdk-minimal` profile deliberately uses a complete standalone tree instead. You rarely touch this bundle directly — shipped base-backed profiles already include it, and a custom base-backed profile names it first. When you need different defaults, change your profile patch or add a later bundle; this package is not a library you import.
+Every base-backed `squid --profile` surface runs on `squid-base`, so those surfaces share a model connection, the full tool set, durable session history, and workspace safety defaults. The shipped `sdk-minimal` profile deliberately uses a complete standalone tree instead. You rarely touch this bundle directly — shipped base-backed profiles already include it, and a custom base-backed profile names it first. When you need different defaults, change your profile patch or add a later bundle; this package is not a library you import.
 
 ## Table of Contents
 
@@ -25,25 +25,25 @@ Every base-backed `ah --profile` surface runs on `ah-base`, so those surfaces sh
 <a id="use-this-package"></a>
 ## Use this package
 
-You get the ah core automatically: the shipped `web`, `headless`, `sdk`, and `acp` profiles already include it, and a custom profile names it as its first bundle. After that, everything works with no further configuration.
+You get the squid core automatically: the shipped `web`, `headless`, `sdk`, and `acp` profiles already include it, and a custom profile names it as its first bundle. After that, everything works with no further configuration.
 
 ### A minimal custom profile
 
-To build a profile on the shared core, create a profile with a `package.json` that names `@anotherharness/ah-base` first:
+To build a profile on the shared core, create a profile with a `package.json` that names `@squidharness/squid-base` first:
 
 ```json
 {
   "name": "my-profile",
   "private": true,
-  "ah": {
+  "squid": {
     "profile": {
-      "bundles": ["@anotherharness/ah-base"]
+      "bundles": ["@squidharness/squid-base"]
     }
   }
 }
 ```
 
-Run `ah --profile my-profile "your task"` and you get a working agent with model access, tools, persistence, and the default permission policy. The shipped `web`, `headless`, `sdk`, and `acp` profiles are created for you on first use. To add more bundles, run `ah plugin --profile <name> add <package>`; in-box bundles resolve from the ah installation. The profile contract is documented in the [app-boot profile section](../../boot/app-boot/README.md).
+Run `squid --profile my-profile "your task"` and you get a working agent with model access, tools, persistence, and the default permission policy. The shipped `web`, `headless`, `sdk`, and `acp` profiles are created for you on first use. To add more bundles, run `squid plugin --profile <name> add <package>`; in-box bundles resolve from the squid installation. The profile contract is documented in the [app-boot profile section](../../boot/app-boot/README.md).
 
 ### What you get
 
@@ -56,7 +56,7 @@ The built-in `working_directory` tool changes the directory for subsequent opera
 ```yaml
 - insert:
     - id: tool-str-replace-editor
-      name: '@anotherharness/ah-tool-str-replace-editor'
+      name: '@squidharness/squid-tool-str-replace-editor'
       config:
         maxOutputChars: 16000
 ```
@@ -70,7 +70,7 @@ On macOS and Linux you get the bash shell tools; on Windows you get the PowerShe
 <a id="web-search-provider"></a>
 ### Web search provider
 
-Web search uses DeepSeek unless `AH_WEB_SEARCH_PROVIDER` names another provider id when the profile loads; an empty value counts as unset. `AH_WEB_SEARCH_PROVIDER=searxng` switches to the [SearXNG provider](../../web/web-search-searxng/README.md), which queries `$SEARXNG_BASE_URL`, or `http://127.0.0.1:8888` when that variable is unset or empty. An id that the profile does not mount fails each search with `WEB_PROVIDER_CONFIGURED_MISSING`. A profile patch that configures the `web` row takes precedence over the variable; to pin SearXNG there, also enable its row:
+Web search uses DeepSeek unless `SQUID_WEB_SEARCH_PROVIDER` names another provider id when the profile loads; an empty value counts as unset. `SQUID_WEB_SEARCH_PROVIDER=searxng` switches to the [SearXNG provider](../../web/web-search-searxng/README.md), which queries `$SEARXNG_BASE_URL`, or `http://127.0.0.1:8888` when that variable is unset or empty. An id that the profile does not mount fails each search with `WEB_PROVIDER_CONFIGURED_MISSING`. A profile patch that configures the `web` row takes precedence over the variable; to pin SearXNG there, also enable its row:
 
 ```yaml
 - id: web
@@ -101,7 +101,7 @@ A patch replaces the targeted row's whole `config` rather than merging into it. 
 
 ### Platform gating
 
-The patch gates the two shell stacks by platform on its own rows: `bash-sandbox` and `tool-bash` carry `disabled: !!js process.platform === 'win32'`, and their twins `pwsh-sandbox` and `tool-pwsh` mount on win32 only with the inverted expression. The permission surface stays identical to POSIX: the sandbox policy executes the same file-effect policy through the Windows ACL restricted-token runner (`ah-sandbox-local` → `@anotherharness/ah-sandbox-windows-acl`), and `fs-sandbox` keeps fencing `ctx.fs` writes — mounting `ah-fs-local` alongside it would double-register `ctx.fs` and fail the load.
+The patch gates the two shell stacks by platform on its own rows: `bash-sandbox` and `tool-bash` carry `disabled: !!js process.platform === 'win32'`, and their twins `pwsh-sandbox` and `tool-pwsh` mount on win32 only with the inverted expression. The permission surface stays identical to POSIX: the sandbox policy executes the same file-effect policy through the Windows ACL restricted-token runner (`squid-sandbox-local` → `@squidharness/squid-sandbox-windows-acl`), and `fs-sandbox` keeps fencing `ctx.fs` writes — mounting `squid-fs-local` alongside it would double-register `ctx.fs` and fail the load.
 
 ### Source map
 
@@ -147,7 +147,7 @@ These limits tell you when the core needs extra care or where an override must g
 
 - **Overrides replace whole settings blocks** — a patch entry replaces the target's entire configuration, so your override must restate every setting you want to keep; nothing merges automatically.
 - **Per-surface settings belong to the surface's bundle** — a default that differs between the web GUI and headless mode lives in that surface's bundle, not in the shared core.
-- **Windows temp grants are private per-session subdirectories** — `workspace-write` confines writes to the workspace plus the session's own temp subdirectory (`<temp>\ah-<hash>`, TMP/TEMP rewritten for confined children); `read-only` grants nothing. See `@anotherharness/ah-sandbox-windows-acl`.
+- **Windows temp grants are private per-session subdirectories** — `workspace-write` confines writes to the workspace plus the session's own temp subdirectory (`<temp>\squid-<hash>`, TMP/TEMP rewritten for confined children); `read-only` grants nothing. See `@squidharness/squid-sandbox-windows-acl`.
 - **Adding the plain filesystem provider on top of the sandboxed one fails the profile** — the two register the same service, so the profile refuses to load; use one or the other.
 
 <a id="dev-note"></a>

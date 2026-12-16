@@ -4,21 +4,21 @@
  * static namespace, and the resulting module system serves the vendored Loader
  * without ever loading a bundle.
  */
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import * as modulesClient from '@anotherharness/ah-client-modules/client'
-import { parseBootManifest } from '@anotherharness/ah-client-modules/client'
-import type { WebBootGraph } from '@anotherharness/ah-client-modules/client'
-import * as uiRenderer from '@anotherharness/ah-client-ui-renderer/client'
-import * as typertRegistry from '@anotherharness/ah-typert-registry/client'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import * as modulesClient from '@squidharness/squid-client-modules/client'
+import { parseBootManifest } from '@squidharness/squid-client-modules/client'
+import type { WebBootGraph } from '@squidharness/squid-client-modules/client'
+import * as uiRenderer from '@squidharness/squid-client-ui-renderer/client'
+import * as typertRegistry from '@squidharness/squid-typert-registry/client'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { ClientRoster } from '../src/assembly/index.ts'
 import { MODULES_PACKAGE, createInProcessModules, loadPluginModules } from '../src/assembly/modules.ts'
 
-const RENDERER = '@anotherharness/ah-client-ui-renderer'
-const TYPERT = '@anotherharness/ah-typert-registry'
-const BRAND = '@anotherharness/ah-client-ui-brand-official'
-const MISSING = '@anotherharness/ah-client-does-not-exist'
+const RENDERER = '@squidharness/squid-client-ui-renderer'
+const TYPERT = '@squidharness/squid-typert-registry'
+const BRAND = '@squidharness/squid-client-ui-brand-official'
+const MISSING = '@squidharness/squid-client-does-not-exist'
 
 const row = (name: string, immediately = false) => ({ name, inject: [], immediately })
 
@@ -72,7 +72,7 @@ describe('createInProcessModules', () => {
     await expect(system.import(MODULES_PACKAGE, '', {})).resolves.toBe(modulesClient)
     expect(system.loadCache.get(TYPERT)?.exports).toBe(typertRegistry)
     expect(system.loadCache.get(RENDERER)?.exports).toBe(uiRenderer)
-    await expect(system.import('@anotherharness/ah-client-unknown', '', {})).rejects.toThrow('cannot resolve')
+    await expect(system.import('@squidharness/squid-client-unknown', '', {})).rejects.toThrow('cannot resolve')
   })
 
   it('rejects loudly instead of fetching when a graph row has no loaded module', async () => {

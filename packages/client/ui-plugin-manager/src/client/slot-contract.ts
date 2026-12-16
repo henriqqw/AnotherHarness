@@ -16,9 +16,9 @@
  * all. The page draws the title, icon, and crumb itself.
  */
 
-import type {} from '@anotherharness/ah-client-ui-slots'
-import type { BundleInfo } from '@anotherharness/ah-api-remotes/client'
-import type { ConfigForm, ConfigFormSnapshot } from '@anotherharness/ah-client-ui-settings/client'
+import type {} from '@squidharness/squid-client-ui-slots'
+import type { BundleInfo } from '@squidharness/squid-api-remotes/client'
+import type { ConfigForm, ConfigFormSnapshot } from '@squidharness/squid-client-ui-settings/client'
 
 /** The view the page asks a configuration entry for. */
 export interface PluginConfigViewProps {
@@ -83,7 +83,7 @@ export interface PluginAddActionsProps {
   readonly onDismiss: () => void
 }
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface SlotMap {
     /** Additional MenuItemButton rows after installation: 72px high, with a title and a description capped at two lines. */
     'plugins.add.actions': { kind: 'list'; scope: 'root'; owner: PluginAddActionsProps }

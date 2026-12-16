@@ -6,23 +6,23 @@
  */
 
 import { describe, expect, it, vi, onTestFinished } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry, { agentEvents } from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import AttachmentStore from '@anotherharness/ah-attachment'
-import LlmRuntime, { LlmAdapter, ReasoningEffortId } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry, { agentEvents } from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import AttachmentStore from '@squidharness/squid-attachment'
+import LlmRuntime, { LlmAdapter, ReasoningEffortId } from '@squidharness/squid-llm'
 import type {
   GenerateOptions, LlmCallConfig, LlmCallConfigAdapterDefaults, LlmModelInfo,
   LlmModelReasoningInfo, LlmProviderInfo, LlmResolvedModelInfo, StreamChunk,
   UserMessage,
-} from '@anotherharness/ah-llm'
-import SessionStore from '@anotherharness/ah-session'
-import type { SessionId } from '@anotherharness/ah-session'
+} from '@squidharness/squid-llm'
+import SessionStore from '@squidharness/squid-session'
+import type { SessionId } from '@squidharness/squid-session'
 import type { SessionPromptRequest, SessionRequestId } from '../src/types.ts'
 import { ApiSessionAgentController } from '../src/agent.ts'
 import { buildModelCatalog, hasProviderApiKey } from '../src/catalog.ts'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
 import { createSessionTestController, createSessionTestRemote } from './test-remote.ts'
 
 function request<P>(payload: P): P {

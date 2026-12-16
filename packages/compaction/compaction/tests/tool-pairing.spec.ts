@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { createUserMessage, ToolCallId , createMessage, createToolResultMessage } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import { CompactionId, compactCheckpointSource, toolPairingBalancedAfter, toolPairingBalancedBefore } from '@anotherharness/ah-compaction'
-import { Session, SessionId, SessionSeq } from '@anotherharness/ah-session'
-import type { SessionEvent, SessionSeq as SessionSeqType } from '@anotherharness/ah-session'
+import { createUserMessage, ToolCallId , createMessage, createToolResultMessage } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import { CompactionId, compactCheckpointSource, toolPairingBalancedAfter, toolPairingBalancedBefore } from '@squidharness/squid-compaction'
+import { Session, SessionId, SessionSeq } from '@squidharness/squid-session'
+import type { SessionEvent, SessionSeq as SessionSeqType } from '@squidharness/squid-session'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

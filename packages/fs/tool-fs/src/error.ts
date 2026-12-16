@@ -2,10 +2,10 @@
  * Model-facing diagnostics for guarded-mutation failures. Providers and
  * policies retain operation-specific causes, while this package owns the
  * stable message shown to the model.
- * @module @anotherharness/ah-tool-fs/src/error
+ * @module @squidharness/squid-tool-fs/src/error
  */
 
-import { FsError } from '@anotherharness/ah-fs'
+import { FsError } from '@squidharness/squid-fs'
 
 /**
  * Render the stable model-facing diagnostic for a guarded-mutation failure.

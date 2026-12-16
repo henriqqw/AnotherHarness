@@ -10,18 +10,18 @@
  * other route receives a description from the mounted vision bridge, with the
  * stored image offloaded; without a bridge the read refuses before any
  * filesystem or attachment work.
- * @module @anotherharness/ah-tool-fs/src/read-image
+ * @module @squidharness/squid-tool-fs/src/read-image
  */
 
 import { basename, extname } from 'node:path'
-import type { Context } from '@anotherharness/cordis'
-import { AttachmentError, AttachmentId } from '@anotherharness/ah-attachment'
-import type { AttachmentStore, ImageAttachmentRef, ImageMediaType } from '@anotherharness/ah-attachment'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import type { VisionBridge } from '@anotherharness/ah-llm-vision-bridge'
-import { defineTool } from '@anotherharness/ah-tools'
-import type { GenericCallView, ToolExecution } from '@anotherharness/ah-tools'
-import type {} from '@anotherharness/ah-fs'
+import type { Context } from '@squidharness/cordis'
+import { AttachmentError, AttachmentId } from '@squidharness/squid-attachment'
+import type { AttachmentStore, ImageAttachmentRef, ImageMediaType } from '@squidharness/squid-attachment'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import type { VisionBridge } from '@squidharness/squid-llm-vision-bridge'
+import { defineTool } from '@squidharness/squid-tools'
+import type { GenericCallView, ToolExecution } from '@squidharness/squid-tools'
+import type {} from '@squidharness/squid-fs'
 import { resolveRegularReadTarget } from './read-target.ts'
 
 /** Extensions `read_image` accepts; magic-byte validation at the attachment service stays authoritative. */
@@ -140,7 +140,7 @@ export async function resolveImageDelivery(
   if (active.inputModalities?.includes('image') === true) return undefined
   const bridge = ctx.get('visionBridge')
   if (bridge !== undefined) return bridge
-  throw new Error(`cannot read "${requestedPath}" as an image: model "${model}" does not declare image input; switch to an image-capable model, or mount @anotherharness/ah-llm-vision-bridge to read images through descriptions`)
+  throw new Error(`cannot read "${requestedPath}" as an image: model "${model}" does not declare image input; switch to an image-capable model, or mount @squidharness/squid-llm-vision-bridge to read images through descriptions`)
 }
 
 /** Refuse a media type outside the deployment's accepted set, naming the offending path. */

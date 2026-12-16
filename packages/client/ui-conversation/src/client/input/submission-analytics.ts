@@ -1,6 +1,6 @@
 /** Maps ordinary message occurrences to Desktop product events. */
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-client-product-analytics/client'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-client-product-analytics/client'
 import type { MessageSubmission } from '../contract/composer-submission.ts'
 
 /**

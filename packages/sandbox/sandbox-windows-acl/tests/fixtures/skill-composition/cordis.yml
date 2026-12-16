@@ -1,4 +1,4 @@
 - id: sandbox
-  name: '@anotherharness/ah-sandbox-local'
+  name: '@squidharness/squid-sandbox-local'
 - id: skills
-  name: '@anotherharness/ah-skill'
+  name: '@squidharness/squid-skill'

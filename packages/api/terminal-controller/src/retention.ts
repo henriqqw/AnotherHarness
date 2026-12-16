@@ -1,6 +1,6 @@
 /** Window holds and conservative idle reclamation for one terminal owner. */
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import type { SubprocessTerminalActivity } from '@anotherharness/ah-subprocess'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import type { SubprocessTerminalActivity } from '@squidharness/squid-subprocess'
 import type { TerminalRetentionFrame } from './types.ts'
 
 /** Validated Host timing policy for unattended terminal cleanup. */

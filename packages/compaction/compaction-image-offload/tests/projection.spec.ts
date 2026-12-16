@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { createAssistantMessage, createToolResultMessage, createUserMessage, ToolCallId } from '@anotherharness/ah-llm'
-import type { ContentBlock, ImageBlock } from '@anotherharness/ah-llm'
-import { deriveEventMessage, foldSurface, Session, SessionId, SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
-import type { SessionEvent, SessionEventMap } from '@anotherharness/ah-session'
+import { createAssistantMessage, createToolResultMessage, createUserMessage, ToolCallId } from '@squidharness/squid-llm'
+import type { ContentBlock, ImageBlock } from '@squidharness/squid-llm'
+import { deriveEventMessage, foldSurface, Session, SessionId, SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
+import type { SessionEvent, SessionEventMap } from '@squidharness/squid-session'
 import { imageOffloadProjection } from '../src/projection.ts'
 
 function createSession(...args: Parameters<typeof Session.create>): Session {

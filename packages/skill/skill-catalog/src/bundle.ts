@@ -5,7 +5,7 @@
 import { createHash } from 'node:crypto'
 import { lstat, readdir, readFile } from 'node:fs/promises'
 import { extname, join } from 'node:path'
-import { parseSkillMarkdown, type ParsedSkillMarkdown } from '@anotherharness/ah-skill'
+import { parseSkillMarkdown, type ParsedSkillMarkdown } from '@squidharness/squid-skill'
 import { isBundlePath } from './source.ts'
 import type { SkillBundleReason } from './types.ts'
 

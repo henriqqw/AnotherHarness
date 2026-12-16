@@ -2,7 +2,7 @@
 # script comes from the scenario's committed session JSONL.
 
 - id: llm-deepseek
-  name: '@anotherharness/ah-llm-deepseek-api-key'
+  name: '@squidharness/squid-llm-deepseek-api-key'
   disabled: true
 
 - id: plugin-package-inventory-deepseek
@@ -12,13 +12,13 @@
   disabled: true
 
 - id: session-persistence-jsonl
-  name: '@anotherharness/ah-session-persistence-jsonl'
+  name: '@squidharness/squid-session-persistence-jsonl'
   config:
-    root: !!js ahHomePath('sessions')
+    root: !!js squidHomePath('sessions')
     compression: none
 
 - id: sandbox
-  name: '@anotherharness/ah-sandbox-local'
+  name: '@squidharness/squid-sandbox-local'
   config:
     runnerCommand:
       - bash
@@ -30,7 +30,7 @@
 
 - insert:
     - id: llm-replay
-      name: '@anotherharness/ah-llm-replay'
+      name: '@squidharness/squid-llm-replay'
       config:
         providers:
           - id: deepseek-official
@@ -40,14 +40,14 @@
               - id: deepseek-v4-pro
 
 - id: spill-local
-  name: '@anotherharness/ah-spill-local'
+  name: '@squidharness/squid-spill-local'
   config:
-    root: !!js process.env.AH_SNAPSHOT_SPILL_ROOT ?? './.spill'
+    root: !!js process.env.SQUID_SNAPSHOT_SPILL_ROOT ?? './.spill'
     cleanupPeriodDays: 0
 
 - insert:
     - id: session-reference
-      name: '@anotherharness/ah-session-reference'
+      name: '@squidharness/squid-session-reference'
       config:
         maxReferenceBytes: 360
     - id: reference-source-fixture
@@ -57,5 +57,5 @@
     - id: snapshot-spill-locators
       name: ../../../scripts/snapshot-spill-locators.ts
       config:
-        root: !!js process.env.AH_SNAPSHOT_SPILL_ROOT
-        locatorRoot: !!js process.env.AH_SNAPSHOT_SPILL_LOCATOR_ROOT
+        root: !!js process.env.SQUID_SNAPSHOT_SPILL_ROOT
+        locatorRoot: !!js process.env.SQUID_SNAPSHOT_SPILL_LOCATOR_ROOT

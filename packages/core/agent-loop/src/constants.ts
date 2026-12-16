@@ -1,5 +1,5 @@
 /** Shared agent-loop scheduler defaults.
- * @module ah-agent-loop/constants
+ * @module squid-agent-loop/constants
  */
 
 /** Default maximum in-flight parallel-safe calls per agent step. */

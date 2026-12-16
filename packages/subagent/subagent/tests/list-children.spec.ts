@@ -3,19 +3,19 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import type { Agent } from '@anotherharness/ah-agent'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import SessionStore, { SESSION_FORMAT_VERSION, SessionId } from '@anotherharness/ah-session'
-import type { Session } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
+import { Context } from '@squidharness/cordis'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import type { Agent } from '@squidharness/squid-agent'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import SessionStore, { SESSION_FORMAT_VERSION, SessionId } from '@squidharness/squid-session'
+import type { Session } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
 import { generationLogPath } from '../../../session/session-persistence-jsonl/src/format.ts'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SubagentRuntime from '@anotherharness/ah-subagent'
-import type { SubagentCatalogEntry } from '@anotherharness/ah-subagent'
-import * as SubagentSpawn from '@anotherharness/ah-subagent-spawn-in-process'
-import * as SubagentFork from '@anotherharness/ah-subagent-fork-in-process'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SubagentRuntime from '@squidharness/squid-subagent'
+import type { SubagentCatalogEntry } from '@squidharness/squid-subagent'
+import * as SubagentSpawn from '@squidharness/squid-subagent-spawn-in-process'
+import * as SubagentFork from '@squidharness/squid-subagent-fork-in-process'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import { startTestActivation } from './local-activation.ts'
 import { seedStoredSession } from './persistence-helpers.ts'
@@ -39,7 +39,7 @@ async function setup(
 ) {
   const ctx = new Context()
   await mountAgentLoopTestDependencies(ctx)
-  const root = mkdtempSync(join(tmpdir(), 'ah-subagent-list-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid-subagent-list-'))
   roots.push(root)
   const persistence = await ctx.plugin(JsonlSessionPersistence, {
     root,

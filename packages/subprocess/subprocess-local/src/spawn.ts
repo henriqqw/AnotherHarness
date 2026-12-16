@@ -5,25 +5,25 @@
  * POSIX owners stage TERM before KILL; Windows owners terminate immediately.
  * This layer reacts to an abort signal; callers own deadlines, teardown
  * ladders, and cause classification.
- * @module ah-subprocess-local/spawn
+ * @module squid-subprocess-local/spawn
  */
 
 import { type ChildProcess, type SpawnOptions, spawn, spawnSync } from 'node:child_process'
 import type { Readable } from 'node:stream'
 import { setTimeout as sleepMs } from 'node:timers/promises'
-import { scrubbedParentEnv } from '@anotherharness/ah-subprocess'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
+import { scrubbedParentEnv } from '@squidharness/squid-subprocess'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
 import type {
   SubprocessCollect,
   SubprocessHandle,
   SubprocessOutcome,
   SubprocessOutputMode,
   SubprocessSpawnSpec,
-} from '@anotherharness/ah-subprocess'
+} from '@squidharness/squid-subprocess'
 import type { BoundProcessOwner, ManagedProcessLaunch } from './managed-owner.ts'
 import { waitWithAbort } from './managed-owner.ts'
 import { controlEnvironment, controlPipe } from './control-spawn.ts'
-import { SUBPROCESS_CONTROL_FD } from '@anotherharness/ah-subprocess/control'
+import { SUBPROCESS_CONTROL_FD } from '@squidharness/squid-subprocess/control'
 import { linuxProcessGroupHasLiveMembers } from './process-inspector.ts'
 import { OutputCollector, prepareManagedProcessBinding, type SpillFailureReporter } from './output.ts'
 

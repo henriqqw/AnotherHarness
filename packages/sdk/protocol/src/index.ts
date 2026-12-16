@@ -1,11 +1,11 @@
 /**
- * Shared wire protocol for the AnotherHarness SDK runtime: the
+ * Shared wire protocol for the SQUID SDK runtime: the
  * newline-delimited JSON-RPC stdio transport plus the named request, result,
  * and notification types both wire ends speak. The runtime server plugin
- * (`@anotherharness/ah-sdk-jsonrpc-server`) serves this protocol; SDK clients
- * (`@anotherharness/ah-sdk-client`, the Python SDK) drive it.
+ * (`@squidharness/squid-sdk-jsonrpc-server`) serves this protocol; SDK clients
+ * (`@squidharness/squid-sdk-client`, the Python SDK) drive it.
  *
- * @module @anotherharness/ah-sdk-protocol
+ * @module @squidharness/squid-sdk-protocol
  */
 
 export { JsonRpcLineTransport, JsonRpcResponseError } from './transport.ts'

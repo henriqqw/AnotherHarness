@@ -1,15 +1,15 @@
 ---
-description: "Offer the powered-by-AH badge as a discoverable skill."
+description: "Offer the powered-by-SQUID badge as a discoverable skill."
 kind: "package-bundle"
 ---
 
-# @anotherharness/ah-experimental-badge-skill-bundle
+# @squidharness/squid-experimental-badge-skill-bundle
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-Offer the experimental AH badge skill to Agents whose presets load skills. The shared provider adds no model tool. It ships switched off in Web and Desktop. Select it in Plugins to enable it.
+Offer the experimental SQUID badge skill to Agents whose presets load skills. The shared provider adds no model tool. It ships switched off in Web and Desktop. Select it in Plugins to enable it.
 
 ## Table of Contents
 
@@ -25,7 +25,7 @@ Offer the experimental AH badge skill to Agents whose presets load skills. The s
 <a id="use-this-package"></a>
 ## Use this package
 
-In Web or Desktop, open Plugins and enable **AH badge skill** in Official. Switch it off to remove its profile layer.
+In Web or Desktop, open Plugins and enable **SQUID badge skill** in Official. Switch it off to remove its profile layer.
 
 The switch adds or removes a Host-wide skill provider for existing and new Agents. Presets that expose skill loading can use the badge; minimal keeps its tool catalog unchanged.
 

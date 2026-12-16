@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-skill-office",
+  "name": "@squidharness/squid-skill-office",
   "description": "Bundled Word, PowerPoint, and Excel workflows and structural checks",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -27,18 +27,18 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-skill": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-skill": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-skill": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/cordis-plugin-include": "workspace:~"
+    "@squidharness/squid-skill": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/cordis-plugin-include": "workspace:~"
   },
   "dependencies": {
     "@deepseek-ai/libreoffice-kit": "^0.1.5",
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/schemastery": "workspace:~",
     "yaml": "^2.4.2"
   }
 }

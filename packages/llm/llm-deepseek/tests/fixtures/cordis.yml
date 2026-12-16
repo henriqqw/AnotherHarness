@@ -1,17 +1,17 @@
-- name: '@anotherharness/ah-llm'
-- name: '@anotherharness/ah-session'
-- name: '@anotherharness/ah-session-projection'
-- name: '@anotherharness/ah-system-prompt'
-- name: '@anotherharness/ah-tools'
-- name: '@anotherharness/ah-agent'
-- name: '@anotherharness/ah-agent-loop'
+- name: '@squidharness/squid-llm'
+- name: '@squidharness/squid-session'
+- name: '@squidharness/squid-session-projection'
+- name: '@squidharness/squid-system-prompt'
+- name: '@squidharness/squid-tools'
+- name: '@squidharness/squid-agent'
+- name: '@squidharness/squid-agent-loop'
   config:
     agents: []
-- name: '@anotherharness/ah-credentials-local'
+- name: '@squidharness/squid-credentials-local'
   config:
     path: {{credentials}}
     watch: false
-- name: '@anotherharness/ah-llm-deepseek-api-key'
+- name: '@squidharness/squid-llm-deepseek-api-key'
   config:
     apiKeyEnv: DEEPSEEK_API_KEY
     baseURL: {{endpoint}}
@@ -19,6 +19,6 @@
     reasoningEffort: high
     maxTokens: 256000
     streamIdleTimeoutMs: 300000
-- name: '@anotherharness/ah-llm-deepseek-account'
+- name: '@squidharness/squid-llm-deepseek-account'
   config:
     baseURL: {{endpoint}}

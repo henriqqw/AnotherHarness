@@ -2,8 +2,8 @@
 
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, fireEvent, render } from '@testing-library/react'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { en as commonEn } from '@anotherharness/ah-client-locale/src/locales/en.ts'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { en as commonEn } from '@squidharness/squid-client-locale/src/locales/en.ts'
 import { TurnUsagePanel } from '../src/client/chat/TurnUsagePanel.tsx'
 import type { TurnTokenUsage } from '../src/client/contract/chat-nodes.ts'
 import { en } from '../src/client/locale.ts'

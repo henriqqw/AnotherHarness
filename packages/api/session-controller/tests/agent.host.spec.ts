@@ -1,15 +1,15 @@
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import { agentPresetProjectionDefinition } from '@anotherharness/ah-agent-preset-registry'
-import SessionStore, { SESSION_FORMAT_VERSION, SessionLogOffset, SessionId } from '@anotherharness/ah-session'
-import type { SessionEvent, SessionHeader } from '@anotherharness/ah-session'
-import { SessionAlreadyOwnedError } from '@anotherharness/ah-session-persistence'
-import type { SessionObservation } from '@anotherharness/ah-session-query'
-import TypertRegistry from '@anotherharness/ah-typert-registry'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import { agentPresetProjectionDefinition } from '@squidharness/squid-agent-preset-registry'
+import SessionStore, { SESSION_FORMAT_VERSION, SessionLogOffset, SessionId } from '@squidharness/squid-session'
+import type { SessionEvent, SessionHeader } from '@squidharness/squid-session'
+import { SessionAlreadyOwnedError } from '@squidharness/squid-session-persistence'
+import type { SessionObservation } from '@squidharness/squid-session-query'
+import TypertRegistry from '@squidharness/squid-typert-registry'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   ApiSessionAgentController,
@@ -332,7 +332,7 @@ describe('ApiSession model selection', () => {
 describe('ApiSession create or adoption', () => {
   it('shares one in-flight creation between concurrent callers', async () => {
     const { ctx, agents } = await harness()
-    const cwd = mkdtempSync(join(tmpdir(), 'ah-session-controller-concurrent-'))
+    const cwd = mkdtempSync(join(tmpdir(), 'squid-session-controller-concurrent-'))
     tempDirs.push(cwd)
     const meta = header('concurrent-create', cwd)
     const created = unpublishedAgent(ctx, meta)
@@ -353,7 +353,7 @@ describe('ApiSession create or adoption', () => {
 
   it('accepts a raced ordinary creation and rejects a raced attached child', async () => {
     const ordinary = await harness()
-    const cwd = mkdtempSync(join(tmpdir(), 'ah-session-controller-create-'))
+    const cwd = mkdtempSync(join(tmpdir(), 'squid-session-controller-create-'))
     tempDirs.push(cwd)
     const ordinaryMeta = header('create-race', cwd)
     const winner = agent(ordinary.ctx, ordinaryMeta)
@@ -365,7 +365,7 @@ describe('ApiSession create or adoption', () => {
       .resolves.toBe(winner)
 
     const child = await harness()
-    const childCwd = mkdtempSync(join(tmpdir(), 'ah-session-controller-child-'))
+    const childCwd = mkdtempSync(join(tmpdir(), 'squid-session-controller-child-'))
     tempDirs.push(childCwd)
     const childId = SessionId('create-child-race')
     vi.spyOn(child.ctx.agents, 'create').mockImplementation(async () => {
@@ -380,7 +380,7 @@ describe('ApiSession create or adoption', () => {
 
   it('validates ownership and cwd on the Agent returned by creation', async () => {
     const child = await harness()
-    const childCwd = mkdtempSync(join(tmpdir(), 'ah-session-controller-returned-child-'))
+    const childCwd = mkdtempSync(join(tmpdir(), 'squid-session-controller-returned-child-'))
     tempDirs.push(childCwd)
     const childMeta = {
       ...header('returned-child', childCwd),
@@ -396,7 +396,7 @@ describe('ApiSession create or adoption', () => {
       .rejects.toBeInstanceOf(ApiSessionSubagentOwnership)
 
     const wrong = await harness()
-    const requestedCwd = mkdtempSync(join(tmpdir(), 'ah-session-controller-wrong-cwd-'))
+    const requestedCwd = mkdtempSync(join(tmpdir(), 'squid-session-controller-wrong-cwd-'))
     tempDirs.push(requestedCwd)
     const wrongAgent = unpublishedAgent(wrong.ctx, header('wrong-returned-cwd', '/other'))
     vi.spyOn(wrong.ctx.agents, 'create').mockResolvedValue({
@@ -477,7 +477,7 @@ describe('ApiSession create or adoption', () => {
 
   it('surfaces directory creation failure', async () => {
     const { agents } = await harness()
-    const parent = mkdtempSync(join(tmpdir(), 'ah-session-controller-file-'))
+    const parent = mkdtempSync(join(tmpdir(), 'squid-session-controller-file-'))
     tempDirs.push(parent)
     const file = join(parent, 'file')
     writeFileSync(file, 'not a directory')

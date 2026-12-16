@@ -1,7 +1,7 @@
 /** Typed Agent Teams failures. */
 
 import { inspect } from 'node:util'
-import { HarnessError } from '@anotherharness/ah-llm'
+import { HarnessError } from '@squidharness/squid-llm'
 
 /** Stable failure raised by the Team domain. */
 export class TeamError extends HarnessError {

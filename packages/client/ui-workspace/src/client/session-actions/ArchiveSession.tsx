@@ -7,15 +7,15 @@
  * live in the injected callbacks, not here.
  */
 import { useState } from 'react'
-import type { SessionActivity } from '@anotherharness/ah-api-workspace-controller/client'
+import type { SessionActivity } from '@squidharness/squid-api-workspace-controller/client'
 // Type-only: the family keys each provider merges; a key this program did not compile takes the generic line.
-import type {} from '@anotherharness/ah-agent/types'
-import type {} from '@anotherharness/ah-jobs/view'
-import type {} from '@anotherharness/ah-schedule/client'
-import type {} from '@anotherharness/ah-subagent/client'
+import type {} from '@squidharness/squid-agent/types'
+import type {} from '@squidharness/squid-jobs/view'
+import type {} from '@squidharness/squid-schedule/client'
+import type {} from '@squidharness/squid-subagent/client'
 import {
   Button, IconArchiveOutlineRegular, IconUnarchiveOutlineRegular, MenuItemButton, Modal, Tooltip,
-} from '@anotherharness/ah-client-ui-primitives'
+} from '@squidharness/squid-client-ui-primitives'
 import type {
   ArchiveSessionInjected, SessionArchiveConfirmInjected, SessionArchiveConfirmProps, SessionArchiveConfirmRequest,
   SessionMenuItemProps, SessionRowActionProps,

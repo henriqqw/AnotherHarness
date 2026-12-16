@@ -3,20 +3,20 @@ import { mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import { unsupportedInbox } from '@anotherharness/ah-agent-loop-testkit'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import SandboxProvider from '@anotherharness/ah-sandbox'
-import type { ConfinedArgv, SandboxMode, SandboxPolicy } from '@anotherharness/ah-sandbox'
-import SandboxPolicyService from '@anotherharness/ah-sandbox-policy'
-import LocalSandbox from '@anotherharness/ah-sandbox-local'
-import { Session, SessionId, SESSION_FORMAT_VERSION } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import WorkingDirectoryService from '@anotherharness/ah-working-directory'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import { unsupportedInbox } from '@squidharness/squid-agent-loop-testkit'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import SandboxProvider from '@squidharness/squid-sandbox'
+import type { ConfinedArgv, SandboxMode, SandboxPolicy } from '@squidharness/squid-sandbox'
+import SandboxPolicyService from '@squidharness/squid-sandbox-policy'
+import LocalSandbox from '@squidharness/squid-sandbox-local'
+import { Session, SessionId, SESSION_FORMAT_VERSION } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import WorkingDirectoryService from '@squidharness/squid-working-directory'
 import WorktreeService from '../src/index.ts'
 import type { Config } from '../src/index.ts'
 
@@ -51,7 +51,7 @@ export function testAgent(ctx: Context, cwd: string, name = 'worktree-test'): Ag
 }
 
 export async function repository(parent = tmpdir()): Promise<string> {
-  const path = await realpath(await mkdtemp(join(parent, 'ah-worktree-')))
+  const path = await realpath(await mkdtemp(join(parent, 'squid-worktree-')))
   try {
     await git(path, 'init', '-b', 'main')
     await git(path, 'config', 'core.autocrlf', 'false')

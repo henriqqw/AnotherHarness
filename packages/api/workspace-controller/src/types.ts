@@ -5,19 +5,19 @@
  * restated: a browser consumer reads the very declaration the backend answers.
  */
 
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { SessionActivity, WorkspaceId } from '@anotherharness/ah-workspace/types'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { SessionActivity, WorkspaceId } from '@squidharness/squid-workspace/types'
 
-export type { WorkspaceId } from '@anotherharness/ah-workspace/types'
+export type { WorkspaceId } from '@squidharness/squid-workspace/types'
 export type {
   SessionActivity, SessionActivityItem, SessionActivityKind, SessionActivityKindMap,
-} from '@anotherharness/ah-workspace/types'
-import type { DirectoryUnreachableReason } from '@anotherharness/ah-host-directory-picker/types'
+} from '@squidharness/squid-workspace/types'
+import type { DirectoryUnreachableReason } from '@squidharness/squid-host-directory-picker/types'
 
 export type {
   DirectoryEntry, DirectoryHostKind, DirectoryListing, DirectoryPlace, DirectoryPlaceKind, DirectoryPlaces,
   DirectoryPlaceStatus, DirectoryUnreachableReason,
-} from '@anotherharness/ah-host-directory-picker/types'
+} from '@squidharness/squid-host-directory-picker/types'
 
 /** One durable Workspace projected for browser consumers. */
 export interface WorkspaceView {
@@ -34,7 +34,7 @@ export interface WorkspaceView {
   readonly updatedAt: string
 }
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** The requested directory cannot back a Workspace. */
     'workspace/invalid-path': { readonly path: string }

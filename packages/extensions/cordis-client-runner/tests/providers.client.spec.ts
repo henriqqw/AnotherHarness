@@ -1,7 +1,7 @@
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it } from 'vitest'
-import type { JsonValue } from '@anotherharness/ah-util-values'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
+import type { JsonValue } from '@squidharness/squid-util-values'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
 import { clientInspectProviders } from '../src/client/providers.ts'
 
 const Component = () => null

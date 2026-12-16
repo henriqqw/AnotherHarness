@@ -1,5 +1,5 @@
 /**
- * @anotherharness/ah-host-webserver — node:http route registration — node:https
+ * @squidharness/squid-host-webserver — node:http route registration — node:https
  * when `tls` names a certificate and key — with optional gzip, index injection,
  * and one fallback seat. It knows no harness concepts and serves no files; the
  * composing application owns dist serving. Electron uses file:// plus IPC
@@ -14,8 +14,8 @@ import { createServer as createSecureServer } from 'node:https'
 import { isIP, type AddressInfo } from 'node:net'
 import { resolve } from 'node:path'
 import type { Duplex } from 'node:stream'
-import { Context, Service } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
+import { Context, Service } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
 import compressionMiddleware from 'compression'
 import ipaddr from 'ipaddr.js'
 import Negotiator from 'negotiator'
@@ -24,7 +24,7 @@ import { renderIndexInjections, type IndexInjection } from './injections.ts'
 export { renderIndexInjections } from './injections.ts'
 export type { IndexInjection, IndexInjectionPlacement } from './injections.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     webServer: WebServer
   }

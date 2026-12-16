@@ -1,12 +1,12 @@
 /** Fold of `ask_user_question` tool events into the answerable question set, and its Session projection. */
 import { z } from 'zod'
-import { SessionLogOffset, TOOL_OUTCOME_UNKNOWN } from '@anotherharness/ah-session'
-import type { SessionEvent, SessionLogOffset as SessionLogOffsetType } from '@anotherharness/ah-session'
-import type { ProjectionDefinition } from '@anotherharness/ah-session-projection'
-import type {} from '@anotherharness/ah-agent/types'
-import type {} from '@anotherharness/ah-tools/types'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import type { ContentBlock, ToolSchema } from '@anotherharness/ah-llm'
+import { SessionLogOffset, TOOL_OUTCOME_UNKNOWN } from '@squidharness/squid-session'
+import type { SessionEvent, SessionLogOffset as SessionLogOffsetType } from '@squidharness/squid-session'
+import type { ProjectionDefinition } from '@squidharness/squid-session-projection'
+import type {} from '@squidharness/squid-agent/types'
+import type {} from '@squidharness/squid-tools/types'
+import { ToolCallId } from '@squidharness/squid-llm'
+import type { ContentBlock, ToolSchema } from '@squidharness/squid-llm'
 import type { AskUserQuestionAnswerItem, AskUserQuestionItem, AskUserQuestionOption, PendingUserQuestion, SettledUserQuestion, UserQuestionProjectionView } from './types.ts'
 
 /**
@@ -330,7 +330,7 @@ export const userQuestionProjectionDefinition = {
   stateVersion: 2,
 } satisfies ProjectionDefinition<'userQuestions', UserQuestionProjectionState>
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     userQuestions: UserQuestionProjectionState
   }

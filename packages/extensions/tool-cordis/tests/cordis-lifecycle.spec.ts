@@ -1,4 +1,4 @@
-import { Context, CordisError, FiberState, type Fiber } from '@anotherharness/cordis'
+import { Context, CordisError, FiberState, type Fiber } from '@squidharness/cordis'
 import { describe, expect, it } from 'vitest'
 
 /**

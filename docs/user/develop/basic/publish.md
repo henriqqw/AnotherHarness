@@ -2,18 +2,18 @@
 
 English | [中文](publish.zh.md)
 
-The previous tutorials loaded a local plugin through a `--patch` overlay. This tutorial packages it as an installable **bundle**, installs it into a **profile** with `ah plugin add`, and explains the layer order that determines the composed configuration. It assumes the `ah` CLI is installed. Complete [plugin configuration](./config.md) first.
+The previous tutorials loaded a local plugin through a `--patch` overlay. This tutorial packages it as an installable **bundle**, installs it into a **profile** with `squid plugin add`, and explains the layer order that determines the composed configuration. It assumes the `squid` CLI is installed. Complete [plugin configuration](./config.md) first.
 
-To use a fresh source checkout instead, complete the [run-from-source section](../../../../README.md#run-from-source), keep this tutorial's `hello-plugin` directory at the repository root, and run the remaining `ah ...` commands from there as `pnpm ah ...`. See [source execution](../../../../apps/cli/reference/README.md#source-execution) for build and launcher behavior.
+To use a fresh source checkout instead, complete the [run-from-source section](../../../../README.md#run-from-source), keep this tutorial's `hello-plugin` directory at the repository root, and run the remaining `squid ...` commands from there as `pnpm squid ...`. See [source execution](../../../../apps/cli/reference/README.md#source-execution) for build and launcher behavior.
 
 ## Two concepts, two manifests
 
-Installation is built on two concepts. Both are described by a `package.json`, but they carry different kinds of manifest under the `ah` key, and they answer different questions:
+Installation is built on two concepts. Both are described by a `package.json`, but they carry different kinds of manifest under the `squid` key, and they answer different questions:
 
-- A **bundle** is an npm package that ships a configuration layer. Its manifest declares `ah.bundle`, answering "what does this package contribute?": a patch file that inserts or overrides plugin rows.
-- A **profile** is a directory under `$AH_HOME/profiles/<name>` describing one runnable composition. Its manifest declares `ah.profile`, answering "which bundles compose this setup, in what order?".
+- A **bundle** is an npm package that ships a configuration layer. Its manifest declares `squid.bundle`, answering "what does this package contribute?": a patch file that inserts or overrides plugin rows.
+- A **profile** is a directory under `$SQUID_HOME/profiles/<name>` describing one runnable composition. Its manifest declares `squid.profile`, answering "which bundles compose this setup, in what order?".
 
-A bundle is what you author and distribute; a profile is what a user boots with `ah --profile <name>`. Nothing is both.
+A bundle is what you author and distribute; a profile is what a user boots with `squid --profile <name>`. Nothing is both.
 
 ### The bundle manifest
 
@@ -25,7 +25,7 @@ mkdir -p hello-plugin
 
 ```
 hello-plugin/
-├── package.json       # declares ah.bundle
+├── package.json       # declares squid.bundle
 ├── cordis.patch.yml   # the layer applied when a profile lists this bundle
 └── index.js           # plugin modules the patch rows reference
 ```
@@ -34,12 +34,12 @@ Create `hello-plugin/package.json`:
 
 ```json
 {
-  "name": "ah-hello-plugin",
+  "name": "squid-hello-plugin",
   "version": "0.1.0",
   "type": "module",
   "main": "index.js",
   "files": ["index.js", "cordis.patch.yml"],
-  "ah": { "bundle": { "patch": "./cordis.patch.yml" } }
+  "squid": { "bundle": { "patch": "./cordis.patch.yml" } }
 }
 ```
 
@@ -58,49 +58,49 @@ Create `hello-plugin/cordis.patch.yml`. The patch is a YAML array like the `--pa
 ```yaml
 - insert:
     - id: hello
-      name: ah-hello-plugin
+      name: squid-hello-plugin
 ```
 
-`patch` also accepts an ordered list of files, for example `["./base.patch.yml", "./web.patch.yml"]`; the launcher applies them in that order as one layer, and each file's relative plugin paths resolve beside that file. A package without the `ah.bundle` declaration still installs, but only as a plain dependency: `ah plugin` prints a warning and activates no layer. Use that package format for a library that plugin packages import rather than a plugin users enable.
+`patch` also accepts an ordered list of files, for example `["./base.patch.yml", "./web.patch.yml"]`; the launcher applies them in that order as one layer, and each file's relative plugin paths resolve beside that file. A package without the `squid.bundle` declaration still installs, but only as a plain dependency: `squid plugin` prints a warning and activates no layer. Use that package format for a library that plugin packages import rather than a plugin users enable.
 
 ### The profile manifest
 
 A profile directory holds two files:
 
-- `package.json` — the profile's out-of-tree plugin dependencies (managed by pnpm) plus the `ah.profile` manifest with its ordered `bundles` list.
+- `package.json` — the profile's out-of-tree plugin dependencies (managed by pnpm) plus the `squid.profile` manifest with its ordered `bundles` list.
 - `cordis.patch.yml` — the user's own patch layer, applied after every bundle layer.
 
-You never write a profile manifest by hand: `ah --profile <name> --from-default-profile <template>` can create one from a shipped application template, while `ah plugin` creates a base-backed profile and maintains its installed bundle list. The [CLI behavior reference](../../../../apps/cli/reference/README.md#profile-boot) owns the creation rules; the next section shows the plugin path.
+You never write a profile manifest by hand: `squid --profile <name> --from-default-profile <template>` can create one from a shipped application template, while `squid plugin` creates a base-backed profile and maintains its installed bundle list. The [CLI behavior reference](../../../../apps/cli/reference/README.md#profile-boot) owns the creation rules; the next section shows the plugin path.
 
 ## Install into a profile
 
-`ah plugin --profile <name> <args...>` forwards to pnpm in the profile directory, so every pnpm verb works. From the directory that contains `hello-plugin`, install the package checkout:
+`squid plugin --profile <name> <args...>` forwards to pnpm in the profile directory, so every pnpm verb works. From the directory that contains `hello-plugin`, install the package checkout:
 
 ```sh
-ah plugin --profile demo add ./hello-plugin
+squid plugin --profile demo add ./hello-plugin
 ```
 
-The first use initializes the profile (with `@anotherharness/ah-base` as its first bundle), pnpm links the checkout, and `ah` appends the bundle to `ah.profile.bundles` because the package declares `ah.bundle`:
+The first use initializes the profile (with `@squidharness/squid-base` as its first bundle), pnpm links the checkout, and `squid` appends the bundle to `squid.profile.bundles` because the package declares `squid.bundle`:
 
 ```json
 {
-  "name": "ah-profile-demo",
+  "name": "squid-profile-demo",
   "private": true,
   "dependencies": {
-    "ah-hello-plugin": "link:/path/to/hello-plugin"
+    "squid-hello-plugin": "link:/path/to/hello-plugin"
   },
-  "ah": {
+  "squid": {
     "profile": {
       "bundles": [
-        "@anotherharness/ah-base",
-        "ah-hello-plugin"
+        "@squidharness/squid-base",
+        "squid-hello-plugin"
       ]
     }
   }
 }
 ```
 
-A linked checkout keeps its own `node_modules`. Declare ah packages whose instances the plugin must share with the host under both `peerDependencies` and `devDependencies`, as the harness packages do. At that manifest's lookup position, peers present in the running ah's runtime resolution use the installation's copy; the devDependency copy serves your type checker and standalone tests. Keep independently versioned third-party dependencies and stateless ah utilities under `dependencies`.
+A linked checkout keeps its own `node_modules`. Declare squid packages whose instances the plugin must share with the host under both `peerDependencies` and `devDependencies`, as the harness packages do. At that manifest's lookup position, peers present in the running squid's runtime resolution use the installation's copy; the devDependency copy serves your type checker and standalone tests. Keep independently versioned third-party dependencies and stateless squid utilities under `dependencies`.
 
 Ordinary linked imports follow Node's ancestor order and check each directory's current peer declarations. A nearer physical package wins before a higher peer declaration. A link target can lack `package.json`; ancestor peers still apply, even without a physical `node_modules` beside that manifest. Explicit `require.resolve(..., { paths })` is always native, including paths inside a profile. These rules are shared by npm, Desktop, and source launches; they do not invalidate loaded modules or validate peer version ranges. See the [resolution rules](../../../../.agents/notes/implemented/architecture/2026-09-19-profile-resolution-lookup-order.md) for scope and file-query behavior.
 
@@ -109,29 +109,29 @@ Linking a broad checkout does not apply peer interception to the running install
 Verify the layer without booting, then boot:
 
 ```sh
-ah --profile demo --dump-config   # shows a "# == ah-hello-plugin" layer
-ah --profile demo
+squid --profile demo --dump-config   # shows a "# == squid-hello-plugin" layer
+squid --profile demo
 ```
 
-`ah plugin --profile demo remove ah-hello-plugin` removes both the dependency and the layer.
+`squid plugin --profile demo remove squid-hello-plugin` removes both the dependency and the layer.
 
 ## The loading order
 
 The effective configuration composes over an empty root by applying, in order:
 
-1. Each bundle patch named in the profile's `ah.profile.bundles` list, in list order — `@anotherharness/ah-base` first, then each installed bundle in the order it was added.
+1. Each bundle patch named in the profile's `squid.profile.bundles` list, in list order — `@squidharness/squid-base` first, then each installed bundle in the order it was added.
 2. The profile's own `cordis.patch.yml`.
-3. The home-level `$AH_HOME/cordis.patch.yml` — machine-local preferences shared by every profile.
+3. The home-level `$SQUID_HOME/cordis.patch.yml` — machine-local preferences shared by every profile.
 4. Each `--patch <path>` overlay, in argv order.
 
 App arguments are not another patch layer. A surface bundle can resolve them through an ordinary app-owned service, described below.
 
 Later layers win per row, and a patch replaces a row's entire `config` value rather than deep-merging keys. Two consequences for bundle authors:
 
-- Your patch can override rows from earlier layers by `id` — the same way [the `ah-web-app` bundle](../../../../packages/bundle/web-app/cordis.patch.yml) overrides `ah-base` rows — but must restate every key the row needs, not just the changed one.
+- Your patch can override rows from earlier layers by `id` — the same way [the `squid-web-app` bundle](../../../../packages/bundle/web-app/cordis.patch.yml) overrides `squid-base` rows — but must restate every key the row needs, not just the changed one.
 - Users can override your rows in their profile's `cordis.patch.yml` without touching your package, so prefer configuration defaults users are likely to keep and let the schema carry the rest.
 
-In-box bundle names always resolve from the ah installation itself; pnpm manages only out-of-tree packages, so your bundle can rely on `@anotherharness/ah-base` being present and current.
+In-box bundle names always resolve from the squid installation itself; pnpm manages only out-of-tree packages, so your bundle can rely on `@squidharness/squid-base` being present and current.
 
 ## Give a surface bundle its own command line
 
@@ -139,10 +139,10 @@ A bundle that defines a runnable app mounts an ordinary provider plugin:
 
 ```yaml
 - id: hello-startup
-  name: 'ah-hello-plugin/startup'
+  name: 'squid-hello-plugin/startup'
 ```
 
-The plugin exports `inject = ['cmdlineArgs']`, calls `parseCmdline` from [`@anotherharness/ah-cmdline`](../../../../packages/boot/cmdline/README.md) with its own commander program, and provides its app-owned service from the program's action. The launcher hands every plugin the same immutable arguments after launcher flags, so app-specific flags need no launcher change and multiple plugins may parse the snapshot. The Loader row needs no launcher marker or special kind.
+The plugin exports `inject = ['cmdlineArgs']`, calls `parseCmdline` from [`@squidharness/squid-cmdline`](../../../../packages/boot/cmdline/README.md) with its own commander program, and provides its app-owned service from the program's action. The launcher hands every plugin the same immutable arguments after launcher flags, so app-specific flags need no launcher change and multiple plugins may parse the snapshot. The Loader row needs no launcher marker or special kind.
 
 Rows configured by those arguments inject the provider's service and read it from their own `!!js` options, with the deployment value beside it as the fallback:
 
@@ -161,17 +161,17 @@ On `--help`, the provider publishes no service, so those rows never activate. Lo
 Publishing to a registry is not required — users can install straight from a git host:
 
 ```sh
-ah plugin --profile demo add github:you/hello-plugin
+squid plugin --profile demo add github:you/hello-plugin
 ```
 
 But a git install fetches **sources, not built artifacts**: nothing runs your `build` script, so a TypeScript package arrives without its `lib/` output and fails to load. Two things must happen, one on each side:
 
 - **The author** ships a `prepare` script — pnpm runs it after a git install — that builds the published entry points from source, self-contained: it must not assume dev-only context such as a sibling monorepo checkout. A dedicated tsdown config can transpile `src/` without project references or type checking.
-- **The user** allowlists the build. pnpm ≥10 refuses to run a git dependency's `prepare` script until it is explicitly allowed, so the first `add` fails; `ah` points at the fix — copy the exact package key pnpm printed into the profile's `pnpm-workspace.yaml`:
+- **The user** allowlists the build. pnpm ≥10 refuses to run a git dependency's `prepare` script until it is explicitly allowed, so the first `add` fails; `squid` points at the fix — copy the exact package key pnpm printed into the profile's `pnpm-workspace.yaml`:
 
   ```yaml
   allowBuilds:
-    ah-hello-plugin: true
+    squid-hello-plugin: true
   ```
 
   and re-run the `add`.
@@ -180,8 +180,8 @@ Treat that allowance as **permission to execute the package's code on your machi
 
 If you would rather not ask users for the allowance, distribute built artifacts instead — neither form needs any build permission:
 
-- **Publish to npm** with `lib/` built at `pnpm publish` time; `ah plugin add your-package` then installs prebuilt code.
-- **Ship a tarball** from `pnpm pack`; users run `ah plugin add ./hello-plugin-0.1.0.tgz`.
+- **Publish to npm** with `lib/` built at `pnpm publish` time; `squid plugin add your-package` then installs prebuilt code.
+- **Ship a tarball** from `pnpm pack`; users run `squid plugin add ./hello-plugin-0.1.0.tgz`.
 
 ## Next steps
 

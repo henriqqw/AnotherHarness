@@ -13,10 +13,10 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { SessionId, SessionSeq } from '@anotherharness/ah-session'
-import { SessionAlreadyOwnedError } from '@anotherharness/ah-session-persistence'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
+import { Context } from '@squidharness/cordis'
+import { SessionId, SessionSeq } from '@squidharness/squid-session'
+import { SessionAlreadyOwnedError } from '@squidharness/squid-session-persistence'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
 
 const SESSION = 'two-process-lease'
 
@@ -32,7 +32,7 @@ const HOLDER = fileURLToPath(new URL('./fixtures/lease-holder.mjs', import.meta.
 
 describe('two-process write lock (built lib)', () => {
   it('excludes a live holder process and takes over immediately after its crash', { timeout: 30_000 }, async () => {
-    const root = await mkdtemp(join(tmpdir(), 'ah-lease-2proc-'))
+    const root = await mkdtemp(join(tmpdir(), 'squid-lease-2proc-'))
     dirs.push(root)
 
     const holder = spawn(process.execPath, [HOLDER, root, SESSION], {

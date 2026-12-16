@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
 import { hang, listing, mount, stubFetch } from './harness.ts'
 
 const listingOf = (count: number) => Response.json({ data: Array.from({ length: count }, (_, index) => ({ id: `m${index}` })) })

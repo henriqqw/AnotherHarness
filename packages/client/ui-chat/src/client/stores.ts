@@ -1,5 +1,5 @@
 /** Per-Session Chat view store. */
-import { defineStore, type EngineStoreHandle } from '@anotherharness/ah-client-store'
+import { defineStore, type EngineStoreHandle } from '@squidharness/squid-client-store'
 import type { ChatStoreState, TurnProcessViewEntry } from './contract/store.ts'
 import type { TurnProcessSpec } from './contract/turn-process.ts'
 

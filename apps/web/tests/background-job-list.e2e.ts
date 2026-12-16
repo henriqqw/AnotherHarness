@@ -6,10 +6,10 @@ import { join } from 'node:path'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import type { Agent } from '@anotherharness/ah-agent'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
-import { JobId } from '@anotherharness/ah-jobs'
+import type { Agent } from '@squidharness/squid-agent'
+import { ToolCallId } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
+import { JobId } from '@squidharness/squid-jobs'
 import {
   assertFixtureInventory, captureStableAria, compareOrRefreshGolden,
   launchWebScaffold, seedSession, watchConsole, webSnapshotMode, type WebScaffold,

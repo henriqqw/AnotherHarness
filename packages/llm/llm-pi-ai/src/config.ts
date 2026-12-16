@@ -10,18 +10,18 @@
  * catalog diagnostics beside serviceable models; writes validate every changed
  * provider before persistence. Self-contained profile constraints apply to both.
  *
- * @module ah-llm-pi-ai/config
+ * @module squid-llm-pi-ai/config
  */
-import type { Volatile } from '@anotherharness/cordis'
+import type { Volatile } from '@squidharness/cordis'
 
 import type { CacheRetention, ChatTemplateKwargValue, ModelThinkingLevel, Provider, ThinkingBudgets, Transport } from '@earendil-works/pi-ai'
-import z from '@anotherharness/schemastery'
-import { credentialRef } from '@anotherharness/ah-credentials'
-import type { CredentialRef } from '@anotherharness/ah-credentials'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
-import { resolveRetryPolicy, RetryPolicySchema } from '@anotherharness/ah-llm'
-import type { ResolvedRetryPolicy, RetryPolicyConfig } from '@anotherharness/ah-llm'
-import { deepEqualJson } from '@anotherharness/ah-util-values'
+import z from '@squidharness/schemastery'
+import { credentialRef } from '@squidharness/squid-credentials'
+import type { CredentialRef } from '@squidharness/squid-credentials'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
+import { resolveRetryPolicy, RetryPolicySchema } from '@squidharness/squid-llm'
+import type { ResolvedRetryPolicy, RetryPolicyConfig } from '@squidharness/squid-llm'
+import { deepEqualJson } from '@squidharness/squid-util-values'
 import {
   CACHE_CONTROL_FORMATS,
   CHAT_TEMPLATE_VARS,
@@ -380,7 +380,7 @@ function rejectRemovedFields(provider: string, source: PiAiProviderProfile): voi
   if ('maxRetries' in legacy || 'maxRetryDelayMs' in legacy) {
     throw new Error(
       `llm-pi-ai: provider "${provider}" sets maxRetries or maxRetryDelayMs, which were removed;`
-      + ' compose agent recovery with ah-llm-retry',
+      + ' compose agent recovery with squid-llm-retry',
     )
   }
 }

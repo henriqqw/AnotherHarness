@@ -1,4 +1,4 @@
-import type { PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import type { PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import { NS } from './locales.ts'
 import css from './SubagentReadOnlyComposer.module.css'
 

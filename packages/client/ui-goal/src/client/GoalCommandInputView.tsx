@@ -1,6 +1,6 @@
 import { memo } from 'react'
-import { projectUserText } from '@anotherharness/ah-client-ui-primitives'
-import type { PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import { projectUserText } from '@squidharness/squid-client-ui-primitives'
+import type { PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import { GOAL_COMMAND, type GoalCommandInputData } from './goal-command-input.ts'
 import css from './GoalCommandInputView.module.css'
 

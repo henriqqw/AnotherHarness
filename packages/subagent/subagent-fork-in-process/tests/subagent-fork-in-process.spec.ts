@@ -1,19 +1,19 @@
 import { mountWorkingDirectoryFixture } from '../../subagent/tests/working-directory-fixture.ts'
 import { mountLocalActivations, startTestActivation as start } from '../../subagent/tests/local-activation.ts'
-import { createUserMessage } from '@anotherharness/ah-llm'
+import { createUserMessage } from '@squidharness/squid-llm'
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import AgentRegistry from '@anotherharness/ah-agent'
-import { SessionId } from '@anotherharness/ah-session'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import SubagentRuntime from '@anotherharness/ah-subagent'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import AgentRegistry from '@squidharness/squid-agent'
+import { SessionId } from '@squidharness/squid-session'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import SubagentRuntime from '@squidharness/squid-subagent'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
-import type { StreamChunk } from '@anotherharness/ah-llm'
+import type { StreamChunk } from '@squidharness/squid-llm'
 import * as fork from '../src/index.ts'
-import { STRUCTURED_OUTPUT_TOOL } from '@anotherharness/ah-subagent'
+import { STRUCTURED_OUTPUT_TOOL } from '@squidharness/squid-subagent'
 
 type Script = ConstructorParameters<typeof MockAdapter>[0]
 
@@ -41,7 +41,7 @@ function text(blocks: readonly { type: string; text?: string }[]): string {
   return blocks.filter(b => b.type === 'text').map(b => b.text).join('')
 }
 
-describe('ah-subagent-fork-in-process', () => {
+describe('squid-subagent-fork-in-process', () => {
   it('emits subagent/start only after the seeded child is published', async () => {
     const { ctx, parent } = await setup([textResponse('child answer')])
     let childAtStart: ReturnType<typeof ctx.agents.get>

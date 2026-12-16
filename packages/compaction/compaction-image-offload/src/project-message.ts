@@ -1,7 +1,7 @@
 /** Immutable application of the image occurrences recorded by image/offload. */
 
-import type { ContentBlock, Message } from '@anotherharness/ah-llm'
-import { deepFreeze } from '@anotherharness/ah-util-values'
+import type { ContentBlock, Message } from '@squidharness/squid-llm'
+import { deepFreeze } from '@squidharness/squid-util-values'
 
 /**
  * Project selected image occurrences to immutable offloaded blocks.

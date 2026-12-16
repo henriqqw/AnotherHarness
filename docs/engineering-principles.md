@@ -2,7 +2,7 @@
 
 English | [中文](engineering-principles.zh.md)
 
-This reference states the design principles every AnotherHarness change follows. The [architecture](architecture.md) defines the structure these principles protect, and [defensive-patterns.md](defensive-patterns.md) covers failure handling. When existing code violates a principle, improve it inside a [spec](spec-driven-development.md) that covers that area; unrelated work does not carry drive-by refactors.
+This reference states the design principles every SQUID change follows. The [architecture](architecture.md) defines the structure these principles protect, and [defensive-patterns.md](defensive-patterns.md) covers failure handling. When existing code violates a principle, improve it inside a [spec](spec-driven-development.md) that covers that area; unrelated work does not carry drive-by refactors.
 
 ## SOLID in a plugin architecture
 

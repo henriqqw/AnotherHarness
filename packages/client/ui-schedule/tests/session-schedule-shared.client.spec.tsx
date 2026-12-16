@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { act, cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { HostObservable } from '@anotherharness/ah-client-ui-slots'
-import type { ScheduleCatalogEntry, ScheduleId } from '@anotherharness/ah-schedule/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { bindSnapshotSelector } from '@anotherharness/ah-client-ui-renderer/src/client/bind.ts'
+import type { HostObservable } from '@squidharness/squid-client-ui-slots'
+import type { ScheduleCatalogEntry, ScheduleId } from '@squidharness/squid-schedule/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { bindSnapshotSelector } from '@squidharness/squid-client-ui-renderer/src/client/bind.ts'
 import type { CatalogSnapshot } from '../src/client/catalog-source.ts'
 import { useSessionScheduleFacts } from '../src/client/session-schedule-state.ts'
 

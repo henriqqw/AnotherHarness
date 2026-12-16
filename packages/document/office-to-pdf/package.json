@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-office-to-pdf",
+  "name": "@squidharness/squid-office-to-pdf",
   "description": "Shared Office-to-PDF conversion with bounded queues and caching",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -44,21 +44,21 @@
     "lib/typert.remote-client.d.ts"
   ],
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/ah-api-workspace-files": "workspace:*",
-    "@anotherharness/ah-fs": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/squid-api-workspace-files": "workspace:*",
+    "@squidharness/squid-fs": "workspace:*",
+    "@squidharness/squid-session": "workspace:*"
   },
   "dependencies": {
     "@deepseek-ai/libreoffice-kit": "^0.1.5",
-    "@anotherharness/schemastery": "workspace:~",
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*",
     "zod": "^4.4.3"
   }
 }

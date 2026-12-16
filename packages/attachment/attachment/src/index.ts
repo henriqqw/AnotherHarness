@@ -1,6 +1,6 @@
-/** Durable attachment storage seam (`ctx.attachments`). @module @anotherharness/ah-attachment */
+/** Durable attachment storage seam (`ctx.attachments`). @module @squidharness/squid-attachment */
 
-import { Context, Service } from '@anotherharness/cordis'
+import { Context, Service } from '@squidharness/cordis'
 import { admitEncodedFile as admitFileInput, admitEncodedImages } from './admission.ts'
 import { AttachmentError, isAttachmentError as matchesAttachmentError } from './error.ts'
 import type {
@@ -43,7 +43,7 @@ export type {
   StoredImageAttachment,
 } from './types.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     attachments: AttachmentStore
   }

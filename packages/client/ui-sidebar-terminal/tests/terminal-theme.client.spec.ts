@@ -20,7 +20,7 @@ function harness() {
   return { theme, options, send, dispose }
 }
 
-it('preserves indexed, extended and default application colors while updating AH selection colors', () => {
+it('preserves indexed, extended and default application colors while updating SQUID selection colors', () => {
   const h = harness()
   h.send(4, '1;#00ff00;16;rgb:f/0/0;255;#123456')
   h.send(10, '#abcdef;#123456;#aa0000;#999999')
@@ -39,7 +39,7 @@ it('preserves indexed, extended and default application colors while updating AH
   expect(h.dispose).toHaveBeenCalledTimes(8)
 })
 
-it('restores selected entries, all indexed colors and special colors to the current AH defaults', () => {
+it('restores selected entries, all indexed colors and special colors to the current SQUID defaults', () => {
   const h = harness()
   h.send(4, '1;#00ff00;2;#ff0000;255;#fedcba')
   h.send(11, '#111111;#222222')

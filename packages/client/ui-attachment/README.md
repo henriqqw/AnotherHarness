@@ -3,7 +3,7 @@ description: "Attachment presentation for the conversation UI: mixed draft-attac
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-attachment
+# @squidharness/squid-client-ui-attachment
 
 English | [中文](README.zh.md)
 

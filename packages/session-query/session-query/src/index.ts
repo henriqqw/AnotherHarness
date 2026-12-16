@@ -1,20 +1,20 @@
 /**
  * Service Definition for combined session-history reads, traces, filters, and full-text search.
  *
- * @module @anotherharness/ah-session-query
+ * @module @squidharness/squid-session-query
  */
 
-import { currentSessionMessageProjections } from '@anotherharness/ah-session-format-catalog/message-projections'
-import { Context, Service } from '@anotherharness/cordis'
+import { currentSessionMessageProjections } from '@squidharness/squid-session-format-catalog/message-projections'
+import { Context, Service } from '@squidharness/cordis'
 import {
   Session,
   SessionSeq,
   snapshotSessionEvent,
   type SessionId,
   type SessionSeq as SessionSeqType,
-} from '@anotherharness/ah-session'
-import { foldSessionTitle } from '@anotherharness/ah-session-title'
-import type { SessionTitleSnapshot } from '@anotherharness/ah-session-title'
+} from '@squidharness/squid-session'
+import { foldSessionTitle } from '@squidharness/squid-session-title'
+import type { SessionTitleSnapshot } from '@squidharness/squid-session-title'
 import type {
   SessionEventResultFilter,
   SessionEventSearchPage,
@@ -82,7 +82,7 @@ export {
 export { assertSessionHeadersCompatible } from './sources.ts'
 export type { SessionObservation, SessionObservationOptions } from './observation.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     sessionQuery: SessionQueryEngine
   }

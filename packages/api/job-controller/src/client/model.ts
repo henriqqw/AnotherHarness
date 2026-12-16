@@ -3,13 +3,13 @@
  * by `job.list` frames, and per-job accumulated output views fed by
  * `job.follow` frames. Pure data plus subscriptions — transport wiring stays
  * in the client service, UI stays in slot components.
- * @module @anotherharness/ah-api-job-controller/client/model
+ * @module @squidharness/squid-api-job-controller/client/model
  */
 
-import { notifySubscribers } from '@anotherharness/ah-client-store'
-import type { JobId } from '@anotherharness/ah-jobs/brand'
-import type { JobView } from '@anotherharness/ah-jobs/view'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { notifySubscribers } from '@squidharness/squid-client-store'
+import type { JobId } from '@squidharness/squid-jobs/brand'
+import type { JobView } from '@squidharness/squid-jobs/view'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type { JobFollowFrame } from '../types.ts'
 
 /** Bounded per-job render tail, in UTF-16 code units. */

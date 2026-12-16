@@ -23,12 +23,12 @@
  * })
  * ```
  *
- * @module @anotherharness/ah-authorization
+ * @module @squidharness/squid-authorization
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import type { CredentialKey, CredentialRecord } from '@anotherharness/ah-credentials'
-import { HarnessError } from '@anotherharness/ah-llm'
+import { Context, Service } from '@squidharness/cordis'
+import type { CredentialKey, CredentialRecord } from '@squidharness/squid-credentials'
+import { HarnessError } from '@squidharness/squid-llm'
 
 import type {
   AuthorizationEntry, AuthorizationMethod, AuthorizationNotice, AuthorizationOutcome, AuthorizationPrompt,
@@ -40,7 +40,7 @@ export type {
   AuthorizationPromptOption, AuthorizationSettlement, AuthorizationStatus,
 } from './types.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     authorization: AuthorizationService
   }

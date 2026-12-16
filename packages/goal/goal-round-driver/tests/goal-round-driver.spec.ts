@@ -1,19 +1,19 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import type { Agent, PreStepDecision } from '@anotherharness/ah-agent'
-import { agentEvents } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import GoalService, { GoalId } from '@anotherharness/ah-goal'
-import type { GoalView } from '@anotherharness/ah-goal'
-import { createUserMessage, LlmAdapter, LlmError  } from '@anotherharness/ah-llm'
-import type { GenerateOptions, StreamChunk } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
-import type { UserMessage } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import type { Agent, PreStepDecision } from '@squidharness/squid-agent'
+import { agentEvents } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import GoalService, { GoalId } from '@squidharness/squid-goal'
+import type { GoalView } from '@squidharness/squid-goal'
+import { createUserMessage, LlmAdapter, LlmError  } from '@squidharness/squid-llm'
+import type { GenerateOptions, StreamChunk } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
+import type { UserMessage } from '@squidharness/squid-session'
 import * as goalSession from '../src/index.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

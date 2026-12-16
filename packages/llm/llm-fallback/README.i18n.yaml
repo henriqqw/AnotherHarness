@@ -5,66 +5,66 @@
 /:
   en: 256219a01e245f39
   zh: 5d12573d84865e8f
-/anotherharness-ah-llm-fallback:
-  en: ec7a786f54abf2df
-  zh: d6976ec965c87784
-/anotherharness-ah-llm-fallback/summary:
-  en: 82e91ea44a52645a
-  zh: 743ae9b5b763458f
-/anotherharness-ah-llm-fallback/table-of-contents:
+/squidharness-squid-llm-fallback:
+  en: 37740baa0de9163d
+  zh: 0e5034260cdb4036
+/squidharness-squid-llm-fallback/summary:
+  en: e124302c721408c7
+  zh: fa2a8b1011972c80
+/squidharness-squid-llm-fallback/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-llm-fallback/use-this-package:
+/squidharness-squid-llm-fallback/use-this-package:
   en: 7de9253945591722
   zh: 63474af367208f49
-/anotherharness-ah-llm-fallback/use-this-package/when-to-choose-it:
-  en: a438b271c29be17e
-  zh: d9992cc4b590ed04
-/anotherharness-ah-llm-fallback/use-this-package/minimal-configuration:
+/squidharness-squid-llm-fallback/use-this-package/when-to-choose-it:
+  en: e87d81801c15320e
+  zh: 9f08528b134b83b3
+/squidharness-squid-llm-fallback/use-this-package/minimal-configuration:
   en: dc452e67354939fa
   zh: c86f31657b38273d
-/anotherharness-ah-llm-fallback/use-this-package/what-you-can-observe:
+/squidharness-squid-llm-fallback/use-this-package/what-you-can-observe:
   en: a05f06a3a0ddb276
   zh: 1c26cb1b159fa9fc
-/anotherharness-ah-llm-fallback/use-this-package/failures-and-recovery:
+/squidharness-squid-llm-fallback/use-this-package/failures-and-recovery:
   en: 47850a2b8a204ccd
   zh: 728dbd572701f4e7
-/anotherharness-ah-llm-fallback/understand-the-implementation:
+/squidharness-squid-llm-fallback/understand-the-implementation:
   en: 42b15ac6321706aa
   zh: 4ed0861911abaf5d
-/anotherharness-ah-llm-fallback/understand-the-implementation/design-philosophy:
+/squidharness-squid-llm-fallback/understand-the-implementation/design-philosophy:
   en: 2ba592e30164448a
   zh: a4a433d5120ba58c
-/anotherharness-ah-llm-fallback/understand-the-implementation/source-map:
+/squidharness-squid-llm-fallback/understand-the-implementation/source-map:
   en: 4abacec8cdff1edc
   zh: 034d7f422fa2903c
-/anotherharness-ah-llm-fallback/understand-the-implementation/listener-placement:
+/squidharness-squid-llm-fallback/understand-the-implementation/listener-placement:
   en: 5c124abfba808d59
   zh: 3f92cb1b9f8086a0
-/anotherharness-ah-llm-fallback/understand-the-implementation/cooldowns:
+/squidharness-squid-llm-fallback/understand-the-implementation/cooldowns:
   en: be128a1655b8edea
   zh: 93b526d705e4c19e
-/anotherharness-ah-llm-fallback/further-exploration:
-  en: 32f1d92cd1739183
-  zh: c43005c63b6db92f
-/anotherharness-ah-llm-fallback/model-experience:
+/squidharness-squid-llm-fallback/further-exploration:
+  en: e078ad72199c4eff
+  zh: 8868af9a3a9c96c2
+/squidharness-squid-llm-fallback/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/anotherharness-ah-llm-fallback/model-experience/route-changes:
+/squidharness-squid-llm-fallback/model-experience/route-changes:
   en: 06f1f83f9806e2ad
   zh: 437917d56cc21b24
-/anotherharness-ah-llm-fallback/model-experience/route-changes/what-the-model-sees:
+/squidharness-squid-llm-fallback/model-experience/route-changes/what-the-model-sees:
   en: f1222fba6e0dcbdd
   zh: 7c97b55baa468c8b
-/anotherharness-ah-llm-fallback/model-experience/route-changes/token-effect:
+/squidharness-squid-llm-fallback/model-experience/route-changes/token-effect:
   en: 03c7198fd186644d
   zh: 5e056eebca2cde07
-/anotherharness-ah-llm-fallback/model-experience/route-changes/kv-cache-effect:
+/squidharness-squid-llm-fallback/model-experience/route-changes/kv-cache-effect:
   en: f8b7e305a91cb5a9
   zh: 7361a025c430d890
-/anotherharness-ah-llm-fallback/known-limitations-and-deferred-work:
+/squidharness-squid-llm-fallback/known-limitations-and-deferred-work:
   en: 8ad1b50e9350f017
   zh: 6e60ae818e3d678b
-/anotherharness-ah-llm-fallback/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-llm-fallback/known-limitations-and-deferred-work/dev-note:
   en: e8a31cffa2b2ca3e
   zh: 154c7573a5052f27

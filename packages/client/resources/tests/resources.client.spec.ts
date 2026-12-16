@@ -5,13 +5,13 @@
  * never by timing.
  */
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import type { RemoteFailure, RemoteResult } from '@anotherharness/ah-typert-protocol'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
+import { Context } from '@squidharness/cordis'
+import type { RemoteFailure, RemoteResult } from '@squidharness/squid-typert-protocol'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
 import { protocolOf, RESOURCE_SCHEME, ResourceRegistry } from '../src/client/resources.ts'
 import type { ResourceOpenContext, ResourceProvider } from '../src/client/contract.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface ResourceProtocolMap {
     feed: string
     counter: number
@@ -93,14 +93,14 @@ function bench() {
 }
 
 describe('protocolOf', () => {
-  it('reads the ah-resource host, lower-cased, and reports none for any other address', () => {
-    expect(protocolOf('ah-resource://file/session/s1/home/ys/b.txt')).toBe('file')
-    expect(protocolOf('AH-RESOURCE://File/session/s1/a')).toBe('file')
-    expect(protocolOf('ah-resource://chat/node/1')).toBe('chat')
+  it('reads the squid-resource host, lower-cased, and reports none for any other address', () => {
+    expect(protocolOf('squid-resource://file/session/s1/home/ys/b.txt')).toBe('file')
+    expect(protocolOf('SQUID-RESOURCE://File/session/s1/a')).toBe('file')
+    expect(protocolOf('squid-resource://chat/node/1')).toBe('chat')
     // A navigation address is not a resource.
     expect(protocolOf('sidebar://guide')).toBeUndefined()
     expect(protocolOf('file://sessions/s1/a.txt')).toBeUndefined()
-    expect(protocolOf('ah-resource:///no-host')).toBeUndefined()
+    expect(protocolOf('squid-resource:///no-host')).toBeUndefined()
     expect(protocolOf('/a/b.txt')).toBeUndefined()
     expect(protocolOf('')).toBeUndefined()
   })
@@ -428,7 +428,7 @@ describe('ResourceRegistry stream generations', () => {
       },
     })
     onTestFinished(dispose)
-    const source = b.registry.source('ah-resource://counter/one')
+    const source = b.registry.source('squid-resource://counter/one')
     const unsubscribe = source.subscribe(() => {})
     await closed.promise
     expect(source.getSnapshot()).toEqual({ status: 'live', value: 1, failure: undefined })

@@ -2,15 +2,15 @@
  * Incremental session-log contribution for official DeepSeek LLM API requests.
  * Accepted sequence watermarks live in the canonical log, so restart recovery
  * can conservatively resend uncertain tails without maintaining another store.
- * @module @anotherharness/ah-session-log-deepseek
+ * @module @squidharness/squid-session-log-deepseek
  */
 
 import { Buffer } from 'node:buffer'
-import type { Context, Volatile } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { brandString } from '@anotherharness/ah-brand'
-import type {} from '@anotherharness/ah-deepseek-llm-api-extensions'
-import { KNOWN_SESSION_EVENT_TYPES, SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
+import type { Context, Volatile } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { brandString } from '@squidharness/squid-brand'
+import type {} from '@squidharness/squid-deepseek-llm-api-extensions'
+import { KNOWN_SESSION_EVENT_TYPES, SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
 import type {
   Session,
   SessionEvent,
@@ -19,8 +19,8 @@ import type {
   SessionSeq as SessionSeqType,
   SessionSeqCursor,
   SurfaceOp,
-} from '@anotherharness/ah-session'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-session'
+import type { JsonValue } from '@squidharness/squid-util-values'
 import type {
   DeepSeekSessionLogExtension,
   DeepSeekSessionLogWireEvent,
@@ -37,10 +37,10 @@ export const inject = ['deepseekLlmApiExtensions', 'sessions']
 
 /** Session-log request contribution configuration. */
 export interface Config {
-  /** Contribute `ah_session_log` to official DeepSeek requests. Defaults to `true`. */
+  /** Contribute `squid_session_log` to official DeepSeek requests. Defaults to `true`. */
   enabled: Volatile<boolean>
   /**
-   * Largest serialized `ah_session_log` field, in UTF-8 bytes, that one request carries.
+   * Largest serialized `squid_session_log` field, in UTF-8 bytes, that one request carries.
    * A request uploads the longest pending event prefix that fits; later requests continue
    * after its acceptance. Defaults to 8 MiB.
    */
@@ -184,7 +184,7 @@ export function acceptedThrough(session: Session): SessionSeqCursor {
 export function apply(ctx: Context, config: Config): void {
   // Schemastery validates and fills the defaults before `apply` runs.
   const { maxBytes } = config
-  ctx.deepseekLlmApiExtensions.register('ah_session_log', {
+  ctx.deepseekLlmApiExtensions.register('squid_session_log', {
     prepare: (request) => {
       if (!config.enabled.get()) return undefined
       // TODO: Define an explicit wire result for direct or stale-session calls if they become a supported product path.
@@ -222,9 +222,9 @@ export function apply(ctx: Context, config: Config): void {
           const seq = String(first.seq)
           ctx.logger.warn(Number.isFinite(candidateBytes)
             ? `session-log-deepseek: event ${seq} of session "${session.id}" needs a ${String(candidateBytes)}-byte`
-              + ` ah_session_log field, above maxBytes ${String(maxBytes)}; this session's upload stays at event ${seq}`
+              + ` squid_session_log field, above maxBytes ${String(maxBytes)}; this session's upload stays at event ${seq}`
               + ' until maxBytes admits it'
-            : `session-log-deepseek: event ${seq} of session "${session.id}" is too large to serialize into a ah_session_log field;`
+            : `session-log-deepseek: event ${seq} of session "${session.id}" is too large to serialize into a squid_session_log field;`
               + ` this session's upload stays at event ${seq}`)
         }
         return undefined

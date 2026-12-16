@@ -1,4 +1,4 @@
-/** Recorded-session replay through the shipped headless `ah` profile. */
+/** Recorded-session replay through the shipped headless `squid` profile. */
 
 import { startHttpMcpFixture } from '../../packages/mcp/mcp-client/tests/http-fixture.ts'
 import { cp, copyFile, mkdir, mkdtemp, readFile, readdir, realpath, rm, symlink, utimes, writeFile } from 'node:fs/promises'
@@ -9,9 +9,9 @@ import { basename, delimiter, dirname, isAbsolute, join, relative, sep } from 'n
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import ts from 'typescript'
-import { SESSION_FORMAT_VERSION } from '@anotherharness/ah-session'
-import { releasedV0SessionFormatCodec } from '@anotherharness/ah-session-format-v0-to-v1'
-import type { SessionFormatEvent, SessionFormatMigrationContext } from '@anotherharness/ah-session-format'
+import { SESSION_FORMAT_VERSION } from '@squidharness/squid-session'
+import { releasedV0SessionFormatCodec } from '@squidharness/squid-session-format-v0-to-v1'
+import type { SessionFormatEvent, SessionFormatMigrationContext } from '@squidharness/squid-session-format'
 import { assertWorkspaceOutsideTemp, outsideTempWorkspaceParent } from '../../scripts/snapshot-workspace-parent.ts'
 import {
   assertPersistedSessionVersion,
@@ -49,14 +49,14 @@ import {
   type NormalizeContext,
   type SnapshotManifest,
   type WorkspaceSnapshotEntry,
-} from '@anotherharness/ah-session-snapshot'
-import { LOADER_SMOKE_TEST_TIMEOUT_MS, runLoaderSmoke } from '@anotherharness/ah-loader-smoke'
-import { resolvePwshPath } from '@anotherharness/ah-pwsh-local'
-import { parseSessionLog, prepareSessionSnapshotFixtureForComparison } from '@anotherharness/ah-llm-replay'
+} from '@squidharness/squid-session-snapshot'
+import { LOADER_SMOKE_TEST_TIMEOUT_MS, runLoaderSmoke } from '@squidharness/squid-loader-smoke'
+import { resolvePwshPath } from '@squidharness/squid-pwsh-local'
+import { parseSessionLog, prepareSessionSnapshotFixtureForComparison } from '@squidharness/squid-llm-replay'
 
 const repoRoot = fileURLToPath(new URL('../../', import.meta.url))
 const snapshotsRoot = fileURLToPath(new URL('./', import.meta.url))
-const ahBin = join(repoRoot, 'apps/cli/src/bin.ts')
+const squidBin = join(repoRoot, 'apps/cli/src/bin.ts')
 const tsconfigPath = join(repoRoot, 'tsconfig.json')
 const editingCordisSkill = join(
   repoRoot,
@@ -72,12 +72,12 @@ function snapshotMode(value: string | undefined): SnapshotMode {
     case 'replay': return 'replay'
     case 'record': return 'record'
     case 'refresh': return 'refresh'
-    default: throw new Error(`unknown AH_SNAPSHOT mode: ${value}`)
+    default: throw new Error(`unknown SQUID_SNAPSHOT mode: ${value}`)
   }
 }
 
-const mode = snapshotMode(process.env.AH_SNAPSHOT)
-const RUNTIME_WORKSPACE_ENTRIES = ['.agents', '.ah', '.snapshot-patches'] as const
+const mode = snapshotMode(process.env.SQUID_SNAPSHOT)
+const RUNTIME_WORKSPACE_ENTRIES = ['.agents', '.squid', '.snapshot-patches'] as const
 
 interface JsonObject {
   [key: string]: unknown
@@ -101,7 +101,7 @@ interface SessionLog {
 /** Keep the cwd text priced by compaction independent of the platform's temporary-root length. */
 async function compactionWorkspaceOptions(): Promise<{ tempDirParent: string; tempDirPrefix: string }> {
   const tempDirParent = await realpath(tmpdir())
-  const prefix = 'ah-log-snap-'
+  const prefix = 'squid-log-snap-'
   // mkdtemp appends six characters; JSON quoting is part of the runtime-context text.
   const unpaddedLength = JSON.stringify(join(tempDirParent, `${prefix}XXXXXX`)).length
   const paddingLength = 192 - unpaddedLength
@@ -195,7 +195,7 @@ function contextOf(logs: readonly string[]): NormalizeContext {
 }
 
 async function persistedSessions(cwd: string): Promise<SessionLog[]> {
-  const root = join(cwd, '.ah', 'sessions')
+  const root = join(cwd, '.squid', 'sessions')
   const files = latestPersistedSessionPaths(await readdir(root, { recursive: true }))
   const logs = await Promise.all(files.map(async (file): Promise<SessionLog> => {
     const content = await readFile(join(root, file), 'utf8')
@@ -378,7 +378,7 @@ function stderrFromSession(log: string): string {
   const appendReasoning = (text: string): void => {
     if (text === '') return
     if (!open) {
-      output += 'ah: reasoning:\n'
+      output += 'squid: reasoning:\n'
       open = true
     }
     output += text
@@ -455,7 +455,7 @@ function stderrFromSession(log: string): string {
   if (typeof error?.code !== 'string' || typeof error.message !== 'string') {
     throw new Error('headless snapshot error reason has no code and message')
   }
-  return `${output}ah: ${error.code}: ${error.message}\n`
+  return `${output}squid: ${error.code}: ${error.message}\n`
 }
 
 function modelFromSession(log: string): { provider: string; model: string } {
@@ -486,11 +486,11 @@ async function seedWorkspace(scenario: HeadlessScenario, cwd: string): Promise<v
 }
 
 const WORKTREE_CHECKOUT_FILTER = "printf 'FILTERED CHECKOUT CONTENT\\n'"
-const WORKTREE_CHECKOUT_ATTRIBUTES = 'tracked.txt filter=ah-snapshot-checkout\n'
+const WORKTREE_CHECKOUT_ATTRIBUTES = 'tracked.txt filter=squid-snapshot-checkout\n'
 
 const workspaceSetups: Record<string, (cwd: string) => Promise<void>> = {
   async 'windows-acl-skill'(cwd) {
-    const target = join(cwd, '.ah', 'skills', 'diagnose-windows-sandbox-acl', 'SKILL.md')
+    const target = join(cwd, '.squid', 'skills', 'diagnose-windows-sandbox-acl', 'SKILL.md')
     await mkdir(dirname(target), { recursive: true })
     await copyFile(join(repoRoot, 'packages/sandbox/sandbox-windows-acl/assets/diagnose-windows-sandbox-acl/SKILL.md'), target)
   },
@@ -505,14 +505,14 @@ const workspaceSetups: Record<string, (cwd: string) => Promise<void>> = {
     snapshotGit(cwd, ['add', 'tracked.txt'])
     snapshotGit(cwd, ['commit', '-m', 'Snapshot seed'])
     await writeFile(join(cwd, '.git', 'info', 'attributes'), WORKTREE_CHECKOUT_ATTRIBUTES)
-    snapshotGit(cwd, ['config', 'filter.ah-snapshot-checkout.smudge', WORKTREE_CHECKOUT_FILTER])
+    snapshotGit(cwd, ['config', 'filter.squid-snapshot-checkout.smudge', WORKTREE_CHECKOUT_FILTER])
     await copyFile(join(cwd, '.git', 'config'), join(cwd, '.git', 'config.before-worktree'))
-    await writeFile(join(cwd, '.git', 'info', 'exclude'), '/.ah/\n/.snapshot-patches/\n')
+    await writeFile(join(cwd, '.git', 'info', 'exclude'), '/.squid/\n/.snapshot-patches/\n')
     await writeFile(join(cwd, 'tracked.txt'), 'DIRTY SOURCE\n')
     await writeFile(join(cwd, 'local.txt'), 'UNTRACKED SOURCE\n')
   },
   async 'editing-cordis-skill'(cwd) {
-    const target = join(cwd, '.ah', 'skills', 'editing-cordis-compositions', 'SKILL.md')
+    const target = join(cwd, '.squid', 'skills', 'editing-cordis-compositions', 'SKILL.md')
     await mkdir(dirname(target), { recursive: true })
     await copyFile(editingCordisSkill, target)
   },
@@ -784,7 +784,7 @@ function snapshotGit(cwd: string, args: string[]): string {
     env: {
       ...Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_'))),
       GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_SYSTEM: '/dev/null',
-      GIT_AUTHOR_NAME: 'AH Snapshot', GIT_COMMITTER_NAME: 'AH Snapshot',
+      GIT_AUTHOR_NAME: 'SQUID Snapshot', GIT_COMMITTER_NAME: 'SQUID Snapshot',
       GIT_AUTHOR_EMAIL: 'snapshot@example.invalid', GIT_COMMITTER_EMAIL: 'snapshot@example.invalid',
       GIT_AUTHOR_DATE: '2000-01-01T00:00:00Z', GIT_COMMITTER_DATE: '2000-01-01T00:00:00Z',
     },
@@ -798,7 +798,7 @@ async function verifyWorktree(log: string, cwd: string): Promise<void> {
   const checkout = join(cwd, '.agents', 'worktrees', 'isolated')
   expect(await readFile(join(cwd, '.git', 'config'))).toEqual(await readFile(join(cwd, '.git', 'config.before-worktree')))
   expect(await readFile(join(cwd, '.git', 'info', 'attributes'), 'utf8')).toBe(WORKTREE_CHECKOUT_ATTRIBUTES)
-  expect(snapshotGit(cwd, ['config', 'filter.ah-snapshot-checkout.smudge'])).toBe(WORKTREE_CHECKOUT_FILTER)
+  expect(snapshotGit(cwd, ['config', 'filter.squid-snapshot-checkout.smudge'])).toBe(WORKTREE_CHECKOUT_FILTER)
   expect(await readFile(join(checkout, 'tracked.txt'), 'utf8')).toBe('COMMITTED CONTENT\n')
   expect(await readFile(join(checkout, 'result.txt'), 'utf8')).toBe('WORKTREE RESULT\n')
   expect(existsSync(join(checkout, 'local.txt'))).toBe(false)
@@ -824,25 +824,25 @@ async function verifyProviderCwdResume(
   fixture: string,
   task: string,
 ): Promise<void> {
-  const providerCwd = scenario.manifest.environment?.AH_SNAPSHOT_PROVIDER_CWD
+  const providerCwd = scenario.manifest.environment?.SQUID_SNAPSHOT_PROVIDER_CWD
   const primary = initial[0]
   expect(providerCwd).toBeDefined()
   expect(primary?.header.cwd).toBe(providerCwd)
   expect(primary?.header.cwd).not.toBe(cwd)
-  const otherHostCwd = await mkdtemp(join(tmpdir(), 'ah-provider-resume-'))
+  const otherHostCwd = await mkdtemp(join(tmpdir(), 'squid-provider-resume-'))
   const env = {
-    AH_HOME: join(cwd, '.ah'),
-    AH_SNAPSHOT: 'replay',
-    AH_SNAPSHOT_FILE: fixture,
-    AH_SNAPSHOT_PROVIDER: model.provider,
-    AH_SNAPSHOT_MODEL: model.model,
-    AH_PERMISSION_MODE: 'read-only',
-    AH_TELEMETRY_DISABLED: '1',
+    SQUID_HOME: join(cwd, '.squid'),
+    SQUID_SNAPSHOT: 'replay',
+    SQUID_SNAPSHOT_FILE: fixture,
+    SQUID_SNAPSHOT_PROVIDER: model.provider,
+    SQUID_SNAPSHOT_MODEL: model.model,
+    SQUID_PERMISSION_MODE: 'read-only',
+    SQUID_TELEMETRY_DISABLED: '1',
     NODE_OPTIONS: [process.env.NODE_OPTIONS, '--disable-warning=ExperimentalWarning'].filter(Boolean).join(' '),
   }
   const launch = {
     cwd: otherHostCwd,
-    binScript: ahBin,
+    binScript: squidBin,
     configPath: patches[0] as string,
     tsconfigPath,
     binArgs: [
@@ -854,7 +854,7 @@ async function verifyProviderCwdResume(
   try {
     const refused = await runLoaderSmoke({
       ...launch, label: 'provider-cwd mismatched resume', expectedExitCode: 1,
-      env: { ...env, AH_SNAPSHOT_PROVIDER_CWD: `${providerCwd}/other` },
+      env: { ...env, SQUID_SNAPSHOT_PROVIDER_CWD: `${providerCwd}/other` },
     })
     expect(refused.stdout).toBe('')
     expect(refused.stderr).toContain(`was recorded in "${providerCwd}", not "${providerCwd}/other"`)
@@ -862,7 +862,7 @@ async function verifyProviderCwdResume(
     const resumed = await runLoaderSmoke({
       ...launch, label: 'provider-cwd matching resume',
       binArgs: [...launch.binArgs.slice(0, -1), '--json', task],
-      env: { ...env, AH_SNAPSHOT_PROVIDER_CWD: providerCwd },
+      env: { ...env, SQUID_SNAPSHOT_PROVIDER_CWD: providerCwd },
     })
     const output = records(resumed.stdout)
     expect(output[0]).toEqual({ type: 'session', sessionId: primary?.header.id, cwd: providerCwd })
@@ -1008,7 +1008,7 @@ describe('headless recorded-session snapshots', () => {
 
   it('replays original inbox mentions before normalized user messages', () => {
     const message = (text: string) => ({ source: { kind: 'user' }, content: [{ type: 'text', text }] })
-    const original = 'Use @[Research](ah-session:InJlZmVyZW5jZS1zb3VyY2Ui)'
+    const original = 'Use @[Research](squid-session:InJlZmVyZW5jZS1zb3VyY2Ui)'
     const log = [
       { type: 'agent/inbox/spliced', data: { inserted: [message(original)] } },
       { type: 'user/message', data: message('Use @Research') },
@@ -1029,11 +1029,11 @@ describe('headless recorded-session snapshots', () => {
     ].map(record => JSON.stringify(record)).join('\n')
 
     expect(stderrFromSession(log)).toBe([
-      'ah: reasoning:',
+      'squid: reasoning:',
       'first',
-      'ah: reasoning:',
+      'squid: reasoning:',
       'second',
-      'ah: reasoning:',
+      'squid: reasoning:',
       'third',
       '',
     ].join('\n'))
@@ -1057,7 +1057,7 @@ describe('headless recorded-session snapshots', () => {
         { type: 'turn/end', data: { turn: 1, reason: { kind: 'completed' } } },
       ].map(record => JSON.stringify(record)).join('\n')
 
-      expect(stderrFromSession(log)).toBe('ah: reasoning:\nfirst thought\n')
+      expect(stderrFromSession(log)).toBe('squid: reasoning:\nfirst thought\n')
     },
   )
 
@@ -1080,11 +1080,11 @@ describe('headless recorded-session snapshots', () => {
       { type: 'turn/end', data: { turn: 1, reason: { kind: 'completed' } } },
     ].map(record => JSON.stringify(record)).join('\n')
 
-    expect(stderrFromSession(log)).toBe('ah: reasoning:\nfirst thought\nah: reasoning:\nsecond\n')
+    expect(stderrFromSession(log)).toBe('squid: reasoning:\nfirst thought\nsquid: reasoning:\nsecond\n')
   })
 
   it.each([10, 20])('assigns sibling roles by catalog order when the first child timestamp is %i', async (firstCreatedAt) => {
-    const cwd = await mkdtemp(join(tmpdir(), 'ah-headless-catalog-order-'))
+    const cwd = await mkdtemp(join(tmpdir(), 'squid-headless-catalog-order-'))
     try {
       const logs = [
         [
@@ -1096,7 +1096,7 @@ describe('headless recorded-session snapshots', () => {
         [{ type: 'session', version: SESSION_FORMAT_VERSION, id: 'child-a', createdAt: 10, parentSession: 'parent' }],
       ].map(rows => rows.map(row => JSON.stringify(row)).join('\n') + '\n')
       for (const content of logs) {
-        const directory = join(cwd, '.ah', 'sessions', String(headerOf(content).id))
+        const directory = join(cwd, '.squid', 'sessions', String(headerOf(content).id))
         await mkdir(directory, { recursive: true })
         await writeFile(join(directory, `session.v${SESSION_FORMAT_VERSION}.jsonl`), content)
       }
@@ -1109,7 +1109,7 @@ describe('headless recorded-session snapshots', () => {
   })
 
   it('writes header sidecars without replacing a retained Session generation', async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'ah-headless-sidecars-'))
+    const directory = await mkdtemp(join(tmpdir(), 'squid-headless-sidecars-'))
     try {
       const scenario: HeadlessScenario = {
         name: 'retained-pin',
@@ -1135,7 +1135,7 @@ describe('headless recorded-session snapshots', () => {
         { type: 'system/message', seq: 2, time: 3, data: {
           turn: 1, step: 1,
           message: { role: 'system', content: [{ type: 'text', text: 'fresh system prompt' }],
-            source: { kind: 'plugin', plugin: '@anotherharness/ah-system-prompt' }, id: 'fresh-msg' },
+            source: { kind: 'plugin', plugin: '@squidharness/squid-system-prompt' }, id: 'fresh-msg' },
         }, surfaceOp: 'append' },
         {
           type: 'request/header',
@@ -1208,7 +1208,7 @@ describe('headless recorded-session snapshots', () => {
       || mode === 'record' && scenario.manifest.sessionFormat !== undefined
     const scenarioTest = skipped ? it.skip : mode === 'replay' ? it.concurrent : it
     const inputLabel = retainedToolInput === undefined ? '' : ' from retained V3 input'
-    scenarioTest(`${mode}s ${scenario.name}${inputLabel} through ah --profile headless`, async () => {
+    scenarioTest(`${mode}s ${scenario.name}${inputLabel} through squid --profile headless`, async () => {
       let fixtureFiles = retainedToolInput === undefined
         ? sessionFixtureNames(await readdir(scenario.dir)) : [retainedToolInput]
       let fixtures = await fixtureSessions(scenario, fixtureFiles)
@@ -1249,10 +1249,10 @@ describe('headless recorded-session snapshots', () => {
       try {
         result = await runLoaderSmoke({
           label: `${scenario.name} headless snapshot`,
-          tempDirPrefix: 'ah-log-snap-',
+          tempDirPrefix: 'squid-log-snap-',
           ...(scenario.name === 'compaction-recovery' ? await compactionWorkspaceOptions() : {}),
           ...(scenario.manifest.workspace?.parent === 'outside-temp' ? { tempDirParent: outsideTempWorkspaceParent() } : {}),
-          binScript: ahBin,
+          binScript: squidBin,
           sourceImport: 'tsx/esm',
           configPath: join(baseComposition.dir, 'cordis.yml'),
           binArgs: [
@@ -1266,28 +1266,28 @@ describe('headless recorded-session snapshots', () => {
             ? 0
             : 1,
           env: {
-            AH_SNAPSHOT: replaying ? 'replay' : 'record',
-            AH_SNAPSHOT_PROVIDER: model.provider,
-            AH_SNAPSHOT_MODEL: model.model,
-            AH_SNAPSHOT_SPILL_ROOT: spillRoot,
-            AH_SNAPSHOT_SPILL_LOCATOR_ROOT: locatorRoot,
-            AH_SNAPSHOT_FILE: join(scenario.dir, fixtureFiles[0] as string),
+            SQUID_SNAPSHOT: replaying ? 'replay' : 'record',
+            SQUID_SNAPSHOT_PROVIDER: model.provider,
+            SQUID_SNAPSHOT_MODEL: model.model,
+            SQUID_SNAPSHOT_SPILL_ROOT: spillRoot,
+            SQUID_SNAPSHOT_SPILL_LOCATOR_ROOT: locatorRoot,
+            SQUID_SNAPSHOT_FILE: join(scenario.dir, fixtureFiles[0] as string),
             ...(replaying && fixtureFiles.length > 1
-              ? { AH_SNAPSHOT_CHILD_FILES: fixtureFiles.slice(1).map(file => join(scenario.dir, file)).join(delimiter) }
+              ? { SQUID_SNAPSHOT_CHILD_FILES: fixtureFiles.slice(1).map(file => join(scenario.dir, file)).join(delimiter) }
               : {}),
             ...(replaying && scenario.manifest.replay?.override === true
-              ? { AH_SNAPSHOT_OVERRIDE: join(scenario.dir, 'replay.override.json') }
+              ? { SQUID_SNAPSHOT_OVERRIDE: join(scenario.dir, 'replay.override.json') }
               : {}),
             ...(scenario.manifest.permission === undefined
               ? {}
-              : { AH_PERMISSION_MODE: scenario.manifest.permission }),
+              : { SQUID_PERMISSION_MODE: scenario.manifest.permission }),
             ...scenario.manifest.environment,
             ...(scenario.name === 'mcp-resources' || scenario.name === 'mcp-resources-ptc' ? {
-              AH_MCP_RESOURCES_FIXTURE: join(repoRoot, 'packages/mcp/mcp-client/tests/fixtures/resources-server.ts'),
+              SQUID_MCP_RESOURCES_FIXTURE: join(repoRoot, 'packages/mcp/mcp-client/tests/fixtures/resources-server.ts'),
             } : {}),
             NODE_OPTIONS: [process.env.NODE_OPTIONS, '--disable-warning=ExperimentalWarning'].filter(Boolean).join(' '),
-            AH_TELEMETRY_DISABLED: '1',
-            ...(mcpDemo === undefined ? {} : { AH_MCP_DEMO_URL: mcpDemo.url }),
+            SQUID_TELEMETRY_DISABLED: '1',
+            ...(mcpDemo === undefined ? {} : { SQUID_MCP_DEMO_URL: mcpDemo.url }),
           },
           prepare: async (cwd) => {
             if (scenario.manifest.workspace?.parent === 'outside-temp') assertWorkspaceOutsideTemp(cwd)
@@ -1296,7 +1296,7 @@ describe('headless recorded-session snapshots', () => {
               materializeProfilePatch(source, cwd, 'headless', join(cwd, patchRoot), index)
             })
             if (mcpDemo !== undefined) {
-              const profileDir = join(cwd, '.ah/profiles/headless')
+              const profileDir = join(cwd, '.squid/profiles/headless')
               await mkdir(profileDir, { recursive: true })
               await copyFile(join(scenario.dir, 'profile.patch.yml'), join(profileDir, 'cordis.patch.yml'))
             }
@@ -1315,7 +1315,7 @@ describe('headless recorded-session snapshots', () => {
               expect(log).toContain('mcp__demo__ping')
               expect(log).toContain('pong')
               expect(mcpDemo.calls).toEqual(['ping'])
-              const saved = await readFile(join(cwd, '.ah/profiles/headless/cordis.patch.yml'), 'utf8')
+              const saved = await readFile(join(cwd, '.squid/profiles/headless/cordis.patch.yml'), 'utf8')
               expect(saved).toContain('id: demo')
               expect(saved).toContain('disabled: false')
             }

@@ -1,9 +1,9 @@
 /** Failed background cleanup remains actionable after the originating tab disappears. */
 import type { ReactNode } from 'react'
-import type { TerminalCloseFailure } from '@anotherharness/ah-api-terminal-controller/client'
-import type { WebTerminalId } from '@anotherharness/ah-api-terminal-controller/types'
-import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type {} from '@anotherharness/ah-client-ui-layout/client'
+import type { TerminalCloseFailure } from '@squidharness/squid-api-terminal-controller/client'
+import type { WebTerminalId } from '@squidharness/squid-api-terminal-controller/types'
+import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-layout/client'
 import type {} from './locales.ts'
 import css from './TerminalCleanup.module.css'
 

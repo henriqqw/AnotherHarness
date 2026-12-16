@@ -6,21 +6,21 @@ import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@anotherharness/cordis'
-import type { Plugin } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import BrowserUse from '@anotherharness/ah-browser-use'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import Tools from '@anotherharness/ah-tools'
-import Llm from '@anotherharness/ah-llm'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import Sessions, { SessionId } from '@anotherharness/ah-session'
-import Agents from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import Projections from '@anotherharness/ah-session-projection'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import WorkingDirectory from '@anotherharness/ah-working-directory'
+import { Context } from '@squidharness/cordis'
+import type { Plugin } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import BrowserUse from '@squidharness/squid-browser-use'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import Tools from '@squidharness/squid-tools'
+import Llm from '@squidharness/squid-llm'
+import { ToolCallId } from '@squidharness/squid-llm'
+import Sessions, { SessionId } from '@squidharness/squid-session'
+import Agents from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import Projections from '@squidharness/squid-session-projection'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import WorkingDirectory from '@squidharness/squid-working-directory'
 import { expect, vi } from 'vitest'
 import type { BrowserMcpConfig } from '../src/mcp.ts'
 
@@ -30,13 +30,13 @@ export async function verifyMcpBrowser(
   navigate: { name: string; arguments(url: string): Record<string, unknown> },
   mode: 'launch' | 'attach',
 ): Promise<void> {
-  const executable = process.env.AH_BROWSER_EXECUTABLE!
-  const root = await mkdtemp(join(tmpdir(), 'ah-browser-upstream-'))
+  const executable = process.env.SQUID_BROWSER_EXECUTABLE!
+  const root = await mkdtemp(join(tmpdir(), 'squid-browser-upstream-'))
   const observed = new Set<string>()
   const server = createServer((request, response) => {
     observed.add(request.url!)
     response.writeHead(200, { 'Content-Type': 'text/html' })
-    response.end('<!doctype html><title>AH browser fixture</title><h1>Browser integration works</h1>')
+    response.end('<!doctype html><title>SQUID browser fixture</title><h1>Browser integration works</h1>')
   })
   const ctx = new Context()
   let external: ReturnType<typeof spawn> | undefined

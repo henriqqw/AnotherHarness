@@ -3,12 +3,12 @@
  * dialog controller, plus the routing between them. A message target puts a
  * selected judgment through the message controller; the Session target records
  * through the `sessionFeedback` Remote.
- * @module @anotherharness/ah-client-ui-message-feedback/client/surface
+ * @module @squidharness/squid-client-ui-message-feedback/client/surface
  */
 
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { FeedbackRecord } from '@anotherharness/ah-command-feedback/types'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { FeedbackRecord } from '@squidharness/squid-command-feedback/types'
 import { MessageFeedbackController, describe, type MessageFeedbackActionResult } from './controller.ts'
 import { FeedbackDialogController } from './dialog.ts'
 

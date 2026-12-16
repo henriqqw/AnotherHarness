@@ -1,8 +1,8 @@
 /** Turn changes use a compact single-file card or a header with a folded file list. */
 import { useEffect, useId, useRef, useState } from 'react'
-import { resolveWorkspacePath } from '@anotherharness/ah-util-workspace-path'
-import { FileTypeIcon, HoverCard, IconChevronDownOutlineRegular, IconChevronUpOutlineRegular } from '@anotherharness/ah-client-ui-primitives'
-import type { InjectFace, PropsLocale, SessionStandardProps } from '@anotherharness/ah-client-ui-slots'
+import { resolveWorkspacePath } from '@squidharness/squid-util-workspace-path'
+import { FileTypeIcon, HoverCard, IconChevronDownOutlineRegular, IconChevronUpOutlineRegular } from '@squidharness/squid-client-ui-primitives'
+import type { InjectFace, PropsLocale, SessionStandardProps } from '@squidharness/squid-client-ui-slots'
 import { changesDiffUrl, type ChangesSummary } from '../changes.ts'
 import type { DeliverablesInjected } from './Deliverables.tsx'
 import { FileDiff } from './FileDiff.tsx'

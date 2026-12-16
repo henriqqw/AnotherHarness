@@ -3,7 +3,7 @@ description: "在普通 Cordis YAML 中定义 Agent 的子插件列表。可同�
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-agent-preset
+# @squidharness/squid-agent-preset
 
 [English](README.md) | 中文
 
@@ -27,11 +27,11 @@ kind: "package-reference"
 
 ```yaml
 - id: agent-preset-registry
-  name: '@anotherharness/ah-agent-preset-registry'
+  name: '@squidharness/squid-agent-preset-registry'
   config:
     default: standard
 - id: preset-standard
-  name: '@anotherharness/ah-agent-preset'
+  name: '@squidharness/squid-agent-preset'
   config:
     id: standard
     plugins: []

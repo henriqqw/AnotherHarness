@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { modelListingRequest } from '@anotherharness/ah-llm'
-import type { LlmHealthRequest, ModelListingProtocol } from '@anotherharness/ah-llm'
+import { modelListingRequest } from '@squidharness/squid-llm'
+import type { LlmHealthRequest, ModelListingProtocol } from '@squidharness/squid-llm'
 import { mount, stubFetch } from './harness.ts'
 import type { ScriptedHealth } from './harness.ts'
 

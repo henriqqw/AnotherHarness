@@ -2,14 +2,14 @@
 import assert from 'node:assert/strict'
 import { writeFile } from 'node:fs/promises'
 import { basename } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import { boot } from '@anotherharness/ah-app-boot'
-import type { SubprocessHandle } from '@anotherharness/ah-subprocess'
-import type {} from '@anotherharness/ah-ssh'
-import type {} from '@anotherharness/ah-fs-ssh'
-import type {} from '@anotherharness/ah-subprocess-ssh'
-import type {} from '@anotherharness/ah-sandbox-ssh'
-import type {} from '@anotherharness/ah-ptc-runtime-node'
+import { Context } from '@squidharness/cordis'
+import { boot } from '@squidharness/squid-app-boot'
+import type { SubprocessHandle } from '@squidharness/squid-subprocess'
+import type {} from '@squidharness/squid-ssh'
+import type {} from '@squidharness/squid-fs-ssh'
+import type {} from '@squidharness/squid-subprocess-ssh'
+import type {} from '@squidharness/squid-sandbox-ssh'
+import type {} from '@squidharness/squid-ptc-runtime-node'
 
 const [configPath, reportPath, sandbox] = process.argv.slice(2)
 if (configPath === undefined || reportPath === undefined || !['required', 'unavailable', 'portable'].includes(sandbox ?? '')) throw new Error('Artifact driver requires config, report, and expected sandbox availability')
@@ -55,7 +55,7 @@ try {
   assert.equal(await completed(ordinary), 'ordinary')
   assert.equal(ordinary.collected.stderr?.readFrom(0).text, 'diagnostic')
   checks.push('managed-process-output')
-  if (process.env.AH_VERIFY_NO_NODE === '1') {
+  if (process.env.SQUID_VERIFY_NO_NODE === '1') {
     assert.equal(await completed(ctx.subprocess.spawn({ ...options, argv: ['/bin/sh', '-c', 'set -e; if command -v node; then exit 90; fi; test ! -e /usr/bin/node; test ! -e /usr/local/bin/node; printf no-node'] })), 'no-node')
     checks.push('target-has-no-node')
   }
@@ -102,7 +102,7 @@ try {
   assert(result.logs.join('').includes('worker-output'))
   assert.equal(await ctx.fs.readText(await ctx.fs.resolve(`${root}/ptc.txt`)), 'embedded')
   const locked = await runtime.run(runtime.resolve({
-    program: 'const fs=await import("node:fs"); const {tryLockExclusive}=await import("@anotherharness/node-addon-system/flock"); const fd=fs.openSync("native-lock","w"); try { await tryLockExclusive(fd); return "locked" } finally { fs.closeSync(fd) }',
+    program: 'const fs=await import("node:fs"); const {tryLockExclusive}=await import("@squidharness/node-addon-system/flock"); const fd=fs.openSync("native-lock","w"); try { await tryLockExclusive(fd); return "locked" } finally { fs.closeSync(fd) }',
     bindings: [], cwd: root, sandboxPolicy: policy,
   }))
   assert.equal(locked.error, undefined, JSON.stringify(locked))
@@ -113,7 +113,7 @@ try {
   checks.push('embedded-ptc-and-deadline')
 
   if (sandbox === 'required') {
-    const runner = process.env.AH_EXPECT_SANDBOX_RUNNER
+    const runner = process.env.SQUID_EXPECT_SANDBOX_RUNNER
     if (runner !== undefined) {
       const invocation = await ctx.sandbox.confine(['/bin/sh', '-c', 'true'], { mode: 'read-only', workspaceRoot: root })
       assert.equal(basename(invocation.argv[0]!), runner)

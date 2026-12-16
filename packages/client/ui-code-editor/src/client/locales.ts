@@ -1,10 +1,10 @@
 /** Code editor copy: toolbar, conflict banner, status bar, and failures. */
-import type {} from '@anotherharness/ah-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-slots'
 
 /** This package's locale namespace. */
 export const NS = 'codeEditor'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Code editor toolbar, conflict, status bar, and failure copy. */
     codeEditor: keyof typeof zh

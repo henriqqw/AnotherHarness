@@ -1,12 +1,12 @@
 /** Stable Client source identity with a fresh descriptor for each WebSocket generation. */
 
-import { randomUUID } from '@anotherharness/ah-util-crypto'
+import { randomUUID } from '@squidharness/squid-util-crypto'
 import { inspectorId } from '../../shared/identity.ts'
 import type { InspectorSourceDescriptor } from '../../shared/bridge/messages/observation.ts'
 import { bridgeCapabilities } from '../cdp/index.ts'
 
-const CLIENT_SOURCE_STORAGE_KEY = 'ah.experimental-inspector.client-source-id.v0'
-const CLIENT_SOURCE_LOCK_PREFIX = 'ah.experimental-inspector.client-source:'
+const CLIENT_SOURCE_STORAGE_KEY = 'squid.experimental-inspector.client-source-id.v0'
+const CLIENT_SOURCE_LOCK_PREFIX = 'squid.experimental-inspector.client-source:'
 
 /** Owns one browser realm's stable source id across transport reconnects. */
 export class ClientRealmSource {

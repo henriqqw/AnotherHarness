@@ -243,7 +243,7 @@ export class ClientRuntimeRouter {
     if (capability === undefined) return
     const target: ClientRuntimeTarget = {
       contextId: this.nextContextId--,
-      uniqueContextId: `ah-client:${source.sourceId}:${source.generation}`,
+      uniqueContextId: `squid-client:${source.sourceId}:${source.generation}`,
       source,
       capability,
     }

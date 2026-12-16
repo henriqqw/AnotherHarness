@@ -3,23 +3,23 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import { ToolCallId, ReasoningEffortId } from '@anotherharness/ah-llm'
-import { TOOL_ABORTED_BEFORE_DISPATCH } from '@anotherharness/ah-tools'
-import { assembleContextFor } from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import SubagentRuntime from '@anotherharness/ah-subagent'
-import type { SubagentStartRequest } from '@anotherharness/ah-subagent'
-import * as SubagentSpawn from '@anotherharness/ah-subagent-spawn-in-process'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import { ToolCallId, ReasoningEffortId } from '@squidharness/squid-llm'
+import { TOOL_ABORTED_BEFORE_DISPATCH } from '@squidharness/squid-tools'
+import { assembleContextFor } from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import SubagentRuntime from '@squidharness/squid-subagent'
+import type { SubagentStartRequest } from '@squidharness/squid-subagent'
+import * as SubagentSpawn from '@squidharness/squid-subagent-spawn-in-process'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import { loadStoredSession } from '../../subagent/tests/persistence-helpers.ts'
 import * as mock from './scripted-provider.ts'
 import * as tool from '../src/index.ts'
-import { SessionId } from '@anotherharness/ah-session'
+import { SessionId } from '@squidharness/squid-session'
 import {
   callSubagent,
   disposeSetupProvider,
@@ -45,14 +45,14 @@ async function delegationGuidance(ctx: Context, agent?: Agent): Promise<string[]
 }
 
 /**
- * Drives the REAL plugin body: mounts `ah-tool-subagent` on a real
+ * Drives the REAL plugin body: mounts `squid-tool-subagent` on a real
  * `ToolRuntime` + `SubagentRuntime`, with a package-local scripted child
  * boundary, and invokes the registered `subagent` tool through
  * `ctx.tools.execute`. Everything downstream of the child boundary is the
  * shipping code path.
  */
 
-describe('ah-tool-subagent', () => {
+describe('squid-tool-subagent', () => {
 
   it('rejects configured child agent options at mount when the provider cannot apply them', async () => {
     await expect(setup(
@@ -698,7 +698,7 @@ describe('ah-tool-subagent', () => {
   })
 })
 
-describe('ah-tool-subagent local activation', () => {
+describe('squid-tool-subagent local activation', () => {
   const fixtures: { ctx: Context; root: string }[] = []
   afterEach(async () => {
     for (const { ctx, root } of fixtures.splice(0)) {
@@ -710,7 +710,7 @@ describe('ah-tool-subagent local activation', () => {
   /** Boot the real continuable stack without any model-facing follow-up adapter. */
   async function continuableSetup() {
     const ctx = new Context()
-    const root = mkdtempSync(path.join(tmpdir(), 'ah-tool-subagent-continuable-'))
+    const root = mkdtempSync(path.join(tmpdir(), 'squid-tool-subagent-continuable-'))
     fixtures.push({ ctx, root })
     await mountAgentLoopTestDependencies(ctx)
     await ctx.plugin(JsonlSessionPersistence, { root })

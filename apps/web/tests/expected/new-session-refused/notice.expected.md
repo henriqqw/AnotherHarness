@@ -1,1 +1,1 @@
-- alert: "新建会话失败：agent-preset/invalid: ghost (@anotherharness/ah-no-such-plugin): never started"
+- alert: "新建会话失败：agent-preset/invalid: ghost (@squidharness/squid-no-such-plugin): never started"

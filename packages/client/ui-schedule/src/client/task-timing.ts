@@ -2,11 +2,11 @@
  * Exact rule snapshots, editable timing fields, the injected task update callback, and Host
  * failure mapping; zone interpretation belongs to the Host.
  */
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
 import type {
   ScheduleRecord, ScheduleUpdateRequest, ScheduleUpdateResult,
-} from '@anotherharness/ah-schedule/client'
-import { assertNever } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-schedule/client'
+import { assertNever } from '@squidharness/squid-util-values'
 import type { TaskManagerKey } from './task-manager-locales.ts'
 
 /** Task mutation callback injected by the task catalog owner. */

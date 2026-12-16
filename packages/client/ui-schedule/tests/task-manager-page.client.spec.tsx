@@ -3,12 +3,12 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { act, cleanup, fireEvent, isInaccessible, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { bindSnapshotSelector, makeTranslate, RemoteError } from '@anotherharness/ah-client-test-runtime'
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
-import type { SessionListState } from '@anotherharness/ah-api-session-controller/client'
-import type { WorkspaceSnapshot } from '@anotherharness/ah-api-workspace-controller/client'
-import type { ScheduleCatalogEntry, ScheduleDeleteResult, ScheduleId, ScheduleUpdateResult } from '@anotherharness/ah-schedule/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { bindSnapshotSelector, makeTranslate, RemoteError } from '@squidharness/squid-client-test-runtime'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
+import type { SessionListState } from '@squidharness/squid-api-session-controller/client'
+import type { WorkspaceSnapshot } from '@squidharness/squid-api-workspace-controller/client'
+import type { ScheduleCatalogEntry, ScheduleDeleteResult, ScheduleId, ScheduleUpdateResult } from '@squidharness/squid-schedule/client'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { TaskManagerPage, type TaskManagerPageProps } from '../src/client/TaskManagerPage.tsx'
 import { TaskManagerIcon } from '../src/client/TaskManagerIcon.tsx'
 import { createCatalogSource, type CatalogSnapshot } from '../src/client/catalog-source.ts'
@@ -3782,7 +3782,7 @@ describe('Mock detail metrics shared with the task list', () => {
     // The Plugins page's macOS head clearance above that same row inset, so the
     // heading clears the hiddenInset titlebar and keeps the 76px total offset.
     expect(stylesheet).toMatch(
-      /\[data-platform='darwin'\][^{]*\.pageHeading\s*\{[^}]*padding-top:\s*calc\(28px \+ var\(--ah-frame-top-clearance, 0px\)\);/,
+      /\[data-platform='darwin'\][^{]*\.pageHeading\s*\{[^}]*padding-top:\s*calc\(28px \+ var\(--squid-frame-top-clearance, 0px\)\);/,
     )
     // The column keeps no top inset of its own, on either platform.
     expect(stylesheet).not.toMatch(

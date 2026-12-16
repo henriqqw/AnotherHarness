@@ -1,7 +1,7 @@
-import { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { TimeoutReason } from '@anotherharness/ah-timeout'
-import { boot } from '@anotherharness/ah-app-boot'
+import { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { TimeoutReason } from '@squidharness/squid-timeout'
+import { boot } from '@squidharness/squid-app-boot'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
 import { once } from 'node:events'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
@@ -217,7 +217,7 @@ describe('anonymous translator', () => {
 
   it('boots a real Loader composition and translates through its configured provider', async () => {
     const { config, requests } = await fixture((_req, res) => { json(res, bingPayload) })
-    const root = await mkdtemp(join(tmpdir(), 'ah-translator-composition-'))
+    const root = await mkdtemp(join(tmpdir(), 'squid-translator-composition-'))
     cleanups.push(async () => { await rm(root, { recursive: true, force: true }) })
     const source = await readFile(new URL('./fixtures/cordis.yml', import.meta.url), 'utf8')
     const path = join(root, 'cordis.yml')

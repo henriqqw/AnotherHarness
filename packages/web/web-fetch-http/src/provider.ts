@@ -1,16 +1,16 @@
 /**
  * Safe HTTP(S) retrieval for `ctx.web`: validates and pins public IP destinations, follows
  * only same-origin redirects, enforces time and size limits, classifies and decodes text,
- * and leaves presentation to `@anotherharness/ah-tool-web`. Requests carry no browser cookies
+ * and leaves presentation to `@squidharness/squid-tool-web`. Requests carry no browser cookies
  * or ambient credentials.
- * @module @anotherharness/ah-web-fetch-http/provider
+ * @module @squidharness/squid-web-fetch-http/provider
  */
 
-import { WebError } from '@anotherharness/ah-web'
-import type { WebFetchBody, WebFetchProvider, WebFetchRequest, WebFetchResult } from '@anotherharness/ah-web'
-import { deadline, timeoutOf } from '@anotherharness/ah-timeout'
+import { WebError } from '@squidharness/squid-web'
+import type { WebFetchBody, WebFetchProvider, WebFetchRequest, WebFetchResult } from '@squidharness/squid-web'
+import { deadline, timeoutOf } from '@squidharness/squid-timeout'
 import type { Response } from 'undici'
-import { proxyRouteFor } from '@anotherharness/ah-http-proxy'
+import { proxyRouteFor } from '@squidharness/squid-http-proxy'
 import { isNonPublicIpLiteral, publicHttpNetwork } from './network.ts'
 import type { PublicAddress } from './network.ts'
 import { classifyContentType, decoderForCharset, isSameOrigin, parseCharset, validateFetchUrl } from './policy.ts'

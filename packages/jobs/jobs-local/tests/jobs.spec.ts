@@ -1,18 +1,18 @@
 import { describe, expect, expectTypeOf, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { Session, SessionId } from '@anotherharness/ah-session'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import { bindScopeParent, createScope, scopeOf } from '@anotherharness/ah-scope'
-import type { ScopeKey } from '@anotherharness/ah-scope'
-import { JobId } from '@anotherharness/ah-jobs'
+import { Context } from '@squidharness/cordis'
+import { Session, SessionId } from '@squidharness/squid-session'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import { bindScopeParent, createScope, scopeOf } from '@squidharness/squid-scope'
+import type { ScopeKey } from '@squidharness/squid-scope'
+import { JobId } from '@squidharness/squid-jobs'
 import type {
   JobEvent, JobEventFilter, JobHandle, JobHooks, JobKind, JobOutcome, JobOutputSource, JobSpec, JobView,
-} from '@anotherharness/ah-jobs'
-import LocalJobRegistry, { type Config as JobsConfig } from '@anotherharness/ah-jobs-local'
-import { unsupportedInbox } from '@anotherharness/ah-agent-loop-testkit'
+} from '@squidharness/squid-jobs'
+import LocalJobRegistry, { type Config as JobsConfig } from '@squidharness/squid-jobs-local'
+import { unsupportedInbox } from '@squidharness/squid-agent-loop-testkit'
 
-declare module '@anotherharness/ah-jobs' {
+declare module '@squidharness/squid-jobs' {
   interface JobKindMap {
     'test-task': 'test-task'
     workflow: 'workflow'
@@ -168,7 +168,7 @@ describe('LocalJobRegistry.start', () => {
     const ctx = new Context()
     await ctx.plugin(LocalJobRegistry)
     expect(() => ctx.jobs.start(producer().spec))
-      .toThrow('background jobs unavailable: no job controller serves this agent (load @anotherharness/ah-tool-jobs in its composition)')
+      .toThrow('background jobs unavailable: no job controller serves this agent (load @squidharness/squid-tool-jobs in its composition)')
   })
 
   it('refuses an owner whose own composition attaches no controller', async () => {

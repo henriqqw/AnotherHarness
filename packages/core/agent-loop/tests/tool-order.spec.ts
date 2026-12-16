@@ -1,4 +1,4 @@
-import { createUserMessage } from '@anotherharness/ah-llm'
+import { createUserMessage } from '@squidharness/squid-llm'
 /**
  * Loop-level tool-order determinism: the request/header event — and therefore the frozen
  * request the adapter receives — carries the assembly's canonical tool order (system-prompt's
@@ -8,16 +8,16 @@ import { createUserMessage } from '@anotherharness/ah-llm'
  */
 
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import LlmRuntime from '@anotherharness/ah-llm'
-import SessionStore, { SessionId, foldRequestHeader } from '@anotherharness/ah-session'
-import SystemPrompt, { TOOL_ORDER_REST } from '@anotherharness/ah-system-prompt'
-import type { Config as SystemPromptConfig } from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { defineContentToolFixture } from '@anotherharness/ah-tools'
-import AgentRegistry, { type Agent } from '@anotherharness/ah-agent'
+import { Context } from '@squidharness/cordis'
+import LlmRuntime from '@squidharness/squid-llm'
+import SessionStore, { SessionId, foldRequestHeader } from '@squidharness/squid-session'
+import SystemPrompt, { TOOL_ORDER_REST } from '@squidharness/squid-system-prompt'
+import type { Config as SystemPromptConfig } from '@squidharness/squid-system-prompt'
+import ToolRuntime, { defineContentToolFixture } from '@squidharness/squid-tools'
+import AgentRegistry, { type Agent } from '@squidharness/squid-agent'
 
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 import { MockAdapter, textResponse } from './mock-adapter.ts'
 
 async function harness(adapter: MockAdapter, toolOrder?: SystemPromptConfig['toolOrder']) {

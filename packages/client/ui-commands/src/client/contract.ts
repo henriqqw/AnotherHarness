@@ -4,9 +4,9 @@
  * consume its registration and dismissal operations.
  */
 import type { ComponentType } from 'react'
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type { ClientSessionContext } from '@anotherharness/ah-client-ui-input-trigger/client'
-import type { IconProps } from '@anotherharness/ah-client-ui-primitives'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type { ClientSessionContext } from '@squidharness/squid-client-ui-input-trigger/client'
+import type { IconProps } from '@squidharness/squid-client-ui-primitives'
 
 /** Copy for an option that must be acknowledged before onSelect can run. */
 export interface SelectConfirmation {

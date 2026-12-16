@@ -1,20 +1,20 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import { Session, SessionId } from '@anotherharness/ah-session'
-import { SESSION_FORMAT_VERSION } from '@anotherharness/ah-session/types'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { TOOL_ABORTED } from '@anotherharness/ah-tools'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import { provideWorkingDirectoryFixture, unsupportedInbox } from '@anotherharness/ah-agent-loop-testkit'
-import LocalJobRegistry from '@anotherharness/ah-jobs-local'
-import * as ToolTasks from '@anotherharness/ah-tool-jobs'
-import { ShellExecutor } from '@anotherharness/ah-shell'
-import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess } from '@anotherharness/ah-shell'
+import { Context } from '@squidharness/cordis'
+import { ToolCallId } from '@squidharness/squid-llm'
+import { Session, SessionId } from '@squidharness/squid-session'
+import { SESSION_FORMAT_VERSION } from '@squidharness/squid-session/types'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { TOOL_ABORTED } from '@squidharness/squid-tools'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import { provideWorkingDirectoryFixture, unsupportedInbox } from '@squidharness/squid-agent-loop-testkit'
+import LocalJobRegistry from '@squidharness/squid-jobs-local'
+import * as ToolTasks from '@squidharness/squid-tool-jobs'
+import { ShellExecutor } from '@squidharness/squid-shell'
+import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess } from '@squidharness/squid-shell'
 import { renderPwshPromoted } from '../src/render.ts'
-import * as ToolPwsh from '@anotherharness/ah-tool-pwsh'
-import * as BashEnvPlugin from '@anotherharness/ah-shell-env'
+import * as ToolPwsh from '@squidharness/squid-tool-pwsh'
+import * as BashEnvPlugin from '@squidharness/squid-shell-env'
 import { processSources, ringDelta } from '../src/background.ts'
 
 const testToolSignal = new AbortController().signal
@@ -65,7 +65,7 @@ class FakePwsh extends ShellExecutor {
       onExpiry: request.onExpiry ?? 'kill',
       stdoutMaxBytes: request.stdoutMaxBytes ?? 64_000,
       ...request.signal ? { signal: request.signal } : {},
-      ...request.ahEnv !== undefined ? { ahEnv: request.ahEnv } : {},
+      ...request.squidEnv !== undefined ? { squidEnv: request.squidEnv } : {},
       sandboxPolicy: request.sandboxPolicy,
     }
   }
@@ -447,7 +447,7 @@ describe('foreground commands as jobs (pwsh)', () => {
   })
 
   it('runs under the deadline kill when no job controller serves the owner', async () => {
-    // The same composition minus ah-tool-jobs: the registry exists, so the
+    // The same composition minus squid-tool-jobs: the registry exists, so the
     // job-backed variant is registered, but admission refuses at the start
     // and the call runs under the executor's deadline instead.
     const ctx = new Context()

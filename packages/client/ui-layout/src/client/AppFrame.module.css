@@ -24,15 +24,15 @@
 
 /* The Windows caption row remains outside every conversation and file panel. */
 :global([data-windows-titlebar]) .frame {
-  --ah-windows-content-radius: 16px;
+  --squid-windows-content-radius: 16px;
   box-sizing: border-box;
-  padding-top: var(--ah-windows-titlebar-height);
+  padding-top: var(--squid-windows-titlebar-height);
   background: var(--dsw-specific-sidebar-fill);
 }
 
 :global([data-windows-titlebar]) .centerCol {
   background: var(--dsw-alias-bg-base);
-  border-radius: var(--ah-windows-content-radius) 0 0 0;
+  border-radius: var(--squid-windows-content-radius) 0 0 0;
   corner-shape: round;
 }
 
@@ -40,7 +40,7 @@
   content: '';
   position: absolute;
   inset: 0 0 auto;
-  height: var(--ah-windows-titlebar-height);
+  height: var(--squid-windows-titlebar-height);
   background: var(--dsw-specific-sidebar-fill);
   -webkit-app-region: drag;
 }
@@ -86,25 +86,25 @@
    Declared on the root element rather than the frame so
    overlays portalled to document.body inherit it too. */
 :global(html[data-platform='darwin']) {
-  --ah-frame-top-clearance: 48px;
+  --squid-frame-top-clearance: 48px;
 }
 
 /* In-frame Windows content already clears the caption through .frame padding. */
 :global(html[data-windows-titlebar]) {
-  --ah-frame-top-clearance: var(--ah-windows-titlebar-height);
-  --ah-frame-chrome-top: var(--ah-windows-titlebar-height);
+  --squid-frame-top-clearance: var(--squid-windows-titlebar-height);
+  --squid-frame-chrome-top: var(--squid-windows-titlebar-height);
 }
 
 /* Portalled overlays share a viewport inset without adding space to entry pages. */
 :global(html[data-platform='darwin']),
 :global(html[data-windows-titlebar]) {
-  --ah-frame-overlay-top: calc(var(--ah-frame-top-clearance) + 20px);
+  --squid-frame-overlay-top: calc(var(--squid-frame-top-clearance) + 20px);
 }
 
 :global(html[data-platform='darwin'][data-fullscreen]),
 :global(html[data-windows-titlebar][data-fullscreen]) {
-  --ah-frame-overlay-top: 20px;
-  --ah-frame-chrome-top: 0px;
+  --squid-frame-overlay-top: 20px;
+  --squid-frame-chrome-top: 0px;
 }
 
 :global([data-platform='darwin']) .sidebarCol {
@@ -176,7 +176,7 @@
    (28 + 8 + 28), then 8px of air. Main panels whose content reaches the
    top-left corner pad by this. */
 :global([data-platform='darwin']) .frame[data-sidebar-collapsed] {
-  --ah-frame-leading-clearance: 160px;
+  --squid-frame-leading-clearance: 160px;
 }
 
 /* Fullscreen hides the traffic lights (preload mirrors the window state onto
@@ -185,7 +185,7 @@
    expanded sidebar strip's inline padding (ui-sidebar .topStrip), so
    collapsing never shifts the toggle. */
 :global([data-platform='darwin'][data-fullscreen]) .frame[data-sidebar-collapsed] {
-  --ah-frame-leading-clearance: 84px;
+  --squid-frame-leading-clearance: 84px;
 }
 
 :global([data-platform='darwin'][data-fullscreen]) .leadingSeat {

@@ -1,9 +1,9 @@
-import type { LlmFailure } from '@anotherharness/ah-llm/types'
+import type { LlmFailure } from '@squidharness/squid-llm/types'
 import type { RetryId } from './brand.ts'
 
 export type { RetryId }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /** Durable, non-surface record of one provider-routed retry scheduled after a failed request attempt. */
     'llm/retry': LlmRetryEventData

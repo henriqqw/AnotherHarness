@@ -5,9 +5,9 @@
  * one-shot convenience method.
  */
 
-import { BlockAssembler } from '@anotherharness/ah-llm'
-import type { Context } from '@anotherharness/cordis'
-import type { AssistantMessage, FinishReason, GenerateOptions, TokenUsage } from '@anotherharness/ah-llm'
+import { BlockAssembler } from '@squidharness/squid-llm'
+import type { Context } from '@squidharness/cordis'
+import type { AssistantMessage, FinishReason, GenerateOptions, TokenUsage } from '@squidharness/squid-llm'
 
 export interface AssembledResult {
   message: AssistantMessage

@@ -18,13 +18,13 @@
  * record goes away the bucket and the tab's listing bookkeeping are forgotten,
  * so no later settlement writes to it.
  */
-import type { ClientRemote, RemoteResult } from '@anotherharness/ah-api-remotes/client'
-import type { BoundActions } from '@anotherharness/ah-client-store'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { ClientRemote, RemoteResult } from '@squidharness/squid-api-remotes/client'
+import type { BoundActions } from '@squidharness/squid-client-store'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type { DirLevel, createFilesStore } from './store.ts'
-import type { WorkspaceFileWatchFrame } from '@anotherharness/ah-api-workspace-files/types'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
+import type { WorkspaceFileWatchFrame } from '@squidharness/squid-api-workspace-files/types'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
 import { DirectoryNode } from './directory-node.ts'
 
 /**

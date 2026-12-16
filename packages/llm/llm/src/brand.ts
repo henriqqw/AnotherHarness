@@ -1,16 +1,16 @@
 /**
- * ah-llm's owned branded ids: tool-call correlation and provider request
+ * squid-llm's owned branded ids: tool-call correlation and provider request
  * diagnostics.
  *
  * The `Branded<B>` primitive and stateless constructor live in
- * `@anotherharness/ah-brand` so every owner of a cross-boundary id can brand it
- * without depending on ah-llm; see that package's README for the
+ * `@squidharness/squid-brand` so every owner of a cross-boundary id can brand it
+ * without depending on squid-llm; see that package's README for the
  * nominal-typing policy.
  *
- * @module @anotherharness/ah-llm/brand
+ * @module @squidharness/squid-llm/brand
  */
 
-import { brandString, type Branded } from '@anotherharness/ah-brand'
+import { brandString, type Branded } from '@squidharness/squid-brand'
 
 /** Stable identity carried by one message across inbox, log, and model-request boundaries. */
 export type MessageId = Branded<'MessageId'>

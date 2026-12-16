@@ -1,5 +1,5 @@
-import type { Context } from '@anotherharness/cordis'
-import type { CredentialProvider, CredentialRecord } from '@anotherharness/ah-credentials'
+import type { Context } from '@squidharness/cordis'
+import type { CredentialProvider, CredentialRecord } from '@squidharness/squid-credentials'
 
 /** Mutable credential-record double for Connection authentication tests. */
 export class RecordCredentials {

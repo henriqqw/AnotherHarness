@@ -1,8 +1,8 @@
 /** Fire-and-forget webhook rule registry and Workspace-backed Session runtime. */
 
-import { Context, Service } from '@anotherharness/cordis'
-import { errorChain } from '@anotherharness/ah-llm'
-import { deepFreeze, snapshotJsonValue } from '@anotherharness/ah-util-values'
+import { Context, Service } from '@squidharness/cordis'
+import { errorChain } from '@squidharness/squid-llm'
+import { deepFreeze, snapshotJsonValue } from '@squidharness/squid-util-values'
 import type { WebhookRuleId } from './brand.ts'
 import { createWebhookSession } from './session.ts'
 import type { VerifiedWebhookDelivery, WebhookRule, WebhookSessionRequest } from './types.ts'
@@ -10,7 +10,7 @@ import type { VerifiedWebhookDelivery, WebhookRule, WebhookSessionRequest } from
 export * from './brand.ts'
 export type * from './types.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     webhookRuntime: WebhookRuntime
   }

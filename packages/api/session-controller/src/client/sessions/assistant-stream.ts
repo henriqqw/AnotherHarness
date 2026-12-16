@@ -4,9 +4,9 @@ import type {
   SessionAssistantStreamBaseline,
   SessionAssistantStreamFrame,
 } from '../../types.ts'
-import { expandAssistantStream } from '@anotherharness/ah-llm/assistant-stream'
-import type { AssistantStreamRecord } from '@anotherharness/ah-llm/assistant-stream'
-import type { LlmAttemptId } from '@anotherharness/ah-llm/brand'
+import { expandAssistantStream } from '@squidharness/squid-llm/assistant-stream'
+import type { AssistantStreamRecord } from '@squidharness/squid-llm/assistant-stream'
+import type { LlmAttemptId } from '@squidharness/squid-llm/brand'
 import type {
   SessionAssistantSettlementEntry,
   SessionEventLikeEntry,

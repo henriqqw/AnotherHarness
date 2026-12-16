@@ -1,14 +1,14 @@
 /**
  * Vocabulary for the spill storage Service Definition. Types only — the abstract service
  * lives in `./index.ts`, implementations in sibling packages
- * (`@anotherharness/ah-spill-local` first).
+ * (`@squidharness/squid-spill-local` first).
  *
- * @module @anotherharness/ah-spill/types
+ * @module @squidharness/squid-spill/types
  */
 
-import type { Branded } from '@anotherharness/ah-brand'
-import type { ToolCallId } from '@anotherharness/ah-llm'
-import type { SessionId } from '@anotherharness/ah-session'
+import type { Branded } from '@squidharness/squid-brand'
+import type { ToolCallId } from '@squidharness/squid-llm'
+import type { SessionId } from '@squidharness/squid-session'
 
 /**
  * Opaque model-facing handle for one spilled artifact. A local backend may use a

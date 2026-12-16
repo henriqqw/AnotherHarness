@@ -101,8 +101,8 @@ export function SegmentedControl<Value extends string>({
   }
 
   const indicator = {
-    '--ah-segment-count': String(options.length),
-    '--ah-segment-index': String(selected),
+    '--squid-segment-count': String(options.length),
+    '--squid-segment-index': String(selected),
   } as CSSProperties
 
   return (

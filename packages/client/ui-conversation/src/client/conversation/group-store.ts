@@ -1,6 +1,6 @@
 /** Keyed group publication and incremental validation of rendering positions. */
-import { createSnapshotStore, type ObservableSnapshot, type SnapshotStore } from '@anotherharness/ah-client-store'
-import { assertNever } from '@anotherharness/ah-util-values'
+import { createSnapshotStore, type ObservableSnapshot, type SnapshotStore } from '@squidharness/squid-client-store'
+import { assertNever } from '@squidharness/squid-util-values'
 import type { ConversationViewNode } from '../contract/conversation.ts'
 import type {
   ConversationGroupedView, GroupKey, GroupSnapshot, GroupUpdate, NodeKey, NodeReference, RenderEntry,

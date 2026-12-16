@@ -9,14 +9,14 @@
   en: 4945ce54f66df55c
   zh: 9fbd833c1d8122a7
 /agent-note-deepseek-llm-api-request-extensions-for-session-logs-and-plugin-packages/decision:
-  en: 50581f5a0b605ac9
-  zh: a3477e7a8975031e
+  en: 16f3ada1e1943cab
+  zh: 0947cae1d320e666
 /agent-note-deepseek-llm-api-request-extensions-for-session-logs-and-plugin-packages/incremental-session-log-field:
-  en: 8d89383beaffcd23
-  zh: f5998326ada31607
+  en: c17374c68f9f232b
+  zh: d58d2ea411e4864f
 /agent-note-deepseek-llm-api-request-extensions-for-session-logs-and-plugin-packages/plugin-package-field:
-  en: 380c279ef182246f
-  zh: 3df0b1f64c8fbfe5
+  en: b1c381a76a5abd37
+  zh: df773d23832eff4f
 /agent-note-deepseek-llm-api-request-extensions-for-session-logs-and-plugin-packages/deferred-inventory-caching:
   en: eb69576e756f4aa1
   zh: 5c1923159da3f7a2
@@ -30,8 +30,8 @@
   en: 3f03c2028adf5814
   zh: c50f7f7b0af04655
 /agent-note-deepseek-llm-api-request-extensions-for-session-logs-and-plugin-packages/alternatives-considered/why-not-omit-assistant-chunks-or-overlapping-event-data:
-  en: 047c146e90ddef1d
-  zh: d0b42c5f20ed88d0
+  en: f12d463ed1fb8919
+  zh: c9507c29c474b2b3
 /agent-note-deepseek-llm-api-request-extensions-for-session-logs-and-plugin-packages/consequences:
   en: 0f0d7560cb7334bd
   zh: 2f6e470866c50341

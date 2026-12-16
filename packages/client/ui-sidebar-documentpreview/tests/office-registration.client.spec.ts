@@ -1,18 +1,18 @@
 /** Authorized Host PDFs remain binary through Client reuse and disposal. */
-import type { OfficeToPdfGeneration } from '@anotherharness/ah-office-to-pdf/types'
-import { Context } from '@anotherharness/cordis'
+import type { OfficeToPdfGeneration } from '@squidharness/squid-office-to-pdf/types'
+import { Context } from '@squidharness/cordis'
 import { expect, it, vi } from 'vitest'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { ClientRemote } from '@anotherharness/ah-api-remotes/client'
-import type {} from '@anotherharness/ah-office-to-pdf/remote'
-import { makeTranslate, RemoteError } from '@anotherharness/ah-client-test-runtime'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { ClientRemote } from '@squidharness/squid-api-remotes/client'
+import type {} from '@squidharness/squid-office-to-pdf/remote'
+import { makeTranslate, RemoteError } from '@squidharness/squid-client-test-runtime'
 import { DocumentPreviewRegistry } from '../src/client/document/registry.ts'
 import { apply } from '../src/client/office/index.ts'
 import { officeFace } from '../src/client/office/face.ts'
 import { Config } from '../src/config.ts'
 import { OfficeBody, type OfficeBodyInjected } from '../src/client/office/OfficeBody.tsx'
 import type { OfficeStore } from '../src/client/office/store.ts'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
 import { en, zh } from '../src/client/office/locales.ts'
 import { en as documentEn } from '../src/client/locales.ts'
 
@@ -105,7 +105,7 @@ it.each(['remote', 'render', 'files'] as const)('keeps Word and PowerPoint regis
   expect(h.registry.getSnapshot()).toEqual([])
   expect(h.removeLocale).toHaveBeenCalledOnce()
   expect(h.register).toHaveBeenCalledWith(expect.objectContaining({
-    name: 'sidebar.right.tab.document', key: '@anotherharness/ah-client-ui-sidebar-documentpreview/office', locale: 'sidebarOffice',
+    name: 'sidebar.right.tab.document', key: '@squidharness/squid-client-ui-sidebar-documentpreview/office', locale: 'sidebarOffice',
   }), OfficeBody)
   expect(h.removeNotice).toHaveBeenCalledTimes(3)
 })

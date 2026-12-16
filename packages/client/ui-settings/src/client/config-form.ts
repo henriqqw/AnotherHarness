@@ -2,14 +2,14 @@
 
 import { DeveloperToolsPreference } from './developer-tools.ts'
 import { DEVELOPER_TOOLS_NAMESPACE } from '../developer-tools-settings.ts'
-import { Service } from '@anotherharness/cordis'
-import type { Context } from '@anotherharness/cordis'
+import { Service } from '@squidharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type {
   SettingsNamespaceView, SettingsPathOpView,
-} from '@anotherharness/ah-api-remotes/client'
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
-import type { JsonValue } from '@anotherharness/ah-util-values'
-// Type-only, and deliberately NOT `@anotherharness/ah-api-remotes/client`: this
+} from '@squidharness/squid-api-remotes/client'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
+import type { JsonValue } from '@squidharness/squid-util-values'
+// Type-only, and deliberately NOT `@squidharness/squid-api-remotes/client`: this
 // package is reachable from the Host build graph through its feature-package
 // callers, and api-remotes' Client face imports a Host-tsdown-generated
 // `/remote` artifact, which would deadlock the Host tsc phase. The gateway's
@@ -18,13 +18,13 @@ import type { JsonValue } from '@anotherharness/ah-util-values'
 // `$on` and its key face without dragging a build artifact in. The runtime
 // `remote` injection belongs to the providing plugin's apply, which registers
 // the mirror's invalidation subscriptions.
-import type {} from '@anotherharness/ah-api-remotes/client'
-import type {} from '@anotherharness/ah-api-remotes/types'
+import type {} from '@squidharness/squid-api-remotes/client'
+import type {} from '@squidharness/squid-api-remotes/types'
 // The forwarded event's own declaration: `$on`'s key face is
 // `Extract<keyof Events, keyof Selection>`, so the allowlist alone resolves to
 // never — the owning package's client-safe, type-only subpath supplies the
 // cordis `Events` entry (and with it the branded `SettingsNamespace`).
-import type {} from '@anotherharness/ah-settings/types'
+import type {} from '@squidharness/squid-settings/types'
 import type { SettingsSchemaService } from './schema.ts'
 import type { ConfigForm, ConfigFormSnapshot } from './config-form-types.ts'
 import { SettingsDescribeMirror, type SettingsDescribeFace } from './settings-mirror.ts'
@@ -225,7 +225,7 @@ export class ConfigFormController<T> implements ConfigForm<T> {
   }
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     configForms: ConfigForms
   }

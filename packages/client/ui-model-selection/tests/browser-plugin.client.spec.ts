@@ -8,15 +8,15 @@
  * (and the reverse), the one-shared-state contract of the dual entry.
  * Scope disposal drops the directory (HMR safety).
  */
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import { createScope } from '@anotherharness/ah-api-session-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
-import { RemoteError, TestRemote } from '@anotherharness/ah-client-test-runtime'
-import type { ModelSelection, ModelSelectionProjection } from '@anotherharness/ah-api-session-controller/types'
-import type { CommandContribution, PopupSelectSpec, SelectOption } from '@anotherharness/ah-client-ui-commands/client'
+import { createScope } from '@squidharness/squid-api-session-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
+import { RemoteError, TestRemote } from '@squidharness/squid-client-test-runtime'
+import type { ModelSelection, ModelSelectionProjection } from '@squidharness/squid-api-session-controller/types'
+import type { CommandContribution, PopupSelectSpec, SelectOption } from '@squidharness/squid-client-ui-commands/client'
 import type { ModelSelectInjected } from '../src/client/slots.ts'
 import { apply, inject } from '../src/client/index.ts'
 import { zh } from '../src/client/locales.ts'

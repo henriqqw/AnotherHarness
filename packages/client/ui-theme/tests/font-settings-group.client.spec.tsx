@@ -2,13 +2,13 @@
 /** FontSettingsGroup behavior: the text font-size row shows collapsed, its
  * disclosure button toggles the font and size rows, and each row routes its
  * write to its own role. */
-import type { GlobalStandardProps } from '@anotherharness/ah-client-ui-slots'
+import type { GlobalStandardProps } from '@squidharness/squid-client-ui-slots'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import type { SessionListState } from '@anotherharness/ah-api-session-controller/client'
-import type { WorkspaceSnapshot } from '@anotherharness/ah-api-workspace-controller/client'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { bindSnapshotSelector } from '@anotherharness/ah-client-test-runtime'
+import type { SessionListState } from '@squidharness/squid-api-session-controller/client'
+import type { WorkspaceSnapshot } from '@squidharness/squid-api-workspace-controller/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { bindSnapshotSelector } from '@squidharness/squid-client-test-runtime'
 import { FontSettingsGroup } from '../src/client/FontSettingsGroup.tsx'
 import type { FontSettingsGroupProps } from '../src/client/FontSettingsGroup.tsx'
 import { createFontRowStore } from '../src/client/settings-store.ts'

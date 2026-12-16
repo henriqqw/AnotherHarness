@@ -1,8 +1,8 @@
 /** Account and API-key plugins own independent route registrations and catalogs. */
-import { Context } from '@anotherharness/cordis'
-import LlmRuntime from '@anotherharness/ah-llm'
-import type { DeepSeekAccount } from '@anotherharness/ah-deepseek-account'
-import * as ApiKey from '@anotherharness/ah-llm-deepseek-api-key'
+import { Context } from '@squidharness/cordis'
+import LlmRuntime from '@squidharness/squid-llm'
+import type { DeepSeekAccount } from '@squidharness/squid-deepseek-account'
+import * as ApiKey from '@squidharness/squid-llm-deepseek-api-key'
 import { afterEach, expect, it, vi } from 'vitest'
 import * as Account from '../src/index.ts'
 

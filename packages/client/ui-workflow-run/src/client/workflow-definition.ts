@@ -1,12 +1,12 @@
 import type {
   ConversationLocation, ConversationNodeContext, ConversationNodeDefinition,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type { ChatConversationViewNode } from '@anotherharness/ah-client-ui-chat/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type { ChatConversationViewNode } from '@squidharness/squid-client-ui-chat/client'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type {
   ToolWorkflowAgentEndData, ToolWorkflowAgentStartData,
-} from '@anotherharness/ah-tool-workflow/types'
-import type { WorkflowAgentOutcome, WorkflowStopReason } from '@anotherharness/ah-workflow/types'
+} from '@squidharness/squid-tool-workflow/types'
+import type { WorkflowAgentOutcome, WorkflowStopReason } from '@squidharness/squid-workflow/types'
 
 /** Status shown for a workflow, phase, or member. */
 export type WorkflowRunStatus = 'running' | 'completed' | 'failed' | 'cancelled' | 'interrupted'
@@ -34,7 +34,7 @@ export interface WorkflowRunChatData {
   readonly phases: readonly WorkflowRunPhaseData[]
 }
 
-declare module '@anotherharness/ah-client-ui-chat/client' {
+declare module '@squidharness/squid-client-ui-chat/client' {
   interface ChatNodeDataMap {
     /** Durable top-level workflow run and all members that actually started. */
     'workflow-run': WorkflowRunChatData

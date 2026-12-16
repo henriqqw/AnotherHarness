@@ -5,54 +5,54 @@
 /:
   en: 85229e402add27cf
   zh: 66473d34393c44db
-/anotherharness-ah-session-projection:
-  en: 3e02e6be26855e39
-  zh: 6c271bd30f7af216
-/anotherharness-ah-session-projection/summary:
-  en: 0057d3ed91d1ade0
-  zh: b95b6a0c8d955334
-/anotherharness-ah-session-projection/table-of-contents:
+/squidharness-squid-session-projection:
+  en: 73e53ff4bd95744c
+  zh: b3572d866b6115a7
+/squidharness-squid-session-projection/summary:
+  en: 0718a5aa5304bcac
+  zh: 78a4ee4dab957354
+/squidharness-squid-session-projection/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-session-projection/use-this-package:
-  en: 9beec15b627037de
-  zh: 84005c523eb355c4
-/anotherharness-ah-session-projection/use-this-package/when-to-choose-it:
+/squidharness-squid-session-projection/use-this-package:
+  en: f5a6ae58eae50af2
+  zh: 16f8a85b52c25dc0
+/squidharness-squid-session-projection/use-this-package/when-to-choose-it:
   en: 90b7c26cb45be52a
   zh: 386e294ec09607c1
-/anotherharness-ah-session-projection/use-this-package/define-a-projection-unit:
+/squidharness-squid-session-projection/use-this-package/define-a-projection-unit:
   en: 09758d1475fad86e
   zh: 473637cb34aebe72
-/anotherharness-ah-session-projection/use-this-package/register-and-read:
+/squidharness-squid-session-projection/use-this-package/register-and-read:
   en: 6a19c075f826b3f7
   zh: c200277cb58062be
-/anotherharness-ah-session-projection/use-this-package/persisted-checkpoints:
+/squidharness-squid-session-projection/use-this-package/persisted-checkpoints:
   en: 88ce821095d9b351
   zh: 6a8c1f5078564ae0
-/anotherharness-ah-session-projection/understand-the-implementation:
+/squidharness-squid-session-projection/understand-the-implementation:
   en: 3397f58d6f49bfda
   zh: efb85d382e25574d
-/anotherharness-ah-session-projection/understand-the-implementation/design-concept:
+/squidharness-squid-session-projection/understand-the-implementation/design-concept:
   en: 8afa0fdb49898f6d
   zh: 6b2da34455963935
-/anotherharness-ah-session-projection/understand-the-implementation/source-map:
+/squidharness-squid-session-projection/understand-the-implementation/source-map:
   en: b0263d26c5a65d7a
   zh: 2e58d3181dde901c
-/anotherharness-ah-session-projection/understand-the-implementation/drive-and-checkpoint-flow:
+/squidharness-squid-session-projection/understand-the-implementation/drive-and-checkpoint-flow:
   en: 00136880bb586403
   zh: bd35f645111c068c
-/anotherharness-ah-session-projection/further-exploration:
+/squidharness-squid-session-projection/further-exploration:
   en: 6cec338cb8be5cff
   zh: 25fc1c054f181470
-/anotherharness-ah-session-projection/model-experience:
+/squidharness-squid-session-projection/model-experience:
   en: a24045627fb43695
   zh: a8465196c3948796
-/anotherharness-ah-session-projection/model-experience/kv-cache-effect:
+/squidharness-squid-session-projection/model-experience/kv-cache-effect:
   en: 8a592dae9bc946ab
   zh: eca939995bb5f8e0
-/anotherharness-ah-session-projection/known-limitations-and-deferred-work:
-  en: 6652e2646aab2802
-  zh: 3c866c7d17e9a930
-/anotherharness-ah-session-projection/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-session-projection/known-limitations-and-deferred-work:
+  en: b8d0d6c7eaae2874
+  zh: 44bda17eda4a43a4
+/squidharness-squid-session-projection/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

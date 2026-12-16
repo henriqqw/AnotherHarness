@@ -3,14 +3,14 @@
  * subagent descendants of a Session are still inside a turn, and how they
  * stop when the Session is archived with its work.
  *
- * @module @anotherharness/ah-subagent
+ * @module @squidharness/squid-subagent
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { SessionId } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-session-query'
-import type { SessionActivity, SessionActivityItem } from '@anotherharness/ah-workspace'
+import type { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import type { SessionId } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-session-query'
+import type { SessionActivity, SessionActivityItem } from '@squidharness/squid-workspace'
 import { foldSubagentDescriptor } from './descriptor.ts'
 
 /**

@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-storage-sqlite",
-  "description": "SQLite storage backend (kv facet) for the AnotherHarness storage hub",
+  "name": "@squidharness/squid-storage-sqlite",
+  "description": "SQLite storage backend (kv facet) for the SQUID storage hub",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -27,14 +27,14 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-storage": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-storage": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-storage": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-storage": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

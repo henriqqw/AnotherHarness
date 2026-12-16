@@ -6,12 +6,12 @@
  * The koffi bindings load lazily so
  * non-Windows processes never touch Win32 libraries; all decision logic takes
  * an injectable internals boundary so suites can pin it on any host.
- * @module ah-subprocess-local/windows-inspector
+ * @module squid-subprocess-local/windows-inspector
  */
 
 import { spawnSync } from 'node:child_process'
-import type { SubprocessTerminalSignal } from '@anotherharness/ah-subprocess'
-import { createLazyRequire } from '@anotherharness/ah-lazy-require'
+import type { SubprocessTerminalSignal } from '@squidharness/squid-subprocess'
+import { createLazyRequire } from '@squidharness/squid-lazy-require'
 import type { ProcessIdentity, ProcessInspector, ProcessSnapshot } from './process-inspector.ts'
 
 type Koffi = typeof import('koffi')['default']

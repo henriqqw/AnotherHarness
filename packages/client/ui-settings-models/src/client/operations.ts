@@ -5,11 +5,11 @@
  * failure codes and Remote namespaces stay in the apply world.
  */
 
-import type { Context as ClientContext } from '@anotherharness/cordis'
+import type { Context as ClientContext } from '@squidharness/cordis'
 import type {
   CredentialInfo, LlmDiscoveredModel, LlmModelDiscoveryRequest,
   SettingsNamespaceView, SettingsPathOpView,
-} from '@anotherharness/ah-api-remotes/client'
+} from '@squidharness/squid-api-remotes/client'
 
 /** What one namespace write answered. */
 export type SettingsWriteOutcome =

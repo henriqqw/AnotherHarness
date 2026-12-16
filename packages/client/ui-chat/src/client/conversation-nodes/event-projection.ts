@@ -1,9 +1,9 @@
 /** Chat-owned conversion from durable Session events to Chat view data. */
 
-import type { ContentBlock, StreamChunk } from '@anotherharness/ah-llm/types'
+import type { ContentBlock, StreamChunk } from '@squidharness/squid-llm/types'
 import type {
   AssistantBlock, ContextProducerView, KnownContextForm,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 
 /* jscpd:ignore-start -- Chat and Trajectory own independent event-to-view projections. */
 

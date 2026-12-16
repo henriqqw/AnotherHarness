@@ -2,35 +2,35 @@
 
 English | [中文](github-review.zh.md)
 
-This opt-in overlay adds a signed GitHub endpoint to `ah web`. When a pull request in the configured repository changes from draft to ready for review, the rule creates a titled root Session under the repository's Web Workspace and starts a read-only review prompt.
+This opt-in overlay adds a signed GitHub endpoint to `squid web`. When a pull request in the configured repository changes from draft to ready for review, the rule creates a titled root Session under the repository's Web Workspace and starts a read-only review prompt.
 
 ## Prerequisites
 
-- A local checkout that AH may register as a Web Workspace.
-- A high-entropy GitHub webhook secret available through the `AH_GITHUB_WEBHOOK_SECRET` credential reference.
+- A local checkout that SQUID may register as a Web Workspace.
+- A high-entropy GitHub webhook secret available through the `SQUID_GITHUB_WEBHOOK_SECRET` credential reference.
 - A TLS reverse proxy or tunnel that can forward one public URL to the loopback listener.
 - GitHub webhook subscription to the Pull requests event with content type `application/json`.
 
-The overlay defaults the Workspace to the launch directory and the listener to `127.0.0.1:3081`. Override them with `AH_GITHUB_REVIEW_WORKSPACE` and `AH_GITHUB_WEBHOOK_PORT`.
+The overlay defaults the Workspace to the launch directory and the listener to `127.0.0.1:3081`. Override them with `SQUID_GITHUB_REVIEW_WORKSPACE` and `SQUID_GITHUB_WEBHOOK_PORT`.
 
-## Start AH
+## Start SQUID
 
 Generate a secret and retain the same value across restarts:
 
 ```sh
-export AH_GITHUB_WEBHOOK_SECRET="$(openssl rand -hex 32)"
-printf '%s\n' "$AH_GITHUB_WEBHOOK_SECRET"
+export SQUID_GITHUB_WEBHOOK_SECRET="$(openssl rand -hex 32)"
+printf '%s\n' "$SQUID_GITHUB_WEBHOOK_SECRET"
 ```
 
 Install both experimental packages into the Web profile first. Profiles do not install peers automatically; the GitHub adapter needs the webhook runtime explicitly:
 
 ```sh
-ah plugin --profile web add @anotherharness/ah-webhook @anotherharness/ah-webhook-github
-export AH_GITHUB_REVIEW_WORKSPACE=/path/to/another-harness
-ah web --patch "${AH_HOME:-$HOME/.ah}/profiles/web/node_modules/@anotherharness/ah-webhook-github/examples/github-review/cordis.yml"
+squid plugin --profile web add @squidharness/squid-webhook @squidharness/squid-webhook-github
+export SQUID_GITHUB_REVIEW_WORKSPACE=/path/to/squidharness
+squid web --patch "${SQUID_HOME:-$HOME/.squid}/profiles/web/node_modules/@squidharness/squid-webhook-github/examples/github-review/cordis.yml"
 ```
 
-The adapter distributes the example, which loads from the profile's installation directory so its rule module can resolve profile-installed peers. Do not run the rule from an arbitrary directory outside the profile. To customize it, copy both example files to `$AH_HOME/profiles/web/github-review/`, edit the configuration, and point `--patch` at that copy of `cordis.yml`; use `~/.ah` when `AH_HOME` is unset.
+The adapter distributes the example, which loads from the profile's installation directory so its rule module can resolve profile-installed peers. Do not run the rule from an arbitrary directory outside the profile. To customize it, copy both example files to `$SQUID_HOME/profiles/web/github-review/`, edit the configuration, and point `--patch` at that copy of `cordis.yml`; use `~/.squid` when `SQUID_HOME` is unset.
 
 The repository example lives under `packages/experimental/webhook-github/examples/github-review/`. The CLI does not install webhook packages or list them as Official plugins; installing the packages and supplying the overlay are separate steps.
 
@@ -55,7 +55,7 @@ Configure GitHub with:
 ```text
 Payload URL:  https://hooks.example.com/github
 Content type: application/json
-Secret:       AH_GITHUB_WEBHOOK_SECRET value
+Secret:       SQUID_GITHUB_WEBHOOK_SECRET value
 Events:       Pull requests
 Active:       yes
 ```
@@ -86,8 +86,8 @@ It can also map repositories to different local paths:
 
 ```js
 const workspacePath = {
-  'henriqqw/AnotherHarness': '/path/to/another-harness',
-  'another-harness/ah-sdk': '/path/to/ah-sdk',
+  'henriqqw/AnotherHarness': '/path/to/squidharness',
+  'squidharness/squid-sdk': '/path/to/squid-sdk',
 }[payload.repository.full_name]
 if (workspacePath === undefined) return null
 ```

@@ -1,8 +1,8 @@
 /** Host timing updates share delivery FIFO and publish only durable task writes. */
-import type { Context } from '@anotherharness/cordis'
-import type { KvTable } from '@anotherharness/ah-storage-domain'
-import { SessionId } from '@anotherharness/ah-session'
-import { MessageId } from '@anotherharness/ah-llm/brand'
+import type { Context } from '@squidharness/cordis'
+import type { KvTable } from '@squidharness/squid-storage-domain'
+import { SessionId } from '@squidharness/squid-session'
+import { MessageId } from '@squidharness/squid-llm/brand'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createDailyScheduleRecord, createEveryScheduleRecord, ScheduleId } from '../src/domain.ts'
 import { scheduleDomain, type ScheduleTask } from '../src/storage.ts'

@@ -1,7 +1,7 @@
 /** Durable Session-message acceptance checks for teammate provisioning. */
 
-import type { UserMessage } from '@anotherharness/ah-llm'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import type { UserMessage } from '@squidharness/squid-llm'
+import type { SessionEvent } from '@squidharness/squid-session'
 
 type InboxProjection = Record<'next-turn' | 'next-step', UserMessage[]>
 

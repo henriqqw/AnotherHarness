@@ -2,14 +2,14 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { describe, expect, it, vi } from 'vitest'
-import type { SkillCandidate } from '@anotherharness/ah-skill'
+import type { SkillCandidate } from '@squidharness/squid-skill'
 import { treeHashOf } from '../src/index.ts'
 import {
   captureProviders, catalogHarness, installFrom, MemoryMediaPool, scratch, seedLedger, skillText, sourceId, writeTree,
 } from './harness.ts'
 
 async function installedTool() {
-  const folder = scratch('ah-skill-catalog-local-')
+  const folder = scratch('squid-skill-catalog-local-')
   writeTree(folder, { 'tool/SKILL.md': skillText('tool', 'A tool.', 'Tool body.') })
   let providers: ReturnType<typeof captureProviders> = []
   const harness = await catalogHarness({
@@ -51,7 +51,7 @@ describe('skill catalog provider', () => {
   })
 
   it('AC-6: a ledger SKILL.md whose verified bytes carry no frontmatter is withheld', async () => {
-    const root = join(scratch('ah-skill-catalog-root-'), 'catalog')
+    const root = join(scratch('squid-skill-catalog-root-'), 'catalog')
     const text = 'No frontmatter.\n'
     writeTree(join(root, 'installed', 'odd'), { 'SKILL.md': text })
     const files = [{ path: 'SKILL.md', bytes: text.length, sha256: createHash('sha256').update(text).digest('hex'), executable: false }]

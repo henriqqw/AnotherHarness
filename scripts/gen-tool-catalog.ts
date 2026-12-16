@@ -8,78 +8,78 @@
 
 import { globSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, resolve } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import LlmRuntime from '@anotherharness/ah-llm'
-import type { ToolSchema } from '@anotherharness/ah-llm'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import { createScope } from '@anotherharness/ah-scope'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SqliteSessionQueryEngine from '@anotherharness/ah-session-query-sqlite'
-import GoalService from '@anotherharness/ah-goal'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { type Config as ToolsConfig } from '@anotherharness/ah-tools'
-import LocalBashExecutor from '@anotherharness/ah-bash-local'
-import * as BashEnvPlugin from '@anotherharness/ah-shell-env'
-import { PwshLocalExecutor } from '@anotherharness/ah-pwsh-local'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import WorkingDirectory from '@anotherharness/ah-working-directory'
-import * as ToolWorkingDirectory from '@anotherharness/ah-tool-working-directory'
-import * as ToolWorktree from '@anotherharness/ah-experimental-tool-worktree'
-import { AttachmentStore } from '@anotherharness/ah-attachment'
-import type { ImageAttachmentLimits, ImageAttachmentRef, SaveImageAttachment, StoredImageAttachment } from '@anotherharness/ah-attachment'
-import UserQuestionService from '@anotherharness/ah-user-questions'
-import PlanModeController from '@anotherharness/ah-plan-mode'
-import WebRuntime from '@anotherharness/ah-web'
-import * as WebSearchExa from '@anotherharness/ah-web-search-exa'
-import * as WebFetchLocal from '@anotherharness/ah-web-fetch-http'
-import SubagentRuntime from '@anotherharness/ah-subagent'
-import type { SubagentProvider } from '@anotherharness/ah-subagent'
-import * as ToolSubagentControl from '@anotherharness/ah-tool-subagent-control'
-import * as ToolSubagentListAgents from '@anotherharness/ah-tool-subagent-control/list-agents'
-import SkillRegistry from '@anotherharness/ah-skill'
-import * as SkillFileSystem from '@anotherharness/ah-skill-filesystem'
-import LocalJobRegistry from '@anotherharness/ah-jobs-local'
-import * as ToolAskUser from '@anotherharness/ah-tool-ask-user'
-import * as ToolBash from '@anotherharness/ah-tool-bash'
-import * as ToolPwsh from '@anotherharness/ah-tool-pwsh'
-import * as ToolBashPersistent from '@anotherharness/ah-tool-bash-persistent'
-import * as ToolPwshPersistent from '@anotherharness/ah-tool-pwsh-persistent'
-import CordisHostRunner from '@anotherharness/ah-cordis-host-runner'
-import * as ToolCordis from '@anotherharness/ah-tool-cordis'
-import * as ToolPresent from '@anotherharness/ah-tool-present'
-import * as ToolFs from '@anotherharness/ah-tool-fs'
-import * as ToolFsSearch from '@anotherharness/ah-tool-fs-search'
-import * as ToolStrReplaceEditor from '@anotherharness/ah-tool-str-replace-editor'
-import TerminalSessionService from '@anotherharness/ah-terminal'
-import * as ToolPty from '@anotherharness/ah-tool-terminal'
-import * as ToolGoal from '@anotherharness/ah-tool-goal'
-import * as ToolSchedule from '@anotherharness/ah-tool-schedule'
-import type ScheduleService from '@anotherharness/ah-schedule'
-import Lsp from '@anotherharness/ah-lsp'
-import * as ToolLsp from '@anotherharness/ah-tool-lsp'
-import * as ToolSkill from '@anotherharness/ah-tool-skill'
-import * as ToolSessionQuery from '@anotherharness/ah-tool-session-query'
-import * as ToolJobs from '@anotherharness/ah-tool-jobs'
-import BrowserUseRegistry from '@anotherharness/ah-browser-use'
-import * as StagehandBrowserTools from '@anotherharness/ah-experimental-browser-use-stagehand-native'
-import type TeamService from '@anotherharness/ah-experimental-agent-team'
-import * as ToolTeam from '@anotherharness/ah-experimental-tool-agent-team'
-import * as ToolTodo from '@anotherharness/ah-tool-todo'
-import type PluginManager from '@anotherharness/ah-plugin-manager'
-import * as PluginManagerTools from '@anotherharness/ah-plugin-manager/tools'
-import SandboxPolicy from '@anotherharness/ah-sandbox-policy'
-import McpResources from '@anotherharness/ah-mcp-resources'
-import * as ToolSubagent from '@anotherharness/ah-tool-subagent'
+import { Context } from '@squidharness/cordis'
+import LlmRuntime from '@squidharness/squid-llm'
+import type { ToolSchema } from '@squidharness/squid-llm'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import { createScope } from '@squidharness/squid-scope'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SqliteSessionQueryEngine from '@squidharness/squid-session-query-sqlite'
+import GoalService from '@squidharness/squid-goal'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { type Config as ToolsConfig } from '@squidharness/squid-tools'
+import LocalBashExecutor from '@squidharness/squid-bash-local'
+import * as BashEnvPlugin from '@squidharness/squid-shell-env'
+import { PwshLocalExecutor } from '@squidharness/squid-pwsh-local'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import WorkingDirectory from '@squidharness/squid-working-directory'
+import * as ToolWorkingDirectory from '@squidharness/squid-tool-working-directory'
+import * as ToolWorktree from '@squidharness/squid-experimental-tool-worktree'
+import { AttachmentStore } from '@squidharness/squid-attachment'
+import type { ImageAttachmentLimits, ImageAttachmentRef, SaveImageAttachment, StoredImageAttachment } from '@squidharness/squid-attachment'
+import UserQuestionService from '@squidharness/squid-user-questions'
+import PlanModeController from '@squidharness/squid-plan-mode'
+import WebRuntime from '@squidharness/squid-web'
+import * as WebSearchExa from '@squidharness/squid-web-search-exa'
+import * as WebFetchLocal from '@squidharness/squid-web-fetch-http'
+import SubagentRuntime from '@squidharness/squid-subagent'
+import type { SubagentProvider } from '@squidharness/squid-subagent'
+import * as ToolSubagentControl from '@squidharness/squid-tool-subagent-control'
+import * as ToolSubagentListAgents from '@squidharness/squid-tool-subagent-control/list-agents'
+import SkillRegistry from '@squidharness/squid-skill'
+import * as SkillFileSystem from '@squidharness/squid-skill-filesystem'
+import LocalJobRegistry from '@squidharness/squid-jobs-local'
+import * as ToolAskUser from '@squidharness/squid-tool-ask-user'
+import * as ToolBash from '@squidharness/squid-tool-bash'
+import * as ToolPwsh from '@squidharness/squid-tool-pwsh'
+import * as ToolBashPersistent from '@squidharness/squid-tool-bash-persistent'
+import * as ToolPwshPersistent from '@squidharness/squid-tool-pwsh-persistent'
+import CordisHostRunner from '@squidharness/squid-cordis-host-runner'
+import * as ToolCordis from '@squidharness/squid-tool-cordis'
+import * as ToolPresent from '@squidharness/squid-tool-present'
+import * as ToolFs from '@squidharness/squid-tool-fs'
+import * as ToolFsSearch from '@squidharness/squid-tool-fs-search'
+import * as ToolStrReplaceEditor from '@squidharness/squid-tool-str-replace-editor'
+import TerminalSessionService from '@squidharness/squid-terminal'
+import * as ToolPty from '@squidharness/squid-tool-terminal'
+import * as ToolGoal from '@squidharness/squid-tool-goal'
+import * as ToolSchedule from '@squidharness/squid-tool-schedule'
+import type ScheduleService from '@squidharness/squid-schedule'
+import Lsp from '@squidharness/squid-lsp'
+import * as ToolLsp from '@squidharness/squid-tool-lsp'
+import * as ToolSkill from '@squidharness/squid-tool-skill'
+import * as ToolSessionQuery from '@squidharness/squid-tool-session-query'
+import * as ToolJobs from '@squidharness/squid-tool-jobs'
+import BrowserUseRegistry from '@squidharness/squid-browser-use'
+import * as StagehandBrowserTools from '@squidharness/squid-experimental-browser-use-stagehand-native'
+import type TeamService from '@squidharness/squid-experimental-agent-team'
+import * as ToolTeam from '@squidharness/squid-experimental-tool-agent-team'
+import * as ToolTodo from '@squidharness/squid-tool-todo'
+import type PluginManager from '@squidharness/squid-plugin-manager'
+import * as PluginManagerTools from '@squidharness/squid-plugin-manager/tools'
+import SandboxPolicy from '@squidharness/squid-sandbox-policy'
+import McpResources from '@squidharness/squid-mcp-resources'
+import * as ToolSubagent from '@squidharness/squid-tool-subagent'
 import { registerListSubagentModels } from '../packages/subagent/tool-subagent/src/list-models.ts'
-import * as ToolWeb from '@anotherharness/ah-tool-web'
-import WorkflowEngine from '@anotherharness/ah-workflow'
-import type { WorkflowRun, WorkflowStartRequest } from '@anotherharness/ah-workflow'
-import * as ToolRalph from '@anotherharness/ah-tool-ralph'
-import * as ToolWorkflow from '@anotherharness/ah-tool-workflow'
-import * as ToolWorkspaceDependencies from '@anotherharness/ah-tool-workspace-dependencies'
+import * as ToolWeb from '@squidharness/squid-tool-web'
+import WorkflowEngine from '@squidharness/squid-workflow'
+import type { WorkflowRun, WorkflowStartRequest } from '@squidharness/squid-workflow'
+import * as ToolRalph from '@squidharness/squid-tool-ralph'
+import * as ToolWorkflow from '@squidharness/squid-tool-workflow'
+import * as ToolWorkspaceDependencies from '@squidharness/squid-tool-workspace-dependencies'
 import { githubSlug } from './verify-md-links.ts'
 
 /** Attachment seam marker that makes the attachments-conditional `read_image` schema harvestable. */
@@ -188,7 +188,7 @@ export interface ToolPackage {
  */
 const TOOL_PACKAGES: ToolPackage[] = [
   {
-    pkg: '@anotherharness/ah-plugin-manager',
+    pkg: '@squidharness/squid-plugin-manager',
     dir: 'plugin-manager',
     source: 'packages/boot/plugin-manager/src/tools.ts',
     requires: ['ctx.tools', 'ctx.pluginManager', 'ctx.sandboxPolicy'],
@@ -201,7 +201,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
     },
   },
   {
-    pkg: '@anotherharness/ah-mcp-resources',
+    pkg: '@squidharness/squid-mcp-resources',
     dir: 'mcp-resources',
     source: 'packages/mcp/mcp-resources/src/tools.ts',
     requires: ['ctx.tools', 'ctx.mcpResources'],
@@ -214,7 +214,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
     },
   },
   {
-    pkg: '@anotherharness/ah-experimental-browser-use-stagehand-native',
+    pkg: '@squidharness/squid-experimental-browser-use-stagehand-native',
     dir: 'browser-use-stagehand-native',
     source: 'packages/experimental/browser-use-stagehand-native/src/index.ts',
     requires: ['ctx.browserUse', 'ctx.agents', 'ctx.tools', 'ctx.systemPrompt'],
@@ -228,7 +228,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
     },
   },
   {
-    pkg: '@anotherharness/ah-tool-ask-user',
+    pkg: '@squidharness/squid-tool-ask-user',
     dir: 'tool-ask-user',
     source: 'packages/interaction/tool-ask-user/src/index.ts',
     requires: ['ctx.tools', 'ctx.userQuestions'],
@@ -241,7 +241,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
       'ask_user_question keeps the original blocking behavior by default; set `mode: timed` to opt into a foreground timeout and pending result while the question remains answerable. In timed mode, `timeout: -1` keeps that call blocking indefinitely.',
   },
   {
-    pkg: '@anotherharness/ah-tools',
+    pkg: '@squidharness/squid-tools',
     dir: 'tools',
     source: 'packages/core/tools/src/ptc.ts',
     requires: ['ctx.workingDirectory (Agent executions)', 'ctx.tools', 'ctx.ptcRuntime (execution time)', 'ctx.systemPrompt'],
@@ -255,7 +255,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
       'Owned by the tool registry as a reserved transport outside filterable capability layers under `mode: ptc` (see the PTC mode Agent Note). Under `ptc` it is the registry\'s only wire contribution; the other visible capabilities are declared in a generated SDK section in the loaded runtime\'s language, and a program calls them through bindings scheduled under the native concurrency contract (submission-ordered starts and policy; concurrency-safe bodies overlap up to `maxParallelSubCalls`) that re-enter the complete guarded tool pipeline and link each nested execution to this outer result.',
   },
   {
-    pkg: '@anotherharness/ah-plan-mode',
+    pkg: '@squidharness/squid-plan-mode',
     dir: 'plan-mode',
     source: 'packages/plan/plan-mode/src/index.ts',
     requires: ['ctx.tools', 'ctx.systemPrompt', 'ctx.userQuestions (execution time, opportunistic)'],
@@ -267,7 +267,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
       'exit_plan_mode stays in the model-facing schema while planning is inactive so transitions add no tool-catalog churn on top of the plan-policy change. Its execute path rejects calls outside plan mode; in plan mode it presents the plan over the user-questions seam (approve / keep planning with feedback), and approval logs plan mode inactive at the step boundary.',
   },
   {
-    pkg: '@anotherharness/ah-tool-bash',
+    pkg: '@squidharness/squid-tool-bash',
     dir: 'tool-bash',
     source: 'packages/shell/tool-bash/src/index.ts',
     requires: ['ctx.workingDirectory', 'ctx.tools', 'ctx.shell', 'ctx.systemPrompt', 'ctx.shellEnv', 'ctx.jobs for run_in_background and the job-backed foreground path'],
@@ -282,10 +282,10 @@ const TOOL_PACKAGES: ToolPackage[] = [
       await ctx.plugin(ToolBash)
     },
     note:
-      'The bash tool is the model-facing consumer of the bash executor seam. With a job registry composed every call registers with the generic `ctx.jobs` runtime as it starts, collected/stopped through the `job_*` tools from `@anotherharness/ah-tool-jobs`; without one, or with `enableRunInBackground: false`, the tool registers a foreground-only schema without the `run_in_background` parameter.',
+      'The bash tool is the model-facing consumer of the bash executor seam. With a job registry composed every call registers with the generic `ctx.jobs` runtime as it starts, collected/stopped through the `job_*` tools from `@squidharness/squid-tool-jobs`; without one, or with `enableRunInBackground: false`, the tool registers a foreground-only schema without the `run_in_background` parameter.',
   },
   {
-    pkg: '@anotherharness/ah-tool-present',
+    pkg: '@squidharness/squid-tool-present',
     dir: 'tool-present',
     source: 'packages/deliverables/tool-present/src/index.ts',
     requires: ['ctx.workingDirectory', 'ctx.tools', 'ctx.fs', 'ctx.sessionProjections'],
@@ -296,7 +296,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
     note: 'Deliveries belong to the calling Session; Web ui-deliverables supplies source-file opening and cards.',
   },
   {
-    pkg: '@anotherharness/ah-tool-pwsh',
+    pkg: '@squidharness/squid-tool-pwsh',
     dir: 'tool-pwsh',
     source: 'packages/shell/tool-pwsh/src/index.ts',
     requires: ['ctx.workingDirectory', 'ctx.tools', 'ctx.shell', 'ctx.systemPrompt', 'ctx.shellEnv', 'ctx.jobs for run_in_background and the job-backed foreground path'],
@@ -313,10 +313,10 @@ const TOOL_PACKAGES: ToolPackage[] = [
       await ctx.plugin(ToolPwsh)
     },
     note:
-      'The pwsh tool is the PowerShell-dialect consumer of the bash executor seam for Windows compositions (a PowerShell executor such as `@anotherharness/ah-pwsh-local` backs `ctx.shell`); it mirrors the bash tool call-for-call minus sandbox controls — `run_in_background` runs register with the generic `ctx.jobs` runtime and are collected/stopped through the `job_*` tools, and the managed `AH_*` environment comes from `@anotherharness/ah-shell-env`. Each call runs in a fresh process (no persistent PTY session), with native `C:\\...` paths and `$env:NAME` variables.',
+      'The pwsh tool is the PowerShell-dialect consumer of the bash executor seam for Windows compositions (a PowerShell executor such as `@squidharness/squid-pwsh-local` backs `ctx.shell`); it mirrors the bash tool call-for-call minus sandbox controls — `run_in_background` runs register with the generic `ctx.jobs` runtime and are collected/stopped through the `job_*` tools, and the managed `SQUID_*` environment comes from `@squidharness/squid-shell-env`. Each call runs in a fresh process (no persistent PTY session), with native `C:\\...` paths and `$env:NAME` variables.',
   },
   {
-    pkg: '@anotherharness/ah-tool-cordis',
+    pkg: '@squidharness/squid-tool-cordis',
     dir: 'tool-cordis',
     source: 'packages/extensions/tool-cordis/src/index.ts',
     requires: ['ctx.tools', 'ctx.cordisInspect'],
@@ -329,7 +329,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
       'Creator mode provides two read-only runtime inspection tools. The Cordis host runner supplies the inspection registry; Client queries require a connected page. Author persistent changes as bundles and install them with plugin_manager.',
   },
   {
-    pkg: '@anotherharness/ah-tool-bash-persistent',
+    pkg: '@squidharness/squid-tool-bash-persistent',
     dir: 'tool-bash-persistent',
     source: 'packages/shell/tool-bash-persistent/src/index.ts',
     requires: ['ctx.workingDirectory', 'ctx.tools', 'ctx.terminals', 'an owning Agent at execution time'],
@@ -342,7 +342,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
       'One owner-isolated persistent bash tool; deployment composition supplies the PTY backend and may override the model-facing environment description.',
   },
   {
-    pkg: '@anotherharness/ah-tool-pwsh-persistent',
+    pkg: '@squidharness/squid-tool-pwsh-persistent',
     dir: 'tool-pwsh-persistent',
     source: 'packages/shell/tool-pwsh-persistent/src/index.ts',
     requires: ['ctx.workingDirectory', 'ctx.tools', 'ctx.terminals', 'an owning Agent at execution time'],
@@ -355,7 +355,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
       'One owner-isolated persistent pwsh tool, the Windows counterpart of the persistent bash tool; deployment composition supplies a pwsh-dialect PTY backend and may override the model-facing environment description.',
   },
   {
-    pkg: '@anotherharness/ah-tool-str-replace-editor',
+    pkg: '@squidharness/squid-tool-str-replace-editor',
     dir: 'tool-str-replace-editor',
     source: 'packages/fs/tool-str-replace-editor/src/index.ts',
     requires: ['ctx.tools', 'ctx.fs'],
@@ -367,7 +367,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
       'Standalone view/create/unique literal replace/line insert tool over the filesystem seam; it composes with any shell or terminal API.',
   },
   {
-    pkg: '@anotherharness/ah-tool-fs',
+    pkg: '@squidharness/squid-tool-fs',
     dir: 'tool-fs',
     source: 'packages/fs/tool-fs/src/index.ts',
     requires: ['ctx.workingDirectory', 'ctx.tools', 'ctx.fs', 'ctx.systemPrompt', 'ctx.attachments (image-tool registration)', 'ctx.llm + an image-capable route (image-tool execution)'],
@@ -379,10 +379,10 @@ const TOOL_PACKAGES: ToolPackage[] = [
       await ctx.plugin(ToolFs)
     },
     note:
-      'The read-before-write/edit policy is added by `@anotherharness/ah-fs-observation-policy` (an `fs/*` event-gate plugin, no schema change); a deployment that loads these tools is expected to also load it. The image tool is not registered without `ctx.attachments`; its schema is route-independent, and execution refuses unless the exact routed model declares image input.',
+      'The read-before-write/edit policy is added by `@squidharness/squid-fs-observation-policy` (an `fs/*` event-gate plugin, no schema change); a deployment that loads these tools is expected to also load it. The image tool is not registered without `ctx.attachments`; its schema is route-independent, and execution refuses unless the exact routed model declares image input.',
   },
   {
-    pkg: '@anotherharness/ah-tool-fs-search',
+    pkg: '@squidharness/squid-tool-fs-search',
     dir: 'tool-fs-search',
     source: 'packages/fs/tool-fs-search/src/index.ts',
     requires: ['ctx.workingDirectory', 'ctx.tools', 'ctx.subprocess', 'ctx.systemPrompt'],
@@ -400,7 +400,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
       'glob and grep are unconditional discovery tools that spawn the packaged ripgrep binary (`@vscode/ripgrep`) through ctx.subprocess as ordinary foreground calls (never background jobs) — no host `rg` install and no shell layer. The catalog uses `sampleOverCapGlobResults: true`; deployments must choose that behavior explicitly. Capped results save the complete formatted list through the optional ctx.spillStore backend; returned locators are follow-up-readable/searchable when the backend exposes local paths in co-located deployments.',
   },
   {
-    pkg: '@anotherharness/ah-tool-terminal',
+    pkg: '@squidharness/squid-tool-terminal',
     dir: 'tool-terminal',
     source: 'packages/experimental/tool-terminal/src/index.ts',
     requires: ['ctx.workingDirectory', 'ctx.tools', 'ctx.terminals', 'ctx.systemPrompt', 'ctx.jobs at call time for run_in_background'],
@@ -413,7 +413,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
       'The six terminal tools are opt-in and complement one-shot shell/filesystem tools. `terminal_send(run_in_background: true)` registers with `ctx.jobs`; TUI, named key sequences, BEL, resize, auto-start, and cross-agent sharing are absent from the schema.',
   },
   {
-    pkg: '@anotherharness/ah-tool-goal',
+    pkg: '@squidharness/squid-tool-goal',
     dir: 'tool-goal',
     source: 'packages/goal/tool-goal/src/index.ts',
     requires: ['ctx.tools', 'ctx.agents', 'ctx.goals', 'ctx.systemPrompt', 'a calling Agent in an authorized open turn'],
@@ -427,7 +427,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
       'create, edit, pause, and resume require direct-human root authority; complete and blocked also accept the exact current goal round. The default blocked lower bound is three admitted rounds.',
   },
   {
-    pkg: '@anotherharness/ah-tool-schedule',
+    pkg: '@squidharness/squid-tool-schedule',
     dir: 'tool-schedule',
     source: 'packages/schedule/tool-schedule/src/index.ts',
     requires: ['ctx.tools', 'ctx.schedule'],
@@ -446,7 +446,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
       + 'Management uses the Host storage domain; due messages resume the original Session.',
   },
   {
-    pkg: '@anotherharness/ah-tool-lsp',
+    pkg: '@squidharness/squid-tool-lsp',
     dir: 'tool-lsp',
     source: 'packages/lsp/tool-lsp/src/index.ts',
     requires: ['ctx.workingDirectory', 'ctx.tools', 'ctx.lsp', 'ctx.systemPrompt'],
@@ -457,10 +457,10 @@ const TOOL_PACKAGES: ToolPackage[] = [
       await ctx.plugin(ToolLsp)
     },
     note:
-      'The lsp tool keeps provider selection and language-server subprocesses behind ctx.lsp, so its model-visible schema stays stable across providers. Requires a registered provider (e.g. `@anotherharness/ah-lsp-stdio`) at runtime; without one, a query returns the structured `LSP_UNAVAILABLE` error rather than changing the schema.',
+      'The lsp tool keeps provider selection and language-server subprocesses behind ctx.lsp, so its model-visible schema stays stable across providers. Requires a registered provider (e.g. `@squidharness/squid-lsp-stdio`) at runtime; without one, a query returns the structured `LSP_UNAVAILABLE` error rather than changing the schema.',
   },
   {
-    pkg: '@anotherharness/ah-tool-ralph',
+    pkg: '@squidharness/squid-tool-ralph',
     dir: 'tool-ralph',
     source: 'packages/experimental/tool-ralph/src/index.ts',
     requires: ['ctx.tools', 'ctx.workflowEngine', 'ctx.subagents', 'ctx.systemPrompt', 'a calling Agent (exec.agent parents every fresh round)'],
@@ -475,7 +475,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
       'A fixed foreground workflow starts one fresh structured child per round; the model selects only the immutable objective and an optional round cap.',
   },
   {
-    pkg: '@anotherharness/ah-tool-skill',
+    pkg: '@squidharness/squid-tool-skill',
     dir: 'tool-skill',
     source: 'packages/skill/tool-skill/src/index.ts',
     requires: ['ctx.workingDirectory', 'ctx.tools', 'ctx.agents', 'ctx.skills'],
@@ -484,14 +484,14 @@ const TOOL_PACKAGES: ToolPackage[] = [
       await ctx.plugin(AgentRegistry)
       await ctx.plugin(SkillRegistry)
       await ctx.plugin(SkillFileSystem, {
-        ahHome: resolve(root, '.tmp/tool-catalog/.ah'),
+        squidHome: resolve(root, '.tmp/tool-catalog/.squid'),
         agentsHome: resolve(root, '.tmp/tool-catalog/.agents'),
       })
       await ctx.plugin(ToolSkill)
     },
   },
   {
-    pkg: '@anotherharness/ah-tool-session-query',
+    pkg: '@squidharness/squid-tool-session-query',
     dir: 'tool-session-query',
     source: 'packages/experimental/tool-session-query/src/index.ts',
     requires: ['ctx.tools', 'ctx.systemPrompt', 'ctx.sessionQuery', 'a calling Agent for workspace authority'],
@@ -505,7 +505,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
       'The five read-only tools hide provider cursors and authorize every result from the immutable calling agent session. The package is opt-in; compositions that need enforced deadlines or bounded inline output also mount the generic timeout or spill policies.',
   },
   {
-    pkg: '@anotherharness/ah-tool-subagent',
+    pkg: '@squidharness/squid-tool-subagent',
     dir: 'tool-subagent',
     source: {
       list_subagent_models: 'packages/subagent/tool-subagent/src/list-models.ts',
@@ -525,7 +525,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
       'The registered delegation name is the load-time `toolName` config (default `subagent`); the default schema above has model selection off, while the discovery schema is shown as the fixed companion available in an enabled Session. Web presets sample the Plugins preference for each new top-level Session and preserve that decision for its child Sessions; `subagent_fork` remains fixed-route. Each instance selects its backend through `provider` and reads model-selection settings through `modelSelectionSettings`. Every delegation returns a child id promptly; local children accept follow-ups, while external backends report their single execution automatically.',
   },
   {
-    pkg: '@anotherharness/ah-tool-subagent-control',
+    pkg: '@squidharness/squid-tool-subagent-control',
     dir: 'tool-subagent-control',
     source: {
       interrupt_agent: 'packages/subagent/tool-subagent-control/src/index.ts',
@@ -546,7 +546,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
       'The globally named discovery, interruption, and local-message tools over managed subagents: provider-bound `tool-subagent` instances register distinct delegation tools, while this package registers `send_message` and `interrupt_agent` once, plus `list_agents` from its separately loaded `/list-agents` plugin (whose catalog rows use the sessionProjections and live Agent registries).',
   },
   {
-    pkg: '@anotherharness/ah-tool-jobs',
+    pkg: '@squidharness/squid-tool-jobs',
     dir: 'tool-jobs',
     source: 'packages/jobs/tool-jobs/src/index.ts',
     requires: ['ctx.tools', 'ctx.jobs', 'ctx.systemPrompt'],
@@ -559,7 +559,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
       'The kind-agnostic background-job controller: background bash commands and PTY sends are read, listed, and killed through the same three tools. Loading the plugin attaches the controller that arms producers\' `ctx.jobs.start()`.',
   },
   {
-    pkg: '@anotherharness/ah-experimental-tool-agent-team',
+    pkg: '@squidharness/squid-experimental-tool-agent-team',
     dir: 'tool-agent-team',
     source: 'packages/experimental/tool-agent-team/src/index.ts',
     requires: ['ctx.tools', 'ctx.systemPrompt', 'ctx.agentTeams', 'an exact live Team member Agent'],
@@ -594,10 +594,10 @@ const TOOL_PACKAGES: ToolPackage[] = [
     },
     scope: ctx => catalogChildScopes.get(ctx) as Agent,
     note:
-      'All nine tools are scoped to implicit Team Leads and durable teammates. The shipped ah-base bundle keeps the package disabled; the documented Agent Teams profile patch enables it while disabling the legacy continuable-child control names.',
+      'All nine tools are scoped to implicit Team Leads and durable teammates. The shipped squid-base bundle keeps the package disabled; the documented Agent Teams profile patch enables it while disabling the legacy continuable-child control names.',
   },
   {
-    pkg: '@anotherharness/ah-tool-todo',
+    pkg: '@squidharness/squid-tool-todo',
     dir: 'tool-todo',
     source: 'packages/todo/tool-todo/src/index.ts',
     requires: ['ctx.tools', 'owning Agent session'],
@@ -609,7 +609,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
       'todo_write is session-owned state; UIs render the latest todo/write event as a checklist. `allowParallelInProgress` is required with no default, so the catalog states its choice: `true`, whose description invites several `in_progress` items. A deployment choosing `false` receives the same tool with a description asking for exactly one active task.',
   },
   {
-    pkg: '@anotherharness/ah-tool-working-directory',
+    pkg: '@squidharness/squid-tool-working-directory',
     dir: 'tool-working-directory',
     source: 'packages/session/tool-working-directory/src/index.ts',
     requires: ['ctx.tools', 'ctx.workingDirectory'],
@@ -620,7 +620,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
     note: 'Reads or changes the calling Session directory. Existing shells and processes retain their own directories; origin metadata and permission roots stay fixed.',
   },
   {
-    pkg: '@anotherharness/ah-experimental-tool-worktree',
+    pkg: '@squidharness/squid-experimental-tool-worktree',
     dir: 'tool-worktree',
     source: 'packages/experimental/tool-worktree/src/index.ts',
     requires: ['ctx.tools', 'ctx.worktrees', 'a calling Agent'],
@@ -634,7 +634,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
     note: 'Explicit experimental composition only. Creates a new branch and checkout from a pinned local commit under existing write permissions, then changes the Session directory. Leaving retains the branch and checkout.',
   },
   {
-    pkg: '@anotherharness/ah-tool-workflow',
+    pkg: '@squidharness/squid-tool-workflow',
     dir: 'tool-workflow',
     source: 'packages/workflow/tool-workflow/src/index.ts',
     requires: ['ctx.tools', 'ctx.workflowEngine', 'ctx.systemPrompt', 'a calling Agent (exec.agent parents the script children)'],
@@ -647,7 +647,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
     },
   },
   {
-    pkg: '@anotherharness/ah-tool-workspace-dependencies',
+    pkg: '@squidharness/squid-tool-workspace-dependencies',
     dir: 'tool-workspace-dependencies',
     source: 'packages/skill/tool-workspace-dependencies/src/index.ts',
     requires: ['ctx.tools'],
@@ -658,7 +658,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
     },
   },
   {
-    pkg: '@anotherharness/ah-tool-web',
+    pkg: '@squidharness/squid-tool-web',
     dir: 'tool-web',
     source: 'packages/web/tool-web/src/index.ts',
     requires: ['ctx.tools', 'ctx.web', 'ctx.systemPrompt'],

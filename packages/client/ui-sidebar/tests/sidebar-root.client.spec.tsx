@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
-import type { GlobalStandardProps } from '@anotherharness/ah-client-ui-slots'
-import type { ShortcutCatalogEntry, ShortcutCommandId } from '@anotherharness/ah-client-shortcuts/client'
+import type { GlobalStandardProps } from '@squidharness/squid-client-ui-slots'
+import type { ShortcutCatalogEntry, ShortcutCommandId } from '@squidharness/squid-client-shortcuts/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { Tooltip } from '@anotherharness/ah-client-ui-primitives'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
+import { Tooltip } from '@squidharness/squid-client-ui-primitives'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
 import type { ReactNode } from 'react'
 import type {
   SidebarFooterActionOwnerProps, SidebarRootComponentProps, SidebarSectionOwnerProps,
@@ -13,7 +13,7 @@ import type {
 import { HeaderLeadingControls, type HeaderLeadingControlsProps } from '../src/client/HeaderLeadingControls.tsx'
 import { SidebarRoot } from '../src/client/SidebarRoot.tsx'
 import { en } from '../src/client/locales.ts'
-import { en as commonEn } from '@anotherharness/ah-client-locale/src/locales/en.ts'
+import { en as commonEn } from '@squidharness/squid-client-locale/src/locales/en.ts'
 
 // Every fixture carries the resource hook the resources plugin merges into GlobalStandardProps.
 const useResource = (() => ({ status: 'none' as const, value: undefined, failure: undefined, reload: () => {} })) as GlobalStandardProps['useResource']
@@ -135,9 +135,9 @@ describe('SidebarRoot shell', () => {
   })
 
   it('renders generic brand fallbacks when no package fills the slots', () => {
-    vi.stubEnv('AH_CLIENT_COMMIT_HASH', '0123456')
-    vi.stubEnv('AH_CLIENT_GIT_DIRTY', 'true')
-    vi.stubEnv('AH_CLIENT_VERSION', '1.2.3-rc.4')
+    vi.stubEnv('SQUID_CLIENT_COMMIT_HASH', '0123456')
+    vi.stubEnv('SQUID_CLIENT_GIT_DIRTY', 'true')
+    vi.stubEnv('SQUID_CLIENT_VERSION', '1.2.3-rc.4')
     const { container } = render(<SidebarRoot
       collapsed={false} width={300}
       useSessions={neverHook} useSessionStatus={useSessionStatus} useSessionRetainInfo={neverHook}
@@ -148,14 +148,14 @@ describe('SidebarRoot shell', () => {
         options?.fallback ?? null) as SidebarRootComponentProps['renderSlot']}
     />)
 
-    expect(screen.getByText('AH Local Build')).toBeTruthy()
+    expect(screen.getByText('SQUID Local Build')).toBeTruthy()
     expect(screen.getByText('1.2.3-rc.4-0123456-dirty')).toBeTruthy()
     expect(container.querySelector('svg')).not.toBeNull()
   })
 
   it.each([
-    [{ AH_CLIENT_VERSION: '1.2.3' }, '1.2.3'],
-    [{ AH_CLIENT_COMMIT_HASH: 'abcdef0', AH_CLIENT_VERSION: '1.2.3' }, '1.2.3-abcdef0'],
+    [{ SQUID_CLIENT_VERSION: '1.2.3' }, '1.2.3'],
+    [{ SQUID_CLIENT_COMMIT_HASH: 'abcdef0', SQUID_CLIENT_VERSION: '1.2.3' }, '1.2.3-abcdef0'],
   ])('omits unavailable build-version suffixes from %j', (environment, expected) => {
     for (const [name, value] of Object.entries(environment)) vi.stubEnv(name, value)
     render(<SidebarRoot
@@ -168,7 +168,7 @@ describe('SidebarRoot shell', () => {
         options?.fallback ?? null) as SidebarRootComponentProps['renderSlot']}
     />)
 
-    expect(screen.getByText('AH Local Build')).toBeTruthy()
+    expect(screen.getByText('SQUID Local Build')).toBeTruthy()
     expect(screen.getByText(expected)).toBeTruthy()
   })
 
@@ -183,7 +183,7 @@ describe('SidebarRoot shell', () => {
         options?.fallback ?? null) as SidebarRootComponentProps['renderSlot']}
     />)
 
-    expect(screen.getByText('AH Local Build')).toBeTruthy()
+    expect(screen.getByText('SQUID Local Build')).toBeTruthy()
   })
 
   it('hands the region its wide flag and clamps expandSidebar to the collapsed state', () => {

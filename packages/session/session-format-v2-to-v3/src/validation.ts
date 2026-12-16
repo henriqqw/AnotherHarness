@@ -1,8 +1,8 @@
 /** Native V3 system-head validation with a private view for frozen non-system relationships. */
 
-import { SessionFormatError, SessionFormatUnsupportedMigrationError } from '@anotherharness/ah-session-format'
-import type { SessionFormatArtifact, SessionFormatEvent, SessionFormatHeader } from '@anotherharness/ah-session-format'
-import { assertReleasedV2Header, restoreReleasedV2Artifact } from '@anotherharness/ah-session-format-v1-to-v2'
+import { SessionFormatError, SessionFormatUnsupportedMigrationError } from '@squidharness/squid-session-format'
+import type { SessionFormatArtifact, SessionFormatEvent, SessionFormatHeader } from '@squidharness/squid-session-format'
+import { assertReleasedV2Header, restoreReleasedV2Artifact } from '@squidharness/squid-session-format-v1-to-v2'
 import { assertV3Event, isRepairIdentity, record, SURFACE_TYPES } from './payload.ts'
 
 /**

@@ -1,17 +1,17 @@
 /** Shortcut reference plugin; commands and entry points share one declared store. */
-import type { Context } from '@anotherharness/cordis'
-import type { ShortcutCommandId } from '@anotherharness/ah-client-shortcuts/client'
-import { closeTopModal } from '@anotherharness/ah-client-ui-primitives'
-import type {} from '@anotherharness/ah-client-locale/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-layout/client'
-import type {} from '@anotherharness/ah-client-ui-settings/client'
+import type { Context } from '@squidharness/cordis'
+import type { ShortcutCommandId } from '@squidharness/squid-client-shortcuts/client'
+import { closeTopModal } from '@squidharness/squid-client-ui-primitives'
+import type {} from '@squidharness/squid-client-locale/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-layout/client'
+import type {} from '@squidharness/squid-client-ui-settings/client'
 import { createShortcutsStore } from './store.ts'
 import { ShortcutReference, ShortcutsRow } from './Reference.tsx'
 import { en, zh } from './locales.ts'
 import { fixedCommands } from './fixed.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Shortcut reference and settings entry copy. */
     shortcuts: keyof typeof zh

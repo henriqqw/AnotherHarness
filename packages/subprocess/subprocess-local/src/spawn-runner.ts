@@ -1,6 +1,6 @@
 /** One-shot Linux exec bootstrap and Windows Job-owning subprocess runner. */
 
-import { SUBPROCESS_CONTROL_FD } from '@anotherharness/ah-subprocess/control'
+import { SUBPROCESS_CONTROL_FD } from '@squidharness/squid-subprocess/control'
 import { closeSync } from 'node:fs'
 import {
   closeHandleChecked,
@@ -10,11 +10,11 @@ import {
   spawnCurrentTokenJobProcess,
   terminateJob,
   Win32Error,
-} from '@anotherharness/ah-win32-process'
+} from '@squidharness/squid-win32-process'
 import type {
   CurrentTokenProcessBindings,
   NativePtr,
-} from '@anotherharness/ah-win32-process'
+} from '@squidharness/squid-win32-process'
 import { loadLinuxExecve } from './linux-execve.ts'
 import {
   consumeLinuxLaunchRequest,

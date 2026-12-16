@@ -1,11 +1,11 @@
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type {
   CommandNode, CompactionSummaryNode, ConversationMatch, ConversationNodeContext, ConversationNodeDefinition,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type { CompactionCheckpointSource } from '@anotherharness/ah-compaction/checkpoint'
-import type {} from '@anotherharness/ah-compaction/types'
-import type {} from '@anotherharness/ah-commands/types'
-import { isReplacementSurfaceEvent } from '@anotherharness/ah-session/surface'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type { CompactionCheckpointSource } from '@squidharness/squid-compaction/checkpoint'
+import type {} from '@squidharness/squid-compaction/types'
+import type {} from '@squidharness/squid-commands/types'
+import { isReplacementSurfaceEvent } from '@squidharness/squid-session/surface'
 import type { ManualCompactionChatData } from '../contract/chat-nodes.ts'
 import { chatNode } from './common.ts'
 

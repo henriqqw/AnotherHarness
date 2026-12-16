@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { SessionFormatEventCollector } from '@anotherharness/ah-session-format'
-import type { SessionFormatEvent, SessionFormatJsonObject } from '@anotherharness/ah-session-format'
-import { createSessionFormatCatalogWithChildren, sessionFormatCatalog } from '@anotherharness/ah-session-format-catalog'
+import { SessionFormatEventCollector } from '@squidharness/squid-session-format'
+import type { SessionFormatEvent, SessionFormatJsonObject } from '@squidharness/squid-session-format'
+import { createSessionFormatCatalogWithChildren, sessionFormatCatalog } from '@squidharness/squid-session-format-catalog'
 import { assertV4MessageSources, assertV4SourceRowAdmission } from '../src/message-sources.ts'
 import { releasedV4SessionFormatCodec } from '../src/codec.ts'
 

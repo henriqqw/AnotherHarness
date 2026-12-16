@@ -3,7 +3,7 @@ description: "录制语音并将可确认的转写文字插入会话草稿。"
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-experimental-client-ui-voice-input
+# @squidharness/squid-experimental-client-ui-voice-input
 
 [English](README.md) | 中文
 

@@ -3,17 +3,17 @@
  * becomes `content`; sources prefer structured `search_results[]` and fall back to URL-only
  * `citations[]`. The wire format and native `fetch` client are provider-private and do not use
  * `ctx.llm`.
- * @module @anotherharness/ah-web-search-perplexity/provider
+ * @module @squidharness/squid-web-search-perplexity/provider
  */
 
-import { attributionHeaders } from '@anotherharness/ah-llm'
-import { WebError } from '@anotherharness/ah-web'
+import { attributionHeaders } from '@squidharness/squid-llm'
+import { WebError } from '@squidharness/squid-web'
 import type {
   WebSearchProvider,
   WebSearchRequest,
   WebSearchResult,
   WebSearchSource,
-} from '@anotherharness/ah-web'
+} from '@squidharness/squid-web'
 import type { PerplexityError, PerplexityResponse, PerplexitySearchResult } from './types.ts'
 
 /** Stable id this provider registers under. */
@@ -106,7 +106,7 @@ export class PerplexitySearchProvider implements WebSearchProvider {
           'authorization': `Bearer ${this.options.apiKey}`,
           'content-type': 'application/json',
           'accept': 'application/json',
-          // The harness attribution the LLM adapters send; ah-llm sources its version.
+          // The harness attribution the LLM adapters send; squid-llm sources its version.
           ...attributionHeaders(),
         },
         body: JSON.stringify({
@@ -154,7 +154,7 @@ export class PerplexitySearchProvider implements WebSearchProvider {
 /**
  * The cancellation error for a rejection that arrives while the caller's signal
  * is aborted. `fetch` and the body read reject with the signal's own reason, such
- * as an `ah-timeout` `TimeoutReason`, so the signal's state decides, not the
+ * as an `squid-timeout` `TimeoutReason`, so the signal's state decides, not the
  * rejection's type, and the reason stays recoverable as `cause`.
  *
  * @param signal - the caller's aborted signal.

@@ -1,4 +1,4 @@
-/** The design-platform sheet maps the AnotherHarness palette onto the brand aliases with readable contrast. */
+/** The design-platform sheet maps the SQUID palette onto the brand aliases with readable contrast. */
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { contrast, dark, hex, light, resolve } from './palette.ts'

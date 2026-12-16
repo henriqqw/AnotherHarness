@@ -1,10 +1,10 @@
 /**
  * Carrier-independent Typert Gateway request, service, and error contracts.
- * @module @anotherharness/ah-api-gateway/types
+ * @module @squidharness/squid-api-gateway/types
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type { PeerScope } from '@anotherharness/ah-typert-protocol'
+import type { Context } from '@squidharness/cordis'
+import type { PeerScope } from '@squidharness/squid-typert-protocol'
 import type { RemoteEventHostInfo } from './stream-protocol.ts'
 
 /** One Remote method request after a carrier has decoded its envelope. */
@@ -172,7 +172,7 @@ export interface TypertGateway {
   stream(request: InvokeRemoteRequest): Promise<AsyncIterable<unknown>>
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Host dispatcher for Typert Remote calls. */
     typertGateway: TypertGateway

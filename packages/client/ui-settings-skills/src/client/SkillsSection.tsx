@@ -1,9 +1,9 @@
 /** The Skills settings section: Installed and Catalog tabs under one search field, and their dialogs. */
 import { useEffect, useId, useState, type ReactNode } from 'react'
-import type { SkillSourceId } from '@anotherharness/ah-api-remotes/client'
-import { Input, SegmentedTabs } from '@anotherharness/ah-client-ui-primitives'
-import type { SnapshotStore } from '@anotherharness/ah-client-store'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import type { SkillSourceId } from '@squidharness/squid-api-remotes/client'
+import { Input, SegmentedTabs } from '@squidharness/squid-client-ui-primitives'
+import type { SnapshotStore } from '@squidharness/squid-client-store'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import type { SkillsController, SkillsSectionState } from './skills-store.ts'
 import { CatalogTab } from './CatalogTab.tsx'
 import { InstalledTab } from './InstalledTab.tsx'
@@ -85,7 +85,7 @@ export function SkillsSection({ useSkillsSection, actions, t }: SkillsSectionPro
         />
         <Input
           type="search"
-          className={css.search as string}
+          className={css.search}
           aria-label={t('search')}
           placeholder={t('search')}
           value={query}

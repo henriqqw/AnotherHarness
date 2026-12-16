@@ -1,9 +1,9 @@
-/** Standard ACP updates derived from committed AH session events. */
+/** Standard ACP updates derived from committed SQUID session events. */
 
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type { SessionUpdate, ToolCallContent } from '@agentclientprotocol/sdk'
-import type { Session, SessionEvent } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-token-meter'
+import type { Session, SessionEvent } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-token-meter'
 import { assistantBlockToAcp } from './content.ts'
 
 /**
@@ -46,7 +46,7 @@ export async function assistantUpdates(
 
 /**
  * Start one generic ACP tool lifecycle from the durable call fact.
- * @param event - committed AH tool-call event.
+ * @param event - committed SQUID tool-call event.
  * @returns the standard generic tool-call update.
  */
 export function toolCallUpdate(event: SessionEvent<'tool/call'>): SessionUpdate {
@@ -63,7 +63,7 @@ export function toolCallUpdate(event: SessionEvent<'tool/call'>): SessionUpdate 
 /**
  * Finish one generic ACP tool lifecycle from its committed model-facing result.
  * @param ctx - bridge context carrying the attachment store.
- * @param event - committed AH tool-result event.
+ * @param event - committed SQUID tool-result event.
  * @returns the standard completed or failed tool-call update.
  */
 export async function toolResultUpdate(
@@ -84,7 +84,7 @@ export async function toolResultUpdate(
   }
 }
 
-/** Report current context occupancy only when AH has both usage and capacity facts. */
+/** Report current context occupancy only when SQUID has both usage and capacity facts. */
 function usageUpdate(
   ctx: Context,
   session: Session,

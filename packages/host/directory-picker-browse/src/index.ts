@@ -6,20 +6,20 @@
  * serves remote clients the dialog backend cannot. Policy decisions (hidden
  * entries flagged but returned, symlinks followed, whole-filesystem scope) are
  * recorded in the directory-picker seam Agent Note.
- * @module @anotherharness/ah-host-directory-picker-browse
+ * @module @squidharness/squid-host-directory-picker-browse
  */
 
 import { mkdir, opendir, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { basename, dirname, join, posix, resolve, win32 } from 'node:path'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
 import {
   DirectoryPicker, DirectoryPickerError,
-} from '@anotherharness/ah-host-directory-picker'
+} from '@squidharness/squid-host-directory-picker'
 import type {
   DirectoryEntry, DirectoryListing, DirectoryPickerCapability,
-} from '@anotherharness/ah-host-directory-picker'
+} from '@squidharness/squid-host-directory-picker'
 import { hostDiscoveryDeps } from './discovery-deps.ts'
 import { translateHostPath } from './host-path.ts'
 import type { TranslationFacts } from './host-path.ts'

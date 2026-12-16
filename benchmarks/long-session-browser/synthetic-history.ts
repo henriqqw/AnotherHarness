@@ -1,9 +1,9 @@
 /** Synthetic current-generation history and paced reply for browser measurements. */
-import { createAssistantMessage, createSystemMessage, createUserMessage, createToolResultMessage, ToolCallId } from '@anotherharness/ah-llm'
-import type { StreamChunk } from '@anotherharness/ah-llm'
-import { AssistantStreamAccumulator } from '@anotherharness/ah-llm/assistant-stream'
-import { Session, SessionId, SESSION_FORMAT_VERSION } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-session-title'
+import { createAssistantMessage, createSystemMessage, createUserMessage, createToolResultMessage, ToolCallId } from '@squidharness/squid-llm'
+import type { StreamChunk } from '@squidharness/squid-llm'
+import { AssistantStreamAccumulator } from '@squidharness/squid-llm/assistant-stream'
+import { Session, SessionId, SESSION_FORMAT_VERSION } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-session-title'
 
 /** Closed turns in the browser history workload. */
 export const HISTORY_TURNS = 240

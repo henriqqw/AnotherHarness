@@ -18,9 +18,9 @@ vi.mock('../scripts/windows-sign.mjs', () => ({
 }))
 
 const versions = ['0.1.6-nightly.20260914.1', '0.1.6-nightly.20260914.2'] as const
-const environment = { AH_DESKTOP_AUTO_UPDATE_ENV: 'test', DOWNLOAD_TEST_ORIGIN: 'https://download-test.deepseek.com', DOWNLOAD_TEST_RELEASE_ID: '0123456789abcdef0123456789abcdef',
-  AH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://policy.example.com',
-  AH_DESKTOP_MANDATORY_UPDATE_CONFIG: JSON.stringify({ allowedAuthOrigins: ['https://login.example.com'] }),
+const environment = { SQUID_DESKTOP_AUTO_UPDATE_ENV: 'test', DOWNLOAD_TEST_ORIGIN: 'https://download-test.deepseek.com', DOWNLOAD_TEST_RELEASE_ID: '0123456789abcdef0123456789abcdef',
+  SQUID_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://policy.example.com',
+  SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG: JSON.stringify({ allowedAuthOrigins: ['https://login.example.com'] }),
   DOWNLOAD_TEST_COS_BUCKET: 'bj-toc-download-test-1320056602' }
 const require = createRequire(import.meta.url)
 const { validateConfiguration } = require('app-builder-lib/out/util/config/config.js') as {
@@ -28,7 +28,7 @@ const { validateConfiguration } = require('app-builder-lib/out/util/config/confi
 }
 
 async function fixture<T>(body: (manifest: string, source: string) => Promise<T>): Promise<T> {
-  const root = await mkdtemp(join(tmpdir(), 'ah-update-builder-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-update-builder-'))
   try {
     const run = await createInstalledUpdateRun(root, versions, { version: '0.1.5-rc.2', commit: 'a'.repeat(40), dirtyFiles: [] })
     const manifest = join(run.root, 'run.json')
@@ -42,9 +42,9 @@ async function fixture<T>(body: (manifest: string, source: string) => Promise<T>
     await writeFile(join(source, 'renderer', 'index.html'), '<p>fixture</p>')
     await writeFile(join(source, '.env.windows'), 'must-not-copy')
     for (const version of versions) {
-      const ah = join(run.root, version, 'ah')
-      const runtime = runtimeFixture(ah, version)
-      writeDesktopRuntime(ah, runtime.release, runtime.sharedPackages.map(entry => entry.name), { platform: 'win32', arch: 'x64' })
+      const squid = join(run.root, version, 'squid')
+      const runtime = runtimeFixture(squid, version)
+      writeDesktopRuntime(squid, runtime.release, runtime.sharedPackages.map(entry => entry.name), { platform: 'win32', arch: 'x64' })
     }
     return await body(manifest, source)
   } finally { await rm(root, { recursive: true, force: true }) }
@@ -87,16 +87,16 @@ describe('installed-update application inputs and builder configuration', () => 
         expect(config.extraMetadata.version).toBe(versions[index])
         expect(config.extraMetadata.main).toBe('qualification-bootstrap.mjs')
         expect(config.directories.output).toBe(join(manifest, '..', versions[index]!, 'installer'))
-        const ah = join(manifest, '..', versions[index]!, 'ah')
-        expect(config.files[2]).toMatchObject({ from: ah, to: 'ah' })
-        expect(config.files[3]).toMatchObject({ from: join(ah, 'node_modules'), to: 'ah/node_modules' })
+        const squid = join(manifest, '..', versions[index]!, 'squid')
+        expect(config.files[2]).toMatchObject({ from: squid, to: 'squid' })
+        expect(config.files[3]).toMatchObject({ from: join(squid, 'node_modules'), to: 'squid/node_modules' })
         expect(config.win.forceCodeSigning).toBe(true)
         expect(config.win.signtoolOptions.publisherName).toBe('CN=Fixture,O=Fixture,C=CN')
         expect(typeof config.win.signtoolOptions.sign).toBe('function')
         expect(typeof config.beforeBuild).toBe('function')
         expect(config.nsis.include).toMatch(/scripts[\\/]installer\.nsh$/u)
         expect(config.publish[0]!.url)
-          .toMatch(/^https:\/\/download-test\.deepseek\.com\/ah-desk\/feeds\/qualification\/[a-f0-9]{24}\/win-x64\/$/u)
+          .toMatch(/^https:\/\/download-test\.deepseek\.com\/squid-desk\/feeds\/qualification\/[a-f0-9]{24}\/win-x64\/$/u)
       }
     })
   })
@@ -111,8 +111,8 @@ describe('installed-update application inputs and builder configuration', () => 
   })
 
   it.each([
-    { AH_DESKTOP_AUTO_UPDATE_ENV: 'production' },
-    { AH_DESKTOP_UNSIGNED: '1' },
+    { SQUID_DESKTOP_AUTO_UPDATE_ENV: 'production' },
+    { SQUID_DESKTOP_UNSIGNED: '1' },
     { DOWNLOAD_TEST_ORIGIN: 'https://download.deepseek.com' },
   ])('rejects incompatible qualification settings %j', async (override) => {
     await fixture(async (manifest) => {

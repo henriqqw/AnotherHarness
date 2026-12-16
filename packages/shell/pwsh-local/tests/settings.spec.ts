@@ -1,7 +1,7 @@
 /** Live executor configuration through Loader updates. */
 import { expect, it, onTestFinished } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
+import { Context } from '@squidharness/cordis'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
 import { PwshLocalExecutor } from '../src/index.ts'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
 

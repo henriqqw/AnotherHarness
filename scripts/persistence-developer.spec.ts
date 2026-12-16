@@ -1,10 +1,10 @@
 /** Developer field classification matches native admission and metadata preservation. */
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { Session, SessionId, SessionLogOffset } from '@anotherharness/ah-session'
-import type { SessionEvent, SessionHeader } from '@anotherharness/ah-session'
-import type { SessionFormatEvent } from '@anotherharness/ah-session-format'
-import { sessionFormatCatalog } from '@anotherharness/ah-session-format-catalog'
+import { Session, SessionId, SessionLogOffset } from '@squidharness/squid-session'
+import type { SessionEvent, SessionHeader } from '@squidharness/squid-session'
+import type { SessionFormatEvent } from '@squidharness/squid-session-format'
+import { sessionFormatCatalog } from '@squidharness/squid-session-format-catalog'
 import { canonicalizeSchema, schemaDigest } from './persistence-schema-model.ts'
 import { classifyPersistenceChange, parsePersistenceSnapshot } from './persistence-changes.ts'
 

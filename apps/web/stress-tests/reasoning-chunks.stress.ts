@@ -8,8 +8,8 @@
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { expect, it, onTestFailed } from 'vitest'
-import { LlmAdapter, type GenerateOptions, type StreamChunk } from '@anotherharness/ah-llm'
-import type {} from '@anotherharness/ah-agent-default-model'
+import { LlmAdapter, type GenerateOptions, type StreamChunk } from '@squidharness/squid-llm'
+import type {} from '@squidharness/squid-agent-default-model'
 import { launchWebScaffold, watchConsole, type WebScaffold } from '../tests/scaffold.ts'
 import {
   connectFreshWorkspace, newEnglishPage, saveFailureShot, writeComposerDraft,
@@ -138,7 +138,7 @@ it('keeps the browser responsive while rendering 100,000 reasoning chunks', asyn
       'reasoning stress adapter',
     )
     await scaffold.ctx.agentDefaultModel.saveSelection({ provider: PROVIDER, model: MODEL })
-    browser = await chromium.launch({ headless: process.env.AH_WEB_STRESS_HEADFUL !== '1' })
+    browser = await chromium.launch({ headless: process.env.SQUID_WEB_STRESS_HEADFUL !== '1' })
     page = await newEnglishPage(browser)
     const activePage = page
     const tripwire = watchConsole(activePage)

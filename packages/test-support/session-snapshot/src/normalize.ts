@@ -3,13 +3,13 @@
  * timestamps, goal lifecycle clocks, and hook duration while preserving semantic payload values.
  * The prompt-text and tool-schema scrubbers stay composable so one scenario per header class can
  * pin prompt and tool-schema sidecars.
- * @module @anotherharness/ah-session-snapshot/normalize
+ * @module @squidharness/squid-session-snapshot/normalize
  */
 
 import {
   decodeSeqRanges,
-} from '@anotherharness/ah-session'
-import { prepareSessionSnapshotFixtureForComparison } from '@anotherharness/ah-llm-replay'
+} from '@squidharness/squid-session'
+import { prepareSessionSnapshotFixtureForComparison } from '@squidharness/squid-llm-replay'
 import { redactSessionSnapshotIds } from './identity.ts'
 import { sessionHeaderVersion } from './session-files.ts'
 
@@ -55,7 +55,7 @@ const LOCAL_SPILL_PATH_RE = new RegExp(
   'g',
 )
 const SNAPSHOT_SPILL_PATH_RE = new RegExp(
-  String.raw`(?:[A-Za-z]:)?[\\/]+(?:tmp|t)[\\/]+(?:ah-acp-snap-[0-9a-f]{9}|ah-acp-snapshot-spill)[\\/]+session-[0-9a-f]{12}[\\/]+[0-9a-f]{12}-([A-Za-z0-9._~-]+?)`
+  String.raw`(?:[A-Za-z]:)?[\\/]+(?:tmp|t)[\\/]+(?:squid-acp-snap-[0-9a-f]{9}|squid-acp-snapshot-spill)[\\/]+session-[0-9a-f]{12}[\\/]+[0-9a-f]{12}-([A-Za-z0-9._~-]+?)`
   + String.raw`(?=\. Use read with offset/limit|[\s)"]|\\+"|$)`,
   'g',
 )

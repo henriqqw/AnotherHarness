@@ -1,11 +1,11 @@
-/** AH defaults and application OSC colors for one xterm screen. */
+/** SQUID defaults and application OSC colors for one xterm screen. */
 import type { IDisposable, ITheme, Terminal } from '@xterm/xterm'
 
-/* oxlint-disable typescript/no-non-null-assertion -- OSC widths/indices are checked; AH defaults precede cursor reads. */
+/* oxlint-disable typescript/no-non-null-assertion -- OSC widths/indices are checked; SQUID defaults precede cursor reads. */
 const ansiKeys = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white', 'brightBlack', 'brightRed', 'brightGreen', 'brightYellow', 'brightBlue', 'brightMagenta', 'brightCyan', 'brightWhite'] as const
 const specialKeys = ['foreground', 'background', 'cursor'] as const
 
-/** Keep program color overrides separate from the AH defaults used by OSC resets. */
+/** Keep program color overrides separate from the SQUID defaults used by OSC resets. */
 export class TerminalTheme implements IDisposable {
   private defaults: ITheme = {}
   private readonly indexed = new Map<number, string>()
@@ -50,9 +50,9 @@ export class TerminalTheme implements IDisposable {
   }
 
   /**
-   * Apply changed AH colors without replacing application-defined palette entries.
-   * @param background - resolved opaque AH background.
-   * @param foreground - resolved AH text color.
+   * Apply changed SQUID colors without replacing application-defined palette entries.
+   * @param background - resolved opaque SQUID background.
+   * @param foreground - resolved SQUID text color.
    */
   update(background: string, foreground: string): void {
     if (this.defaults.background === background && this.defaults.foreground === foreground) return
@@ -63,7 +63,7 @@ export class TerminalTheme implements IDisposable {
     this.apply()
   }
 
-  /** Preferred cursor color after the initial AH update, including OSC 12 overrides. */
+  /** Preferred cursor color after the initial SQUID update, including OSC 12 overrides. */
   get cursor(): string { return this.special.get('cursor') ?? this.defaults.cursor! }
 
   /** Remove parser observers before the emulator is disposed. */

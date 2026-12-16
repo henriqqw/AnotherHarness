@@ -3,10 +3,10 @@
  * intent and must remain turn-enclosed and invoked/result paired. Mid-turn hook
  * points satisfy that boundary; SessionStart records injected context instead
  * and does not append `hook/*` outside a turn.
- * @module @anotherharness/ah-hook-protocol/events
+ * @module @squidharness/squid-hook-protocol/events
  */
 
-import type { Session } from '@anotherharness/ah-session'
+import type { Session } from '@squidharness/squid-session'
 import type { HookDialect, HookOutput } from './types.ts'
 
 /** What identifies a hook invocation across its invoked/result pair. */

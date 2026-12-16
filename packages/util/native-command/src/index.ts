@@ -1,6 +1,6 @@
 /**
  * Host-native command execution and path-opening utilities.
- * @module @anotherharness/ah-native-command
+ * @module @squidharness/squid-native-command
  */
 
 export { runNativeCommand } from './runner.ts'

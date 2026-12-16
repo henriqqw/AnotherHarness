@@ -1,9 +1,9 @@
 /** The changed-files card, shown only while the Host serves the turn's summary, and explicitly declared files for a closing turn. */
 import { useEffect, useState } from 'react'
-import type { TurnTailOwnerProps } from '@anotherharness/ah-client-ui-chat/client'
-import { Button, IconChevronDownOutlineRegular, IconChevronUpOutlineRegular } from '@anotherharness/ah-client-ui-primitives'
-import type { GlobalStandardProps, InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, SessionStandardProps } from '@anotherharness/ah-client-ui-slots'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
+import type { TurnTailOwnerProps } from '@squidharness/squid-client-ui-chat/client'
+import { Button, IconChevronDownOutlineRegular, IconChevronUpOutlineRegular } from '@squidharness/squid-client-ui-primitives'
+import type { GlobalStandardProps, InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, SessionStandardProps } from '@squidharness/squid-client-ui-slots'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
 import type { PresentedOpenController } from './present-open.ts'
 import type { ChangesDiffStore } from './changes-diff.ts'
 import type { ChangesSummaryStore } from './changes-summary.ts'

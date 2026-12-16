@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { PROTOCOL_VERSION } from '@agentclientprotocol/sdk'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import type { Agent } from '@anotherharness/ah-agent'
-import { SessionId } from '@anotherharness/ah-session'
-import ApprovalService, { type ApprovalRequest } from '@anotherharness/ah-user-approval'
+import { ToolCallId } from '@squidharness/squid-llm'
+import type { Agent } from '@squidharness/squid-agent'
+import { SessionId } from '@squidharness/squid-session'
+import ApprovalService, { type ApprovalRequest } from '@squidharness/squid-user-approval'
 import { makeBridgeHarness, type BridgeHarness } from './harness.ts'
 
 describe('ACP machine permission policy', () => {

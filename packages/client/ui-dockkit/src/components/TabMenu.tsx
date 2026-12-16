@@ -14,11 +14,11 @@
  * portal's synthetic events through the strip, which is why the press guards
  * below remain necessary.
  */
-import { MenuSurface } from '@anotherharness/ah-client-ui-primitives'
+import { MenuSurface } from '@squidharness/squid-client-ui-primitives'
 import { Children, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { focusWithoutRing, modalSelector, observeComposition } from '@anotherharness/ah-client-ui-primitives'
+import { focusWithoutRing, modalSelector, observeComposition } from '@squidharness/squid-client-ui-primitives'
 import type { DockLabels } from '../contract/adapter.ts'
 import css from './dockkit.module.css'
 

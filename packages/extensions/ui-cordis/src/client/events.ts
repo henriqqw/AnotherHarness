@@ -1,7 +1,7 @@
 /** Client-safe dynamic Cordis vocabulary re-exported through the Remote assembly. */
 
 // Type-only: merges `ctx.remote` and the forwarded-event key set into this program.
-import type {} from '@anotherharness/ah-api-remotes/client'
+import type {} from '@squidharness/squid-api-remotes/client'
 
 export type {
   ApprovalRequestId,
@@ -14,4 +14,4 @@ export type {
   DynamicCordisRequestResolved,
   DynamicCordisRetracted,
   DynamicCordisRunRequest,
-} from '@anotherharness/ah-api-remotes/client'
+} from '@squidharness/squid-api-remotes/client'

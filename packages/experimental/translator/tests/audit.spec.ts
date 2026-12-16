@@ -1,7 +1,7 @@
 /** Common paid requests and results survive Host restart without altering main conversation input. */
-import { createAssistantMessage, createUserMessage } from '@anotherharness/ah-llm'
-import { pluginRecordOf, SessionId, SessionSeq, type SessionEvent } from '@anotherharness/ah-session'
-import JsonlPersistence from '@anotherharness/ah-session-persistence-jsonl'
+import { createAssistantMessage, createUserMessage } from '@squidharness/squid-llm'
+import { pluginRecordOf, SessionId, SessionSeq, type SessionEvent } from '@squidharness/squid-session'
+import JsonlPersistence from '@squidharness/squid-session-persistence-jsonl'
 import { readFile } from 'node:fs/promises'
 import { setImmediate } from 'node:timers/promises'
 import { afterEach, describe, expect, it, vi } from 'vitest'

@@ -11,13 +11,13 @@
  * VFS as well would pass either way.
  */
 import { describe, expect, it } from 'vitest'
-import { runShellCommand } from '@anotherharness/ah-experimental-webworker-runtime/src/shell/interpret.ts'
-import { filesystemError } from '@anotherharness/ah-experimental-webworker-runtime/src/shell/fs-access.ts'
+import { runShellCommand } from '@squidharness/squid-experimental-webworker-runtime/src/shell/interpret.ts'
+import { filesystemError } from '@squidharness/squid-experimental-webworker-runtime/src/shell/fs-access.ts'
 import type {
   ShellDirent, ShellFileSystem, ShellRunOutcome, ShellStats,
-} from '@anotherharness/ah-experimental-webworker-runtime/src/shell/types.ts'
+} from '@squidharness/squid-experimental-webworker-runtime/src/shell/types.ts'
 
-const WORKSPACE = '/ah/workspace'
+const WORKSPACE = '/squid/workspace'
 
 /** One call a program made on the injected filesystem. */
 interface Call {

@@ -4,11 +4,11 @@
  * own context is current, because stream (re)opens run on caller stacks — a
  * React event, a carrier retry — whose dynamic context has not declared
  * `remote.job`.
- * @module @anotherharness/ah-api-job-controller/client
+ * @module @squidharness/squid-api-job-controller/client
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-api-job-controller/remote'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-api-job-controller/remote'
 import { ClientJobsModel } from './model.ts'
 import { ClientJobs } from './service.ts'
 

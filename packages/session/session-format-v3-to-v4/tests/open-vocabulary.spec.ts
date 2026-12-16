@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { SessionFormatArtifact, SessionFormatEvent } from '@anotherharness/ah-session-format'
+import type { SessionFormatArtifact, SessionFormatEvent } from '@squidharness/squid-session-format'
 import { restoreReleasedV4Artifact } from '../src/index.ts'
 
 const header = { version: 4, id: 'open-vocabulary', createdAt: 1, delegationDepth: 0, isSeeded: false }

@@ -1,12 +1,12 @@
 /**
  * Durable Tool event vocabulary shared with type-only consumers.
  *
- * @module @anotherharness/ah-tools/types
+ * @module @squidharness/squid-tools/types
  */
 
-import type { ToolCallId } from '@anotherharness/ah-llm/brand'
-import type { ContentBlock } from '@anotherharness/ah-llm/types'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+import type { ToolCallId } from '@squidharness/squid-llm/brand'
+import type { ContentBlock } from '@squidharness/squid-llm/types'
+import type { JsonValue } from '@squidharness/squid-util-values'
 
 /** Payload recorded when one nested PTC mode Tool dispatch starts. */
 export interface PtcDispatchStartEventData {
@@ -27,7 +27,7 @@ export interface PtcDispatchEventData extends PtcDispatchStartEventData {
   error?: { name: string; code: string; reason?: string }
 }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /**
      * One sub-dispatch STARTING inside a `run_code` program: the parent

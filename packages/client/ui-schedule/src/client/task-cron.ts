@@ -7,8 +7,8 @@
  * locally, describe a valid one without a Host round trip, and recognize the
  * common shapes the card's cron builder edits as structured rows.
  */
-import { assertNever } from '@anotherharness/ah-util-values'
-import type { Translate } from '@anotherharness/ah-client-ui-slots'
+import { assertNever } from '@squidharness/squid-util-values'
+import type { Translate } from '@squidharness/squid-client-ui-slots'
 
 /** ISO weekday dictionary key naming one cron day-of-week value. */
 type CronWeekdayKey = `frequency.weekday.${1 | 2 | 3 | 4 | 5 | 6 | 7}`

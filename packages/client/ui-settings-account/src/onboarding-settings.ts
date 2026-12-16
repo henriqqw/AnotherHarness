@@ -1,5 +1,5 @@
 /** Device-local onboarding progress stored in the Host settings document. */
-import z from '@anotherharness/schemastery'
+import z from '@squidharness/schemastery'
 
 /** Account feature's durable onboarding namespace. */
 export const DESKTOP_ONBOARDING_NAMESPACE = 'ui-settings-account'

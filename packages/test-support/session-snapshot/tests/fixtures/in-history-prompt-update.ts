@@ -1,6 +1,6 @@
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-system-prompt'
-import type {} from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-system-prompt'
+import type {} from '@squidharness/squid-tools'
 
 export const name = 'in-history-prompt-update'
 export const inject = ['systemPrompt']

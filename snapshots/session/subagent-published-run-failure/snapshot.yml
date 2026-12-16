@@ -11,4 +11,4 @@ header:
 replay:
   override: true
 environment:
-  AH_SUBAGENT_PUBLISHED_FAILURE: '1'
+  SQUID_SUBAGENT_PUBLISHED_FAILURE: '1'

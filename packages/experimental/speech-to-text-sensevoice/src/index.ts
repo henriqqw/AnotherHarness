@@ -1,9 +1,9 @@
 /** Optional local SenseVoice provider; activation performs no downloads or model loading. */
 import { isAbsolute } from 'node:path'
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-experimental-speech-to-text'
-import type {} from '@anotherharness/ah-subprocess'
-import type { SpeechProviderId } from '@anotherharness/ah-experimental-speech-to-text/types'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-experimental-speech-to-text'
+import type {} from '@squidharness/squid-subprocess'
+import type { SpeechProviderId } from '@squidharness/squid-experimental-speech-to-text/types'
 import { Config } from './config.ts'
 import { SenseVoiceWorker } from './recognizer.ts'
 import { languages } from './input.ts'

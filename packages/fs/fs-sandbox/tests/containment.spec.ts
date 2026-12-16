@@ -11,7 +11,7 @@ import { isPathUnder } from '../src/containment.ts'
 let base: string
 
 beforeEach(async () => {
-  base = await mkdtemp(join(tmpdir(), 'ah-fssbx-containment-'))
+  base = await mkdtemp(join(tmpdir(), 'squid-fssbx-containment-'))
 })
 
 afterEach(async () => {

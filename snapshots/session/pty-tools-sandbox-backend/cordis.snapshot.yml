@@ -1,19 +1,19 @@
 # Keyless replay counterpart to pty.cordis.yml.
 - id: llm-deepseek
-  name: '@anotherharness/ah-llm-deepseek-api-key'
+  name: '@squidharness/squid-llm-deepseek-api-key'
   disabled: true
 
 - insert:
     - id: pty
-      name: '@anotherharness/ah-terminal'
+      name: '@squidharness/squid-terminal'
     - id: pty-snapshot-backend
       name: './pty-snapshot-backend.mjs'
     - id: tool-terminal
-      name: '@anotherharness/ah-tool-terminal'
+      name: '@squidharness/squid-tool-terminal'
       config:
         maxResultBytes: 64
     - id: llm-replay
-      name: '@anotherharness/ah-llm-replay'
+      name: '@squidharness/squid-llm-replay'
       config:
         providers:
           - id: deepseek-official

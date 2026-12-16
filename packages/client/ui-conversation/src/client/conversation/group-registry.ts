@@ -1,5 +1,5 @@
 /** Target-indexed business grouping registrations with the existing effect lifecycle. */
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type { ConversationViewNode } from '../contract/conversation.ts'
 import type {
   ConversationGroupData, ConversationGroupDefinition,

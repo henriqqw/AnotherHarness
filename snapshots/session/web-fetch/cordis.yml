@@ -6,13 +6,13 @@
       name: './web-fetch-fixture-server.mjs'
 
 - id: web
-  name: '@anotherharness/ah-web'
+  name: '@squidharness/squid-web'
 
 - id: web-fetch-http
-  name: '@anotherharness/ah-web-fetch-http'
+  name: '@squidharness/squid-web-fetch-http'
   disabled: true
 
 - id: tool-web
-  name: '@anotherharness/ah-tool-web'
+  name: '@squidharness/squid-tool-web'
   config:
     search: false

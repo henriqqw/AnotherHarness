@@ -3,10 +3,10 @@
  * paths, POSIX paths, `\\wsl.localhost\<distro>\…`, `\\wsl$\<distro>\…`, and
  * `/mnt/<letter>/…`. Pure: the caller supplies the host facts, and a form the
  * host cannot reach becomes a refusal reason instead of a guess.
- * @module @anotherharness/ah-host-directory-picker-browse/host-path
+ * @module @squidharness/squid-host-directory-picker-browse/host-path
  */
 
-import type { DirectoryHostKind, DirectoryUnreachableReason } from '@anotherharness/ah-host-directory-picker'
+import type { DirectoryHostKind, DirectoryUnreachableReason } from '@squidharness/squid-host-directory-picker'
 import type { WslDriveMount } from './wsl.ts'
 
 /** Host facts a translation reads. */

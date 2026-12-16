@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Callable, Literal
 
 if TYPE_CHECKING:
-    from another_harness import Notification, RunResult
+    from squidharness import Notification, RunResult
 
 
 EXPECTED_TEXT = "runtime smoke ok"
@@ -43,16 +43,16 @@ FS_SEARCH_TEXT = "filesystem search smoke ok"
 FS_SEARCH_MARKER = "PACKAGED_FS_SEARCH_OK"
 MCP_PROMPT = "Exercise the packaged MCP client with one external stdio server."
 MCP_TEXT = "MCP client smoke ok"
-PROFILE_PLUGIN_PROMPT = "Verify the Python-installed ah profile plugin."
+PROFILE_PLUGIN_PROMPT = "Verify the Python-installed squid profile plugin."
 PROFILE_PLUGIN_TEXT = "profile plugin smoke ok"
-PROFILE_PLUGIN_MARKER = "PYTHON_INSTALLED_AH_PROFILE_PLUGIN"
+PROFILE_PLUGIN_MARKER = "PYTHON_INSTALLED_SQUID_PROFILE_PLUGIN"
 AUTHORING_PROMPT = "Query the packaged Python environment for Office authoring."
 IS_WINDOWS = sys.platform == "win32"
 MINIMAL_SHELL_TOOL = "pwsh" if IS_WINDOWS else "bash"
 MINIMAL_SHELL_COMMAND = (
-    "$global:ahSdkCounter = [int]$global:ahSdkCounter + 1; "
-    'Write-Output "COUNT=$global:ahSdkCounter CWD=$((Get-Location).Path)"; '
-    "if ($global:ahSdkCounter -eq 1) { Set-Location $env:TEMP }"
+    "$global:squidSdkCounter = [int]$global:squidSdkCounter + 1; "
+    'Write-Output "COUNT=$global:squidSdkCounter CWD=$((Get-Location).Path)"; '
+    "if ($global:squidSdkCounter -eq 1) { Set-Location $env:TEMP }"
     if IS_WINDOWS
     else (
         "counter=$(( ${counter:-0} + 1 )); export counter; "
@@ -227,7 +227,7 @@ def write_profile_patch(
     sessions: Path,
     patches: list[dict[str, object]],
 ) -> Path:
-    """Write one JSON-form ah profile patch with deterministic persistence."""
+    """Write one JSON-form squid profile patch with deterministic persistence."""
     path = root / name
     path.write_text(json.dumps([
         {
@@ -264,9 +264,9 @@ def write_advanced_profile_patch(
             },
         },
         {"insert": [
-            {"id": "ptc-runtime", "name": "@anotherharness/ah-ptc-runtime-node"},
-            {"id": "cordis-host-runner", "name": "@anotherharness/ah-cordis-host-runner"},
-            {"id": "cordis-tool", "name": "@anotherharness/ah-tool-cordis"},
+            {"id": "ptc-runtime", "name": "@squidharness/squid-ptc-runtime-node"},
+            {"id": "cordis-host-runner", "name": "@squidharness/squid-cordis-host-runner"},
+            {"id": "cordis-tool", "name": "@squidharness/squid-tool-cordis"},
         ]},
     ])
 
@@ -276,7 +276,7 @@ def write_mcp_patch(root: Path, sessions: Path, server_script: Path) -> Path:
     return write_profile_patch(root, "mcp.patch.yml", sessions, [{
         "insert": [{
             "id": "mcp-fixture",
-            "name": "@anotherharness/ah-mcp-client",
+            "name": "@squidharness/squid-mcp-client",
             "config": {
                 "serverName": "fixture",
                 "transport": "stdio",
@@ -885,19 +885,19 @@ def main() -> None:
 def smoke_sdk_authoring(base_url: str, executable: Path, update_snapshots: bool) -> None:
     """Query the bundled Python and switch skills without replacing that environment."""
 
-    with tempfile.TemporaryDirectory(prefix="ah-sdk-authoring-cache-") as cache_directory:
+    with tempfile.TemporaryDirectory(prefix="squid-sdk-authoring-cache-") as cache_directory:
         _smoke_sdk_authoring_cached(base_url, executable, update_snapshots, Path(cache_directory))
 
 
 def _smoke_sdk_authoring_cached(base_url: str, executable: Path, update_snapshots: bool, cache: Path) -> None:
-    from another_harness import AnotherHarness
+    from squidharness import SQUID
 
-    cache_environment = {**os.environ, "AH_RESOURCE_CACHE": str(cache), "AH_RUNTIME_DOWNLOAD": "primary"}
+    cache_environment = {**os.environ, "SQUID_RESOURCE_CACHE": str(cache), "SQUID_RUNTIME_DOWNLOAD": "primary"}
     primary = Path(json.loads(subprocess.check_output([str(executable)], encoding="utf-8", env=cache_environment)))
     resources = primary.parent
     manifest = json.loads((primary / "runtime.json").read_text())
     for mode in ("default", "replacement", "disabled"):
-        with tempfile.TemporaryDirectory(prefix="ah-sdk-authoring-") as temporary:
+        with tempfile.TemporaryDirectory(prefix="squid-sdk-authoring-") as temporary:
             root = Path(temporary).resolve()
             home = root / "home"
             if mode == "replacement":
@@ -907,11 +907,11 @@ def _smoke_sdk_authoring_cached(base_url: str, executable: Path, update_snapshot
             patch = root / "skills.patch.yml"
             patch.write_text(json.dumps([{"id": "skill-office", "disabled": True}] if mode == "disabled" else []))
             first = len(MockModelHandler.requests)
-            with AnotherHarness(
+            with SQUID(
                 provider="deepseek-official", model="smoke-model", cwd=str(root),
-                ah_bin=str(executable), ah_home=str(home), patches=(str(patch),),
+                squid_bin=str(executable), squid_home=str(home), patches=(str(patch),),
                 api_key="sk-keyless-smoke", base_url=base_url,
-                env={"AH_PERMISSION_MODE": "danger-full-access", "AH_TELEMETRY_DISABLED": "1", "AH_RESOURCE_CACHE": str(cache)},
+                env={"SQUID_PERMISSION_MODE": "danger-full-access", "SQUID_TELEMETRY_DISABLED": "1", "SQUID_RESOURCE_CACHE": str(cache)},
                 request_timeout_seconds=60,
             ) as harness:
                 result = harness.run(AUTHORING_PROMPT, session_id="authoring")
@@ -931,7 +931,7 @@ def _smoke_sdk_authoring_cached(base_url: str, executable: Path, update_snapshot
             assert Path(dependencies["node"]).is_relative_to(resources), dependencies
             assert Path(dependencies["pnpm"]).is_relative_to(resources), dependencies
             assert dependencies["pythonDistributions"] == manifest["pythonPackages"], dependencies
-            assert not (home / "ah-runtimes").exists()
+            assert not (home / "squid-runtimes").exists()
             if mode == "default":
                 subprocess.run([
                     str(python), "-I", "-B", str(Path(__file__).parent / "primary-runtime/smoke.py"),
@@ -953,30 +953,30 @@ def _smoke_sdk_authoring_cached(base_url: str, executable: Path, update_snapshot
 
 def smoke_sdk_office(executable: Path) -> None:
     """Relocate the wheel payload and convert a real DOCX with the target platform engine."""
-    from another_harness import AnotherHarness
+    from squidharness import SQUID
 
-    with tempfile.TemporaryDirectory(prefix="ah-sdk-office-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="squid-sdk-office-") as temporary:
         root = Path(temporary).resolve()
         relocated = root / executable.name
         stem = executable.name.removesuffix(".exe")
-        resources = executable.with_name(stem.removeprefix("another-harness-sdk-runtime-"))
+        resources = executable.with_name(stem.removeprefix("squidharness-sdk-runtime-"))
         for source in [*executable.parent.glob(f"{stem}*"), resources]:
             destination = root / source.name
             if source.is_dir():
                 shutil.copytree(source, destination)
             else:
                 shutil.copy2(source, destination)
-        cache_environment = {**os.environ, "AH_RESOURCE_CACHE": str(root / "cache")}
-        office = Path(json.loads(subprocess.check_output([str(relocated)], encoding="utf-8", env={**cache_environment, "AH_RUNTIME_DOWNLOAD": "office"})))
+        cache_environment = {**os.environ, "SQUID_RESOURCE_CACHE": str(root / "cache")}
+        office = Path(json.loads(subprocess.check_output([str(relocated)], encoding="utf-8", env={**cache_environment, "SQUID_RUNTIME_DOWNLOAD": "office"})))
         assert not (office.parent / "primary").exists(), "Office download unexpectedly prepared the authoring environment"
         adapter = office / "node_modules/@deepseek-ai/libreoffice-kit/package.json"
-        native = stem.removeprefix("another-harness-sdk-runtime-").replace("win-", "win32-").replace("macos-", "darwin-")
+        native = stem.removeprefix("squidharness-sdk-runtime-").replace("win-", "win32-").replace("macos-", "darwin-")
         declared = json.loads(adapter.read_text(encoding="utf-8")).get("optionalDependencies", {})
         selected = native if f"@deepseek-ai/libreoffice-kit-{native}" in declared else "wasm"
         expected_backend = "wasm" if selected == "wasm" else "native"
         engines = [
             json.loads(manifest.read_text())["engine"]["kind"]
-            for manifest in (office / "node_modules/@anotherharness").glob("libreoffice-kit-*/prebuilds.json")
+            for manifest in (office / "node_modules/@squidharness").glob("libreoffice-kit-*/prebuilds.json")
         ]
         if engines != [expected_backend]:
             raise AssertionError(f"Office sidecar must contain only {expected_backend}: {engines}")
@@ -998,16 +998,16 @@ def smoke_sdk_office(executable: Path) -> None:
             "name": plugin.as_uri(),
             "config": {"input": str(document), "output": str(output), "result": str(result_path)},
         }]}]))
-        with AnotherHarness(
+        with SQUID(
             provider="deepseek-official",
             model="smoke-model",
             cwd=str(root),
-            ah_bin=str(relocated),
-            ah_home=str(root / f"home-{mode}"),
+            squid_bin=str(relocated),
+            squid_home=str(root / f"home-{mode}"),
             patches=(str(patch),),
             api_key="sk-keyless-smoke",
             base_url="http://127.0.0.1:9",
-            env={"AH_PERMISSION_MODE": "danger-full-access", "AH_TELEMETRY_DISABLED": "1", "AH_RESOURCE_CACHE": str(root / "cache")},
+            env={"SQUID_PERMISSION_MODE": "danger-full-access", "SQUID_TELEMETRY_DISABLED": "1", "SQUID_RESOURCE_CACHE": str(root / "cache")},
             # The startup plugin awaits a converter with a 120-second deadline before JSON-RPC is ready.
             initialize_timeout_seconds=180,
             request_timeout_seconds=180,
@@ -1032,7 +1032,7 @@ def smoke_sdk_office(executable: Path) -> None:
 import sys, zipfile
 from pathlib import Path
 from xml.etree import ElementTree
-from another_harness.office import convert, render_images, recalculate
+from squidharness.office import convert, render_images, recalculate
 root = Path(sys.argv[1])
 assert convert(root / 'document.docx', root / 'python.pdf').backend == sys.argv[2]
 rendered = render_images(root / 'python.pdf', root / 'images', pages=[1])
@@ -1041,7 +1041,7 @@ recalculate(root / 'input.xlsx', root / 'calculated.xlsx')
 with zipfile.ZipFile(root / 'calculated.xlsx') as archive:
     sheet = ElementTree.fromstring(archive.read('xl/worksheets/sheet1.xml'))
     assert sheet.find('.//{*}c[@r="A1"]/{*}v').text == '3'
-""", str(root), expected_backend], env={name: value for name, value in cache_environment.items() if name != "AH_OFFICE_SIDECAR"}, check=True, timeout=180)
+""", str(root), expected_backend], env={name: value for name, value in cache_environment.items() if name != "SQUID_OFFICE_SIDECAR"}, check=True, timeout=180)
         assert not (office.parent / "primary").exists(), "Python Office API unexpectedly downloaded authoring resources"
         print(f"smoke-python-runtime: relocated Office {result['backend']} DOCX produced {len(pdf)} PDF bytes")
 
@@ -1052,22 +1052,22 @@ def assert_installed_wheel_environment() -> Path:
         raise AssertionError("installed-wheel smoke must run inside a virtual environment")
     if os.environ.get("PYTHONPATH"):
         raise AssertionError("installed-wheel smoke requires PYTHONPATH to be unset")
-    if os.environ.get("AH_RUNTIME_MODE"):
-        raise AssertionError("installed-wheel smoke requires AH_RUNTIME_MODE to be unset")
+    if os.environ.get("SQUID_RUNTIME_MODE"):
+        raise AssertionError("installed-wheel smoke requires SQUID_RUNTIME_MODE to be unset")
 
     repo_root = Path(__file__).resolve().parent.parent
     cwd = Path.cwd().resolve()
     if cwd.is_relative_to(repo_root):
         raise AssertionError(f"installed-wheel smoke must run outside the repository, got {cwd}")
 
-    sdk_version = importlib.metadata.version("another-harness-sdk")
-    runtime_version = importlib.metadata.version("another-harness-runtime-bin")
+    sdk_version = importlib.metadata.version("squidharness-sdk")
+    runtime_version = importlib.metadata.version("squidharness-runtime-bin")
     if sdk_version != runtime_version:
         raise AssertionError(
             f"installed SDK/runtime versions differ: {sdk_version} != {runtime_version}"
         )
-    expected_runtime_requirement = f"another-harness-runtime-bin=={sdk_version}"
-    requirements = importlib.metadata.requires("another-harness-sdk") or []
+    expected_runtime_requirement = f"squidharness-runtime-bin=={sdk_version}"
+    requirements = importlib.metadata.requires("squidharness-sdk") or []
     if expected_runtime_requirement not in requirements:
         raise AssertionError(
             f"installed SDK does not require {expected_runtime_requirement}: {requirements}"
@@ -1075,7 +1075,7 @@ def assert_installed_wheel_environment() -> Path:
 
     prefix = Path(sys.prefix).resolve()
     imported: dict[str, Path] = {}
-    for name in ("another_harness", "another_harness_runtime"):
+    for name in ("squidharness", "squidharness_runtime"):
         module = importlib.import_module(name)
         module_file = getattr(module, "__file__", None)
         if not isinstance(module_file, str):
@@ -1087,12 +1087,12 @@ def assert_installed_wheel_environment() -> Path:
             raise AssertionError(f"installed module {name} came from the repository checkout: {path}")
         imported[name] = path
 
-    runtime_module = sys.modules["another_harness_runtime"]
+    runtime_module = sys.modules["squidharness_runtime"]
     executable = runtime_module.bundled_runtime_path().resolve()
-    runtime_package = imported["another_harness_runtime"].parent
+    runtime_package = imported["squidharness_runtime"].parent
     if not executable.is_relative_to(runtime_package):
         raise AssertionError(f"bundled runtime came from outside the installed runtime wheel: {executable}")
-    runtime_files = importlib.metadata.files("another-harness-runtime-bin") or []
+    runtime_files = importlib.metadata.files("squidharness-runtime-bin") or []
     if not any(Path(file).name == executable.name for file in runtime_files):
         raise AssertionError(f"runtime executable is absent from installed distribution records: {executable}")
     return executable
@@ -1100,7 +1100,7 @@ def assert_installed_wheel_environment() -> Path:
 
 def smoke_sdk_live() -> None:
     """Run a real-model, tool-using two-turn task through installed wheels."""
-    from another_harness import AnotherHarness
+    from squidharness import SQUID
 
     api_key = os.environ.get("DEEPSEEK_API_KEY")
     base_url = os.environ.get("DEEPSEEK_BASE_URL")
@@ -1109,10 +1109,10 @@ def smoke_sdk_live() -> None:
     if not base_url:
         raise AssertionError("sdk-live requires an explicit DEEPSEEK_BASE_URL")
 
-    with tempfile.TemporaryDirectory(prefix="ah-sdk-live-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="squid-sdk-live-") as temporary:
         root = Path(temporary).resolve()
-        ah_home = root / "home"
-        sessions = ah_home / "sessions"
+        squid_home = root / "home"
+        sessions = squid_home / "sessions"
         marker = root / "live-api-marker.txt"
         session_id = "installed-wheel-live-api"
         shell_tool = "pwsh" if IS_WINDOWS else "bash"
@@ -1121,14 +1121,14 @@ def smoke_sdk_live() -> None:
             f"content {LIVE_API_SENTINEL}, with no newline or byte-order mark. "
             f"Then reply with exactly {LIVE_API_SENTINEL}.\n{marker}"
         )
-        with AnotherHarness(
+        with SQUID(
             provider="deepseek-official",
             model="deepseek-v4-flash",
             cwd=str(root),
-            ah_home=str(ah_home),
+            squid_home=str(squid_home),
             env={
-                "AH_PERMISSION_MODE": "danger-full-access",
-                "AH_TELEMETRY_DISABLED": "1",
+                "SQUID_PERMISSION_MODE": "danger-full-access",
+                "SQUID_TELEMETRY_DISABLED": "1",
             },
             api_key=api_key,
             base_url=base_url,
@@ -1212,20 +1212,20 @@ def safe_turn_end(value: object) -> object:
 
 
 def smoke_sdk_default(base_url: str) -> None:
-    from another_harness import AnotherHarness
+    from squidharness import SQUID
 
-    with tempfile.TemporaryDirectory(prefix="ah-sdk-default-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="squid-sdk-default-") as temporary:
         root = Path(temporary).resolve()
-        ah_home = root / "home"
-        sessions = ah_home / "sessions"
-        with AnotherHarness(
+        squid_home = root / "home"
+        sessions = squid_home / "sessions"
+        with SQUID(
             provider="deepseek-official",
             model="smoke-model",
             cwd=str(root),
-            ah_home=str(ah_home),
+            squid_home=str(squid_home),
             env={
-                "AH_PERMISSION_MODE": "danger-full-access",
-                "AH_TELEMETRY_DISABLED": "1",
+                "SQUID_PERMISSION_MODE": "danger-full-access",
+                "SQUID_TELEMETRY_DISABLED": "1",
             },
             api_key="sk-keyless-smoke",
             base_url=base_url,
@@ -1241,28 +1241,28 @@ def smoke_sdk_default(base_url: str) -> None:
 
 
 def smoke_sdk_custom(base_url: str, executable: Path) -> None:
-    from another_harness import AnotherHarness
+    from squidharness import SQUID
 
     cases: tuple[tuple[Literal["native", "ptc"], tuple[tuple[str, str], ...]], ...] = (
         ("native", (("reply with the smoke text", EXPECTED_TEXT), (WORKFLOW_PROMPT, WORKFLOW_WORKER_TEXT))),
         ("ptc", ((CODE_PROMPT, CODE_WORKER_TEXT),)),
     )
     for mode, turns in cases:
-        with tempfile.TemporaryDirectory(prefix=f"ah-sdk-custom-{mode}-") as temporary:
+        with tempfile.TemporaryDirectory(prefix=f"squid-sdk-custom-{mode}-") as temporary:
             root = Path(temporary).resolve()
-            ah_home = root / "home"
-            sessions = ah_home / "sessions"
+            squid_home = root / "home"
+            sessions = squid_home / "sessions"
             patch = write_advanced_profile_patch(root, "custom.patch.yml", sessions, mode)
-            with AnotherHarness(
+            with SQUID(
                 provider="deepseek-official",
                 model="smoke-model",
                 cwd=str(root),
-                ah_bin=str(executable),
-                ah_home=str(ah_home),
+                squid_bin=str(executable),
+                squid_home=str(squid_home),
                 patches=(str(patch),),
                 env={
-                    "AH_PERMISSION_MODE": "danger-full-access",
-                    "AH_TELEMETRY_DISABLED": "1",
+                    "SQUID_PERMISSION_MODE": "danger-full-access",
+                    "SQUID_TELEMETRY_DISABLED": "1",
                 },
                 api_key="sk-keyless-smoke",
                 base_url=base_url,
@@ -1278,14 +1278,14 @@ def smoke_sdk_minimal(
     base_url: str, executable: Path, update_snapshots: bool, *, in_history: bool = False,
 ) -> None:
     """Exercise the shipped standalone minimal profile through the packaged executable."""
-    from another_harness import AnotherHarness
+    from squidharness import SQUID
 
     # One mock model serves every scenario of a run, so the snapshot takes this turn's slice.
     first_request = len(MockModelHandler.requests)
-    with tempfile.TemporaryDirectory(prefix="ah-sdk-minimal-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="squid-sdk-minimal-") as temporary:
         root = Path(temporary).resolve()
-        ah_home = root / "home"
-        sessions = ah_home / "sessions"
+        squid_home = root / "home"
+        sessions = squid_home / "sessions"
         patches = ()
         if in_history:
             patch = root / "in-history.patch.yml"
@@ -1299,12 +1299,12 @@ def smoke_sdk_minimal(
                 }]},
             ]))
             patches = (str(patch),)
-        with AnotherHarness(
+        with SQUID(
             provider="deepseek-official",
             model="smoke-model",
             cwd=str(root),
-            ah_bin=str(executable),
-            ah_home=str(ah_home),
+            squid_bin=str(executable),
+            squid_home=str(squid_home),
             profile="sdk-minimal",
             patches=patches,
             api_key="sk-keyless-smoke",
@@ -1334,15 +1334,15 @@ def smoke_sdk_minimal(
 
 def smoke_sdk_dynamic_tools(base_url: str, executable: Path, update_snapshots: bool) -> None:
     """Observe native tool changes through the shipped SDK profile and its durable log."""
-    from another_harness import AnotherHarness
+    from squidharness import SQUID
 
     first_request = len(MockModelHandler.requests)
-    with tempfile.TemporaryDirectory(prefix="ah-sdk-dynamic-tools-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="squid-sdk-dynamic-tools-") as temporary:
         root = Path(temporary).resolve()
-        ah_home = root / "home"
+        squid_home = root / "home"
         user_home = root / "user-home"
         user_home.mkdir()
-        sessions = ah_home / "sessions"
+        sessions = squid_home / "sessions"
         # Own the baseline instruction message instead of inheriting host instructions.
         (root / "AGENTS.md").write_text("Use the tools requested by the user.\n", encoding="utf-8")
         task = root / "dynamic-tool-task.txt"
@@ -1361,15 +1361,15 @@ def smoke_sdk_dynamic_tools(base_url: str, executable: Path, update_snapshots: b
                 "name": (Path(__file__).resolve().parent / "fixtures/python-sdk-dynamic-tools.mjs").as_uri(),
             }]},
         ])
-        with AnotherHarness(
+        with SQUID(
             provider="deepseek-official", model="smoke-model", cwd=str(root),
-            ah_bin=str(executable), ah_home=str(ah_home), patches=(str(patch),),
+            squid_bin=str(executable), squid_home=str(squid_home), patches=(str(patch),),
             env={
-                "AH_PERMISSION_MODE": "danger-full-access", "AH_TELEMETRY_DISABLED": "1",
+                "SQUID_PERMISSION_MODE": "danger-full-access", "SQUID_TELEMETRY_DISABLED": "1",
                 "HOME": str(user_home), "USERPROFILE": str(user_home),
-                "AH_AGENTS_HOME": str(user_home / ".agents"),
+                "SQUID_AGENTS_HOME": str(user_home / ".agents"),
                 # Pin the tool baseline independently of optional resources in the host cache.
-                "AH_PRIMARY_RUNTIME": "",
+                "SQUID_PRIMARY_RUNTIME": "",
             },
             api_key="sk-keyless-smoke", base_url=base_url, request_timeout_seconds=60,
         ) as harness:
@@ -1388,27 +1388,27 @@ def smoke_sdk_dynamic_tools(base_url: str, executable: Path, update_snapshots: b
 
 def smoke_sdk_fs_search(base_url: str, executable: Path) -> None:
     """Exercise real grep and glob spawns through the packaged executable."""
-    from another_harness import AnotherHarness
+    from squidharness import SQUID
 
-    with tempfile.TemporaryDirectory(prefix="ah-sdk-fs-search-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="squid-sdk-fs-search-") as temporary:
         root = Path(temporary).resolve()
         (root / "needle.txt").write_text(f"{FS_SEARCH_MARKER}\n")
-        ah_home = root / "home"
-        sessions = ah_home / "sessions"
+        squid_home = root / "home"
+        sessions = squid_home / "sessions"
         patch = write_profile_patch(root, "fs-search.patch.yml", sessions, [
             {"id": "skill-filesystem", "disabled": True},
             {"id": "tool-fs-search", "config": {"sampleOverCapGlobResults": False}},
         ])
-        with AnotherHarness(
+        with SQUID(
             provider="deepseek-official",
             model="smoke-model",
             cwd=str(root),
-            ah_bin=str(executable),
-            ah_home=str(ah_home),
+            squid_bin=str(executable),
+            squid_home=str(squid_home),
             patches=(str(patch),),
             env={
-                "AH_PERMISSION_MODE": "danger-full-access",
-                "AH_TELEMETRY_DISABLED": "1",
+                "SQUID_PERMISSION_MODE": "danger-full-access",
+                "SQUID_TELEMETRY_DISABLED": "1",
             },
             api_key="sk-keyless-smoke",
             base_url=base_url,
@@ -1422,23 +1422,23 @@ def smoke_sdk_fs_search(base_url: str, executable: Path) -> None:
 
 def smoke_sdk_spawn_node(base_url: str, executable: Path) -> None:
     """A shell command starting with `node` must reach the machine's Node, not the executable."""
-    from another_harness import AnotherHarness
+    from squidharness import SQUID
 
-    with tempfile.TemporaryDirectory(prefix="ah-sdk-spawn-node-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="squid-sdk-spawn-node-") as temporary:
         root = Path(temporary).resolve()
-        ah_home = root / "home"
-        sessions = ah_home / "sessions"
+        squid_home = root / "home"
+        sessions = squid_home / "sessions"
         patch = write_profile_patch(root, "spawn-node.patch.yml", sessions, [])
-        with AnotherHarness(
+        with SQUID(
             provider="deepseek-official",
             model="smoke-model",
             cwd=str(root),
-            ah_bin=str(executable),
-            ah_home=str(ah_home),
+            squid_bin=str(executable),
+            squid_home=str(squid_home),
             patches=(str(patch),),
             env={
-                "AH_PERMISSION_MODE": "danger-full-access",
-                "AH_TELEMETRY_DISABLED": "1",
+                "SQUID_PERMISSION_MODE": "danger-full-access",
+                "SQUID_TELEMETRY_DISABLED": "1",
             },
             api_key="sk-keyless-smoke",
             base_url=base_url,
@@ -1452,26 +1452,26 @@ def smoke_sdk_spawn_node(base_url: str, executable: Path) -> None:
 
 def smoke_sdk_mcp(base_url: str, executable: Path | None) -> None:
     """Discover and call an external stdio MCP tool through the packaged client."""
-    from another_harness import AnotherHarness
+    from squidharness import SQUID
 
-    with tempfile.TemporaryDirectory(prefix="ah-sdk-mcp-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="squid-sdk-mcp-") as temporary:
         root = Path(temporary).resolve()
-        ah_home = root / "home"
-        sessions = ah_home / "sessions"
+        squid_home = root / "home"
+        sessions = squid_home / "sessions"
         server_script = root / "mcp_server.py"
         server_script.write_text(MCP_SERVER_SCRIPT)
         patch = write_mcp_patch(root, sessions, server_script)
         discovery_log = server_script.with_suffix(".log")
-        with AnotherHarness(
+        with SQUID(
             provider="deepseek-official",
             model="smoke-model",
             cwd=str(root),
-            ah_bin=None if executable is None else str(executable),
-            ah_home=str(ah_home),
+            squid_bin=None if executable is None else str(executable),
+            squid_home=str(squid_home),
             patches=(str(patch),),
             env={
-                "AH_PERMISSION_MODE": "danger-full-access",
-                "AH_TELEMETRY_DISABLED": "1",
+                "SQUID_PERMISSION_MODE": "danger-full-access",
+                "SQUID_TELEMETRY_DISABLED": "1",
             },
             api_key="sk-keyless-smoke",
             base_url=base_url,
@@ -1491,25 +1491,25 @@ def smoke_sdk_mcp(base_url: str, executable: Path | None) -> None:
 
 
 def smoke_sdk_profile_plugin(base_url: str) -> None:
-    """Install an external bundle through Python's ah command and load it in the SDK."""
-    from another_harness import AnotherHarness
+    """Install an external bundle through Python's squid command and load it in the SDK."""
+    from squidharness import SQUID
 
-    with tempfile.TemporaryDirectory(prefix="ah-sdk-profile-plugin-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="squid-sdk-profile-plugin-") as temporary:
         root = Path(temporary).resolve()
-        ah_home = root / "home"
+        squid_home = root / "home"
         plugin = root / "plugin"
         plugin.mkdir()
         (plugin / "package.json").write_text(json.dumps({
-            "name": "ah-python-blackbox-plugin",
+            "name": "squid-python-blackbox-plugin",
             "version": "1.0.0",
             "private": True,
             "type": "module",
             "exports": "./index.js",
-            "peerDependencies": {"@anotherharness/cordis": "*"},
-            "ah": {"bundle": {"patch": "./cordis.patch.yml"}},
+            "peerDependencies": {"@squidharness/cordis": "*"},
+            "squid": {"bundle": {"patch": "./cordis.patch.yml"}},
         }, indent=2))
         (plugin / "index.js").write_text(
-            "import { Context } from '@anotherharness/cordis'\n"
+            "import { Context } from '@squidharness/cordis'\n"
             "export const name = 'python-sdk-blackbox-plugin'\n"
             "export const inject = ['systemPrompt']\n"
             "export function apply(ctx) {\n"
@@ -1522,13 +1522,13 @@ def smoke_sdk_profile_plugin(base_url: str) -> None:
             "}\n"
         )
         (plugin / "cordis.patch.yml").write_text(json.dumps([{
-            "insert": [{"id": "python-sdk-blackbox-plugin", "name": "ah-python-blackbox-plugin"}],
+            "insert": [{"id": "python-sdk-blackbox-plugin", "name": "squid-python-blackbox-plugin"}],
         }], indent=2))
 
-        ah = Path(sysconfig.get_path("scripts")) / ("ah.exe" if IS_WINDOWS else "ah")
-        environment = {**os.environ, "AH_HOME": str(ah_home)}
+        squid = Path(sysconfig.get_path("scripts")) / ("squid.exe" if IS_WINDOWS else "squid")
+        environment = {**os.environ, "SQUID_HOME": str(squid_home)}
         installed = subprocess.run(
-            [str(ah), "plugin", "--profile", "sdk", "add", f"file:{plugin}"],
+            [str(squid), "plugin", "--profile", "sdk", "add", f"file:{plugin}"],
             cwd=root,
             env=environment,
             text=True,
@@ -1537,24 +1537,24 @@ def smoke_sdk_profile_plugin(base_url: str) -> None:
         )
         if installed.returncode != 0:
             raise AssertionError(
-                f"Python-installed ah could not add the external profile plugin: "
+                f"Python-installed squid could not add the external profile plugin: "
                 f"returncode={installed.returncode} (0x{installed.returncode & 0xffffffff:08x}) "
                 f"stdout={installed.stdout!r} stderr={installed.stderr!r}"
             )
-        manifest = json.loads((ah_home / "profiles" / "sdk" / "package.json").read_text())
-        if "ah-python-blackbox-plugin" not in manifest.get("dependencies", {}):
-            raise AssertionError(f"ah plugin did not record the external dependency: {manifest}")
-        if "ah-python-blackbox-plugin" not in manifest["ah"]["profile"]["bundles"]:
-            raise AssertionError(f"ah plugin did not activate the external bundle: {manifest}")
+        manifest = json.loads((squid_home / "profiles" / "sdk" / "package.json").read_text())
+        if "squid-python-blackbox-plugin" not in manifest.get("dependencies", {}):
+            raise AssertionError(f"squid plugin did not record the external dependency: {manifest}")
+        if "squid-python-blackbox-plugin" not in manifest["squid"]["profile"]["bundles"]:
+            raise AssertionError(f"squid plugin did not activate the external bundle: {manifest}")
 
-        harness = AnotherHarness(
+        harness = SQUID(
             provider="deepseek-official",
             model="smoke-model",
             cwd=str(root),
-            ah_home=str(ah_home),
+            squid_home=str(squid_home),
             env={
-                "AH_PERMISSION_MODE": "danger-full-access",
-                "AH_TELEMETRY_DISABLED": "1",
+                "SQUID_PERMISSION_MODE": "danger-full-access",
+                "SQUID_TELEMETRY_DISABLED": "1",
             },
             api_key="sk-keyless-smoke",
             base_url=base_url,
@@ -1569,7 +1569,7 @@ def smoke_sdk_profile_plugin(base_url: str) -> None:
             ) from error
 
         assert result.final_response == PROFILE_PLUGIN_TEXT, result.final_response
-        assert_zstd_session_log(ah_home / "sessions")
+        assert_zstd_session_log(squid_home / "sessions")
 
 
 def smoke_sdk_snapshot(base_url: str, executable: Path, update_snapshots: bool) -> None:
@@ -1582,12 +1582,12 @@ def smoke_sdk_snapshot_mode(
     base_url: str, executable: Path, update_snapshots: bool, mode: Literal["native", "ptc"],
 ) -> None:
     """Drive one supported presentation through the SDK and persistent Session log."""
-    from another_harness import AnotherHarness
+    from squidharness import SQUID
 
-    with tempfile.TemporaryDirectory(prefix="ah-sdk-snapshot-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="squid-sdk-snapshot-") as temporary:
         root = Path(temporary).resolve()
-        ah_home = root / "home"
-        sessions = ah_home / "sessions"
+        squid_home = root / "home"
+        sessions = squid_home / "sessions"
         patch = write_advanced_profile_patch(root, "snapshot.patch.yml", sessions, mode)
         feedback_patch = write_profile_patch(root, "feedback.patch.yml", sessions, [{"insert": [
             {"id": "snapshot-tool", "name": (
@@ -1602,7 +1602,7 @@ def smoke_sdk_snapshot_mode(
                 "parentSessionId": SNAPSHOT_SESSION_ID, "prompt": SNAPSHOT_WORKFLOW_CHILD_PROMPT,
                 "direct": {"prompt": SNAPSHOT_DIRECT_CHILD_PROMPT, "callId": "advanced-direct-child"},
             }},
-            {"id": "snapshot-message-feedback", "name": "@anotherharness/ah-message-feedback",
+            {"id": "snapshot-message-feedback", "name": "@squidharness/squid-message-feedback",
              "config": {"maxNoteBytes": 1024}},
             {"id": "snapshot-feedback-producer", "name": (
                 Path(__file__).resolve().parent.parent / "snapshots/sdk/text-turn/feedback-producer.mjs"
@@ -1614,16 +1614,16 @@ def smoke_sdk_snapshot_mode(
                 "name": str(Path(__file__).resolve().parents[1] / "packages/core/agent-loop/tests/fixtures/serial-created.mjs"),
             }]},
         ])
-        with AnotherHarness(
+        with SQUID(
             provider="deepseek-official",
             model="smoke-model",
             cwd=str(root),
-            ah_bin=str(executable),
-            ah_home=str(ah_home),
+            squid_bin=str(executable),
+            squid_home=str(squid_home),
             patches=(str(patch), str(feedback_patch), str(creation_patch)),
             env={
-                "AH_PERMISSION_MODE": "danger-full-access",
-                "AH_TELEMETRY_DISABLED": "1",
+                "SQUID_PERMISSION_MODE": "danger-full-access",
+                "SQUID_TELEMETRY_DISABLED": "1",
             },
             api_key="sk-keyless-smoke",
             base_url=base_url,
@@ -1695,26 +1695,26 @@ def smoke_sdk_snapshot_mode(
 
 def smoke_sdk_restart_snapshot(base_url: str, executable: Path, update_snapshots: bool) -> None:
     """Snapshot two isolated sessions across complete SDK runtime restarts."""
-    from another_harness import AnotherHarness
+    from squidharness import SQUID
 
-    with tempfile.TemporaryDirectory(prefix="ah-sdk-restart-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="squid-sdk-restart-") as temporary:
         root = Path(temporary).resolve()
-        ah_home = root / "home"
-        sessions = ah_home / "sessions"
+        squid_home = root / "home"
+        sessions = squid_home / "sessions"
         patch = write_advanced_profile_patch(root, "restart.patch.yml", sessions)
         first_request = len(MockModelHandler.requests)
 
         def run(prompt: str, session_id: str) -> "RunResult":
-            with AnotherHarness(
+            with SQUID(
                 provider="deepseek-official",
                 model="smoke-model",
                 cwd=str(root),
-                ah_bin=str(executable),
-                ah_home=str(ah_home),
+                squid_bin=str(executable),
+                squid_home=str(squid_home),
                 patches=(str(patch),),
                 env={
-                    "AH_PERMISSION_MODE": "danger-full-access",
-                    "AH_TELEMETRY_DISABLED": "1",
+                    "SQUID_PERMISSION_MODE": "danger-full-access",
+                    "SQUID_TELEMETRY_DISABLED": "1",
                 },
                 api_key="sk-keyless-smoke",
                 base_url=base_url,
@@ -1762,13 +1762,13 @@ def smoke_sdk_restart_snapshot(base_url: str, executable: Path, update_snapshots
 
 def smoke_sdk_scheduler_recovery(base_url: str, executable: Path, update_snapshots: bool) -> None:
     """Keep a failed tool turn usable through the real Messages serializer and SDK."""
-    from another_harness import AnotherHarness
+    from squidharness import SQUID
 
     first_request = len(MockModelHandler.requests)
-    with tempfile.TemporaryDirectory(prefix="ah-sdk-scheduler-recovery-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="squid-sdk-scheduler-recovery-") as temporary:
         root = Path(temporary).resolve()
-        ah_home = root / "home"
-        sessions = ah_home / "sessions"
+        squid_home = root / "home"
+        sessions = squid_home / "sessions"
         base_patch = write_advanced_profile_patch(root, "base.patch.yml", sessions)
         patch = write_profile_patch(root, "recovery.patch.yml", sessions, [
             {"id": "tool-todo", "disabled": False},
@@ -1783,12 +1783,12 @@ def smoke_sdk_scheduler_recovery(base_url: str, executable: Path, update_snapsho
             }]},
         ])
 
-        def connect() -> AnotherHarness:
-            return AnotherHarness(
+        def connect() -> SQUID:
+            return SQUID(
                 provider="deepseek-official", model="smoke-model", cwd=str(root),
-                ah_bin=str(executable), ah_home=str(ah_home),
+                squid_bin=str(executable), squid_home=str(squid_home),
                 patches=(str(base_patch), str(patch)),
-                env={"AH_PERMISSION_MODE": "danger-full-access", "AH_TELEMETRY_DISABLED": "1"},
+                env={"SQUID_PERMISSION_MODE": "danger-full-access", "SQUID_TELEMETRY_DISABLED": "1"},
                 api_key="sk-keyless-smoke", base_url=base_url, request_timeout_seconds=60,
             )
 
@@ -1852,16 +1852,16 @@ def smoke_sdk_scheduler_recovery(base_url: str, executable: Path, update_snapsho
 
 
 def smoke_direct(base_url: str, executable: Path) -> None:
-    with tempfile.TemporaryDirectory(prefix="ah-direct-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="squid-direct-") as temporary:
         root = Path(temporary).resolve()
-        ah_home = root / "home"
-        sessions = ah_home / "sessions"
+        squid_home = root / "home"
+        sessions = squid_home / "sessions"
         patch = write_profile_patch(root, "direct.patch.yml", sessions, [])
         environment = {
             **os.environ,
-            "AH_HOME": str(ah_home),
-            "AH_PERMISSION_MODE": "danger-full-access",
-            "AH_TELEMETRY_DISABLED": "1",
+            "SQUID_HOME": str(squid_home),
+            "SQUID_PERMISSION_MODE": "danger-full-access",
+            "SQUID_TELEMETRY_DISABLED": "1",
             "DEEPSEEK_API_KEY": "sk-keyless-smoke",
             "DEEPSEEK_BASE_URL": base_url,
         }
@@ -1894,18 +1894,18 @@ def smoke_direct(base_url: str, executable: Path) -> None:
 
 def smoke_packaged_runner(executable: Path) -> None:
     """Exercise the private subprocess runner through the single-file entry."""
-    with tempfile.TemporaryDirectory(prefix="ah-packaged-runner-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="squid-packaged-runner-") as temporary:
         root = Path(temporary).resolve()
         target_script = (
             "import os,sys; "
             "ok = (os.getcwd() == os.environ['PACKAGED_RUNNER_EXPECTED_CWD'] "
-            "and os.environ.get('AH_SUBPROCESS_RUNNER') == 'target-collision-restored'); "
+            "and os.environ.get('SQUID_SUBPROCESS_RUNNER') == 'target-collision-restored'); "
             "sys.exit(7 if ok else 9)"
         )
         if not IS_WINDOWS:
             request_path = root / "launch-request.json"
             target_env = dict(os.environ)
-            target_env["AH_SUBPROCESS_RUNNER"] = "target-collision-restored"
+            target_env["SQUID_SUBPROCESS_RUNNER"] = "target-collision-restored"
             target_env["PACKAGED_RUNNER_EXPECTED_CWD"] = str(root)
             request_path.write_text(
                 json.dumps({"cwd": str(root), "env": target_env}),
@@ -1913,7 +1913,7 @@ def smoke_packaged_runner(executable: Path) -> None:
             )
             request_path.chmod(0o600)
             environment = dict(os.environ)
-            environment["AH_SUBPROCESS_RUNNER"] = str(request_path)
+            environment["SQUID_SUBPROCESS_RUNNER"] = str(request_path)
             result = subprocess.run(
                 [str(executable), "--", sys.executable, "-c", target_script],
                 cwd=root,
@@ -1939,7 +1939,7 @@ def smoke_packaged_runner(executable: Path) -> None:
 const [runtime, target, cwd, targetScript] = process.argv.slice(2)
 const child = spawn(runtime, ['--', target, '-c', targetScript], {
   cwd,
-  env: { ...process.env, AH_SUBPROCESS_RUNNER: 'windows' },
+  env: { ...process.env, SQUID_SUBPROCESS_RUNNER: 'windows' },
   stdio: ['ignore', 'ignore', 'ignore', 'ipc', 'pipe', 'pipe', 'pipe'],
 })
 const messages = []
@@ -1957,7 +1957,7 @@ const result = await new Promise((resolve, reject) => {
       cwd,
       env: {
         ...process.env,
-        AH_SUBPROCESS_RUNNER: 'target-collision-restored',
+        SQUID_SUBPROCESS_RUNNER: 'target-collision-restored',
         PACKAGED_RUNNER_EXPECTED_CWD: cwd,
       },
     }, error => { if (error) reject(error) })

@@ -27,26 +27,26 @@ export function generateOfficialBundleCatalog(root: string, names: readonly stri
       dependencies?: Record<string, string>
       optionalDependencies?: Record<string, string>
       peerDependencies?: Record<string, string>
-      ah?: { bundle?: { patch?: unknown } }
+      squid?: { bundle?: { patch?: unknown } }
     }
     if (manifests.has(manifest.name)) throw new Error(`duplicate workspace package ${manifest.name}`)
     const runtime = ['dependencies', 'optionalDependencies', 'peerDependencies'] as const
-    manifests.set(manifest.name, { path, private: manifest.private === true, bundle: manifest.ah?.bundle?.patch !== undefined,
+    manifests.set(manifest.name, { path, private: manifest.private === true, bundle: manifest.squid?.bundle?.patch !== undefined,
       runtime: runtime.flatMap(section => Object.keys(manifest[section] ?? {})) })
   }
   const visited = new Set<string>()
   const checkInstallation = (name: string): void => {
     if (visited.has(name)) return
     visited.add(name)
-    if (names.includes(name)) throw new Error(`${name}: on-demand providers must not be installed by the AH distribution`)
+    if (names.includes(name)) throw new Error(`${name}: on-demand providers must not be installed by the SQUID distribution`)
     for (const dependency of manifests.get(name)?.runtime ?? []) checkInstallation(dependency)
   }
-  if (!manifests.has('@anotherharness/ah')) throw new Error('Official catalog requires the AH installation manifest')
-  checkInstallation('@anotherharness/ah')
+  if (!manifests.has('@squidharness/squid')) throw new Error('Official catalog requires the SQUID installation manifest')
+  checkInstallation('@squidharness/squid')
   return names.map((packageName) => {
     const entry = manifests.get(packageName)
-    if (entry === undefined || !entry.path.startsWith('packages/') || !packageName.startsWith('@anotherharness/ah-') || entry.private || !entry.bundle) {
-      throw new Error(`${packageName}: Official catalog entries must be public AH bundle packages`)
+    if (entry === undefined || !entry.path.startsWith('packages/') || !packageName.startsWith('@squidharness/squid-') || entry.private || !entry.bundle) {
+      throw new Error(`${packageName}: Official catalog entries must be public SQUID bundle packages`)
     }
     const parentURL = pathToFileURL(resolve(root, entry.path)).href
     for (const language of ['en', 'zh']) {

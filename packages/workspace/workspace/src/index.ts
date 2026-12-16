@@ -2,15 +2,15 @@
  * Workspace entity registry (`ctx.workspaceRegistry`): durable workspace records,
  * stable registry order, and header-validated session membership over the
  * domain data form.
- * @module @anotherharness/ah-workspace
+ * @module @squidharness/squid-workspace
  */
 
 import { randomUUID } from 'node:crypto'
 import { mkdir, stat } from 'node:fs/promises'
-import { Context, Service } from '@anotherharness/cordis'
-import type { SessionHeader, SessionId } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-session-persistence'
-import type { DomainGlobal, KvTable } from '@anotherharness/ah-storage-domain'
+import { Context, Service } from '@squidharness/cordis'
+import type { SessionHeader, SessionId } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-session-persistence'
+import type { DomainGlobal, KvTable } from '@squidharness/squid-storage-domain'
 import { WorkspaceEntity } from './entity.ts'
 import type { WorkspaceEntityHost } from './entity.ts'
 
@@ -110,7 +110,7 @@ export interface ArchiveSessionOptions {
   readonly stopActivity?: boolean
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     workspaceRegistry: WorkspaceRegistry
   }

@@ -13,9 +13,9 @@ import { fileURLToPath } from 'node:url'
 import type { Browser, Locator, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import { ToolCallId, type StreamChunk } from '@anotherharness/ah-llm'
-import type { ReplayEntry } from '@anotherharness/ah-llm-replay'
-import type { SessionEvent, SessionId } from '@anotherharness/ah-session'
+import { ToolCallId, type StreamChunk } from '@squidharness/squid-llm'
+import type { ReplayEntry } from '@squidharness/squid-llm-replay'
+import type { SessionEvent, SessionId } from '@squidharness/squid-session'
 import {
   assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold, readPersistedEvents,
   watchConsole, webSnapshotMode, type WebScaffold,
@@ -114,7 +114,7 @@ describe.skipIf(MODE === 'record')('web e2e: archiving a running Session stops i
   }
 
   beforeAll(async () => {
-    replayDir = await mkdtemp(join(tmpdir(), 'ah-session-archive-active-'))
+    replayDir = await mkdtemp(join(tmpdir(), 'squid-session-archive-active-'))
     const replayOverride = join(replayDir, 'replay.override.json')
     await writeFile(replayOverride, JSON.stringify(script()))
     scaffold = await launchWebScaffold({
@@ -146,7 +146,7 @@ describe.skipIf(MODE === 'record')('web e2e: archiving a running Session stops i
     const input = page.locator('[data-composer-input]').first()
     await input.waitFor({ timeout: 10_000 })
     sessionId = await page.evaluate(() => {
-      const selected = JSON.parse(localStorage.getItem('ah.sessions.current')!) as { sessionId: string }
+      const selected = JSON.parse(localStorage.getItem('squid.sessions.current')!) as { sessionId: string }
       return selected.sessionId
     }) as SessionId
     await writeComposerDraft(page, input, PROMPT)

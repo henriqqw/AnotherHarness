@@ -2,20 +2,20 @@
 
 import { performance } from 'node:perf_hooks'
 import { scheduler } from 'node:timers/promises'
-import { Context } from '@anotherharness/cordis'
-import AgentLoop, { turnBoundaryProjectionDefinition } from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import { agentPresetProjectionDefinition } from '@anotherharness/ah-agent-preset-registry'
+import { Context } from '@squidharness/cordis'
+import AgentLoop, { turnBoundaryProjectionDefinition } from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import { agentPresetProjectionDefinition } from '@squidharness/squid-agent-preset-registry'
 import SessionStore, {
   interruptedTurnClosers,
   SessionId,
   SessionLogOffset,
   SessionPreparation,
-} from '@anotherharness/ah-session'
-import type { AgentHandle } from '@anotherharness/ah-agent'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SessionQueryEngine from '@anotherharness/ah-session-query'
+} from '@squidharness/squid-session'
+import type { AgentHandle } from '@squidharness/squid-agent'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SessionQueryEngine from '@squidharness/squid-session-query'
 import type {
   SessionEventSearchPage,
   SessionEventSearchRequest,
@@ -23,11 +23,11 @@ import type {
   SessionSearchHit,
   SessionSearchPage,
   SessionSearchRequest,
-} from '@anotherharness/ah-session-query'
-import * as SessionStatsPlugin from '@anotherharness/ah-session-stats'
-import SessionTitleService from '@anotherharness/ah-session-title'
-import * as SessionTurnOutlinePlugin from '@anotherharness/ah-session-turn-outline'
-import TokenMeter from '@anotherharness/ah-token-meter'
+} from '@squidharness/squid-session-query'
+import * as SessionStatsPlugin from '@squidharness/squid-session-stats'
+import SessionTitleService from '@squidharness/squid-session-title'
+import * as SessionTurnOutlinePlugin from '@squidharness/squid-session-turn-outline'
+import TokenMeter from '@squidharness/squid-token-meter'
 // These Host-only adapters have no public Node export and are compiled into the benchmark worker.
 import { SessionHistoryController } from '../../packages/api/session-controller/src/history.ts'
 import { installModelSelectionProjection } from '../../packages/api/session-controller/src/model-selection-projection.ts'
@@ -291,7 +291,7 @@ class SessionBenchmarkHost {
 }
 
 assertBuiltBenchmarkRuntime(import.meta.url, {
-  '@anotherharness/ah-session-persistence-jsonl': import.meta.resolve('@anotherharness/ah-session-persistence-jsonl'),
+  '@squidharness/squid-session-persistence-jsonl': import.meta.resolve('@squidharness/squid-session-persistence-jsonl'),
 })
 
 const [root, scenarioValue] = process.argv.slice(2)

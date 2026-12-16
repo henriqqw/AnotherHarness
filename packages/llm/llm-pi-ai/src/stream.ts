@@ -5,12 +5,12 @@
  * raw JSON representation. pi-ai also reports failures as terminal stream
  * events, which this module maps into Harness finish chunks.
  *
- * @module ah-llm-pi-ai/stream
+ * @module squid-llm-pi-ai/stream
  */
 
-import { brandString } from '@anotherharness/ah-brand'
-import { CONTEXT_WINDOW_EXCEEDED_CODE, EMPTY_RESPONSE_CODE, isContextWindowExceededError, isQuotaExceededError, LlmError, QUOTA_EXCEEDED_CODE } from '@anotherharness/ah-llm'
-import type { FinishReason, StreamChunk, TokenUsage, ToolCallId } from '@anotherharness/ah-llm'
+import { brandString } from '@squidharness/squid-brand'
+import { CONTEXT_WINDOW_EXCEEDED_CODE, EMPTY_RESPONSE_CODE, isContextWindowExceededError, isQuotaExceededError, LlmError, QUOTA_EXCEEDED_CODE } from '@squidharness/squid-llm'
+import type { FinishReason, StreamChunk, TokenUsage, ToolCallId } from '@squidharness/squid-llm'
 import { isContextOverflow } from '@earendil-works/pi-ai/utils/overflow'
 import type { AssistantMessage, AssistantMessageEvent, Usage as PiUsage } from '@earendil-works/pi-ai'
 import { toPiReplayState } from './replay.ts'

@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-client-ui-directory-picker-native",
+  "name": "@squidharness/squid-client-ui-directory-picker-native",
   "description": "Native directory-picker surface: the renderless workspace directory-flow occupant driving the local Desktop or Host OS chooser",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -25,11 +25,11 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
-  "ah": {
+  "squid": {
     "client": {
       "inject": [
-        "@anotherharness/ah-client-ui-renderer",
-        "@anotherharness/ah-client-ui-workspace"
+        "@squidharness/squid-client-ui-renderer",
+        "@squidharness/squid-client-ui-workspace"
       ],
       "platform": "web"
     }
@@ -40,15 +40,15 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-client-test-runtime": "workspace:*",
-    "@anotherharness/ah-client-ui-renderer": "workspace:*",
-    "@anotherharness/ah-client-ui-workspace": "workspace:*",
+    "@squidharness/squid-client-test-runtime": "workspace:*",
+    "@squidharness/squid-client-ui-renderer": "workspace:*",
+    "@squidharness/squid-client-ui-workspace": "workspace:*",
     "@testing-library/react": "^16.3.3",
     "@types/react": "~18.3.1",
-    "@anotherharness/cordis": "workspace:~",
+    "@squidharness/cordis": "workspace:~",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },

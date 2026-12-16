@@ -1,9 +1,9 @@
 /** Public Agent Teams identities, durable records, and service request values. */
 
-import type { MessageId } from '@anotherharness/ah-llm/brand'
-import type { Branded } from '@anotherharness/ah-brand'
-import type { ContentBlock } from '@anotherharness/ah-llm/types'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { MessageId } from '@squidharness/squid-llm/brand'
+import type { Branded } from '@squidharness/squid-brand'
+import type { ContentBlock } from '@squidharness/squid-llm/types'
+import type { SessionId } from '@squidharness/squid-session/types'
 
 /** Identifies the implicit team rooted at one top-level Session. */
 export type TeamId = Branded<'TeamId'>
@@ -118,7 +118,7 @@ export interface TeamProjection {
   readonly failure?: string
 }
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionMap {
     /** Durable roster and non-deleted task board of the Team rooted at the projected Session. */
     agentTeam: TeamProjection
@@ -143,7 +143,7 @@ export interface TeamMessageSource {
   readonly senderName: string
 }
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'team-message': TeamMessageSource
   }
@@ -224,7 +224,7 @@ export interface TeamWaitResult {
   readonly timedOut: boolean
 }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /** Whole teammate lifecycle value, stored only in the Team Lead Session. */
     'team/member': { version: 2; teamId: TeamId; member: TeamMemberSnapshot }

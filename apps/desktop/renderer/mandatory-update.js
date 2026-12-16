@@ -1,5 +1,5 @@
 /** Text-only policy rendering; the main process owns task inspection and every privileged action. */
-const api = window.ahMandatoryUpdate
+const api = window.squidMandatoryUpdate
 let current
 let busy = false
 let localError

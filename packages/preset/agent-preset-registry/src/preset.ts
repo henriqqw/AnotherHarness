@@ -1,4 +1,4 @@
-import type { Volatile } from '@anotherharness/cordis'
+import type { Volatile } from '@squidharness/cordis'
 /** Public preset roster and selection configuration. */
 /** One declared preset and its current activation failure, if any. */
 export interface AgentPreset {

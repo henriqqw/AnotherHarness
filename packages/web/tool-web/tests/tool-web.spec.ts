@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createScope, type Scope } from '@anotherharness/ah-scope'
+import { Context } from '@squidharness/cordis'
+import { createScope, type Scope } from '@squidharness/squid-scope'
 import TurndownService from 'turndown'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import SystemPrompt, { renderPrompt } from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { type ToolExecutionResult } from '@anotherharness/ah-tools'
-import WebRuntime from '@anotherharness/ah-web'
-import type { WebSearchProvider, WebSearchResult } from '@anotherharness/ah-web'
-import * as ToolWeb from '@anotherharness/ah-tool-web'
+import { ToolCallId } from '@squidharness/squid-llm'
+import SystemPrompt, { renderPrompt } from '@squidharness/squid-system-prompt'
+import ToolRuntime, { type ToolExecutionResult } from '@squidharness/squid-tools'
+import WebRuntime from '@squidharness/squid-web'
+import type { WebSearchProvider, WebSearchResult } from '@squidharness/squid-web'
+import * as ToolWeb from '@squidharness/squid-tool-web'
 import {
   formatSearchOutput,
   formatFetchOutput,
@@ -22,9 +22,9 @@ import {
   fetchMetaFromResult,
   WEB_SEARCH_MAX_QUERIES,
   WEB_SEARCH_MAX_RESULTS,
-} from '@anotherharness/ah-tool-web'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import type { ToolResult } from '@anotherharness/ah-tools'
+} from '@squidharness/squid-tool-web'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import type { ToolResult } from '@squidharness/squid-tools'
 import { parseSearchArgs } from '../src/search.ts'
 
 const testToolSignal = new AbortController().signal
@@ -40,7 +40,7 @@ async function mountTools(opts: {
   config?: ToolWeb.Config
   webConfig?: ConstructorParameters<typeof WebRuntime>[1]
   search?: WebSearchProvider
-  fetchProvider?: import('@anotherharness/ah-web').WebFetchProvider
+  fetchProvider?: import('@squidharness/squid-web').WebFetchProvider
 } = {}): Promise<{ ctx: Context; fiber: Awaited<ReturnType<Context['plugin']>>; call: (name: string, args: unknown) => Promise<ToolExecutionResult> }> {
   const ctx = new Context()
   await ctx.plugin(SystemPrompt)
@@ -734,7 +734,7 @@ describe('tool-web execution through the real registry', () => {
       truncated: false,
     })
     // The model schema exposes no timeout: the tool forwards only the url; the
-    // tool-call budget is owned by ah-tool-call-timeout-policy over exec.signal.
+    // tool-call budget is owned by squid-tool-call-timeout-policy over exec.signal.
     expect(seen.request).toEqual({ url: 'https://a.test' })
     expect(seen.signal).toBe(controller.signal)
     await fiber.dispose()
@@ -983,5 +983,5 @@ describe('scope-aware web guidance', () => {
 
 /** Preserve the default persona and exact section separators in the oracle. */
 function withPersona(...sections: string[]): string {
-  return ['You are an AI agent powered by AnotherHarness.', ...sections].join('\n\n')
+  return ['You are an AI agent powered by SQUID.', ...sections].join('\n\n')
 }

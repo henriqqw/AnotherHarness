@@ -105,7 +105,7 @@ export class InspectorEndpoint {
     }
     if (pathname === '/json/version') {
       this.json(response, {
-        Browser: 'ah-experimental-inspector/0',
+        Browser: 'squid-experimental-inspector/0',
         'Protocol-Version': '1.3',
         webSocketDebuggerUrl: this.cdpUrl(),
       })
@@ -153,7 +153,7 @@ export class InspectorEndpoint {
       },
       close: () => { socket.close(1008, 'invalid CDP request') },
     }
-    const target = { targetId: this.config.targetId, title: 'AnotherHarness Host' }
+    const target = { targetId: this.config.targetId, title: 'SQUID Host' }
     const session = new CdpSession(
       transport,
       target,
@@ -236,9 +236,9 @@ export class InspectorEndpoint {
     return {
       id: this.config.targetId,
       type: 'page',
-      title: 'AnotherHarness Host',
+      title: 'SQUID Host',
       description: 'Experimental cross-realm Inspector target',
-      url: 'ah://host',
+      url: 'squid://host',
       webSocketDebuggerUrl: this.cdpUrl(),
       devtoolsFrontendUrl: `devtools://devtools/bundled/devtools_app.html?ws=${this.config.host}:${this.boundPort()}/devtools/page/${this.config.targetId}&panel=elements&noJavaScriptCompletion=true`,
     }

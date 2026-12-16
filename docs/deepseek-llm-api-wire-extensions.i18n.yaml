@@ -3,32 +3,32 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/deepseek-llm-api-wire-extensions.md
 /official-deepseek-llm-api-wire-extensions:
-  en: e89f694c5826708f
-  zh: bed82581f0bdabff
+  en: 5e5d955c69346ea8
+  zh: fe82715b5a64329a
 /official-deepseek-llm-api-wire-extensions/wire-namespaces-and-versioning:
-  en: 57e0a316683efe40
-  zh: 3ec034b5537f15b0
+  en: c99d7135e1bc7aa8
+  zh: 733f23a3cef7d533
 /official-deepseek-llm-api-wire-extensions/request-headers:
-  en: 1c96daf7b5878b4b
-  zh: fbc33e7ac0b9daab
+  en: 358154ad124098fe
+  zh: 3be35c3921919f55
 /official-deepseek-llm-api-wire-extensions/body-extension-transaction:
   en: 48001cfd1281a23b
   zh: d410530ae8aa2823
-/official-deepseek-llm-api-wire-extensions/ah-plugin-packages:
-  en: 6f8d4c3897141349
-  zh: 3f720fc40dcfb0ff
-/official-deepseek-llm-api-wire-extensions/ah-session-log:
-  en: 3dfff879ec6ac9de
-  zh: 8b815ed1aed1461b
-/official-deepseek-llm-api-wire-extensions/ah-session-log/wire-session-header:
-  en: a9adce25a185b589
-  zh: b8f47cbb6547c09e
-/official-deepseek-llm-api-wire-extensions/ah-session-log/canonical-event-envelopes:
+/official-deepseek-llm-api-wire-extensions/squid-plugin-packages:
+  en: 3e062c0f01ecb5a0
+  zh: bc143e51940c8bf2
+/official-deepseek-llm-api-wire-extensions/squid-session-log:
+  en: d682579733ba86c1
+  zh: e90f4ed231029aa9
+/official-deepseek-llm-api-wire-extensions/squid-session-log/wire-session-header:
+  en: ddb6a59b47c34c07
+  zh: 64d213f30cb3d73e
+/official-deepseek-llm-api-wire-extensions/squid-session-log/canonical-event-envelopes:
   en: 008a21df5e314154
   zh: 8855710a37542ec5
-/official-deepseek-llm-api-wire-extensions/ah-session-log/acceptance-watermark-and-at-least-once-delivery:
+/official-deepseek-llm-api-wire-extensions/squid-session-log/acceptance-watermark-and-at-least-once-delivery:
   en: 4d84cb1e61f9cf58
   zh: 8a63ce3069e2f0b3
 /official-deepseek-llm-api-wire-extensions/exposure-and-receiver-requirements:
-  en: c20e03d79090f371
-  zh: 53c0eb9b433031ad
+  en: 05c5234fe2f06f08
+  zh: 7399809cd135134e

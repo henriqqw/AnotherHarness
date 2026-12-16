@@ -1,5 +1,5 @@
 /**
- * Integration tests: the REAL `@anotherharness/ah-pwsh-local` executor plus the
+ * Integration tests: the REAL `@squidharness/squid-pwsh-local` executor plus the
  * `pwsh` tool, exercised through `ctx.tools.execute()` with a real PowerShell
  * process. These verify the world — actual commands run, stdout/stderr come
  * back, exit codes render, timeouts abort, background jobs settle through the
@@ -9,22 +9,22 @@
  * gate.
  */
 
-import { provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
+import { provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
-import { Context } from '@anotherharness/cordis'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { TOOL_ABORTED } from '@anotherharness/ah-tools'
-import LocalJobRegistry from '@anotherharness/ah-jobs-local'
-import * as ToolJobs from '@anotherharness/ah-tool-jobs'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import { PwshLocalExecutor, resolvePwshPath } from '@anotherharness/ah-pwsh-local'
-import * as ToolPwsh from '@anotherharness/ah-tool-pwsh'
-import * as BashEnvPlugin from '@anotherharness/ah-shell-env'
+import { Context } from '@squidharness/cordis'
+import { ToolCallId } from '@squidharness/squid-llm'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { TOOL_ABORTED } from '@squidharness/squid-tools'
+import LocalJobRegistry from '@squidharness/squid-jobs-local'
+import * as ToolJobs from '@squidharness/squid-tool-jobs'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import { PwshLocalExecutor, resolvePwshPath } from '@squidharness/squid-pwsh-local'
+import * as ToolPwsh from '@squidharness/squid-tool-pwsh'
+import * as BashEnvPlugin from '@squidharness/squid-shell-env'
 
 const testToolSignal = new AbortController().signal
 
@@ -55,7 +55,7 @@ function text(result: { content: { type: string; text?: string }[] }): string {
 
 describe.skipIf(!hasPwsh)('pwsh tool over the real pwsh executor', () => {
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'ah-tool-pwsh-'))
+    dir = await mkdtemp(join(tmpdir(), 'squid-tool-pwsh-'))
     await writeFile(join(dir, 'greeting.txt'), 'hello pwsh\n')
 
     ctx = new Context()

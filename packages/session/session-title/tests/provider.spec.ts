@@ -1,17 +1,17 @@
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import LlmRuntime, { createUserMessage, markAgentLoopRequest } from '@anotherharness/ah-llm'
-import { deepFreeze } from '@anotherharness/ah-util-values'
-import SessionStore, { SessionId, SessionSeq } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import { turnBoundaryProjectionDefinition } from '@anotherharness/ah-agent-loop'
+import LlmRuntime, { createUserMessage, markAgentLoopRequest } from '@squidharness/squid-llm'
+import { deepFreeze } from '@squidharness/squid-util-values'
+import SessionStore, { SessionId, SessionSeq } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import { turnBoundaryProjectionDefinition } from '@squidharness/squid-agent-loop'
 import SessionTitleService, {
   SessionTitleProviderId,
   type SessionTitleProvider,
   type SessionTitleProviderRequest,
   type SessionTitleProviderResult,
   type SessionTitleSnapshot,
-} from '@anotherharness/ah-session-title'
+} from '@squidharness/squid-session-title'
 
 const CONFIG = {
   fallbackMaxWords: 5,

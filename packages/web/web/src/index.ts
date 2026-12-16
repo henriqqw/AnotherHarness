@@ -3,11 +3,11 @@
  * fetch. Duplicate ids are rejected. At execution time, a configured provider must exist and
  * be usable; without one, exactly one usable provider is required, so selection never depends
  * on registration order.
- * @module @anotherharness/ah-web
+ * @module @squidharness/squid-web
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
+import { Context, Service } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
 import type {
   WebFetchProvider,
   WebFetchRequest,
@@ -32,7 +32,7 @@ export type {
   WebSearchSource,
 } from './types.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     web: WebRuntime
   }
@@ -73,7 +73,7 @@ export interface WebRuntimeConfig {
  */
 export class WebRuntime extends Service {
   /**
-   * Provider selection config. `$AH_WEB_SEARCH_PROVIDER` / `$AH_WEB_FETCH_PROVIDER`
+   * Provider selection config. `$SQUID_WEB_SEARCH_PROVIDER` / `$SQUID_WEB_FETCH_PROVIDER`
    * supply `searchProvider` / `fetchProvider` only while that field is unset; a
    * configured value wins.
    */
@@ -89,8 +89,8 @@ export class WebRuntime extends Service {
 
   constructor(ctx: Context, config: WebRuntimeConfig = {}) {
     super(ctx, 'web')
-    this.searchProviderId = config.searchProvider ?? process.env.AH_WEB_SEARCH_PROVIDER
-    this.fetchProviderId = config.fetchProvider ?? process.env.AH_WEB_FETCH_PROVIDER
+    this.searchProviderId = config.searchProvider ?? process.env.SQUID_WEB_SEARCH_PROVIDER
+    this.fetchProviderId = config.fetchProvider ?? process.env.SQUID_WEB_FETCH_PROVIDER
   }
 
   /**

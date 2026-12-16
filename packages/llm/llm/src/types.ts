@@ -4,12 +4,12 @@
  * mapped interfaces make the content, source, and finish unions extensible.
  */
 
-import type { Branded } from '@anotherharness/ah-brand'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@anotherharness/ah-attachment'
+import type { Branded } from '@squidharness/squid-brand'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@squidharness/squid-attachment'
 import type { MessageId, ToolCallId, ProviderRequestId, ReasoningEffortId } from './brand.ts'
 import type { Message, UserMessage } from './message.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /**
      * The provider topology changed: an adapter registered or unregistered
@@ -52,7 +52,7 @@ export interface LlmFailure {
   /**
    * With code `IMAGE_OFFLOAD_REQUIRED`: how many more of the oldest retained
    * image occurrences the route needs offloaded before the same request fits
-   * its exact byte accounting. `ah-compaction-image-offload` records the
+   * its exact byte accounting. `squid-compaction-image-offload` records the
    * selected occurrences in an `image/offload` event and retries the step.
    */
   readonly offloadImages?: number
@@ -303,7 +303,7 @@ export interface LlmModelDiscoveryOperation extends LlmModelDiscoveryRequest {
   signal?: AbortSignal
 }
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** A draft provider interrogation refused or failed. */
     'llm/model-discovery-rejected': {
@@ -471,8 +471,8 @@ export type StreamChunk =
 /**
  * JSON-schema description of a tool, as sent to the model.
  *
- * Declared here (not in ah-tools) because it is part of {@link GenerateOptions};
- * ah-tools' ToolDefinition and ah-system-prompt's PromptAssembly both import
+ * Declared here (not in squid-tools) because it is part of {@link GenerateOptions};
+ * squid-tools' ToolDefinition and squid-system-prompt's PromptAssembly both import
  * it from this package.
  */
 export interface ToolSchema {
@@ -521,7 +521,7 @@ export interface GenerateOptions {
   reasoningEffort?: ReasoningEffortId
   /**
    * Ordered conversation messages, exactly as the provider sees them. A
-   * loop-built request passes the derived history (ah-agent-loop), whose
+   * loop-built request passes the derived history (squid-agent-loop), whose
    * leading system-role message carries the system prompt; a hand-built
    * one-shot may include identity-free user inputs.
    */

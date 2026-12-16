@@ -1,6 +1,6 @@
 /** Host configuration for browser document previews. */
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-host-webserver'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-host-webserver'
 import type { Config } from './config.ts'
 
 export { Config } from './config.ts'
@@ -12,6 +12,6 @@ export { Config } from './config.ts'
  */
 export function apply(ctx: Context, config: Config): void {
   ctx.on('webserver/index-inject', (table) => {
-    table.push({ kind: 'global', name: '__AH_DOCUMENT_PREVIEW_CONFIG__', value: config })
+    table.push({ kind: 'global', name: '__SQUID_DOCUMENT_PREVIEW_CONFIG__', value: config })
   })
 }

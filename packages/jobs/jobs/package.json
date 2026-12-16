@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-jobs",
-  "description": "Background job registry (ctx.jobs) for the AnotherHarness — shared ids, owner isolation, polling, cancellation, and completion listeners for long-running tool work",
+  "name": "@squidharness/squid-jobs",
+  "description": "Background job registry (ctx.jobs) for the SQUID — shared ids, owner isolation, polling, cancellation, and completion listeners for long-running tool work",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -36,22 +36,22 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-workspace": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-workspace": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "peerDependenciesMeta": {
-    "@anotherharness/ah-workspace": {
+    "@squidharness/squid-workspace": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-workspace": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-workspace": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

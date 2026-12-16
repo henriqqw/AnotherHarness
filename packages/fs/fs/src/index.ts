@@ -5,11 +5,11 @@
  * observed-state policy stay in consumer and policy plugins; `editText`
  * remains here so version check, literal match, and rewrite share one critical
  * section.
- * @module @anotherharness/ah-fs
+ * @module @squidharness/squid-fs
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import type { SandboxExecutionPolicy, SandboxMode } from '@anotherharness/ah-sandbox'
+import { Context, Service } from '@squidharness/cordis'
+import type { SandboxExecutionPolicy, SandboxMode } from '@squidharness/squid-sandbox'
 import { FsError } from './types.ts'
 import type {
   FsDirEntry,
@@ -42,7 +42,7 @@ export type {
   FsWriteOutcome,
 } from './types.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     fs: FileSystem
   }
@@ -167,7 +167,7 @@ export abstract class FileSystem extends Service {
    * `undefined` when it does not confine at all — the capability fact the tool
    * layer reads to advertise the escalation fields honestly (mirrors
    * `ShellExecutor.sandboxMode`). The base class and the bare local backend
-   * report `undefined`; a sandboxing backend (`@anotherharness/ah-fs-sandbox`)
+   * report `undefined`; a sandboxing backend (`@squidharness/squid-fs-sandbox`)
    * overrides it with the deployment default. A session override may make the
    * effective mode narrower or wider, so strict escalation widening is checked
    * per call rather than encoded in this default-relative fact.

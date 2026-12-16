@@ -1,7 +1,7 @@
 /** Live, read-only views of the agent's own PTY sessions, with an explicit user take-over. */
-import type { Agent } from '@anotherharness/ah-agent'
-import type { TerminalSessionId, TerminalSessionService, TerminalSessionSnapshot } from '@anotherharness/ah-terminal'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
+import type { Agent } from '@squidharness/squid-agent'
+import type { TerminalSessionId, TerminalSessionService, TerminalSessionSnapshot } from '@squidharness/squid-terminal'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
 import { TerminalFollower } from './stream.ts'
 import type { AgentTerminalInfo, TerminalFrame, WebTerminalId, WebTerminalInfo } from './types.ts'
 

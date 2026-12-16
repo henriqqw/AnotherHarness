@@ -1,9 +1,9 @@
-import type { SessionEvent } from '@anotherharness/ah-session/types'
-import type {} from '@anotherharness/ah-tools/types'
+import type { SessionEvent } from '@squidharness/squid-session/types'
+import type {} from '@squidharness/squid-tools/types'
 import type {
   ConversationNode, RunningToolCall, ToolCallBlock, ToolResultNode,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-client-ui-conversation/client'
+import { PartialArguments } from '@squidharness/squid-util-values'
 
 interface ProjectedBlock {
   source: ToolCallBlock

@@ -1,5 +1,5 @@
-import { createUserMessage, createMessage } from '@anotherharness/ah-llm'
-import type { MessageSource } from '@anotherharness/ah-llm'
+import { createUserMessage, createMessage } from '@squidharness/squid-llm'
+import type { MessageSource } from '@squidharness/squid-llm'
 /**
  * Derived-message cache contract against a scratch oracle: project new nodes
  * once, rebuild on surface replacements, return fresh arrays over shared
@@ -7,7 +7,7 @@ import type { MessageSource } from '@anotherharness/ah-llm'
  */
 
 import { describe, expect, it } from 'vitest'
-import { Session, SessionId } from '@anotherharness/ah-session'
+import { Session, SessionId } from '@squidharness/squid-session'
 
 type CheckpointSource = Extract<MessageSource, { readonly kind: 'compact-checkpoint' }>
 

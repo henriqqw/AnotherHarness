@@ -1,14 +1,14 @@
 /** Opt-in native SDK compatibility check without screenshots, input, or permission prompts. */
 
 import { expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import ComputerUseRegistry from '@anotherharness/ah-computer-use'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
+import { Context } from '@squidharness/cordis'
+import ComputerUseRegistry from '@squidharness/squid-computer-use'
+import { ToolCallId } from '@squidharness/squid-llm'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
 import * as NativeProvider from '../src/index.ts'
 
-it.skipIf(process.env.AH_COMPUTER_USE_NATIVE_E2E !== '1')(
+it.skipIf(process.env.SQUID_COMPUTER_USE_NATIVE_E2E !== '1')(
   'loads the installed native SDK, reads permission status without prompting, and shuts down',
   { retry: 0 },
   async ({ signal }) => {

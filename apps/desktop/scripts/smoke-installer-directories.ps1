@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 $Makensis = [System.IO.Path]::GetFullPath($Makensis)
 $SevenZip = [System.IO.Path]::GetFullPath($SevenZip)
 if ($FrameLibrary) { $FrameLibrary = [System.IO.Path]::GetFullPath($FrameLibrary) }
-$scratch = [System.IO.Directory]::CreateTempSubdirectory('ah-directory-smoke-').FullName
+$scratch = [System.IO.Directory]::CreateTempSubdirectory('squid-directory-smoke-').FullName
 $fixture = Join-Path $PSScriptRoot '../tests/fixtures/installer-directory-smoke.nsi'
 
 function Invoke-Checked([string]$Executable, [string[]]$Arguments) {

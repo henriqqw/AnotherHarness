@@ -5,10 +5,10 @@
  * an empty field restores the built-in stack. The field shows the persisted
  * list and resets whenever that list changes.
  */
-import { Input } from '@anotherharness/ah-client-ui-primitives'
-import type { PropsLocale, PropsRuntime, PropsStore } from '@anotherharness/ah-client-ui-slots'
+import { Input } from '@squidharness/squid-client-ui-primitives'
+import type { PropsLocale, PropsRuntime, PropsStore } from '@squidharness/squid-client-ui-slots'
 import { normalizeFontFamily, type FontRole } from '../theme-settings.ts'
-import type {} from '@anotherharness/ah-client-ui-settings/client'
+import type {} from '@squidharness/squid-client-ui-settings/client'
 import type { createFontRowStore } from './settings-store.ts'
 import rowCss from './FontSizeRow.module.css'
 import css from './FontFamilyRow.module.css'
@@ -46,7 +46,7 @@ export function FontFamilyRow({ t, role, setFontFamily, useStore }: FontFamilyRo
       </div>
       <Input
         key={value}
-        className={css.field as string}
+        className={css.field}
         defaultValue={value}
         placeholder={t('fontFamily.placeholder')}
         aria-label={title}

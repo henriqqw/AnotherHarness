@@ -3,8 +3,8 @@ import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { type SessionEvent } from '@anotherharness/ah-session'
-import { LOADER_SMOKE_TEST_TIMEOUT_MS, runLoaderSmoke } from '@anotherharness/ah-loader-smoke'
+import { type SessionEvent } from '@squidharness/squid-session'
+import { LOADER_SMOKE_TEST_TIMEOUT_MS, runLoaderSmoke } from '@squidharness/squid-loader-smoke'
 
 /**
  * Keyless REAL-composition coverage for the ACP provider through a test-only
@@ -59,7 +59,7 @@ describe('ACP subagent cwd inheritance through the production profile', () => {
       libBinScript: driver,
       configPath,
       tsconfigPath: repoTsconfig,
-      env: { AH_TEST_MOCK_ACP_SERVER: mockServer },
+      env: { SQUID_TEST_MOCK_ACP_SERVER: mockServer },
       inspect: async (cwd) => {
         // The child reports realpaths; canonicalize the temp workspace to match.
         workspace = realpathSync(cwd)
@@ -84,8 +84,8 @@ describe('ACP subagent cwd inheritance through the production profile', () => {
       configPath,
       tsconfigPath: repoTsconfig,
       env: {
-        AH_TEST_MOCK_ACP_SERVER: mockServer,
-        AH_TEST_ACP_MODE: 'diagnostic',
+        SQUID_TEST_MOCK_ACP_SERVER: mockServer,
+        SQUID_TEST_ACP_MODE: 'diagnostic',
       },
       inspect: async (cwd) => {
         const logs = await jsonlFiles(join(cwd, '.sessions'))

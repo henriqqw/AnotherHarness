@@ -6,10 +6,10 @@ const serialFiles = [
   'apps/web/tests/hmr-live.e2e.ts',
   'apps/web/tests/client-plugin-live.e2e.ts',
 ]
-const workerRaw = process.env.AH_WEB_SNAPSHOT_WORKERS
+const workerRaw = process.env.SQUID_WEB_SNAPSHOT_WORKERS
 const workers = Number.parseInt(workerRaw ?? '', 10)
 if (!Number.isSafeInteger(workers) || workers < 1 || String(workers) !== workerRaw) {
-  throw new Error(`AH_WEB_SNAPSHOT_WORKERS must be a positive integer, got ${JSON.stringify(workerRaw)}.`)
+  throw new Error(`SQUID_WEB_SNAPSHOT_WORKERS must be a positive integer, got ${JSON.stringify(workerRaw)}.`)
 }
 const invocation = pnpmInvocation(['exec', 'vitest', 'run', '--config', 'config/vitest/web.config.ts'])
 let serialStatus = 0

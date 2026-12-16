@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import {
-  createLaunchEnvironmentSnapshot, AH_LAUNCH_ENVIRONMENT_KEY, launchedThroughSsh, launchEnvironmentOf,
+  createLaunchEnvironmentSnapshot, SQUID_LAUNCH_ENVIRONMENT_KEY, launchedThroughSsh, launchEnvironmentOf,
 } from '../src/index.ts'
 
 const layered = createLaunchEnvironmentSnapshot([
   { source: 'process', values: { SHARED: 'from-process', ONLY_PROCESS: 'p' } },
   { source: 'project-env', path: '/work/.env', values: { SHARED: 'from-project', ONLY_PROJECT: 'j' } },
-  { source: 'user-env', path: '/home/.ah/.env', values: { SHARED: 'from-user', ONLY_USER: 'u' } },
+  { source: 'user-env', path: '/home/.squid/.env', values: { SHARED: 'from-user', ONLY_USER: 'u' } },
 ])
 
 describe('launchedThroughSsh', () => {
@@ -32,7 +32,7 @@ describe('createLaunchEnvironmentSnapshot', () => {
   it('resolves across every layer, most trusted first, and reports the winning source', () => {
     expect(layered.get('SHARED')).toEqual({ value: 'from-process', source: 'process' })
     expect(layered.get('ONLY_PROJECT')).toEqual({ value: 'j', source: 'project-env', path: '/work/.env' })
-    expect(layered.get('ONLY_USER')).toEqual({ value: 'u', source: 'user-env', path: '/home/.ah/.env' })
+    expect(layered.get('ONLY_USER')).toEqual({ value: 'u', source: 'user-env', path: '/home/.squid/.env' })
     expect(layered.get('ABSENT')).toBeUndefined()
   })
 
@@ -71,15 +71,15 @@ describe('createLaunchEnvironmentSnapshot', () => {
 describe('launchEnvironmentOf', () => {
   it('returns the launcher snapshot when the product CLI provided one', () => {
     const ctx = new Context()
-    ctx.provide(AH_LAUNCH_ENVIRONMENT_KEY, layered)
+    ctx.provide(SQUID_LAUNCH_ENVIRONMENT_KEY, layered)
     expect(launchEnvironmentOf(ctx)).toBe(layered)
   })
 
   it('falls back to the inherited environment as the only layer', () => {
-    vi.stubEnv('AH_ENV_SPEC_FALLBACK', 'ambient')
+    vi.stubEnv('SQUID_ENV_SPEC_FALLBACK', 'ambient')
     try {
       const snapshot = launchEnvironmentOf(new Context())
-      expect(snapshot.get('AH_ENV_SPEC_FALLBACK')).toEqual({ value: 'ambient', source: 'process' })
+      expect(snapshot.get('SQUID_ENV_SPEC_FALLBACK')).toEqual({ value: 'ambient', source: 'process' })
     } finally {
       vi.unstubAllEnvs()
     }

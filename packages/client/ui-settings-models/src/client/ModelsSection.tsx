@@ -23,9 +23,9 @@
 
 import { useId, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Button, IconPlusOutlineRegular, Modal, SegmentedControl } from '@anotherharness/ah-client-ui-primitives'
-import type { InjectFace, PropsRenderSlots } from '@anotherharness/ah-client-ui-slots'
-import type { SettingsNamespaceView } from '@anotherharness/ah-api-remotes/client'
+import { Button, IconPlusOutlineRegular, Modal, SegmentedControl } from '@squidharness/squid-client-ui-primitives'
+import type { InjectFace, PropsRenderSlots } from '@squidharness/squid-client-ui-slots'
+import type { SettingsNamespaceView } from '@squidharness/squid-api-remotes/client'
 // Type-only: pulls this package's SlotMap merge (the two Models child slots).
 import type {} from './slot-contract.ts'
 import { CustomProviderCard } from './CustomProviderCard.tsx'

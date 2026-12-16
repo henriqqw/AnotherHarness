@@ -5,12 +5,12 @@
  * and that any number of observers read at absolute byte offsets — and the
  * event stream announcing every commit, while producers retain their
  * execution resources. The process-local registry lives in
- * `@anotherharness/ah-jobs-local`.
- * @module @anotherharness/ah-jobs
+ * `@squidharness/squid-jobs-local`.
+ * @module @squidharness/squid-jobs
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import type { SessionId } from '@anotherharness/ah-session'
+import { Context, Service } from '@squidharness/cordis'
+import type { SessionId } from '@squidharness/squid-session'
 import { installJobArchiveAdmission } from './archive-admission.ts'
 import type { JobEvents, JobId, JobOutputRead, JobRead, JobSpec, JobView } from './types.ts'
 
@@ -38,7 +38,7 @@ export type {
   JobView,
 } from './types.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     jobs: JobRegistry
   }
@@ -88,7 +88,7 @@ export abstract class JobRegistry extends Service {
     // would register a ctx.jobs with no method implementations and fail far
     // from the misconfiguration. Fail loud at load instead.
     if (new.target === JobRegistry) {
-      throw new Error('@anotherharness/ah-jobs is the abstract job registry seam; load an implementation such as @anotherharness/ah-jobs-local instead')
+      throw new Error('@squidharness/squid-jobs is the abstract job registry seam; load an implementation such as @squidharness/squid-jobs-local instead')
     }
     super(ctx, 'jobs')
     // Archive admission: the Workspace registry asks what still runs for a

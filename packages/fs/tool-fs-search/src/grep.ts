@@ -8,14 +8,14 @@
  * `--json` record parsing, per-line preview retention, match retention,
  * grouping, and formatting; process concerns stay behind `ctx.subprocess`.
  *
- * @module @anotherharness/ah-tool-fs-search/grep
+ * @module @squidharness/squid-tool-fs-search/grep
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { defineTool } from '@anotherharness/ah-tools'
-import type { GenericCallView, SearchResultView, ToolResult } from '@anotherharness/ah-tools'
-import type { RetainedItems } from '@anotherharness/ah-output-retention'
-import type { SpillRef } from '@anotherharness/ah-spill'
+import type { Context } from '@squidharness/cordis'
+import { defineTool } from '@squidharness/squid-tools'
+import type { GenericCallView, SearchResultView, ToolResult } from '@squidharness/squid-tools'
+import type { RetainedItems } from '@squidharness/squid-output-retention'
+import type { SpillRef } from '@squidharness/squid-spill'
 import type { GrepMatch } from './search-core.ts'
 import { SearchError, previewLine, retainGrepMatches, runRipgrep, toWorkdirRelative, trySaveFormattedResult } from './search-core.ts'
 import { grepSearchMeta, searchViewFromMeta } from './presentation.ts'

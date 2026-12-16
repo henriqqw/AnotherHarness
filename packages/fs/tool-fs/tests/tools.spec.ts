@@ -3,16 +3,16 @@
  * validation, formatting, typed errors, intent dispatch, and observation-driven authorization.
  */
 
-import { provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
+import { provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { PtcRuntime } from '@anotherharness/ah-ptc-runtime'
-import { createScope, type Scope } from '@anotherharness/ah-scope'
-import { turnBoundaryProjectionDefinition } from '@anotherharness/ah-agent-loop'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import SystemPrompt, { renderPrompt } from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { type ToolResult } from '@anotherharness/ah-tools'
-import { FileSystem, FsError, FsTargetKey, FsVersion } from '@anotherharness/ah-fs'
+import { Context } from '@squidharness/cordis'
+import { PtcRuntime } from '@squidharness/squid-ptc-runtime'
+import { createScope, type Scope } from '@squidharness/squid-scope'
+import { turnBoundaryProjectionDefinition } from '@squidharness/squid-agent-loop'
+import { ToolCallId } from '@squidharness/squid-llm'
+import SystemPrompt, { renderPrompt } from '@squidharness/squid-system-prompt'
+import ToolRuntime, { type ToolResult } from '@squidharness/squid-tools'
+import { FileSystem, FsError, FsTargetKey, FsVersion } from '@squidharness/squid-fs'
 import type {
   FsDirEntry,
   FsEditOutcome,
@@ -22,18 +22,18 @@ import type {
   FsTarget,
   FsWriteIntent,
   FsWriteOutcome,
-} from '@anotherharness/ah-fs'
-import * as FsPolicy from '@anotherharness/ah-fs-observation-policy'
-import * as ToolFs from '@anotherharness/ah-tool-fs'
+} from '@squidharness/squid-fs'
+import * as FsPolicy from '@squidharness/squid-fs-observation-policy'
+import * as ToolFs from '@squidharness/squid-tool-fs'
 import { STREAM_MIN_SIZE } from '../src/read.ts'
 import { formatReadOutput } from '../src/read-render.ts'
 import type { FileReadOutcome } from '../src/read-render.ts'
 import { sessionResolveOptions } from '../src/session-cwd.ts'
-import ApprovalService from '@anotherharness/ah-user-approval'
-import type { SandboxExecutionPolicy, SandboxMode } from '@anotherharness/ah-sandbox'
-import SandboxPolicyService from '@anotherharness/ah-sandbox-policy'
-import { SessionId, SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+import ApprovalService from '@squidharness/squid-user-approval'
+import type { SandboxExecutionPolicy, SandboxMode } from '@squidharness/squid-sandbox'
+import SandboxPolicyService from '@squidharness/squid-sandbox-policy'
+import { SessionId, SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 
 const testToolSignal = new AbortController().signal
 
@@ -1096,12 +1096,12 @@ describe('scope-aware filesystem guidance', () => {
 
 /** Preserve the default persona and exact section separators in the oracle. */
 function withPersona(...sections: string[]): string {
-  return ['You are an AI agent powered by AnotherHarness.', ...sections].join('\n\n')
+  return ['You are an AI agent powered by SQUID.', ...sections].join('\n\n')
 }
 
 /** Schema assembly only: these cases never execute user code. */
 class GuidancePtcRuntime extends PtcRuntime {
-  resolve(request: import('@anotherharness/ah-ptc-runtime').PtcRunRequest): import('@anotherharness/ah-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
+  resolve(request: import('@squidharness/squid-ptc-runtime').PtcRunRequest): import('@squidharness/squid-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
 
   readonly language = 'typescript'
   readonly isolation = 'fake'

@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-mcp-client",
+  "name": "@squidharness/squid-mcp-client",
   "description": "MCP client bridge: connects to MCP servers and registers their tools on ctx.tools",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -27,44 +27,44 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-attachment": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-scope": "workspace:*",
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/ah-timeout": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-mcp-resources": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*"
+    "@squidharness/squid-attachment": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-scope": "workspace:*",
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/squid-timeout": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-mcp-resources": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/schemastery": "workspace:~",
     "@modelcontextprotocol/client": "2.2.0",
-    "@anotherharness/ah-util-values": "workspace:*"
+    "@squidharness/squid-util-values": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/ah-attachment": "workspace:*",
-    "@anotherharness/ah-attachment-local": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-scope": "workspace:*",
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/ah-timeout": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
+    "@squidharness/squid-attachment": "workspace:*",
+    "@squidharness/squid-attachment-local": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-scope": "workspace:*",
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/squid-timeout": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
     "@modelcontextprotocol/server-everything": "^2026.8.31",
     "@modelcontextprotocol/server-filesystem": "^2026.8.31",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-http-proxy": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-http-proxy": "workspace:*",
     "@modelcontextprotocol/server": "2.2.0",
     "@modelcontextprotocol/node": "2.0.0",
     "zod": "^4.4.3",
-    "@anotherharness/ah-mcp-resources": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*"
+    "@squidharness/squid-mcp-resources": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@anotherharness/ah-mcp-resources": {
+    "@squidharness/squid-mcp-resources": {
       "optional": true
     },
-    "@anotherharness/ah-system-prompt": {
+    "@squidharness/squid-system-prompt": {
       "optional": true
     }
   }

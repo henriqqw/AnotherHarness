@@ -8,21 +8,21 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, expect, it } from 'vitest'
-import type { Agent } from '@anotherharness/ah-agent'
-import { LlmAdapter, ToolCallId } from '@anotherharness/ah-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@anotherharness/ah-llm'
-import { canonicalPath, writableRoots } from '@anotherharness/ah-sandbox'
-import { SESSION_FORMAT_VERSION, SessionId, type SessionEvent } from '@anotherharness/ah-session'
-import { auditStartupEntries, composeEntries, loadOverlayPatches } from '@anotherharness/ah-app-boot'
+import type { Agent } from '@squidharness/squid-agent'
+import { LlmAdapter, ToolCallId } from '@squidharness/squid-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@squidharness/squid-llm'
+import { canonicalPath, writableRoots } from '@squidharness/squid-sandbox'
+import { SESSION_FORMAT_VERSION, SessionId, type SessionEvent } from '@squidharness/squid-session'
+import { auditStartupEntries, composeEntries, loadOverlayPatches } from '@squidharness/squid-app-boot'
 // These imports carry the tools/sandboxPolicy/approval Context merges.
-import { RUN_CODE_NAME } from '@anotherharness/ah-tools'
-import type {} from '@anotherharness/ah-sandbox-policy'
-import type {} from '@anotherharness/ah-user-approval'
-import type {} from '@anotherharness/ah-permission-presets'
-import type {} from '@anotherharness/ah-agent-preset-registry'
-import type {} from '@anotherharness/ah-commands'
-import type {} from '@anotherharness/ah-system-prompt'
-import type {} from '@anotherharness/ah-terminal'
+import { RUN_CODE_NAME } from '@squidharness/squid-tools'
+import type {} from '@squidharness/squid-sandbox-policy'
+import type {} from '@squidharness/squid-user-approval'
+import type {} from '@squidharness/squid-permission-presets'
+import type {} from '@squidharness/squid-agent-preset-registry'
+import type {} from '@squidharness/squid-commands'
+import type {} from '@squidharness/squid-system-prompt'
+import type {} from '@squidharness/squid-terminal'
 import { launchWebScaffold, readPersistedEvents, type WebScaffold } from './scaffold.ts'
 import { AUTO_REVIEW_FIXTURE } from './auto-review-fixture.ts'
 import { REPO_ROOT } from './support.ts'
@@ -505,7 +505,7 @@ const EXPECTED_TOOLS = [
 ]
 
 /**
- * `glob` and `grep` come from `ah-tool-fs-search`, which spawns the PACKAGED
+ * `glob` and `grep` come from `squid-tool-fs-search`, which spawns the PACKAGED
  * ripgrep binary (`@vscode/ripgrep`) through the subprocess seam, so the pair
  * is always present on every host — asserted as fixed members, not a host
  * dependency.
@@ -637,7 +637,7 @@ it('assembles the shipped Web transport, catalog, guidance, and defaults', async
   })
   try {
     expect(scaffold.ctx.commands.list(commandHandle.agent)).toContainEqual({
-      definitionId: '@anotherharness/ah-command-feedback',
+      definitionId: '@squidharness/squid-command-feedback',
       name: 'feedback',
       description: 'Record feedback about this session',
       input: { hint: '<text>' },

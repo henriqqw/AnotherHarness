@@ -1,16 +1,16 @@
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import { useEffect, useId, useMemo, useState } from 'react'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@anotherharness/ah-attachment'
-import type { PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@squidharness/squid-attachment'
+import type { PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type { SessionId } from '@squidharness/squid-session/types'
 import {
   IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconChevronUpOutlineRegular, IconCloseOutlineRegular,
   FileTypeIcon, fileSizeText, IconEditOutlineRegular, InlineEditor, IconQueueOutlineRegular, IconSendOutlineRegular,
   IconTrashOutlineRegular, projectUserText, Tooltip,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { InboxState } from '@anotherharness/ah-agent/types'
-import type { QueueAction } from '@anotherharness/ah-api-session-controller/types'
-import type { MessageId } from '@anotherharness/ah-llm/brand'
+} from '@squidharness/squid-client-ui-primitives'
+import type { InboxState } from '@squidharness/squid-agent/types'
+import type { QueueAction } from '@squidharness/squid-api-session-controller/types'
+import type { MessageId } from '@squidharness/squid-llm/brand'
 import { NS } from '../locales.ts'
 import css from './QueueDock.module.css'
 

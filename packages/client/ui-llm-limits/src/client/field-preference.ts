@@ -1,6 +1,6 @@
 /** Ordered writes of one Host configuration field and the failure they leave visible. */
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { ConfigForm } from '@anotherharness/ah-client-ui-settings/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { ConfigForm } from '@squidharness/squid-client-ui-settings/client'
 
 /** Mutation state of a control that writes one field. */
 export interface FieldMutation {

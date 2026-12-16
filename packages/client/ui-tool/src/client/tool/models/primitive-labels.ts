@@ -7,8 +7,8 @@ import type {
   ReadBlockLabels,
   SearchBlockLabels,
   WebBlockLabels,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { TranslateNS } from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-primitives'
+import type { TranslateNS } from '@squidharness/squid-client-ui-slots'
 
 type T = TranslateNS<'conversation'>
 

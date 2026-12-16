@@ -8,11 +8,11 @@
  * invalid or conflicting registration publishes nothing, and its disposer releases every
  * reservation together. Selection routes a query by the file's final extension; it never depends on
  * registration order. The seam exposes exactly the four operations and no JSON-RPC escape hatch.
- * @module @anotherharness/ah-lsp
+ * @module @squidharness/squid-lsp
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import { HarnessError } from '@anotherharness/ah-llm'
+import { Context, Service } from '@squidharness/cordis'
+import { HarnessError } from '@squidharness/squid-llm'
 import type { LspProviderId } from './brand.ts'
 import type {
   LspProvider,
@@ -35,7 +35,7 @@ export type {
   LspService,
 } from './types.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     lsp: LspService
   }

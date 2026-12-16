@@ -1,11 +1,11 @@
 import { describe, expect, expectTypeOf, it, vi } from 'vitest'
-import type { PromptContentPart as AttachmentPromptContentPart } from '@anotherharness/ah-attachment/types'
-import { SessionSeq, type SessionSeqCursor } from '@anotherharness/ah-session/types'
+import type { PromptContentPart as AttachmentPromptContentPart } from '@squidharness/squid-attachment/types'
+import { SessionSeq, type SessionSeqCursor } from '@squidharness/squid-session/types'
 import {
   MutableSessionEventSource, type SessionAssistantSettlementEntry,
   type SessionLiveEventEntry, type SessionTransientEventEntry,
 } from '../src/client/contract/events.ts'
-import { LlmAttemptId } from '@anotherharness/ah-llm/brand'
+import { LlmAttemptId } from '@squidharness/squid-llm/brand'
 import type { ISession } from '../src/client/contract/session.ts'
 import type { ProjectionsBaseline } from '../src/client/sessions/projection-store.ts'
 import { ProjectionValueStore } from '../src/client/sessions/projection-store.ts'

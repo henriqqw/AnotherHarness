@@ -3,53 +3,53 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/sdk/client/README.md
 /:
-  en: 2717cb0bb156d8f8
-  zh: 6e440454675bbbb3
-/anotherharness-ah-sdk-client:
-  en: 359d4b9b47603a86
-  zh: 18856f5d81f9c148
-/anotherharness-ah-sdk-client/summary:
-  en: ae07e5ea80821859
-  zh: 01f3501b2ee9fca2
-/anotherharness-ah-sdk-client/table-of-contents:
+  en: 4f55f9d61b15b677
+  zh: 919eb017de57b18a
+/squidharness-squid-sdk-client:
+  en: f038d22555393c38
+  zh: 0d0dd714ac35ae4b
+/squidharness-squid-sdk-client/summary:
+  en: 1b04d02ac56efe5e
+  zh: 286e2d5c5bcd78f4
+/squidharness-squid-sdk-client/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-sdk-client/use-this-package:
-  en: a98fc184d9136417
-  zh: 0e56eb0c400917c7
-/anotherharness-ah-sdk-client/use-this-package/running-agent-turns-with-anotherharness:
-  en: f81e38d0e2aec53b
-  zh: 7d0059b6c7009c37
-/anotherharness-ah-sdk-client/use-this-package/lower-level-control-with-harnessclient:
-  en: d52119a42d3dcd4a
-  zh: dabb222c94a40530
-/anotherharness-ah-sdk-client/understand-the-implementation:
+/squidharness-squid-sdk-client/use-this-package:
+  en: 85d1670a2b557fd4
+  zh: bb11a70db3b0cd9f
+/squidharness-squid-sdk-client/use-this-package/running-agent-turns-with-squid:
+  en: dd2a7fd0404fb4fa
+  zh: 885b3ce0230774e6
+/squidharness-squid-sdk-client/use-this-package/lower-level-control-with-harnessclient:
+  en: e80a12f84c9d9569
+  zh: 28fc8a6a9a3181bf
+/squidharness-squid-sdk-client/understand-the-implementation:
   en: 8773f50c51da85f0
   zh: 4649ebc69357deb0
-/anotherharness-ah-sdk-client/understand-the-implementation/design-concept:
-  en: d9f6fcc2b3d307af
-  zh: 1d5eeddeb6b4367e
-/anotherharness-ah-sdk-client/understand-the-implementation/source-map:
-  en: e515fa3107ad690e
-  zh: 8fc19c89bb76a6b9
-/anotherharness-ah-sdk-client/understand-the-implementation/owned-activity-flow:
+/squidharness-squid-sdk-client/understand-the-implementation/design-concept:
+  en: 992304e80b982ddb
+  zh: 2ae10fc7676a4df2
+/squidharness-squid-sdk-client/understand-the-implementation/source-map:
+  en: c77b514d70487c54
+  zh: 8fe51dfad99c647c
+/squidharness-squid-sdk-client/understand-the-implementation/owned-activity-flow:
   en: 94a42babac5f1c7d
   zh: df9e42ed02f7d002
-/anotherharness-ah-sdk-client/understand-the-implementation/errors-and-teardown:
+/squidharness-squid-sdk-client/understand-the-implementation/errors-and-teardown:
   en: 165364de2cee0a9f
   zh: c4dc37b44e1e621e
-/anotherharness-ah-sdk-client/further-exploration:
-  en: 5e835acef477ef79
-  zh: 39353f58294add88
-/anotherharness-ah-sdk-client/model-experience:
+/squidharness-squid-sdk-client/further-exploration:
+  en: 248039b646e32245
+  zh: e22be9fb164d801c
+/squidharness-squid-sdk-client/model-experience:
   en: e82a55513d3cd30e
   zh: ecd8c0875ff2fb87
-/anotherharness-ah-sdk-client/model-experience/kv-cache-effect:
+/squidharness-squid-sdk-client/model-experience/kv-cache-effect:
   en: 7abe0be104a791e7
   zh: 445311f78b1069ca
-/anotherharness-ah-sdk-client/known-limitations-and-deferred-work:
-  en: fea34691e87f0fe1
-  zh: 1b1dd8940eefc4f3
-/anotherharness-ah-sdk-client/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-sdk-client/known-limitations-and-deferred-work:
+  en: 25b062a96ffc8f56
+  zh: 0ebc86780fdba8ae
+/squidharness-squid-sdk-client/known-limitations-and-deferred-work/dev-note:
   en: 6177a56f053936a4
   zh: 0f4b20228c2d15da

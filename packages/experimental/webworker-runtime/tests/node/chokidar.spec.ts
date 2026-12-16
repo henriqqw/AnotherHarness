@@ -9,7 +9,7 @@ import { createNodeBuiltins } from '../../src/node/builtins.ts'
 import { MemoryVfs } from '../../src/storage/memory.ts'
 import { setActiveVfs } from '../../src/storage/active.ts'
 
-const ROOT = '/ah/workspace/skills'
+const ROOT = '/squid/workspace/skills'
 let vfs: MemoryVfs
 let chokidar: typeof import('chokidar')
 const openWatchers: import('chokidar').FSWatcher[] = []
@@ -54,7 +54,7 @@ function packageRoot(name: string, entry: string): string {
 function mountPackage(name: string, directory: string, files: readonly string[]): void {
   for (const file of files) {
     const source = readFileSync(join(directory, file), 'utf8')
-    const path = `/ah/node_modules/${name}/${file}`
+    const path = `/squid/node_modules/${name}/${file}`
     vfs.seed(path, file.endsWith('.js') ? lowerModuleSource({ filename: path, source }).code : source)
   }
 }
@@ -67,7 +67,7 @@ function loadChokidar(fixture: ChokidarFixture): typeof import('chokidar') {
   mountPackage('chokidar', packageRoot('chokidar', chokidarEntry), fixture.chokidarFiles)
   mountPackage('readdirp', packageRoot('readdirp', readdirpEntry), fixture.readdirpFiles)
   const loader = new WorkerModuleLoader({ vfs, staticModules: createNodeBuiltins() })
-  return loader.createRequire('/ah/')('chokidar') as typeof import('chokidar')
+  return loader.createRequire('/squid/')('chokidar') as typeof import('chokidar')
 }
 
 beforeEach(() => {
@@ -146,8 +146,8 @@ describe.each(CHOKIDAR_FIXTURES)('$label running unchanged', (fixture) => {
   })
 
   it('watches a missing file through its existing parent', async () => {
-    const path = '/ah/home/settings.yaml'
-    vfs.mkdirSync('/ah/home', { recursive: true })
+    const path = '/squid/home/settings.yaml'
+    vfs.mkdirSync('/squid/home', { recursive: true })
     const watcher = watchPath(path)
     await onceEvent(watcher, 'ready')
 

@@ -5,15 +5,15 @@
  * authoritative log-only event and does not start model work. The append is
  * eager but unflushed, so acknowledgement reports that the entry is logged,
  * not that it reached disk.
- * @module @anotherharness/ah-command-feedback
+ * @module @squidharness/squid-command-feedback
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { CommandDefinitionId } from '@anotherharness/ah-commands/brand'
-import type { CommandInvocation, CommandResult } from '@anotherharness/ah-commands'
-import type { Session } from '@anotherharness/ah-session'
-import { getOrCreateAnonymousUserId } from '@anotherharness/ah-anonymous-user-id'
-import { TypertRemoteService, Remote } from '@anotherharness/ah-typert-protocol'
+import type { Context } from '@squidharness/cordis'
+import { CommandDefinitionId } from '@squidharness/squid-commands/brand'
+import type { CommandInvocation, CommandResult } from '@squidharness/squid-commands'
+import type { Session } from '@squidharness/squid-session'
+import { getOrCreateAnonymousUserId } from '@squidharness/squid-anonymous-user-id'
+import { TypertRemoteService, Remote } from '@squidharness/squid-typert-protocol'
 import type {
   FeedbackCategory,
   FeedbackRecord,
@@ -42,7 +42,7 @@ export const inject = ['commands']
 
 const USAGE = 'Usage: /feedback <text>'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     sessionFeedback: SessionFeedbackService
   }
@@ -117,7 +117,7 @@ export class SessionFeedbackService extends TypertRemoteService {
 export function apply(ctx: Context): void {
   ctx.plugin(SessionFeedbackService)
   ctx.commands.register({
-    definitionId: CommandDefinitionId('@anotherharness/ah-command-feedback'),
+    definitionId: CommandDefinitionId('@squidharness/squid-command-feedback'),
     name: 'feedback',
     description: 'Record feedback about this session',
     input: { hint: '<text>' },

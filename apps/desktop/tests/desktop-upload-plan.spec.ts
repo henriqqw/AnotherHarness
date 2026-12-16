@@ -39,7 +39,7 @@ async function fixture(
   version = '1.2.3',
   environment: 'test' | 'production' = 'test',
 ): Promise<Fixture> {
-  const root = await mkdtemp(join(tmpdir(), 'ah-desktop-upload-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-desktop-upload-'))
   temporaryDirectories.push(root)
   const repositoryRoot = join(root, 'repository')
   const appRoot = join(repositoryRoot, 'apps', 'desktop')
@@ -49,7 +49,7 @@ async function fixture(
   await writeFile(join(appRoot, 'package.json'), `${JSON.stringify({ version })}\n`)
 
   const [os, arch] = target.split('-') as ['mac' | 'win', 'arm64' | 'x64']
-  const base = `another-harness-${version}-${os}-${arch}`
+  const base = `squidharness-${version}-${os}-${arch}`
   const origin = environment === 'test'
     ? TEST_ORIGIN
     : 'https://download.deepseek.com'
@@ -58,7 +58,7 @@ async function fixture(
     target,
     version,
     environment,
-    publicUrl: `${origin}/ah-desk/${environment === 'test' ? `${RELEASE_ID}/` : ''}feeds/${target}/`,
+    publicUrl: `${origin}/squid-desk/${environment === 'test' ? `${RELEASE_ID}/` : ''}feeds/${target}/`,
   })}\n`)
 
   if (os === 'mac') {
@@ -93,13 +93,13 @@ async function fixture(
     artifactsRoot,
     environment: environment === 'test'
       ? {
-        AH_DESKTOP_AUTO_UPDATE_ENV: 'test',
+        SQUID_DESKTOP_AUTO_UPDATE_ENV: 'test',
         DOWNLOAD_TEST_ORIGIN: TEST_ORIGIN,
         DOWNLOAD_TEST_RELEASE_ID: RELEASE_ID,
         DOWNLOAD_TEST_COS_BUCKET: TEST_BUCKET,
       }
       : {
-        AH_DESKTOP_AUTO_UPDATE_ENV: 'production',
+        SQUID_DESKTOP_AUTO_UPDATE_ENV: 'production',
         DOWNLOAD_PROD_COS_BUCKET: PRODUCTION_BUCKET,
       },
   }
@@ -151,8 +151,8 @@ describe('desktop upload plan', () => {
     expect(plan.version).toBe('1.2.3-alpha.4')
     expect(plan.artifacts).toHaveLength(1)
     expect(plan.artifacts[0]).toMatchObject({
-      path: join(paths.artifactsRoot, 'another-harness-1.2.3-alpha.4-win-x64.exe'),
-      key: 'desktop/ah-latest-windows-x64.exe', channelMetadata: false,
+      path: join(paths.artifactsRoot, 'squidharness-1.2.3-alpha.4-win-x64.exe'),
+      key: 'desktop/squid-latest-windows-x64.exe', channelMetadata: false,
     })
   })
 
@@ -160,11 +160,11 @@ describe('desktop upload plan', () => {
     const paths = await fixture('win-x64', '1.2.3', 'production')
     if (failure === 'completion') await rm(join(paths.artifactsRoot, 'win-x64-release.json'))
     if (failure === 'deployment') Object.assign(paths.environment, {
-      AH_DESKTOP_AUTO_UPDATE_ENV: 'test', DOWNLOAD_TEST_ORIGIN: TEST_ORIGIN,
+      SQUID_DESKTOP_AUTO_UPDATE_ENV: 'test', DOWNLOAD_TEST_ORIGIN: TEST_ORIGIN,
       DOWNLOAD_TEST_RELEASE_ID: RELEASE_ID, DOWNLOAD_TEST_COS_BUCKET: TEST_BUCKET,
     })
     if (failure === 'checksum') {
-      const path = join(paths.artifactsRoot, 'another-harness-1.2.3-win-x64.exe')
+      const path = join(paths.artifactsRoot, 'squidharness-1.2.3-win-x64.exe')
       await writeFile(path, Buffer.alloc((await readFile(path)).length))
     }
     await expect(createDesktopUploadPlan('win-x64', { ...paths, latest: true }))
@@ -175,15 +175,15 @@ describe('desktop upload plan', () => {
     const paths = await fixture('win-x64', '1.2.3', 'production')
     const plan = await createDesktopUploadPlan('win-x64', paths)
     expect(plan.artifacts.map(artifact => artifact.key)).toEqual([
-      'ah-desk/bin/win-x64/another-harness-1.2.3-win-x64.exe',
-      'ah-desk/bin/win-x64/another-harness-1.2.3-win-x64.exe.blockmap',
-      'ah-desk/feeds/win-x64/nightly.yml',
-      'ah-desk/feeds/win-x64/latest.yml',
+      'squid-desk/bin/win-x64/squidharness-1.2.3-win-x64.exe',
+      'squid-desk/bin/win-x64/squidharness-1.2.3-win-x64.exe.blockmap',
+      'squid-desk/feeds/win-x64/nightly.yml',
+      'squid-desk/feeds/win-x64/latest.yml',
     ])
     expect(load(plan.artifacts[2]!.contents!)).toMatchObject({
       version: '1.2.3',
       files: [{
-        url: 'https://download.deepseek.com/ah-desk/bin/win-x64/another-harness-1.2.3-win-x64.exe',
+        url: 'https://download.deepseek.com/squid-desk/bin/win-x64/squidharness-1.2.3-win-x64.exe',
         sha512: digest('signed NSIS executable fixture'),
       }],
     })
@@ -197,13 +197,13 @@ describe('desktop upload plan', () => {
     expect(plan).toMatchObject({
       environment: 'test',
       version: '1.2.3',
-      publicUrl: `https://desktop-updates.example.com/ah-desk/${RELEASE_ID}/feeds/mac-arm64/`,
+      publicUrl: `https://desktop-updates.example.com/squid-desk/${RELEASE_ID}/feeds/mac-arm64/`,
       bucket: TEST_BUCKET,
     })
     expect(plan.artifacts.map(artifact => artifact.filename)).toEqual([
-      'another-harness-1.2.3-mac-arm64.dmg',
-      'another-harness-1.2.3-mac-arm64.zip',
-      'another-harness-1.2.3-mac-arm64.zip.blockmap',
+      'squidharness-1.2.3-mac-arm64.dmg',
+      'squidharness-1.2.3-mac-arm64.zip',
+      'squidharness-1.2.3-mac-arm64.zip.blockmap',
       'nightly-mac.yml',
       'latest-mac.yml',
     ])
@@ -215,7 +215,7 @@ describe('desktop upload plan', () => {
   it.each(['mac-arm64', 'mac-x64', 'win-x64'] as const)('publishes every %s object and YAML reference inside the test release directory', async (target) => {
     const paths = await fixture(target)
     const plan = await createDesktopUploadPlan(target, paths)
-    const prefix = `ah-desk/${RELEASE_ID}`
+    const prefix = `squid-desk/${RELEASE_ID}`
     const payload = plan.artifacts.find(artifact => artifact.filename.endsWith(target === 'win-x64' ? '.exe' : '.zip'))!
     for (const artifact of plan.artifacts) {
       expect(artifact.key).toBe(`${prefix}/${artifact.channelMetadata ? 'feeds' : 'bin'}/${target}/${artifact.filename}`)
@@ -244,9 +244,9 @@ describe('desktop upload plan', () => {
     const paths = await fixture('mac-arm64', '1.2.3-alpha.4')
     const plan = await createDesktopUploadPlan('mac-arm64', paths)
     expect(plan.artifacts.map(artifact => artifact.filename)).toEqual([
-      'another-harness-1.2.3-alpha.4-mac-arm64.dmg',
-      'another-harness-1.2.3-alpha.4-mac-arm64.zip',
-      'another-harness-1.2.3-alpha.4-mac-arm64.zip.blockmap',
+      'squidharness-1.2.3-alpha.4-mac-arm64.dmg',
+      'squidharness-1.2.3-alpha.4-mac-arm64.zip',
+      'squidharness-1.2.3-alpha.4-mac-arm64.zip.blockmap',
       'nightly-mac.yml',
     ])
   })
@@ -255,26 +255,26 @@ describe('desktop upload plan', () => {
     const paths = await fixture('win-x64', '2.0.0', 'production')
     const plan = await createDesktopUploadPlan('win-x64', paths)
     expect(plan.artifacts.map(artifact => artifact.filename)).toEqual([
-      'another-harness-2.0.0-win-x64.exe',
-      'another-harness-2.0.0-win-x64.exe.blockmap',
+      'squidharness-2.0.0-win-x64.exe',
+      'squidharness-2.0.0-win-x64.exe.blockmap',
       'nightly.yml',
       'latest.yml',
     ])
     expect(plan).toMatchObject({
-      publicUrl: 'https://download.deepseek.com/ah-desk/feeds/win-x64/',
+      publicUrl: 'https://download.deepseek.com/squid-desk/feeds/win-x64/',
       bucket: PRODUCTION_BUCKET,
     })
   })
 
   it.each(['missing', 'empty'])('rejects a %s Windows blockmap before publishing its feed', async (condition) => {
     const paths = await fixture('win-x64')
-    const path = join(paths.artifactsRoot, 'another-harness-1.2.3-win-x64.exe.blockmap')
+    const path = join(paths.artifactsRoot, 'squidharness-1.2.3-win-x64.exe.blockmap')
     if (condition === 'missing') await rm(path)
     else await writeFile(path, '')
     await expect(createDesktopUploadPlan('win-x64', paths)).rejects.toThrow(/missing or empty artifact.*\.exe\.blockmap/u)
   })
 
-  it('rejects a completed build from another ah version or deployment', async () => {
+  it('rejects a completed build from another squid version or deployment', async () => {
     const paths = await fixture('mac-x64')
     await writeFile(join(paths.repositoryRoot, 'package.json'), '{"version":"1.2.4"}\n')
     await writeFile(join(paths.appRoot, 'package.json'), '{"version":"1.2.4"}\n')
@@ -284,7 +284,7 @@ describe('desktop upload plan', () => {
     await expect(createDesktopUploadPlan('mac-x64', {
       ...productionPaths,
       environment: {
-        AH_DESKTOP_AUTO_UPDATE_ENV: 'test',
+        SQUID_DESKTOP_AUTO_UPDATE_ENV: 'test',
         DOWNLOAD_TEST_ORIGIN: TEST_ORIGIN,
         DOWNLOAD_TEST_RELEASE_ID: RELEASE_ID,
         DOWNLOAD_TEST_COS_BUCKET: TEST_BUCKET,
@@ -295,7 +295,7 @@ describe('desktop upload plan', () => {
   it('rejects stale architecture metadata and modified updater bytes', async () => {
     const paths = await fixture('mac-arm64')
     const metadataPath = join(paths.artifactsRoot, 'nightly-mac.yml')
-    const zipPath = join(paths.artifactsRoot, 'another-harness-1.2.3-mac-arm64.zip')
+    const zipPath = join(paths.artifactsRoot, 'squidharness-1.2.3-mac-arm64.zip')
     await writeFile(zipPath, 'modified')
     await expect(createDesktopUploadPlan('mac-arm64', paths)).rejects.toThrow(/size.*metadata/u)
 
@@ -303,7 +303,7 @@ describe('desktop upload plan', () => {
     await writeFile(metadataPath, `${JSON.stringify({
       version: '1.2.3',
       files: [{
-        url: 'another-harness-1.2.3-mac-x64.zip',
+        url: 'squidharness-1.2.3-mac-x64.zip',
         size: Buffer.byteLength(x64),
         sha512: digest(x64),
       }],

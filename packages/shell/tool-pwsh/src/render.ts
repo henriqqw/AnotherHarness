@@ -1,20 +1,20 @@
 /**
  * Model-facing result rendering for the pwsh tool — the PowerShell twin of
- * `ah-tool-bash`'s renderer: stdout, a marked stderr section, sandbox
+ * `squid-tool-bash`'s renderer: stdout, a marked stderr section, sandbox
  * denial/runner-failure markers (with the same-turn escalation hint), and
  * truncation notices with spill paths, then exit-status markers. Non-zero
  * exits are reported, not errored — the model decides how to react; only
  * infrastructure failures (spawn errors, aborts) surface as isError
  * results.
  *
- * @module @anotherharness/ah-tool-pwsh/render
+ * @module @squidharness/squid-tool-pwsh/render
  */
 
-import type { ShellSandboxInfo, CollectedOutput } from '@anotherharness/ah-shell'
-import type { SandboxMode } from '@anotherharness/ah-sandbox'
-import { escalationHintMarker, sandboxDenialMarker } from '@anotherharness/ah-sandbox'
+import type { ShellSandboxInfo, CollectedOutput } from '@squidharness/squid-shell'
+import type { SandboxMode } from '@squidharness/squid-sandbox'
+import { escalationHintMarker, sandboxDenialMarker } from '@squidharness/squid-sandbox'
 
-/* jscpd:ignore-start -- deliberate twin of ah-tool-bash/render.ts (Agent Note). */
+/* jscpd:ignore-start -- deliberate twin of squid-tool-bash/render.ts (Agent Note). */
 
 /** Append the truncation notice (with the full-output spill path) to a stream's text. */
 function streamText(output: CollectedOutput): string {

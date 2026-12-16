@@ -3,7 +3,7 @@
  * session-scoped directory selection, safe-name derivation, path-traversal
  * protection, and the exclusive owner-only write.
  *
- * @module @anotherharness/ah-spill-local/store
+ * @module @squidharness/squid-spill-local/store
  */
 
 import { createHash, randomBytes } from 'node:crypto'
@@ -13,7 +13,7 @@ import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 
 /** Prefix shared by default-root creation and startup discovery. */
-export const DEFAULT_ROOT_PREFIX = 'ah-spill-'
+export const DEFAULT_ROOT_PREFIX = 'squid-spill-'
 
 /**
  * Test a caught value for a Node system error code.

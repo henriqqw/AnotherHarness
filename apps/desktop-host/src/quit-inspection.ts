@@ -1,8 +1,8 @@
 /** Quit-time inspection of interruptible work and armed scheduled reminders for the Electron shell. */
 
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-workspace'
-import type {} from '@anotherharness/ah-schedule'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-workspace'
+import type {} from '@squidharness/squid-schedule'
 import { hasDesktopActiveTasks } from './update-tasks.ts'
 
 /** What quitting the Host now would affect. */

@@ -1,32 +1,32 @@
 /** Reading install specs and classifying pnpm failures: pure, table-driven. */
 
 import { describe, expect, it } from 'vitest'
-import { classifyInstallFailure, InvalidInstallSpecError, parseInstallSpec } from '@anotherharness/ah-plugin-manager'
+import { classifyInstallFailure, InvalidInstallSpecError, parseInstallSpec } from '@squidharness/squid-plugin-manager'
 
 describe('parseInstallSpec', () => {
   it('reads registry names with an optional range, scoped or not', () => {
-    expect(parseInstallSpec(' ah-better-sidebar ')).toEqual({ kind: 'registry', spec: 'ah-better-sidebar', name: 'ah-better-sidebar' })
-    expect(parseInstallSpec('@acme/ah-tool@^1.2')).toEqual({ kind: 'registry', spec: '@acme/ah-tool@^1.2', name: '@acme/ah-tool', range: '^1.2' })
+    expect(parseInstallSpec(' squid-better-sidebar ')).toEqual({ kind: 'registry', spec: 'squid-better-sidebar', name: 'squid-better-sidebar' })
+    expect(parseInstallSpec('@acme/squid-tool@^1.2')).toEqual({ kind: 'registry', spec: '@acme/squid-tool@^1.2', name: '@acme/squid-tool', range: '^1.2' })
     expect(parseInstallSpec('pkg@latest')).toEqual({ kind: 'registry', spec: 'pkg@latest', name: 'pkg', range: 'latest' })
   })
 
   it('reads absolute paths, with or without a file: or link: prefix, and tarballs on disk', () => {
-    expect(parseInstallSpec('/plugins/ah-x')).toEqual({ kind: 'path', spec: '/plugins/ah-x', path: '/plugins/ah-x' })
-    expect(parseInstallSpec('file:/plugins/ah-x')).toEqual({ kind: 'path', spec: 'file:/plugins/ah-x', path: '/plugins/ah-x' })
-    expect(parseInstallSpec('link:/plugins/ah-x')).toEqual({ kind: 'path', spec: 'link:/plugins/ah-x', path: '/plugins/ah-x' })
-    expect(parseInstallSpec('/packs/ah-x-1.0.0.tgz')).toEqual({ kind: 'tarball', spec: '/packs/ah-x-1.0.0.tgz', path: '/packs/ah-x-1.0.0.tgz' })
+    expect(parseInstallSpec('/plugins/squid-x')).toEqual({ kind: 'path', spec: '/plugins/squid-x', path: '/plugins/squid-x' })
+    expect(parseInstallSpec('file:/plugins/squid-x')).toEqual({ kind: 'path', spec: 'file:/plugins/squid-x', path: '/plugins/squid-x' })
+    expect(parseInstallSpec('link:/plugins/squid-x')).toEqual({ kind: 'path', spec: 'link:/plugins/squid-x', path: '/plugins/squid-x' })
+    expect(parseInstallSpec('/packs/squid-x-1.0.0.tgz')).toEqual({ kind: 'tarball', spec: '/packs/squid-x-1.0.0.tgz', path: '/packs/squid-x-1.0.0.tgz' })
   })
 
   it('reads git hosts and tarball URLs, naming the host the spec itself is fetched from', () => {
     const hosts: Record<string, string> = {
-      'github:someone/ah-plugin': 'github.com', 'gitlab:a/b#main': 'gitlab.com', 'bitbucket:a/b': 'bitbucket.org', 'gist:0123abcd': 'gist.github.com',
+      'github:someone/squid-plugin': 'github.com', 'gitlab:a/b#main': 'gitlab.com', 'bitbucket:a/b': 'bitbucket.org', 'gist:0123abcd': 'gist.github.com',
       'git+ssh://git@github.com/a/b.git': 'github.com', 'git://host/a/b': 'host', 'git@github.com:a/b.git': 'github.com',
       'https://github.com/a/b': 'github.com', 'https://github.com/a/b.git#v1': 'github.com', 'git+https://Git.Example.com:8443/a/b.git': 'git.example.com:8443',
     }
     for (const [spec, host] of Object.entries(hosts)) {
       expect(parseInstallSpec(spec)).toEqual({ kind: 'git', spec, host })
     }
-    expect(parseInstallSpec('https://cdn.example.com/x/y/z/ah-x-1.0.0.tgz')).toEqual({ kind: 'tarball', spec: 'https://cdn.example.com/x/y/z/ah-x-1.0.0.tgz', host: 'cdn.example.com' })
+    expect(parseInstallSpec('https://cdn.example.com/x/y/z/squid-x-1.0.0.tgz')).toEqual({ kind: 'tarball', spec: 'https://cdn.example.com/x/y/z/squid-x-1.0.0.tgz', host: 'cdn.example.com' })
   })
 
   it('refuses what neither the registry nor pnpm would take, naming why', () => {
@@ -43,9 +43,9 @@ describe('parseInstallSpec', () => {
       throw new Error(`${spec} was accepted`)
     }
     expect(refusal('   ')).toBe('the package spec must not be empty')
-    expect(refusal('./ah-x')).toBe('a local path must be absolute')
-    expect(refusal('../ah-x')).toBe('a local path must be absolute')
-    expect(refusal('file:./ah-x')).toBe('a local path must be absolute')
+    expect(refusal('./squid-x')).toBe('a local path must be absolute')
+    expect(refusal('../squid-x')).toBe('a local path must be absolute')
+    expect(refusal('file:./squid-x')).toBe('a local path must be absolute')
     expect(refusal('https://example.com/not-a-package')).toBe('a URL must point at a git repository or a tarball')
     expect(refusal('Ah-Upper')).toBe('not a package name the registry accepts')
     expect(refusal('.hidden')).toBe('not a package name the registry accepts')

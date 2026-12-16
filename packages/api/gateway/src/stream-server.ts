@@ -2,8 +2,8 @@
 
 import type { IncomingMessage } from 'node:http'
 import type { Duplex } from 'node:stream'
-import { Deque } from '@anotherharness/ah-deque'
-import { RemoteError, remoteErrorOf, type PeerScope } from '@anotherharness/ah-typert-protocol'
+import { Deque } from '@squidharness/squid-deque'
+import { RemoteError, remoteErrorOf, type PeerScope } from '@squidharness/squid-typert-protocol'
 import WebSocket, { WebSocketServer, type RawData } from 'ws'
 import {
   parseRemoteStreamClientMessage,

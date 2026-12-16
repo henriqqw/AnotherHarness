@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 /**
  * Host home reaches the browsing region through the assembled renderer, which
  * memoizes a root entry's inject result for the whole registration — so a home
@@ -9,11 +9,11 @@ import { createSnapshotStore } from '@anotherharness/ah-client-store'
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, screen } from '@testing-library/react'
-import type { WorkspaceId } from '@anotherharness/ah-api-workspace-controller/client'
-import type { PropsRenderSlots } from '@anotherharness/ah-client-ui-slots'
-import { SlotTestRuntime, usePinnedBrowserLanguages } from '@anotherharness/ah-client-test-runtime'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { apply, inject } from '@anotherharness/ah-client-ui-workspace/client'
+import type { WorkspaceId } from '@squidharness/squid-api-workspace-controller/client'
+import type { PropsRenderSlots } from '@squidharness/squid-client-ui-slots'
+import { SlotTestRuntime, usePinnedBrowserLanguages } from '@squidharness/squid-client-test-runtime'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { apply, inject } from '@squidharness/squid-client-ui-workspace/client'
 
 usePinnedBrowserLanguages('zh-CN')
 

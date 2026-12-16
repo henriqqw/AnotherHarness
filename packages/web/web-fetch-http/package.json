@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-web-fetch-http",
-  "description": "Anonymous public HTTP(S) fetch provider for the AnotherHarness web capability seam (ctx.web)",
+  "name": "@squidharness/squid-web-fetch-http",
+  "description": "Anonymous public HTTP(S) fetch provider for the SQUID web capability seam (ctx.web)",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -27,20 +27,20 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-timeout": "workspace:*",
-    "@anotherharness/ah-web": "workspace:*",
-    "@anotherharness/ah-http-proxy": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-timeout": "workspace:*",
+    "@squidharness/squid-web": "workspace:*",
+    "@squidharness/squid-http-proxy": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/schemastery": "workspace:~",
     "ipaddr.js": "^2.5.0",
     "undici": "^8.10.2"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-timeout": "workspace:*",
-    "@anotherharness/ah-web": "workspace:*",
-    "@anotherharness/ah-http-proxy": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-timeout": "workspace:*",
+    "@squidharness/squid-web": "workspace:*",
+    "@squidharness/squid-http-proxy": "workspace:*"
   }
 }

@@ -1,7 +1,7 @@
 /** Card and waterfall settlement edges the composer and plugin specs do not reach. */
 import { describe, expect, it, vi } from 'vitest'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { ToolCallId } from '@anotherharness/ah-llm'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { ToolCallId } from '@squidharness/squid-llm'
 import { createWaterfallRequest, PendingQuestion } from '../src/client/contract/slots.ts'
 
 const SID = 's1' as SessionId

@@ -2,24 +2,24 @@ import { externalTestParent } from '../../../subagent/subagent/tests/external-ac
 import { mkdtemp, mkdir, rm } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
-import type { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import AgentRegistry from '@anotherharness/ah-agent'
-import SessionStore from '@anotherharness/ah-session'
-import SessionProjections from '@anotherharness/ah-session-projection'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import FileSystem from '@anotherharness/ah-fs-local'
-import Subprocess from '@anotherharness/ah-subprocess-local'
-import Sandbox from '@anotherharness/ah-sandbox-local'
-import SandboxPolicy from '@anotherharness/ah-sandbox-policy'
-import type { SandboxMode } from '@anotherharness/ah-sandbox'
-import NodePtcRuntime from '@anotherharness/ah-ptc-runtime-node'
-import type { Config as NodeRuntimeConfig } from '@anotherharness/ah-ptc-runtime-node'
+import type { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import AgentRegistry from '@squidharness/squid-agent'
+import SessionStore from '@squidharness/squid-session'
+import SessionProjections from '@squidharness/squid-session-projection'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import FileSystem from '@squidharness/squid-fs-local'
+import Subprocess from '@squidharness/squid-subprocess-local'
+import Sandbox from '@squidharness/squid-sandbox-local'
+import SandboxPolicy from '@squidharness/squid-sandbox-policy'
+import type { SandboxMode } from '@squidharness/squid-sandbox'
+import NodePtcRuntime from '@squidharness/squid-ptc-runtime-node'
+import type { Config as NodeRuntimeConfig } from '@squidharness/squid-ptc-runtime-node'
 import { onTestFinished } from 'vitest'
 
 /** Mount real Node execution services with a private working directory and awaited cleanup. */
 export async function mountPtcRuntime(ctx: Context, mode: SandboxMode = 'danger-full-access') {
-  const root = await mkdtemp(join(homedir(), '.ah-workflow-test-'))
+  const root = await mkdtemp(join(homedir(), '.squid-workflow-test-'))
   onTestFinished(async () => {
     await ctx.fiber.dispose()
     await rm(root, { recursive: true, force: true })

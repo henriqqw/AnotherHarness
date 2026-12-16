@@ -10,16 +10,16 @@
  */
 
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import type { Session } from '@anotherharness/ah-session'
-import type { Agent } from '@anotherharness/ah-agent'
-import { createScope } from '@anotherharness/ah-scope'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import CommandRuntime from '@anotherharness/ah-commands'
-import PermissionPresetService from '@anotherharness/ah-permission-presets'
-import { AUTO_PRESET } from '@anotherharness/ah-permission-presets'
-import ApprovalService from '@anotherharness/ah-user-approval'
+import { Context } from '@squidharness/cordis'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import type { Session } from '@squidharness/squid-session'
+import type { Agent } from '@squidharness/squid-agent'
+import { createScope } from '@squidharness/squid-scope'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import CommandRuntime from '@squidharness/squid-commands'
+import PermissionPresetService from '@squidharness/squid-permission-presets'
+import { AUTO_PRESET } from '@squidharness/squid-permission-presets'
+import ApprovalService from '@squidharness/squid-user-approval'
 import { omitsGeneratedPage } from '../../../settings/settings/tests/live-config.ts'
 
 async function harness(options: {

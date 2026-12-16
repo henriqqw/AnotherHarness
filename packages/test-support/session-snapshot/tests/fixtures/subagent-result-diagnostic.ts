@@ -1,12 +1,12 @@
 /** Deterministic execution and cleanup outcomes for parent-notification snapshots. */
 
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import {
   NO_START_CAPABILITIES,
   type SubagentStartRequest,
   type SubagentProvider,
-} from '@anotherharness/ah-subagent'
-import { SessionId } from '@anotherharness/ah-session'
+} from '@squidharness/squid-subagent'
+import { SessionId } from '@squidharness/squid-session'
 
 export const name = 'subagent-result-diagnostic'
 export const inject = ['subagents']

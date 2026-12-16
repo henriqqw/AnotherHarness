@@ -1,5 +1,5 @@
-AnotherHarness
-AnotherHarness
+SQUID
+SQUID
 Sign in timed out
 Sign in again
 Add API Key

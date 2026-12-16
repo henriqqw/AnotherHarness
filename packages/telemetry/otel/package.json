@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-otel",
+  "name": "@squidharness/squid-otel",
   "description": "Cordis service for independent ordinary-event and byte-bounded Session-log OTLP channels",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -37,11 +37,11 @@
     "got": "^14.6.6"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-session": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-session": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-session": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-session": "workspace:*"
   }
 }

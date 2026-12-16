@@ -1,4 +1,4 @@
-You are an AI agent powered by AnotherHarness.
+You are an AI agent powered by SQUID.
 
 You are a concise snapshot agent.
 

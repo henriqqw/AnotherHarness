@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import type { ScheduleId, ScheduleRecord } from '@anotherharness/ah-schedule/client'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import type { ScheduleId, ScheduleRecord } from '@squidharness/squid-schedule/client'
 import {
   FALLBACK_ZONES, formatScheduleAbsolute, formatScheduleNextRun, formatWeekdays, recordTimeZone,
   zoneChoices, zoneLabel, zoneName,

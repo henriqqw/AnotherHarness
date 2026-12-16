@@ -2,15 +2,15 @@
  * Tests for the spill Service Definition: a minimal concrete subclass registers as
  * `ctx.spillStore`, a second load throws (duplicate service), and disposal
  * releases the service. The storage behavior is the implementation's concern
- * (`@anotherharness/ah-spill-local`); here we only pin the seam contract.
+ * (`@squidharness/squid-spill-local`); here we only pin the seam contract.
  */
 
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
-import { SpillLocator, SpillStore } from '@anotherharness/ah-spill'
-import type { SaveTextSpill, SpillRef } from '@anotherharness/ah-spill'
+import { Context } from '@squidharness/cordis'
+import { ToolCallId } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
+import { SpillLocator, SpillStore } from '@squidharness/squid-spill'
+import type { SaveTextSpill, SpillRef } from '@squidharness/squid-spill'
 
 /** Minimal concrete backend: records the last request, returns a fixed ref. */
 class StubStore extends SpillStore {

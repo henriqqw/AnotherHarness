@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createSystemMessage, createUserMessage } from '@anotherharness/ah-llm'
-import SessionStore, { SessionId, SessionSeq } from '@anotherharness/ah-session'
-import type { Session, SurfaceIntent } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import { createSystemMessage, createUserMessage } from '@squidharness/squid-llm'
+import SessionStore, { SessionId, SessionSeq } from '@squidharness/squid-session'
+import type { Session, SurfaceIntent } from '@squidharness/squid-session'
 import { SystemPromptProjection } from '../src/runtime-context.ts'
 import type { SystemPromptCommit, SystemPromptDecisionInput } from '../src/runtime-context.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
-    'test-compaction': { kind: 'test-compaction' } & import('@anotherharness/ah-llm').ContextFormed
+    'test-compaction': { kind: 'test-compaction' } & import('@squidharness/squid-llm').ContextFormed
   }
 }
 

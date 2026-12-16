@@ -1,7 +1,7 @@
 /** Display labels and toast sentences for global plugin management. */
 
-import type { IncompatiblePlugin, ManagementError, Registry } from '@anotherharness/ah-api-remotes/client'
-import type { PropsLocale } from '@anotherharness/ah-client-ui-slots'
+import type { IncompatiblePlugin, ManagementError, Registry } from '@squidharness/squid-api-remotes/client'
+import type { PropsLocale } from '@squidharness/squid-client-ui-slots'
 import type { PluginManagerLocaleKey } from './locales.ts'
 import type { FailedAction, ManagerNotice, PackageRow, PackageView, PluginManagerFace } from './manager-store.ts'
 
@@ -104,7 +104,7 @@ export function managementText(error: {
  */
 export function shortName(name: string): string {
   const unscoped = name.startsWith('@') ? name.slice(name.indexOf('/') + 1) : name
-  return unscoped.replace(/^ah-(?:host-|client-)?/, '')
+  return unscoped.replace(/^squid-(?:host-|client-)?/, '')
 }
 
 /**
@@ -119,7 +119,7 @@ export function packageText(
   return {
     title: pkg.meta?.title === undefined ? pkg.name : resolveText(pkg.meta.title),
     description: pkg.meta?.description === undefined ? undefined : resolveText(pkg.meta.description) || undefined,
-    beta: pkg.name.startsWith('@anotherharness/ah-experimental-'),
+    beta: pkg.name.startsWith('@squidharness/squid-experimental-'),
   }
 }
 

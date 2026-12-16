@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-acp-app",
-  "description": "The ah ACP profile bundle: automation-only JSON-RPC stdio and process lifecycle over ah-base",
+  "name": "@squidharness/squid-acp-app",
+  "description": "The squid ACP profile bundle: automation-only JSON-RPC stdio and process lifecycle over squid-base",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -28,21 +28,21 @@
     "lib/types/**/*.d.ts"
   ],
   "license": "MIT",
-  "ah": {
+  "squid": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
   },
   "dependencies": {
-    "@anotherharness/ah-acp": "workspace:*",
-    "@anotherharness/ah-cmdline": "workspace:*",
+    "@squidharness/squid-acp": "workspace:*",
+    "@squidharness/squid-cmdline": "workspace:*",
     "commander": "^15.0.0"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/cordis": "workspace:~"
   }
 }

@@ -1,10 +1,10 @@
-import { Context } from '@anotherharness/cordis'
-import { LocalSpillStore } from '@anotherharness/ah-spill-local'
-import { LocalFileSystem } from '@anotherharness/ah-fs-local'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import { LocalBashExecutor } from '@anotherharness/ah-bash-local'
-import { SessionId } from '@anotherharness/ah-session'
-import { ToolCallId } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import { LocalSpillStore } from '@squidharness/squid-spill-local'
+import { LocalFileSystem } from '@squidharness/squid-fs-local'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import { LocalBashExecutor } from '@squidharness/squid-bash-local'
+import { SessionId } from '@squidharness/squid-session'
+import { ToolCallId } from '@squidharness/squid-llm'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -26,7 +26,7 @@ it.skipIf(process.platform === 'win32')('resolves the exact spill verifier, reta
       disposers.push(() => fiber.dispose())
       await fiber
     }
-    const logical = resolve('/tmp/ah-acp-snap-query-verifier')
+    const logical = resolve('/tmp/squid-acp-snap-query-verifier')
     const mapping = ctx.plugin(locators, { root, locatorRoot: logical })
     disposers.push(() => mapping.dispose())
     await mapping

@@ -3,13 +3,13 @@ description: "The Exa-backed search provider for ctx.web: how deployments mount 
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-web-search-exa
+# @squidharness/squid-web-search-exa
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-With `ah-web-search-exa`, the harness searches the web through Exa and gets vendor-native results with portable snippets and publication dates. Choose it when a deployment has an Exa API key and wants Exa's keyword or neural search. Exa returns no generated answer, so results carry no `content` — only citeable sources. A result with no non-blank highlight is dropped, so a call can return fewer sources than requested. The model-facing `web_search` tool lives in `ah-tool-web`.
+With `squid-web-search-exa`, the harness searches the web through Exa and gets vendor-native results with portable snippets and publication dates. Choose it when a deployment has an Exa API key and wants Exa's keyword or neural search. Exa returns no generated answer, so results carry no `content` — only citeable sources. A result with no non-blank highlight is dropped, so a call can return fewer sources than requested. The model-facing `web_search` tool lives in `squid-tool-web`.
 
 ## Table of Contents
 
@@ -36,8 +36,8 @@ Choose this backend when a deployment holds an Exa API key and wants Exa's keywo
 Load the web service and the provider; the API key falls back to `$EXA_API_KEY` from the launch environment, and all other settings have safe defaults.
 
 ```yaml
-- name: '@anotherharness/ah-web'
-- name: '@anotherharness/ah-web-search-exa'
+- name: '@squidharness/squid-web'
+- name: '@squidharness/squid-web-search-exa'
   config:
     apiKey: !!js process.env.EXA_API_KEY
 ```
@@ -50,7 +50,7 @@ Load the web service and the provider; the API key falls back to `$EXA_API_KEY` 
 | `numResults` | (unset) | Default result count when a request carries no `maxResults`; must be a positive integer |
 | `highlightsPerResult` | `1` | Highlight sentences requested per result (Exa's `highlightsPerUrl`); must be a positive integer |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#anotherharnessah-web-search-exa) is the exhaustive source for every accepted field and its JSDoc.
+The generated [configuration catalog](../../../docs/config-catalog.md#squidharnesssquid-web-search-exa) is the exhaustive source for every accepted field and its JSDoc.
 
 ### What a search returns
 
@@ -58,7 +58,7 @@ Each Exa result maps to a `WebSearchSource`: `url`, `title`, the first non-blank
 
 ### Failures and recovery
 
-Provider failures — HTTP errors, network failures, unparseable or wrong-shape bodies — surface as `WebError` `WEB_PROVIDER_ERROR`. A cancellation, meaning the caller's signal aborts while the request or a body read is in progress, surfaces as `WEB_ABORTED` whatever reason the signal carries, and that reason, such as an `ah-timeout` `TimeoutReason`, becomes the error's `cause`. HTTP redirects are rejected before the `Location` target is contacted and surface as `WEB_PROVIDER_ERROR`. Callers route on the code; the model-facing `web_search` tool surfaces failures to the model under its own error wrapper.
+Provider failures — HTTP errors, network failures, unparseable or wrong-shape bodies — surface as `WebError` `WEB_PROVIDER_ERROR`. A cancellation, meaning the caller's signal aborts while the request or a body read is in progress, surfaces as `WEB_ABORTED` whatever reason the signal carries, and that reason, such as an `squid-timeout` `TimeoutReason`, becomes the error's `cause`. HTTP redirects are rejected before the `Location` target is contacted and surface as `WEB_PROVIDER_ERROR`. Callers route on the code; the model-facing `web_search` tool surfaces failures to the model under its own error wrapper.
 
 -----
 
@@ -87,7 +87,7 @@ The provider is a thin adapter over Exa's API with two deliberate rules:
 
 ### Request and mapping flow
 
-`search()` posts the query, retrieval mode, highlight request, and optional result count to `{baseURL}/search` with `redirect: 'error'`, so a redirect fails the request without contacting the target; the request carries the harness attribution `user-agent` from `ah-llm`'s `attributionHeaders()`, the value the LLM adapters send. The parsed `results[]` are mapped one by one, snippet-less entries dropped, and the service applies the final `maxResults` bound on the way back. A rejection of the request or a body read while the caller's signal is aborted becomes `WEB_ABORTED` with the signal's reason as `cause`, because `fetch` rejects with that reason rather than an `AbortError` when the signal carries one; anything else becomes `WEB_PROVIDER_ERROR`.
+`search()` posts the query, retrieval mode, highlight request, and optional result count to `{baseURL}/search` with `redirect: 'error'`, so a redirect fails the request without contacting the target; the request carries the harness attribution `user-agent` from `squid-llm`'s `attributionHeaders()`, the value the LLM adapters send. The parsed `results[]` are mapped one by one, snippet-less entries dropped, and the service applies the final `maxResults` bound on the way back. A rejection of the request or a body read while the caller's signal is aborted becomes `WEB_ABORTED` with the signal's reason as `cause`, because `fetch` rejects with that reason rather than an `AbortError` when the signal carries one; anything else becomes `WEB_PROVIDER_ERROR`.
 
 </details>
 
@@ -100,9 +100,9 @@ Read these pages when the package-level contract is not enough. They move from t
 
 - [Web subsystem](../../../docs/subsystems/web.md) — the exhaustive search request/result vocabulary and error codes.
 - [Web package map](../README.md) — the six-package family and each role.
-- [ah-web](../web/README.md) — the web service this provider registers into.
-- [ah-tool-web](../tool-web/README.md) — the model-facing `web_search` tool that renders this provider's sources.
-- [Generated configuration catalog](../../../docs/config-catalog.md#anotherharnessah-web-search-exa) — every accepted config field and its source declaration.
+- [squid-web](../web/README.md) — the web service this provider registers into.
+- [squid-tool-web](../tool-web/README.md) — the model-facing `web_search` tool that renders this provider's sources.
+- [Generated configuration catalog](../../../docs/config-catalog.md#squidharnesssquid-web-search-exa) — every accepted config field and its source declaration.
 - [Web capability seam decision](../../../.agents/notes/implemented/architecture/2026-06-24-web-capability-seam.md) — why search and fetch share one provider-selection service.
 
 -----
@@ -110,7 +110,7 @@ Read these pages when the package-level contract is not enough. They move from t
 <a id="model-experience"></a>
 ## Model Experience
 
-Indirectly, through `ah-tool-web`, which retains this provider's `maxResults`-bounded URLs, titles, first highlights, and publication dates or its exact `Exa search aborted`, `Exa search request failed: <error>`, and `Exa returned an unprocessable response body: <error>` failures under the consumer's error wrapper.
+Indirectly, through `squid-tool-web`, which retains this provider's `maxResults`-bounded URLs, titles, first highlights, and publication dates or its exact `Exa search aborted`, `Exa search request failed: <error>`, and `Exa returned an unprocessable response body: <error>` failures under the consumer's error wrapper.
 
 #### KV Cache effect
 

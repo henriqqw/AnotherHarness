@@ -5,63 +5,63 @@
 /:
   en: 5609ff124a8402a2
   zh: dbe8216d8a5cad0a
-/anotherharness-ah-session-reference:
-  en: c873aca4abc3b40d
-  zh: 2b43c776c95ea384
-/anotherharness-ah-session-reference/summary:
-  en: 30ffac71382dd907
-  zh: af61ba83d59156b9
-/anotherharness-ah-session-reference/table-of-contents:
+/squidharness-squid-session-reference:
+  en: 83d7ce53279dd18b
+  zh: c860e5bc23e64491
+/squidharness-squid-session-reference/summary:
+  en: 2b194e286e6abc1b
+  zh: 7859c274f756201e
+/squidharness-squid-session-reference/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-session-reference/use-this-package:
+/squidharness-squid-session-reference/use-this-package:
   en: 5204d64418ff8969
   zh: d7cabc99294e480e
-/anotherharness-ah-session-reference/use-this-package/mention-syntax:
-  en: 20c9fb176fc4e6a6
-  zh: 9dcda30adbeb6207
-/anotherharness-ah-session-reference/use-this-package/what-the-agent-gets:
+/squidharness-squid-session-reference/use-this-package/mention-syntax:
+  en: 00920e8c90c6e421
+  zh: 2c8466913d7ff25f
+/squidharness-squid-session-reference/use-this-package/what-the-agent-gets:
   en: 0942e28bfd0d07da
   zh: ca109508b18b4c14
-/anotherharness-ah-session-reference/use-this-package/finding-sessions-to-reference:
+/squidharness-squid-session-reference/use-this-package/finding-sessions-to-reference:
   en: 169f100ba62f2120
   zh: 3fd4fc0bd73b2370
-/anotherharness-ah-session-reference/use-this-package/configuration:
-  en: 15db7027814d75f0
-  zh: e034180242792000
-/anotherharness-ah-session-reference/understand-the-implementation:
+/squidharness-squid-session-reference/use-this-package/configuration:
+  en: 04191fa1463e663b
+  zh: 1473acc4e250b338
+/squidharness-squid-session-reference/understand-the-implementation:
   en: db349483e453caf7
   zh: 70035c291e1efe84
-/anotherharness-ah-session-reference/understand-the-implementation/design-concept:
+/squidharness-squid-session-reference/understand-the-implementation/design-concept:
   en: 5c7712ca91eaae1c
   zh: 2d923b605afa7a88
-/anotherharness-ah-session-reference/understand-the-implementation/source-map:
-  en: a8ebed0b9c974a26
-  zh: 31e30d49a7bcfb2d
-/anotherharness-ah-session-reference/understand-the-implementation/main-flow:
+/squidharness-squid-session-reference/understand-the-implementation/source-map:
+  en: c787f206d66332b8
+  zh: abecdf43f14c6d9f
+/squidharness-squid-session-reference/understand-the-implementation/main-flow:
   en: 019e5e19f9b3d7fd
   zh: 52ccf291f53d41fc
-/anotherharness-ah-session-reference/further-exploration:
-  en: c02c75c164600f96
-  zh: a050c383667aa505
-/anotherharness-ah-session-reference/model-experience:
+/squidharness-squid-session-reference/further-exploration:
+  en: b2e06aa3920d32a0
+  zh: a58d36e87dd8996d
+/squidharness-squid-session-reference/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/anotherharness-ah-session-reference/model-experience/referenced-session-background:
+/squidharness-squid-session-reference/model-experience/referenced-session-background:
   en: 05d3418d162640be
   zh: 3dd8407f2dc61586
-/anotherharness-ah-session-reference/model-experience/referenced-session-background/what-the-model-sees:
+/squidharness-squid-session-reference/model-experience/referenced-session-background/what-the-model-sees:
   en: 375550519407bc3d
   zh: 037324246f4fb515
-/anotherharness-ah-session-reference/model-experience/referenced-session-background/token-effect:
+/squidharness-squid-session-reference/model-experience/referenced-session-background/token-effect:
   en: f3d69ed47a577be0
   zh: 196a872914778634
-/anotherharness-ah-session-reference/model-experience/referenced-session-background/kv-cache-effect:
+/squidharness-squid-session-reference/model-experience/referenced-session-background/kv-cache-effect:
   en: 530d6417585b5c9e
   zh: abf1597589e8de17
-/anotherharness-ah-session-reference/known-limitations-and-deferred-work:
+/squidharness-squid-session-reference/known-limitations-and-deferred-work:
   en: fce2f29b6a71b7f4
   zh: 31440d93a112d5de
-/anotherharness-ah-session-reference/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-session-reference/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

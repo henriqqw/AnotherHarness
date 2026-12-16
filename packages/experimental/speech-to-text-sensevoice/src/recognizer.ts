@@ -1,10 +1,10 @@
 /** One serial SenseVoice worker with request-owned cancellation and idle reclamation. */
 import { randomBytes } from 'node:crypto'
 import { mkdir } from 'node:fs/promises'
-import type { Context } from '@anotherharness/cordis'
-import type { SubprocessHandle } from '@anotherharness/ah-subprocess'
-import type { SpeechPreparationOptions, SpeechInput, SpeechPreparationState, SpeechPreparationStep, SpeechPreparationStepKind, Transcript } from '@anotherharness/ah-experimental-speech-to-text/types'
-import { deadline } from '@anotherharness/ah-timeout'
+import type { Context } from '@squidharness/cordis'
+import type { SubprocessHandle } from '@squidharness/squid-subprocess'
+import type { SpeechPreparationOptions, SpeechInput, SpeechPreparationState, SpeechPreparationStep, SpeechPreparationStepKind, Transcript } from '@squidharness/squid-experimental-speech-to-text/types'
+import { deadline } from '@squidharness/squid-timeout'
 import { z } from 'zod'
 import type { Config } from './config.ts'
 import { SpeechInputError } from './input.ts'
@@ -262,7 +262,7 @@ export class SenseVoiceWorker {
     const handle = this.ctx.subprocess.spawn({
       argv: [process.execPath, ...runtime.worker.endsWith('.ts') ? ['--import', import.meta.resolve('tsx/esm')] : [], runtime.worker, JSON.stringify(Object.assign({}, this.config, runtime))],
       cwd: this.config.dataRoot, graceMs: this.config.graceMs,
-      env: { AH_SPEECH_TOKEN: token, ELECTRON_RUN_AS_NODE: '1' },
+      env: { SQUID_SPEECH_TOKEN: token, ELECTRON_RUN_AS_NODE: '1' },
       stdio: { stdin: 'ignore', stdout: 'pipe', stderr: { maxBytes: this.config.maxLogBytes } },
     })
     try {

@@ -3,13 +3,13 @@ description: "ctx.web 的 SearXNG 搜索提供方：部署方如何通过自行�
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-web-search-searxng
+# @squidharness/squid-web-search-searxng
 
 [English](README.md) | 中文
 
 ## 概述
 
-有了 `ah-web-search-searxng`，harness 可以通过 SearXNG 元搜索实例（通常由你自行托管）搜索 web，无需 API 密钥或厂商账号。当部署能访问一个提供 JSON 输出的实例，并希望由该实例的设置选择上游引擎时，选择它。结果携带实例返回的 snippet、标题与发布日期；没有 URL 或 snippet 的结果会被丢弃。提供方不检查实例是否在运行，因此实例不可达时每次搜索都会失败。面向模型的 `web_search` 工具位于 `ah-tool-web`。
+有了 `squid-web-search-searxng`，harness 可以通过 SearXNG 元搜索实例（通常由你自行托管）搜索 web，无需 API 密钥或厂商账号。当部署能访问一个提供 JSON 输出的实例，并希望由该实例的设置选择上游引擎时，选择它。结果携带实例返回的 snippet、标题与发布日期；没有 URL 或 snippet 的结果会被丢弃。提供方不检查实例是否在运行，因此实例不可达时每次搜索都会失败。面向模型的 `web_search` 工具位于 `squid-tool-web`。
 
 ## 目录
 
@@ -29,15 +29,15 @@ kind: "package-reference"
 
 ### 何时选择
 
-当部署能访问 SearXNG 实例、希望无需 API 密钥即可搜索 web，并由实例的引擎设置决定由哪些上游引擎作答时，选择此后端。提供方请求 `format=json`，因此实例必须在其 `settings.yml` 的 `search.formats` 下列出 `json`。仓库中的 [docker/searxng.yml](../../../docker/searxng.yml) Compose 文件在默认基址 `127.0.0.1:8888` 上发布一个实例，其[设置文件](../../../docker/searxng-config/settings.yml)启用了 `json`。没有可访问的实例时，请选择基于密钥的后端，例如 [`ah-web-search-exa`](../web-search-exa/README.zh.md)。
+当部署能访问 SearXNG 实例、希望无需 API 密钥即可搜索 web，并由实例的引擎设置决定由哪些上游引擎作答时，选择此后端。提供方请求 `format=json`，因此实例必须在其 `settings.yml` 的 `search.formats` 下列出 `json`。仓库中的 [docker/searxng.yml](../../../docker/searxng.yml) Compose 文件在默认基址 `127.0.0.1:8888` 上发布一个实例，其[设置文件](../../../docker/searxng-config/settings.yml)启用了 `json`。没有可访问的实例时，请选择基于密钥的后端，例如 [`squid-web-search-exa`](../web-search-exa/README.zh.md)。
 
 ### 最小配置
 
 加载 web 服务与本提供方；`baseURL`、`categories` 与 `language` 依次回退到启动环境变量和与本地实例匹配的默认值，已配置的值优先于对应变量。
 
 ```yaml
-- name: '@anotherharness/ah-web'
-- name: '@anotherharness/ah-web-search-searxng'
+- name: '@squidharness/squid-web'
+- name: '@squidharness/squid-web-search-searxng'
   config:
     baseURL: http://127.0.0.1:8888
 ```
@@ -58,7 +58,7 @@ kind: "package-reference"
 
 ### 失败与恢复
 
-提供方失败以 `WebError` `WEB_PROVIDER_ERROR` 呈现：实例不可达、非 2xx 响应，以及不符合 SearXNG JSON 格式的响应体。这类响应体无法解析为 JSON、缺少 `results` 数组，或者含有不是对象的 `results[]` 条目，或其 `url`、`title`、`content` 或 `publishedDate` 既不是字符串也不是 `null` 的条目；对于能够解析的响应体，消息会指明第一个无效的 JSON 路径，例如 `results.1.content`。取消（即调用方的信号在请求或响应体读取进行期间中止）以 `WEB_ABORTED` 呈现，无论信号携带什么原因，该原因（例如 `ah-timeout` 的 `TimeoutReason`）都会成为错误的 `cause`。网络失败与 HTTP 失败的消息会指明需要检查的基址。请求不携带凭据，并会跟随 HTTP 重定向。调用方根据错误码进行分流；面向模型的 `web_search` 工具会在自己的错误包装层内把失败呈现给模型。
+提供方失败以 `WebError` `WEB_PROVIDER_ERROR` 呈现：实例不可达、非 2xx 响应，以及不符合 SearXNG JSON 格式的响应体。这类响应体无法解析为 JSON、缺少 `results` 数组，或者含有不是对象的 `results[]` 条目，或其 `url`、`title`、`content` 或 `publishedDate` 既不是字符串也不是 `null` 的条目；对于能够解析的响应体，消息会指明第一个无效的 JSON 路径，例如 `results.1.content`。取消（即调用方的信号在请求或响应体读取进行期间中止）以 `WEB_ABORTED` 呈现，无论信号携带什么原因，该原因（例如 `squid-timeout` 的 `TimeoutReason`）都会成为错误的 `cause`。网络失败与 HTTP 失败的消息会指明需要检查的基址。请求不携带凭据，并会跟随 HTTP 重定向。调用方根据错误码进行分流；面向模型的 `web_search` 工具会在自己的错误包装层内把失败呈现给模型。
 
 -----
 
@@ -102,8 +102,8 @@ kind: "package-reference"
 
 - [web 子系统](../../../docs/subsystems/web.zh.md)——搜索请求与结果类型、提供方可用性与错误码。
 - [web 包映射](../README.zh.md)——web 包家族与各角色。
-- [ah-web](../web/README.zh.md)——本提供方注册进入的 web 服务。
-- [ah-tool-web](../tool-web/README.zh.md)——渲染本提供方来源的面向模型 `web_search` 工具。
+- [squid-web](../web/README.zh.md)——本提供方注册进入的 web 服务。
+- [squid-tool-web](../tool-web/README.zh.md)——渲染本提供方来源的面向模型 `web_search` 工具。
 - [web 能力 seam 决策](../../../.agents/notes/implemented/architecture/2026-06-24-web-capability-seam.zh.md)——搜索与抓取为何共用一项提供方选择服务。
 - [SearXNG 文档](https://searxng.github.io/searxng/)——实例设置、引擎、分类，以及本提供方调用的搜索 API。
 
@@ -112,7 +112,7 @@ kind: "package-reference"
 <a id="model-experience"></a>
 ## 模型体验
 
-通过 `ah-tool-web` 间接影响模型体验。该工具保留本提供方经 `maxResults` 限制的 URL、标题、snippet、发布日期与第一个字符串答案；如果发生失败，则会在消费方的错误包装层内保留原样错误消息 `SearXNG search aborted`、`SearXNG request failed — is SearXNG running at <base>? Error: <error>`、`SearXNG returned HTTP <status> — check the instance at <base>` 和 `SearXNG returned an unprocessable response: <error>`。
+通过 `squid-tool-web` 间接影响模型体验。该工具保留本提供方经 `maxResults` 限制的 URL、标题、snippet、发布日期与第一个字符串答案；如果发生失败，则会在消费方的错误包装层内保留原样错误消息 `SearXNG search aborted`、`SearXNG request failed — is SearXNG running at <base>? Error: <error>`、`SearXNG returned HTTP <status> — check the instance at <base>` 和 `SearXNG returned an unprocessable response: <error>`。
 
 #### KV Cache 影响
 

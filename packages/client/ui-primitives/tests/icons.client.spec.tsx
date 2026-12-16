@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import * as primitives from '@anotherharness/ah-client-ui-primitives'
+import * as primitives from '@squidharness/squid-client-ui-primitives'
 import {
   IconAlarmClockOutlineRegular, IconApiOutlineRegular, IconArchiveOutlineRegular, IconFolderCloseRegular,
   IconGoalOutlineRegular, IconSendOutlineRegular,
-} from '@anotherharness/ah-client-ui-primitives'
+} from '@squidharness/squid-client-ui-primitives'
 
 afterEach(cleanup)
 
@@ -136,7 +136,7 @@ describe('BrandMark', () => {
 })
 
 describe('BrandWordmark', () => {
-  it('AC-9 renders the two-tone AnotherHarness name with or without its leading mark', () => {
+  it('AC-9 renders the two-tone SQUID name with or without its leading mark', () => {
     const view = render(<primitives.BrandWordmark />)
     const svg = view.container.querySelector('svg')!
     expect(svg.getAttribute('height')).toBe('24')

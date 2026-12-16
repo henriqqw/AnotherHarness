@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /** Inspect the public Claude Code provider composition without invoking the product. */
 
-import { resolveConfigPath } from '@anotherharness/ah-app-boot'
-import type {} from '@anotherharness/ah-subagent'
-import type {} from '@anotherharness/ah-tools'
+import { resolveConfigPath } from '@squidharness/squid-app-boot'
+import type {} from '@squidharness/squid-subagent'
+import type {} from '@squidharness/squid-tools'
 import { bootProductionProfile } from '../../../../../test-support/loader-smoke/tests/fixtures/production-profile.ts'
 
 const configPath = process.argv[2]

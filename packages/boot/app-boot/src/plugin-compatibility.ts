@@ -1,15 +1,15 @@
-/** Evaluate plugin ah peer requirements without importing plugin code. */
+/** Evaluate plugin squid peer requirements without importing plugin code. */
 
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import semver from 'semver'
 
-/** Incompatible ah peers and the exact plugin/runtime exemption decision. */
+/** Incompatible squid peers and the exact plugin/runtime exemption decision. */
 export interface PluginCompatibility {
   name: string
   version: string
   runtimeVersion: string
-  /** Only peer requirements not satisfied by the running ah version. */
+  /** Only peer requirements not satisfied by the running squid version. */
   peers: Record<string, string>
   exempted: boolean
 }
@@ -23,7 +23,7 @@ function objectOf(value: unknown, field: string): Record<string, unknown> {
 
 function runtimeVersionOf(value: unknown): string {
   if (typeof value !== 'string' || semver.valid(value) === null) {
-    throw new Error(`Invalid ah runtime version: ${JSON.stringify(value)}; expected a semantic version`)
+    throw new Error(`Invalid squid runtime version: ${JSON.stringify(value)}; expected a semantic version`)
   }
   return value
 }
@@ -31,7 +31,7 @@ function runtimeVersionOf(value: unknown): string {
 function identityField(manifest: Record<string, unknown>, field: 'name' | 'version'): string {
   const value = Object.hasOwn(manifest, field) ? manifest[field] : undefined
   if (typeof value !== 'string' || value.trim() === '') {
-    throw new Error(`Plugin manifest ${field} must be a non-empty string when ah peers are incompatible`)
+    throw new Error(`Plugin manifest ${field} must be a non-empty string when squid peers are incompatible`)
   }
   return value
 }
@@ -41,7 +41,7 @@ function identityField(manifest: Record<string, unknown>, field: 'name' | 'versi
  * @returns the validated runtime semantic version, preserving its exact spelling.
  * @throws if package.json cannot be read or its version is missing or invalid.
  */
-export function getAhRuntimeVersion(): string {
+export function getSquidRuntimeVersion(): string {
   // The executable's virtual filesystem intercepts string paths, not URL arguments.
   const filename = fileURLToPath(new URL('../package.json', import.meta.url))
   const manifest = objectOf(JSON.parse(fs.readFileSync(filename, 'utf8')), 'app-boot package.json')
@@ -49,19 +49,19 @@ export function getAhRuntimeVersion(): string {
 }
 
 /**
- * Check every @anotherharness/ah or @anotherharness/ah-* peer against the runtime.
+ * Check every @squidharness/squid or @squidharness/squid-* peer against the runtime.
  * Prereleases participate in ranges. workspace:^, workspace:~, and workspace:*
  * refer to the current runtime; other invalid ranges are incompatible.
  * @param manifest - parsed plugin package.json; inherited fields are ignored.
  * @param exemptions - exact plugin name@version keys mapped to exact runtime versions.
- * @param runtimeVersion - running ah version, defaulting to this app-boot package.
+ * @param runtimeVersion - running squid version, defaulting to this app-boot package.
  * @returns incompatible peers and exemption status, or undefined when none are incompatible.
  * @throws for malformed manifest peer fields, invalid runtime versions, or missing identity on a mismatch.
  */
 export function evaluatePluginCompatibility(
   manifest: object,
   exemptions: Readonly<Record<string, readonly string[]>> = {},
-  runtimeVersion = getAhRuntimeVersion(),
+  runtimeVersion = getSquidRuntimeVersion(),
 ): PluginCompatibility | undefined {
   runtimeVersionOf(runtimeVersion)
   const fields = objectOf(manifest, 'Plugin manifest')
@@ -72,7 +72,7 @@ export function evaluatePluginCompatibility(
     if (typeof range !== 'string') {
       throw new Error(`Plugin manifest peerDependencies[${JSON.stringify(name)}] must be a string`)
     }
-    if (name !== '@anotherharness/ah' && !name.startsWith('@anotherharness/ah-')) continue
+    if (name !== '@squidharness/squid' && !name.startsWith('@squidharness/squid-')) continue
     const requirement = ['workspace:^', 'workspace:~', 'workspace:*'].includes(range) ? runtimeVersion : range
     if (requirement.trim() === '' || !semver.satisfies(runtimeVersion, requirement, { includePrerelease: true })) {
       peers[name] = range
@@ -95,9 +95,9 @@ export function evaluatePluginCompatibility(
  */
 export function pluginCompatibilityWarning(issue: PluginCompatibility): string {
   const key = `${issue.name}@${issue.version}`
-  return `Plugin ${key} is incompatible with ah ${issue.runtimeVersion}: peerDependencies ${JSON.stringify(issue.peers)}. `
+  return `Plugin ${key} is incompatible with squid ${issue.runtimeVersion}: peerDependencies ${JSON.stringify(issue.peers)}. `
     + 'Running it may cause crashes or data loss. '
-    + 'Update the plugin or install a plugin version compatible with this ah runtime. '
-    + `To accept this risk explicitly, grant the exact-version exemption for ${key} on ah ${issue.runtimeVersion} with \`ah plugin allow-version\` or the plugin manager, then retry the installation or restart ah. `
+    + 'Update the plugin or install a plugin version compatible with this squid runtime. '
+    + `To accept this risk explicitly, grant the exact-version exemption for ${key} on squid ${issue.runtimeVersion} with \`squid plugin allow-version\` or the plugin manager, then retry the installation or restart squid. `
     + `Exact-version exemption: ${issue.exempted ? 'active' : 'not active'}.`
 }

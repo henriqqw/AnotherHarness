@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execa } from 'execa'
-import { SESSION_FORMAT_VERSION } from '@anotherharness/ah-session'
+import { SESSION_FORMAT_VERSION } from '@squidharness/squid-session'
 import { describe, expect, it } from 'vitest'
 
 const packageRoot = fileURLToPath(new URL('..', import.meta.url))
@@ -16,9 +16,9 @@ describe.skipIf(!built)('built migration verifier (plain node)', () => {
       import { tmpdir } from 'node:os'
       import { join } from 'node:path'
       import { Worker } from 'node:worker_threads'
-      import { Context } from '@anotherharness/cordis'
-      import { SESSION_FORMAT_VERSION } from '@anotherharness/ah-session'
-      import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
+      import { Context } from '@squidharness/cordis'
+      import { SESSION_FORMAT_VERSION } from '@squidharness/squid-session'
+      import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
 
       const terminate = Worker.prototype.terminate
       let terminations = 0
@@ -26,7 +26,7 @@ describe.skipIf(!built)('built migration verifier (plain node)', () => {
         terminations += 1
         return terminate.call(this)
       }
-      const root = await mkdtemp(join(tmpdir(), 'ah-built-migration-'))
+      const root = await mkdtemp(join(tmpdir(), 'squid-built-migration-'))
       const id = 'built-migration-worker'
       const directory = join(root, '_no-cwd', id)
       const ctx = new Context()

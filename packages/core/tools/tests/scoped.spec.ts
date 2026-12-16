@@ -1,15 +1,15 @@
 import { describe, expect, expectTypeOf, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import type { Events } from '@anotherharness/cordis'
-import { bindScopeParent, createScope } from '@anotherharness/ah-scope'
-import type { Scope } from '@anotherharness/ah-scope'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import type { PreToolDecision, ToolDefinition, ToolExecution, ToolExecutionInput, ToolExecutionToken } from '@anotherharness/ah-tools'
-import type { Agent } from '@anotherharness/ah-agent'
+import { Context } from '@squidharness/cordis'
+import type { Events } from '@squidharness/cordis'
+import { bindScopeParent, createScope } from '@squidharness/squid-scope'
+import type { Scope } from '@squidharness/squid-scope'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import type { PreToolDecision, ToolDefinition, ToolExecution, ToolExecutionInput, ToolExecutionToken } from '@squidharness/squid-tools'
+import type { Agent } from '@squidharness/squid-agent'
 
-import { ToolCallId } from '@anotherharness/ah-llm'
-import type { SessionId } from '@anotherharness/ah-session'
+import { ToolCallId } from '@squidharness/squid-llm'
+import type { SessionId } from '@squidharness/squid-session'
 
 const testToolSignal = new AbortController().signal
 

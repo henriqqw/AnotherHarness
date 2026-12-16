@@ -18,8 +18,8 @@
  * succeeded after the tab appeared cannot resolve. Only the task's Session and id are stored; its name, instruction, and
  * deliveries are not.
  */
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { ScheduleId } from '@anotherharness/ah-schedule/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { ScheduleId } from '@squidharness/squid-schedule/client'
 
 /** The Sidebar fields that identify one task tab page across a reload. */
 export interface TaskTabPage {
@@ -46,7 +46,7 @@ interface StoredEntry extends TaskTabTarget {
 }
 
 /** Storage prefix; one key per Session holds that Session's entries. */
-const PREFIX = 'ah.schedule.task-tab.v1.'
+const PREFIX = 'squid.schedule.task-tab.v1.'
 
 /**
  * The committed tab ids of one Session, read when an entry is stored so a closed

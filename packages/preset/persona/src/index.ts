@@ -1,22 +1,22 @@
 /**
  * A per-agent persona as a composable row.
  *
- * `ah-system-prompt` owns the global persona as its own config, and registers
+ * `squid-system-prompt` owns the global persona as its own config, and registers
  * that section unconditionally — so this row is **scope-only**. Mounted inside
  * an agent preset it shadows the deployment persona for that one session,
- * exactly like the per-child persona `ah-subagent` installs; mounted globally
+ * exactly like the per-child persona `squid-subagent` installs; mounted globally
  * it collides with the registry's own registration and fails loud.
  *
  * That constraint is the reason the row exists. An agent preset cannot mount
  * the prompt registry itself, so without a row of its own a preset could
  * change an agent's tools but never its identity.
- * @module @anotherharness/ah-persona
+ * @module @squidharness/squid-persona
  */
 
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type {} from '@anotherharness/ah-system-prompt'
-import { PERSONA_PREFIX_SECTION, PERSONA_SUFFIX_SECTION } from '@anotherharness/ah-system-prompt'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type {} from '@squidharness/squid-system-prompt'
+import { PERSONA_PREFIX_SECTION, PERSONA_SUFFIX_SECTION } from '@squidharness/squid-system-prompt'
 
 export { PERSONA_PREFIX_SECTION, PERSONA_SUFFIX_SECTION }
 

@@ -1,9 +1,9 @@
-import type { Context } from '@anotherharness/cordis'
-import { notifySubscribers, type ObservableSnapshot } from '@anotherharness/ah-client-store'
+import type { Context } from '@squidharness/cordis'
+import { notifySubscribers, type ObservableSnapshot } from '@squidharness/squid-client-store'
 import type {
   ConversationLocation, ConversationNode, ConversationTimelineSnapshot, ConversationViewBuilder,
   ConversationViewDefinition, ConversationGroupInput, GroupNodePosition, NodeChange, NodeKey, PartialAssistant, RunningToolCall,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 import type { ChatConversationViewNode, ChatNode, ChatNodeDataMap, ChatNodeKind } from '../contract/chat-nodes.ts'
 import { isRunningTool } from '../contract/chat-nodes.ts'
 import { isVisibleChatNode } from '../contract/chat-visibility.ts'

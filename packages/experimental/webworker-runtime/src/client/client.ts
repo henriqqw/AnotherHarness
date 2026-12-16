@@ -6,7 +6,7 @@
  * The worker's unsolicited `view-text` frame opens the page's text viewer.
  */
 
-import type { IndexInjection } from '@anotherharness/ah-host-webserver'
+import type { IndexInjection } from '@squidharness/squid-host-webserver'
 import type {
   TunnelAbortFrame as AbortFrame,
   TunnelOutboundFrame as ResponseFrame,
@@ -58,12 +58,12 @@ interface TunnelStreamFailureMarker {
 
 /** Error carrying stream semantics across independently bundled Client code. */
 class TunnelLogicalStreamError extends Error {
-  readonly ahRemoteStreamFailure: TunnelStreamFailureMarker
+  readonly squidRemoteStreamFailure: TunnelStreamFailureMarker
 
   constructor(failure: TunnelStreamErrorFrame['failure'], options?: ErrorOptions) {
     super(failure.message, options)
     this.name = 'TunnelLogicalStreamError'
-    this.ahRemoteStreamFailure = failure.kind === 'remote'
+    this.squidRemoteStreamFailure = failure.kind === 'remote'
       ? { kind: 'remote', code: failure.code, details: failure.details }
       : { kind: 'carrier' }
   }

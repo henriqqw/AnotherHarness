@@ -8,13 +8,13 @@ import {
   decodeSeqRanges,
   SessionLogOffset,
   type SessionEvent,
-} from '@anotherharness/ah-session'
-import type { SessionLogOffset as SessionLogOffsetType } from '@anotherharness/ah-session'
-import { sessionFormatCatalog } from '@anotherharness/ah-session-format-catalog'
-import { SessionFormatEventCollector, type SessionFormatArtifactDecoder, type SessionFormatCodec } from '@anotherharness/ah-session-format'
-import { releasedV0SessionFormatCodec, releasedV1SessionFormatCodec } from '@anotherharness/ah-session-format-v0-to-v1'
-import { releasedV2SessionFormatCodec } from '@anotherharness/ah-session-format-v1-to-v2'
-import { releasedV3SessionFormatCodec } from '@anotherharness/ah-session-format-v2-to-v3'
+} from '@squidharness/squid-session'
+import type { SessionLogOffset as SessionLogOffsetType } from '@squidharness/squid-session'
+import { sessionFormatCatalog } from '@squidharness/squid-session-format-catalog'
+import { SessionFormatEventCollector, type SessionFormatArtifactDecoder, type SessionFormatCodec } from '@squidharness/squid-session-format'
+import { releasedV0SessionFormatCodec, releasedV1SessionFormatCodec } from '@squidharness/squid-session-format-v0-to-v1'
+import { releasedV2SessionFormatCodec } from '@squidharness/squid-session-format-v1-to-v2'
+import { releasedV3SessionFormatCodec } from '@squidharness/squid-session-format-v2-to-v3'
 
 const historicalCodecs: readonly SessionFormatCodec[] = [
   releasedV0SessionFormatCodec, releasedV1SessionFormatCodec, releasedV2SessionFormatCodec,
@@ -62,7 +62,7 @@ function validationHeader(value: unknown): unknown {
   const header = { ...value as Record<string, unknown> }
   if (header.version === 0 && !Object.hasOwn(header, 'delegationDepth')) header.delegationDepth = 0
   if (typeof header.cwd === 'string' && /^\{\{cwd\}\}(?:\/|$)/.test(header.cwd)) {
-    header.cwd = header.cwd.replace('{{cwd}}', '/ah-snapshot-cwd')
+    header.cwd = header.cwd.replace('{{cwd}}', '/squid-snapshot-cwd')
   }
   return header
 }

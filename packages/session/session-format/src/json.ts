@@ -1,4 +1,4 @@
-import { deepFreeze, snapshotJsonValue } from '@anotherharness/ah-util-values'
+import { deepFreeze, snapshotJsonValue } from '@squidharness/squid-util-values'
 import { SessionFormatError } from './error.ts'
 import type {
   SessionFormatHeader,

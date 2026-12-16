@@ -2,9 +2,9 @@
 /** Virtual Inspector rows expose raw data and flash on updates. */
 
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { bindSnapshotSelector, makeTranslate, RemoteError, sessionSnapshot } from '@anotherharness/ah-client-test-runtime'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { bindSnapshotSelector, makeTranslate, RemoteError, sessionSnapshot } from '@squidharness/squid-client-test-runtime'
 import { afterEach, beforeEach, expect, it, onTestFinished, vi } from 'vitest'
 import { InspectorTable, type InspectorTableProps } from '../src/client/views/InspectorTable.tsx'
 import type { InspectorRecord, InspectorRow } from '../src/client/views/table-model.ts'

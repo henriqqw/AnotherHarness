@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import {
   initProfile,
   createRuntimeResolution,
@@ -13,32 +13,32 @@ import {
   loadProfile,
   PluginPackages,
   type Profile,
-} from '@anotherharness/ah-app-boot'
-import { provideCmdline } from '@anotherharness/ah-cmdline'
-import { SessionId, SessionLogOffset } from '@anotherharness/ah-session'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { PatchOptions } from '@anotherharness/cordis-plugin-include'
+} from '@squidharness/squid-app-boot'
+import { provideCmdline } from '@squidharness/squid-cmdline'
+import { SessionId, SessionLogOffset } from '@squidharness/squid-session'
+import type { Agent } from '@squidharness/squid-agent'
+import type { PatchOptions } from '@squidharness/cordis-plugin-include'
 import { afterAll, beforeAll, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { bundlePatchPaths, composeEntries } from '@anotherharness/ah-app-boot'
+import { bundlePatchPaths, composeEntries } from '@squidharness/squid-app-boot'
 import { createPluginProfile } from '../../desktop/src/project-manager.ts'
 /** Profile entry ids whose volatile fields these scenarios edit through Settings. */
 const SETTINGS_NAMESPACE = 'agent-preset-registry'
 const SUBAGENT_MODEL_SELECTION_SETTINGS_NAMESPACE = 'subagent-model-selection-settings'
-import { applyChildComposition, childSessionMeta } from '@anotherharness/ah-subagent'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import type {} from '@anotherharness/ah-compaction-basic'
-import type {} from '@anotherharness/ah-skill'
-import type {} from '@anotherharness/ah-tools'
+import { applyChildComposition, childSessionMeta } from '@squidharness/squid-subagent'
+import { ToolCallId } from '@squidharness/squid-llm'
+import type {} from '@squidharness/squid-compaction-basic'
+import type {} from '@squidharness/squid-skill'
+import type {} from '@squidharness/squid-tools'
 // Type-only: resolves `ctx.get('sessionProjections')` and `ctx.get('tokenMeter')`.
-import type {} from '@anotherharness/ah-session-projection'
-import type {} from '@anotherharness/ah-token-meter'
+import type {} from '@squidharness/squid-session-projection'
+import type {} from '@squidharness/squid-token-meter'
 
 const REPO_ROOT = fileURLToPath(new URL('../../..', import.meta.url))
-const { boot } = createRequire(import.meta.url)(join(REPO_ROOT, 'packages/boot/app-boot/lib/index.js')) as typeof import('@anotherharness/ah-app-boot')
-/** The shipped Web surface: the ah-base and ah-web-app bundle patches over an empty profile. */
+const { boot } = createRequire(import.meta.url)(join(REPO_ROOT, 'packages/boot/app-boot/lib/index.js')) as typeof import('@squidharness/squid-app-boot')
+/** The shipped Web surface: the squid-base and squid-web-app bundle patches over an empty profile. */
 const BASE_PATCH = join(REPO_ROOT, 'packages/bundle/base/cordis.patch.yml')
 const WEB_BUNDLE = join(REPO_ROOT, 'packages/bundle/web-app')
-const WEB_PATCHES = bundlePatchPaths(WEB_BUNDLE, (JSON.parse(readFileSync(join(WEB_BUNDLE, 'package.json'), 'utf8')) as { ah: { bundle: { patch: string[] } } }).ah.bundle)
+const WEB_PATCHES = bundlePatchPaths(WEB_BUNDLE, (JSON.parse(readFileSync(join(WEB_BUNDLE, 'package.json'), 'utf8')) as { squid: { bundle: { patch: string[] } } }).squid.bundle)
 const webPatches = (label: string): PatchOptions[] => WEB_PATCHES.flatMap(file => loadOverlayPatches(label, file))
 const CODEX_PACKAGE_DIR = join(REPO_ROOT, 'packages/subagent/subagent-codex')
 const CLAUDE_CODE_PACKAGE_DIR = join(REPO_ROOT, 'packages/subagent/subagent-claude-code')
@@ -67,8 +67,8 @@ async function bootWeb(
 ): Promise<Context> {
   const storageRoot = join(profileHome, 'storages')
   const overrides: PatchOptions[] = [
-    // storage-json's root is anchored to the real $AH_HOME. Unpinned, this
-    // file writes the developer's own `~/.ah/storages/` — and then reads it
+    // storage-json's root is anchored to the real $SQUID_HOME. Unpinned, this
+    // file writes the developer's own `~/.squid/storages/` — and then reads it
     // back on the next run, so a stored document from any other build decides
     // this test's boot.
     { id: 'storage-json', config: { root: storageRoot } },
@@ -92,7 +92,7 @@ async function bootWeb(
     // A deployment-level skill on the host registry's GLOBAL layer — the same
     // registration shape a repository plugin's skill root uses. The layered
     // skills test below proves it reaches preset-composed agents.
-    { insert: [{ id: 'skill-badge', name: import.meta.resolve('@anotherharness/ah-skill-badge') }] },
+    { insert: [{ id: 'skill-badge', name: import.meta.resolve('@squidharness/squid-skill-badge') }] },
     { id: 'modules', disabled: true },
     // The physical Connection row owns the disabled HTTP server. bootWeb
     // supplies only its in-process registries so Host services still prove
@@ -112,8 +112,8 @@ async function bootWeb(
     // supplies `directoryPicker` without one.
     { id: 'directory-picker', disabled: true },
     { insert: [
-      { id: 'directory-picker-browse', name: '@anotherharness/ah-host-directory-picker-browse' },
-      { id: 'ui-directory-picker-browse', name: '@anotherharness/ah-client-ui-directory-picker-browse' },
+      { id: 'directory-picker-browse', name: '@squidharness/squid-host-directory-picker-browse' },
+      { id: 'ui-directory-picker-browse', name: '@squidharness/squid-client-ui-directory-picker-browse' },
     ] },
     { id: 'agent-preset-registry', config: { default: 'standard' } },
     ...extra,
@@ -122,8 +122,8 @@ async function bootWeb(
   const profileDir = join(home, 'profiles', surface)
   await mkdir(profileDir, { recursive: true })
   if (surface === 'desktop') createPluginProfile(profileDir)
-  else if (profileBundles === undefined) initProfile(profileDir, ['@anotherharness/ah-base', '@anotherharness/ah-web-app'])
-  // Product Bundles are installed into the Profile, not the ah app. Model
+  else if (profileBundles === undefined) initProfile(profileDir, ['@squidharness/squid-base', '@squidharness/squid-web-app'])
+  // Product Bundles are installed into the Profile, not the squid app. Model
   // pnpm's package link for only the selected products; their own production
   // dependencies resolve from the linked workspace packages, while shared
   // peers still resolve through the installation fallback above.
@@ -141,34 +141,34 @@ async function bootWeb(
     patches: [],
   }
   let bundlePatches: PatchOptions[] = [
-    ...loadOverlayPatches('ah-test', BASE_PATCH),
-    ...webPatches('ah-test'),
+    ...loadOverlayPatches('squid-test', BASE_PATCH),
+    ...webPatches('squid-test'),
   ]
   if (profileBundles !== undefined) {
     await writeFile(join(profileDir, 'package.json'), JSON.stringify({
       private: true,
       dependencies: Object.fromEntries(profileBundles.map(name => [name, 'workspace:*'])),
-      ah: { profile: { bundles: profileBundles } },
+      squid: { profile: { bundles: profileBundles } },
     }, null, 2) + '\n')
-    profile = loadProfile('ah-test', surface, INSTALL_ANCHOR, home, { userLayer: false })
+    profile = loadProfile('squid-test', surface, INSTALL_ANCHOR, home, { userLayer: false })
     bundlePatches = profile.layers.flatMap(layer => layer.patches)
   }
   // Deployment defaults live in a bundle beneath the profile patch, so Settings writes are not shadowed by overlays.
-  const fixtureName = 'ah-web-presets-defaults'
+  const fixtureName = 'squid-web-presets-defaults'
   const fixtureDir = join(profileDir, 'node_modules', fixtureName)
   await mkdir(fixtureDir, { recursive: true })
-  await writeFile(join(fixtureDir, 'package.json'), JSON.stringify({ name: fixtureName, version: '1.0.0', ah: { bundle: { patch: 'cordis.patch.yml' } } }))
+  await writeFile(join(fixtureDir, 'package.json'), JSON.stringify({ name: fixtureName, version: '1.0.0', squid: { bundle: { patch: 'cordis.patch.yml' } } }))
   await writeFile(join(fixtureDir, 'cordis.patch.yml'), JSON.stringify(overrides))
-  const manifest = JSON.parse(await readFile(join(profileDir, 'package.json'), 'utf8')) as { ah: { profile: { bundles: string[] } } }
-  manifest.ah.profile.bundles.push(fixtureName)
+  const manifest = JSON.parse(await readFile(join(profileDir, 'package.json'), 'utf8')) as { squid: { profile: { bundles: string[] } } }
+  manifest.squid.profile.bundles.push(fixtureName)
   await writeFile(join(profileDir, 'package.json'), JSON.stringify(manifest))
   const resolution = await createRuntimeResolution({ installAnchor: INSTALL_ANCHOR, home, profile })
   const rootConfig = join(profileDir, 'cordis.yml')
   await writeFile(rootConfig, '[]\n')
-  return await boot('ah-test', rootConfig, [...bundlePatches, ...overrides], async (bootCtx) => {
+  return await boot('squid-test', rootConfig, [...bundlePatches, ...overrides], async (bootCtx) => {
     bootCtx.provide('profileContext', { name: surface, dir: profileDir, patchPath: profile.patchPath,
       installAnchor: INSTALL_ANCHOR, home, cwd: home,
-      startedBundles: profileBundles ?? ['@anotherharness/ah-base', '@anotherharness/ah-web-app'],
+      startedBundles: profileBundles ?? ['@squidharness/squid-base', '@squidharness/squid-web-app'],
       overlays: [], telemetryDisabledEnv: '1' })
     await bootCtx.plugin(PluginPackages, { resolution })
     bootCtx.provide('connection', {
@@ -194,7 +194,7 @@ function toolParameterNames(ctx: Context, agent: Agent, toolName: string): strin
 
 let ctx: Context
 beforeAll(async () => {
-  ctx = await bootWeb(await mkdtemp(join(tmpdir(), 'ah-web-presets-')))
+  ctx = await bootWeb(await mkdtemp(join(tmpdir(), 'squid-web-presets-')))
 }, 120_000)
 
 describe('the shipped Web composition', () => {
@@ -443,9 +443,9 @@ describe('the shipped Web composition', () => {
   })
 
   it('merges the global skill layer into a preset agent\'s catalog, keeping local discovery preset-side', async () => {
-    const proj = await mkdtemp(join(tmpdir(), 'ah-preset-skill-proj-'))
-    await mkdir(join(proj, '.ah', 'skills', 'project-proof'), { recursive: true })
-    await writeFile(join(proj, '.ah', 'skills', 'project-proof', 'SKILL.md'), [
+    const proj = await mkdtemp(join(tmpdir(), 'squid-preset-skill-proj-'))
+    await mkdir(join(proj, '.squid', 'skills', 'project-proof'), { recursive: true })
+    await writeFile(join(proj, '.squid', 'skills', 'project-proof', 'SKILL.md'), [
       '---',
       'name: project-proof',
       'description: Proves the preset layer discovers project skills beside global ones.',
@@ -456,7 +456,7 @@ describe('the shipped Web composition', () => {
     ].join('\n'))
 
     const handle = await ctx.agents.create({
-      // Unique per run: the composition persists into the ambient AH home,
+      // Unique per run: the composition persists into the ambient SQUID home,
       // and a fixed id would collide with a log an earlier run left there.
       sessionId: SessionId(`preset-skills-standard-${randomUUID()}`),
       setup: agentCtx => ctx.agentPresets.mount(agentCtx, 'standard').then(() => undefined),
@@ -464,24 +464,24 @@ describe('the shipped Web composition', () => {
     try {
       // The host (global) view carries the deployment-level provider alone:
       // local discovery moved behind the presets with `skill-filesystem`.
-      expect((await ctx.skills.list({ cwd: proj })).map(skill => skill.name)).toEqual(['ah-badge'])
+      expect((await ctx.skills.list({ cwd: proj })).map(skill => skill.name)).toEqual(['squid-badge'])
 
       // The standard agent's view merges the global layer with its preset's
       // own local discovery over the session cwd.
       const scoped = (await ctx.skills.list({ cwd: proj, scope: handle.agent })).map(skill => skill.name)
-      expect(scoped).toContain('ah-badge')
+      expect(scoped).toContain('squid-badge')
       expect(scoped).toContain('project-proof')
 
       // The preset's own loader tool resolves the global-layer skill.
       const loaded = await ctx.tools.execute({
         callId: ToolCallId('preset-skills-load'),
         name: 'skill',
-        arguments: { name: 'ah-badge' },
+        arguments: { name: 'squid-badge' },
         signal: new AbortController().signal,
         agent: handle.agent,
       })
       expect(loaded.isError).toBe(false)
-      expect(JSON.stringify(loaded.content)).toContain('powered by ah')
+      expect(JSON.stringify(loaded.content)).toContain('powered by squid')
     } finally {
       await handle.dispose()
     }
@@ -496,7 +496,7 @@ describe('the shipped Web composition', () => {
       // Layer visibility is the registry's; whether an agent can USE skills
       // stays the preset's choice — minimal mounts no `tool-skill`, so its
       // tool table has no loader even though the global layer is readable.
-      expect((await ctx.skills.list({ scope: handle.agent })).map(skill => skill.name)).toContain('ah-badge')
+      expect((await ctx.skills.list({ scope: handle.agent })).map(skill => skill.name)).toContain('squid-badge')
       expect(toolNames(ctx, handle.agent)).toEqual(['bash', 'working_directory'])
     } finally {
       await handle.dispose()
@@ -533,10 +533,10 @@ describe.each(['web', 'desktop'] as const)('%s native subagent bundles', (surfac
   const toolName = (product: Product): string => `subagent_${product.replaceAll('-', '_')}`
 
   async function bootSelected(installed: readonly Product[], extra: PatchOptions[] = []): Promise<Context> {
-    const root = await mkdtemp(join(tmpdir(), `ah-${surface}-native-bundles-`))
+    const root = await mkdtemp(join(tmpdir(), `squid-${surface}-native-bundles-`))
     onTestFinished(async () => { await rm(root, { recursive: true, force: true }) })
     return await bootWeb(root, extra, installed.map(packageDir), [
-      '@anotherharness/ah-base', '@anotherharness/ah-web-app', ...installed.map(product => `@anotherharness/ah-subagent-${product}`),
+      '@squidharness/squid-base', '@squidharness/squid-web-app', ...installed.map(product => `@squidharness/squid-subagent-${product}`),
     ], surface)
   }
 
@@ -578,7 +578,7 @@ describe.each(['web', 'desktop'] as const)('%s native subagent bundles', (surfac
     }, 120_000)
 
   it('keeps provider identities and applies later Host row overrides', async () => {
-    const providerConfig = { model: 'adoption-model', env: { AH_NATIVE_ADOPTION: 'preserved' } }
+    const providerConfig = { model: 'adoption-model', env: { SQUID_NATIVE_ADOPTION: 'preserved' } }
     const productCtx = await bootSelected(products, [
       ...products.map(product => ({ id: `subagent-${product}`, config: providerConfig })),
       { id: 'tool-subagent-codex', disabled: true },
@@ -606,13 +606,13 @@ describe('a user preset declared from the shipped cordis rows', () => {
 
   it('mounts beside the shipped `cordis` preset and reads the shared Host inspect providers', async () => {
     // The Host inspect providers are one process-global set registered by the
-    // host composition (`@anotherharness/ah-tool-cordis/host`); each preset's
+    // host composition (`@squidharness/squid-tool-cordis/host`); each preset's
     // `tool-cordis` row only registers the tools. Before that split the copy
     // failed to mount: its row re-registered provider "Service".
-    const root = await mkdtemp(join(tmpdir(), 'ah-copied-preset-'))
-    const cordis = composeEntries([webPatches('test')]).find(row => row.id === 'preset-cordis')!.config as import('@anotherharness/ah-agent-preset-registry').PresetDefinition
+    const root = await mkdtemp(join(tmpdir(), 'squid-copied-preset-'))
+    const cordis = composeEntries([webPatches('test')]).find(row => row.id === 'preset-cordis')!.config as import('@squidharness/squid-agent-preset-registry').PresetDefinition
     const copyCtx = await bootWeb(root, [{ insert: [{
-      id: 'preset-cordis-copy', name: '@anotherharness/ah-agent-preset',
+      id: 'preset-cordis-copy', name: '@squidharness/squid-agent-preset',
       config: { ...cordis, id: 'cordis-copy', name: 'Cordis copy' },
     }] }])
     try {
@@ -678,7 +678,7 @@ describe('a user preset declared from the shipped cordis rows', () => {
           expect(page.isError, resultText(page)).toBe(false)
           return (JSON.parse(resultText(page)) as ConfigPage).data
         }
-        const toolsRows = await listConfigs({ name: '@anotherharness/ah-tools' }, 'copied-preset-inspect-configs')
+        const toolsRows = await listConfigs({ name: '@squidharness/squid-tools' }, 'copied-preset-inspect-configs')
         const toolsRow = toolsRows.entries[0]
         expect(toolsRow).toMatchObject({ patchId: 'tools', status: 'schema' })
         expect(toolsRows).toMatchObject({ total: 1, nextOffset: null })
@@ -853,7 +853,7 @@ describe('a profile patch stored before Developer tools owned preset selection',
   let legacy: Context
   let legacyHome: string
   beforeAll(async () => {
-    legacyHome = await mkdtemp(join(tmpdir(), 'ah-web-presets-legacy-'))
+    legacyHome = await mkdtemp(join(tmpdir(), 'squid-web-presets-legacy-'))
     // A stored configuration from before the switch moved to Developer tools:
     // it carries the retired key beside the default the user had saved. The
     // Loader resolves the declared fields and leaves the extra one alone.

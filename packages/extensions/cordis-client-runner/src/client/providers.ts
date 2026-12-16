@@ -1,9 +1,9 @@
 /** Built-in Client inspect providers over live Client-owned services. */
 
-import type { Context } from '@anotherharness/cordis'
-import type { JsonValue } from '@anotherharness/ah-util-values'
-import type { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-theme/client'
+import type { Context } from '@squidharness/cordis'
+import type { JsonValue } from '@squidharness/squid-util-values'
+import type { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-theme/client'
 import { queryEventApi, queryServiceApi } from './api-catalog.ts'
 import type { ClientCordisInspectProviderRegistration } from './inspect-registry.ts'
 import { CLIENT_SLOT_API } from './slot-catalog.ts'

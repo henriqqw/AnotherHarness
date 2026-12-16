@@ -1,28 +1,28 @@
 // @vitest-environment jsdom
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { GlobalStandardProps } from '@anotherharness/ah-client-ui-slots'
-import { Context } from '@anotherharness/cordis'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { GlobalStandardProps } from '@squidharness/squid-client-ui-slots'
+import { Context } from '@squidharness/cordis'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   ConversationNodeAssembler, UiConversation,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 import type {
   ConversationMatch, ConversationNodeDefinition, ConversationStartMatch,
   ConversationViewDefinition,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type { ChatConversationViewNode } from '@anotherharness/ah-client-ui-chat/client'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type { ChatConversationViewNode } from '@squidharness/squid-client-ui-chat/client'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
 import type {
   SessionListState, SessionLiveEventEntry,
-} from '@anotherharness/ah-api-session-controller/client'
-import type { SessionEvent, SessionId } from '@anotherharness/ah-session/types'
-import { SessionSeq } from '@anotherharness/ah-session'
-import { apply as applyLocale, inject as localeInject } from '@anotherharness/ah-client-locale/client'
+} from '@squidharness/squid-api-session-controller/client'
+import type { SessionEvent, SessionId } from '@squidharness/squid-session/types'
+import { SessionSeq } from '@squidharness/squid-session'
+import { apply as applyLocale, inject as localeInject } from '@squidharness/squid-client-locale/client'
 import {
   chatSnapshot as emptyChatSnapshot, conversationSnapshot, makeTranslate, sessionSnapshot,
   stubConfigForm, TestSessions, workspaceSnapshot,
-} from '@anotherharness/ah-client-test-runtime'
+} from '@squidharness/squid-client-test-runtime'
 import {
   WorkflowRunPanel, type WorkflowRunInjected, type WorkflowRunPanelProps,
 } from '../src/client/WorkflowRunPanel.tsx'

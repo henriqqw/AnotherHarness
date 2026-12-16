@@ -3,7 +3,7 @@ import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { LspQueryRequest, LspQueryResult, LspService } from '@anotherharness/ah-lsp'
+import type { LspQueryRequest, LspQueryResult, LspService } from '@squidharness/squid-lsp'
 import { failureOf, openWorkspace, signal, type Harness } from './harness.ts'
 
 let h: Harness

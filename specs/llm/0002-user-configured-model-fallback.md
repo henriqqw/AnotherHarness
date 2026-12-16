@@ -10,7 +10,7 @@
 
 ## Problem
 
-When the selected model answers with a rate or quota limit, the turn fails. `ah-llm-retry` recovers only the same provider/model route: in normal mode it delegates a non-retryable code, an exhausted budget, or a provider `Retry-After` above its 10-second cap (`packages/llm/llm-retry/src/index.ts:215-231`), and `QUOTA` and `ACCOUNT_QUOTA` are not default retryable codes (`packages/llm/llm/src/retry-policy.ts:18-24`). The user must read the error row, pick another model, and resend, even when they hold working credentials for another provider.
+When the selected model answers with a rate or quota limit, the turn fails. `squid-llm-retry` recovers only the same provider/model route: in normal mode it delegates a non-retryable code, an exhausted budget, or a provider `Retry-After` above its 10-second cap (`packages/llm/llm-retry/src/index.ts:215-231`), and `QUOTA` and `ACCOUNT_QUOTA` are not default retryable codes (`packages/llm/llm/src/retry-policy.ts:18-24`). The user must read the error row, pick another model, and resend, even when they hold working credentials for another provider.
 
 The bounded recovery note leaves automatic provider or model failover out of scope because every request names one explicit route and no consumer needed failover (its lines 21, 91, and 101). This spec is that consumer: the user lists the exact routes, in order, and the harness switches to them only for the failure codes the user configured.
 
@@ -61,7 +61,7 @@ The bounded recovery note leaves automatic provider or model failover out of sco
 
 ### Package
 
-`packages/llm/llm-fallback` publishes `@anotherharness/ah-llm-fallback`, a function plugin (`name = 'llm-fallback'`) that adds no service and injects `agents`, `sessionProjections`, and `llm`. Its browser-safe `./types` subpath holds the `SessionEventMap` augmentation and payload types, as `packages/llm/llm-retry/src/types.ts` does, so client packages type the event without the Host plugin.
+`packages/llm/llm-fallback` publishes `@squidharness/squid-llm-fallback`, a function plugin (`name = 'llm-fallback'`) that adds no service and injects `agents`, `sessionProjections`, and `llm`. Its browser-safe `./types` subpath holds the `SessionEventMap` augmentation and payload types, as `packages/llm/llm-retry/src/types.ts` does, so client packages type the event without the Host plugin.
 
 ### Configuration
 

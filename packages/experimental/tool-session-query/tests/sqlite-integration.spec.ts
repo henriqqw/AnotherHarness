@@ -1,23 +1,23 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { Agent } from '@anotherharness/ah-agent'
-import { createUserMessage, ToolCallId  } from '@anotherharness/ah-llm'
+import type { Agent } from '@squidharness/squid-agent'
+import { createUserMessage, ToolCallId  } from '@squidharness/squid-llm'
 import SessionStore, {
   SESSION_FORMAT_VERSION,
   SessionId,
   SessionSeq,
   type Session,
-} from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import { turnBoundaryProjectionDefinition } from '@anotherharness/ah-agent-loop'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import SqliteSessionQueryEngine from '@anotherharness/ah-session-query-sqlite'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import * as ToolSessionQuery from '@anotherharness/ah-tool-session-query'
+} from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import { turnBoundaryProjectionDefinition } from '@squidharness/squid-agent-loop'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import SqliteSessionQueryEngine from '@squidharness/squid-session-query-sqlite'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import * as ToolSessionQuery from '@squidharness/squid-tool-session-query'
 
 const temporaryDirectories: string[] = []
 const contexts: Context[] = []
@@ -39,7 +39,7 @@ function registerTurnBoundary(ctx: Context): void {
 
 describe('tool-session-query with the real SQLite provider', () => {
   it('searches live prior-step history and a persisted same-workspace log', { timeout: 20_000 }, async () => {
-    const root = await mkdtemp(join(tmpdir(), 'ah-tool-session-query-'))
+    const root = await mkdtemp(join(tmpdir(), 'squid-tool-session-query-'))
     temporaryDirectories.push(root)
     const ctx = new Context()
     contexts.push(ctx)
@@ -112,7 +112,7 @@ describe('tool-session-query with the real SQLite provider', () => {
   })
 
   it('passes finite fractional epoch-millisecond bounds through SQLite comparisons', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'ah-tool-session-query-fractional-'))
+    const root = await mkdtemp(join(tmpdir(), 'squid-tool-session-query-fractional-'))
     temporaryDirectories.push(root)
     const ctx = new Context()
     contexts.push(ctx)

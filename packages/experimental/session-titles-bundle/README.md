@@ -3,7 +3,7 @@ description: "Refresh session titles as new human prompts arrive."
 kind: "package-bundle"
 ---
 
-# @anotherharness/ah-experimental-session-titles-bundle
+# @squidharness/squid-experimental-session-titles-bundle
 
 English | [中文](README.zh.md)
 

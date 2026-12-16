@@ -4,18 +4,18 @@
  * authenticates with the account token when the account service allows the search endpoint;
  * every other search reuses `DEEPSEEK_API_KEY`. The provider does not reuse `DEEPSEEK_BASE_URL`;
  * auxiliary search has its own endpoint configuration.
- * @module @anotherharness/ah-web-search-deepseek
+ * @module @squidharness/squid-web-search-deepseek
  */
-import type { Volatile } from '@anotherharness/cordis'
+import type { Volatile } from '@squidharness/cordis'
 
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type {} from '@anotherharness/ah-agent'
-import { credentialRef } from '@anotherharness/ah-credentials'
-import type {} from '@anotherharness/ah-deepseek-account'
-import { launchEnvironmentOf } from '@anotherharness/ah-launch-environment'
-import type {} from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-web'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type {} from '@squidharness/squid-agent'
+import { credentialRef } from '@squidharness/squid-credentials'
+import type {} from '@squidharness/squid-deepseek-account'
+import { launchEnvironmentOf } from '@squidharness/squid-launch-environment'
+import type {} from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-web'
 import {
   DeepSeekSearchProvider,
   DEEPSEEK_DEFAULT_API_VERSION,
@@ -82,7 +82,7 @@ export const Config = z.object({
  */
 const SEARCH_BASE_URL_ENV = 'DEEPSEEK_SEARCH_BASE_URL'
 
-/** Provider route id `ah-llm-deepseek-account` registers; `request/context` events record it per Session. */
+/** Provider route id `squid-llm-deepseek-account` registers; `request/context` events record it per Session. */
 const ACCOUNT_PROVIDER = 'deepseek-account'
 
 /** Settings namespace carrying this provider's endpoint, model, and key reference. */

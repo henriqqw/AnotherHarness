@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 /** Dormant saved layouts expose only provider metadata, with in-window stores authoritative. */
 import { afterEach, expect, it, vi } from 'vitest'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { TabRecord } from '@anotherharness/ah-client-ui-dockkit'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { TabRecord } from '@squidharness/squid-client-ui-dockkit'
 import { SidebarTabInventory } from '../src/client/tab-inventory.ts'
 import { sidebarPersistence } from '../src/client/persistence.ts'
 

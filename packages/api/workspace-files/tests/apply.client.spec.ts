@@ -2,9 +2,9 @@
  * The plugin body: one `file` provider registered into `ctx.resources` for the
  * fiber's lifetime, reading through `ctx.remote` in the Session each address names.
  */
-import { Context } from '@anotherharness/cordis'
-import type { ResourceProvider } from '@anotherharness/ah-client-resources/client'
-import { sessionFileAddress } from '@anotherharness/ah-util-workspace-path'
+import { Context } from '@squidharness/cordis'
+import type { ResourceProvider } from '@squidharness/squid-client-resources/client'
+import { sessionFileAddress } from '@squidharness/squid-util-workspace-path'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { apply, inject } from '../src/client/index.ts'
 import { FakeRemote } from './fake-remote.client.ts'

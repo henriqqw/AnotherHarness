@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { act, cleanup, renderHook } from '@testing-library/react'
-import type { SessionLiveEventEntry } from '@anotherharness/ah-api-session-controller/client'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { EMPTY_CHAT_SNAPSHOT } from '@anotherharness/ah-client-ui-chat/client'
-import { EMPTY_CONVERSATION_SNAPSHOT } from '@anotherharness/ah-client-ui-conversation/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { MainPanelId, PanelInfo } from '@anotherharness/ah-client-ui-layout/client'
-import type { PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import type { SessionLiveEventEntry } from '@squidharness/squid-api-session-controller/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { EMPTY_CHAT_SNAPSHOT } from '@squidharness/squid-client-ui-chat/client'
+import { EMPTY_CONVERSATION_SNAPSHOT } from '@squidharness/squid-client-ui-conversation/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { MainPanelId, PanelInfo } from '@squidharness/squid-client-ui-layout/client'
+import type { PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import { afterAll, afterEach, describe, expect, it, vi } from 'vitest'
 import {
   bindSnapshotSelector,
@@ -19,7 +19,7 @@ import {
 const originalLanguages = [...navigator.languages]
 const originalLanguage = navigator.language
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface SlotMap {
     'trt.panel-info': { kind: 'keyed'; scope: 'root'; owner: { label: string } }
   }

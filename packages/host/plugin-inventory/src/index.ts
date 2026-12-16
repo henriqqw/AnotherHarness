@@ -1,11 +1,11 @@
 /** Read-only projection of the current Cordis Loader plugin entries. */
 
-import type { Context, FiberState } from '@anotherharness/cordis'
-import type {} from '@anotherharness/cordis-plugin-loader'
+import type { Context, FiberState } from '@squidharness/cordis'
+import type {} from '@squidharness/cordis-plugin-loader'
 // Type-only: the optional agent-preset roster resolved through `ctx.get`.
-import type {} from '@anotherharness/ah-agent-preset-registry'
-import type {} from '@anotherharness/ah-app-boot'
-import { TypertRemoteService, Remote } from '@anotherharness/ah-typert-protocol'
+import type {} from '@squidharness/squid-agent-preset-registry'
+import type {} from '@squidharness/squid-app-boot'
+import { TypertRemoteService, Remote } from '@squidharness/squid-typert-protocol'
 // Typert-generated ./typert and ./remote artifacts import Zod at runtime.
 import type {} from 'zod'
 import type {

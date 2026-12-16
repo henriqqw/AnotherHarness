@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/user-questions.md
 /user-interaction:
-  en: 88f6db794a7ad182
-  zh: 500afb5e4a086011
+  en: 8fe7024db76c1613
+  zh: 2a0647fedd190bbf
 /user-interaction/question-options:
   en: 88cceb3cf383248e
   zh: 8e1d2627823b1ffc

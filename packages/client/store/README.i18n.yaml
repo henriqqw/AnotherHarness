@@ -5,24 +5,24 @@
 /:
   en: f9e6c1b15e80658f
   zh: 9127e32b7e5351d0
-/anotherharness-ah-client-store:
-  en: 3d61d033b7d570f8
-  zh: af0dba1d7a0036d7
-/anotherharness-ah-client-store/summary:
-  en: ef0ca86ad35f6b97
-  zh: 436efbe0d7a79b59
-/anotherharness-ah-client-store/table-of-contents:
+/squidharness-squid-client-store:
+  en: ab2b340c1a0bba9a
+  zh: 5acee10f80eabf90
+/squidharness-squid-client-store/summary:
+  en: 4f1ed1a87ef05cb4
+  zh: 5fec3d7877b130c5
+/squidharness-squid-client-store/table-of-contents:
   en: b4683d2a53256fda
   zh: 4e65ff63dc8c48fe
-/anotherharness-ah-client-store/model-experience:
+/squidharness-squid-client-store/model-experience:
   en: 444c8fcde6e159d8
   zh: dc855e149c636bb4
-/anotherharness-ah-client-store/model-experience/kv-cache-effect:
+/squidharness-squid-client-store/model-experience/kv-cache-effect:
   en: ed7581186c5b5a33
   zh: a0efffb2631c1eec
-/anotherharness-ah-client-store/known-limitations-and-deferred-work:
+/squidharness-squid-client-store/known-limitations-and-deferred-work:
   en: 3190cd5b744025fe
   zh: f559c3316b6a7da4
-/anotherharness-ah-client-store/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-client-store/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: e88aeb617ffb74ea

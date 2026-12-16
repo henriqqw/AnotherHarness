@@ -1,20 +1,20 @@
 /**
  * Persistent shell PTY backend over the subprocess terminal primitive, shared
  * sandbox policy, bounded output, and provider-owned session cleanup.
- * @module @anotherharness/ah-terminal-bash
+ * @module @squidharness/squid-terminal-bash
  */
 
-import type {} from '@anotherharness/ah-working-directory'
-import { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { Session, SessionEvent } from '@anotherharness/ah-session'
-import { TerminalBackendCleanupError } from '@anotherharness/ah-terminal'
-import type { TerminalBackend, TerminalBackendSpawnSpec, TerminalSendOperation } from '@anotherharness/ah-terminal'
-import type { SubprocessTerminalHandle, SubprocessTerminalSpawnSpec } from '@anotherharness/ah-subprocess'
-import type { SandboxExecutionPolicy } from '@anotherharness/ah-sandbox'
-import type {} from '@anotherharness/ah-sandbox-policy'
-import type {} from '@anotherharness/ah-session-projection'
-import { ENCODING_PREAMBLE } from '@anotherharness/ah-pwsh-local'
+import type {} from '@squidharness/squid-working-directory'
+import { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import type { Session, SessionEvent } from '@squidharness/squid-session'
+import { TerminalBackendCleanupError } from '@squidharness/squid-terminal'
+import type { TerminalBackend, TerminalBackendSpawnSpec, TerminalSendOperation } from '@squidharness/squid-terminal'
+import type { SubprocessTerminalHandle, SubprocessTerminalSpawnSpec } from '@squidharness/squid-subprocess'
+import type { SandboxExecutionPolicy } from '@squidharness/squid-sandbox'
+import type {} from '@squidharness/squid-sandbox-policy'
+import type {} from '@squidharness/squid-session-projection'
+import { ENCODING_PREAMBLE } from '@squidharness/squid-pwsh-local'
 import { type Config, type ResolvedConfig, resolveConfig, type ShellDialect, validateConfig } from './config.ts'
 import { LocalPtySession } from './session.ts'
 import { CONTROLLED_PROMPT } from './sanitize.ts'
@@ -69,9 +69,9 @@ function childEnvironment(spec: TerminalBackendSpawnSpec, dialect: ShellDialect)
     TERM: 'dumb',
     PAGER: 'cat',
     GIT_PAGER: 'cat',
-    AH_SHELL: '1',
-    AH_SESSION_ID: spec.owner.id,
-    AH_PTY_SESSION_ID: spec.sessionId,
+    SQUID_SHELL: '1',
+    SQUID_SESSION_ID: spec.owner.id,
+    SQUID_PTY_SESSION_ID: spec.sessionId,
   }
   if (dialect === 'pwsh') {
     // pwsh ignores PS1/PROMPT_COMMAND; its prompt is installed by the startup

@@ -9,15 +9,15 @@
  * and registration plus surface disposal ride the plugin fiber (HMR safety).
  * The node half stays inert.
  */
-import { Context, Service } from '@anotherharness/cordis'
+import { Context, Service } from '@squidharness/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup } from '@testing-library/react'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import type { MessageId } from '@anotherharness/ah-api-remotes/client'
-import type { MessageFeedbackItem, MessageFeedbackVersion } from '@anotherharness/ah-message-feedback/types'
-import type { CommandDecoration } from '@anotherharness/ah-client-ui-commands/client'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import type { MessageId } from '@squidharness/squid-api-remotes/client'
+import type { MessageFeedbackItem, MessageFeedbackVersion } from '@squidharness/squid-message-feedback/types'
+import type { CommandDecoration } from '@squidharness/squid-client-ui-commands/client'
 import type { FeedbackDialogInjected, MessageFeedbackInjected } from '../src/client/slots.ts'
 import { apply, inject } from '../src/client/index.ts'
 import { apply as nodeApply } from '../src/index.ts'

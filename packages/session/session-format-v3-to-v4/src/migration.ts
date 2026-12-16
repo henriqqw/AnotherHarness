@@ -1,8 +1,8 @@
 /** Append historical child facts after converting V3 source events to V4. */
 
-import { defineSessionFormatMigration, SessionFormatError, SessionFormatUnsupportedMigrationError, isSessionFormatJsonObject, sessionFormatCount } from '@anotherharness/ah-session-format'
-import type { SessionFormatEvent, SessionFormatEventRun, SessionFormatJsonObject, SessionFormatJsonValue, SessionFormatMigration, SessionFormatMigrationContext, SessionFormatMigrationStage, SessionFormatMigrationStageInput } from '@anotherharness/ah-session-format'
-import { assertReleasedV3Header } from '@anotherharness/ah-session-format-v2-to-v3'
+import { defineSessionFormatMigration, SessionFormatError, SessionFormatUnsupportedMigrationError, isSessionFormatJsonObject, sessionFormatCount } from '@squidharness/squid-session-format'
+import type { SessionFormatEvent, SessionFormatEventRun, SessionFormatJsonObject, SessionFormatJsonValue, SessionFormatMigration, SessionFormatMigrationContext, SessionFormatMigrationStage, SessionFormatMigrationStageInput } from '@squidharness/squid-session-format'
+import { assertReleasedV3Header } from '@squidharness/squid-session-format-v2-to-v3'
 import { mapEventMessages, rewriteV3MessageSource } from './sources.ts'
 import { liftToolResult } from './tool-role.ts'
 import { migrateV3EventContent } from './content.ts'
@@ -13,7 +13,7 @@ import { remapV3References } from './references.ts'
 
 /** Header-only migration declaration; body restoration requires explicit child evidence. */
 export const sessionFormatV3ToV4 = defineSessionFormatMigration({
-  name: '@anotherharness/ah-session-format-v3-to-v4',
+  name: '@squidharness/squid-session-format-v3-to-v4',
   fromVersion: 3,
   toVersion: 4,
   migrateHeader(header) {

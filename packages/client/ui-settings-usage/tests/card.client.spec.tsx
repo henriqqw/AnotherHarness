@@ -3,8 +3,8 @@
 
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { bindSnapshotSelector } from '@anotherharness/ah-client-test-runtime'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { bindSnapshotSelector } from '@squidharness/squid-client-test-runtime'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import { UsageSection, type UsageSectionProps } from '../src/client/UsageSection.tsx'
 import type { UsageSectionState } from '../src/client/usage-controller.ts'
 import { en, zh, type UsageSettingsLocaleKey } from '../src/client/locales.ts'

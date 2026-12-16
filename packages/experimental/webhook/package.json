@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-webhook",
-  "description": "Fire-and-forget webhook rule runtime that creates Workspace-backed AnotherHarness Sessions",
+  "name": "@squidharness/squid-webhook",
+  "description": "Fire-and-forget webhook rule runtime that creates Workspace-backed SQUID Sessions",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -32,31 +32,31 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-agent-default-model": "workspace:*",
-    "@anotherharness/ah-agent-preset-registry": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-permission-presets": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-title": "workspace:*",
-    "@anotherharness/ah-workspace": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-agent-default-model": "workspace:*",
+    "@squidharness/squid-agent-preset-registry": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-permission-presets": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-title": "workspace:*",
+    "@squidharness/squid-workspace": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-agent-default-model": "workspace:*",
-    "@anotherharness/ah-agent-preset-registry": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-permission-presets": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-title": "workspace:*",
-    "@anotherharness/ah-workspace": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-agent-default-model": "workspace:*",
+    "@squidharness/squid-agent-preset-registry": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-permission-presets": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-title": "workspace:*",
+    "@squidharness/squid-workspace": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-util-values": "workspace:*"
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-util-values": "workspace:*"
   }
 }

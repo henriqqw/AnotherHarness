@@ -16,13 +16,13 @@
  * identity, so the identity-gated change feed pushes at most three times per
  * turn (boundary, prompt, response).
  *
- * @module @anotherharness/ah-session-turn-outline/projection
+ * @module @squidharness/squid-session-turn-outline/projection
  */
 
 import { z } from 'zod'
 import type { ZodType } from 'zod'
-import { SessionSeq, type SessionEvent } from '@anotherharness/ah-session'
-import type { ProjectionDefinition } from '@anotherharness/ah-session-projection'
+import { SessionSeq, type SessionEvent } from '@squidharness/squid-session'
+import type { ProjectionDefinition } from '@squidharness/squid-session-projection'
 import type { TurnOutlineEntry, TurnOutlineState } from './types.ts'
 
 /** Prompt budget: one rail-card line (13px over ~276px), ASCII worst case included. */

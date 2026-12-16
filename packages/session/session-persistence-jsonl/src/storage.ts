@@ -9,9 +9,9 @@
  * @module
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { errorChain } from '@anotherharness/ah-llm'
-import type { Session, SessionEvent, SessionHeader, SessionId, SessionLogOffset } from '@anotherharness/ah-session'
+import type { Context } from '@squidharness/cordis'
+import { errorChain } from '@squidharness/squid-llm'
+import type { Session, SessionEvent, SessionHeader, SessionId, SessionLogOffset } from '@squidharness/squid-session'
 import {
   assertContiguous,
   SessionAlreadyExistsError,
@@ -21,7 +21,7 @@ import {
   SessionPersistenceNotFoundError,
   SessionPersistenceRevision,
   SessionReadOnlyError,
-} from '@anotherharness/ah-session-persistence'
+} from '@squidharness/squid-session-persistence'
 import type {
   SessionAccess,
   SessionHandle,
@@ -29,7 +29,7 @@ import type {
   SessionHandleFlushOptions,
   SessionHandleReadOptions,
   SessionHandleReadResult,
-} from '@anotherharness/ah-session-persistence'
+} from '@squidharness/squid-session-persistence'
 import type { SessionWriteLease } from './lease.ts'
 
 /** Maximum intentional wait before a routed live session batch starts writing. */

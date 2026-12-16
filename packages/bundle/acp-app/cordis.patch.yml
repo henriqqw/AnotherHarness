@@ -1,4 +1,4 @@
-# The automation-only ACP application over ah-base. Stdout belongs to ACP.
+# The automation-only ACP application over squid-base. Stdout belongs to ACP.
 
 - id: system-prompt
   config:
@@ -10,10 +10,10 @@
 
 - insert:
     - id: acp-app-startup
-      name: '@anotherharness/ah-acp-app'
+      name: '@squidharness/squid-acp-app'
 
     - id: acp
-      name: '@anotherharness/ah-acp'
+      name: '@squidharness/squid-acp'
       inject: [acpAppStartup]
       config:
         provider: deepseek-official

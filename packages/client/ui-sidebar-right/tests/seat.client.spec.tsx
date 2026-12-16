@@ -3,19 +3,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, fireEvent } from '@testing-library/react'
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { SlotTestRuntime, type SlotView } from '@anotherharness/ah-client-test-runtime'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { ShortcutCatalogEntry, ShortcutCommandId } from '@anotherharness/ah-client-shortcuts/client'
-import type { PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type { MainPanelId } from '@anotherharness/ah-client-ui-layout/client'
-import type { PaneId, SplitId, TabId } from '@anotherharness/ah-client-ui-dockkit'
-import { dockPaneIds, getPane } from '@anotherharness/ah-client-ui-dockkit'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { SlotTestRuntime, type SlotView } from '@squidharness/squid-client-test-runtime'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { ShortcutCatalogEntry, ShortcutCommandId } from '@squidharness/squid-client-shortcuts/client'
+import type { PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type { MainPanelId } from '@squidharness/squid-client-ui-layout/client'
+import type { PaneId, SplitId, TabId } from '@squidharness/squid-client-ui-dockkit'
+import { dockPaneIds, getPane } from '@squidharness/squid-client-ui-dockkit'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { apply, inject } from '../src/client/index.ts'
 import { intentsFor } from '../src/client/shell/SidebarRight.tsx'
 import { registerSidebarShortcuts } from '../src/client/shortcuts.ts'
-import { ShortcutRegistry } from '@anotherharness/ah-client-shortcuts/src/client/registry.ts'
+import { ShortcutRegistry } from '@squidharness/squid-client-shortcuts/src/client/registry.ts'
 import type { SidebarRightTabInfo, SidebarRightTabMenuOwnerProps } from '../src/client/contract/slots.ts'
 import type { createSidebarRightStore } from '../src/client/stores.ts'
 
@@ -25,7 +25,7 @@ declare module '../src/client/contract/params.ts' {
   }
 }
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface SlotMap {
     /** A Conversation-column stand-in rendered before the seat, opening a resource as soon as a seat is mounted. */
     'sidebar-right.test.opener': { kind: 'single'; scope: 'session'; owner: { armed: boolean } }
@@ -99,7 +99,7 @@ async function mountSeat(viewportWidth = 1440, canShow = true, entryCount = 0, o
     const seat = useSyncExternalStore(listener => mounted.subscribe(listener), () => mounted.getSnapshot())
     useEffect(() => {
       if (seat === undefined) return
-      const address = `ah-resource://file/session/s-test/arrival-${opened.length + 1}.txt`
+      const address = `squid-resource://file/session/s-test/arrival-${opened.length + 1}.txt`
       runtime.ctx.sidebarRight.openResource(address)
       opened.push(address)
     }, [seat])
@@ -136,7 +136,7 @@ async function mountSeat(viewportWidth = 1440, canShow = true, entryCount = 0, o
   }
   await act(async () => {
     runtime.ctx.sidebarRightTabs.register({
-      id: 'test/text', kind: 'text', priority: 'builtin', patterns: ['ah-resource://file/**'],
+      id: 'test/text', kind: 'text', priority: 'builtin', patterns: ['squid-resource://file/**'],
       title: address => address.slice(address.lastIndexOf('/') + 1),
       keepMounted,
       guide: Array.from({ length: entryCount }, (_, order) => ({ id: String(order), order, title: () => 'Test', description: () => 'Test page' })),
@@ -153,7 +153,7 @@ async function mountSeat(viewportWidth = 1440, canShow = true, entryCount = 0, o
   const controller = runtime.ctx.sidebarRight
   const layout = () => instance.getSnapshot().bySession[SESSION]!.layout
   const open = (name = 'a.txt', options?: Parameters<typeof controller.openResource>[1]) => {
-    act(() => { controller.openResource(`ah-resource://file/session/s-test/${name}`, options) })
+    act(() => { controller.openResource(`squid-resource://file/session/s-test/${name}`, options) })
     return controller.active()!
   }
   const selectSession = (id: SessionId): void => {
@@ -720,7 +720,7 @@ describe('RightbarSeat fullscreen entry', () => {
     else if (change === 'session') {
       await h.runtime.sessions.add({ id: OTHER })
       act(() => { h.selectSession(OTHER) })
-      act(() => { h.controller.openResource('ah-resource://file/session/s-other/b.txt') })
+      act(() => { h.controller.openResource('squid-resource://file/session/s-other/b.txt') })
     } else await h.runtime.dispose()
     const openCalls = [...h.frame.openRightbar.mock.calls]
     const closeCalls = h.frame.closeRightbar.mock.calls.length
@@ -804,12 +804,12 @@ describe('slot-owned useTabInfo', () => {
     expect(h.instance.getSnapshot()).toBe(stored)
     expect(info.tab.signal.aborted).toBe(false)
     act(() => { h.selectSession(OTHER) })
-    act(() => { h.controller.openResource('ah-resource://file/session/s-other/other.txt', { params: { line: 9 } }) })
+    act(() => { h.controller.openResource('squid-resource://file/session/s-other/other.txt', { params: { line: 9 } }) })
     const otherTab = h.controller.active()!
     expect(otherTab.id).toBe(own.id)
     const otherInfo = h.bodies.get(otherTab.id)!
     expect(otherInfo.tab.signal).not.toBe(info.tab.signal)
-    act(() => { info.tab.actions.openResource('ah-resource://file/session/s-test/b.txt') })
+    act(() => { info.tab.actions.openResource('squid-resource://file/session/s-test/b.txt') })
     expect(Object.values(h.layout().tabs).map(tab => tab.title)).toContain('b.txt')
     expect(h.controller.active()?.contentId).toBe(otherTab.contentId)
     expect(h.bodies.get(otherTab.id)?.tab.navigation.params).toEqual({ line: 9 })

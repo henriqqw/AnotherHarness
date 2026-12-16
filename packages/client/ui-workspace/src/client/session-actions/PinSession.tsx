@@ -8,7 +8,7 @@
  */
 import {
   IconPinFillRegular, IconPinOutlineRegular, MenuItemButton, Tooltip,
-} from '@anotherharness/ah-client-ui-primitives'
+} from '@squidharness/squid-client-ui-primitives'
 import type { PinSessionInjected, SessionMenuItemProps, SessionRowActionProps } from '../contract/slots.ts'
 import css from '../rows/Rows.module.css'
 

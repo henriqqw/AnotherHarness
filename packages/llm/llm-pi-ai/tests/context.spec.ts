@@ -1,19 +1,19 @@
 import { describe, expect, it, vi } from 'vitest'
-import { AttachmentId, ImageVariantId } from '@anotherharness/ah-attachment'
+import { AttachmentId, ImageVariantId } from '@squidharness/squid-attachment'
 import type {
   AttachmentStore,
   ImageAttachmentRef,
   ImageRequestTarget,
   RequestImageAttachment,
-} from '@anotherharness/ah-attachment'
-import { createDeveloperMessage, ToolCallId, createAssistantMessage, createMessage, createToolResultMessage, createUserMessage, offloadedImageText } from '@anotherharness/ah-llm'
-import type { ContentBlock, GenerateOptions, Message, RequestUserInput } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
+} from '@squidharness/squid-attachment'
+import { createDeveloperMessage, ToolCallId, createAssistantMessage, createMessage, createToolResultMessage, createUserMessage, offloadedImageText } from '@squidharness/squid-llm'
+import type { ContentBlock, GenerateOptions, Message, RequestUserInput } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
 import { toPiContext } from '../src/context.ts'
 import type { PiImageRequestContext } from '../src/context.ts'
 import { toPiAssistant } from '../src/replay.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }
@@ -204,7 +204,7 @@ describe('pi-ai request context conversion', () => {
       height: 565,
     }))
     const context = await toPiContext(request([user([{ type: 'image', attachment: named }])]), imageContext(store, {
-      resolveImageAccess: () => ({ readonlyPath: '/tmp/ah/objects/aa/object' }),
+      resolveImageAccess: () => ({ readonlyPath: '/tmp/squid/objects/aa/object' }),
     }))
     expect(context.messages[0]).toMatchObject({
       role: 'user',
@@ -213,7 +213,7 @@ describe('pi-ai request context conversion', () => {
         { type: 'image' },
       ],
     })
-    expect(JSON.stringify(context.messages[0])).toContain('/tmp/ah/objects/aa/object')
+    expect(JSON.stringify(context.messages[0])).toContain('/tmp/squid/objects/aa/object')
     expect(JSON.stringify(context.messages[0])).toContain('request preview 1130x565px')
   })
 
@@ -362,7 +362,7 @@ describe('pi-ai request context conversion', () => {
 
   it('renders an offloaded occurrence with independently resolved access', async () => {
     const sized: ImageAttachmentRef = { ...ref, bytes: 3 }
-    const access = { readonlyPath: '/tmp/ah-normalized-image' }
+    const access = { readonlyPath: '/tmp/squid-normalized-image' }
     const readImageRequest = vi.fn()
 
     const context = await toPiContext(request([

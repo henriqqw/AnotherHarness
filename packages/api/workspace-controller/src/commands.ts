@@ -1,7 +1,7 @@
 /** Workspace command implementation and stable Remote failure mapping. */
 
-import type { Context } from '@anotherharness/cordis'
-import type { Workspace } from '@anotherharness/ah-workspace'
+import type { Context } from '@squidharness/cordis'
+import type { Workspace } from '@squidharness/squid-workspace'
 import {
   WorkspaceActiveSessionError,
   WorkspaceArchivedSessionPinError,
@@ -9,8 +9,8 @@ import {
   WorkspaceMoveInvalidError,
   WorkspaceOrderInvalidError,
   WorkspaceUnknownSessionError,
-} from '@anotherharness/ah-workspace'
-import { RemoteError, remoteErrorOf } from '@anotherharness/ah-typert-protocol'
+} from '@squidharness/squid-workspace'
+import { RemoteError, remoteErrorOf } from '@squidharness/squid-typert-protocol'
 import { workspaceView } from './feed.ts'
 import type {
   WorkspaceArchiveSessionRequest,

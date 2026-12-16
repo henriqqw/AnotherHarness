@@ -4,30 +4,30 @@
  * matchers, snake_case payloads without a trailing newline, no hook environment
  * or command substitution, and no pre-tool approval or rewrite path; only
  * blocking decisions are honored. Shared execution and parsing live in
- * `ah-hook-protocol`.
- * @module @anotherharness/ah-hooks-codex
+ * `squid-hook-protocol`.
+ * @module @squidharness/squid-hooks-codex
  */
 
 // Each dialect bridge keeps its complete dependency list visible at the entry
 // point; a cross-package facade for imports alone would add indirection.
 /* jscpd:ignore-start */
-import type {} from '@anotherharness/ah-working-directory'
+import type {} from '@squidharness/squid-working-directory'
 import { readFileSync } from 'node:fs'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { Agent, PreStepDecision } from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-session-projection'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-declare module '@anotherharness/ah-llm' {
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { Agent, PreStepDecision } from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-session-projection'
+import { createUserMessage } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'hooks-codex': { kind: 'hooks-codex' } & ContextFormed
   }
 }
 
-import type { ContentBlock, MessageSource } from '@anotherharness/ah-llm'
-import type { UserMessage } from '@anotherharness/ah-session'
-import type { PostToolDecision, PreToolDecision, ToolExecution, ToolExecutionResult } from '@anotherharness/ah-tools'
+import type { ContentBlock, MessageSource } from '@squidharness/squid-llm'
+import type { UserMessage } from '@squidharness/squid-session'
+import type { PostToolDecision, PreToolDecision, ToolExecution, ToolExecutionResult } from '@squidharness/squid-tools'
 import {
   appendHookInvoked,
   appendHookResult,
@@ -39,7 +39,7 @@ import {
   selectHookGroups,
   type HookOutput,
   type MergedHookOutcome,
-} from '@anotherharness/ah-hook-protocol'
+} from '@squidharness/squid-hook-protocol'
 import { parseCodexConfig, type CodexHookConfig } from './config.ts'
 /* jscpd:ignore-end */
 

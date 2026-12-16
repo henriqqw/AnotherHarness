@@ -4,14 +4,14 @@
  * The Modal and the Toast both portal to `document.body`; the overlay slot
  * only supplies the per-session controller and the composer card the toast
  * centers over.
- * @module @anotherharness/ah-client-ui-message-feedback/client/FeedbackDialog
+ * @module @squidharness/squid-client-ui-message-feedback/client/FeedbackDialog
  */
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   Button, IconWarningOutlineRegular, Modal, Toast,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { FeedbackCategory } from '@anotherharness/ah-command-feedback/types'
+} from '@squidharness/squid-client-ui-primitives'
+import type { FeedbackCategory } from '@squidharness/squid-command-feedback/types'
 import type { FeedbackDialogProps } from './slots.ts'
 import css from './FeedbackDialog.module.css'
 

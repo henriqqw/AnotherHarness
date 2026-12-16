@@ -3,11 +3,11 @@
     "label": "Check for Updates…"
   },
   {
-    "label": "Manage ah Command…"
+    "label": "Manage squid Command…"
   },
   {
     "role": "hide",
-    "label": "Hide AnotherHarness"
+    "label": "Hide SQUID"
   },
   {
     "role": "hideOthers",
@@ -19,6 +19,6 @@
   },
   {
     "role": "quit",
-    "label": "Quit AnotherHarness"
+    "label": "Quit SQUID"
   }
 ]

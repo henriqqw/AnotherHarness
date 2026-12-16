@@ -3,17 +3,17 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import AgentRegistry from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import LlmRuntime, { createUserMessage, LlmAdapter, LlmError, resolveRetryPolicy  } from '@anotherharness/ah-llm'
-import type { GenerateOptions, ResolvedRetryPolicy, StreamChunk } from '@anotherharness/ah-llm'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import AgentRegistry from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import LlmRuntime, { createUserMessage, LlmAdapter, LlmError, resolveRetryPolicy  } from '@squidharness/squid-llm'
+import type { GenerateOptions, ResolvedRetryPolicy, StreamChunk } from '@squidharness/squid-llm'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
 import * as retry from '../src/index.ts'
 
 let root: string | undefined
@@ -50,7 +50,7 @@ afterEach(async () => {
 })
 
 async function loadYaml(lines: readonly string[]): Promise<Context> {
-  root = await mkdtemp(join(tmpdir(), 'ah-llm-retry-loader-'))
+  root = await mkdtemp(join(tmpdir(), 'squid-llm-retry-loader-'))
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [...lines, ''].join('\n'))
 
@@ -59,14 +59,14 @@ async function loadYaml(lines: readonly string[]): Promise<Context> {
   await context.plugin(Loader)
   context.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@anotherharness/ah-llm', LlmRuntime],
-    ['@anotherharness/ah-session', SessionStore],
-    ['@anotherharness/ah-session-projection', SessionProjectionRegistry],
-    ['@anotherharness/ah-system-prompt', SystemPrompt],
-    ['@anotherharness/ah-tools', ToolRuntime],
-    ['@anotherharness/ah-agent', AgentRegistry],
-    ['@anotherharness/ah-llm-retry', retry],
-    ['@anotherharness/ah-agent-loop', AgentLoop],
+    ['@squidharness/squid-llm', LlmRuntime],
+    ['@squidharness/squid-session', SessionStore],
+    ['@squidharness/squid-session-projection', SessionProjectionRegistry],
+    ['@squidharness/squid-system-prompt', SystemPrompt],
+    ['@squidharness/squid-tools', ToolRuntime],
+    ['@squidharness/squid-agent', AgentRegistry],
+    ['@squidharness/squid-llm-retry', retry],
+    ['@squidharness/squid-agent-loop', AgentLoop],
   ])
   context.loader.internal = {
     version: 'v2',
@@ -89,14 +89,14 @@ describe('real Loader composition', () => {
   // to trip the default 5s budget on cold caches.
   it('loads provider-supplied policy and records recovery through the shipping loop', { timeout: 60_000 }, async () => {
     const loaded = await loadYaml([
-      "- name: '@anotherharness/ah-llm'",
-      "- name: '@anotherharness/ah-session'",
-      "- name: '@anotherharness/ah-session-projection'",
-      "- name: '@anotherharness/ah-system-prompt'",
-      "- name: '@anotherharness/ah-tools'",
-      "- name: '@anotherharness/ah-agent'",
-      "- name: '@anotherharness/ah-llm-retry'",
-      "- name: '@anotherharness/ah-agent-loop'",
+      "- name: '@squidharness/squid-llm'",
+      "- name: '@squidharness/squid-session'",
+      "- name: '@squidharness/squid-session-projection'",
+      "- name: '@squidharness/squid-system-prompt'",
+      "- name: '@squidharness/squid-tools'",
+      "- name: '@squidharness/squid-agent'",
+      "- name: '@squidharness/squid-llm-retry'",
+      "- name: '@squidharness/squid-agent-loop'",
     ])
 
     const unloaded = [...loaded.loader.entries()]

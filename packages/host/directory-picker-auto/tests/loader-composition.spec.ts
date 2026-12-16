@@ -14,16 +14,16 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import HttpServer from '@anotherharness/ah-host-webserver'
-import type { DirectoryPicker } from '@anotherharness/ah-host-directory-picker'
-import BrowseDirectoryPicker from '@anotherharness/ah-host-directory-picker-browse'
-import NativeDirectoryPicker from '@anotherharness/ah-host-directory-picker-native'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import HttpServer from '@squidharness/squid-host-webserver'
+import type { DirectoryPicker } from '@squidharness/squid-host-directory-picker'
+import BrowseDirectoryPicker from '@squidharness/squid-host-directory-picker-browse'
+import NativeDirectoryPicker from '@squidharness/squid-host-directory-picker-native'
 import {
-  createLaunchEnvironmentSnapshot, AH_LAUNCH_ENVIRONMENT_KEY, type LaunchEnvironmentSnapshot,
-} from '@anotherharness/ah-launch-environment'
+  createLaunchEnvironmentSnapshot, SQUID_LAUNCH_ENVIRONMENT_KEY, type LaunchEnvironmentSnapshot,
+} from '@squidharness/squid-launch-environment'
 import { probeNonLoopbackIpv4 } from '../../../../scripts/test-non-loopback-address.ts'
 import * as DirectoryPickerAuto from '../src/index.ts'
 
@@ -50,11 +50,11 @@ vi.mock('node:fs/promises', async (importOriginal) => {
   }
 })
 
-const AUTO = '@anotherharness/ah-host-directory-picker-auto'
-const NATIVE = '@anotherharness/ah-host-directory-picker-native'
-const BROWSE = '@anotherharness/ah-host-directory-picker-browse'
-const NATIVE_SURFACE = '@anotherharness/ah-client-ui-directory-picker-native'
-const BROWSE_SURFACE = '@anotherharness/ah-client-ui-directory-picker-browse'
+const AUTO = '@squidharness/squid-host-directory-picker-auto'
+const NATIVE = '@squidharness/squid-host-directory-picker-native'
+const BROWSE = '@squidharness/squid-host-directory-picker-browse'
+const NATIVE_SURFACE = '@squidharness/squid-client-ui-directory-picker-native'
+const BROWSE_SURFACE = '@squidharness/squid-client-ui-directory-picker-browse'
 
 /**
  * This machine's first non-internal IPv4 address that really accepts a listen.
@@ -109,10 +109,10 @@ async function loadComposition(
   bindHost: string,
   options: { failSurface?: boolean; launchEnvironment?: LaunchEnvironmentSnapshot; remoteAuthorities?: boolean } = {},
 ): Promise<{ ctx: Context; configPath: string }> {
-  root = await mkdtemp(join(tmpdir(), 'ah-directory-picker-auto-'))
+  root = await mkdtemp(join(tmpdir(), 'squid-directory-picker-auto-'))
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [
-    "- name: '@anotherharness/ah-host-webserver'",
+    "- name: '@squidharness/squid-host-webserver'",
     '  config:',
     `    host: '${bindHost}'`,
     '    port: 0',
@@ -122,12 +122,12 @@ async function loadComposition(
 
   context = new Context()
   context.provide('connection', { allowsRemoteAuthorities: options.remoteAuthorities === true } as never)
-  if (options.launchEnvironment !== undefined) context.provide(AH_LAUNCH_ENVIRONMENT_KEY, options.launchEnvironment)
+  if (options.launchEnvironment !== undefined) context.provide(SQUID_LAUNCH_ENVIRONMENT_KEY, options.launchEnvironment)
   context.baseUrl = pathToFileURL(root).href + '/'
   await context.plugin(Loader)
   context.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@anotherharness/ah-host-webserver', HttpServer],
+    ['@squidharness/squid-host-webserver', HttpServer],
     [AUTO, DirectoryPickerAuto],
     [NATIVE, NativeDirectoryPicker],
     [BROWSE, BrowseDirectoryPicker],
@@ -171,7 +171,7 @@ function includeTree(ctx: Context): Include {
  * probe resolves identically on hosts with and without zenity/kdialog.
  */
 function stubAttendedHost(): void {
-  fakeBin = mkdtempSync(join(tmpdir(), 'ah-picker-bin-'))
+  fakeBin = mkdtempSync(join(tmpdir(), 'squid-picker-bin-'))
   const zenity = join(fakeBin, 'zenity')
   writeFileSync(zenity, '#!/bin/sh\n')
   chmodSync(zenity, 0o755)

@@ -1,10 +1,10 @@
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry from '@anotherharness/ah-agent'
-import { unsupportedInbox } from '@anotherharness/ah-agent-loop-testkit'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { JobAppendOptions, JobHandle, JobOutcome } from '@anotherharness/ah-jobs'
-import LocalJobRegistry from '@anotherharness/ah-jobs-local'
-import { Session, SessionId } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry from '@squidharness/squid-agent'
+import { unsupportedInbox } from '@squidharness/squid-agent-loop-testkit'
+import type { Agent } from '@squidharness/squid-agent'
+import type { JobAppendOptions, JobHandle, JobOutcome } from '@squidharness/squid-jobs'
+import LocalJobRegistry from '@squidharness/squid-jobs-local'
+import { Session, SessionId } from '@squidharness/squid-session'
 
 /** A registry with a tiny ring so eviction is cheap to reach. */
 export async function harness(): Promise<Context> {

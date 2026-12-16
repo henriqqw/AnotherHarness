@@ -4,9 +4,9 @@ import { basename, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { SessionId } from '@anotherharness/ah-session'
-import { createLaunchEnvironmentSnapshot } from '@anotherharness/ah-launch-environment'
-import { createUserMessage } from '@anotherharness/ah-llm'
+import { SessionId } from '@squidharness/squid-session'
+import { createLaunchEnvironmentSnapshot } from '@squidharness/squid-launch-environment'
+import { createUserMessage } from '@squidharness/squid-llm'
 import {
   captureStableAria, compareOrRefreshGolden, launchWebScaffold, readPersistedEvents,
   seedSession, watchConsole, webSnapshotMode, type WebScaffold,
@@ -32,7 +32,7 @@ describe.skipIf(mode === 'record')('web e2e: workspace shortcuts', () => {
     const context = await browser.newContext({ locale: 'en-US', viewport: { width: 1440, height: 1000 } })
     await context.addInitScript(() => {
       Object.defineProperty(navigator, 'platform', { value: 'MacIntel' })
-      localStorage.setItem('ah.open-in-app.choice', JSON.stringify('vscode'))
+      localStorage.setItem('squid.open-in-app.choice', JSON.stringify('vscode'))
     })
     page = await context.newPage()
     // OS application discovery and launch are the external boundary; the command and HTTP carrier stay real.

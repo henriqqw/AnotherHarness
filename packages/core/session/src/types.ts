@@ -1,4 +1,4 @@
-import { brandNumber, brandString, type Branded, type BrandedNumber } from '@anotherharness/ah-brand'
+import { brandNumber, brandString, type Branded, type BrandedNumber } from '@squidharness/squid-brand'
 import type {
   AssistantMessage,
   DeveloperMessage,
@@ -13,8 +13,8 @@ import type {
   ToolResultMessage,
   ToolSchema,
   UserMessage,
-} from '@anotherharness/ah-llm'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-llm'
+import type { JsonValue } from '@squidharness/squid-util-values'
 
 /** Identifies one session in the store (and its persistence artifacts). */
 export type SessionId = Branded<'SessionId'>
@@ -289,7 +289,7 @@ export interface SessionEventMap {
   /**
    * Closes turn `turn` with the {@link TurnEndReason} that ended it. A turn
    * with no entered step has no `step/start` or `step/end`. The loop does not await a
-   * flush at turn boundaries: `ah-session-checkpoint-policy` owns the
+   * flush at turn boundaries: `squid-session-checkpoint-policy` owns the
    * per-request durability checkpoint, and consumers that read storage after
    * `whenIdle()` flush themselves. Success commits the turn; rejection is
    * reported live and does not prevent later work.
@@ -369,7 +369,7 @@ export interface SessionEventMap {
    * runtime-validates all event data with `isJsonValue`, so a non-serializable
    * `meta` is rejected at the source, and the durable log reproduces the
    * identical card on replay. Absent
-   * unless the tool attaches one (e.g. `ah-tool-fs` carries its result-time
+   * unless the tool attaches one (e.g. `squid-tool-fs` carries its result-time
    * contextual diff here).
    */
   'tool/result': {
@@ -548,7 +548,7 @@ export interface PluginRecord {
   readonly data: unknown
 }
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** The named Session does not exist; produced by every layer that resolves a SessionId. */
     'session/not-found': { readonly sessionId: SessionId }

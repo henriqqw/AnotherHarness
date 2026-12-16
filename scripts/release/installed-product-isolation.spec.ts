@@ -8,10 +8,10 @@ import { EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS } from '../experimental-package-po
 import { verifyInstalledProductIsolation } from './installed-product-isolation.ts'
 
 const roots: string[] = []
-const experimental = '@anotherharness/ah-experimental-example'
+const experimental = '@squidharness/squid-experimental-example'
 
 function fixture(): string {
-  const root = mkdtempSync(join(tmpdir(), 'ah-installed-isolation-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid-installed-isolation-'))
   roots.push(root)
   return root
 }
@@ -30,11 +30,11 @@ afterEach(() => {
 describe.each([experimental, ...Object.values(EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS)])('installed default-product isolation: %s', (experimental) => {
   it('ignores development dependencies and unrelated installed experimental packages', () => {
     const root = fixture()
-    const entry = writePackage(root, '@anotherharness/ah', {
+    const entry = writePackage(root, '@squidharness/squid', {
       dependencies: { core: '1.0.0' },
       devDependencies: { [experimental]: '1.0.0' },
     })
-    writePackage(root, 'core', { peerDependencies: { '@anotherharness/ah': '1.0.0' } })
+    writePackage(root, 'core', { peerDependencies: { '@squidharness/squid': '1.0.0' } })
     writePackage(root, experimental, {})
 
     expect(verifyInstalledProductIsolation(entry)).toBe(2)
@@ -44,32 +44,32 @@ describe.each([experimental, ...Object.values(EXPERIMENTAL_PACKAGE_NAME_EXCEPTIO
     'rejects a transitive experimental %s',
     (section) => {
       const root = fixture()
-      const entry = writePackage(root, '@anotherharness/ah', { dependencies: { thirdParty: '1.0.0' } })
+      const entry = writePackage(root, '@squidharness/squid', { dependencies: { thirdParty: '1.0.0' } })
       writePackage(root, 'thirdParty', { [section]: { [experimental]: '1.0.0' } })
 
       expect(() => verifyInstalledProductIsolation(entry)).toThrow(
-        `@anotherharness/ah -> thirdParty -> ${experimental}`,
+        `@squidharness/squid -> thirdParty -> ${experimental}`,
       )
     },
   )
 
   it('skips the entry package\'s optional bundles, which must be installed, and still rejects other experimental edges', () => {
     const root = fixture()
-    const entry = writePackage(root, '@anotherharness/ah', { dependencies: { core: '1.0.0', [experimental]: '1.0.0' } })
+    const entry = writePackage(root, '@squidharness/squid', { dependencies: { core: '1.0.0', [experimental]: '1.0.0' } })
     writePackage(root, 'core', {})
-    writePackage(root, experimental, { dependencies: { '@anotherharness/ah-experimental-inner': '1.0.0' } })
+    writePackage(root, experimental, { dependencies: { '@squidharness/squid-experimental-inner': '1.0.0' } })
     expect(verifyInstalledProductIsolation(entry, [experimental])).toBe(2)
 
     writePackage(root, 'core', { dependencies: { [experimental]: '1.0.0' } })
     expect(() => verifyInstalledProductIsolation(entry, [experimental])).toThrow(`core -> ${experimental}`)
 
-    const missing = writePackage(root, '@anotherharness/ah-missing', { dependencies: { absent: '1.0.0' } })
-    expect(() => verifyInstalledProductIsolation(missing, ['absent'])).toThrow('optional bundle is missing: @anotherharness/ah-missing -> absent')
+    const missing = writePackage(root, '@squidharness/squid-missing', { dependencies: { absent: '1.0.0' } })
+    expect(() => verifyInstalledProductIsolation(missing, ['absent'])).toThrow('optional bundle is missing: @squidharness/squid-missing -> absent')
   })
 
   it('rejects experimental identities hidden behind an installed alias', () => {
     const root = fixture()
-    const entry = writePackage(root, '@anotherharness/ah', { dependencies: { safeName: 'file:../prototype' } })
+    const entry = writePackage(root, '@squidharness/squid', { dependencies: { safeName: 'file:../prototype' } })
     writePackage(root, 'safeName', { name: experimental })
 
     expect(() => verifyInstalledProductIsolation(entry)).toThrow(experimental)
@@ -77,7 +77,7 @@ describe.each([experimental, ...Object.values(EXPERIMENTAL_PACKAGE_NAME_EXCEPTIO
 
   it('rejects experimental npm aliases even when an optional package is omitted', () => {
     const root = fixture()
-    const entry = writePackage(root, '@anotherharness/ah', {
+    const entry = writePackage(root, '@squidharness/squid', {
       optionalDependencies: { safeName: `npm:${experimental}@1.0.0` },
     })
 
@@ -86,7 +86,7 @@ describe.each([experimental, ...Object.values(EXPERIMENTAL_PACKAGE_NAME_EXCEPTIO
 
   it('follows nested installations rather than an unrelated hoisted package', () => {
     const root = fixture()
-    const entry = writePackage(root, '@anotherharness/ah', { dependencies: { core: '1.0.0' } })
+    const entry = writePackage(root, '@squidharness/squid', { dependencies: { core: '1.0.0' } })
     writePackage(root, 'core', {})
     writePackage(entry, 'core', { dependencies: { [experimental]: '1.0.0' } })
 
@@ -95,14 +95,14 @@ describe.each([experimental, ...Object.values(EXPERIMENTAL_PACKAGE_NAME_EXCEPTIO
 
   it('permits missing optional packages and optional peers but rejects missing dependencies', () => {
     const root = fixture()
-    const entry = writePackage(root, '@anotherharness/ah', {
+    const entry = writePackage(root, '@squidharness/squid', {
       dependencies: { optional: '1.0.0' },
       optionalDependencies: { optional: '1.0.0' },
       peerDependencies: { peer: '1.0.0' },
       peerDependenciesMeta: { peer: { optional: true } },
     })
     expect(verifyInstalledProductIsolation(entry)).toBe(1)
-    writePackage(root, '@anotherharness/ah', { dependencies: { missing: '1.0.0' } })
+    writePackage(root, '@squidharness/squid', { dependencies: { missing: '1.0.0' } })
     expect(() => verifyInstalledProductIsolation(entry)).toThrow('dependency is missing')
   })
 })

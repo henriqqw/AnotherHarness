@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
 import { AgentPresetSectionController } from '../src/client/section-store.ts'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { ConfigFormSnapshot } from '@anotherharness/ah-client-ui-settings/client'
-import type { AgentPresetRow } from '@anotherharness/ah-agent-preset-registry/types'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { ConfigFormSnapshot } from '@squidharness/squid-client-ui-settings/client'
+import type { AgentPresetRow } from '@squidharness/squid-agent-preset-registry/types'
 import { en } from '../src/client/locales.ts'
 
 function fixture() {

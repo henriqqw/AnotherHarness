@@ -1,7 +1,7 @@
 /** Localized failures shared by direct removal and inline shortcut editing. */
-import type { ShortcutConfigSnapshot, ShortcutRuntime, ShortcutSaveResult } from '@anotherharness/ah-client-shortcuts/protocol'
-import type { ShortcutCatalogEntry } from '@anotherharness/ah-client-shortcuts/client'
-import type { PropsLocale } from '@anotherharness/ah-client-ui-slots'
+import type { ShortcutConfigSnapshot, ShortcutRuntime, ShortcutSaveResult } from '@squidharness/squid-client-shortcuts/protocol'
+import type { ShortcutCatalogEntry } from '@squidharness/squid-client-shortcuts/client'
+import type { PropsLocale } from '@squidharness/squid-client-ui-slots'
 
 /**
  * Identify the unreadable preferences, their recovery path, and the bindings still in use.

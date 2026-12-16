@@ -3,22 +3,22 @@
  * `schedule_delete` tools over the Host `ctx.schedule` service. Mounting the
  * plugin registers them in the mounting scope, so a preset decides which
  * agents receive them; every call acts on the calling Agent's Session.
- * @module @anotherharness/ah-tool-schedule
+ * @module @squidharness/squid-tool-schedule
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import { delegationDepthOf } from '@anotherharness/ah-subagent'
-import { defineTool } from '@anotherharness/ah-tools'
-import type { GenericCallView } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import { delegationDepthOf } from '@squidharness/squid-subagent'
+import { defineTool } from '@squidharness/squid-tools'
+import type { GenericCallView } from '@squidharness/squid-tools'
 import {
   MAX_TITLE_LENGTH, MIN_EVERY_INTERVAL_SECONDS, REQUIRED_TITLE_MESSAGE, ScheduleId, ScheduleInputError, scheduleView,
-} from '@anotherharness/ah-schedule'
+} from '@squidharness/squid-schedule'
 import type {
   AtInput, CronInput, DailyInput, WeeklyInput, InternalScheduleError, ScheduleCreateValue, ScheduleDeleteValue,
   ScheduleListValue, ScheduleTimingChange, ScheduleToolError, ScheduleUpdateValue,
-} from '@anotherharness/ah-schedule'
+} from '@squidharness/squid-schedule'
 
 /** Plugin name registered with the Loader. */
 export const name = 'tool-schedule'

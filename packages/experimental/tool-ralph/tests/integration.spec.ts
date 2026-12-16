@@ -2,17 +2,17 @@ import { describe, expect, it, onTestFinished } from 'vitest'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import { createUserMessage, ToolCallId  } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
-import SubagentRuntime from '@anotherharness/ah-subagent'
-import { STRUCTURED_OUTPUT_TOOL } from '@anotherharness/ah-subagent'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import * as spawn from '@anotherharness/ah-subagent-spawn-in-process'
-import PtcWorkflowEngine from '@anotherharness/ah-workflow-ptc'
+import { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import { createUserMessage, ToolCallId  } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
+import SubagentRuntime from '@squidharness/squid-subagent'
+import { STRUCTURED_OUTPUT_TOOL } from '@squidharness/squid-subagent'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import * as spawn from '@squidharness/squid-subagent-spawn-in-process'
+import PtcWorkflowEngine from '@squidharness/squid-workflow-ptc'
 import { MockAdapter, maxTokensResponse, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import * as toolRalph from '../src/index.ts'
 import { mountWorkflowRuntime } from '../../../workflow/workflow-ptc/tests/setup.ts'
@@ -21,7 +21,7 @@ type MockScript = ConstructorParameters<typeof MockAdapter>[0]
 const testToolSignal = new AbortController().signal
 
 async function mountExecution(ctx: Context): Promise<string> {
-  const cwd = await mkdtemp(join(tmpdir(), 'ah-ralph-'))
+  const cwd = await mkdtemp(join(tmpdir(), 'squid-ralph-'))
   onTestFinished(async () => {
     await ctx.fiber.dispose()
     await rm(cwd, { recursive: true, force: true })
@@ -51,7 +51,7 @@ async function mountRalph(script: MockScript, config: toolRalph.Config) {
   return { ctx, adapter, parentHandle, parent: parentHandle.agent }
 }
 
-describe('ah-tool-ralph over the real spawn and sandboxed PTC stack', () => {
+describe('squid-tool-ralph over the real spawn and sandboxed PTC stack', () => {
   it('uses distinct empty-seed children, shared cwd, and only the prior bounded handoff', { timeout: 90_000 }, async () => {
     const firstReport = {
       status: 'continue',

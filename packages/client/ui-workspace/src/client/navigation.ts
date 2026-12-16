@@ -1,7 +1,7 @@
 /** Workspace archive and directory UI capability. */
 
-import { Service, type Context } from '@anotherharness/cordis'
-import type { ClientRemote, DirectoryListing, DirectoryPlaces, RemoteFailure } from '@anotherharness/ah-api-remotes/client'
+import { Service, type Context } from '@squidharness/cordis'
+import type { ClientRemote, DirectoryListing, DirectoryPlaces, RemoteFailure } from '@squidharness/squid-api-remotes/client'
 import type {
   ISessions,
   SessionCreateError,
@@ -9,15 +9,15 @@ import type {
   SessionReference,
   SessionTarget,
   SessionListState,
-} from '@anotherharness/ah-api-session-controller/client'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { SubagentAddress } from '@anotherharness/ah-subagent/client'
+} from '@squidharness/squid-api-session-controller/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { SubagentAddress } from '@squidharness/squid-subagent/client'
 import type {
   IWorkspaces, WorkspaceId, WorkspaceSnapshot, WorkspaceView,
-} from '@anotherharness/ah-api-workspace-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type {} from '@anotherharness/ah-client-ui-layout/client'
-import type { DraftInitializationOptions } from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-api-workspace-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type {} from '@squidharness/squid-client-ui-layout/client'
+import type { DraftInitializationOptions } from '@squidharness/squid-client-ui-conversation/client'
 import type { RowToast } from './contract/slots.ts'
 import { pinOrderAccounts, pinOrderSource } from './pin-order.ts'
 import type { WorkspaceViewStoreActions } from './stores.ts'
@@ -129,7 +129,7 @@ export interface UiWorkspace {
   createDirectory(path: string, name: string): Promise<string>
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Cross-Controller Workspace navigation and directory UI capability. */
     uiWorkspace: UiWorkspace
@@ -151,7 +151,7 @@ class UiWorkspaceService extends Service implements UiWorkspace {
   private readonly connecting = new Map<WorkspaceId, Promise<SessionId>>()
   private readonly lifetime = new AbortController()
   private readonly selection = createSnapshotStore<MainSelection>(
-    {}, { persist: { name: 'ah.sessions.current' } },
+    {}, { persist: { name: 'squid.sessions.current' } },
   )
   private mainReference: SessionReference | undefined
 

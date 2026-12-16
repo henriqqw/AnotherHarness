@@ -1,6 +1,6 @@
 /** Download failures retain their cause locally and expose only safe, structured diagnostics to clients. */
-import type { SpeechDownloadFailure } from '@anotherharness/ah-experimental-speech-to-text/types'
-import { TimeoutReason } from '@anotherharness/ah-timeout'
+import type { SpeechDownloadFailure } from '@squidharness/squid-experimental-speech-to-text/types'
+import { TimeoutReason } from '@squidharness/squid-timeout'
 
 type FailureKind = Pick<SpeechDownloadFailure, 'reason' | 'code'>
 

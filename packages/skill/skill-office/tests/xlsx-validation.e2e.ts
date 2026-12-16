@@ -4,18 +4,18 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execa } from 'execa'
 import { describe, expect, it } from 'vitest'
-import { runLoaderSmoke } from '@anotherharness/ah-loader-smoke'
-import { readImageFile } from '@anotherharness/ah-attachment-local'
-import { parseSessionLog } from '@anotherharness/ah-llm-replay'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import { runLoaderSmoke } from '@squidharness/squid-loader-smoke'
+import { readImageFile } from '@squidharness/squid-attachment-local'
+import { parseSessionLog } from '@squidharness/squid-llm-replay'
+import type { SessionEvent } from '@squidharness/squid-session'
 
 const repo = fileURLToPath(new URL('../../../../', import.meta.url))
-// AH_PRIMARY_RUNTIME names the same runtime.json + dependencies/ payload used by shipped deployments.
-const runtime = process.env.AH_PRIMARY_RUNTIME
+// SQUID_PRIMARY_RUNTIME names the same runtime.json + dependencies/ payload used by shipped deployments.
+const runtime = process.env.SQUID_PRIMARY_RUNTIME
 const python = runtime && join(runtime, 'dependencies/python', process.platform === 'win32' ? 'python.exe' : 'bin/python3')
 const model = process.env.MODEL_NAME ?? 'deepseek-flash'
 // Development gateways can expose Chat Completions without the official Messages API.
-const completions = process.env.AH_OFFICE_TEST_API === 'openai-completions'
+const completions = process.env.SQUID_OFFICE_TEST_API === 'openai-completions'
 
 const seed = `
 import sys
@@ -70,7 +70,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY || !runtime)('Excel validation sco
     let fixtureCalls: { args: string[]; status: number | null }[] = []
     await runLoaderSmoke({
       label: `Excel ${kind} validation`,
-      tempDirPrefix: 'ah-xlsx-validation-',
+      tempDirPrefix: 'squid-xlsx-validation-',
       binScript: join(repo, 'apps/cli/src/bin.ts'),
       sourceImport: 'tsx/esm',
       tsconfigPath: join(repo, 'tsconfig.base.json'),
@@ -80,10 +80,10 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY || !runtime)('Excel validation sco
       ],
       processTimeoutMs: 110_000,
       env: {
-        AH_PRIMARY_RUNTIME: runtime,
-        AH_PERMISSION_MODE: 'danger-full-access',
-        AH_TELEMETRY_DISABLED: '1',
-        AH_TOOLS_MODE: 'native',
+        SQUID_PRIMARY_RUNTIME: runtime,
+        SQUID_PERMISSION_MODE: 'danger-full-access',
+        SQUID_TELEMETRY_DISABLED: '1',
+        SQUID_TOOLS_MODE: 'native',
       },
       async prepare(cwd) {
         await execa(python!, ['-c', seed, kind], { cwd })
@@ -115,8 +115,8 @@ process.exitCode = result.status ?? 1;
         }
         await writeFile(join(cwd, 'office.patch.json'), JSON.stringify([
           { insert: [
-            { id: 'office-validation', name: '@anotherharness/ah-skill-office', ...kind === 'blank' ? { config: { cli: fixtureCli } } : {} },
-            { id: 'office-dependencies', name: '@anotherharness/ah-tool-workspace-dependencies', config: { source: runtime } },
+            { id: 'office-validation', name: '@squidharness/squid-skill-office', ...kind === 'blank' ? { config: { cli: fixtureCli } } : {} },
+            { id: 'office-dependencies', name: '@squidharness/squid-tool-workspace-dependencies', config: { source: runtime } },
           ] },
           ...completions ? [
             { id: 'llm-deepseek', disabled: true },
@@ -129,7 +129,7 @@ process.exitCode = result.status ?? 1;
             models: [{ id: model, contextWindow: 128000, maxTokens: 8192, inputModalities: ['text', 'image'] }],
           } }],
           { id: 'agent-default-model', config: { provider: completions ? 'office-test' : 'deepseek-official', model } },
-          { id: 'attachment-local', config: { ahHome: join(cwd, '.image-store') } },
+          { id: 'attachment-local', config: { squidHome: join(cwd, '.image-store') } },
           { id: 'session-persistence-jsonl', config: { root: join(cwd, '.sessions'), compression: 'none' } },
         ]))
       },

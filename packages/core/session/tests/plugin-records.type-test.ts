@@ -1,7 +1,7 @@
 /** Compile-time calls to the public plugin-record writer; excluded from production declarations. */
-import { appendPluginRecord, pluginRecordOf } from '@anotherharness/ah-session'
-import type { Session, SessionEvent } from '@anotherharness/ah-session'
-import type { LlmCallConfig, RequestUserInput } from '@anotherharness/ah-llm'
+import { appendPluginRecord, pluginRecordOf } from '@squidharness/squid-session'
+import type { Session, SessionEvent } from '@squidharness/squid-session'
+import type { LlmCallConfig, RequestUserInput } from '@squidharness/squid-llm'
 
 /** An independent request with domain interfaces and immutable message arrays. */
 export interface PluginRequestFixture {
@@ -9,7 +9,7 @@ export interface PluginRequestFixture {
   readonly messages: readonly RequestUserInput[]
 }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface PluginRecordMap {
     'plugin:test/state': { count: number }
     'plugin:test/echo': Record<string, never>

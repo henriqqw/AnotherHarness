@@ -1,0 +1,8 @@
+version: 1
+scenario: subagent-squid-sdk-diagnostic
+profile: sdk
+composition: sdk-squid-sdk-diagnostic
+recording: live
+header:
+  class: sdk-squid-sdk-diagnostic
+  pin: true

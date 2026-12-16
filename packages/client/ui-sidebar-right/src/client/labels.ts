@@ -5,9 +5,9 @@
  * handed over from here. This is a projection of the dictionary, not a second
  * home for copy: the strings live in `locales.ts`.
  */
-import type { ShortcutCatalogEntry } from '@anotherharness/ah-client-shortcuts/client'
-import type { DockLabels } from '@anotherharness/ah-client-ui-dockkit'
-import type { TranslateNS } from '@anotherharness/ah-client-locale/client'
+import type { ShortcutCatalogEntry } from '@squidharness/squid-client-shortcuts/client'
+import type { DockLabels } from '@squidharness/squid-client-ui-dockkit'
+import type { TranslateNS } from '@squidharness/squid-client-locale/client'
 
 /**
  * Project the dictionary into the kit's label contract.

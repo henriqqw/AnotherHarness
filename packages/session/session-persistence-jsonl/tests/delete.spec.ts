@@ -2,9 +2,9 @@
 import { mkdtemp, readdir, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import { SessionAlreadyOwnedError } from '@anotherharness/ah-session-persistence'
-import { SessionId, SessionSeq } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import { SessionAlreadyOwnedError } from '@squidharness/squid-session-persistence'
+import { SessionId, SessionSeq } from '@squidharness/squid-session'
 import { afterEach, describe, expect, it } from 'vitest'
 import JsonlSessionPersistence from '../src/index.ts'
 
@@ -16,7 +16,7 @@ afterEach(async () => {
 })
 
 async function persistence() {
-  const root = await mkdtemp(join(tmpdir(), 'ah-delete-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-delete-'))
   roots.push(root)
   const ctx = new Context()
   contexts.push(ctx)

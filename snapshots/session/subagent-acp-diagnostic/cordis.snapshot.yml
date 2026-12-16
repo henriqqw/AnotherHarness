@@ -1,14 +1,14 @@
 # Keyless twin of subagent-acp-diagnostic.cordis.yml: keep the real ACP child
 # permission-denial path and replace only the external parent model adapter.
 - id: llm-deepseek
-  name: '@anotherharness/ah-llm-deepseek-api-key'
+  name: '@squidharness/squid-llm-deepseek-api-key'
   disabled: true
 
 - insert:
     - id: acp-diagnostic-settlement-order
       name: './settlement-order.mjs'
     - id: llm-replay
-      name: '@anotherharness/ah-llm-replay'
+      name: '@squidharness/squid-llm-replay'
       config:
         providers:
           - id: deepseek-official
@@ -17,18 +17,18 @@
               - id: deepseek-v4-flash
               - id: deepseek-v4-pro
     - id: subagent-acp-diagnostic
-      name: '@anotherharness/ah-subagent-acp'
+      name: '@squidharness/squid-subagent-acp'
       config:
         providerName: acp-diagnostic
         command: !!js process.execPath
         args:
-          - !!js "decodeURIComponent(new URL('../../../packages/subagent/subagent-acp/tests/mock-acp-server.ts', 'file://' + process.env.AH_SNAPSHOT_FILE).pathname)"
+          - !!js "decodeURIComponent(new URL('../../../packages/subagent/subagent-acp/tests/mock-acp-server.ts', 'file://' + process.env.SQUID_SNAPSHOT_FILE).pathname)"
         permission: reject
         env:
           MOCK_PERMISSION: '1'
           MOCK_TOOL_KIND: execute
     - id: tool-subagent-acp-diagnostic
-      name: '@anotherharness/ah-tool-subagent'
+      name: '@squidharness/squid-tool-subagent'
       config:
         provider: acp-diagnostic
         toolName: subagent_acp

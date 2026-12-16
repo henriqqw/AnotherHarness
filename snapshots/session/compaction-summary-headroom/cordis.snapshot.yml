@@ -5,17 +5,17 @@
   disabled: true
 
 - id: llm-deepseek
-  name: '@anotherharness/ah-llm-deepseek-api-key'
+  name: '@squidharness/squid-llm-deepseek-api-key'
   disabled: true
 
 - id: session-persistence-jsonl
-  name: '@anotherharness/ah-session-persistence-jsonl'
+  name: '@squidharness/squid-session-persistence-jsonl'
   config:
-    root: !!js ahHomePath('sessions')
+    root: !!js squidHomePath('sessions')
     compression: none
 
 - id: compaction-basic
-  name: '@anotherharness/ah-compaction-basic'
+  name: '@squidharness/squid-compaction-basic'
   config:
     thresholdRatio: 0.8
     headroomTokens: 1800
@@ -23,7 +23,7 @@
 
 - insert:
     - id: llm-replay
-      name: '@anotherharness/ah-llm-replay'
+      name: '@squidharness/squid-llm-replay'
       config:
         providers:
           - id: deepseek-official

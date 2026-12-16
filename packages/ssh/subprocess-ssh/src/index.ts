@@ -1,14 +1,14 @@
 /** Remote subprocess and PTY handles with independent SSH streams and helper-owned process lifetimes. */
 import { Duplex, PassThrough, type Readable, type Writable } from 'node:stream'
 import type { Socket } from 'node:net'
-import { Context } from '@anotherharness/cordis'
-import { SubprocessRuntime, SubprocessExecutableNotFoundError } from '@anotherharness/ah-subprocess'
-import type { SubprocessCollectedOutputs, SubprocessHandle, SubprocessOutcome, SubprocessOutputMode, SubprocessSpawnSpec, SubprocessTerminalHandle, SubprocessTerminalEnvironment, SubprocessTerminalSignal, SubprocessTerminalSpawnSpec } from '@anotherharness/ah-subprocess'
-import { OutputCollector } from '@anotherharness/ah-subprocess-local/output'
-import type { SshConnection } from '@anotherharness/ah-ssh'
-import { doneSchema, foregroundSchema, terminalActivitySchema, outputSnapshotFrameLimit, outputSnapshotSchema, preparedSchema, remotePath, streamEndpointSchema } from '@anotherharness/ah-ssh/schemas'
-import type { SshProcessId } from '@anotherharness/ah-ssh/schemas'
-import { SshRpcPeer, RemoteOperationError } from '@anotherharness/ah-ssh/protocol'
+import { Context } from '@squidharness/cordis'
+import { SubprocessRuntime, SubprocessExecutableNotFoundError } from '@squidharness/squid-subprocess'
+import type { SubprocessCollectedOutputs, SubprocessHandle, SubprocessOutcome, SubprocessOutputMode, SubprocessSpawnSpec, SubprocessTerminalHandle, SubprocessTerminalEnvironment, SubprocessTerminalSignal, SubprocessTerminalSpawnSpec } from '@squidharness/squid-subprocess'
+import { OutputCollector } from '@squidharness/squid-subprocess-local/output'
+import type { SshConnection } from '@squidharness/squid-ssh'
+import { doneSchema, foregroundSchema, terminalActivitySchema, outputSnapshotFrameLimit, outputSnapshotSchema, preparedSchema, remotePath, streamEndpointSchema } from '@squidharness/squid-ssh/schemas'
+import type { SshProcessId } from '@squidharness/squid-ssh/schemas'
+import { SshRpcPeer, RemoteOperationError } from '@squidharness/squid-ssh/protocol'
 import { z } from 'zod'
 
 function environment(env?: NodeJS.ProcessEnv): Record<string, string | null> | undefined {

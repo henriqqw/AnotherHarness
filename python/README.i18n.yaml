@@ -2,15 +2,15 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write python/README.md
-/anotherharness-python-sdk:
-  en: 56440849836776e4
-  zh: 98f6e5b8415797ff
-/anotherharness-python-sdk/packages:
-  en: a6d44fbb15ca5d93
-  zh: b659d3cf74155ecb
-/anotherharness-python-sdk/behavior:
-  en: 7ddffa4880630016
-  zh: 0a27f9c4247f05d5
-/anotherharness-python-sdk/contributor-workflows:
+/squid-python-sdk:
+  en: f8d5966e08bb7854
+  zh: 098ce3c02ce3ddef
+/squid-python-sdk/packages:
+  en: 5a990945a13df188
+  zh: 6d6fec1abab1f598
+/squid-python-sdk/behavior:
+  en: bb7bc715eef6fbb2
+  zh: 24466fd5387583da
+/squid-python-sdk/contributor-workflows:
   en: 9505f6f83d986524
   zh: edb335960b15d52e

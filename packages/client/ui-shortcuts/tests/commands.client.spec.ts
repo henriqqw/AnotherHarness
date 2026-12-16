@@ -2,10 +2,10 @@
 import { describe, expect, onTestFinished, vi } from 'vitest'
 import { createElement, Fragment, useSyncExternalStore } from 'react'
 import { act, cleanup, render } from '@testing-library/react'
-import { createClientTest, webApp } from '@anotherharness/ah-client-test-runtime/src/assembly/index.ts'
-import { Modal } from '@anotherharness/ah-client-ui-primitives'
-import type {} from '@anotherharness/ah-client-shortcuts/client'
-import type { DesktopKeyboardApi, DesktopShortcutInput, ShortcutCommandId } from '@anotherharness/ah-client-shortcuts/protocol'
+import { createClientTest, webApp } from '@squidharness/squid-client-test-runtime/src/assembly/index.ts'
+import { Modal } from '@squidharness/squid-client-ui-primitives'
+import type {} from '@squidharness/squid-client-shortcuts/client'
+import type { DesktopKeyboardApi, DesktopShortcutInput, ShortcutCommandId } from '@squidharness/squid-client-shortcuts/protocol'
 import type { createSettingsShellStore } from '../../ui-settings-general/src/client/shell-store.ts'
 import type { createLayoutStore } from '../../ui-layout/src/client/stores.ts'
 import type { ReferenceInjected } from '../src/client/Reference.tsx'
@@ -42,25 +42,25 @@ describe('assembled shortcut command owners', () => {
     expect(fixedIds()).toEqual(expect.arrayContaining(conversationIds))
     expect(shortcuts.fixedCatalog.getSnapshot().find(row => row.id === 'response.stop'))
       .toMatchObject({ group: 'input', keys: ['Esc', 'Esc'] })
-    await client.unload('@anotherharness/ah-client-ui-shortcuts')
+    await client.unload('@squidharness/squid-client-ui-shortcuts')
     expect(fixedIds()).toEqual(expect.arrayContaining(conversationIds))
     expect(fixedIds()).not.toContain('fixed.move')
-    await client.unload('@anotherharness/ah-client-ui-conversation')
+    await client.unload('@squidharness/squid-client-ui-conversation')
     for (const id of conversationIds) expect(fixedIds()).not.toContain(id)
-    for (const owner of ['ui-settings-general', 'ui-layout']) await client.unload(`@anotherharness/ah-client-${owner}`)
+    for (const owner of ['ui-settings-general', 'ui-layout']) await client.unload(`@squidharness/squid-client-${owner}`)
     expect(ownedRows()).toEqual([])
     expect(shortcuts.fixedCatalog.getSnapshot().some(row => row.id.startsWith('fixed.'))).toBe(false)
   }, 60_000)
 
   it('toggles foreground dialogs, permits shortcuts above settings, and blocks settings behind shortcuts', async ({ start }) => {
     const previous = document.documentElement.dataset.platform
-    const previousBridge = Object.getOwnPropertyDescriptor(window, 'ahDesktop')
+    const previousBridge = Object.getOwnPropertyDescriptor(window, 'squidDesktop')
     const listeners = new Set<(input: DesktopShortcutInput) => void>()
     const keyboard: DesktopKeyboardApi = {
       subscribe: (listener) => { listeners.add(listener); return () => { listeners.delete(listener) } },
       closeWindow: async () => {},
     }
-    Object.defineProperty(window, 'ahDesktop', { configurable: true, value: { keyboard } })
+    Object.defineProperty(window, 'squidDesktop', { configurable: true, value: { keyboard } })
     document.documentElement.dataset.platform = 'darwin'
     const modal = document.createElement('div')
     modal.setAttribute('role', 'dialog')
@@ -68,8 +68,8 @@ describe('assembled shortcut command owners', () => {
     onTestFinished(() => {
       cleanup()
       modal.remove()
-      if (previousBridge === undefined) Reflect.deleteProperty(window, 'ahDesktop')
-      else Object.defineProperty(window, 'ahDesktop', previousBridge)
+      if (previousBridge === undefined) Reflect.deleteProperty(window, 'squidDesktop')
+      else Object.defineProperty(window, 'squidDesktop', previousBridge)
       if (previous === undefined) delete document.documentElement.dataset.platform
       else document.documentElement.dataset.platform = previous
     })

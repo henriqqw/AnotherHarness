@@ -1,5 +1,5 @@
 /**
- * SessionTelemetryBackend Service Definition for the AnotherHarness.
+ * SessionTelemetryBackend Service Definition for the SQUID.
  *
  * This package owns the CAPTURE side of session-event reporting — the complete
  * one-record-per-event ledger mirror, what records carry, when
@@ -11,13 +11,13 @@
  * backend responsibilities are documented in the
  * [Session telemetry reference](../README.md#understand-the-implementation).
  *
- * @module @anotherharness/ah-session-telemetry
+ * @module @squidharness/squid-session-telemetry
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import type { SessionEvent, SessionId } from '@anotherharness/ah-session'
+import { Context, Service } from '@squidharness/cordis'
+import type { SessionEvent, SessionId } from '@squidharness/squid-session'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     sessionTelemetry: SessionTelemetryBackend
   }

@@ -1,8 +1,8 @@
 /** Page-store join: directory × namespaces × credentials, with last-good rows on failure. */
 import { describe, expect, it } from 'vitest'
-import type { RpcResponse } from '@anotherharness/ah-api-remotes/client'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
-import { SettingsDescribeMirror } from '@anotherharness/ah-client-ui-settings/src/client/settings-mirror.ts'
+import type { RpcResponse } from '@squidharness/squid-api-remotes/client'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
+import { SettingsDescribeMirror } from '@squidharness/squid-client-ui-settings/src/client/settings-mirror.ts'
 import { settingsSchema } from './settings-schema.client.ts'
 import { joinProviderDirectory, ModelsSettingsStore, providerUsable } from '../src/client/store.ts'
 

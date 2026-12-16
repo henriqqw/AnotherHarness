@@ -4,14 +4,14 @@
  * registration follows the slot declaration, resolves the per-session controller from the slot's
  * sessionId, and unregisters on fiber teardown.
  */
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it } from 'vitest'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { createScope, scopeOf } from '@anotherharness/ah-api-session-controller/client'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { apply, inject, InputTriggerService } from '@anotherharness/ah-client-ui-input-trigger/client'
-import type { MenuViewInjected } from '@anotherharness/ah-client-ui-input-trigger/client'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { createScope, scopeOf } from '@squidharness/squid-api-session-controller/client'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { apply, inject, InputTriggerService } from '@squidharness/squid-client-ui-input-trigger/client'
+import type { MenuViewInjected } from '@squidharness/squid-client-ui-input-trigger/client'
 
 const sid = (k: string): SessionId => k as SessionId
 

@@ -2,8 +2,8 @@
 /** Spec workspace/0001 AC-7, AC-11: plugin wiring, the close guard and prompt, and tabs following moves. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
-import { Context } from '@anotherharness/cordis'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
+import { Context } from '@squidharness/cordis'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
 import { apply, CODE_EDITOR_ALT_ID, CODE_EDITOR_ID, DOCUMENT_TAB_KIND, EDITOR_SUFFIXES, inject, RENDERED_SUFFIXES } from '../src/client/index.ts'
 import { apply as hostApply } from '../src/index.ts'
 import { ClosePrompt, type ClosePromptInjected } from '../src/client/ClosePrompt.tsx'
@@ -12,7 +12,7 @@ import { LazyEditorBody } from '../src/client/LazyEditorBody.tsx'
 import type { GuardedTab } from '../src/client/close-prompt.ts'
 import { en, zh } from '../src/client/locales.ts'
 
-const A = 'ah-resource://file/session/s-1/src/a.ts'
+const A = 'squid-resource://file/session/s-1/src/a.ts'
 
 interface Recorded {
   readonly name: string
@@ -134,8 +134,8 @@ describe('ui-code-editor apply', () => {
   it('AC-11: follows moves from the Files tree and opens definitions at a position', async () => {
     const { ctx, registered, sidebar } = await boot()
     const body = registered[1]?.inject() as EditorBodyInjected
-    ctx.emit('workspace-file/moved', 's-1', A, 'ah-resource://file/session/s-1/src/b.ts')
-    expect(sidebar.openResource).toHaveBeenCalledWith('ah-resource://file/session/s-1/src/b.ts', { replaceTab: 't1' })
+    ctx.emit('workspace-file/moved', 's-1', A, 'squid-resource://file/session/s-1/src/b.ts')
+    expect(sidebar.openResource).toHaveBeenCalledWith('squid-resource://file/session/s-1/src/b.ts', { replaceTab: 't1' })
     ctx.emit('workspace-file/moved', 's-1', A, undefined)
     expect(sidebar.closeIn).toHaveBeenCalledWith('s-1', 't1')
     body.openAt({ address: A, line: 4, column: 2, label: 'src/a.ts' })

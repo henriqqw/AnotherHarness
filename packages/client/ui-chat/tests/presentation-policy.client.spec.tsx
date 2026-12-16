@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { act, cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { bindSnapshotSelector } from '@anotherharness/ah-client-test-runtime'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { bindSnapshotSelector } from '@squidharness/squid-client-test-runtime'
 import type { TranscriptViewMode } from '../src/chat-settings.ts'
 import { COLLAPSE_TIMINGS, derivePresentationPolicy, presentationPolicyFor, type ChatPresentationPolicy, type CollapseTiming } from '../src/client/presentation-policy.ts'
 

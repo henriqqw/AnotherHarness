@@ -3,11 +3,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import type { Agent } from '@anotherharness/ah-agent'
-import CommandRuntime from '@anotherharness/ah-commands'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import type { Agent } from '@squidharness/squid-agent'
+import CommandRuntime from '@squidharness/squid-commands'
 import {
   CompactionId,
   CompactionEngine,
@@ -15,9 +15,9 @@ import {
   type CompactionResult,
   type CompactionTrigger,
   type ManualCompactAgentContext,
-} from '@anotherharness/ah-compaction'
-import * as commandCompact from '@anotherharness/ah-command-compact'
-import { Session, SessionId, SessionSeq } from '@anotherharness/ah-session'
+} from '@squidharness/squid-compaction'
+import * as commandCompact from '@squidharness/squid-command-compact'
+import { Session, SessionId, SessionSeq } from '@squidharness/squid-session'
 
 const COMPACTION_ID = CompactionId('loader-command-compact-test')
 
@@ -81,12 +81,12 @@ afterEach(async () => {
 
 describe('command-compact real Loader composition', () => {
   it('discovers and executes /compact through the assembled command plane', async () => {
-    root = await mkdtemp(join(tmpdir(), 'ah-command-compact-loader-'))
+    root = await mkdtemp(join(tmpdir(), 'squid-command-compact-loader-'))
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
-      "- name: '@anotherharness/ah-commands'",
+      "- name: '@squidharness/squid-commands'",
       "- name: '@test/compact-backend'",
-      "- name: '@anotherharness/ah-command-compact'",
+      "- name: '@squidharness/squid-command-compact'",
       '',
     ].join('\n'))
 
@@ -95,9 +95,9 @@ describe('command-compact real Loader composition', () => {
     await context.plugin(Loader)
     context.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@anotherharness/ah-commands', CommandRuntime],
+      ['@squidharness/squid-commands', CommandRuntime],
       ['@test/compact-backend', LoaderCompactionEngine],
-      ['@anotherharness/ah-command-compact', commandCompact],
+      ['@squidharness/squid-command-compact', commandCompact],
     ])
     context.loader.internal = {
       version: 'v2',
@@ -120,7 +120,7 @@ describe('command-compact real Loader composition', () => {
       reserveTurnAdmission: () => () => undefined,
     } as unknown as Agent
     expect(context.commands.list(agent)).toContainEqual({
-      definitionId: '@anotherharness/ah-command-compact',
+      definitionId: '@squidharness/squid-command-compact',
       name: 'compact',
       description: 'Compact older conversation history',
     })

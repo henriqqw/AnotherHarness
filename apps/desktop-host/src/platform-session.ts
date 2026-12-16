@@ -1,6 +1,6 @@
 /** Keeps Electron's private Platform credentials bound to the active account provider. */
-import type { Context } from '@anotherharness/cordis'
-import type { PlatformSession } from '@anotherharness/ah-deepseek-account'
+import type { Context } from '@squidharness/cordis'
+import type { PlatformSession } from '@squidharness/squid-deepseek-account'
 
 /**
  * Publish account sessions for each provider lifetime, clearing them on removal or stream termination.

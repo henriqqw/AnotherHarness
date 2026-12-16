@@ -8,7 +8,7 @@
  * lives in acl.spec.ts (win32 only).
  */
 
-import { Win32Error } from '@anotherharness/ah-win32-process'
+import { Win32Error } from '@squidharness/squid-win32-process'
 import { describe, expect, it, vi } from 'vitest'
 import koffi from 'koffi'
 

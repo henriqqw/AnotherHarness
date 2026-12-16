@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write native/README.md
 /native:
-  en: fe02bdda365280b0
-  zh: 6147f0f04e37dfb7
+  en: 84c8ba724168e327
+  zh: 8d222dd7c59fd9bf
 /native/workspace-and-release-boundary:
   en: f4671495c42b485f
   zh: 91f78f3ca9e1274e

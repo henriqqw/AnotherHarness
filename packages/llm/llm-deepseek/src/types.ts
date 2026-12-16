@@ -1,9 +1,9 @@
 /** Model catalog and request-local dependencies for DeepSeek Messages. */
 import type {
   ImageAttachmentAccess, LlmHealthRequest, LlmModelInfo, ModelModality, ResolvedRetryPolicy, SystemPromptUpdate, ToolUpdate,
-} from '@anotherharness/ah-llm'
-import type { AttachmentStore, ImageAttachmentRef } from '@anotherharness/ah-attachment'
-import type { DeepSeekLlmApiExtensionRequest, PreparedDeepSeekLlmApiExtensions } from '@anotherharness/ah-deepseek-llm-api-extensions'
+} from '@squidharness/squid-llm'
+import type { AttachmentStore, ImageAttachmentRef } from '@squidharness/squid-attachment'
+import type { DeepSeekLlmApiExtensionRequest, PreparedDeepSeekLlmApiExtensions } from '@squidharness/squid-deepseek-llm-api-extensions'
 import type { DeepSeekFileStore, DeepSeekFilePolicy } from './file-store.ts'
 
 /** One optional model entry advertised by the direct-fetch adapter. */

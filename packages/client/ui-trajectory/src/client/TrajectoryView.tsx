@@ -4,10 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type {
   AssistantBlock, AssistantMessageNode, ConvViewProps, MessageImageLoader, RenderMessageImages,
   ToolCallBlock,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type { InjectFace, PropsLocale, PropsRenderSlots } from '@anotherharness/ah-client-ui-slots'
-import type { SnapshotStore } from '@anotherharness/ah-client-store'
-import type { JsonTreeProps } from '@anotherharness/ah-client-ui-primitives'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type { InjectFace, PropsLocale, PropsRenderSlots } from '@squidharness/squid-client-ui-slots'
+import type { SnapshotStore } from '@squidharness/squid-client-store'
+import type { JsonTreeProps } from '@squidharness/squid-client-ui-primitives'
 import {
   TrajectoryTable,
   type TrajectoryRequestNumber,

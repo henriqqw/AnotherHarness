@@ -1,7 +1,7 @@
 /** Wire messages for Gateway-owned Remote streams and event-result RPCs. */
 
-import type { Branded } from '@anotherharness/ah-brand'
-import { isRemoteJsonValue } from '@anotherharness/ah-typert-protocol'
+import type { Branded } from '@squidharness/squid-brand'
+import { isRemoteJsonValue } from '@squidharness/squid-typert-protocol'
 
 /** Exact WebSocket route carrying every Typert Remote stream. */
 export const REMOTE_STREAM_MUX_PATH = '/api/remote.mux'

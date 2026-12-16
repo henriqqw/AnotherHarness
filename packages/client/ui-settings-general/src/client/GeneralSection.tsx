@@ -1,5 +1,5 @@
 /** The General section: one column rendering feature-owned item contributions. */
-import type { HostObservable, InjectFace, PropsRenderSlots, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import type { HostObservable, InjectFace, PropsRenderSlots, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import css from './GeneralSection.module.css'
 
 /** The General entry's injected face: the row ids in ledger order. */

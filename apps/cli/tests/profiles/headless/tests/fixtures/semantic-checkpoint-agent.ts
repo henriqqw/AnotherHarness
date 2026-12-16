@@ -3,8 +3,8 @@
  * @module semantic-checkpoint-agent
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type { SessionId } from '@anotherharness/ah-session'
+import type { Context } from '@squidharness/cordis'
+import type { SessionId } from '@squidharness/squid-session'
 
 /** Fixture plugin name. */
 export const name = 'semantic-checkpoint-agent'

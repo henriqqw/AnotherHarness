@@ -1,8 +1,8 @@
 /** Native JSONL reads enforce developer relationships before exposing stored data. */
-import { Context } from '@anotherharness/cordis'
-import { SESSION_FORMAT_VERSION, SessionId } from '@anotherharness/ah-session'
-import { SessionPersistenceCorruptionError } from '@anotherharness/ah-session-persistence'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
+import { Context } from '@squidharness/cordis'
+import { SESSION_FORMAT_VERSION, SessionId } from '@squidharness/squid-session'
+import { SessionPersistenceCorruptionError } from '@squidharness/squid-session-persistence'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -19,7 +19,7 @@ const developer = { type: 'developer/message', surfaceOp: 'append', data: {
 
 describe.each(modes)('native developer admission ($compression, $access)', ({ compression, access }) => {
   async function stored(event: object, corruptPrefix = false) {
-    const root = await mkdtemp(join(tmpdir(), 'ah-native-developer-'))
+    const root = await mkdtemp(join(tmpdir(), 'squid-native-developer-'))
     const ctx = new Context()
     onTestFinished(async () => {
       try {

@@ -3,7 +3,7 @@ description: "由支持图片的模型路由生成图片描述，供所选模型
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-llm-vision-bridge
+# @squidharness/squid-llm-vision-bridge
 
 [English](README.md) | 中文
 
@@ -28,7 +28,7 @@ kind: "package-reference"
 以显式路由挂载本服务一次。随附的 base 使用 DeepSeek-V4.1-Flash 挂载它：
 
 ```yaml
-- name: '@anotherharness/ah-llm-vision-bridge'
+- name: '@squidharness/squid-llm-vision-bridge'
   config:
     provider: deepseek-official
     model: deepseek-flash

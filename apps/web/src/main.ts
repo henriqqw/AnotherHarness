@@ -1,14 +1,14 @@
 /** Browser entry for the Web client. */
-import '@anotherharness/ah-client-ui-theme/brand-font.css'
-import { AppWebEntry, applyIndexInjections } from '@anotherharness/ah-client-web'
+import '@squidharness/squid-client-ui-theme/brand-font.css'
+import { AppWebEntry, applyIndexInjections } from '@squidharness/squid-client-web'
 
 interface DesktopBootGlobal {
-  ahDesktopBoot?: {
+  squidDesktopBoot?: {
     failed(message: string): Promise<void>
     ready(): Promise<{ injections: Parameters<typeof applyIndexInjections>[0]; streamBaseUrl: string }>
   }
 }
-const desktop = (globalThis as DesktopBootGlobal).ahDesktopBoot
+const desktop = (globalThis as DesktopBootGlobal).squidDesktopBoot
 const reportFailure = (reason: unknown): void => {
   if (desktop === undefined) throw reason
   void desktop.failed(reason instanceof Error ? reason.message : String(reason)).catch(console.error)
@@ -19,11 +19,11 @@ try {
   if (el === null) throw new Error('web app: missing #root')
   const entry = new AppWebEntry(el)
   if (desktop !== undefined) {
-    const gate = (globalThis as { __AH_BOOT_READY__?: PromiseWithResolvers<void> }).__AH_BOOT_READY__
+    const gate = (globalThis as { __SQUID_BOOT_READY__?: PromiseWithResolvers<void> }).__SQUID_BOOT_READY__
     if (gate === undefined) throw new Error('desktop web: boot readiness is missing')
     void desktop.ready().then(async ({ injections, streamBaseUrl }) => {
-      const transport = globalThis as { __AH_TRANSPORT__?: { ownsHost: boolean; streamBaseUrl: string } }
-      transport.__AH_TRANSPORT__ = { ownsHost: true, streamBaseUrl }
+      const transport = globalThis as { __SQUID_TRANSPORT__?: { ownsHost: boolean; streamBaseUrl: string } }
+      transport.__SQUID_TRANSPORT__ = { ownsHost: true, streamBaseUrl }
       await applyIndexInjections(injections, src => new Promise<void>((resolve, reject) => {
         const script = document.createElement('script')
         script.src = src

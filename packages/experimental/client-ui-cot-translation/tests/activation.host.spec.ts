@@ -4,15 +4,15 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@anotherharness/ah-agent-loop-testkit'
-import SessionController from '@anotherharness/ah-api-session-controller'
-import Translator from '@anotherharness/ah-experimental-translator'
-import { SESSION_FORMAT_VERSION, SessionId, SessionSeq } from '@anotherharness/ah-session'
-import JsonlPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import SessionQuery from '@anotherharness/ah-session-query'
-import TypertRegistry from '@anotherharness/ah-typert-registry'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
+import { Context } from '@squidharness/cordis'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@squidharness/squid-agent-loop-testkit'
+import SessionController from '@squidharness/squid-api-session-controller'
+import Translator from '@squidharness/squid-experimental-translator'
+import { SESSION_FORMAT_VERSION, SessionId, SessionSeq } from '@squidharness/squid-session'
+import JsonlPersistence from '@squidharness/squid-session-persistence-jsonl'
+import SessionQuery from '@squidharness/squid-session-query'
+import TypertRegistry from '@squidharness/squid-typert-registry'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
 import { afterEach, expect, it, vi } from 'vitest'
 import CotTranslationController from '../src/index.ts'
 
@@ -29,7 +29,7 @@ afterEach(async () => {
 })
 
 async function fixture(origin?: 'subagent') {
-  const root = await mkdtemp(join(tmpdir(), 'ah-cot-activation-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-cot-activation-'))
   cleanups.push(async () => { await rm(root, { recursive: true, force: true }) })
   const requests: string[] = []
   const server = createServer((request, response) => {

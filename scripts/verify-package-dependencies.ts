@@ -19,9 +19,9 @@ import {
 } from './verify-client-packages.ts'
 
 const GATE = 'verify-package-dependencies'
-const CORDIS = '@anotherharness/cordis'
+const CORDIS = '@squidharness/cordis'
 function workspaceRange(name: string): 'workspace:*' | 'workspace:~' {
-  return name === '@anotherharness/ah' || name.startsWith('@anotherharness/ah-') ? 'workspace:*' : 'workspace:~'
+  return name === '@squidharness/squid' || name.startsWith('@squidharness/squid-') ? 'workspace:*' : 'workspace:~'
 }
 const RELEASE_MANIFEST_GLOB = 'packages/!(experimental)/*/package.json'
 const WORKSPACE_MANIFEST_GLOBS = [
@@ -43,7 +43,7 @@ export interface PackageDependencyManifest {
   optionalDependencies?: Record<string, string>
   peerDependencies?: Record<string, string>
   peerDependenciesMeta?: Record<string, unknown>
-  ah?: { client?: { inject?: string[] } }
+  squid?: { client?: { inject?: string[] } }
 }
 
 /** One workspace package and its source location. */
@@ -160,7 +160,7 @@ export function discoverPackageDependencyScope(
     if (exclude.has(name)) violations.push(`${name} appears in both clientFaceInclude and clientFaceExclude`)
     const pkg = byName.get(name)
     if (pkg !== undefined
-      && (pkg.manifestPath.startsWith('packages/client/') || hasClientDeclaration(pkg.manifest.ah))) {
+      && (pkg.manifestPath.startsWith('packages/client/') || hasClientDeclaration(pkg.manifest.squid))) {
       violations.push(`clientFaceInclude redundantly names automatically discovered package ${name}`)
     }
   }
@@ -168,15 +168,15 @@ export function discoverPackageDependencyScope(
     const pkg = byName.get(name)
     if (pkg !== undefined && pkg.manifestPath.startsWith('packages/client/')) {
       violations.push(`clientFaceExclude cannot exempt packages/client package ${name}`)
-    } else if (pkg !== undefined && !hasClientDeclaration(pkg.manifest.ah)) {
-      violations.push(`clientFaceExclude names ${name}, which declares no ah.client entry`)
+    } else if (pkg !== undefined && !hasClientDeclaration(pkg.manifest.squid)) {
+      violations.push(`clientFaceExclude names ${name}, which declares no squid.client entry`)
     }
   }
 
   const selected: Array<WorkspacePackageManifest & { role: PackageDependencyRole }> = []
   for (const pkg of packages) {
     const clientDirectory = pkg.manifestPath.startsWith('packages/client/')
-    const clientHost = (hasClientDeclaration(pkg.manifest.ah) || include.has(pkg.name)) && !exclude.has(pkg.name)
+    const clientHost = (hasClientDeclaration(pkg.manifest.squid) || include.has(pkg.name)) && !exclude.has(pkg.name)
     const clientOnly = clientDirectory && !clientHost
     const configuredHost = host.has(pkg.name)
     if (configuredHost && (clientHost || clientOnly)) {
@@ -218,7 +218,7 @@ export function collectRuntimeSourceExportUses(path: string, source: string): Ru
   for (const statement of sourceFile.statements) {
     if (!ts.isImportDeclaration(statement)
       || !ts.isStringLiteralLike(statement.moduleSpecifier)
-      || statement.moduleSpecifier.text !== '@anotherharness/ah-lazy-require') continue
+      || statement.moduleSpecifier.text !== '@squidharness/squid-lazy-require') continue
     const bindings = statement.importClause?.namedBindings
     if (bindings !== undefined && ts.isNamespaceImport(bindings)) {
       lazyRequireNamespaces.add(bindings.name.text)
@@ -465,7 +465,7 @@ export function readPackageDependencyFacts(
   policy: PackageDependencyPolicy = PACKAGE_DEPENDENCY_POLICY,
   generatedHostSource?: string,
 ): PackageDependencyFacts {
-  const inject = pkg.manifest.ah?.client?.inject ?? []
+  const inject = pkg.manifest.squid?.client?.inject ?? []
   const hostRuntime = role === 'client-only'
     ? { packageUses: new Map<string, string[]>(), exportUses: [] }
     : readHostRuntimeUses(root, pkg, generatedHostSource)
@@ -619,7 +619,7 @@ export function expectedPackageDependencies(
     }
   }
   for (const name of facts.clientInject) {
-    if (facts.workspaceNames.has(name)) add(name, 'devDependencies', 'ah.client.inject')
+    if (facts.workspaceNames.has(name)) add(name, 'devDependencies', 'squid.client.inject')
   }
   for (const name of facts.configurationOnlyDevDependencies) {
     if (facts.workspaceNames.has(name)) add(name, 'devDependencies', 'configured development-only relationship')

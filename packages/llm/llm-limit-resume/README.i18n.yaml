@@ -5,69 +5,69 @@
 /:
   en: 9a5507808261c0c7
   zh: 85c2a158e9799443
-/anotherharness-ah-llm-limit-resume:
-  en: ddd7572cc7826062
-  zh: b4c4f6d11fab975d
-/anotherharness-ah-llm-limit-resume/summary:
+/squidharness-squid-llm-limit-resume:
+  en: bc0c50ef030e43a0
+  zh: 27c3e43f533f6346
+/squidharness-squid-llm-limit-resume/summary:
   en: 2244769ad3047654
   zh: b7393d1bec7b26b5
-/anotherharness-ah-llm-limit-resume/table-of-contents:
+/squidharness-squid-llm-limit-resume/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-llm-limit-resume/use-this-package:
-  en: de20e1940277adb5
-  zh: 0b2328d201a20140
-/anotherharness-ah-llm-limit-resume/use-this-package/when-to-choose-it:
+/squidharness-squid-llm-limit-resume/use-this-package:
+  en: 0f2390aea83ba0fb
+  zh: 43dd5e8fe475d0b4
+/squidharness-squid-llm-limit-resume/use-this-package/when-to-choose-it:
   en: 8b499511f0f204a7
   zh: c4fa84d260464588
-/anotherharness-ah-llm-limit-resume/use-this-package/minimal-configuration:
-  en: ef4b8c9804edd81d
-  zh: 2ce9fd9adbb1b03e
-/anotherharness-ah-llm-limit-resume/use-this-package/eligibility-and-scheduling:
+/squidharness-squid-llm-limit-resume/use-this-package/minimal-configuration:
+  en: 7b96a13ad1cbf386
+  zh: a20967432e35cb7b
+/squidharness-squid-llm-limit-resume/use-this-package/eligibility-and-scheduling:
   en: 379d1f49cc71cf15
   zh: e89125e0422409c9
-/anotherharness-ah-llm-limit-resume/use-this-package/cancellation:
+/squidharness-squid-llm-limit-resume/use-this-package/cancellation:
   en: ca6c0a6f8f19bf21
   zh: 43264e675ab9dfce
-/anotherharness-ah-llm-limit-resume/understand-the-implementation:
+/squidharness-squid-llm-limit-resume/understand-the-implementation:
   en: 42b15ac6321706aa
   zh: 4ed0861911abaf5d
-/anotherharness-ah-llm-limit-resume/understand-the-implementation/design-concept:
+/squidharness-squid-llm-limit-resume/understand-the-implementation/design-concept:
   en: 38cec15d283b5ff4
   zh: d0a33da7fbfdaabf
-/anotherharness-ah-llm-limit-resume/understand-the-implementation/ordering:
+/squidharness-squid-llm-limit-resume/understand-the-implementation/ordering:
   en: 6bf8482688d812ee
   zh: a33cb0e8469de0f0
-/anotherharness-ah-llm-limit-resume/understand-the-implementation/task-lookups:
+/squidharness-squid-llm-limit-resume/understand-the-implementation/task-lookups:
   en: 481e334a1906c36d
   zh: 9261267bd2c5b942
-/anotherharness-ah-llm-limit-resume/understand-the-implementation/source-map:
+/squidharness-squid-llm-limit-resume/understand-the-implementation/source-map:
   en: 0e41d4ba5b93326f
   zh: 1961cb093986293c
-/anotherharness-ah-llm-limit-resume/further-exploration:
+/squidharness-squid-llm-limit-resume/further-exploration:
   en: 48b57dd96611bf1d
   zh: 9396ca2fa895e569
-/anotherharness-ah-llm-limit-resume/model-experience:
+/squidharness-squid-llm-limit-resume/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/anotherharness-ah-llm-limit-resume/model-experience/resume-message-at-the-reset-time:
+/squidharness-squid-llm-limit-resume/model-experience/resume-message-at-the-reset-time:
   en: 7c559deea02c59e5
   zh: a45f7581e455c558
-/anotherharness-ah-llm-limit-resume/model-experience/resume-message-at-the-reset-time/what-the-model-sees:
+/squidharness-squid-llm-limit-resume/model-experience/resume-message-at-the-reset-time/what-the-model-sees:
   en: 4ec00916c4e83621
   zh: e37aa76872dc15fb
-/anotherharness-ah-llm-limit-resume/model-experience/resume-message-at-the-reset-time/what-the-model-sees/default-resume-prompt:
+/squidharness-squid-llm-limit-resume/model-experience/resume-message-at-the-reset-time/what-the-model-sees/default-resume-prompt:
   en: 8f0c03cf9b4522ad
   zh: f1aef267ac58ca31
-/anotherharness-ah-llm-limit-resume/model-experience/resume-message-at-the-reset-time/token-effect:
+/squidharness-squid-llm-limit-resume/model-experience/resume-message-at-the-reset-time/token-effect:
   en: ceb5c29c639c998a
   zh: a88a834e526b24f2
-/anotherharness-ah-llm-limit-resume/model-experience/resume-message-at-the-reset-time/kv-cache-effect:
+/squidharness-squid-llm-limit-resume/model-experience/resume-message-at-the-reset-time/kv-cache-effect:
   en: d4d0f4893580a174
   zh: f7c1ccdc7aa93b19
-/anotherharness-ah-llm-limit-resume/known-limitations-and-deferred-work:
+/squidharness-squid-llm-limit-resume/known-limitations-and-deferred-work:
   en: d72e6a6efcce09e9
   zh: a113f1fe40fee916
-/anotherharness-ah-llm-limit-resume/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-llm-limit-resume/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

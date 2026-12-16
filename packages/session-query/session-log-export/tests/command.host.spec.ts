@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import type { CommandDefinition, CommandInvocation } from '@anotherharness/ah-commands'
+import { Context } from '@squidharness/cordis'
+import type { CommandDefinition, CommandInvocation } from '@squidharness/squid-commands'
 import * as SessionLogDownload from '../src/index.ts'
 
 describe('/export Web download command', () => {

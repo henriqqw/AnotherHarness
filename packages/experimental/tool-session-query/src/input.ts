@@ -1,21 +1,21 @@
 /**
  * Model argument schemas, normalization, and filter construction.
  *
- * @module @anotherharness/ah-tool-session-query/input
+ * @module @squidharness/squid-tool-session-query/input
  */
 
 import {
   type SessionEventType,
   type SessionId as SessionIdValue,
-} from '@anotherharness/ah-session'
-import { brandString } from '@anotherharness/ah-brand'
+} from '@squidharness/squid-session'
+import { brandString } from '@squidharness/squid-brand'
 import {
   SessionQueryError,
   type SessionAvailability,
   type SessionEventMetadataFilter,
   type SessionEventSurface,
   type SessionResultFilter,
-} from '@anotherharness/ah-session-query'
+} from '@squidharness/squid-session-query'
 
 interface SessionSearchArgs {
   query: string

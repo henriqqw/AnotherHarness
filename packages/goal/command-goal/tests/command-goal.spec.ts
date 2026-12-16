@@ -1,15 +1,15 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent, AgentStatus } from '@anotherharness/ah-agent'
-import CommandRuntime from '@anotherharness/ah-commands'
-import GoalService from '@anotherharness/ah-goal'
-import type { GoalRef } from '@anotherharness/ah-goal'
-import SessionStore, { Session, SessionId, type SessionEvent } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import * as commandGoal from '@anotherharness/ah-command-goal'
-import { createInboxStub } from '@anotherharness/ah-agent-loop-testkit'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent, AgentStatus } from '@squidharness/squid-agent'
+import CommandRuntime from '@squidharness/squid-commands'
+import GoalService from '@squidharness/squid-goal'
+import type { GoalRef } from '@squidharness/squid-goal'
+import SessionStore, { Session, SessionId, type SessionEvent } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import * as commandGoal from '@squidharness/squid-command-goal'
+import { createInboxStub } from '@squidharness/squid-agent-loop-testkit'
 
 interface Harness {
   readonly ctx: Context
@@ -88,7 +88,7 @@ function ref(goal: NonNullable<ReturnType<GoalService['get']>>): GoalRef {
   return { id: goal.id, revision: goal.revision }
 }
 
-describe('@anotherharness/ah-command-goal registration', () => {
+describe('@squidharness/squid-command-goal registration', () => {
   it('registers one global command with Loader-safe exports and disposes it', async () => {
     const test = await harness()
     expect(commandGoal.name).toBe('command-goal')
@@ -98,7 +98,7 @@ describe('@anotherharness/ah-command-goal registration', () => {
     expect(loader.unwrapExports(commandGoal)).toBe(commandGoal)
 
     expect(test.ctx.commands.list(test.agent)).toContainEqual({
-      definitionId: '@anotherharness/ah-command-goal',
+      definitionId: '@squidharness/squid-command-goal',
       name: 'goal',
       description: 'Set or view the goal for a long-running task',
       input: { hint: '[<objective>|clear|edit <objective>|pause|resume]', attachments: true },

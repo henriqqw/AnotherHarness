@@ -1,8 +1,8 @@
 /** Package-local scripted child boundary for deterministic tool-subagent tests. */
 
-import type { Context } from '@anotherharness/cordis'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
+import type { Context } from '@squidharness/cordis'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
 import type {
   SubagentCapabilities,
   SubagentProvider,
@@ -10,7 +10,7 @@ import type {
   SubagentRun,
   SubagentStartRequest,
   SubagentStopReason,
-} from '@anotherharness/ah-subagent'
+} from '@squidharness/squid-subagent'
 
 const DEFAULT_CAPABILITIES: SubagentCapabilities = {
   agentOptions: true,

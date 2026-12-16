@@ -2,7 +2,7 @@
 
 English | [中文](spec-driven-development.zh.md)
 
-This reference defines how AnotherHarness changes are specified, approved, implemented, and verified. Every non-trivial change starts from a written spec; code implements the spec and tests prove it. Trivial changes, such as typo fixes, dependency bumps, and one-line fixes with an obvious regression test, skip the spec but still carry a test.
+This reference defines how SQUID changes are specified, approved, implemented, and verified. Every non-trivial change starts from a written spec; code implements the spec and tests prove it. Trivial changes, such as typo fixes, dependency bumps, and one-line fixes with an obvious regression test, skip the spec but still carry a test.
 
 ## Workflow
 

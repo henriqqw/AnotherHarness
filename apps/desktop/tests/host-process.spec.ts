@@ -50,11 +50,11 @@ process.on('message', message => {
 `
 
 function projectWithHost(source = HTTP_HOST): string {
-  const project = mkdtempSync(join(tmpdir(), 'ah-desktop-host-test-'))
+  const project = mkdtempSync(join(tmpdir(), 'squid-desktop-host-test-'))
   roots.push(project)
-  const packageRoot = join(project, 'node_modules', '@anotherharness', 'ah-desktop-host')
+  const packageRoot = join(project, 'node_modules', '@squidharness', 'squid-desktop-host')
   mkdirSync(join(packageRoot, 'lib'), { recursive: true })
-  writeFileSync(join(packageRoot, 'package.json'), '{"name":"@anotherharness/ah-desktop-host","type":"module"}\n')
+  writeFileSync(join(packageRoot, 'package.json'), '{"name":"@squidharness/squid-desktop-host","type":"module"}\n')
   writeFileSync(join(packageRoot, 'lib', 'index.js'), source)
   return project
 }
@@ -159,7 +159,7 @@ describe('desktop host process', () => {
     const { url } = await host.start()
     await fetch(new URL('/crash', url))
     await expect.poll(() => failure.mock.calls.length).toBe(1)
-    expect(failure).toHaveBeenCalledWith(new Error('ah desktop host exited with 7: plugin crashed'))
+    expect(failure).toHaveBeenCalledWith(new Error('squid desktop host exited with 7: plugin crashed'))
   })
 
   it('retains only recent diagnostics from a noisy child', async () => {

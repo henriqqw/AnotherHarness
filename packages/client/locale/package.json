@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-client-locale",
+  "name": "@squidharness/squid-client-locale",
   "description": "Locale plugin: Host-backed preference, extensible language catalog, browser fallback, and typed built-in dictionaries",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -25,13 +25,13 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
-  "ah": {
+  "squid": {
     "client": {
       "inject": [
-        "@anotherharness/ah-client-connection",
-        "@anotherharness/ah-client-ui-renderer",
-        "@anotherharness/ah-client-ui-settings",
-        "@anotherharness/ah-api-remotes"
+        "@squidharness/squid-client-connection",
+        "@squidharness/squid-client-ui-renderer",
+        "@squidharness/squid-client-ui-settings",
+        "@squidharness/squid-api-remotes"
       ],
       "platform": "web",
       "immediately": true
@@ -39,25 +39,25 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-api-remotes": "workspace:*",
-    "@anotherharness/ah-client-store": "workspace:*",
-    "@anotherharness/ah-client-test-runtime": "workspace:*",
-    "@anotherharness/ah-client-ui-primitives": "workspace:*",
-    "@anotherharness/ah-client-ui-renderer": "workspace:*",
-    "@anotherharness/ah-client-ui-settings": "workspace:*",
-    "@anotherharness/ah-client-ui-slots": "workspace:*",
-    "@anotherharness/ah-package-manifest": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-api-remotes": "workspace:*",
+    "@squidharness/squid-client-store": "workspace:*",
+    "@squidharness/squid-client-test-runtime": "workspace:*",
+    "@squidharness/squid-client-ui-primitives": "workspace:*",
+    "@squidharness/squid-client-ui-renderer": "workspace:*",
+    "@squidharness/squid-client-ui-settings": "workspace:*",
+    "@squidharness/squid-client-ui-slots": "workspace:*",
+    "@squidharness/squid-package-manifest": "workspace:*",
     "@types/react": "~18.3.1",
     "react": "^18.2.0",
-    "@anotherharness/ah-client-connection": "workspace:*",
-    "@anotherharness/ah-settings": "workspace:*"
+    "@squidharness/squid-client-connection": "workspace:*",
+    "@squidharness/squid-settings": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "files": [
     "lib/index.js",

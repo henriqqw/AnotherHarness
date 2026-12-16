@@ -1,15 +1,15 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { SESSION_FORMAT_VERSION, Session, SessionId, type SessionEvent } from '@anotherharness/ah-session'
-import { scheduleDomain } from '@anotherharness/ah-schedule'
-import { createSessionFormatCatalogWithChildren } from '@anotherharness/ah-session-format-catalog'
+import { SESSION_FORMAT_VERSION, Session, SessionId, type SessionEvent } from '@squidharness/squid-session'
+import { scheduleDomain } from '@squidharness/squid-schedule'
+import { createSessionFormatCatalogWithChildren } from '@squidharness/squid-session-format-catalog'
 import {
   generationLogFilename,
   scanLog,
-} from '@anotherharness/ah-session-persistence-jsonl/src/format.ts'
-import { foldSubagentDescriptor } from '@anotherharness/ah-subagent'
-import { projectionCacheDomainSpec } from '@anotherharness/ah-session-projection-cache'
+} from '@squidharness/squid-session-persistence-jsonl/src/format.ts'
+import { foldSubagentDescriptor } from '@squidharness/squid-subagent'
+import { projectionCacheDomainSpec } from '@squidharness/squid-session-projection-cache'
 import {
   buildVfsExampleFiles,
   VFS_EXAMPLE_OLDEST_MESSAGE,
@@ -34,7 +34,7 @@ function filesUnder(root: string): string[] {
 }
 
 function readSession(id: string): ReturnType<typeof scanLog> {
-  const path = `home/sessions/--ah-workspace--/${id}/${generationLogFilename(SESSION_FORMAT_VERSION, 'none')}`
+  const path = `home/sessions/--squid-workspace--/${id}/${generationLogFilename(SESSION_FORMAT_VERSION, 'none')}`
   const generated = buildVfsExampleFiles().get(path)
   if (generated === undefined) throw new Error(`missing generated VFS example Session ${path}`)
   return scanLog(Buffer.from(generated))
@@ -66,7 +66,7 @@ describe('WebWorker preview VFS example', () => {
       ? `${path.slice(0, -currentName.length)}session.v3.jsonl`
       : path
     const predecessors = Object.values(VFS_EXAMPLE_SESSION_IDS)
-      .map(id => `home/sessions/--ah-workspace--/${id}/session.v2.jsonl`)
+      .map(id => `home/sessions/--squid-workspace--/${id}/session.v2.jsonl`)
     expect(filesUnder(VFS_EXAMPLE_ROOT)).toEqual([...expected.keys()].map(committedPath).concat(predecessors).sort())
     for (const [path, content] of expected) {
       if (path === 'home/storages/session_projcache.json') continue
@@ -115,7 +115,7 @@ describe('WebWorker preview VFS example', () => {
       identity: {
         formatVersion: SESSION_FORMAT_VERSION,
         createdAt: 1_787_472_000_000,
-        cwd: '/ah/workspace',
+        cwd: '/squid/workspace',
         isSeeded: false,
         inheritedEventCount: 0,
       },
@@ -150,7 +150,7 @@ describe('WebWorker preview VFS example', () => {
     const { meta, inheritedEventCount, events } = readSession(VFS_EXAMPLE_SESSION_IDS.main)
     expect(meta).toMatchObject({
       id: VFS_EXAMPLE_SESSION_IDS.main,
-      cwd: '/ah/workspace',
+      cwd: '/squid/workspace',
       delegationDepth: 0,
       agentPreset: 'standard',
     })
@@ -189,7 +189,7 @@ describe('WebWorker preview VFS example', () => {
       const { meta, inheritedEventCount, events } = readSession(id)
       expect(meta).toMatchObject({
         id,
-        cwd: '/ah/workspace',
+        cwd: '/squid/workspace',
         parentSession: VFS_EXAMPLE_SESSION_IDS.main,
         origin: 'subagent',
         delegationDepth: 1,

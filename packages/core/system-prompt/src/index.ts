@@ -1,16 +1,16 @@
 /**
  * Registry for ordered system sections, dynamic context, tool schemas, and prompt variables.
  *
- * @module @anotherharness/ah-system-prompt
+ * @module @squidharness/squid-system-prompt
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { AnonymousEntries, NamedEntries, ScopedLayers, scopeTarget } from '@anotherharness/ah-scope'
-import type { ScopeKey, ScopeLayer, Scoped } from '@anotherharness/ah-scope'
-import type { ContextSnapshotSection, ToolSchema } from '@anotherharness/ah-llm'
+import { Context, Service } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { AnonymousEntries, NamedEntries, ScopedLayers, scopeTarget } from '@squidharness/squid-scope'
+import type { ScopeKey, ScopeLayer, Scoped } from '@squidharness/squid-scope'
+import type { ContextSnapshotSection, ToolSchema } from '@squidharness/squid-llm'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     systemPrompt: SystemPrompt
   }
@@ -18,7 +18,7 @@ declare module '@anotherharness/cordis' {
   interface Events {
     /**
      * Expert waterfall over the assembled sections, contexts, tools, and variables.
-     * Scope-filtered dispatch (`@anotherharness/ah-scope`): scoped listeners
+     * Scope-filtered dispatch (`@squidharness/squid-scope`): scoped listeners
      * receive only that scope's assemblies. The returned value is authoritative.
      * A supplied signal controls only this explicit assembly request and must not
      * be retained to control later turns. A registered complete section is
@@ -252,7 +252,7 @@ function compareToolNames(a: ToolSchema, b: ToolSchema): number {
 
 /** Plugin config: the deployment-authored fragment of the system prompt (see {@link Config.personaPrefix} for its contract). */
 export interface Config {
-  /** Include the fixed AnotherHarness identity before the deployment persona (default true). */
+  /** Include the fixed SQUID identity before the deployment persona (default true). */
   includeHarnessIdentity?: boolean
   /** Include optional runtime-context snapshots in model history (default true); required context remains. */
   includeRuntimeContext?: boolean
@@ -446,7 +446,7 @@ export class SystemPrompt extends Service {
       this.section({
         name: 'harness:identity',
         order: this.getSectionOrder('HARNESS_IDENTITY'),
-        text: 'You are an AI agent powered by AnotherHarness.',
+        text: 'You are an AI agent powered by SQUID.',
       })
     }
     this.section({

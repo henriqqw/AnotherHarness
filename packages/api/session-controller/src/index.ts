@@ -2,18 +2,18 @@
 
 import { hostname } from 'node:os'
 import { resolve } from 'node:path'
-import type { Agent } from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-fs'
-import { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { errorChain, ReasoningEffortId } from '@anotherharness/ah-llm'
-import type {} from '@anotherharness/ah-client-file-upload'
-import { canOpenNativePath, nativeFileManager, nativeFileApplications, openNativeFileApplication, openNativeAssociatedPath, revealNativePath } from '@anotherharness/ah-native-command'
-import type { SessionId } from '@anotherharness/ah-session'
-import type { SessionInspection } from '@anotherharness/ah-session-persistence'
-import type {} from '@anotherharness/ah-session-projection-cache'
-import { SessionQueryError, type SessionObservation } from '@anotherharness/ah-session-query'
-import { Remote, RemoteError, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
+import type { Agent } from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-fs'
+import { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { errorChain, ReasoningEffortId } from '@squidharness/squid-llm'
+import type {} from '@squidharness/squid-client-file-upload'
+import { canOpenNativePath, nativeFileManager, nativeFileApplications, openNativeFileApplication, openNativeAssociatedPath, revealNativePath } from '@squidharness/squid-native-command'
+import type { SessionId } from '@squidharness/squid-session'
+import type { SessionInspection } from '@squidharness/squid-session-persistence'
+import type {} from '@squidharness/squid-session-projection-cache'
+import { SessionQueryError, type SessionObservation } from '@squidharness/squid-session-query'
+import { Remote, RemoteError, TypertRemoteService } from '@squidharness/squid-typert-protocol'
 import {
   ApiSessionAgentController,
   inspectApiSession,
@@ -71,7 +71,7 @@ export { ApiSessionNotFound } from './agent.ts'
 export { SessionFileReferences } from './file-references.ts'
 export { SessionSkillCatalog } from './skill-catalog.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Host Session business API and Remote namespace owner. */
     sessionController: SessionController

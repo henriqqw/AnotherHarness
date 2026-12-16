@@ -1,17 +1,17 @@
 /**
  * Execution types for the bash executor seam. Background job semantics belong
- * to `@anotherharness/ah-jobs`; this seam exposes only process handles. The
+ * to `@squidharness/squid-jobs`; this seam exposes only process handles. The
  * managed-environment and captured-output vocabulary is owned by the
  * subprocess seam and re-exported here so bash consumers keep one import
  * root.
- * @module ah-shell/types
+ * @module squid-shell/types
  */
 
-import type { SandboxEnforcement, SandboxExecutionPolicy, SandboxMode } from '@anotherharness/ah-sandbox'
-import type { CollectedOutput, AhEnvironment, SubprocessOutputReader } from '@anotherharness/ah-subprocess'
+import type { SandboxEnforcement, SandboxExecutionPolicy, SandboxMode } from '@squidharness/squid-sandbox'
+import type { CollectedOutput, SquidEnvironment, SubprocessOutputReader } from '@squidharness/squid-subprocess'
 
-export { AH_ENV_PREFIX } from '@anotherharness/ah-subprocess'
-export type { CollectedOutput, AhEnvironment, AhEnvironmentKey, SubprocessOutputRead, SubprocessOutputReader } from '@anotherharness/ah-subprocess'
+export { SQUID_ENV_PREFIX } from '@squidharness/squid-subprocess'
+export type { CollectedOutput, SquidEnvironment, SquidEnvironmentKey, SubprocessOutputRead, SubprocessOutputReader } from '@squidharness/squid-subprocess'
 
 /**
  * Non-consuming offset readers over a background process's captured streams,
@@ -85,20 +85,20 @@ export interface ShellExecRequest {
   stdin?: string | undefined
   /**
    * Ordinary environment entries for the command, merged after the credential
-   * scrub. Managed facts belong in {@link ahEnv}, which merges after this
+   * scrub. Managed facts belong in {@link squidEnv}, which merges after this
    * map, so an entry here can never displace one. Set by in-process plugins
    * (the hooks bridges set `CLAUDE_PROJECT_DIR`, `CLAUDE_PLUGIN_ROOT`, …); the
    * model-facing bash tool does not expose it as a parameter.
    */
   env?: Record<string, string> | undefined
   /**
-   * Harness-owned `AH_*` variables for this execution (typed to managed
-   * keys). Executors discard ambient `AH_*` entries before merging this
+   * Harness-owned `SQUID_*` variables for this execution (typed to managed
+   * keys). Executors discard ambient `SQUID_*` entries before merging this
    * snapshot last, so an unavailable current fact cannot inherit a stale
    * value from the harness process and a caller {@link env} entry cannot
    * displace a managed one.
    */
-  ahEnv?: AhEnvironment | undefined
+  squidEnv?: SquidEnvironment | undefined
   /** Fully resolved per-call sandbox policy; sandboxing executors default it. */
   sandboxPolicy?: SandboxExecutionPolicy | undefined
 }
@@ -125,13 +125,13 @@ export interface ShellExecSpec {
   stdin?: string | undefined
   /**
    * Ordinary environment entries carried through from
-   * {@link ShellExecRequest.env}; {@link ahEnv} still merges after them.
+   * {@link ShellExecRequest.env}; {@link squidEnv} still merges after them.
    * OPTIONAL on the spec for the same reason as `stdin`: absent means no
    * ordinary extra environment.
    */
   env?: Record<string, string> | undefined
-  /** Managed `AH_*` snapshot (typed to managed keys); merges after {@link env}. */
-  ahEnv?: AhEnvironment | undefined
+  /** Managed `SQUID_*` snapshot (typed to managed keys); merges after {@link env}. */
+  squidEnv?: SquidEnvironment | undefined
   /** Resolved sandbox policy; ignored by executors that do not confine. */
   sandboxPolicy: SandboxExecutionPolicy | undefined
 }

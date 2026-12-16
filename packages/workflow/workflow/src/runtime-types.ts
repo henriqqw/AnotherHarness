@@ -3,10 +3,10 @@
  * vocabulary remains in `./types` so Client programs never import Agent or
  * host Cordis context declarations.
  *
- * @module @anotherharness/ah-workflow
+ * @module @squidharness/squid-workflow
  */
 
-import type { Agent } from '@anotherharness/ah-agent'
+import type { Agent } from '@squidharness/squid-agent'
 import type {
   WorkflowMeta, WorkflowResult, WorkflowRunId,
 } from './types.ts'

@@ -2,17 +2,17 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import { SessionLogOffset, SessionId, type Session, type SessionEvent } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import SubagentService from '@anotherharness/ah-subagent'
-import { deliverSubagentPrompt, type HostPromptDeliverer } from '@anotherharness/ah-subagent/internal'
-import * as SubagentFork from '@anotherharness/ah-subagent-fork-in-process'
-import * as SubagentSpawn from '@anotherharness/ah-subagent-spawn-in-process'
+import { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import { createUserMessage } from '@squidharness/squid-llm'
+import { SessionLogOffset, SessionId, type Session, type SessionEvent } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import SubagentService from '@squidharness/squid-subagent'
+import { deliverSubagentPrompt, type HostPromptDeliverer } from '@squidharness/squid-subagent/internal'
+import * as SubagentFork from '@squidharness/squid-subagent-fork-in-process'
+import * as SubagentSpawn from '@squidharness/squid-subagent-spawn-in-process'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import { mountWorkingDirectoryFixture } from '../../../subagent/subagent/tests/working-directory-fixture.ts'
 import TeamService, { TeamError, TeamId, TeamMessageId, TeamTaskId } from '../src/index.ts'
@@ -67,7 +67,7 @@ async function setup(
   contexts.push(ctx)
   await mountAgentLoopTestDependencies(ctx)
   await mountWorkingDirectoryFixture(ctx)
-  const storageRoot = mkdtempSync(join(tmpdir(), 'ah-team-'))
+  const storageRoot = mkdtempSync(join(tmpdir(), 'squid-team-'))
   roots.push(storageRoot)
   await ctx.plugin(JsonlSessionPersistence, { root: storageRoot })
   await ctx.plugin(TestSessionQuery)
@@ -175,7 +175,7 @@ describe('Team identity and provisioning', () => {
     contexts.push(ctx)
     await mountAgentLoopTestDependencies(ctx)
     await mountWorkingDirectoryFixture(ctx)
-    const storageRoot = mkdtempSync(join(tmpdir(), 'ah-team-direct-'))
+    const storageRoot = mkdtempSync(join(tmpdir(), 'squid-team-direct-'))
     roots.push(storageRoot)
     await ctx.plugin(JsonlSessionPersistence, { root: storageRoot })
     await ctx.plugin(AgentLoop, { agents: [] })
@@ -1063,7 +1063,7 @@ describe('Team direct messages and waiting', () => {
     contexts.push(ctx)
     await mountAgentLoopTestDependencies(ctx)
     await mountWorkingDirectoryFixture(ctx)
-    const storageRoot = mkdtempSync(join(tmpdir(), 'ah-team-wait-'))
+    const storageRoot = mkdtempSync(join(tmpdir(), 'squid-team-wait-'))
     roots.push(storageRoot)
     await ctx.plugin(JsonlSessionPersistence, { root: storageRoot })
     await ctx.plugin(AgentLoop, { agents: [] })

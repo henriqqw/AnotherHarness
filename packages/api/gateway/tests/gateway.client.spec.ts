@@ -1,17 +1,17 @@
 import { queryObjects } from 'node:v8'
-import { RemoteError, typertOwnedValue } from '@anotherharness/ah-typert-protocol'
-import { Context, Service } from '@anotherharness/cordis'
-import type { Fiber } from '@anotherharness/cordis'
+import { RemoteError, typertOwnedValue } from '@squidharness/squid-typert-protocol'
+import { Context, Service } from '@squidharness/cordis'
+import type { Fiber } from '@squidharness/cordis'
 import { describe, expect, expectTypeOf, it, vi } from 'vitest'
 import { z } from 'zod'
-import { RemoteMock } from '@anotherharness/ah-remote-mock'
+import { RemoteMock } from '@squidharness/squid-remote-mock'
 import {
   apply as applyConnection,
   type ClientTransportHooks,
   type ConnectionGeneration,
   type ConnectionGenerationSource,
   type ConnectionHandle,
-} from '@anotherharness/ah-client-connection/client'
+} from '@squidharness/squid-client-connection/client'
 import type {
   InvocationDescriptor,
   RemoteResult,
@@ -22,8 +22,8 @@ import type {
   TypertLookup,
   TypertRemoteScopeApi,
   TypertRemoteNamespace,
-} from '@anotherharness/ah-typert-protocol'
-import TypertRegistry from '@anotherharness/ah-typert-registry'
+} from '@squidharness/squid-typert-protocol'
+import TypertRegistry from '@squidharness/squid-typert-registry'
 import type { ClientRemote } from '../src/client/index.ts'
 import { apply, inject, isRemoteFailure, RemoteStream } from '../src/client/index.ts'
 import {
@@ -42,7 +42,7 @@ interface FixtureAgent {
   readonly agentId: string
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /**
      * Test-only forwarded Host event.
@@ -77,7 +77,7 @@ declare module '@anotherharness/cordis' {
   }
 }
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface TypertRemoteEventSelection extends
     Record<'fixture/changed' | 'fixture/idle' | 'fixture/approval', true> {}
 
@@ -637,7 +637,7 @@ describe('Client Remote transport readiness', () => {
   it.each([false, true])('replaces a stalled carrier and restores events (socket opened: %s)', async (autoOpen) => {
     await withFakeWebSocket('https://harness.example', async () => {
       vi.useFakeTimers()
-      vi.stubGlobal('__AH_CONNECTION_RECOVERY__', {
+      vi.stubGlobal('__SQUID_CONNECTION_RECOVERY__', {
         backoffBaseMs: 10, backoffMaxMs: 10, generationReadyTimeoutMs: 100,
       })
       Object.assign(globalThis.location, { hostname: 'harness.example', search: '' })
@@ -2085,13 +2085,13 @@ describe('Client Typert API', () => {
 
   it('publishes injected Host facts after Remote events report ready', async () => {
     const locationDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'location')
-    const transportDescriptor = Object.getOwnPropertyDescriptor(globalThis, '__AH_TRANSPORT__')
+    const transportDescriptor = Object.getOwnPropertyDescriptor(globalThis, '__SQUID_TRANSPORT__')
     const mock = RemoteMock.create({ host: { home: '/home/mock' } })
     Object.defineProperty(globalThis, 'location', {
       configurable: true,
       value: { hostname: '127.0.0.1', search: '' },
     })
-    Object.defineProperty(globalThis, '__AH_TRANSPORT__', {
+    Object.defineProperty(globalThis, '__SQUID_TRANSPORT__', {
       configurable: true,
       value: { rpc: mock.rpc } satisfies ClientTransportHooks,
     })
@@ -2110,8 +2110,8 @@ describe('Client Typert API', () => {
       await ctx.fiber.dispose()
       if (locationDescriptor === undefined) Reflect.deleteProperty(globalThis, 'location')
       else Object.defineProperty(globalThis, 'location', locationDescriptor)
-      if (transportDescriptor === undefined) Reflect.deleteProperty(globalThis, '__AH_TRANSPORT__')
-      else Object.defineProperty(globalThis, '__AH_TRANSPORT__', transportDescriptor)
+      if (transportDescriptor === undefined) Reflect.deleteProperty(globalThis, '__SQUID_TRANSPORT__')
+      else Object.defineProperty(globalThis, '__SQUID_TRANSPORT__', transportDescriptor)
     }
   })
 
@@ -2317,7 +2317,7 @@ describe('Client Typert API', () => {
   it('normalizes worker-local structural stream failures without sharing class identity', async () => {
     const cases = [{
       failure: Object.assign(new Error('fixture Host rejected the stream'), {
-        ahRemoteStreamFailure: {
+        squidRemoteStreamFailure: {
           kind: 'remote' as const,
           code: 'fixture/rejected',
           details: { retry: false },
@@ -2333,7 +2333,7 @@ describe('Client Typert API', () => {
       },
     }, {
       failure: Object.assign(new Error('worker carrier stopped'), {
-        ahRemoteStreamFailure: { kind: 'carrier' as const },
+        squidRemoteStreamFailure: { kind: 'carrier' as const },
       }),
       assert: (error: unknown) => {
         expect(error).toBeInstanceOf(RemoteStreamCarrierError)
@@ -2881,8 +2881,8 @@ describe('Remote stream client carrier lifecycle', () => {
   })
 
   it('connects to the shell-owned Host while the document uses a local asset origin', async () => {
-    await withFakeWebSocket('ah-app://app', async () => {
-      vi.stubGlobal('__AH_TRANSPORT__', { streamBaseUrl: 'http://127.0.0.1:43210' })
+    await withFakeWebSocket('squid-app://app', async () => {
+      vi.stubGlobal('__SQUID_TRANSPORT__', { streamBaseUrl: 'http://127.0.0.1:43210' })
       const client = new RemoteStreamMuxClient()
       try {
         client.start()

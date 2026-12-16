@@ -5,12 +5,12 @@
  * {@link InputTriggerController}; the service only registers sources, resolves
  * controllers by session scope, and relays roster changes.
  */
-import { Service } from '@anotherharness/cordis'
-import type { Context } from '@anotherharness/cordis'
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type { ISessions, SessionBinding } from '@anotherharness/ah-api-session-controller/client'
-import { WeakMapWithValues } from '@anotherharness/ah-util-values'
-import type {} from '@anotherharness/ah-client-locale/client'
+import { Service } from '@squidharness/cordis'
+import type { Context } from '@squidharness/cordis'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type { ISessions, SessionBinding } from '@squidharness/squid-api-session-controller/client'
+import { WeakMapWithValues } from '@squidharness/squid-util-values'
+import type {} from '@squidharness/squid-client-locale/client'
 import type { InputTriggerSource } from '../types.ts'
 import { InputTriggerController } from './controller.ts'
 import type { InputTriggerServiceContract } from './contract.ts'

@@ -17,7 +17,7 @@ afterEach(async () => {
  * @returns Absolute path of the archive.
  */
 async function packedTarball(name: string, version: string): Promise<string> {
-  const directory = await mkdtemp(join(tmpdir(), 'ah-tarball-'))
+  const directory = await mkdtemp(join(tmpdir(), 'squid-tarball-'))
   directories.push(directory)
   const contents = join(directory, 'package')
   await import('node:fs/promises').then(async fs => fs.mkdir(contents))
@@ -40,12 +40,12 @@ describe('release process helpers', () => {
 describe('release tarball readers', () => {
   it('lists members of an archive under an absolute path', async () => {
     // GNU tar reads the colon in a Windows drive path as a remote host, so the readers run beside the archive.
-    const archive = await packedTarball('@anotherharness/ah-probe', '1.2.3')
+    const archive = await packedTarball('@squidharness/squid-probe', '1.2.3')
     expect(tarballFiles(archive)).toEqual(expect.arrayContaining(['package/package.json', 'package/index.js']))
   })
 
   it('reads what an archive declares about itself', async () => {
-    const archive = await packedTarball('@anotherharness/ah-probe', '1.2.3')
-    expect(packedIdentity(archive)).toEqual({ name: '@anotherharness/ah-probe', version: '1.2.3' })
+    const archive = await packedTarball('@squidharness/squid-probe', '1.2.3')
+    expect(packedIdentity(archive)).toEqual({ name: '@squidharness/squid-probe', version: '1.2.3' })
   })
 })

@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
 import assert from 'node:assert/strict'
-import { Context, Service } from '@anotherharness/cordis'
+import { Context, Service } from '@squidharness/cordis'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { ILayout, PanelInfo } from '@anotherharness/ah-client-ui-layout/client'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import { resolveSlotLabel } from '@anotherharness/ah-client-ui-slots'
-import { TestRemote, usePinnedBrowserLanguages } from '@anotherharness/ah-client-test-runtime'
-import * as settings from '@anotherharness/ah-client-ui-settings/client'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { ILayout, PanelInfo } from '@squidharness/squid-client-ui-layout/client'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import { resolveSlotLabel } from '@squidharness/squid-client-ui-slots'
+import { TestRemote, usePinnedBrowserLanguages } from '@squidharness/squid-client-test-runtime'
+import * as settings from '@squidharness/squid-client-ui-settings/client'
 import { apply, inject, NS, PANEL_ID } from '../src/client/index.ts'
 import { PluginManagerPage } from '../src/client/PluginManagerPage.tsx'
 import { PluginRefreshToast, type PluginRefreshToastFace } from '../src/client/PluginRefreshToast.tsx'
@@ -71,9 +71,9 @@ describe('ui-plugin-manager browser plugin', () => {
     assert(entry.store && 'create' in entry.store)
     const navigation = entry.store.create()
     expect(navigation.getSnapshot()).toEqual({ view: { kind: 'list' } })
-    b.ctx.pluginNavigation.openBundle('ah-navigation-test')
+    b.ctx.pluginNavigation.openBundle('squid-navigation-test')
     expect(b.panelInfo.getSnapshot().activePanelId).toBe(PANEL_ID)
-    expect(navigation.getSnapshot()).toEqual({ view: { kind: 'package', name: 'ah-navigation-test' } })
+    expect(navigation.getSnapshot()).toEqual({ view: { kind: 'package', name: 'squid-navigation-test' } })
     b.selectPanel(null)
     expect(navigation.getSnapshot()).toEqual({ view: { kind: 'list' } })
     b.selectPanel(PANEL_ID)
@@ -82,10 +82,10 @@ describe('ui-plugin-manager browser plugin', () => {
     navigation.actions.setView({ kind: 'more' })
     b.selectPanel(null)
     expect(navigation.getSnapshot()).toEqual({ view: { kind: 'list' } })
-    b.ctx.pluginNavigation.openBundle('ah-navigation-test')
+    b.ctx.pluginNavigation.openBundle('squid-navigation-test')
     removeRoot()
     b.selectPanel(null)
-    expect(navigation.getSnapshot()).toEqual({ view: { kind: 'package', name: 'ah-navigation-test' } })
+    expect(navigation.getSnapshot()).toEqual({ view: { kind: 'package', name: 'squid-navigation-test' } })
   })
 
   it('shares refresh failures with the overlay after navigation and releases both registrations across reloads', async () => {
@@ -133,11 +133,11 @@ describe('ui-plugin-manager browser plugin', () => {
     const fiber = b.ctx.plugin({ inject: [...inject], apply })
     await fiber.await()
 
-    b.ctx.pluginNavigation.openBundle('ah-navigation-test')
+    b.ctx.pluginNavigation.openBundle('squid-navigation-test')
     expect(b.selectPanel).toHaveBeenCalledWith(PANEL_ID)
     const entry = b.slots.entries('main')[0]!
     assert(entry.store && 'create' in entry.store)
-    expect(entry.store.create().getSnapshot()).toEqual({ view: { kind: 'package', name: 'ah-navigation-test' } })
+    expect(entry.store.create().getSnapshot()).toEqual({ view: { kind: 'package', name: 'squid-navigation-test' } })
     expect(entry.component).toBe(PluginManagerPage)
     expect(entry.options).toMatchObject({ key: PANEL_ID })
     expect(entry.locale).toBe(NS)

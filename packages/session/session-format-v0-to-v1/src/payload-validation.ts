@@ -1,9 +1,9 @@
-import { SessionFormatError, sessionFormatCount, sessionFormatSafeInteger } from '@anotherharness/ah-session-format'
-import { deepEqualJson } from '@anotherharness/ah-util-values'
+import { SessionFormatError, sessionFormatCount, sessionFormatSafeInteger } from '@squidharness/squid-session-format'
+import { deepEqualJson } from '@squidharness/squid-util-values'
 import type {
   SessionFormatEvent,
   SessionFormatJsonValue,
-} from '@anotherharness/ah-session-format'
+} from '@squidharness/squid-session-format'
 import { assertReleasedV0Keys, releasedV0Record } from './validation-helpers.ts'
 
 type JsonRecord = Record<string, SessionFormatJsonValue>

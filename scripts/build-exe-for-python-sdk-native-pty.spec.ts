@@ -54,7 +54,7 @@ describe('resolveWindowsNodePtyAddons', () => {
 })
 
 function temporaryPackage(): string {
-  const root = mkdtempSync(join(tmpdir(), 'ah-node-pty-addon-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid-node-pty-addon-'))
   roots.push(root)
   return root
 }

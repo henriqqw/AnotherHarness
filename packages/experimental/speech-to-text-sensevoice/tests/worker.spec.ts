@@ -3,9 +3,9 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { Context } from '@anotherharness/cordis'
-import type { SubprocessHandle } from '@anotherharness/ah-subprocess'
-import LocalSubprocess from '@anotherharness/ah-subprocess-local'
+import { Context } from '@squidharness/cordis'
+import type { SubprocessHandle } from '@squidharness/squid-subprocess'
+import LocalSubprocess from '@squidharness/squid-subprocess-local'
 import { afterEach, expect, it, vi } from 'vitest'
 import { Config } from '../src/config.ts'
 import { SenseVoiceWorker } from '../src/recognizer.ts'
@@ -17,7 +17,7 @@ const cleanup: Array<() => Promise<void>> = []
 afterEach(async () => { for (const close of cleanup.splice(0).reverse()) await close(); vi.clearAllMocks() })
 
 async function fixture(overrides: Partial<Config> = {}) {
-  const root = await mkdtemp(join(tmpdir(), 'ah-speech-test-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-speech-test-'))
   cleanup.push(async () => { await rm(root, { recursive: true, force: true }) })
   const ctx = new Context()
   cleanup.push(async () => { await ctx.fiber.dispose() })

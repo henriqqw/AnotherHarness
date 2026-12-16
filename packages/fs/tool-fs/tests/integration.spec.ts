@@ -5,23 +5,23 @@
  * messages.
  */
 
-import { mountAgentLoopTestDependencies, provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
+import { mountAgentLoopTestDependencies, provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import { SessionId } from '@anotherharness/ah-session'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { PtcRuntime, type PtcRunRequest, type PtcRunResult, type PtcRunSpec } from '@anotherharness/ah-ptc-runtime'
-import SandboxPolicyService from '@anotherharness/ah-sandbox-policy'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import type { FsVersion } from '@anotherharness/ah-fs'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { TOOL_ABORTED_BEFORE_DISPATCH } from '@anotherharness/ah-tools'
-import { LocalFileSystem } from '@anotherharness/ah-fs-local'
-import * as FsPolicy from '@anotherharness/ah-fs-observation-policy'
-import * as ToolFs from '@anotherharness/ah-tool-fs'
+import { Context } from '@squidharness/cordis'
+import { SessionId } from '@squidharness/squid-session'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { PtcRuntime, type PtcRunRequest, type PtcRunResult, type PtcRunSpec } from '@squidharness/squid-ptc-runtime'
+import SandboxPolicyService from '@squidharness/squid-sandbox-policy'
+import { ToolCallId } from '@squidharness/squid-llm'
+import type { FsVersion } from '@squidharness/squid-fs'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { TOOL_ABORTED_BEFORE_DISPATCH } from '@squidharness/squid-tools'
+import { LocalFileSystem } from '@squidharness/squid-fs-local'
+import * as FsPolicy from '@squidharness/squid-fs-observation-policy'
+import * as ToolFs from '@squidharness/squid-tool-fs'
 
 const testToolSignal = new AbortController().signal
 
@@ -58,9 +58,9 @@ afterEach(async () => {
 // --------------------------------------------------------------------------
 // DEFAULT deployment: the policy gate plugin is loaded.
 // --------------------------------------------------------------------------
-describe('default deployment (with ah-fs-observation-policy)', () => {
+describe('default deployment (with squid-fs-observation-policy)', () => {
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'ah-tool-fs-'))
+    dir = await mkdtemp(join(tmpdir(), 'squid-tool-fs-'))
     ctx = new Context()
     provideWorkingDirectoryFixture(ctx)
     await ctx.plugin(SystemPrompt)
@@ -317,9 +317,9 @@ describe('default deployment (with ah-fs-observation-policy)', () => {
 // --------------------------------------------------------------------------
 // BARE deployment: the tool suite WITHOUT the policy gate.
 // --------------------------------------------------------------------------
-describe('bare provider (no ah-fs-observation-policy)', () => {
+describe('bare provider (no squid-fs-observation-policy)', () => {
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'ah-tool-fs-bare-'))
+    dir = await mkdtemp(join(tmpdir(), 'squid-tool-fs-bare-'))
     ctx = new Context()
     provideWorkingDirectoryFixture(ctx)
     await ctx.plugin(SystemPrompt)
@@ -383,12 +383,12 @@ describe('bare provider (no ah-fs-observation-policy)', () => {
 
 // Per-session cwd: a relative file_path resolves against the calling session's workspace
 // (`exec.agent.session.header.cwd`), not the backend's config.cwd, so the
-// caller-selected session workspace wins, matching ah-tool-bash.
+// caller-selected session workspace wins, matching squid-tool-bash.
 describe('per-session cwd', () => {
   let sessionDir: string
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'ah-tool-fs-cfg-'))
-    sessionDir = await mkdtemp(join(tmpdir(), 'ah-tool-fs-session-'))
+    dir = await mkdtemp(join(tmpdir(), 'squid-tool-fs-cfg-'))
+    sessionDir = await mkdtemp(join(tmpdir(), 'squid-tool-fs-session-'))
     ctx = new Context()
     provideWorkingDirectoryFixture(ctx)
     await ctx.plugin(SystemPrompt)
@@ -434,7 +434,7 @@ describe('per-session cwd', () => {
 // --------------------------------------------------------------------------
 describe('signal, concurrency, and the fs/observed contract', () => {
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'ah-tool-fs-'))
+    dir = await mkdtemp(join(tmpdir(), 'squid-tool-fs-'))
     ctx = new Context()
     provideWorkingDirectoryFixture(ctx)
     await ctx.plugin(SystemPrompt)
@@ -546,7 +546,7 @@ describe('signal, concurrency, and the fs/observed contract', () => {
 
 describe('current working directory', () => {
   it('routes subsequent files to the new directory while keeping the original permission root', async () => {
-    dir = await mkdtemp(join(tmpdir(), 'ah-tool-fs-current-'))
+    dir = await mkdtemp(join(tmpdir(), 'squid-tool-fs-current-'))
     const next = join(dir, 'next')
     await mkdir(next)
     await writeFile(join(dir, 'note.txt'), 'original')

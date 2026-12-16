@@ -6,16 +6,16 @@
  * classification, the model-friendly terminal environment, and the model-facing
  * stdout/stderr merge for background reads. Execution policy belongs in
  * `tools/pre-execute` or a sandboxing executor.
- * @module @anotherharness/ah-bash-local
+ * @module @squidharness/squid-bash-local
  */
 
-import type { Volatile } from '@anotherharness/cordis'
-import { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { ShellExecutor } from '@anotherharness/ah-shell'
-import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess, ShellProcessRead, ShellRunResult, CollectedOutput } from '@anotherharness/ah-shell'
-import type { SubprocessCollect, SubprocessHandle, SubprocessOutputReader, SubprocessSpawnSpec } from '@anotherharness/ah-subprocess'
-import { clampTimeout, deadline, MAX_TIMER_DELAY_MS, timeoutOf } from '@anotherharness/ah-timeout'
+import type { Volatile } from '@squidharness/cordis'
+import { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { ShellExecutor } from '@squidharness/squid-shell'
+import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess, ShellProcessRead, ShellRunResult, CollectedOutput } from '@squidharness/squid-shell'
+import type { SubprocessCollect, SubprocessHandle, SubprocessOutputReader, SubprocessSpawnSpec } from '@squidharness/squid-subprocess'
+import { clampTimeout, deadline, MAX_TIMER_DELAY_MS, timeoutOf } from '@squidharness/squid-timeout'
 
 /**
  * Model-friendly environment overrides: disable colors, pagers, and
@@ -134,11 +134,11 @@ export class LocalBashExecutor extends ShellExecutor {
       onExpiry: request.onExpiry ?? 'kill',
       stdoutMaxBytes,
       ...request.signal ? { signal: request.signal } : {},
-      // Carry stdin/ordinary env/trusted ahEnv through verbatim — optional,
+      // Carry stdin/ordinary env/trusted squidEnv through verbatim — optional,
       // no config default. The subprocess service owns the scrub and merge order.
       ...request.stdin !== undefined ? { stdin: request.stdin } : {},
       ...request.env !== undefined ? { env: request.env } : {},
-      ...request.ahEnv !== undefined ? { ahEnv: request.ahEnv } : {},
+      ...request.squidEnv !== undefined ? { squidEnv: request.squidEnv } : {},
       // Carry a sandbox policy through verbatim: this executor never
       // confines, so the field is inert here (the seam contract) — a
       // sandboxing subclass overrides resolve() to stamp its default instead.
@@ -166,10 +166,10 @@ export class LocalBashExecutor extends ShellExecutor {
       },
       graceMs: this.config.graceMs.get(),
       signal,
-      // One explicit env map for the seam, layered so the trusted ahEnv
+      // One explicit env map for the seam, layered so the trusted squidEnv
       // snapshot beats both the caller's env and the terminal overrides; the
       // subprocess service merges the whole map after its ambient scrub.
-      env: { ...ENV_OVERRIDES, ...spec.env, ...spec.ahEnv },
+      env: { ...ENV_OVERRIDES, ...spec.env, ...spec.squidEnv },
     }
   }
 

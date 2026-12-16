@@ -7,11 +7,11 @@
  * select the accumulated assistant text. Selection is independent of the
  * run's stop reason.
  *
- * @module @anotherharness/ah-subagent/assistant-output
+ * @module @squidharness/squid-subagent/assistant-output
  */
 
-import { joinAssistantStreamText, type ContentBlock } from '@anotherharness/ah-llm'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import { joinAssistantStreamText, type ContentBlock } from '@squidharness/squid-llm'
+import type { SessionEvent } from '@squidharness/squid-session'
 
 /**
  * Incremental fold of the selection rule, for backends that observe a child's

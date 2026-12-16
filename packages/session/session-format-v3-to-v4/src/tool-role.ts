@@ -1,7 +1,7 @@
 /** First-class tool-role messages in the V4 representation. */
 
-import { SessionFormatError, SessionFormatUnsupportedMigrationError, isSessionFormatJsonObject } from '@anotherharness/ah-session-format'
-import type { SessionFormatEvent, SessionFormatJsonValue } from '@anotherharness/ah-session-format'
+import { SessionFormatError, SessionFormatUnsupportedMigrationError, isSessionFormatJsonObject } from '@squidharness/squid-session-format'
+import type { SessionFormatEvent, SessionFormatJsonValue } from '@squidharness/squid-session-format'
 
 const WRAPPER_FIELDS = new Set(['type', 'toolCallId', 'content', 'isError'])
 const MESSAGE_FIELDS = new Set(['id', 'role', 'source', 'content'])

@@ -30,8 +30,8 @@
   scrollbar-gutter: stable;
   /* A 9px rail carries the 5px thumb inset 2px from the pane edge (rendered by
      ui-theme styles/scrollbar.css). */
-  --ah-scrollbar-width: 9px;
-  --ah-scrollbar-thumb-border: 2px;
+  --squid-scrollbar-width: 9px;
+  --squid-scrollbar-thumb-border: 2px;
 }
 
 /* The Plugins page's centered column: the same 960px cap and
@@ -60,7 +60,7 @@
 /* macOS hiddenInset titlebar: the Plugins page's head carries the frame's top
    clearance above its own 28px inset, so both pages keep the same 76px total. */
 :global([data-platform='darwin']) .pageHeading {
-  padding-top: calc(28px + var(--ah-frame-top-clearance, 0px));
+  padding-top: calc(28px + var(--squid-frame-top-clearance, 0px));
 }
 
 /* The first-level page title, on the Plugins page's own `pageTitle` step
@@ -635,8 +635,8 @@
   overflow: auto;
   padding: 24px var(--detail-gutter) 28px;
   scrollbar-gutter: stable;
-  --ah-scrollbar-width: 9px;
-  --ah-scrollbar-thumb-border: 2px;
+  --squid-scrollbar-width: 9px;
+  --squid-scrollbar-thumb-border: 2px;
 }
 
 .detailRecords {
@@ -1099,9 +1099,9 @@
   transition: border-color 0.15s;
   /* The inset thumb and the vertical track margin keep the bar inside the
      box's rounded corners (rendered by ui-theme styles/scrollbar.css). */
-  --ah-scrollbar-width: 9px;
-  --ah-scrollbar-thumb-border: 2px;
-  --ah-scrollbar-track-margin: 12px;
+  --squid-scrollbar-width: 9px;
+  --squid-scrollbar-thumb-border: 2px;
+  --squid-scrollbar-track-margin: 12px;
 }
 
 .instruction:hover {
@@ -1403,8 +1403,8 @@
   /* The confirmation dialog's own surface is elevated, so the bar drawn against
      it takes that rung's colours; the sheet's base-surface scrollers keep the
      shell's pair. */
-  --ah-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
-  --ah-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
+  --squid-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
+  --squid-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
 }
 
 .confirmDialog > :last-child {

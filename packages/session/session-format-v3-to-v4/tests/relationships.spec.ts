@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { Session, SessionId, SessionLogOffset, type SessionEvent, type SessionHeader } from '@anotherharness/ah-session'
-import { sessionFormatCatalog } from '@anotherharness/ah-session-format-catalog'
-import type { SessionFormatEvent } from '@anotherharness/ah-session-format'
+import { Session, SessionId, SessionLogOffset, type SessionEvent, type SessionHeader } from '@squidharness/squid-session'
+import { sessionFormatCatalog } from '@squidharness/squid-session-format-catalog'
+import type { SessionFormatEvent } from '@squidharness/squid-session-format'
 
 type Row = { type: string; data: Record<string, unknown>; surfaceOp?: unknown; sourceEventSeqs?: number[]; ignorable?: true }
 const row = (type: string, data: Record<string, unknown>): Row => ({ type, data })

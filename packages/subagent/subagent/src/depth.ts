@@ -3,12 +3,12 @@
  * children. Kept apart from the service so composition helpers can read it
  * without importing the registry.
  *
- * @module @anotherharness/ah-subagent/depth
+ * @module @squidharness/squid-subagent/depth
  */
 
-import type { Agent } from '@anotherharness/ah-agent'
+import type { Agent } from '@squidharness/squid-agent'
 
-declare module '@anotherharness/ah-agent' {
+declare module '@squidharness/squid-agent' {
   interface AgentOptions {
     /** Delegation depth: zero for a top-level agent and parent depth + 1 for a child. */
     subagentDepth?: number

@@ -1,7 +1,7 @@
 /** Native source admission preserves unknown attribution and refuses retired plugin wrappers. */
 
-import { SessionFormatError, isSessionFormatJsonObject } from '@anotherharness/ah-session-format'
-import type { SessionFormatEvent } from '@anotherharness/ah-session-format'
+import { SessionFormatError, isSessionFormatJsonObject } from '@squidharness/squid-session-format'
+import type { SessionFormatEvent } from '@squidharness/squid-session-format'
 import { mapEventMessages } from './sources.ts'
 
 function source(message: Readonly<Record<string, unknown>>): void {

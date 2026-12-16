@@ -9,7 +9,7 @@
   z-index: 7;
   height: 0;
   /* Query the transcript's usable width while keeping the rail full-bleed. */
-  padding-inline: calc(var(--ah-composer-side-clearance) + 16px);
+  padding-inline: calc(var(--squid-composer-side-clearance) + 16px);
   container-type: inline-size;
   pointer-events: none;
 }
@@ -24,7 +24,7 @@
      the scrollport; the fallbacks carry the first paint before its observer
      fires. */
   --turn-rail-band: calc(
-    var(--ah-conversation-viewport-height, 100dvh) - var(--ah-composer-height, 152px)
+    var(--squid-conversation-viewport-height, 100dvh) - var(--squid-composer-height, 152px)
   );
   --turn-preview-height: 100px;
 
@@ -120,7 +120,7 @@
 }
 
 .markBusy::before {
-  animation: ah-turn-mark-busy 1s ease-in-out infinite;
+  animation: squid-turn-mark-busy 1s ease-in-out infinite;
 }
 
 .markActive::before {
@@ -170,7 +170,7 @@
   background: var(--dsw-alias-bg-layer-1);
   box-shadow: var(--dsw-elevation-panel);
   pointer-events: none;
-  animation: ah-turn-preview-enter 120ms ease-out;
+  animation: squid-turn-preview-enter 120ms ease-out;
   transition: top 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -193,12 +193,12 @@
   -webkit-line-clamp: 3;
 }
 
-@keyframes ah-turn-preview-enter {
+@keyframes squid-turn-preview-enter {
   from { opacity: 0; transform: translateX(4px); }
   to { opacity: 1; transform: translateX(0); }
 }
 
-@keyframes ah-turn-mark-busy {
+@keyframes squid-turn-mark-busy {
   0%,
   100% { opacity: 1; }
   50% { opacity: 0.35; }

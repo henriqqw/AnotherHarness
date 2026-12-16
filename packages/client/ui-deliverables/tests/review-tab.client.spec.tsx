@@ -4,13 +4,13 @@ import { renderFileActions } from './file-actions.tsx'
 import { useSyncExternalStore } from 'react'
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { SessionListState } from '@anotherharness/ah-api-session-controller/client'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
-import type { SidebarRightTabActions } from '@anotherharness/ah-client-ui-sidebar-right/client'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { SessionId } from '@anotherharness/ah-session/types'
-import { fileAddressFor } from '@anotherharness/ah-util-workspace-path'
-import type { WorkspaceDiffHunk } from '@anotherharness/ah-workspace-changes/types'
+import type { SessionListState } from '@squidharness/squid-api-session-controller/client'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
+import type { SidebarRightTabActions } from '@squidharness/squid-client-ui-sidebar-right/client'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { SessionId } from '@squidharness/squid-session/types'
+import { fileAddressFor } from '@squidharness/squid-util-workspace-path'
+import type { WorkspaceDiffHunk } from '@squidharness/squid-workspace-changes/types'
 import {
   changesDiffUrl, changesReviewAddress, changesSummaryUrl, parseChangesReviewAddress, type ChangesDiff, type ChangesSummary,
 } from '../src/changes.ts'
@@ -64,16 +64,16 @@ function hookOf<T>(inst: { subscribe: (fn: () => void) => () => void; getSnapsho
 
 describe('review addresses', () => {
   it('round-trips coordinates and titles the tab by the turn', () => {
-    expect(ADDRESS).toBe('ah-resource://changes-review/session/viewed/5/2')
+    expect(ADDRESS).toBe('squid-resource://changes-review/session/viewed/5/2')
     expect(parseChangesReviewAddress(ADDRESS)).toEqual(COORDINATES)
     const definition = changesReviewDefinition(makeTranslate(zh))
-    expect(definition).toMatchObject({ kind: 'changes-review', priority: 'builtin', patterns: ['ah-resource://changes-review/**'] })
+    expect(definition).toMatchObject({ kind: 'changes-review', priority: 'builtin', patterns: ['squid-resource://changes-review/**'] })
     expect(definition.canOpen?.(ADDRESS)).toBe(true)
     expect(definition.title(ADDRESS)).toBe('第 2 轮改动')
     for (const bad of [
-      'ah-resource://file/session/viewed/a.ts', 'ah-resource://changes-review/session/viewed/5',
-      'ah-resource://changes-review/session//5/2', 'ah-resource://changes-review/session/viewed/x/2',
-      'ah-resource://changes-review/session/viewed/5/0', 'ah-resource://changes-review/session/%E0%A4%A/5/2',
+      'squid-resource://file/session/viewed/a.ts', 'squid-resource://changes-review/session/viewed/5',
+      'squid-resource://changes-review/session//5/2', 'squid-resource://changes-review/session/viewed/x/2',
+      'squid-resource://changes-review/session/viewed/5/0', 'squid-resource://changes-review/session/%E0%A4%A/5/2',
     ]) {
       expect(parseChangesReviewAddress(bad)).toBeUndefined()
       expect(definition.canOpen?.(bad)).toBe(false)
@@ -405,7 +405,7 @@ describe('ReviewTab', () => {
 
   it('refuses an address it did not mint', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => undefined)
-    expect(() => mount({ address: 'ah-resource://file/session/viewed/a.ts' })).toThrow('not a review address')
+    expect(() => mount({ address: 'squid-resource://file/session/viewed/a.ts' })).toThrow('not a review address')
     error.mockRestore()
   })
 })

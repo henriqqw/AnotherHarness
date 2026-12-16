@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-app-boot",
+  "name": "@squidharness/squid-app-boot",
   "description": "Shared boot glue for the app bins: .env loading, fail-loud Loader guards, snapshot-aware config resolution, and the Loader boot sequence",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -32,8 +32,8 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-atomic-write": "workspace:*",
-    "@anotherharness/ah-package-manifest": "workspace:*",
+    "@squidharness/squid-atomic-write": "workspace:*",
+    "@squidharness/squid-package-manifest": "workspace:*",
     "@eslint-community/regexpp": "^4.12.2",
     "ajv": "^8.20.0",
     "js-yaml": "^4.3.2",
@@ -42,25 +42,25 @@
     "semver": "^7.8.5"
   },
   "peerDependencies": {
-    "@anotherharness/cordis-plugin-group": "workspace:~",
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-launch-environment": "workspace:*",
-    "@anotherharness/ah-home-paths": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis-plugin-group": "workspace:~",
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-launch-environment": "workspace:*",
+    "@squidharness/squid-home-paths": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/schemastery": "workspace:~",
-    "@anotherharness/cordis-plugin-group": "workspace:~",
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/cordis-plugin-timer": "workspace:~",
-    "@anotherharness/ah-launch-environment": "workspace:*",
-    "@anotherharness/ah-home-paths": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
+    "@squidharness/cordis-plugin-group": "workspace:~",
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/cordis-plugin-timer": "workspace:~",
+    "@squidharness/squid-launch-environment": "workspace:*",
+    "@squidharness/squid-home-paths": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
     "@types/js-yaml": "^4.0.9",
     "@types/semver": "^7.8.0",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   }
 }

@@ -25,8 +25,8 @@ import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import type {
   CredentialInfo, SettingsNamespaceView, SettingsPathOpView,
-} from '@anotherharness/ah-api-remotes/client'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-api-remotes/client'
+import type { JsonValue } from '@squidharness/squid-util-values'
 import {
   DeepSeekModelsEditor, modelDrafts, validateDeepSeekModels,
 } from './DeepSeekModelsEditor.tsx'

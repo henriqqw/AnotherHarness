@@ -1,8 +1,8 @@
 /** Messages file-reference admission, bounded recovery and request-wide inline fallback. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { AttachmentId, ImageVariantId } from '@anotherharness/ah-attachment'
-import type { ImageAttachmentRef, RequestImageAttachment } from '@anotherharness/ah-attachment'
-import { createAssistantMessage, createToolResultMessage, LlmError, ToolCallId } from '@anotherharness/ah-llm'
+import { AttachmentId, ImageVariantId } from '@squidharness/squid-attachment'
+import type { ImageAttachmentRef, RequestImageAttachment } from '@squidharness/squid-attachment'
+import { createAssistantMessage, createToolResultMessage, LlmError, ToolCallId } from '@squidharness/squid-llm'
 import { DeepSeekFileId } from '../src/file-id.ts'
 import { DeepSeekFileStore } from '../src/file-store.ts'
 import { resolveAdapterOptions } from '../src/config.ts'

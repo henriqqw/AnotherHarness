@@ -2,12 +2,12 @@
  * Types for the TypeScript SDK client: launch options, notification shapes,
  * and owned activity results.
  *
- * @module @anotherharness/ah-sdk-client/types
+ * @module @squidharness/squid-sdk-client/types
  */
 
-import type { ContentBlock, ReasoningEffortId } from '@anotherharness/ah-llm'
-import type { SdkPromptContentBlock } from '@anotherharness/ah-sdk-protocol'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import type { ContentBlock, ReasoningEffortId } from '@squidharness/squid-llm'
+import type { SdkPromptContentBlock } from '@squidharness/squid-sdk-protocol'
+import type { SessionEvent } from '@squidharness/squid-session'
 
 /** One server-to-client notification as received off the wire. */
 export interface HarnessNotification {
@@ -22,21 +22,21 @@ export type NotificationFilter = (notification: HarnessNotification) => boolean
 
 /** Launch and timeout options for {@link HarnessClient}. */
 export interface HarnessClientOptions {
-  /** Absolute or caller-relative ah CLI module; omitted resolves this package's same-version dependency. */
-  ahBin?: string
+  /** Absolute or caller-relative squid CLI module; omitted resolves this package's same-version dependency. */
+  squidBin?: string
   /** Named profile serving the SDK protocol (default `sdk`). */
   profile?: string
   /** Ordered per-launch profile patches; relative paths resolve before spawn. */
   patches?: string[]
   /** Explicit Harness home for this child; relative paths resolve before spawn. */
-  ahHome?: string
-  /** Working directory for the ah process itself. */
+  squidHome?: string
+  /** Working directory for the squid process itself. */
   processCwd?: string
   /**
    * The complete child environment, read when {@link HarnessClient.start}
    * spawns. `undefined` reads the parent env at that time; passing an object
    * reads that object at spawn and replaces the parent environment entirely, so callers own
-   * credential policy (see `scrubbedParentEnv` in `@anotherharness/ah-subprocess`
+   * credential policy (see `scrubbedParentEnv` in `@squidharness/squid-subprocess`
    * for the shared scrub-then-merge base).
    */
   env?: NodeJS.ProcessEnv
@@ -52,8 +52,8 @@ export interface HarnessClientOptions {
   disposeGraceMs?: number
 }
 
-/** Options for the high-level {@link AnotherHarness} wrapper. */
-export interface AnotherHarnessOptions extends HarnessClientOptions {
+/** Options for the high-level {@link SQUID} wrapper. */
+export interface SQUIDOptions extends HarnessClientOptions {
   /** Workspace cwd recorded on every SDK-created session (default: the process cwd, else `process.cwd()`). */
   cwd?: string
   /** Provider route for SDK-created agents (default `deepseek-official`). */

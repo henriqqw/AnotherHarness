@@ -1,4 +1,4 @@
-import { Service } from '@anotherharness/cordis'
+import { Service } from '@squidharness/cordis'
 import type { ZodType } from 'zod'
 import type { AgentPhase, Box, Entity, Flags, Payload, Present, SyntaxZoo } from './models.ts'
 
@@ -99,7 +99,7 @@ export class DemoService extends Service {
   }
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     demo: DemoService
     aliased: AliasedService
@@ -134,7 +134,7 @@ declare module '@anotherharness/cordis' {
   type IgnoredDeclaration = string
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     demo: DemoService
   }

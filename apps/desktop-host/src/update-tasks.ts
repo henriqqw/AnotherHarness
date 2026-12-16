@@ -1,9 +1,9 @@
 /** Desktop installation admission and task inspection for the shared Web Host. */
 
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-jobs'
-import type {} from '@anotherharness/ah-client-connection'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-jobs'
+import type {} from '@squidharness/squid-client-connection'
 
 /**
  * Whether stopping the Host now would interrupt work: a generating or tool-running

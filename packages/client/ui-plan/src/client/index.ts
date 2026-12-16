@@ -1,22 +1,22 @@
 /** Plan-mode control, persistent Chat cards, and Session-backed sidebar previews. */
-import type {} from '@anotherharness/ah-api-remotes/client'
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type {} from '@squidharness/squid-api-remotes/client'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type { SessionId } from '@squidharness/squid-session/types'
 // Type-only: pulls the ui-conversation SlotMap merge (the input.plan seat).
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@anotherharness/ah-client-locale/client'
+import type {} from '@squidharness/squid-client-locale/client'
 // Type-only: pulls the `plan` SessionProjectionMap merge for useProjection.
-import type {} from '@anotherharness/ah-plan-mode/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-session/client'
-import type {} from '@anotherharness/ah-api-session-controller/remote'
-import type {} from '@anotherharness/ah-client-ui-chat/client'
-import type {} from '@anotherharness/ah-client-ui-user-questions/client'
-import type {} from '@anotherharness/ah-client-ui-sidebar-right/client'
-import type {} from '@anotherharness/ah-client-resources/client'
-import { extractMarkdownPlainText } from '@anotherharness/ah-client-ui-primitives'
-import { randomUUID } from '@anotherharness/ah-util-crypto'
+import type {} from '@squidharness/squid-plan-mode/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-session/client'
+import type {} from '@squidharness/squid-api-session-controller/remote'
+import type {} from '@squidharness/squid-client-ui-chat/client'
+import type {} from '@squidharness/squid-client-ui-user-questions/client'
+import type {} from '@squidharness/squid-client-ui-sidebar-right/client'
+import type {} from '@squidharness/squid-client-resources/client'
+import { extractMarkdownPlainText } from '@squidharness/squid-client-ui-primitives'
+import { randomUUID } from '@squidharness/squid-util-crypto'
 import { PlanCards, PlanReviewOpen, type PlanCardsInjected, type PlanOpenInjected, type PlanReviewOpenInjected } from './PlanCard.tsx'
 import { PlanPreview, PlanTitle } from './PlanPreview.tsx'
 import { planDefinition } from './plan-definition.ts'
@@ -29,7 +29,7 @@ import { en, zh, type PlanKey } from './locales.ts'
 
 export type { PlanKey } from './locales.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** The composer plan chip's copy. */
     plan: PlanKey
@@ -58,12 +58,12 @@ export const inject = ['slots', 'remote', 'remote.commands', 'remote.session', '
 export function apply(ctx: ClientContext): void {
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'ui-plan: dictionaries')
 
-  const previewId = '@anotherharness/ah-client-ui-plan'
+  const previewId = '@squidharness/squid-client-ui-plan'
   const t = ctx.locale.bind(NS)
   ctx.effect(() => ctx.uiConversation.events.register(planDefinition), 'ui-plan: conversation definition')
   ctx.effect(() => ctx.resources.register(planResourceProvider(ctx.remote.session)), 'ui-plan: resources')
   ctx.effect(() => ctx.sidebarRightTabs.register({
-    id: previewId, kind: 'plan', patterns: ['ah-resource://plan/**', 'ah-resource://plan-review/**'], priority: 'builtin',
+    id: previewId, kind: 'plan', patterns: ['squid-resource://plan/**', 'squid-resource://plan-review/**'], priority: 'builtin',
     canOpen: address => parsePlanAddress(address) !== undefined || isReviewPreviewAddress(address),
     title: () => t('preview.title'),
   }), 'ui-plan: sidebar type')

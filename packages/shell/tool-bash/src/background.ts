@@ -3,13 +3,13 @@
  * registry records, the pull sources it pumps, and the ring read a foreground
  * call renders when it stops waiting.
  *
- * @module @anotherharness/ah-tool-bash/background
+ * @module @squidharness/squid-tool-bash/background
  */
 
-import type { SandboxMode } from '@anotherharness/ah-sandbox'
-import { escalationHintMarker, sandboxDenialMarker } from '@anotherharness/ah-sandbox'
-import type { ShellProcess, ShellSandboxInfo } from '@anotherharness/ah-shell'
-import type { JobChunk, JobHooks, JobOutcome, JobOutputSource } from '@anotherharness/ah-jobs'
+import type { SandboxMode } from '@squidharness/squid-sandbox'
+import { escalationHintMarker, sandboxDenialMarker } from '@squidharness/squid-sandbox'
+import type { ShellProcess, ShellSandboxInfo } from '@squidharness/squid-shell'
+import type { JobChunk, JobHooks, JobOutcome, JobOutputSource } from '@squidharness/squid-jobs'
 
 /**
  * Sandbox facts worth the terminal detail: a runner that never ran the

@@ -3,7 +3,7 @@ description: "In-app directory-browsing surface: the explorer-style Select Works
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-directory-picker-browse
+# @squidharness/squid-client-ui-directory-picker-browse
 
 English | [中文](README.zh.md)
 
@@ -25,7 +25,7 @@ This package provides the in-app directory-browsing surface for the Web GUI: a S
 <a id="use-this-package"></a>
 ## Use this package
 
-Mount this plugin alongside `ui-workspace` and the host backend [`ah-host-directory-picker-browse`](../../host/directory-picker-browse/README.md); one cordis.yml row then composes the whole browse picking interaction. When a workspace flow opens a directory request, the user sees the in-app dialog, laid out like a desktop file explorer: a toolbar with Back, Forward, Up, the path bar, and a filter field; a sidebar of places (home folders, drives and volumes, WSL distributions, and the five most recent workspaces); and one folder list.
+Mount this plugin alongside `ui-workspace` and the host backend [`squid-host-directory-picker-browse`](../../host/directory-picker-browse/README.md); one cordis.yml row then composes the whole browse picking interaction. When a workspace flow opens a directory request, the user sees the in-app dialog, laid out like a desktop file explorer: a toolbar with Back, Forward, Up, the path bar, and a filter field; a sidebar of places (home folders, drives and volumes, WSL distributions, and the five most recent workspaces); and one folder list.
 
 ### Navigating and creating
 
@@ -50,7 +50,7 @@ The dialog is an 820×540 explorer view (clamped on short or narrow viewports; b
 
 Read these pages when the picking surface is not enough. They move from the browser half to the host backend and the slots it fills.
 
-- [ah-host-directory-picker-browse](../../host/directory-picker-browse/README.md) — the directory-listing backend this surface drives.
+- [squid-host-directory-picker-browse](../../host/directory-picker-browse/README.md) — the directory-listing backend this surface drives.
 - [ui-workspace](../ui-workspace/README.md) — declares the directory-flow slots and owns the picking conversation.
 - [ui-directory-picker-native](../ui-directory-picker-native/README.md) — the native OS-chooser alternative for local deployments.
 - [Web client architecture](../../../docs/subsystems/web-client.md) — how browser plugin rows load and register slots.

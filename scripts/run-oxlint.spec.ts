@@ -10,16 +10,16 @@ describe('Oxlint invocation', () => {
   })
 
   it('bounds both worker pools from one setting', () => {
-    expect(resolveOxlintInvocation(['.', '--fix'], { AH_OXLINT_THREADS: '4', GOMAXPROCS: '12' })).toEqual({
+    expect(resolveOxlintInvocation(['.', '--fix'], { SQUID_OXLINT_THREADS: '4', GOMAXPROCS: '12' })).toEqual({
       args: ['.', '--fix', '--threads=4'],
-      env: { AH_OXLINT_THREADS: '4', GOMAXPROCS: '4' },
+      env: { SQUID_OXLINT_THREADS: '4', GOMAXPROCS: '4' },
     })
   })
 
   it('uses location-preserving diagnostics in CI', () => {
-    expect(resolveOxlintInvocation(['.'], { CI: 'true', AH_OXLINT_THREADS: '4' })).toEqual({
+    expect(resolveOxlintInvocation(['.'], { CI: 'true', SQUID_OXLINT_THREADS: '4' })).toEqual({
       args: ['.', '--format=default', '--threads=4'],
-      env: { CI: 'true', AH_OXLINT_THREADS: '4', GOMAXPROCS: '4' },
+      env: { CI: 'true', SQUID_OXLINT_THREADS: '4', GOMAXPROCS: '4' },
     })
   })
 
@@ -29,12 +29,12 @@ describe('Oxlint invocation', () => {
   })
 
   it.each(['0', '-1', '1.5', 'auto'])('rejects invalid worker bound %s', (value) => {
-    expect(() => resolveOxlintInvocation(['.'], { AH_OXLINT_THREADS: value }))
-      .toThrow('AH_OXLINT_THREADS must be a positive integer')
+    expect(() => resolveOxlintInvocation(['.'], { SQUID_OXLINT_THREADS: value }))
+      .toThrow('SQUID_OXLINT_THREADS must be a positive integer')
   })
 
   it('rejects a competing direct worker bound', () => {
-    expect(() => resolveOxlintInvocation(['.', '--threads=2'], { AH_OXLINT_THREADS: '4' }))
-      .toThrow('use AH_OXLINT_THREADS instead')
+    expect(() => resolveOxlintInvocation(['.', '--threads=2'], { SQUID_OXLINT_THREADS: '4' }))
+      .toThrow('use SQUID_OXLINT_THREADS instead')
   })
 })

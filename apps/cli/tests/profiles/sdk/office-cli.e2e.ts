@@ -1,6 +1,6 @@
 /**
  * Agent discovery of the installed Office CLI through the shipped SDK profile.
- * Defaults to built Node packages. AH_OFFICE_TEST_EXECUTABLE/ENTRY select a
+ * Defaults to built Node packages. SQUID_OFFICE_TEST_EXECUTABLE/ENTRY select a
  * relocated Node or Electron carrier; CARRIER=sdk selects the standalone executable.
  * NODE/CLI/ASSETS under the same prefix supply Desktop resources outside ASAR.
  * API=openai-completions selects a development gateway instead of the default Messages API.
@@ -16,12 +16,12 @@ import { strToU8, zipSync } from 'fflate'
 import { expect, it } from 'vitest'
 
 const repo = fileURLToPath(new URL('../../../../../', import.meta.url))
-const carrier = process.env.AH_OFFICE_TEST_CARRIER ?? 'npm'
-const executable = process.env.AH_OFFICE_TEST_EXECUTABLE ?? process.execPath
-const entry = process.env.AH_OFFICE_TEST_ENTRY ?? join(repo, 'apps/cli/lib/bin.js')
+const carrier = process.env.SQUID_OFFICE_TEST_CARRIER ?? 'npm'
+const executable = process.env.SQUID_OFFICE_TEST_EXECUTABLE ?? process.execPath
+const entry = process.env.SQUID_OFFICE_TEST_ENTRY ?? join(repo, 'apps/cli/lib/bin.js')
 
 it.skipIf(!process.env.DEEPSEEK_API_KEY || process.platform === 'win32')(`agent discovers and executes the ${carrier} Office CLI without Node on PATH`, async () => {
-  const root = await mkdtemp(join(tmpdir(), 'ah office discovery '))
+  const root = await mkdtemp(join(tmpdir(), 'squid office discovery '))
   try {
     await writeFile(join(root, 'input.docx'), zipSync({
       '[Content_Types].xml': strToU8('<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'),
@@ -30,13 +30,13 @@ it.skipIf(!process.env.DEEPSEEK_API_KEY || process.platform === 'win32')(`agent 
     }))
     const patch = join(root, 'office.patch.yml')
     await writeFile(patch, JSON.stringify([
-      ...(process.env.AH_OFFICE_TEST_API === 'openai-completions' ? [{ id: 'llm-deepseek', disabled: true }, { id: 'llm-pi-ai', config: { providers: { 'office-test': { api: 'openai-completions', apiKeyEnv: 'DEEPSEEK_API_KEY', baseURL: process.env.DEEPSEEK_BASE_URL, compat: { thinkingFormat: 'deepseek' }, models: [{ id: process.env.MODEL_NAME ?? 'deepseek-v4-flash', contextWindow: 128000, maxTokens: 8000 }] } } } }] : []),
+      ...(process.env.SQUID_OFFICE_TEST_API === 'openai-completions' ? [{ id: 'llm-deepseek', disabled: true }, { id: 'llm-pi-ai', config: { providers: { 'office-test': { api: 'openai-completions', apiKeyEnv: 'DEEPSEEK_API_KEY', baseURL: process.env.DEEPSEEK_BASE_URL, compat: { thinkingFormat: 'deepseek' }, models: [{ id: process.env.MODEL_NAME ?? 'deepseek-v4-flash', contextWindow: 128000, maxTokens: 8000 }] } } } }] : []),
       { id: 'session-persistence-jsonl', config: { root: join(root, 'sessions'), compression: 'none' } },
       ...carrier === 'sdk' ? [] : [{ insert: [{
-        id: 'office-cli-discovery', name: '@anotherharness/ah-skill-office', config: {
-          ...(process.env.AH_OFFICE_TEST_NODE ? { node: process.env.AH_OFFICE_TEST_NODE } : {}),
-          ...(process.env.AH_OFFICE_TEST_CLI ? { cli: process.env.AH_OFFICE_TEST_CLI } : {}),
-          ...(process.env.AH_OFFICE_TEST_ASSETS ? { assetRoot: process.env.AH_OFFICE_TEST_ASSETS } : {}),
+        id: 'office-cli-discovery', name: '@squidharness/squid-skill-office', config: {
+          ...(process.env.SQUID_OFFICE_TEST_NODE ? { node: process.env.SQUID_OFFICE_TEST_NODE } : {}),
+          ...(process.env.SQUID_OFFICE_TEST_CLI ? { cli: process.env.SQUID_OFFICE_TEST_CLI } : {}),
+          ...(process.env.SQUID_OFFICE_TEST_ASSETS ? { assetRoot: process.env.SQUID_OFFICE_TEST_ASSETS } : {}),
         },
       }] }],
     ]))
@@ -60,9 +60,9 @@ it.skipIf(!process.env.DEEPSEEK_API_KEY || process.platform === 'win32')(`agent 
       ...carrier === 'sdk' ? [] : [entry], '--profile', 'sdk', '--patch', patch,
     ], {
       cwd: root, env: {
-        PATH: path, AH_HOME: join(root, 'home'), AH_AGENTS_HOME: join(root, 'agents'),
-        AH_PERMISSION_MODE: 'danger-full-access', AH_TELEMETRY_DISABLED: '1', AH_TOOLS_MODE: 'native',
-        AH_PRIMARY_RUNTIME: carrier === 'sdk' ? undefined : '',
+        PATH: path, SQUID_HOME: join(root, 'home'), SQUID_AGENTS_HOME: join(root, 'agents'),
+        SQUID_PERMISSION_MODE: 'danger-full-access', SQUID_TELEMETRY_DISABLED: '1', SQUID_TOOLS_MODE: 'native',
+        SQUID_PRIMARY_RUNTIME: carrier === 'sdk' ? undefined : '',
       },
       timeout: 110_000, killSignal: 'SIGKILL', reject: false,
     })
@@ -87,7 +87,7 @@ it.skipIf(!process.env.DEEPSEEK_API_KEY || process.platform === 'win32')(`agent 
       }
     })
     try {
-      send(1, 'initialize', { cwd: root, provider: process.env.AH_OFFICE_TEST_API === 'openai-completions' ? 'office-test' : 'deepseek-official', model: process.env.MODEL_NAME ?? 'deepseek-v4-flash', maxTokens: 8000 })
+      send(1, 'initialize', { cwd: root, provider: process.env.SQUID_OFFICE_TEST_API === 'openai-completions' ? 'office-test' : 'deepseek-official', model: process.env.MODEL_NAME ?? 'deepseek-v4-flash', maxTokens: 8000 })
       const result = await child
       const diagnostic = `${result.stderr}\n${result.stdout}`
       expect(protocolError, diagnostic).toBeUndefined()

@@ -1,17 +1,17 @@
 /**
  * Durable session skill catalog and model-facing `skill` loader tool.
  *
- * @module @anotherharness/ah-tool-skill
+ * @module @squidharness/squid-tool-skill
  */
 
-import type {} from '@anotherharness/ah-working-directory'
+import type {} from '@squidharness/squid-working-directory'
 import { createHash } from 'node:crypto'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { Agent, PreStepDecision } from '@anotherharness/ah-agent'
-import { defineTool } from '@anotherharness/ah-tools'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import { SessionSeq, type UserMessage } from '@anotherharness/ah-session'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { Agent, PreStepDecision } from '@squidharness/squid-agent'
+import { defineTool } from '@squidharness/squid-tools'
+import { createUserMessage } from '@squidharness/squid-llm'
+import { SessionSeq, type UserMessage } from '@squidharness/squid-session'
 import {
   escapeText,
   isModelInvocable,
@@ -20,7 +20,7 @@ import {
   renderSkillContent,
   type SkillInvocationSource,
   type SkillSummary,
-} from '@anotherharness/ah-skill'
+} from '@squidharness/squid-skill'
 
 export const name = 'tool-skill'
 export const inject = ['agents', 'tools', 'skills', 'workingDirectory']
@@ -41,7 +41,7 @@ export interface SkillCatalogSource {
   readonly entries: readonly { readonly name: string; readonly description: string }[]
 }
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'skill-catalog': SkillCatalogSource
   }

@@ -6,9 +6,9 @@ import type { Socket } from 'node:net'
 import { createServer, type Server } from 'node:tls'
 import type { Duplex, Readable, Writable } from 'node:stream'
 import { finished, pipeline } from 'node:stream/promises'
-import type { Context } from '@anotherharness/cordis'
-import type { SubprocessHandle, SubprocessSpawnSpec, SubprocessTerminalHandle } from '@anotherharness/ah-subprocess'
-import { logSpillFailure, OutputCollector, prepareManagedProcessBinding, type SpillFailureReporter } from '@anotherharness/ah-subprocess-local/output'
+import type { Context } from '@squidharness/cordis'
+import type { SubprocessHandle, SubprocessSpawnSpec, SubprocessTerminalHandle } from '@squidharness/squid-subprocess'
+import { logSpillFailure, OutputCollector, prepareManagedProcessBinding, type SpillFailureReporter } from '@squidharness/squid-subprocess-local/output'
 import { doneSchema, outputSnapshotFrameLimit, spawnSchema, type SshProcessId, type SshStreamEndpoint } from './schemas.ts'
 import { z } from 'zod'
 import { SSH_STREAM_TLS_OPTIONS } from './stream-security.ts'
@@ -423,7 +423,7 @@ export class RemoteProcesses {
     const capability = randomBytes(32)
     const server = createServer({
       ...SSH_STREAM_TLS_OPTIONS, allowHalfOpen: true, handshakeTimeout: this.preparationMs,
-      pskCallback: (_socket, identity) => identity === 'ah-stream' ? capability : null,
+      pskCallback: (_socket, identity) => identity === 'squid-stream' ? capability : null,
     })
     const endpoint: Endpoint = { path, capability: capability.toString('hex'), server, connected: connected.promise, pending: new Set() }
     server.maxConnections = 8

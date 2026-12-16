@@ -5,12 +5,12 @@
  * `updatedAt` stamping and invalid-account pruning happen exactly once.
  * Not re-exported from the package entrypoint — consumers see only the
  * `Workspace` interface.
- * @module @anotherharness/ah-workspace/src/entity
+ * @module @squidharness/squid-workspace/src/entity
  */
 
 import { stat } from 'node:fs/promises'
-import type { SessionHeader, SessionId } from '@anotherharness/ah-session'
-import type { KvTable } from '@anotherharness/ah-storage-domain'
+import type { SessionHeader, SessionId } from '@squidharness/squid-session'
+import type { KvTable } from '@squidharness/squid-storage-domain'
 import type { WorkspaceRecord } from './spec.ts'
 import type { Workspace, WorkspaceId } from './types.ts'
 import { realpathNormalize } from './paths.ts'

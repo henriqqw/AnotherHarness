@@ -4,14 +4,14 @@
  * Public event payloads live in `./types.ts`; the package-private observer
  * retains only the identity shared by each start/end pair.
  *
- * @module @anotherharness/ah-subagent/lifecycle
+ * @module @squidharness/squid-subagent/lifecycle
  */
 
 import { randomUUID } from 'node:crypto'
-import type { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import { foldConsumedWork } from '@anotherharness/ah-agent'
-import type { SessionEvent, SessionId } from '@anotherharness/ah-session'
+import type { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import { foldConsumedWork } from '@squidharness/squid-agent'
+import type { SessionEvent, SessionId } from '@squidharness/squid-session'
 import { SubagentRunId } from './types.ts'
 import type { SubagentResult, SubagentRunEndInfo, SubagentRunInfo } from './types.ts'
 

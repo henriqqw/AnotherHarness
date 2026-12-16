@@ -4,17 +4,17 @@
  * surface events; a separate replacement `user/message` carries the summary.
  * Backend packages own configuration and retention policy; see the
  * [compaction reference](../README.md#understand-the-implementation).
- * @module @anotherharness/ah-compaction/types
+ * @module @squidharness/squid-compaction/types
  */
 
-import type { ContentBlock, TokenUsage } from '@anotherharness/ah-llm'
-import type { CommandId } from '@anotherharness/ah-commands/brand'
-import type { SessionSeq } from '@anotherharness/ah-session/types'
+import type { ContentBlock, TokenUsage } from '@squidharness/squid-llm'
+import type { CommandId } from '@squidharness/squid-commands/brand'
+import type { SessionSeq } from '@squidharness/squid-session/types'
 import type { CompactionId } from './brand.ts'
 
 export type { CompactionId }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /**
      * Marks the start of a compaction — log-only, holds the lock until

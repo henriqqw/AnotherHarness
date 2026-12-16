@@ -1,5 +1,5 @@
-import { Context } from '@anotherharness/cordis'
-import type { Dict } from '@anotherharness/cosmokit'
+import { Context } from '@squidharness/cordis'
+import type { Dict } from '@squidharness/cosmokit'
 import { Entry } from './entry.ts'
 
 declare module './entry.ts' {

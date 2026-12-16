@@ -77,13 +77,13 @@ The example keeps the producer declarations and client contribution in one block
 
 ```ts ignore-check
 import { createElement } from 'react'
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type { Branded } from '@anotherharness/ah-brand'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type { Branded } from '@squidharness/squid-brand'
 import type {
   ConversationLocation, ConversationNodeContext,
   ConversationNodeDefinition,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type { ChatNodeViewProps } from '@anotherharness/ah-client-ui-chat/client'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type { ChatNodeViewProps } from '@squidharness/squid-client-ui-chat/client'
 
 type ReviewId = Branded<'ReviewId'>
 
@@ -108,7 +108,7 @@ interface ReviewEndData {
   readonly summary: string
 }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /**
      * Opens one durable review job.
@@ -138,13 +138,13 @@ interface ReviewChatData {
   readonly summary?: string
 }
 
-declare module '@anotherharness/ah-client-ui-chat/client' {
+declare module '@squidharness/squid-client-ui-chat/client' {
   interface ChatNodeDataMap {
     'review-job': ReviewChatData
   }
 }
 
-declare module '@anotherharness/ah-client-ui-conversation/client' {
+declare module '@squidharness/squid-client-ui-conversation/client' {
   interface ConversationStepDataMap {
     'review-job': ReviewChatData
   }

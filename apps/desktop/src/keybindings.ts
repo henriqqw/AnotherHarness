@@ -1,9 +1,9 @@
 /** Device-local shortcut preferences in Electron userData; writes share one serialized coordinator. */
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { writeFileAtomic } from '@anotherharness/ah-atomic-write'
-import { ShortcutPersistence } from '@anotherharness/ah-client-shortcuts/protocol'
-import type { ShortcutConfigSnapshot, ShortcutPlatform } from '@anotherharness/ah-client-shortcuts/protocol'
+import { writeFileAtomic } from '@squidharness/squid-atomic-write'
+import { ShortcutPersistence } from '@squidharness/squid-client-shortcuts/protocol'
+import type { ShortcutConfigSnapshot, ShortcutPlatform } from '@squidharness/squid-client-shortcuts/protocol'
 
 /**
  * Open the device configuration with atomic replacement.

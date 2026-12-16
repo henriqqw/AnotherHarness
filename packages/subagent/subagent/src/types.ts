@@ -6,14 +6,14 @@
  * manager host in `./manager.ts` — so this module stays the published
  * surface rather than a bag of everything type-shaped.
  *
- * @module @anotherharness/ah-subagent/types
+ * @module @squidharness/squid-subagent/types
  */
 
-import type { Agent, AgentOptions } from '@anotherharness/ah-agent'
-import type { Branded } from '@anotherharness/ah-brand'
-import type { ContentBlock, MessageId } from '@anotherharness/ah-llm'
-import type { SessionEvent, SessionId } from '@anotherharness/ah-session'
-import type { ObjectJsonSchema, ToolRestriction } from '@anotherharness/ah-tools'
+import type { Agent, AgentOptions } from '@squidharness/squid-agent'
+import type { Branded } from '@squidharness/squid-brand'
+import type { ContentBlock, MessageId } from '@squidharness/squid-llm'
+import type { SessionEvent, SessionId } from '@squidharness/squid-session'
+import type { ObjectJsonSchema, ToolRestriction } from '@squidharness/squid-tools'
 
 /** Identifies one accepted subagent run across its lifecycle event pair. */
 export type SubagentRunId = Branded<'SubagentRunId'>
@@ -157,7 +157,7 @@ export interface SubagentStartRequest {
    * Optional host-Agent provider, model, reasoning-effort, and output-token
    * overrides. Requires {@link SubagentCapabilities.agentOptions}; in-process
    * providers merge them over the parent Agent's options when they create the
-   * child, while the AH SDK provider merges them over its instance defaults
+   * child, while the SQUID SDK provider merges them over its instance defaults
    * before initializing the separate child runtime.
    */
   readonly agentOptions?: AgentOptions

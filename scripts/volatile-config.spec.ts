@@ -1,9 +1,9 @@
 /** Schemastery and Cordis config reference behavior through direct and Loader updates. */
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import { type Volatile } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
+import { type Volatile } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
 import { Config } from './volatile-config.fixture.ts'
-import { createVolatile, deepEqual, volatileEntries } from '@anotherharness/cosmokit'
+import { createVolatile, deepEqual, volatileEntries } from '@squidharness/cosmokit'
 import { redactSecrets } from '../packages/settings/settings/src/redact.ts'
 
 describe('volatile schemas', () => {

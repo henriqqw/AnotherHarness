@@ -57,7 +57,7 @@ Settings gains a **Usage** section after Agent presets. The section exists only 
 
 ## Contracts
 
-**Projection unit `usageLedger`** (new, host-only: no `wire` view, `stateVersion: 1`), registered on `ctx.sessionProjections` by `@anotherharness/ah-session-usage`:
+**Projection unit `usageLedger`** (new, host-only: no `wire` view, `stateVersion: 1`), registered on `ctx.sessionProjections` by `@squidharness/squid-session-usage`:
 
 - `init(header, inheritedEventCount)` stores the cut, and `apply` counts only events with `seq >= inheritedEventCount`, as `userQuestions` does (`packages/interaction/user-questions/src/projection.ts:319-325`). Route and step tracking also read inherited events, so the first child-owned attempt has a route.
 - Rows are keyed by the UTC hour of the settling event (`floor(event.time / 3_600_000)`), kind (`chat` | `compaction`), provider, and model. Each row holds `requests`, `unmeasured`, `inputTokens`, `outputTokens`, `totalTokens`, `cacheReadTokens`, `cacheWriteTokens`, `reasoningTokens`, `reasoningRequests`, `ttftMs`, `ttftSteps`, `decodeMs`, and `decodeTokens`.
@@ -70,7 +70,7 @@ Settings gains a **Usage** section after Agent presets. The section exists only 
 - A `compaction/summary` with `usage` adds one request to the `compaction` row of its `provider` and `model` (`packages/compaction/compaction/src/types.ts:34-53`). It carries no stream, so it adds no timing.
 - Timing follows `sessionStats` (`packages/session/session-stats/src/projection.ts:130-166`) and the chat readings (`packages/client/ui-chat/src/client/contract/turn-metrics.ts:34-43`): time to first token is `step/start` → first token delta (`assistantStreamFirstTokenTime`, `packages/llm/llm/src/assistant-stream.ts:333-341`), recorded when the step's `assistant/message` lands. Decode is first token → message time, added with the message's `usage.outputTokens` when the message reports it. Both go to the message's row.
 
-**Token-meter export**: `@anotherharness/ah-token-meter` exports the attempt normalizer that is private today (`normalizeUsage`, `turn-usage.ts:81-124`) as `normalizeAttemptUsage(usage)`, which returns the validated counts or `undefined`. `deriveTurnTokenUsage` keeps using it, so turn disclosures do not change.
+**Token-meter export**: `@squidharness/squid-token-meter` exports the attempt normalizer that is private today (`normalizeUsage`, `turn-usage.ts:81-124`) as `normalizeAttemptUsage(usage)`, which returns the validated counts or `undefined`. `deriveTurnTokenUsage` keeps using it, so turn disclosures do not change.
 
 **Projection read faces** (additive, zero I/O):
 
@@ -90,7 +90,7 @@ Settings gains a **Usage** section after Agent presets. The section exists only 
 - `'usage/updated'(): void`, `@mode emit`, added to `API_REMOTE_FORWARDED_EVENTS` (`packages/api/remotes/src/remote-events.ts:20-48`) like `schedule/changed` (`packages/schedule/schedule/src/types.ts:473-480`). It is emitted after a live Session's `turn/end` when its ledger changed, after a standalone compaction's `compaction/end`, after each background-indexed Session, and after a deletion. Clients refetch; the event carries no payload.
 - `'api-session/deleted'(sessionId: SessionId): void`, `@mode emit`, Host-only (not forwarded), emitted by `session.delete` after every store forgot the Session (`packages/api/session-controller/src/commands.ts:226-259`). Deletion emits nothing today, and `api-session/removed` fires only when a live Session is disposed (`packages/api/session-controller/src/index.ts:180-182`).
 
-**Config** of `@anotherharness/ah-session-usage`:
+**Config** of `@squidharness/squid-session-usage`:
 
 | Field | Type | Default | Validation |
 | --- | --- | --- | --- |
@@ -101,12 +101,12 @@ Settings gains a **Usage** section after Agent presets. The section exists only 
 
 **Client**:
 
-- `@anotherharness/ah-client-ui-primitives` exports locale-free token helpers moved from `packages/client/ui-chat/src/client/chat/token-format.ts`: a compact-count bucket (value text plus `units`, `thousands`, or `millions`), digit groups, and the cache-hit percent text. Words and separators stay in each plugin's dictionary, as with `relativeTime` (`packages/client/ui-primitives/src/relative-time.ts:1-7`), because the current helpers take the chat locale seat (`token-format.ts:1,9,23`).
-- `@anotherharness/ah-client-ui-settings-usage` registers the `settings.section` entry `usage` at order 30 (after `agent-presets` at 20) and the `settings.usage` locale namespace.
+- `@squidharness/squid-client-ui-primitives` exports locale-free token helpers moved from `packages/client/ui-chat/src/client/chat/token-format.ts`: a compact-count bucket (value text plus `units`, `thousands`, or `millions`), digit groups, and the cache-hit percent text. Words and separators stay in each plugin's dictionary, as with `relativeTime` (`packages/client/ui-primitives/src/relative-time.ts:1-7`), because the current helpers take the chat locale seat (`token-format.ts:1,9,23`).
+- `@squidharness/squid-client-ui-settings-usage` registers the `settings.section` entry `usage` at order 30 (after `agent-presets` at 20) and the `settings.usage` locale namespace.
 
 ## Design
 
-**Packages and capability seams.** The new Host package `packages/session/session-usage` (`@anotherharness/ah-session-usage`) is mounted in `packages/bundle/web-app/cordis.patch.yml` beside `session-stats`. It injects `sessionProjections`, `sessionProjectionCache`, `sessionQuery`, and `sessions`, so a composition missing one fails at load. The projection seam keeps its roles: `ProjectionDefinition` is the definition, the `usageLedger` unit the provider, and `UsageService` the consumer. The Remote seam is the `usage` types in the package's `./client` type face, `UsageService` as provider, and `ui-settings-usage` as consumer.
+**Packages and capability seams.** The new Host package `packages/session/session-usage` (`@squidharness/squid-session-usage`) is mounted in `packages/bundle/web-app/cordis.patch.yml` beside `session-stats`. It injects `sessionProjections`, `sessionProjectionCache`, `sessionQuery`, and `sessions`, so a composition missing one fails at load. The projection seam keeps its roles: `ProjectionDefinition` is the definition, the `usageLedger` unit the provider, and `UsageService` the consumer. The Remote seam is the `usage` types in the package's `./client` type face, `UsageService` as provider, and `ui-settings-usage` as consumer.
 
 **Summary data flow** (no log read):
 
@@ -164,13 +164,13 @@ Ships in the `web-app` composition without a flag. Every API change is additive,
 
 ## Implementation plan
 
-1. P7: ui-primitives token helpers with tests; ui-chat maps them to its dictionary; `packages/client/ui-chat/tests/chat-stats.client.spec.tsx` and `turn-metrics.client.spec.ts` follow the move; `AH_SNAPSHOT=replay pnpm run test:web` reports no diff.
+1. P7: ui-primitives token helpers with tests; ui-chat maps them to its dictionary; `packages/client/ui-chat/tests/chat-stats.client.spec.tsx` and `turn-metrics.client.spec.ts` follow the move; `SQUID_SNAPSHOT=replay pnpm run test:web` reports no diff.
 2. P8: `normalizeAttemptUsage` export; `stateOfCheckpoint` and `cachedState` with tests; `api-session/deleted` with a test in `packages/api/session-controller/tests/session-delete.host.spec.ts`; the `session-usage` package (unit, service, Config, README EN/ZH) with the AC tests below; the web-app Host row; the forwarding entry; the Agent Note and user guide page.
 3. P9: `ui-settings-usage` with its tests; `apps/web/tests/usage-dashboard.e2e.ts` with expected ARIA in `apps/web/tests/expected/usage-dashboard/ui.expected.md`. Its seeds are generated, like `apps/web/tests/stats-paged-history.e2e.ts`, so the expected output stays owner-local ([snapshot ownership](../../snapshots/AGENTS.md)): a parent Session with a retried attempt and a compaction summary, a fork made through `session.fork`, and a Session on another model without cache buckets. The test pins the browser clock and time zone and asserts that every request stays on the local origin.
 
 ## Verification
 
-Gates for P8 and P9: `pnpm run typecheck`, `pnpm run lint`, `pnpm run duplication`, the focused package tests, `pnpm run test:coverage` (100% per file), `pnpm run doc-sync`, `pnpm run build`, `pnpm run hygiene`, `pnpm run gen-cordis-catalog`, and `pnpm run gen-config-catalog`. Client gates: `pnpm run test:gui`, `AH_SNAPSHOT=replay pnpm run test:web`, `pnpm run verify-client-ui-i18n`, and `pnpm run gen-client-catalog`. Persistence review for the new unit: `pnpm run gen-persistence-catalog` and `pnpm --silent run verify-persistence-changes --json` report no Session type change, and no projection-cache fixture is needed because the record schema and domain version do not change.
+Gates for P8 and P9: `pnpm run typecheck`, `pnpm run lint`, `pnpm run duplication`, the focused package tests, `pnpm run test:coverage` (100% per file), `pnpm run doc-sync`, `pnpm run build`, `pnpm run hygiene`, `pnpm run gen-cordis-catalog`, and `pnpm run gen-config-catalog`. Client gates: `pnpm run test:gui`, `SQUID_SNAPSHOT=replay pnpm run test:web`, `pnpm run verify-client-ui-i18n`, and `pnpm run gen-client-catalog`. Persistence review for the new unit: `pnpm run gen-persistence-catalog` and `pnpm --silent run verify-persistence-changes --json` report no Session type change, and no projection-cache fixture is needed because the record schema and domain version do not change.
 
 | Criterion | Test | Verified |
 | --- | --- | --- |

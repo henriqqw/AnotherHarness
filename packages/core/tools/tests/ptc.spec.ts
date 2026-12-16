@@ -1,25 +1,25 @@
 import { describe, expect, it, vi } from 'vitest'
-import { provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
-import { Context } from '@anotherharness/cordis'
-import { createUserMessage, ToolCallId  } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import type { ToolSchema } from '@anotherharness/ah-llm'
-import { createScope } from '@anotherharness/ah-scope'
-import type { Scope } from '@anotherharness/ah-scope'
-import SystemPrompt, { renderPrompt } from '@anotherharness/ah-system-prompt'
-import { PtcRuntime } from '@anotherharness/ah-ptc-runtime'
-import type { PtcRunRequest, PtcRunResult } from '@anotherharness/ah-ptc-runtime'
-import ToolRuntime, { CodeRunFailedError, RUN_CODE_NAME, TOOL_ABORTED_BEFORE_DISPATCH, defineContentToolFixture, defineTool } from '@anotherharness/ah-tools'
-import type { Config, JsonSchemaNode, PostToolDecision, ToolExecutionResult } from '@anotherharness/ah-tools'
-import type { Agent } from '@anotherharness/ah-agent'
-import { Session, SessionId } from '@anotherharness/ah-session'
-import ApprovalService, { type ApprovalOutcome, type ApprovalRequest } from '@anotherharness/ah-user-approval'
-import type { SessionEventMap } from '@anotherharness/ah-session'
-import type { JsonValue } from '@anotherharness/ah-util-values'
-import SandboxPolicy from '@anotherharness/ah-sandbox-policy'
-import SessionProjections from '@anotherharness/ah-session-projection'
+import { provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
+import { Context } from '@squidharness/cordis'
+import { createUserMessage, ToolCallId  } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import type { ToolSchema } from '@squidharness/squid-llm'
+import { createScope } from '@squidharness/squid-scope'
+import type { Scope } from '@squidharness/squid-scope'
+import SystemPrompt, { renderPrompt } from '@squidharness/squid-system-prompt'
+import { PtcRuntime } from '@squidharness/squid-ptc-runtime'
+import type { PtcRunRequest, PtcRunResult } from '@squidharness/squid-ptc-runtime'
+import ToolRuntime, { CodeRunFailedError, RUN_CODE_NAME, TOOL_ABORTED_BEFORE_DISPATCH, defineContentToolFixture, defineTool } from '@squidharness/squid-tools'
+import type { Config, JsonSchemaNode, PostToolDecision, ToolExecutionResult } from '@squidharness/squid-tools'
+import type { Agent } from '@squidharness/squid-agent'
+import { Session, SessionId } from '@squidharness/squid-session'
+import ApprovalService, { type ApprovalOutcome, type ApprovalRequest } from '@squidharness/squid-user-approval'
+import type { SessionEventMap } from '@squidharness/squid-session'
+import type { JsonValue } from '@squidharness/squid-util-values'
+import SandboxPolicy from '@squidharness/squid-sandbox-policy'
+import SessionProjections from '@squidharness/squid-session-projection'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'order-probe': { kind: 'order-probe' } & ContextFormed
     'test': { kind: 'test' } & ContextFormed
@@ -38,7 +38,7 @@ const testToolSignal = new AbortController().signal
 
 /** A scriptable in-repo PtcRuntime: each test sets `behavior` to drive the bindings however it needs. */
 class FakeRuntime extends PtcRuntime {
-  resolve(request: import('@anotherharness/ah-ptc-runtime').PtcRunRequest): import('@anotherharness/ah-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
+  resolve(request: import('@squidharness/squid-ptc-runtime').PtcRunRequest): import('@squidharness/squid-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
 
   readonly language: string
   readonly isolation = 'fake'
@@ -1615,7 +1615,7 @@ describe('the run_code dispatch bridge', () => {
 
       expect(result.isError).toBe(true)
       expect(result.content).toEqual([{
-        type: 'text', text: 'Error: ah-tools: run_code with an Agent requires workingDirectory',
+        type: 'text', text: 'Error: squid-tools: run_code with an Agent requires workingDirectory',
       }])
       expect(runtime.lastRequest).toBeUndefined()
       expect(calls).toEqual([])
@@ -2071,7 +2071,7 @@ describe('per-agent presentation', () => {
   })
 
   it('inherits a STANDING preset scope\'s mode down the chain, agents beside it unaffected', async () => {
-    const { bindScopeParent } = await import('@anotherharness/ah-scope')
+    const { bindScopeParent } = await import('@squidharness/squid-scope')
     const { ctx, systemPrompt } = await setup({ mode: 'native' })
     const calls = registerEcho(ctx)
     // The preset's standing scope declares once; the agent only PARENTS to it
@@ -2089,7 +2089,7 @@ describe('per-agent presentation', () => {
     // `native` here, so a collapse predicate reading it instead of this
     // scope's effective mode would announce [run_code] and still execute the
     // native call — the bypass, reopened for exactly the preset composition
-    // `ah-agent-tool-presentation` produces.
+    // `squid-agent-tool-presentation` produces.
     expect(ctx.tools.executionMode({
       signal: testToolSignal,
       callId: ToolCallId('preset-coded-schedule'),
@@ -2211,7 +2211,7 @@ describe('PTC standing file policy and sandbox outcomes', () => {
       await ctx.plugin(ConfinedFakeRuntime)
       const result = await runCode(ctx, 'return 1')
       expect(result.isError).toBe(true)
-      expect(result.content).toEqual([{ type: 'text', text: 'Error: ah-tools: confined PTC runtime requires sandboxPolicy' }])
+      expect(result.content).toEqual([{ type: 'text', text: 'Error: squid-tools: confined PTC runtime requires sandboxPolicy' }])
       expect((ctx.ptcRuntime as ConfinedFakeRuntime).lastRequest).toBeUndefined()
     } finally { await ctx.fiber.dispose() }
   })

@@ -5,57 +5,57 @@
 /:
   en: 35f64a68381efbd0
   zh: dd2c508ba263d788
-/anotherharness-ah-session-snapshot:
-  en: 9b6819db0a2fa274
-  zh: 86feabfd27a29b08
-/anotherharness-ah-session-snapshot/summary:
-  en: e1f45db294d22e86
-  zh: b0f314245bf1ab43
-/anotherharness-ah-session-snapshot/table-of-contents:
+/squidharness-squid-session-snapshot:
+  en: 24524022b3f66a3f
+  zh: 1fd6632386d436d7
+/squidharness-squid-session-snapshot/summary:
+  en: ddaa7b70476076c0
+  zh: e35af0451c11c91f
+/squidharness-squid-session-snapshot/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-session-snapshot/use-this-package:
+/squidharness-squid-session-snapshot/use-this-package:
   en: 594ad1f3e6f02054
   zh: 7ca4f565976704be
-/anotherharness-ah-session-snapshot/use-this-package/writing-a-snapshot-suite:
+/squidharness-squid-session-snapshot/use-this-package/writing-a-snapshot-suite:
   en: d5054714727a8ca9
   zh: 6dbf73cb3803cd5b
-/anotherharness-ah-session-snapshot/use-this-package/record-replay-and-refresh:
-  en: 2661616dd2e417f3
-  zh: 83a08fbb314f1de3
-/anotherharness-ah-session-snapshot/use-this-package/pinning-request-headers-and-system-prompts:
+/squidharness-squid-session-snapshot/use-this-package/record-replay-and-refresh:
+  en: a27b613970ee28ec
+  zh: 3346e68138941c8c
+/squidharness-squid-session-snapshot/use-this-package/pinning-request-headers-and-system-prompts:
   en: 6b11d5111e1a3222
   zh: de4d3889b1a5ebb4
-/anotherharness-ah-session-snapshot/use-this-package/platform-and-composition-variants:
+/squidharness-squid-session-snapshot/use-this-package/platform-and-composition-variants:
   en: 64666ea2894acc4a
   zh: 0e78df32bcfd3633
-/anotherharness-ah-session-snapshot/use-this-package/what-can-go-wrong:
-  en: 633896effafefaac
-  zh: b6a4da7ad75e40e2
-/anotherharness-ah-session-snapshot/understand-the-implementation:
+/squidharness-squid-session-snapshot/use-this-package/what-can-go-wrong:
+  en: 9a8058f5c8c38885
+  zh: c691bf4852495bb0
+/squidharness-squid-session-snapshot/understand-the-implementation:
   en: 18ff76b440fe40da
   zh: 4dbf2eb5f9ee98a2
-/anotherharness-ah-session-snapshot/understand-the-implementation/design:
+/squidharness-squid-session-snapshot/understand-the-implementation/design:
   en: 8771607f15c4f4e1
   zh: 7c2cf395f704717c
-/anotherharness-ah-session-snapshot/understand-the-implementation/source-map:
+/squidharness-squid-session-snapshot/understand-the-implementation/source-map:
   en: 1510b3b09c3bd553
   zh: 1931fba0891f7d65
-/anotherharness-ah-session-snapshot/understand-the-implementation/data-flow:
+/squidharness-squid-session-snapshot/understand-the-implementation/data-flow:
   en: a71c8ab2e78798c5
   zh: 419cebed1c023fbf
-/anotherharness-ah-session-snapshot/further-exploration:
+/squidharness-squid-session-snapshot/further-exploration:
   en: 853bcaff5e7838ab
   zh: c436998031e852cd
-/anotherharness-ah-session-snapshot/model-experience:
+/squidharness-squid-session-snapshot/model-experience:
   en: 9f12d94ab5e31ade
   zh: 7c75a17565caca1c
-/anotherharness-ah-session-snapshot/model-experience/kv-cache-effect:
+/squidharness-squid-session-snapshot/model-experience/kv-cache-effect:
   en: ca75c51c89c2c9b0
   zh: f57cc48a1b5cbfa9
-/anotherharness-ah-session-snapshot/known-limitations-and-deferred-work:
-  en: a9914e64bad1a332
-  zh: 4769056dce9af368
-/anotherharness-ah-session-snapshot/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-session-snapshot/known-limitations-and-deferred-work:
+  en: 52909479ac416b96
+  zh: 15b91528aea74ff2
+/squidharness-squid-session-snapshot/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

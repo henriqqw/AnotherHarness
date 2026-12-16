@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-host-frontend-static",
+  "name": "@squidharness/squid-host-frontend-static",
   "description": "SPA dist server for the Web shell: owns the webserver fallback seat, serving explicit index entries and static assets with traversal rejection and 404 misses",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -27,18 +27,18 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-host-webserver": "workspace:*",
-    "@anotherharness/ah-client-connection": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-host-webserver": "workspace:*",
+    "@squidharness/squid-client-connection": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-client-connection": "workspace:*",
-    "@anotherharness/ah-credentials-local": "workspace:*",
-    "@anotherharness/ah-host-webserver": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-client-connection": "workspace:*",
+    "@squidharness/squid-credentials-local": "workspace:*",
+    "@squidharness/squid-host-webserver": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

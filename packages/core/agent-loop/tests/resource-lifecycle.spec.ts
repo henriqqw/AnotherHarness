@@ -3,17 +3,17 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import { SessionId } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import { createUserMessage, ToolCallId } from '@anotherharness/ah-llm'
-import SubagentRuntime from '@anotherharness/ah-subagent'
-import LocalJobRegistry from '@anotherharness/ah-jobs-local'
-import * as SubagentSpawn from '@anotherharness/ah-subagent-spawn-in-process'
-import * as ToolSubagent from '@anotherharness/ah-tool-subagent'
+import { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import { SessionId } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import { createUserMessage, ToolCallId } from '@squidharness/squid-llm'
+import SubagentRuntime from '@squidharness/squid-subagent'
+import LocalJobRegistry from '@squidharness/squid-jobs-local'
+import * as SubagentSpawn from '@squidharness/squid-subagent-spawn-in-process'
+import * as ToolSubagent from '@squidharness/squid-tool-subagent'
 import { MockAdapter, textResponse } from './mock-adapter.ts'
 
 it.each([0, 1, 2])('retains Agent resources until all work exits with %i failed teardowns', async (failures) => {
@@ -83,7 +83,7 @@ it.each([0, 1, 2])('retains Agent resources until all work exits with %i failed 
 it.each(['loop', 'root'] as const)('unloads %s while a background child is stopping', async (owner) => {
   const ctx = new Context()
   const release = Promise.withResolvers<undefined>()
-  const root = mkdtempSync(join(tmpdir(), 'ah-resource-lifecycle-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid-resource-lifecycle-'))
   onTestFinished(async () => {
     release.resolve(undefined)
     await ctx.fiber.dispose()

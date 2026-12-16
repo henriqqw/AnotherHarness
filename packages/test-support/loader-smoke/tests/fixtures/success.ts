@@ -9,8 +9,8 @@ process.stdin.on('end', () => {
     args: process.argv.slice(2),
     execArgv: process.execArgv,
     cwd: process.cwd(),
-    ahHome: process.env.AH_HOME,
-    agentsHome: process.env.AH_AGENTS_HOME,
+    squidHome: process.env.SQUID_HOME,
+    agentsHome: process.env.SQUID_AGENTS_HOME,
     marker: process.env.LOADER_SMOKE_MARKER,
     input,
   }))

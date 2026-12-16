@@ -1,11 +1,11 @@
 /** Desktop renderer analytics sender; browser applications have no collection capability. */
-import { Service, type Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-api-gateway/client'
-export type {} from '@anotherharness/ah-client-product-analytics/remote'
+import { Service, type Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-api-gateway/client'
+export type {} from '@squidharness/squid-client-product-analytics/remote'
 import type { ProductEvent, ProductEventMap } from '../events.ts'
 export type { ProductEvent, ProductEventMap, TrackProductEvent } from '../events.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     productAnalytics: DesktopAnalytics
   }
@@ -23,7 +23,7 @@ class DesktopAnalytics extends Service {
         // Missing or disconnected Remote services must not interrupt the interaction.
       }
     }
-    if (!('ahDesktop' in globalThis)) return
+    if (!('squidDesktop' in globalThis)) return
     const stream = ctx.remote.$stream<boolean>({
       name: 'product analytics policy', open: signal => ctx.remote.productAnalytics.watchPolicy(signal),
       ended: () => new Error('product analytics policy stream ended'),

@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, expectTypeOf, it } from 'vitest'
-import { createUserMessage, ReasoningEffortId } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
-import type { SessionEventMap } from '@anotherharness/ah-session'
-import type { LlmFallbackEventData } from '@anotherharness/ah-llm-fallback/types'
+import { createUserMessage, ReasoningEffortId } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
+import type { SessionEventMap } from '@squidharness/squid-session'
+import type { LlmFallbackEventData } from '@squidharness/squid-llm-fallback/types'
 import {
   agentOnPrimary,
   eventTypes,

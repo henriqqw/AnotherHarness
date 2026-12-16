@@ -6,12 +6,12 @@
 
 - insert:
     - id: claude-code-mods
-      name: '@anotherharness/ah-experimental-claude-code-mods'
+      name: '@squidharness/squid-experimental-claude-code-mods'
     - id: workspace-changes
-      name: '@anotherharness/ah-workspace-changes'
+      name: '@squidharness/squid-workspace-changes'
     - id: claude-code-mod-snapshot-guard
       name: './demo-mod.ts'
     - id: claude-code-mod-replay-theater
-      name: '@anotherharness/ah-experimental-claude-code-mods/examples/replay-theater/index.ts'
+      name: '@squidharness/squid-experimental-claude-code-mods/examples/replay-theater/index.ts'
     - id: claude-code-mod-token-weather
-      name: '@anotherharness/ah-experimental-claude-code-mods/examples/token-weather/index.ts'
+      name: '@squidharness/squid-experimental-claude-code-mods/examples/token-weather/index.ts'

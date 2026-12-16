@@ -3,8 +3,8 @@
  * process-wide record of which policy is active.
  *
  * `undici` is imported dynamically so the pure {@link ProxyPolicy} half stays loadable where no Node
- * transport exists, matching how `ah-web-fetch-http` defers its own transport import.
- * @module @anotherharness/ah-http-proxy/install
+ * transport exists, matching how `squid-web-fetch-http` defers its own transport import.
+ * @module @squidharness/squid-http-proxy/install
  */
 
 import type { Dispatcher, Pool } from 'undici'

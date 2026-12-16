@@ -1,9 +1,9 @@
 /**
- * Config-dump entry for `ah --profile <name> --dump-config`: compose the
+ * Config-dump entry for `squid --profile <name> --dump-config`: compose the
  * profile's patch layers through the include plugin's patch algorithm without
  * booting or evaluating `!!js`, with one source layer per bundle, the
  * profile's own patch file, and each `--patch` overlay.
- * @module @anotherharness/ah/dump-config
+ * @module @squidharness/squid/dump-config
  */
 
 import { existsSync } from 'node:fs'
@@ -14,10 +14,10 @@ import {
   renderConfigDump,
   type ConfigDumpLayer,
   type Profile,
-} from '@anotherharness/ah-app-boot'
+} from '@squidharness/squid-app-boot'
 import { homePatchPath, prepareProfile, PROFILE_ROOT_FILENAME } from './profile-boot.ts'
 
-const NAME = 'ah'
+const NAME = 'squid'
 
 /* v8 ignore start -- built-bin acceptance drives this boot-free dispatch */
 /**

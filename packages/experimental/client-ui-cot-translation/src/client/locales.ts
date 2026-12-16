@@ -1,5 +1,5 @@
 /** Locale-owned copy for reasoning translation and its preferences. */
-import type { SettingsFormLabels } from '@anotherharness/ah-client-ui-primitives'
+import type { SettingsFormLabels } from '@squidharness/squid-client-ui-primitives'
 
 /** Dictionary namespace for this plugin. */
 export const NS = 'cotTranslation'

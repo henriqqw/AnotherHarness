@@ -8,12 +8,12 @@ LoadLanguageFile "${NSISDIR}\Contrib\Language files\English.nlf"
 LangString decompressionFailed ${LANG_ENGLISH} "Payload extraction failed"
 
 !macro installApplicationFiles
-  !insertmacro ahExtractPayload "${PAYLOAD_FILE}"
+  !insertmacro squidExtractPayload "${PAYLOAD_FILE}"
 !macroend
 !ifdef SOURCE_DLL
   LoadLanguageFile "${NSISDIR}\Contrib\Language files\SimpChinese.nlf"
   !include "..\..\installer\strings.nsh"
-  !define AH_INSTALLER_LOG_DIR "${REPORT_DIR}"
+  !define SQUID_INSTALLER_LOG_DIR "${REPORT_DIR}"
   !include "..\..\scripts\installer.nsh"
 !else
   !include "..\..\scripts\installer-directories.nsh"
@@ -25,19 +25,19 @@ Section
     File "/oname=$PLUGINSDIR\window-frame.dll" "${SOURCE_DLL}"
   !endif
   StrCpy $INSTDIR "${TARGET_DIR}"
-  !insertmacro ahStageApplication
+  !insertmacro squidStageApplication
   !ifdef CANCELLED
     SetErrorLevel 2
-    Call ahCleanupDirectories
+    Call squidCleanupDirectories
     Quit
   !endif
   !ifdef MISSING_STAGE
     ; A missing source makes the second rename fail after the old directory moved.
-    RMDir /r "\\?\$ahNewDirectory"
+    RMDir /r "\\?\$squidNewDirectory"
   !endif
-  Call ahPromoteDirectories
+  Call squidPromoteDirectories
   IfErrors failed
-  !insertmacro ahFinishDirectories
+  !insertmacro squidFinishDirectories
   SetErrorLevel 0
   Quit
   failed:

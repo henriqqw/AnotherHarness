@@ -10,7 +10,7 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import type { PluginInstallFailureKind, Registry } from '@anotherharness/ah-api-remotes/client'
+import type { PluginInstallFailureKind, Registry } from '@squidharness/squid-api-remotes/client'
 import {
   Button, IconCheckCircleFillRegular, IconChevronDownOutlineRegular, IconChevronLeftOutlineMedium,
   IconChevronRightOutlineRegular, IconCloseOutlineMedium,
@@ -19,8 +19,8 @@ import {
   PluginArtworkDefault, PluginArtworkLoop, PluginArtworkSearch, PluginArtworkSubagent, PluginArtworkTerminal,
   StateDot, Switch, Tag, TerminalBlock, Toast, Tooltip, useAnchoredPosition, useDismissOnOutsidePointer,
   type IconProps, type StateDotState, type TerminalBlockLabels,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore } from '@anotherharness/ah-client-ui-slots'
+} from '@squidharness/squid-client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore } from '@squidharness/squid-client-ui-slots'
 import type { createNavigationStore } from './navigation-store.ts'
 import { rowConfigKey, type OfficialItem } from './config-ledger.ts'
 import { INSTALL_GIT_EXAMPLE, INSTALL_PATH_EXAMPLE, type PluginManagerLocaleKey } from './locales.ts'
@@ -95,31 +95,31 @@ const HIGHLIGHT_MS = 2_400
 
 /** Built-in profile bundles stay out of this page even when the profile declares them as dependencies. */
 const BUILTIN_PROFILE_BUNDLES = new Set([
-  '@anotherharness/ah-base',
-  '@anotherharness/ah-web-app',
-  '@anotherharness/ah-headless',
-  '@anotherharness/ah-sdk-app',
-  '@anotherharness/ah-acp-app',
-  '@anotherharness/ah-sdk-minimal',
+  '@squidharness/squid-base',
+  '@squidharness/squid-web-app',
+  '@squidharness/squid-headless',
+  '@squidharness/squid-sdk-app',
+  '@squidharness/squid-acp-app',
+  '@squidharness/squid-sdk-minimal',
 ])
 
 /** Display order on the main and full optional plugin lists; new bundles join the main list. */
 const EXTENSION_BUNDLES = [
-  '@anotherharness/ah-experimental-agent-team-profile',
-  '@anotherharness/ah-experimental-voice-input-bundle',
-  '@anotherharness/ah-experimental-auto-review',
-  '@anotherharness/ah-experimental-inspector-profile',
+  '@squidharness/squid-experimental-agent-team-profile',
+  '@squidharness/squid-experimental-voice-input-bundle',
+  '@squidharness/squid-experimental-auto-review',
+  '@squidharness/squid-experimental-inspector-profile',
 ]
 const MORE_BUNDLES = [
-  '@anotherharness/ah-experimental-tool-worktree',
-  '@anotherharness/ah-experimental-cot-translation-bundle',
-  '@anotherharness/ah-experimental-terminal-bundle',
-  '@anotherharness/ah-experimental-session-search',
-  '@anotherharness/ah-experimental-session-titles-bundle',
-  '@anotherharness/ah-experimental-badge-skill-bundle',
-  '@anotherharness/ah-experimental-ralph-bundle',
-  '@anotherharness/ah-subagent-codex',
-  '@anotherharness/ah-subagent-claude-code',
+  '@squidharness/squid-experimental-tool-worktree',
+  '@squidharness/squid-experimental-cot-translation-bundle',
+  '@squidharness/squid-experimental-terminal-bundle',
+  '@squidharness/squid-experimental-session-search',
+  '@squidharness/squid-experimental-session-titles-bundle',
+  '@squidharness/squid-experimental-badge-skill-bundle',
+  '@squidharness/squid-experimental-ralph-bundle',
+  '@squidharness/squid-subagent-codex',
+  '@squidharness/squid-subagent-claude-code',
 ]
 
 function orderPackages(packages: readonly PackageView[], order: readonly string[]): PackageView[] {
@@ -279,7 +279,7 @@ function RowsSection({ rows, t, resolveText, toggle, configure }: {
         ? (
           <Input
             type="search"
-            className={css.partsFilter as string}
+            className={css.partsFilter}
             placeholder={t('partsFilter')}
             aria-label={t('partsFilter')}
             value={filter}

@@ -4,10 +4,10 @@
  * so `./types` serves Host consumers and `./client` serves client aggregates
  * from one declaration.
  *
- * @module @anotherharness/ah-llm-health/types
+ * @module @squidharness/squid-llm-health/types
  */
 
-declare module '@anotherharness/ah-typert-protocol' {
+declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** The route is not registered, or is virtual and has no endpoint of its own. */
     'provider-health/unknown-provider': { readonly provider: string }

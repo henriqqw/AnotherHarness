@@ -1,15 +1,15 @@
 /**
  * Session-query service error containment and model-safe translation.
  *
- * @module @anotherharness/ah-tool-session-query/service-boundary
+ * @module @squidharness/squid-tool-session-query/service-boundary
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { HarnessError } from '@anotherharness/ah-llm'
+import type { Context } from '@squidharness/cordis'
+import { HarnessError } from '@squidharness/squid-llm'
 import {
   SessionQueryError,
   type SessionQueryErrorCode,
-} from '@anotherharness/ah-session-query'
+} from '@squidharness/squid-session-query'
 
 interface ModelSafeServiceFailure {
   readonly code: SessionQueryErrorCode | 'SESSION_QUERY_TOOL_FAILED'

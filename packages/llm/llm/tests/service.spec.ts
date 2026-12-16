@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { AttachmentId } from '@anotherharness/ah-attachment'
+import { Context } from '@squidharness/cordis'
+import { AttachmentId } from '@squidharness/squid-attachment'
 import LlmRuntime, {
   errorChain,
   GenerateOptions,
@@ -16,7 +16,7 @@ import LlmRuntime, {
   createMessage,
   createDeveloperMessage,
   createUserMessage,
-} from '@anotherharness/ah-llm'
+} from '@squidharness/squid-llm'
 import type {
   LlmCallConfig,
   ConfigureCall,
@@ -26,10 +26,10 @@ import type {
   LlmProviderInfo,
   LlmResolvedModelInfo,
   SystemPromptUpdate,
-} from '@anotherharness/ah-llm'
+} from '@squidharness/squid-llm'
 
-import type { ContextFormed } from '@anotherharness/ah-llm'
-declare module '@anotherharness/ah-llm' {
+import type { ContextFormed } from '@squidharness/squid-llm'
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }
@@ -1603,7 +1603,7 @@ describe('LlmRuntime', () => {
   })
 
   it('LlmError extends the shared HarnessError base', async () => {
-    const { HarnessError, isHarnessError } = await import('@anotherharness/ah-llm')
+    const { HarnessError, isHarnessError } = await import('@squidharness/squid-llm')
     const cause = new Error('root cause')
     const err = new LlmError('boom', 'AUTH', { cause })
     expect(err).toBeInstanceOf(HarnessError)
@@ -1613,7 +1613,7 @@ describe('LlmRuntime', () => {
   })
 
   it('HarnessError carries a code, names itself by subclass, and chains cause', async () => {
-    const { HarnessError, isHarnessError } = await import('@anotherharness/ah-llm')
+    const { HarnessError, isHarnessError } = await import('@squidharness/squid-llm')
     const root = new Error('root cause')
     const err = new HarnessError('wrapper', 'UNKNOWN', { cause: root })
     expect(err).toBeInstanceOf(Error)

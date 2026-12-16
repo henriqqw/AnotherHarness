@@ -1,8 +1,8 @@
 /** Wording shared by the Skills section's tabs and dialogs. */
 import type {
   InstalledSkillOrigin, SkillBundleReason, SkillRefreshError, SkillSourceConfig, SkillSourceRejection, SkillSourceUnavailable,
-} from '@anotherharness/ah-api-remotes/client'
-import { fileSizeText } from '@anotherharness/ah-client-ui-primitives'
+} from '@squidharness/squid-api-remotes/client'
+import { fileSizeText } from '@squidharness/squid-client-ui-primitives'
 import type { SkillsLocaleKey } from './locales.ts'
 import type { SkillsFailure } from './skills-store.ts'
 

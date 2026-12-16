@@ -1,20 +1,20 @@
 /** Operations available to the isolated native welcome renderer. */
 
-import type { AccountView, SignInAttemptId } from '@anotherharness/ah-deepseek-account/types'
-import type { ProductEventMap } from '@anotherharness/ah-client-product-analytics/types'
+import type { AccountView, SignInAttemptId } from '@squidharness/squid-deepseek-account/types'
+import type { ProductEventMap } from '@squidharness/squid-client-product-analytics/types'
 import type { DesktopLocale } from './locale.ts'
 
 /** Private native welcome channels, installed only while its window exists. */
 export const WELCOME_IPC = {
-  saveApiKey: 'ah-welcome:save-api-key',
-  analytics: 'ah-welcome:analytics',
-  analyticsEnabled: 'ah-welcome:analytics-enabled',
-  skip: 'ah-welcome:skip',
-  start: 'ah-welcome:start',
-  cancel: 'ah-welcome:cancel',
-  copyLink: 'ah-welcome:copy-link',
-  state: 'ah-welcome:state',
-  takeNotice: 'ah-welcome:take-notice',
+  saveApiKey: 'squid-welcome:save-api-key',
+  analytics: 'squid-welcome:analytics',
+  analyticsEnabled: 'squid-welcome:analytics-enabled',
+  skip: 'squid-welcome:skip',
+  start: 'squid-welcome:start',
+  cancel: 'squid-welcome:cancel',
+  copyLink: 'squid-welcome:copy-link',
+  state: 'squid-welcome:state',
+  takeNotice: 'squid-welcome:take-notice',
 } as const
 
 /** Credential writes return a safe outcome without exposing Host diagnostics. */

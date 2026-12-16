@@ -8,14 +8,14 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import SessionStore from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent, AgentHandle, CreateAgentOptions } from '@anotherharness/ah-agent'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import SessionTitleService from '@anotherharness/ah-session-title'
-import type { Session, SessionId } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import SessionStore from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent, AgentHandle, CreateAgentOptions } from '@squidharness/squid-agent'
+import { createUserMessage } from '@squidharness/squid-llm'
+import SessionTitleService from '@squidharness/squid-session-title'
+import type { Session, SessionId } from '@squidharness/squid-session'
 import { createSessionTestRemote } from './test-remote.ts'
 
 const sid = (id: string): SessionId => id as SessionId

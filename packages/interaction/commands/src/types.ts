@@ -4,12 +4,12 @@
  * reaches a Host-only symbol, so a Client compilation face reads the same
  * `commands/change` signature the Host emits.
  *
- * @module @anotherharness/ah-commands/types
+ * @module @squidharness/squid-commands/types
  */
 
-import type { SessionSeq } from '@anotherharness/ah-session/types'
+import type { SessionSeq } from '@squidharness/squid-session/types'
 import type { CommandDefinitionId, CommandId } from './brand.ts'
-import type { EncodedImageAttachment } from '@anotherharness/ah-attachment/types'
+import type { EncodedImageAttachment } from '@squidharness/squid-attachment/types'
 
 /** One browser-submitted command attachment: encoded image input or a staged file receipt. */
 export type CommandSubmitAttachment =
@@ -78,7 +78,7 @@ export interface CommandSourceMap {
 /** The union over {@link CommandSourceMap} — who issued a command line. */
 export type CommandSource = CommandSourceMap[keyof CommandSourceMap]
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /**
      * A command was registered or unregistered. This is an unfiltered registry
@@ -90,7 +90,7 @@ declare module '@anotherharness/cordis' {
   }
 }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /**
      * A resolved slash command entered its handler. Log-only (never model
@@ -113,7 +113,7 @@ declare module '@anotherharness/ah-session/types' {
       commandId: CommandId
       kind: 'success' | 'error'
       text?: string
-      sourceEventSeq?: import('@anotherharness/ah-session/types').SessionSeq
+      sourceEventSeq?: import('@squidharness/squid-session/types').SessionSeq
     }
   }
 }

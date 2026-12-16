@@ -6,32 +6,32 @@
   en: 11c521be78d755b5
   zh: f1962bf560946154
 /agent-note-single-file-executable-sdk-runtime-distribution-single-exe/problem:
-  en: e76a373751b33cc7
-  zh: 002589a3ba02d60a
+  en: 1cef7cf3203b256e
+  zh: 9e2931356727fecb
 /agent-note-single-file-executable-sdk-runtime-distribution-single-exe/decision:
   en: a15c7c13f167e5ac
   zh: 63bcc2ef60c2f344
 /agent-note-single-file-executable-sdk-runtime-distribution-single-exe/decision/packaging-route-yao-pkg-pkg-s-sea-mode:
-  en: ad79eace49a93818
-  zh: 0bafb18887a4131b
-/agent-note-single-file-executable-sdk-runtime-distribution-single-exe/decision/the-serving-interface-is-a-plugin-inside-the-ah-application:
-  en: 4ba765c2b11d1560
-  zh: 72848666b3788b91
+  en: 6a031c2f3845e55f
+  zh: 8ed081c7577125b0
+/agent-note-single-file-executable-sdk-runtime-distribution-single-exe/decision/the-serving-interface-is-a-plugin-inside-the-squid-application:
+  en: 3c488e8a6487f1ee
+  zh: de0221ff045cb392
 /agent-note-single-file-executable-sdk-runtime-distribution-single-exe/decision/plugin-resolution-the-vfs-holds-a-real-package-tree-the-closure-manifest-is-the-deploy-root:
-  en: 6d0235fc79d90965
-  zh: 155bd07ff3dca6c8
+  en: ca3de89da22db514
+  zh: c3cee35aa342bc51
 /agent-note-single-file-executable-sdk-runtime-distribution-single-exe/decision/build-pipeline-and-artifacts:
-  en: d117fc7452821137
-  zh: a72d16cb1960c7eb
+  en: dc992ce5ff59c796
+  zh: 7173bccb1e9960e9
 /agent-note-single-file-executable-sdk-runtime-distribution-single-exe/decision/python-sdk-distribution-two-carriers-exe-for-production-node-for-development:
-  en: 88ccd1b3449c6777
-  zh: b3a91ef4f8e0864e
+  en: cea1da2f23a4f113
+  zh: 62721e55f5749099
 /agent-note-single-file-executable-sdk-runtime-distribution-single-exe/decision/naming-lineage:
-  en: f0e09b993faefa51
-  zh: 2dabbcfc6718dcfb
+  en: c73fe1b07a2c6ece
+  zh: 99df2deed35fd746
 /agent-note-single-file-executable-sdk-runtime-distribution-single-exe/packaged-workflow-and-code-execution:
-  en: 97efb71f762f3b8c
-  zh: bc6e61a7c26297f3
+  en: 1cb43fa76c6ace1e
+  zh: 6d8070b8239852da
 /agent-note-single-file-executable-sdk-runtime-distribution-single-exe/testing:
   en: 4c32bdbc89934c26
   zh: 5886591cc694e782

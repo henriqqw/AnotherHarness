@@ -1,17 +1,17 @@
 /**
  * Computer use through the in-process Cua Driver native SDK and its own tools.
- * @module @anotherharness/ah-experimental-computer-use-cua-driver-native
+ * @module @squidharness/squid-experimental-computer-use-cua-driver-native
  */
 
-import type { Context } from '@anotherharness/cordis'
-import Schema from '@anotherharness/schemastery'
-import { ComputerUseProviderName } from '@anotherharness/ah-computer-use/brand'
-import { createMcpToolDefinition } from '@anotherharness/ah-mcp-client'
+import type { Context } from '@squidharness/cordis'
+import Schema from '@squidharness/schemastery'
+import { ComputerUseProviderName } from '@squidharness/squid-computer-use/brand'
+import { createMcpToolDefinition } from '@squidharness/squid-mcp-client'
 import { z } from 'zod'
 import type { CuaDriver as NativeDriver } from '@trycua/cua-driver'
-import type {} from '@anotherharness/ah-computer-use'
-import type {} from '@anotherharness/ah-system-prompt'
-import type {} from '@anotherharness/ah-tools'
+import type {} from '@squidharness/squid-computer-use'
+import type {} from '@squidharness/squid-system-prompt'
+import type {} from '@squidharness/squid-tools'
 
 /** Cordis plugin identity for the native Cua Driver provider. */
 export const name = 'experimental-computer-use-cua-driver-native'

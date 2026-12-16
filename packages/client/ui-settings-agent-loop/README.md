@@ -1,9 +1,9 @@
 ---
-description: "The agent loop's settings page on the ah web client's Plugins page: the parallel tool-call cap of the agent-loop namespace."
+description: "The agent loop's settings page on the squid web client's Plugins page: the parallel tool-call cap of the agent-loop namespace."
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-settings-agent-loop
+# @squidharness/squid-client-ui-settings-agent-loop
 
 English | [中文](README.zh.md)
 

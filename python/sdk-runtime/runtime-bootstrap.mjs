@@ -14,8 +14,8 @@ let downloads
 let cache
 if (existsSync(join(resourceDirectory, 'downloads.json'))) {
   downloads = JSON.parse(await readFile(join(resourceDirectory, 'downloads.json'), 'utf8'))
-  const root = process.env.AH_RESOURCE_CACHE ?? join(homedir(), '.cache', 'another-harness', 'resources')
-  if (!isAbsolute(root)) throw new Error('AH_RESOURCE_CACHE must be an absolute directory')
+  const root = process.env.SQUID_RESOURCE_CACHE ?? join(homedir(), '.cache', 'squidharness', 'resources')
+  if (!isAbsolute(root)) throw new Error('SQUID_RESOURCE_CACHE must be an absolute directory')
   if (!/^[a-f0-9]{64}$/u.test(downloads.identity)) throw new Error('runtime download manifest has an invalid cache identity')
   cache = join(root, downloads.identity)
 }
@@ -29,7 +29,7 @@ async function downloadResource(kind) {
     const staging = await mkdtemp(join(cache, `.${kind}-`))
     let disposeProxy
     try {
-      const { installProxyFromEnvironment } = await import('@anotherharness/ah-http-proxy')
+      const { installProxyFromEnvironment } = await import('@squidharness/squid-http-proxy')
       disposeProxy = await installProxyFromEnvironment({ get(name) {
         const value = process.env[name]
         return value === undefined ? undefined : { value }
@@ -57,9 +57,9 @@ async function downloadResource(kind) {
   return kind === 'primary' ? join(destination, 'primary-runtime') : destination
 }
 
-const office = process.env.AH_OFFICE_SIDECAR ?? (cache !== undefined && existsSync(join(cache, 'office', 'complete')) ? join(cache, 'office') : undefined)
+const office = process.env.SQUID_OFFICE_SIDECAR ?? (cache !== undefined && existsSync(join(cache, 'office', 'complete')) ? join(cache, 'office') : undefined)
 if (office !== undefined) {
-  if (!isAbsolute(office)) throw new Error('AH_OFFICE_SIDECAR must be an absolute directory')
+  if (!isAbsolute(office)) throw new Error('SQUID_OFFICE_SIDECAR must be an absolute directory')
   const parentURL = pathToFileURL(join(office, 'package.json')).href
   registerHooks({
     resolve(specifier, context, nextResolve) {
@@ -67,39 +67,39 @@ if (office !== undefined) {
       return nextResolve(specifier, kit ? { ...context, parentURL } : context)
     },
   })
-  process.env.AH_BUNDLED_OFFICE_NODE = join(office, 'node', 'bin', process.platform === 'win32' ? 'node.exe' : 'node')
-  process.env.AH_BUNDLED_OFFICE_CLI = join(office, 'node_modules', '@deepseek-ai', 'libreoffice-kit', 'lib', 'cli.js')
+  process.env.SQUID_BUNDLED_OFFICE_NODE = join(office, 'node', 'bin', process.platform === 'win32' ? 'node.exe' : 'node')
+  process.env.SQUID_BUNDLED_OFFICE_CLI = join(office, 'node_modules', '@deepseek-ai', 'libreoffice-kit', 'lib', 'cli.js')
 } else if (isSea()) {
-  process.env.AH_BUNDLED_OFFICE_CLI = ''
+  process.env.SQUID_BUNDLED_OFFICE_CLI = ''
 }
-if (downloads !== undefined) process.env.AH_BUNDLED_OFFICE_SKILLS = join(resourceDirectory, 'office-skills')
+if (downloads !== undefined) process.env.SQUID_BUNDLED_OFFICE_SKILLS = join(resourceDirectory, 'office-skills')
 
-const selectorName = 'AH_SUBPROCESS_RUNNER'
+const selectorName = 'SQUID_SUBPROCESS_RUNNER'
 const selection = process.env[selectorName]
 const aclRunner = process.platform === 'win32'
-  ? fileURLToPath(import.meta.resolve('@anotherharness/ah-sandbox-windows-acl/runner'))
+  ? fileURLToPath(import.meta.resolve('@squidharness/squid-sandbox-windows-acl/runner'))
   : undefined
 
-const resource = process.env.AH_RUNTIME_DOWNLOAD
+const resource = process.env.SQUID_RUNTIME_DOWNLOAD
 if (resource !== undefined) {
-  Reflect.deleteProperty(process.env, 'AH_RUNTIME_DOWNLOAD')
-  if (resource !== 'office' && resource !== 'primary') throw new Error('AH_RUNTIME_DOWNLOAD must select office or primary')
+  Reflect.deleteProperty(process.env, 'SQUID_RUNTIME_DOWNLOAD')
+  if (resource !== 'office' && resource !== 'primary') throw new Error('SQUID_RUNTIME_DOWNLOAD must select office or primary')
   const path = await downloadResource(resource)
   console.log(JSON.stringify(path))
 } else if (aclRunner !== undefined && process.argv[2] === aclRunner) {
   process.argv.splice(1, 1)
-  await import('@anotherharness/ah-sandbox-windows-acl/runner')
-} else if (process.env.AH_PTC_RUNTIME_NODE === '1') {
-  Reflect.deleteProperty(process.env, 'AH_PTC_RUNTIME_NODE')
-  await import('@anotherharness/ah-ptc-runtime-node/process')
+  await import('@squidharness/squid-sandbox-windows-acl/runner')
+} else if (process.env.SQUID_PTC_RUNTIME_NODE === '1') {
+  Reflect.deleteProperty(process.env, 'SQUID_PTC_RUNTIME_NODE')
+  await import('@squidharness/squid-ptc-runtime-node/process')
 } else if (selection === undefined) {
   if (cache !== undefined && existsSync(join(cache, 'primary', 'complete'))) {
-    process.env.AH_BUNDLED_PRIMARY_RUNTIME = join(cache, 'primary', 'primary-runtime')
+    process.env.SQUID_BUNDLED_PRIMARY_RUNTIME = join(cache, 'primary', 'primary-runtime')
   }
-  const { runCli } = await import('@anotherharness/ah/lib/bin.js')
+  const { runCli } = await import('@squidharness/squid/lib/bin.js')
   await runCli()
 } else {
   Reflect.deleteProperty(process.env, selectorName)
-  const { runSelectedSubprocessRunner } = await import('@anotherharness/ah-subprocess-local/runner')
+  const { runSelectedSubprocessRunner } = await import('@squidharness/squid-subprocess-local/runner')
   await runSelectedSubprocessRunner(selection)
 }

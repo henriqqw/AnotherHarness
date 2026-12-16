@@ -1,6 +1,6 @@
-/** JSON string-prefix accounting for the outer-output ledger. @module @anotherharness/ah-ptc-runtime-node/output-json */
+/** JSON string-prefix accounting for the outer-output ledger. @module @squidharness/squid-ptc-runtime-node/output-json */
 
-import type { PtcJsonValue } from '@anotherharness/ah-ptc-runtime'
+import type { PtcJsonValue } from '@squidharness/squid-ptc-runtime'
 
 type IntrinsicCallable = (this: unknown, ...args: unknown[]) => unknown
 

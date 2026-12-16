@@ -1,12 +1,12 @@
 /** Deterministic in-memory PTY backend for transcript snapshots. */
 
 class SnapshotSession {
-  motd = 'ah> '
+  motd = 'squid> '
   statusValue = { kind: 'running' }
-  scrollback = 'ah> '
+  scrollback = 'squid> '
 
   startSend(request) {
-    const viewport = `${request.text}\nPTY_OK\nah> `
+    const viewport = `${request.text}\nPTY_OK\nsquid> `
     this.scrollback += viewport
     const result = {
       viewport,

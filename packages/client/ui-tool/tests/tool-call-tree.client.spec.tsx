@@ -2,16 +2,16 @@
 /** ToolCallTree-owned root/subcall markers and keyed Tool dispatch. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { bindDisclosure, useDisclosure } from '@anotherharness/ah-client-ui-chat/src/client/chat/use-disclosure.ts'
-import type { SessionSnapshot } from '@anotherharness/ah-api-session-controller/client'
-import type { ToolCallBlock, ToolResultNode } from '@anotherharness/ah-client-ui-chat/client'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { zh as commonZh } from '@anotherharness/ah-client-locale/src/locales/zh.ts'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { bindDisclosure, useDisclosure } from '@squidharness/squid-client-ui-chat/src/client/chat/use-disclosure.ts'
+import type { SessionSnapshot } from '@squidharness/squid-api-session-controller/client'
+import type { ToolCallBlock, ToolResultNode } from '@squidharness/squid-client-ui-chat/client'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { zh as commonZh } from '@squidharness/squid-client-locale/src/locales/zh.ts'
 import type { ToolCallOwnerProps, ToolTreeProps } from '../src/client/contract/slots.ts'
 import { ToolCallTree } from '../src/client/tool/ToolCallTree.tsx'
-import { zh } from '@anotherharness/ah-client-ui-conversation/src/client/locales.ts'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+import { zh } from '@squidharness/squid-client-ui-conversation/src/client/locales.ts'
+import { PartialArguments } from '@squidharness/squid-util-values'
 
 afterEach(cleanup)
 

@@ -1,8 +1,8 @@
 /** The agent loop's settings page: how many tool calls one step may run at once. */
 
-import type {} from '@anotherharness/ah-client-ui-plugin-manager/client'
-import { SettingsForm, SettingsValueField } from '@anotherharness/ah-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-plugin-manager/client'
+import { SettingsForm, SettingsValueField } from '@squidharness/squid-client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import { formLabels } from './locales.ts'
 import type { AgentLoopCardFace } from './agent-loop-card-controller.ts'
 

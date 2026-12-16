@@ -6,10 +6,10 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import type { UseProjection } from '@anotherharness/ah-api-session-controller/client'
+import type { UseProjection } from '@squidharness/squid-api-session-controller/client'
 // Type-only: the `contextPressure` / `contextBreakdown` projection key merges.
-import type {} from '@anotherharness/ah-token-meter/client'
-import { compactTokenCount, Tooltip, useAnchoredPosition, useDismissOnOutsidePointer } from '@anotherharness/ah-client-ui-primitives'
+import type {} from '@squidharness/squid-token-meter/client'
+import { compactTokenCount, Tooltip, useAnchoredPosition, useDismissOnOutsidePointer } from '@squidharness/squid-client-ui-primitives'
 import type { ComposerBarProps } from '../contract/slots.ts'
 import { contextOccupancy } from '../context-occupancy.ts'
 import css from './ContextMeter.module.css'

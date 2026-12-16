@@ -1,10 +1,10 @@
 /** Event-loop fairness and cancellation of synchronous Session-list summaries. */
 
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry, { type Agent } from '@anotherharness/ah-agent'
-import SessionStore, { SessionId, type Session } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import type { SessionRecord } from '@anotherharness/ah-session-query'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry, { type Agent } from '@squidharness/squid-agent'
+import SessionStore, { SessionId, type Session } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import type { SessionRecord } from '@squidharness/squid-session-query'
 import { resolve } from 'node:path'
 import { performance } from 'node:perf_hooks'
 import { scheduler } from 'node:timers/promises'

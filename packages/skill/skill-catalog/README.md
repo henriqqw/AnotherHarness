@@ -3,13 +3,13 @@ description: "The skill catalog for users and maintainers who add Git repositori
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-skill-catalog
+# @squidharness/squid-skill-catalog
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-Add a Git repository or a folder as a skill source, refresh it to list the skills it holds, and install one after reviewing every file it contains. Agents receive exactly the reviewed bytes: a skill whose files change on disk is withheld until you reinstall or remove it, and a disabled skill stays installed but hidden. Only Refresh on a Git source runs Git, and nothing updates without a new review. Choose it to share skills across machines or teams; author your own skills in `~/.ah/skills` instead.
+Add a Git repository or a folder as a skill source, refresh it to list the skills it holds, and install one after reviewing every file it contains. Agents receive exactly the reviewed bytes: a skill whose files change on disk is withheld until you reinstall or remove it, and a disabled skill stays installed but hidden. Only Refresh on a Git source runs Git, and nothing updates without a new review. Choose it to share skills across machines or teams; author your own skills in `~/.squid/skills` instead.
 
 ## Table of Contents
 
@@ -29,17 +29,17 @@ The common path is the Web UI's **Settings → Skills** section ([`ui-settings-s
 
 ### When to choose it
 
-Use the catalog when skills come from someone else, such as a team repository or a shared folder, and should reach agents only after a review. Avoid it for skills you write and edit yourself: installed copies are read-only to the catalog, and an edit marks the skill modified. Put those in `~/.ah/skills`, which [`skill-filesystem`](../skill-filesystem/README.md) discovers.
+Use the catalog when skills come from someone else, such as a team repository or a shared folder, and should reach agents only after a review. Avoid it for skills you write and edit yourself: installed copies are read-only to the catalog, and an edit marks the skill modified. Put those in `~/.squid/skills`, which [`skill-filesystem`](../skill-filesystem/README.md) discovers.
 
 ### Minimal configuration
 
-The shipped `web-app` profile mounts the row with its managed root under the AH home; the row requires `ctx.skills`, `ctx.storageDomain`, and `ctx.subprocess`, and source edits also require `ctx.settings`.
+The shipped `web-app` profile mounts the row with its managed root under the SQUID home; the row requires `ctx.skills`, `ctx.storageDomain`, and `ctx.subprocess`, and source edits also require `ctx.settings`.
 
 ```yaml
 - id: skill-catalog
-  name: '@anotherharness/ah-skill-catalog'
+  name: '@squidharness/squid-skill-catalog'
   config:
-    root: !!js ahHomePath('skill-catalog')
+    root: !!js squidHomePath('skill-catalog')
 ```
 
 | Field | Default | Meaning |
@@ -54,7 +54,7 @@ The shipped `web-app` profile mounts the row with its managed root under the AH 
 | `scanMaxDepth` | `4` | Directory levels below a source root that discovery visits |
 | `rank` | `450` | Registry rank of installed skills within the global layer |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#anotherharnessah-skill-catalog) is the exhaustive source for every accepted field.
+The generated [configuration catalog](../../../docs/config-catalog.md#squidharnesssquid-skill-catalog) is the exhaustive source for every accepted field.
 
 ### Sources
 
@@ -76,7 +76,7 @@ Install reads the skill again, refuses with `skill-catalog/changed-since-review`
 
 The registry serves an installed skill while it is enabled and its managed copy matches the ledger. A skill is **modified** when its directory's file set, any size, executable bit, or SHA-256 differs from the ledger, or it holds a link or another non-regular entry. The check runs at Host start, on every Installed listing, and on every load by an agent; a modified skill leaves the catalog until its files match again, as after a reinstall, or until you remove it. Disabling writes only the ledger, and the files stay. Remove deletes `<root>/installed/<name>/` and the ledger entry and touches no other path; removing a source deletes its clone and refresh record and leaves the skills installed from it.
 
-The Installed listing also reports where a same-name skill wins over an installed one, in the global view or in an agent preset's view, such as `~/.ah/skills/<name>` found by that preset's `skill-filesystem`. The catalog provider sits in the registry's global layer, so a preset's own layer wins outright, and within the global layer rank 450 orders catalog skills after `~/.ah/skills` (400) and before `~/.agents/skills` (500) and bundled skills (600).
+The Installed listing also reports where a same-name skill wins over an installed one, in the global view or in an agent preset's view, such as `~/.squid/skills/<name>` found by that preset's `skill-filesystem`. The catalog provider sits in the registry's global layer, so a preset's own layer wins outright, and within the global layer rank 450 orders catalog skills after `~/.squid/skills` (400) and before `~/.agents/skills` (500) and bundled skills (600).
 
 ### Remote surface
 
@@ -84,7 +84,7 @@ The `skillCatalog` Remote namespace serves `sources`, `addSource`, `removeSource
 
 ### Ledger and managed root
 
-The ledger is storage domain `skill_catalog`, version 1, which the shipped JSON backend keeps in `~/.ah/storages/skill_catalog.json`. Table `installed`, keyed by skill name, records the source id, origin (URL, ref, and commit, or folder path), tree hash, per-file size, SHA-256, and executable bit, the description, usage hint, and invocation flags read at install, the install time, and the enabled flag; table `refreshes`, keyed by source id, records the last successful refresh and the last error. A malformed record rejects opening the domain. The managed root holds `sources/<id>/`, `installed/<name>/`, `tmp/`, and `empty-hooks/`; Host start empties `tmp/` and deletes clones whose source is gone.
+The ledger is storage domain `skill_catalog`, version 1, which the shipped JSON backend keeps in `~/.squid/storages/skill_catalog.json`. Table `installed`, keyed by skill name, records the source id, origin (URL, ref, and commit, or folder path), tree hash, per-file size, SHA-256, and executable bit, the description, usage hint, and invocation flags read at install, the install time, and the enabled flag; table `refreshes`, keyed by source id, records the last successful refresh and the last error. A malformed record rejects opening the domain. The managed root holds `sources/<id>/`, `installed/<name>/`, `tmp/`, and `empty-hooks/`; Host start empties `tmp/` and deletes clones whose source is gone.
 
 ### Git and network
 
@@ -132,7 +132,7 @@ Operations serialize per key through `KeyedLock`: `source:<id>` for refresh, pre
 <a id="model-experience"></a>
 ## Model Experience
 
-Indirectly, through `ah-tool-skill`, which renders each enabled, unmodified installed skill's name and description recorded at install into the session catalog and its verified `SKILL.md` body into the `skill` tool result, while managed paths, sources, and disabled or modified skills stay hidden.
+Indirectly, through `squid-tool-skill`, which renders each enabled, unmodified installed skill's name and description recorded at install into the session catalog and its verified `SKILL.md` body into the `skill` tool result, while managed paths, sources, and disabled or modified skills stay hidden.
 
 #### KV Cache effect
 

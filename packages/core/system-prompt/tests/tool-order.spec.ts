@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import SystemPrompt, { PromptAssembly, TOOL_ORDER_REST } from '@anotherharness/ah-system-prompt'
-import type { ToolSchema } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import SystemPrompt, { PromptAssembly, TOOL_ORDER_REST } from '@squidharness/squid-system-prompt'
+import type { ToolSchema } from '@squidharness/squid-llm'
 
 function tool(name: string, description = name): ToolSchema {
   return { name, description, parameters: { type: 'object', properties: {} } }

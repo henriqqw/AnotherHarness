@@ -3,14 +3,14 @@
  * The direct imports make historical readability independent of mounted plugins.
  */
 
-import { KNOWN_SESSION_EVENT_TYPES } from '@anotherharness/ah-session'
-import { createSessionFormatCatalog } from '@anotherharness/ah-session-format'
-import type { SessionFormatCatalogOptions } from '@anotherharness/ah-session-format'
+import { KNOWN_SESSION_EVENT_TYPES } from '@squidharness/squid-session'
+import { createSessionFormatCatalog } from '@squidharness/squid-session-format'
+import type { SessionFormatCatalogOptions } from '@squidharness/squid-session-format'
 import { validateInstalledCurrentSessionArtifact, validateInstalledCurrentSessionHeader } from './current.ts'
-import { releasedV0SessionFormatCodec, releasedV1SessionFormatCodec, sessionFormatV0ToV1 } from '@anotherharness/ah-session-format-v0-to-v1'
-import { releasedV2SessionFormatCodec, sessionFormatV1ToV2 } from '@anotherharness/ah-session-format-v1-to-v2'
-import { releasedV3SessionFormatCodec, sessionFormatV2ToV3 } from '@anotherharness/ah-session-format-v2-to-v3'
-import { assertReleasedV4Header, releasedV4SessionFormatCodec, restoreReleasedV4Artifact, sessionFormatV3ToV4 } from '@anotherharness/ah-session-format-v3-to-v4'
+import { releasedV0SessionFormatCodec, releasedV1SessionFormatCodec, sessionFormatV0ToV1 } from '@squidharness/squid-session-format-v0-to-v1'
+import { releasedV2SessionFormatCodec, sessionFormatV1ToV2 } from '@squidharness/squid-session-format-v1-to-v2'
+import { releasedV3SessionFormatCodec, sessionFormatV2ToV3 } from '@squidharness/squid-session-format-v2-to-v3'
+import { assertReleasedV4Header, releasedV4SessionFormatCodec, restoreReleasedV4Artifact, sessionFormatV3ToV4 } from '@squidharness/squid-session-format-v3-to-v4'
 
 /** Static assembly shared by current reads and parent-specific historical restoration. */
 export const sessionFormatCatalogOptions: SessionFormatCatalogOptions = {

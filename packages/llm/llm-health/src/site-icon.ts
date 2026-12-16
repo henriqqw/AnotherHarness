@@ -4,11 +4,11 @@
  * ceiling, and a format sniffed from the bytes. The result is returned as a
  * data URI; the Host keeps no copy.
  *
- * @module @anotherharness/ah-llm-health/site-icon
+ * @module @squidharness/squid-llm-health/site-icon
  */
 
-import { attributionHeaders, readBoundedBody } from '@anotherharness/ah-llm'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
+import { attributionHeaders, readBoundedBody } from '@squidharness/squid-llm'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
 import { discardBody } from './probe.ts'
 
 /** Largest icon accepted, in bytes. */

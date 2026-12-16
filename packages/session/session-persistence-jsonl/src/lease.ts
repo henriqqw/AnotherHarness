@@ -25,15 +25,15 @@
  * lockers verify against. The browser worker stubs the native flock entry to
  * immediate success: it is single-process, so the in-process write claim
  * already excludes every writer.
- * @module @anotherharness/ah-session-persistence-jsonl/lease
+ * @module @squidharness/squid-session-persistence-jsonl/lease
  */
 
 import { mkdir, open, stat } from 'node:fs/promises'
 import type { FileHandle } from 'node:fs/promises'
 import { join } from 'node:path'
-import { tryLockExclusive } from '@anotherharness/node-addon-system/flock'
-import { SessionAlreadyOwnedError } from '@anotherharness/ah-session-persistence'
-import type { SessionId } from '@anotherharness/ah-session'
+import { tryLockExclusive } from '@squidharness/node-addon-system/flock'
+import { SessionAlreadyOwnedError } from '@squidharness/squid-session-persistence'
+import type { SessionId } from '@squidharness/squid-session'
 import { acquireLockHandleWin32, releaseLockHandleWin32 } from './win32.ts'
 
 /** Base name of the kernel lock file inside a session's directory. */

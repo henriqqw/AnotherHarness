@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, vi } from 'vitest'
 import { mountClient } from '../src/mount.ts'
 

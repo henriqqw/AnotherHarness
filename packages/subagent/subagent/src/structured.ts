@@ -7,13 +7,13 @@
  * Capture commits only after the authoritative `tools/result` succeeds; PTC mode capture also
  * waits for the enclosing `run_code` result. The terminal result marker and monotonic tool
  * guard prevent later calls from reopening a completed structured run.
- * @module @anotherharness/ah-subagent/structured
+ * @module @squidharness/squid-subagent/structured
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type { ToolSchema } from '@anotherharness/ah-llm'
-import type { ToolExecution, ToolRunContext } from '@anotherharness/ah-tools'
-import { ToolArgsError, validateJsonSchemaValue, type ObjectJsonSchema } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import type { ToolSchema } from '@squidharness/squid-llm'
+import type { ToolExecution, ToolRunContext } from '@squidharness/squid-tools'
+import { ToolArgsError, validateJsonSchemaValue, type ObjectJsonSchema } from '@squidharness/squid-tools'
 
 /** The model-facing tool name a structured child must call to finish. */
 export const STRUCTURED_OUTPUT_TOOL = 'structured_output'
@@ -49,7 +49,7 @@ export interface StructuredAttachment {
  * its creation window. Child disposal removes every registration.
  * @param childCtx - the child agent's scope context (`setup`'s argument).
  * @param schema - the trusted, already-asserted schema subset to enforce (see
- *   `assertObjectJsonSchema` in ah-tools).
+ *   `assertObjectJsonSchema` in squid-tools).
  * @param canComplete - whether accepted input and owned child work have finished.
  * @returns the attachment handle (read `captured()` after the child settles).
  */

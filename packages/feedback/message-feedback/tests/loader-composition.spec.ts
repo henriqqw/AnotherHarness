@@ -3,12 +3,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Include from '@anotherharness/cordis-plugin-include'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import { remoteMethods } from '@anotherharness/ah-typert-protocol'
+import { Context } from '@squidharness/cordis'
+import Include from '@squidharness/cordis-plugin-include'
+import Loader from '@squidharness/cordis-plugin-loader'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import { remoteMethods } from '@squidharness/squid-typert-protocol'
 import MessageFeedbackService from '../src/index.ts'
 import { appendMessageFixture } from './helpers.ts'
 
@@ -27,9 +27,9 @@ async function loadComposition(configPath: string): Promise<Context> {
   await ctx.plugin(Loader)
   ctx.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@anotherharness/ah-session', SessionStore],
-    ['@anotherharness/ah-session-persistence-jsonl', JsonlSessionPersistence],
-    ['@anotherharness/ah-message-feedback', MessageFeedbackService],
+    ['@squidharness/squid-session', SessionStore],
+    ['@squidharness/squid-session-persistence-jsonl', JsonlSessionPersistence],
+    ['@squidharness/squid-message-feedback', MessageFeedbackService],
   ])
   ctx.loader.internal = {
     version: 'v2',
@@ -52,15 +52,15 @@ async function loadComposition(configPath: string): Promise<Context> {
 
 describe('message feedback through a real Loader composition', () => {
   it('persists canonical feedback across live and cold operations', async () => {
-    root = await mkdtemp(join(tmpdir(), 'ah-message-feedback-loader-'))
+    root = await mkdtemp(join(tmpdir(), 'squid-message-feedback-loader-'))
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
-      "- name: '@anotherharness/ah-session'",
-      "- name: '@anotherharness/ah-session-persistence-jsonl'",
+      "- name: '@squidharness/squid-session'",
+      "- name: '@squidharness/squid-session-persistence-jsonl'",
       '  config:',
       `    root: ${JSON.stringify(join(root, 'sessions'))}`,
       '    compression: none',
-      "- name: '@anotherharness/ah-message-feedback'",
+      "- name: '@squidharness/squid-message-feedback'",
       '  config:',
       '    maxNoteBytes: 32',
       '',

@@ -1,8 +1,8 @@
 /** Message value types, identity, and immutable construction helpers. */
 
-import { randomUUID } from '@anotherharness/ah-util-crypto'
-import { brandString } from '@anotherharness/ah-brand'
-import { deepFreeze } from '@anotherharness/ah-util-values'
+import { randomUUID } from '@squidharness/squid-util-crypto'
+import { brandString } from '@squidharness/squid-brand'
+import { deepFreeze } from '@squidharness/squid-util-values'
 import type { MessageId, ToolCallId } from './brand.ts'
 import type { ContentBlock } from './types.ts'
 

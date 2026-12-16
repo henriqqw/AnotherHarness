@@ -1,6 +1,6 @@
 /**
  * Browser-only host runtime: the harness Cordis tree inside a dedicated Web Worker.
- * @module @anotherharness/ah-experimental-webworker-runtime
+ * @module @squidharness/squid-experimental-webworker-runtime
  */
 export {
   createAlsRuntime,

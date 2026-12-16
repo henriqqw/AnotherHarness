@@ -14,14 +14,14 @@
  * serialization keeps a second request from interleaving with one in flight.
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type { Loader } from '@anotherharness/cordis-plugin-loader'
+import type { Context } from '@squidharness/cordis'
+import type { Loader } from '@squidharness/cordis-plugin-loader'
 import type {
   CordisDynamicPackageId, CordisDynamicPluginId, CordisDynamicPluginRunId, DynamicCordisPackage,
   SessionId,
-} from '@anotherharness/ah-api-remotes/client'
-import type { ClientModuleSystem } from '@anotherharness/ah-client-modules/client'
-import type { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
+} from '@squidharness/squid-api-remotes/client'
+import type { ClientModuleSystem } from '@squidharness/squid-client-modules/client'
+import type { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
 import { DynamicCordisStyles, evaluateClientHalf, DYNAMIC_CLIENT_REDIRECTS } from './evaluator.ts'
 import type { DynamicCordisEvaluatedPlugin } from './evaluator.ts'
 import { dynamicCordisContext } from './guard.ts'

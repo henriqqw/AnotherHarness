@@ -1,9 +1,9 @@
 ---
-description: "The Skills section of the ah web client's Settings: installed skills with their enable switch, integrity and shadow warnings, the skill sources the user adds, and the file-by-file review before each install."
+description: "The Skills section of the squid web client's Settings: installed skills with their enable switch, integrity and shadow warnings, the skill sources the user adds, and the file-by-file review before each install."
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-settings-skills
+# @squidharness/squid-client-ui-settings-skills
 
 English | [中文](README.zh.md)
 
@@ -82,7 +82,7 @@ The browser half injects `remote.skillCatalog`, so the section registers only wh
 <a id="model-experience"></a>
 ## Model Experience
 
-None, as the package is a browser-side settings surface; the skills it installs reach agents through `ah-skill-catalog`.
+None, as the package is a browser-side settings surface; the skills it installs reach agents through `squid-skill-catalog`.
 
 #### KV Cache effect
 

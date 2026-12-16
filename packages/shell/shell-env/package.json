@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-shell-env",
-  "description": "Tool-independent managed AH_* shell environment registry",
+  "name": "@squidharness/squid-shell-env",
+  "description": "Tool-independent managed SQUID_* shell environment registry",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -27,22 +27,22 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-app-boot": "workspace:*",
-    "@anotherharness/ah-home-paths": "workspace:*",
-    "@anotherharness/ah-shell": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-app-boot": "workspace:*",
+    "@squidharness/squid-home-paths": "workspace:*",
+    "@squidharness/squid-shell": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-app-boot": "workspace:*",
-    "@anotherharness/ah-home-paths": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-shell": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-app-boot": "workspace:*",
+    "@squidharness/squid-home-paths": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-shell": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*"
   }
 }

@@ -1,8 +1,8 @@
 /** Shared observation and result fields for successful file mutations. */
 
-import type { Context } from '@anotherharness/cordis'
-import type { FsTarget, FsVersion } from '@anotherharness/ah-fs'
-import type { ToolExecution } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import type { FsTarget, FsVersion } from '@squidharness/squid-fs'
+import type { ToolExecution } from '@squidharness/squid-tools'
 
 /**
  * Record the new file version and expose the mutation result with its canonical path.

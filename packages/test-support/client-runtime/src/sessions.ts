@@ -1,27 +1,27 @@
 /** Test-owned Session Controller faces over declarative fixtures. */
-import type { Context } from '@anotherharness/cordis'
-import type { AttachmentIdType } from '@anotherharness/ah-attachment'
+import type { Context } from '@squidharness/cordis'
+import type { AttachmentIdType } from '@squidharness/squid-attachment'
 import {
   createScope, MutableSessionEventSource, scopeOf, SESSION_SEARCH_RESULT_LIMIT,
-} from '@anotherharness/ah-api-session-controller/client'
+} from '@squidharness/squid-api-session-controller/client'
 import type {
   AgentContext, ISessions, ProjectionsFace, SessionBinding, SessionFace, SessionListState,
   SessionEventLikeEntry, SessionLiveEventEntry, SessionSearchResultItem,
   SessionReference, SessionReferenceSource, SessionRetainInfo, SessionRetainOptions,
   SessionSnapshot, SessionSummary, SessionTarget, SubmissionHandle,
-} from '@anotherharness/ah-api-session-controller/client'
-import { scopeIdentityOf } from '@anotherharness/ah-api-session-controller/src/client/scope.ts'
-import type { SessionRequestId } from '@anotherharness/ah-api-session-controller/types'
-import type { SubagentAddress } from '@anotherharness/ah-subagent/client'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { ObservableSnapshot, SnapshotStore } from '@anotherharness/ah-client-store'
-import type { SessionId } from '@anotherharness/ah-session/types'
+} from '@squidharness/squid-api-session-controller/client'
+import { scopeIdentityOf } from '@squidharness/squid-api-session-controller/src/client/scope.ts'
+import type { SessionRequestId } from '@squidharness/squid-api-session-controller/types'
+import type { SubagentAddress } from '@squidharness/squid-subagent/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { ObservableSnapshot, SnapshotStore } from '@squidharness/squid-client-store'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { sessionSnapshot } from './fixtures.ts'
 import type {
   SessionFixture, SessionFixtureSnapshot, Stabilizer,
 } from './fixtures.ts'
 
-declare module '@anotherharness/ah-api-session-controller/client' {
+declare module '@squidharness/squid-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     testFixture: unknown
     testView: unknown

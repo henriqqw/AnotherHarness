@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-experimental-auto-review",
-  "description": "Per-tool LLM authorization review for the AnotherHarness Auto permission preset",
+  "name": "@squidharness/squid-experimental-auto-review",
+  "description": "Per-tool LLM authorization review for the SQUID Auto permission preset",
   "version": "0.2.1-alpha.2",
   "icon": "./icon.svg",
   "repository": {
@@ -30,54 +30,54 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-agent-instructions": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-permission-presets": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-working-directory": "workspace:*"
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-agent-instructions": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-permission-presets": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-working-directory": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/ah-util-values": "workspace:*"
+    "@squidharness/squid-util-values": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-agent-instructions": "workspace:*",
-    "@anotherharness/ah-agent-loop": "workspace:*",
-    "@anotherharness/ah-agent-loop-testkit": "workspace:*",
-    "@anotherharness/ah-bash-sandbox": "workspace:*",
-    "@anotherharness/ah-compaction": "workspace:*",
-    "@anotherharness/ah-fs-local": "workspace:*",
-    "@anotherharness/ah-fs-observation-policy": "workspace:*",
-    "@anotherharness/ah-fs-sandbox": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-llm-deepseek": "workspace:*",
-    "@anotherharness/ah-llm-deepseek-api-key": "workspace:*",
-    "@anotherharness/ah-permission-presets": "workspace:*",
-    "@anotherharness/ah-ptc-runtime-node": "workspace:*",
-    "@anotherharness/ah-sandbox": "workspace:*",
-    "@anotherharness/ah-sandbox-policy": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-shell": "workspace:*",
-    "@anotherharness/ah-shell-env": "workspace:*",
-    "@anotherharness/ah-subagent": "workspace:*",
-    "@anotherharness/ah-subprocess-local": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-tool-bash": "workspace:*",
-    "@anotherharness/ah-tool-fs": "workspace:*",
-    "@anotherharness/ah-tool-subagent": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/ah-user-approval": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-working-directory": "workspace:*"
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-agent-instructions": "workspace:*",
+    "@squidharness/squid-agent-loop": "workspace:*",
+    "@squidharness/squid-agent-loop-testkit": "workspace:*",
+    "@squidharness/squid-bash-sandbox": "workspace:*",
+    "@squidharness/squid-compaction": "workspace:*",
+    "@squidharness/squid-fs-local": "workspace:*",
+    "@squidharness/squid-fs-observation-policy": "workspace:*",
+    "@squidharness/squid-fs-sandbox": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-llm-deepseek": "workspace:*",
+    "@squidharness/squid-llm-deepseek-api-key": "workspace:*",
+    "@squidharness/squid-permission-presets": "workspace:*",
+    "@squidharness/squid-ptc-runtime-node": "workspace:*",
+    "@squidharness/squid-sandbox": "workspace:*",
+    "@squidharness/squid-sandbox-policy": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-shell": "workspace:*",
+    "@squidharness/squid-shell-env": "workspace:*",
+    "@squidharness/squid-subagent": "workspace:*",
+    "@squidharness/squid-subprocess-local": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-tool-bash": "workspace:*",
+    "@squidharness/squid-tool-fs": "workspace:*",
+    "@squidharness/squid-tool-subagent": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/squid-user-approval": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-working-directory": "workspace:*"
   },
   "publishConfig": {
     "access": "public"
   },
-  "ah": {
+  "squid": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }

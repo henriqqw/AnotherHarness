@@ -6,8 +6,8 @@
  * richer previews for the turns it holds.
  */
 
-import type {} from '@anotherharness/ah-session-turn-outline/client'
-import { SessionSeq } from '@anotherharness/ah-session/types'
+import type {} from '@squidharness/squid-session-turn-outline/client'
+import { SessionSeq } from '@squidharness/squid-session/types'
 import type { TurnNavigationItem } from '../contract/snapshot.ts'
 
 /** One rail mark: a loaded Turn scrolls to its row; an unloaded one pages history through its seq first. */

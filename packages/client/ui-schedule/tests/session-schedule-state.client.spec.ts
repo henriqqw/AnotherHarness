@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
 import type {
   ScheduleCatalogEntry, ScheduleDeleteResult, ScheduleId, ScheduleRecord,
-} from '@anotherharness/ah-schedule/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
+} from '@squidharness/squid-schedule/client'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type { CatalogSnapshot } from '../src/client/catalog-source.ts'
 import {
   createSessionScheduleSource, selectSessionScheduleFacts,

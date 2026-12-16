@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context, Service } from '@anotherharness/cordis'
+import { Context, Service } from '@squidharness/cordis'
 import { access, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import LlmRuntime, { createUserMessage, INVALID_CREDENTIAL_CODE } from '@anotherharness/ah-llm'
-import AttachmentStore, { AttachmentId, ImageVariantId } from '@anotherharness/ah-attachment'
+import LlmRuntime, { createUserMessage, INVALID_CREDENTIAL_CODE } from '@squidharness/squid-llm'
+import AttachmentStore, { AttachmentId, ImageVariantId } from '@squidharness/squid-attachment'
 import type {
   ImageAttachmentLimits,
   ImageAttachmentRef,
@@ -12,16 +12,16 @@ import type {
   RequestImageAttachment,
   SaveImageAttachment,
   StoredImageAttachment,
-} from '@anotherharness/ah-attachment'
-import { credentialRef } from '@anotherharness/ah-credentials'
-import { LocalCredentialProvider } from '@anotherharness/ah-credentials-local'
+} from '@squidharness/squid-attachment'
+import { credentialRef } from '@squidharness/squid-credentials'
+import { LocalCredentialProvider } from '@squidharness/squid-credentials-local'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
-import * as LlmDeepSeek from '@anotherharness/ah-llm-deepseek-api-key'
-import type { ContextFormed } from '@anotherharness/ah-llm'
+import * as LlmDeepSeek from '@squidharness/squid-llm-deepseek-api-key'
+import type { ContextFormed } from '@squidharness/squid-llm'
 import { assemble } from './assemble.ts'
 import { closeMockServers, mockServer, textEvents } from './mock-server.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }
@@ -36,8 +36,8 @@ const IMAGE_REF: ImageAttachmentRef = {
   width: 1,
   height: 1,
 }
-const HOST_IMAGE_PATH = '/host/.ah/attachments/objects/aa/object'
-const MODEL_IMAGE_PATH = '/model/.ah/attachments/objects/aa/object'
+const HOST_IMAGE_PATH = '/host/.squid/attachments/objects/aa/object'
+const MODEL_IMAGE_PATH = '/model/.squid/attachments/objects/aa/object'
 
 class MappedFileSystem extends Service {
   constructor(ctx: Context) {
@@ -104,7 +104,7 @@ afterEach(async () => {
 })
 
 async function home(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'ah-llm-dynamic-'))
+  const dir = await mkdtemp(join(tmpdir(), 'squid-llm-dynamic-'))
   cleanups.push(() => rm(dir, { recursive: true, force: true }))
   return dir
 }
@@ -120,7 +120,7 @@ interface Harness {
  * file watching is the providers' own covered concern.
  */
 async function boot(dir: string, config: object): Promise<Harness> {
-  vi.stubEnv('AH_HOME', dir)
+  vi.stubEnv('SQUID_HOME', dir)
   const ctx = new Context()
   cleanups.push(async () => {
     await ctx.fiber.dispose()

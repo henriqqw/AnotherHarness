@@ -4,14 +4,14 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { launcherPath } from '@anotherharness/node-addon-system/landlock-run'
-import { LocalSandboxProvider } from '@anotherharness/ah-sandbox-local'
-import { SandboxPolicyService } from '@anotherharness/ah-sandbox-policy'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import { SandboxBashExecutor } from '@anotherharness/ah-bash-sandbox'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import type { ShellExecSpec, ShellExecution, ShellRunResult } from '@anotherharness/ah-shell'
+import { Context } from '@squidharness/cordis'
+import { launcherPath } from '@squidharness/node-addon-system/landlock-run'
+import { LocalSandboxProvider } from '@squidharness/squid-sandbox-local'
+import { SandboxPolicyService } from '@squidharness/squid-sandbox-policy'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import { SandboxBashExecutor } from '@squidharness/squid-bash-sandbox'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import type { ShellExecSpec, ShellExecution, ShellRunResult } from '@squidharness/squid-shell'
 
 /** Historical foreground shorthand over the unified execute() seam. */
 async function run(x: { execute(spec: ShellExecSpec): Promise<ShellExecution> }, spec: ShellExecSpec): Promise<ShellRunResult> {
@@ -30,7 +30,7 @@ function start(x: { execute(spec: ShellExecSpec): Promise<ShellExecution> }, spe
  * REAL `SandboxBashExecutor`, driven through the executor's public run/start
  * paths. Verifies the WORLD (files exist or don't) plus the stamped result
  * facts; the backend-only confinement proofs live with
- * `@anotherharness/ah-sandbox-local`.
+ * `@squidharness/squid-sandbox-local`.
  *
  * Self-skips when the running kernel does not enforce Landlock. CI builds the launcher from
  * `native/system` before running this file.
@@ -51,7 +51,7 @@ afterEach(async () => {
 })
 
 async function tempDir(base: string): Promise<string> {
-  const dir = await mkdtemp(join(base, 'ah-landlock-e2e-'))
+  const dir = await mkdtemp(join(base, 'squid-landlock-e2e-'))
   tempDirs.push(dir)
   return dir
 }

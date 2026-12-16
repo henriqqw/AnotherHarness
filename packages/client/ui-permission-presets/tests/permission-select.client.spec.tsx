@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { bindSnapshotSelector, makeTranslate } from '@anotherharness/ah-client-test-runtime'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { bindSnapshotSelector, makeTranslate } from '@squidharness/squid-client-test-runtime'
 import type {
   PermissionCatalog, PermissionSelection,
-} from '@anotherharness/ah-permission-presets/client'
+} from '@squidharness/squid-permission-presets/client'
 import {
   PermissionSelect, type PermissionSelectProps,
 } from '../src/client/PermissionSelect.tsx'

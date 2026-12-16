@@ -24,4 +24,4 @@
       name: './mock-llm.ts'
 
     - id: time-context
-      name: '@anotherharness/ah-time-context'
+      name: '@squidharness/squid-time-context'

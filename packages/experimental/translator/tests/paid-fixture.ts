@@ -1,16 +1,16 @@
 /** Real Loader/native adapters with fixture-owned credentials and a bounded loopback wire. */
-import type { ModuleLoaderV2 } from '@anotherharness/cordis-plugin-loader'
-import { boot } from '@anotherharness/ah-app-boot'
-import LlmRuntime from '@anotherharness/ah-llm'
-import SessionStore, { SESSION_FORMAT_VERSION, SessionId, SessionSeq, type Session, type SessionEvent, type SessionHeader } from '@anotherharness/ah-session'
-import JsonlPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import SqliteSessionQuery from '@anotherharness/ah-session-query-sqlite'
-import * as Official from '@anotherharness/ah-llm-deepseek-api-key'
-import * as Account from '@anotherharness/ah-llm-deepseek-account'
-import type { DeepSeekAccount } from '@anotherharness/ah-deepseek-account'
-import DeepSeekLlmApiExtensionRegistry from '@anotherharness/ah-deepseek-llm-api-extensions'
-import * as SessionLogDeepSeek from '@anotherharness/ah-session-log-deepseek'
-import { createLaunchEnvironmentSnapshot } from '@anotherharness/ah-launch-environment'
+import type { ModuleLoaderV2 } from '@squidharness/cordis-plugin-loader'
+import { boot } from '@squidharness/squid-app-boot'
+import LlmRuntime from '@squidharness/squid-llm'
+import SessionStore, { SESSION_FORMAT_VERSION, SessionId, SessionSeq, type Session, type SessionEvent, type SessionHeader } from '@squidharness/squid-session'
+import JsonlPersistence from '@squidharness/squid-session-persistence-jsonl'
+import SqliteSessionQuery from '@squidharness/squid-session-query-sqlite'
+import * as Official from '@squidharness/squid-llm-deepseek-api-key'
+import * as Account from '@squidharness/squid-llm-deepseek-account'
+import type { DeepSeekAccount } from '@squidharness/squid-deepseek-account'
+import DeepSeekLlmApiExtensionRegistry from '@squidharness/squid-deepseek-llm-api-extensions'
+import * as SessionLogDeepSeek from '@squidharness/squid-session-log-deepseek'
+import { createLaunchEnvironmentSnapshot } from '@squidharness/squid-launch-environment'
 import { once } from 'node:events'
 import { createServer, type ServerResponse } from 'node:http'
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
@@ -70,13 +70,13 @@ export interface RestartOptions {
 
 /** Boot actual native provider rows; cleanup is registered as soon as resources exist. */
 export async function paidFixture(cleanups: Array<() => Promise<void>>, options: FixtureOptions = {}) {
-  const root = await mkdtemp(join(tmpdir(), 'ah-paid-translator-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-paid-translator-'))
   cleanups.push(async () => { await rm(root, { recursive: true, force: true }) })
-  const previousHome = process.env.AH_HOME
-  process.env.AH_HOME = root
+  const previousHome = process.env.SQUID_HOME
+  process.env.SQUID_HOME = root
   cleanups.push(async () => {
-    if (previousHome === undefined) Reflect.deleteProperty(process.env, 'AH_HOME')
-    else process.env.AH_HOME = previousHome
+    if (previousHome === undefined) Reflect.deleteProperty(process.env, 'SQUID_HOME')
+    else process.env.SQUID_HOME = previousHome
   })
   const requests: NativeRequest[] = [], errors: unknown[] = [], handlers = new Set<Promise<void>>()
   let auditId = SessionId('paid-translation')
@@ -90,8 +90,8 @@ export async function paidFixture(cleanups: Array<() => Promise<void>>, options:
       const payload: unknown = JSON.parse(Buffer.concat(chunks).toString('utf8'))
       if (typeof payload !== 'object' || payload === null || Array.isArray(payload)) throw new Error('Expected native Messages request object')
       const input: NativeRequest = { path: request.url ?? '', body: payload as Record<string, unknown>,
-        accountAuth: request.headers['x-ah-auth-token'] !== undefined, officialAuth: request.headers['x-api-key'] !== undefined,
-        sessionHeader: request.headers['x-another-harness-session-id'] !== undefined,
+        accountAuth: request.headers['x-squid-auth-token'] !== undefined, officialAuth: request.headers['x-api-key'] !== undefined,
+        sessionHeader: request.headers['x-squidharness-session-id'] !== undefined,
         audit: await readEvents(auditId) }
       requests.push(input)
       response.writeHead(options.responseStatus ?? 200, { 'content-type': 'text/event-stream' })
@@ -119,32 +119,32 @@ export async function paidFixture(cleanups: Array<() => Promise<void>>, options:
   const configPath = join(root, 'cordis.yml'), storedRoot = join(root, 'sessions')
   let translator = options.translator ?? {}, withNativeOwners = true
   const rows = () => [
-    { id: 'llm', name: '@anotherharness/ah-llm' },
-    { id: 'session', name: '@anotherharness/ah-session' },
-    { id: 'storage', name: '@anotherharness/ah-session-persistence-jsonl', config: { root: storedRoot, compression: 'none' } },
-    { id: 'official-custom-id', name: options.officialName ?? '@anotherharness/ah-llm-deepseek-api-key', disabled: !withNativeOwners, config: {
+    { id: 'llm', name: '@squidharness/squid-llm' },
+    { id: 'session', name: '@squidharness/squid-session' },
+    { id: 'storage', name: '@squidharness/squid-session-persistence-jsonl', config: { root: storedRoot, compression: 'none' } },
+    { id: 'official-custom-id', name: options.officialName ?? '@squidharness/squid-llm-deepseek-api-key', disabled: !withNativeOwners, config: {
       baseURL, apiKeyEnv: 'PAID_TRANSLATION_FIXTURE_KEY', models: options.officialModels ?? [{ id: 'deepseek-flash', name: 'Flash version-independent name' }],
     } },
-    { id: 'account-custom-id', name: '@anotherharness/ah-llm-deepseek-account', disabled: !withNativeOwners, config: {
+    { id: 'account-custom-id', name: '@squidharness/squid-llm-deepseek-account', disabled: !withNativeOwners, config: {
       baseURL, models: options.accountModels ?? [{ id: 'deepseek-flash', name: 'Another arbitrary Flash version' }],
     } },
-    { id: 'translator', name: '@anotherharness/ah-experimental-translator', config: translator },
+    { id: 'translator', name: '@squidharness/squid-experimental-translator', config: translator },
     ...options.withSessionQuery === true ? [
-      { id: 'query', name: '@anotherharness/ah-session-query-sqlite', config: { path: join(root, 'query.sqlite'), openAt: 'never' } },
+      { id: 'query', name: '@squidharness/squid-session-query-sqlite', config: { path: join(root, 'query.sqlite'), openAt: 'never' } },
     ] : [],
     ...options.withSessionLog === true ? [
-      { id: 'deepseek-llm-api-extensions', name: '@anotherharness/ah-deepseek-llm-api-extensions' },
-      { id: 'session-log-deepseek', name: '@anotherharness/ah-session-log-deepseek' },
+      { id: 'deepseek-llm-api-extensions', name: '@squidharness/squid-deepseek-llm-api-extensions' },
+      { id: 'session-log-deepseek', name: '@squidharness/squid-session-log-deepseek' },
     ] : [],
   ]
   await writeFile(configPath, JSON.stringify(rows()))
   const modules = new Map<string, unknown>([
-    ['@anotherharness/ah-llm', LlmRuntime], ['@anotherharness/ah-session', SessionStore],
-    ['@anotherharness/ah-session-persistence-jsonl', JsonlPersistence], ['@anotherharness/ah-session-query-sqlite', SqliteSessionQuery],
-    [options.officialName ?? '@anotherharness/ah-llm-deepseek-api-key', Official],
-    ['@anotherharness/ah-llm-deepseek-account', Account], ['@anotherharness/ah-experimental-translator', Translator],
-    ['@anotherharness/ah-deepseek-llm-api-extensions', DeepSeekLlmApiExtensionRegistry],
-    ['@anotherharness/ah-session-log-deepseek', SessionLogDeepSeek],
+    ['@squidharness/squid-llm', LlmRuntime], ['@squidharness/squid-session', SessionStore],
+    ['@squidharness/squid-session-persistence-jsonl', JsonlPersistence], ['@squidharness/squid-session-query-sqlite', SqliteSessionQuery],
+    [options.officialName ?? '@squidharness/squid-llm-deepseek-api-key', Official],
+    ['@squidharness/squid-llm-deepseek-account', Account], ['@squidharness/squid-experimental-translator', Translator],
+    ['@squidharness/squid-deepseek-llm-api-extensions', DeepSeekLlmApiExtensionRegistry],
+    ['@squidharness/squid-session-log-deepseek', SessionLogDeepSeek],
   ])
   const start = () => boot('paid-translator-composition', configPath, [], (host) => {
     const sourceModules: ModuleLoaderV2 = {

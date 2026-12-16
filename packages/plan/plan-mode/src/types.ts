@@ -1,14 +1,14 @@
 /**
  * Pure types of the plan domain: the ONE home of the `plan` projection-key
  * declaration, free of this package's host-side value imports (cordis,
- * ah-tools, ah-agent). Two namespace projections serve it — `./types` for
+ * squid-tools, squid-agent). Two namespace projections serve it — `./types` for
  * host consumers and `./client` for client aggregates — with zero content
  * duplication.
  *
- * @module @anotherharness/ah-plan-mode/types
+ * @module @squidharness/squid-plan-mode/types
  */
 
-import type { CommandId } from '@anotherharness/ah-commands/brand'
+import type { CommandId } from '@squidharness/squid-commands/brand'
 
 /**
  * The plan projection's wire value. `active` is the logged state in force
@@ -35,7 +35,7 @@ export interface PlanUnitState {
   activeAtLastHeader: boolean | null
 }
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     /** Host plan-mode fold state. */
     plan: PlanUnitState

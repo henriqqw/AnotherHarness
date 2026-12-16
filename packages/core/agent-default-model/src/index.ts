@@ -1,19 +1,19 @@
 /**
  * Default model selection for an Agent without a session-specific selection.
  *
- * @module @anotherharness/ah-agent-default-model
+ * @module @squidharness/squid-agent-default-model
  */
-import type {} from '@anotherharness/ah-settings'
+import type {} from '@squidharness/squid-settings'
 
-import type { Volatile } from '@anotherharness/cordis'
+import type { Volatile } from '@squidharness/cordis'
 
-import { Context, Service } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { ModelSelection } from '@anotherharness/ah-agent'
-import { ReasoningEffortId } from '@anotherharness/ah-llm'
-import type {} from '@anotherharness/ah-config-editor'
+import { Context, Service } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { ModelSelection } from '@squidharness/squid-agent'
+import { ReasoningEffortId } from '@squidharness/squid-llm'
+import type {} from '@squidharness/squid-config-editor'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Default model selection for Agents created without an explicit model. */
     agentDefaultModel: AgentDefaultModelConfig

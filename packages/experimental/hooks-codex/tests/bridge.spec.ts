@@ -1,18 +1,18 @@
-import { createUserMessage, ToolCallId } from '@anotherharness/ah-llm'
-import { provideWorkingDirectoryFixture, mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
+import { createUserMessage, ToolCallId } from '@squidharness/squid-llm'
+import { provideWorkingDirectoryFixture, mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import { SessionId, type SessionEvent } from '@anotherharness/ah-session'
-import { defineContentToolFixture } from '@anotherharness/ah-tools'
-import type { Agent } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { LocalBashExecutor } from '@anotherharness/ah-bash-local'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import * as HooksCodex from '@anotherharness/ah-hooks-codex'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import { SessionId, type SessionEvent } from '@squidharness/squid-session'
+import { defineContentToolFixture } from '@squidharness/squid-tools'
+import type { Agent } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { LocalBashExecutor } from '@squidharness/squid-bash-local'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import * as HooksCodex from '@squidharness/squid-hooks-codex'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
 /**
@@ -29,7 +29,7 @@ afterEach(async () => {
 })
 
 function configDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'ah-hooks-codex-'))
+  const dir = mkdtempSync(join(tmpdir(), 'squid-hooks-codex-'))
   dirs.push(dir)
   return dir
 }

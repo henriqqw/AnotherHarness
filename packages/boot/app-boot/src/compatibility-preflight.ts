@@ -1,16 +1,17 @@
-/** Compatibility checks at the composition entry points AH owns; no Loader instrumentation. */
+/** Compatibility checks at the composition entry points SQUID owns; no Loader instrumentation. */
 import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, extname, isAbsolute, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import type { Context } from '@anotherharness/cordis'
-import type { EntryOptions } from '@anotherharness/cordis-plugin-loader'
-import { applyEntryPatches, entryListSchema, type PatchOptions } from '@anotherharness/cordis-plugin-include'
+import type { Context } from '@squidharness/cordis'
+import type { EntryOptions } from '@squidharness/cordis-plugin-loader'
+import { applyEntryPatches, entryListSchema, type PatchOptions } from '@squidharness/cordis-plugin-include'
 import { load } from 'js-yaml'
 import { resolvePluginResource } from './package-meta.ts'
 import { barePackageName } from './profile-resolution/resolver.ts'
 import type {} from './profile-resolution/service.ts'
 import type {} from './profile-context.ts'
+import { assertNoLegacyPluginNames } from './legacy-plugin-names.ts'
 import { evaluatePluginCompatibility, pluginCompatibilityWarning } from './plugin-compatibility.ts'
 import { readProfileCompatibility } from './profile-compatibility.ts'
 
@@ -60,20 +61,21 @@ function manifestOf(ctx: Context, name: string, parentURL: string): object | und
   }
 }
 
-/** Prepare profile or preset rows before the owning AH caller passes them to Loader.
+/** Prepare profile or preset rows before the owning SQUID caller passes them to Loader.
  * Only a compatibility conflict denies a row: an entry whose manifest cannot be resolved keeps
  * the Loader's own import failure. A denied ordinary row gains `disabled`; a native Include that
  * reaches a denied plugin is denied as a whole, because its file is never rewritten.
  * @param ctx Context carrying launcher-owned profile facts; non-profile contexts retain their rows.
  * @param entries Complete effective entry list, after patch composition.
  * @param parentURL Resolution base of the tree that will import these rows.
- * @param binName Diagnostic prefix for a denied row; defaults to `ah`.
+ * @param binName Diagnostic prefix for a denied row; defaults to `squid`.
  * @returns Detached rows with incompatible entries denied; reads the profile compatibility file once.
- * @throws For malformed compatibility permissions or a profile composition without a resolution base.
+ * @throws For a row naming a pre-SQUID package, malformed compatibility permissions or a profile composition without a resolution base.
  */
 export function prepareProfileEntries(
-  ctx: Context, entries: readonly EntryOptions[], parentURL: string | undefined, binName = 'ah',
+  ctx: Context, entries: readonly EntryOptions[], parentURL: string | undefined, binName = 'squid',
 ): EntryOptions[] {
+  assertNoLegacyPluginNames(entries, binName)
   // Admission runs before the composed tree mounts, so no plugin-owned logger exporter exists yet;
   // composition-stage diagnostics go to stderr like the profile launcher's skipped-bundle report.
   return preflight(ctx, entries, parentURL, (row, reason) => {
@@ -127,9 +129,9 @@ function preflight(
         continue
       }
       // The `group` marker, not the module name, is what makes a row another tree carrier.
-      if ((row.group === true || row.name === 'cordis:group' || row.name === '@anotherharness/cordis-plugin-group')
+      if ((row.group === true || row.name === 'cordis:group' || row.name === '@squidharness/cordis-plugin-group')
         && Array.isArray(row.config) && check(row.config as EntryOptions[], base)) blocked = true
-      if (row.name !== 'cordis:include' && row.name !== '@anotherharness/cordis-plugin-include') continue
+      if (row.name !== 'cordis:include' && row.name !== '@squidharness/cordis-plugin-include') continue
       const reached = includedConflicts(row, base)
       if (reached !== undefined) {
         deny(row, reached)
@@ -174,11 +176,11 @@ function preflight(
  * @param ctx Profile context prepared by the launcher.
  * @param patches Original ordered profile patches; these remain unchanged.
  * @param parentURL Root Include's resolution base.
- * @param binName Diagnostic prefix for a denied row; defaults to `ah`.
+ * @param binName Diagnostic prefix for a denied row; defaults to `squid`.
  * @returns One prepared insertion patch for profiles, or the original patches for non-profile callers.
  */
 export function prepareProfilePatches(
-  ctx: Context, patches: PatchOptions[], parentURL: string, binName = 'ah',
+  ctx: Context, patches: PatchOptions[], parentURL: string, binName = 'squid',
 ): PatchOptions[] {
   if (ctx.get('profileContext') === undefined) return patches
   const entries = applyEntryPatches([], patches, patchWarning(ctx))

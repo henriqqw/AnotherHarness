@@ -1,13 +1,13 @@
 /** Reloaded tab identities and nonblocking close requests use independent lifetimes. */
 import { setImmediate } from 'node:timers/promises'
 import { afterEach, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { RemoteError, type RemoteResult } from '@anotherharness/ah-typert-protocol'
-import { streamMethod } from '@anotherharness/ah-remote-mock'
-import { RemoteStream, type ClientRemote } from '@anotherharness/ah-api-gateway/client'
-import type {} from '@anotherharness/ah-api-terminal-controller/remote'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { Context } from '@squidharness/cordis'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { RemoteError, type RemoteResult } from '@squidharness/squid-typert-protocol'
+import { streamMethod } from '@squidharness/squid-remote-mock'
+import { RemoteStream, type ClientRemote } from '@squidharness/squid-api-gateway/client'
+import type {} from '@squidharness/squid-api-terminal-controller/remote'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type { WebTerminalId, WebTerminalInfo, TerminalEnvironment } from '../src/types.ts'
 import { TerminalView, type TerminalRemote } from '../src/client/model.ts'
 import { TerminalCloseRequests } from '../src/client/close-requests.ts'
@@ -291,7 +291,7 @@ it('retains an inactive close failure with its tab title until retry succeeds', 
   const { service } = await h.service()
   vi.mocked(h.remote.close).mockResolvedValueOnce(failure('Host refused cleanup'))
   service.close(sessionId, 'Build', 'Build', info.id)
-  expect(data.has(`ah.terminal.close.v1.${info.id}`)).toBe(true)
+  expect(data.has(`squid.terminal.close.v1.${info.id}`)).toBe(true)
   await expect.poll(() => service.closeFailures.getSnapshot()).toEqual([{ id: info.id, title: 'Build', message: 'Host refused cleanup' }])
   vi.mocked(h.remote.list).mockResolvedValueOnce(success([info]))
   expect(await service.recover(sessionId)).toEqual([])
@@ -337,19 +337,19 @@ it('persists occurrence identities before allocation and removes them on close w
   const h = fixture()
   const { service } = await h.service()
   const model = service.view(sessionId, 'new-tab', 'new-tab')
-  const key = 'ah.terminal.binding.v1.' + JSON.stringify([sessionId, 'new-tab'])
+  const key = 'squid.terminal.binding.v1.' + JSON.stringify([sessionId, 'new-tab'])
   expect(JSON.parse(data.get(key)!)).toBe(model.id)
   await model.refresh()
   expect(model.id).toMatch(/^[0-9a-f-]{36}$/)
-  expect([...data.keys()]).toEqual([key, 'ah.terminal.profile'])
+  expect([...data.keys()]).toEqual([key, 'squid.terminal.profile'])
   const pending = Promise.withResolvers<RemoteResult<void>>()
   vi.mocked(h.remote.close).mockReturnValueOnce(pending.promise)
   service.close(sessionId, 'new-tab', 'new-tab')
   const request = { sessionId, id: model.id, title: info.title }
   expect(data.has(key)).toBe(false)
-  expect(data.get(`ah.terminal.close.v1.${model.id}`)).toBe(JSON.stringify(request))
+  expect(data.get(`squid.terminal.close.v1.${model.id}`)).toBe(JSON.stringify(request))
   pending.resolve(success(undefined))
-  await expect.poll(() => [...data.keys()]).toEqual(['ah.terminal.profile'])
+  await expect.poll(() => [...data.keys()]).toEqual(['squid.terminal.profile'])
 })
 
 it('restores the same terminal in the same occurrence after reload without opening a recovery duplicate', async () => {
@@ -428,7 +428,7 @@ it('reports a missing saved terminal after reload and never starts a replacement
 
 it.each(['{broken', 'null', '{}', '[{}]', '{"sessionId":"s","id":"bad/id","title":"x"}', '{"sessionId":"s","id":"different","title":"x"}'])('discards malformed saved cleanup: %s', (raw) => {
   const data = storage()
-  data.set('ah.terminal.close.v1.terminal', raw)
+  data.set('squid.terminal.close.v1.terminal', raw)
   const error = vi.spyOn(console, 'error').mockImplementation(() => {})
   expect(new TerminalCloseRequests().pending()).toEqual([])
   expect(error).toHaveBeenCalledOnce()
@@ -438,11 +438,11 @@ it('skips unrelated storage and cleanup keys removed during enumeration', () => 
   const getItem = vi.fn(() => null)
   vi.stubGlobal('localStorage', {
     length: 3,
-    key: (index: number) => ['unrelated', 'ah.terminal.close.v1.gone', null][index],
+    key: (index: number) => ['unrelated', 'squid.terminal.close.v1.gone', null][index],
     getItem,
   })
   expect(new TerminalCloseRequests().pending()).toEqual([])
-  expect(getItem).toHaveBeenCalledExactlyOnceWith('ah.terminal.close.v1.gone')
+  expect(getItem).toHaveBeenCalledExactlyOnceWith('squid.terminal.close.v1.gone')
 })
 
 it('keeps close requests usable without browser storage', () => {
@@ -481,7 +481,7 @@ it.each(['saved', 'view'] as const)('clears a %s close request after the Host co
   await expect.poll(() => vi.mocked(h.remote.close).mock.calls.length).toBe(1)
   await dispose()
   expect([...data.entries()]).toEqual(source === 'view'
-    ? [['ah.terminal.profile', 'zsh']] : [])
+    ? [['squid.terminal.profile', 'zsh']] : [])
   expect(service.closeFailures.getSnapshot()).toEqual([])
   expect(new TerminalCloseRequests().pending()).toEqual([])
   await h.service()
@@ -542,7 +542,7 @@ it('discovers profiles without creating a process and remembers a choice before 
     shells: [zsh, ubuntu], selectedShell: 'wsl-ubuntu', defaultProfileId: 'wsl-ubuntu',
   })
   service.selectShell('zsh')
-  expect(data.get('ah.terminal.profile')).toBe('zsh')
+  expect(data.get('squid.terminal.profile')).toBe('zsh')
   expect(h.remote.create).not.toHaveBeenCalled()
   expect((await service.launchShells(sessionId, new AbortController().signal)).selectedShell).toBe('zsh')
   const model = service.view(sessionId, 'chosen', 'chosen', undefined, { profileId: 'wsl-ubuntu' })
@@ -574,7 +574,7 @@ it('retains the last selection across a failed automatic launch', async () => {
   vi.mocked(h.remote.create).mockResolvedValueOnce(failure('shell disappeared'))
   const model = h.view()
   await model.refresh()
-  expect(data.get('ah.terminal.profile')).toBe('zsh')
+  expect(data.get('squid.terminal.profile')).toBe('zsh')
   expect(model.state.getSnapshot().error).toBe('shell disappeared')
   await model.refresh()
   expect(h.remote.create).toHaveBeenCalledTimes(2)

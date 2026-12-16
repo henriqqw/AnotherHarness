@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-client-ui-jobs",
+  "name": "@squidharness/squid-client-ui-jobs",
   "description": "Session-header background-job list with on-demand streaming record panels",
   "version": "0.2.1-alpha.2",
   "type": "module",
@@ -31,20 +31,20 @@
     "access": "public"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-api-job-controller": "workspace:*",
-    "@anotherharness/ah-client-locale": "workspace:*",
-    "@anotherharness/ah-client-test-runtime": "workspace:*",
-    "@anotherharness/ah-client-ui-conversation": "workspace:*",
-    "@anotherharness/ah-client-ui-primitives": "workspace:*",
-    "@anotherharness/ah-client-ui-renderer": "workspace:*",
-    "@anotherharness/ah-client-ui-session": "workspace:*",
-    "@anotherharness/ah-client-ui-slots": "workspace:*",
-    "@anotherharness/ah-jobs": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-api-job-controller": "workspace:*",
+    "@squidharness/squid-client-locale": "workspace:*",
+    "@squidharness/squid-client-test-runtime": "workspace:*",
+    "@squidharness/squid-client-ui-conversation": "workspace:*",
+    "@squidharness/squid-client-ui-primitives": "workspace:*",
+    "@squidharness/squid-client-ui-renderer": "workspace:*",
+    "@squidharness/squid-client-ui-session": "workspace:*",
+    "@squidharness/squid-client-ui-slots": "workspace:*",
+    "@squidharness/squid-jobs": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
     "@types/react": "~18.3.1",
     "@types/react-dom": "~18.3.0",
     "react": "^18.2.0",
@@ -55,13 +55,13 @@
     "lib/client.js",
     "lib/types/**/*.d.ts"
   ],
-  "ah": {
+  "squid": {
     "client": {
       "inject": [
-        "@anotherharness/ah-api-job-controller",
-        "@anotherharness/ah-client-locale",
-        "@anotherharness/ah-client-ui-conversation",
-        "@anotherharness/ah-client-ui-primitives"
+        "@squidharness/squid-api-job-controller",
+        "@squidharness/squid-client-locale",
+        "@squidharness/squid-client-ui-conversation",
+        "@squidharness/squid-client-ui-primitives"
       ],
       "platform": "web"
     }

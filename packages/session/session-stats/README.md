@@ -3,7 +3,7 @@ description: "Whole-log conversation counts and wall times for clients and maint
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-session-stats
+# @squidharness/squid-session-stats
 
 English | [中文](README.zh.md)
 
@@ -30,9 +30,9 @@ Mount the plugin beside the session store and the projection registry when clien
 ### Composition
 
 ```yaml
-- name: '@anotherharness/ah-session'
-- name: '@anotherharness/ah-session-projection'
-- name: '@anotherharness/ah-session-stats'
+- name: '@squidharness/squid-session'
+- name: '@squidharness/squid-session-projection'
+- name: '@squidharness/squid-session-stats'
 ```
 
 ### What the figures mean

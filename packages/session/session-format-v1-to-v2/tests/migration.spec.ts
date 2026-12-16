@@ -3,21 +3,21 @@ import {
   assertReleasedV2Header,
   releasedV2SessionFormatCodec,
   sessionFormatV1ToV2,
-} from '@anotherharness/ah-session-format-v1-to-v2'
+} from '@squidharness/squid-session-format-v1-to-v2'
 import { assertReleasedV2Artifact } from '../src/testing/validation.ts'
 import {
   releasedV0SessionFormatCodec,
   releasedV1SessionFormatCodec,
   sessionFormatV0ToV1,
-} from '@anotherharness/ah-session-format-v0-to-v1'
+} from '@squidharness/squid-session-format-v0-to-v1'
 import type {
   SessionFormatArtifact,
   SessionFormatEvent,
   SessionFormatEventRun,
   SessionFormatHeader,
   SessionFormatJsonObject,
-} from '@anotherharness/ah-session-format'
-import { createSessionFormatCatalog, SessionFormatEventCollector } from '@anotherharness/ah-session-format'
+} from '@squidharness/squid-session-format'
+import { createSessionFormatCatalog, SessionFormatEventCollector } from '@squidharness/squid-session-format'
 
 const message = {
   id: 'assistant-1',

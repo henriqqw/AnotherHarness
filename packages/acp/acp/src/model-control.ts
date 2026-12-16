@@ -1,13 +1,13 @@
 /** Standard ACP session configuration over one Agent's model selection. */
 
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type { SessionConfigOption, SessionConfigValueId } from '@agentclientprotocol/sdk'
-import { installModelSelection, type ModelSelection, type ModelSelectionRef } from '@anotherharness/ah-agent'
-import { ReasoningEffortId, type LlmCallConfig, type LlmRuntime } from '@anotherharness/ah-llm'
+import { installModelSelection, type ModelSelection, type ModelSelectionRef } from '@squidharness/squid-agent'
+import { ReasoningEffortId, type LlmCallConfig, type LlmRuntime } from '@squidharness/squid-llm'
 
 const MODEL_CONFIG_ID = 'model'
 const REASONING_CONFIG_ID = 'reasoning_effort'
-// AH reasoning effort ids are non-empty, so the empty opaque ACP value is a disjoint provider-default choice.
+// SQUID reasoning effort ids are non-empty, so the empty opaque ACP value is a disjoint provider-default choice.
 const PROVIDER_DEFAULT_REASONING_VALUE = ''
 
 interface ModelChoice {

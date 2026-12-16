@@ -1,14 +1,14 @@
 <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <path d="M13 18H15.6C17.4 18 18.6 17.2 19.8 15.8L23.2 11.8" stroke="url(#ah-worktree-gradient)" stroke-width="3" stroke-linecap="round" />
-  <path d="M13 18H15.6C17.4 18 18.6 18.8 19.8 20.2L23.2 24.2" stroke="url(#ah-worktree-gradient)" stroke-width="3" stroke-linecap="round" />
-  <circle cx="10.5" cy="18" r="4" fill="url(#ah-worktree-gradient)" />
-  <circle cx="25.5" cy="10.5" r="4" fill="url(#ah-worktree-gradient)" />
-  <circle cx="25.5" cy="25.5" r="4" fill="url(#ah-worktree-gradient)" />
+  <path d="M13 18H15.6C17.4 18 18.6 17.2 19.8 15.8L23.2 11.8" stroke="url(#squid-worktree-gradient)" stroke-width="3" stroke-linecap="round" />
+  <path d="M13 18H15.6C17.4 18 18.6 18.8 19.8 20.2L23.2 24.2" stroke="url(#squid-worktree-gradient)" stroke-width="3" stroke-linecap="round" />
+  <circle cx="10.5" cy="18" r="4" fill="url(#squid-worktree-gradient)" />
+  <circle cx="25.5" cy="10.5" r="4" fill="url(#squid-worktree-gradient)" />
+  <circle cx="25.5" cy="25.5" r="4" fill="url(#squid-worktree-gradient)" />
   <circle cx="10.5" cy="18" r="1.6" fill="#FFFFFF" />
   <circle cx="25.5" cy="10.5" r="1.6" fill="#FFFFFF" />
   <circle cx="25.5" cy="25.5" r="1.6" fill="#FFFFFF" />
   <defs>
-    <linearGradient id="ah-worktree-gradient" x1="7" y1="7" x2="29" y2="29" gradientUnits="userSpaceOnUse">
+    <linearGradient id="squid-worktree-gradient" x1="7" y1="7" x2="29" y2="29" gradientUnits="userSpaceOnUse">
       <stop stop-color="#67C7FE" />
       <stop offset="1" stop-color="#3F77D8" />
     </linearGradient>

@@ -19,8 +19,8 @@ import {
   type WorkspacePackageManifest,
 } from './verify-package-dependencies.ts'
 
-const TARGET_PACKAGE = '@anotherharness/ah'
-const CORDIS = '@anotherharness/cordis'
+const TARGET_PACKAGE = '@squidharness/squid'
+const CORDIS = '@squidharness/cordis'
 
 interface Options {
   readonly candidates?: readonly string[]

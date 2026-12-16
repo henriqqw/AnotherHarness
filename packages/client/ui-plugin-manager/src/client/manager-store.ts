@@ -6,9 +6,9 @@ import { sanitizeInstallInput } from './sanitize-install-input.ts'
  * after each action and after every `plugin-manager/changed` event, so a
  * change made on another surface shows here without a manual refresh.
  */
-import type {} from '@anotherharness/ah-client-product-analytics/client'
-import { randomUUID } from '@anotherharness/ah-util-crypto'
-import type { Context as ClientContext } from '@anotherharness/cordis'
+import type {} from '@squidharness/squid-client-product-analytics/client'
+import { randomUUID } from '@squidharness/squid-util-crypto'
+import type { Context as ClientContext } from '@squidharness/cordis'
 import type {
   BundleInfo,
   ChangeResult,
@@ -25,12 +25,12 @@ import type {
   PluginSpecInspection,
   ReadOnlyReason,
   Registry,
-} from '@anotherharness/ah-api-remotes/client'
-import { normalizeRegistry, NPMMIRROR_REGISTRY, OFFICIAL_NPM_REGISTRY, REGISTRY_URL } from '@anotherharness/ah-plugin-manager/registry'
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
-import type { HostObservable } from '@anotherharness/ah-client-ui-slots'
-import type { LocalizedText, PluginLocalizedMeta } from '@anotherharness/ah-package-manifest'
-import type { SettingsDescribeFace, ConfigForms } from '@anotherharness/ah-client-ui-settings/client'
+} from '@squidharness/squid-api-remotes/client'
+import { normalizeRegistry, NPMMIRROR_REGISTRY, OFFICIAL_NPM_REGISTRY, REGISTRY_URL } from '@squidharness/squid-plugin-manager/registry'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
+import type { HostObservable } from '@squidharness/squid-client-ui-slots'
+import type { LocalizedText, PluginLocalizedMeta } from '@squidharness/squid-package-manifest'
+import type { SettingsDescribeFace, ConfigForms } from '@squidharness/squid-client-ui-settings/client'
 import type { ConfigLedger } from './config-ledger.ts'
 import { shortName } from './presentation.ts'
 
@@ -542,7 +542,7 @@ export class PluginManagerController {
   private registryRead: RegistryRead | undefined
   /** The registry last used from this browser, kept across dialogs and page loads; null until one was used. */
   private readonly registryMemory: SnapshotStore<RegistryChoice | null> = createSnapshotStore<RegistryChoice | null>(null, {
-    persist: { name: 'ah.plugin-manager.install-registry' },
+    persist: { name: 'squid.plugin-manager.install-registry' },
   })
 
   /**

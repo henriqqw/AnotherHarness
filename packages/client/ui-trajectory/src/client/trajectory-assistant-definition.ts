@@ -1,12 +1,12 @@
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type {
   AssistantBlock, AssistantMessageNode, ConversationLocation,
   ConversationMatch, ConversationNodeContext, ConversationNodeDefinition,
   RequestView,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type { StreamChunk } from '@anotherharness/ah-llm'
-import { assistantStreamFirstTokenTime } from '@anotherharness/ah-llm/assistant-stream'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type { StreamChunk } from '@squidharness/squid-llm'
+import { assistantStreamFirstTokenTime } from '@squidharness/squid-llm/assistant-stream'
+import type { SessionEvent } from '@squidharness/squid-session/types'
 import { trajectoryNode } from './trajectory-definition-common.ts'
 import type { TrajectoryPartialAssistant } from './trajectory-contract.ts'
 import {

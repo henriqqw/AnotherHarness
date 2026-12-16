@@ -1,6 +1,6 @@
 /** Host configuration supplies bounded Office reuse settings to browser pages. */
-import { Context } from '@anotherharness/cordis'
-import type { IndexInjection } from '@anotherharness/ah-host-webserver'
+import { Context } from '@squidharness/cordis'
+import type { IndexInjection } from '@squidharness/squid-host-webserver'
 import { expect, it, onTestFinished } from 'vitest'
 import { Config } from '../src/config.ts'
 import * as host from '../src/index.ts'
@@ -23,7 +23,7 @@ it('embeds YAML cache settings in browser pages and withdraws them on disposal',
   await fiber.await()
   const rows: IndexInjection[] = []
   ctx.emit('webserver/index-inject', rows)
-  expect(rows).toEqual([{ kind: 'global', name: '__AH_DOCUMENT_PREVIEW_CONFIG__', value: config }])
+  expect(rows).toEqual([{ kind: 'global', name: '__SQUID_DOCUMENT_PREVIEW_CONFIG__', value: config }])
   await fiber.dispose()
   const after: IndexInjection[] = []
   ctx.emit('webserver/index-inject', after)

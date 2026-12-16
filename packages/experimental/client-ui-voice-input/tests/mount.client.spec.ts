@@ -1,20 +1,20 @@
 /** The optional namespace and microphone ownership follow Client plugin disposal. */
 import assert from 'node:assert/strict'
 import { Recording } from '../src/client/audio.ts'
-import { Context, Service } from '@anotherharness/cordis'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import type { SpeechProviderId } from '@anotherharness/ah-experimental-speech-to-text/types'
-import { RemoteError, type TypertRemoteContribution } from '@anotherharness/ah-typert-protocol'
+import { Context, Service } from '@squidharness/cordis'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import type { SpeechProviderId } from '@squidharness/squid-experimental-speech-to-text/types'
+import { RemoteError, type TypertRemoteContribution } from '@squidharness/squid-typert-protocol'
 import { expect, it, vi } from 'vitest'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import { mountVoiceInput, inject } from '../src/client/mount.ts'
 import { apply as hostApply } from '../src/index.ts'
 import { VoiceInput, type VoiceInputInjected } from '../src/client/VoiceInput.tsx'
 import { captureFixture } from './audio-fixture.client.ts'
 
 const REMOTE: TypertRemoteContribution = {
-  package: '@anotherharness/ah-experimental-api-speech-to-text',
+  package: '@squidharness/squid-experimental-api-speech-to-text',
   descriptors: [],
 }
 
@@ -74,7 +74,7 @@ it('withdraws its Remote, localized slot and microphone captures on disposal', a
     const actions = entry!.inject!()
     assertVoiceActions(actions)
     actions.openSettings()
-    expect(b.openBundle).toHaveBeenCalledWith('@anotherharness/ah-experimental-voice-input-bundle')
+    expect(b.openBundle).toHaveBeenCalledWith('@squidharness/squid-experimental-voice-input-bundle')
     const finished = actions.createRecording()
     assert(finished instanceof Recording)
     await finished.dispose()

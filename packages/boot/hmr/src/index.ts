@@ -2,23 +2,23 @@
 import assert from 'node:assert/strict'
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { watchConfig as watchExactConfig } from './watch-config.ts'
-import { Context, Inject, Service, type Fiber, type Plugin } from '@anotherharness/cordis'
-import type { ModuleLoader, ModuleJob, ResolveResult } from '@anotherharness/cordis-plugin-loader'
-import type { Include } from '@anotherharness/cordis-plugin-include'
+import { Context, Inject, Service, type Fiber, type Plugin } from '@squidharness/cordis'
+import type { ModuleLoader, ModuleJob, ResolveResult } from '@squidharness/cordis-plugin-loader'
+import type { Include } from '@squidharness/cordis-plugin-include'
 import { FSWatcher, watch, type ChokidarOptions } from 'chokidar'
 import { basename, dirname, join, relative, resolve, sep } from 'node:path'
 import { readFileSync, realpathSync } from 'node:fs'
-import { readProfileManifest, readProfilePatches, reconcileProfilePatches, PROFILE_PATCH_FILENAME } from '@anotherharness/ah-app-boot'
-import type {} from '@anotherharness/ah-cmdline'
+import { readProfileManifest, readProfilePatches, reconcileProfilePatches, PROFILE_PATCH_FILENAME } from '@squidharness/squid-app-boot'
+import type {} from '@squidharness/squid-cmdline'
 import { handleError } from './error.ts'
 import { PackageManifests } from './package-manifest.ts'
-import type {} from '@anotherharness/cordis-plugin-timer'
+import type {} from '@squidharness/cordis-plugin-timer'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { createRequire } from 'node:module'
 import picomatch from 'picomatch'
-import z from '@anotherharness/schemastery'
+import z from '@squidharness/schemastery'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Serialized plugin-code and configuration reloads. */
     hmr: Hmr
@@ -330,7 +330,7 @@ class Hmr extends Service {
       let lastInputs: string | undefined
       let lastBundles = JSON.stringify(profile.startedBundles)
       const refresh = async (manifestOnly: boolean): Promise<void> => {
-        const bundles = JSON.stringify(readProfileManifest('ah', profile.dir).ah?.profile?.bundles ?? [])
+        const bundles = JSON.stringify(readProfileManifest('squid', profile.dir).squid?.profile?.bundles ?? [])
         if (manifestOnly && bundles === lastBundles) return
         const inputs = JSON.stringify([bundles, ...patchFiles.map((filename) => {
           try { return readFileSync(filename, 'utf8') }
@@ -340,8 +340,8 @@ class Hmr extends Service {
           }
         })])
         if (inputs === lastInputs) return
-        const patches = readProfilePatches('ah', profile)
-        const warnings = await reconcileProfilePatches(this.ownerContext.root, patches, 'ah')
+        const patches = readProfilePatches('squid', profile)
+        const warnings = await reconcileProfilePatches(this.ownerContext.root, patches, 'squid')
         lastInputs = inputs
         lastBundles = bundles
         for (const diagnostic of warnings) this.ctx.logger.warn(diagnostic)

@@ -1,7 +1,7 @@
 /** Compare raw plugin configs using schema metadata without executing config hooks or validators. */
-import type { Plugin } from '@anotherharness/cordis'
-import { deepEqual } from '@anotherharness/cosmokit'
-import type Schema from '@anotherharness/schemastery'
+import type { Plugin } from '@squidharness/cordis'
+import { deepEqual } from '@squidharness/cosmokit'
+import type Schema from '@squidharness/schemastery'
 import { isJsExpr } from './utils.ts'
 
 function isSchemastery(schema: Plugin.Runtime['Config']): schema is Schema {

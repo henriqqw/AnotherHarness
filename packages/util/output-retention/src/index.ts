@@ -27,7 +27,7 @@
  *   web bodies). `head` / `tail` / `headTail`, preserving UTF-8 boundaries at
  *   {@link TextRetainer.finish}.
  *
- * @module @anotherharness/ah-output-retention
+ * @module @squidharness/squid-output-retention
  */
 
 /**

@@ -1,28 +1,28 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import AgentRegistry, { agentEvents } from '@anotherharness/ah-agent'
-import type { Agent, AgentStatus, Inbox } from '@anotherharness/ah-agent'
-import { turnBoundaryProjectionDefinition } from '@anotherharness/ah-agent-loop'
-import GoalService, { GoalId } from '@anotherharness/ah-goal'
-import type { GoalRef } from '@anotherharness/ah-goal'
-import { createUserMessage, ToolCallId } from '@anotherharness/ah-llm'
-import type { MessageSource } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import AgentRegistry, { agentEvents } from '@squidharness/squid-agent'
+import type { Agent, AgentStatus, Inbox } from '@squidharness/squid-agent'
+import { turnBoundaryProjectionDefinition } from '@squidharness/squid-agent-loop'
+import GoalService, { GoalId } from '@squidharness/squid-goal'
+import type { GoalRef } from '@squidharness/squid-goal'
+import { createUserMessage, ToolCallId } from '@squidharness/squid-llm'
+import type { MessageSource } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
 import SessionStore, {
   SESSION_FORMAT_VERSION,
   Session,
   SessionId,
   SessionLogOffset,
-} from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import type { ToolExecutionResult } from '@anotherharness/ah-tools'
-import * as toolGoal from '@anotherharness/ah-tool-goal'
-import { createInboxStub } from '@anotherharness/ah-agent-loop-testkit'
+} from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import type { ToolExecutionResult } from '@squidharness/squid-tools'
+import * as toolGoal from '@squidharness/squid-tool-goal'
+import { createInboxStub } from '@squidharness/squid-agent-loop-testkit'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

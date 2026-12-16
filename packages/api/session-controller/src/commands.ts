@@ -3,31 +3,31 @@
 import { modelAvailable } from './catalog.ts'
 import { describeImages } from './vision.ts'
 import { randomUUID } from 'node:crypto'
-import type { Context } from '@anotherharness/cordis'
-import { brandString } from '@anotherharness/ah-brand'
-import type { Agent, ModelSelection as AgentModelSelection } from '@anotherharness/ah-agent'
-import { AttachmentError } from '@anotherharness/ah-attachment'
-import { SessionAlreadyOwnedError } from '@anotherharness/ah-session-persistence'
-import { WorkspaceActiveSessionError } from '@anotherharness/ah-workspace'
-import type { VisionBridge } from '@anotherharness/ah-llm-vision-bridge'
+import type { Context } from '@squidharness/cordis'
+import { brandString } from '@squidharness/squid-brand'
+import type { Agent, ModelSelection as AgentModelSelection } from '@squidharness/squid-agent'
+import { AttachmentError } from '@squidharness/squid-attachment'
+import { SessionAlreadyOwnedError } from '@squidharness/squid-session-persistence'
+import { WorkspaceActiveSessionError } from '@squidharness/squid-workspace'
+import type { VisionBridge } from '@squidharness/squid-llm-vision-bridge'
 import type {
   AttachmentAdmissionPart, FileAttachmentRef, ImageAttachmentRef,
-} from '@anotherharness/ah-attachment'
-import type { FileUploadReceiptId } from '@anotherharness/ah-client-file-upload/types'
-import type {} from '@anotherharness/ah-client-file-upload'
+} from '@squidharness/squid-attachment'
+import type { FileUploadReceiptId } from '@squidharness/squid-client-file-upload/types'
+import type {} from '@squidharness/squid-client-file-upload'
 import {
   ReasoningEffortId, assistantStreamChunks, createUserMessage, freezeMessage,
-} from '@anotherharness/ah-llm'
-import type { MessageSource } from '@anotherharness/ah-llm'
-import { buildForkSeed } from '@anotherharness/ah-session/fork'
-import { SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
-import type { SessionEvent, SessionHeader, SessionId, UserMessage } from '@anotherharness/ah-session'
-import { SessionQueryError, type SessionObservation } from '@anotherharness/ah-session-query'
-import { SessionTitleInvalidError } from '@anotherharness/ah-session-title'
-import { canonicalClientTimeZone } from '@anotherharness/ah-util-time'
-import { assertNever } from '@anotherharness/ah-util-values'
-import { RemoteError, remoteErrorOf } from '@anotherharness/ah-typert-protocol'
-import type { Workspace } from '@anotherharness/ah-workspace'
+} from '@squidharness/squid-llm'
+import type { MessageSource } from '@squidharness/squid-llm'
+import { buildForkSeed } from '@squidharness/squid-session/fork'
+import { SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
+import type { SessionEvent, SessionHeader, SessionId, UserMessage } from '@squidharness/squid-session'
+import { SessionQueryError, type SessionObservation } from '@squidharness/squid-session-query'
+import { SessionTitleInvalidError } from '@squidharness/squid-session-title'
+import { canonicalClientTimeZone } from '@squidharness/squid-util-time'
+import { assertNever } from '@squidharness/squid-util-values'
+import { RemoteError, remoteErrorOf } from '@squidharness/squid-typert-protocol'
+import type { Workspace } from '@squidharness/squid-workspace'
 import {
   ApiSessionAgentController,
   ApiSessionCwdConflict,
@@ -429,7 +429,7 @@ export class SessionCommandController {
     if (bridge !== undefined) return bridge
     throw new RemoteError(
       'session/attachment-invalid',
-      `Model "${current.model}" does not support image input. Select an image-capable model or mount @anotherharness/ah-llm-vision-bridge.`,
+      `Model "${current.model}" does not support image input. Select an image-capable model or mount @squidharness/squid-llm-vision-bridge.`,
       { reason: 'MODEL_DOES_NOT_SUPPORT_IMAGES' },
     )
   }

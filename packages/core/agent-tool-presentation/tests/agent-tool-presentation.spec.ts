@@ -7,19 +7,19 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createScope } from '@anotherharness/ah-scope'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import { PtcRuntime } from '@anotherharness/ah-ptc-runtime'
-import type { PtcRunRequest, PtcRunResult } from '@anotherharness/ah-ptc-runtime'
-import ToolRuntime, { RUN_CODE_NAME, defineTool } from '@anotherharness/ah-tools'
-import type { Agent } from '@anotherharness/ah-agent'
-import { SessionId } from '@anotherharness/ah-session'
-import { apply, Config, inject, name } from '@anotherharness/ah-agent-tool-presentation'
+import { Context } from '@squidharness/cordis'
+import { createScope } from '@squidharness/squid-scope'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import { PtcRuntime } from '@squidharness/squid-ptc-runtime'
+import type { PtcRunRequest, PtcRunResult } from '@squidharness/squid-ptc-runtime'
+import ToolRuntime, { RUN_CODE_NAME, defineTool } from '@squidharness/squid-tools'
+import type { Agent } from '@squidharness/squid-agent'
+import { SessionId } from '@squidharness/squid-session'
+import { apply, Config, inject, name } from '@squidharness/squid-agent-tool-presentation'
 
 /** A runtime that never runs anything: presentation never dispatches. */
 class StubRuntime extends PtcRuntime {
-  resolve(request: import('@anotherharness/ah-ptc-runtime').PtcRunRequest): import('@anotherharness/ah-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
+  resolve(request: import('@squidharness/squid-ptc-runtime').PtcRunRequest): import('@squidharness/squid-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
 
   readonly language = 'typescript'
   readonly isolation = 'stub'
@@ -100,7 +100,7 @@ describe('the tool-presentation row', () => {
 
     const { agent, row } = await mount(ctx, { mode: 'ptc' })
 
-    // Pending, not applied: `ah-agent-preset-registry` rejects a mount holding a row
+    // Pending, not applied: `squid-agent-preset-registry` rejects a mount holding a row
     // that never reached a usable state, naming this id — so the preset fails
     // where the operator can act, instead of at the first request.
     expect(row.ctx.get('ptcRuntime')).toBeUndefined()

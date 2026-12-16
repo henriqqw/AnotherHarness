@@ -1,5 +1,5 @@
-import type { ToolCallId } from '@anotherharness/ah-llm'
-import type { SessionSeq } from '@anotherharness/ah-session/types'
+import type { ToolCallId } from '@squidharness/squid-llm'
+import type { SessionSeq } from '@squidharness/squid-session/types'
 
 /** Character-budget policy for deterministic tool-result pruning. */
 export interface ToolResultPruneConfig {

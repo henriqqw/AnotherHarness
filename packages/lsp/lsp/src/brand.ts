@@ -1,11 +1,11 @@
 /**
- * ah-lsp's owned branded id: {@link LspProviderId}, the opaque identity a provider reserves on
- * `ctx.lsp`. The `Branded<B>` primitive lives in `@anotherharness/ah-brand`; keeping the type and its
+ * squid-lsp's owned branded id: {@link LspProviderId}, the opaque identity a provider reserves on
+ * `ctx.lsp`. The `Branded<B>` primitive lives in `@squidharness/squid-brand`; keeping the type and its
  * factory together here lets `index.ts` re-export both under one name.
- * @module @anotherharness/ah-lsp/brand
+ * @module @squidharness/squid-lsp/brand
  */
 
-import type { Branded } from '@anotherharness/ah-brand'
+import type { Branded } from '@squidharness/squid-brand'
 
 /** Opaque provider identity, reserved atomically with its extension mappings at registration. */
 export type LspProviderId = Branded<'LspProviderId'>

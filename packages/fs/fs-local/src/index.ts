@@ -1,18 +1,18 @@
 /**
  * Host-filesystem implementation of `ctx.fs`. Realpath-derived target identity makes aliases
  * share stale guards, and writes through a symlink update its target without replacing the link.
- * @module @anotherharness/ah-fs-local
+ * @module @squidharness/squid-fs-local
  */
 
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { constants as bufferConstants } from 'node:buffer'
 import { once } from 'node:events'
 import { mkdir, rename as fsRename, rm, rmdir, unlink } from 'node:fs/promises'
 import { watch } from 'chokidar'
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import z from '@anotherharness/schemastery'
-import { FileSystem, FsError, FsVersion } from '@anotherharness/ah-fs'
+import z from '@squidharness/schemastery'
+import { FileSystem, FsError, FsVersion } from '@squidharness/squid-fs'
 import type {
   FsDirEntry,
   FsEditOutcome,
@@ -22,7 +22,7 @@ import type {
   FsTarget,
   FsWriteIntent,
   FsWriteOutcome,
-} from '@anotherharness/ah-fs'
+} from '@squidharness/squid-fs'
 import {
   applyLiteralEdit,
   listDirectory,

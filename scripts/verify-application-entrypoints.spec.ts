@@ -1,4 +1,4 @@
-/** Application-entrypoint classification and ah-launch enforcement. */
+/** Application-entrypoint classification and squid-launch enforcement. */
 
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -13,7 +13,7 @@ afterEach(() => {
 })
 
 function fixture(): string {
-  const root = mkdtempSync(join(tmpdir(), 'ah-application-entrypoints-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid-application-entrypoints-'))
   cleanups.push(root)
   return root
 }
@@ -34,7 +34,7 @@ describe('application entrypoints', () => {
     write(root, 'packages/example/app/package.json', JSON.stringify({ bin: { app: 'lib/bin.js' } }))
 
     expect(applicationEntrypointViolations(root)).toEqual([
-      'packages/example/app/package.json: package bin bypasses the ah launcher; applications use apps/cli profiles',
+      'packages/example/app/package.json: package bin bypasses the squid launcher; applications use apps/cli profiles',
     ])
   })
 
@@ -83,7 +83,7 @@ describe('application entrypoints', () => {
     ])
   })
 
-  it('rejects a private Python application carrier outside ah', () => {
+  it('rejects a private Python application carrier outside squid', () => {
     const root = fixture()
     write(root, 'packages/sdk/rogue-python-runtime/package.json', JSON.stringify({ private: true }))
     write(root, 'packages/sdk/rogue-python-runtime/src/bin.ts', '#!/usr/bin/env node\n')
@@ -104,7 +104,7 @@ describe('application entrypoints', () => {
     ])
   })
 
-  it('rejects a start:web script that bypasses the ah launcher', () => {
+  it('rejects a start:web script that bypasses the squid launcher', () => {
     const root = fixture()
     write(root, 'package.json', JSON.stringify({ scripts: { 'start:web': 'node packages/example/app/src/bin.ts web' } }))
 
@@ -114,7 +114,7 @@ describe('application entrypoints', () => {
     ])
   })
 
-  it('rejects a dev:web wrapper that serves without the ah launcher', () => {
+  it('rejects a dev:web wrapper that serves without the squid launcher', () => {
     const root = fixture()
     write(root, 'package.json', JSON.stringify({ scripts: { 'dev:web': 'tsx scripts/dev-web.ts --poll' } }))
     write(root, 'scripts/dev-web.ts', "execa('vite', ['build', '--watch'])\n")
@@ -126,10 +126,10 @@ describe('application entrypoints', () => {
 
   it('rejects a new root demo until its launch role is classified', () => {
     const root = fixture()
-    write(root, 'package.json', JSON.stringify({ scripts: { 'demo:new-app': 'ah --profile new-app' } }))
+    write(root, 'package.json', JSON.stringify({ scripts: { 'demo:new-app': 'squid --profile new-app' } }))
 
     expect(applicationEntrypointViolations(root)).toEqual([
-      'package.json scripts.demo:new-app: demo launcher has no explicit ah or in-process classification',
+      'package.json scripts.demo:new-app: demo launcher has no explicit squid or in-process classification',
     ])
   })
 })

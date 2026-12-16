@@ -5,23 +5,23 @@
  * decoration that opens the dialog from the composer menu or a bare typed
  * command. The feedbackUi service opens the same dialog for other plugins.
  * One FeedbackSurface per Session backs every entry in that Session.
- * @module @anotherharness/ah-client-ui-message-feedback/client
+ * @module @squidharness/squid-client-ui-message-feedback/client
  */
 
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type { SessionId } from '@squidharness/squid-session/types'
 // Type-only: pulls the generated Remote API and ctx.remote merge through the Client assembly boundary.
-import type {} from '@anotherharness/ah-api-remotes/client'
+import type {} from '@squidharness/squid-api-remotes/client'
 // Type-only: pulls the ui-conversation SlotMap merge (the assistant-actions and overlay entries).
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
 // Type-only: pulls the command UI's Context merge (ctx.commandUi).
-import type {} from '@anotherharness/ah-client-ui-commands/client'
+import type {} from '@squidharness/squid-client-ui-commands/client'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@anotherharness/ah-client-locale/client'
+import type {} from '@squidharness/squid-client-locale/client'
 // Type-only: pulls the SlotRegistry service merge (ctx.slots).
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-chat/client'
-import type {} from '@anotherharness/ah-client-ui-session/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-chat/client'
+import type {} from '@squidharness/squid-client-ui-session/client'
 import { FeedbackDialog } from './FeedbackDialog.tsx'
 import { MessageFeedbackActions } from './MessageFeedbackActions.tsx'
 import type { FeedbackDialogInjected, MessageFeedbackInjected } from './slots.ts'
@@ -47,7 +47,7 @@ export interface FeedbackUi {
   openSession(sessionId: SessionId): void
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     feedbackUi: FeedbackUi
   }

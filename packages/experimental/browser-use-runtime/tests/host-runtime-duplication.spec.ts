@@ -1,7 +1,7 @@
 /**
- * Issue #4573: a profile install of this package sits beside the ah
- * installation and installs its own copy of `@anotherharness/ah-scope`, so two
- * scope module instances coexist in one host process. `ah-scope` mints its
+ * Issue #4573: a profile install of this package sits beside the squid
+ * installation and installs its own copy of `@squidharness/squid-scope`, so two
+ * scope module instances coexist in one host process. `squid-scope` mints its
  * scope-tag symbol per module instance, so the copy's `createScope` writes a
  * tag every host registry ignores: each Agent's MCP tools register in the
  * global tool layer, the first Agent succeeds, and every later Agent's tool
@@ -12,7 +12,7 @@
  * two Agents, each with its own browser client.
  *
  * The first case is a characterization of the duplicated package, not a
- * behavior to preserve. Delete it once `ah-scope` stops depending on module
+ * behavior to preserve. Delete it once `squid-scope` stops depending on module
  * identity (for example a `Symbol.for` tag shared across copies).
  *
  * Run: `pnpm vitest run packages/experimental/browser-use-runtime/tests/host-runtime-duplication.spec.ts`
@@ -22,11 +22,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@anotherharness/ah-agent-loop-testkit'
-import BrowserUse from '@anotherharness/ah-browser-use'
-import { SessionId } from '@anotherharness/ah-session'
-import type { Agent } from '@anotherharness/ah-agent'
+import { Context } from '@squidharness/cordis'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@squidharness/squid-agent-loop-testkit'
+import BrowserUse from '@squidharness/squid-browser-use'
+import { SessionId } from '@squidharness/squid-session'
+import type { Agent } from '@squidharness/squid-agent'
 import { mountSessionMcp } from '../src/mcp.ts'
 
 const FIXTURE = fileURLToPath(new URL('./mcp-fixture.mjs', import.meta.url))
@@ -41,7 +41,7 @@ afterEach(async () => {
 
 /** Composition with the registries a browser provider contributes to. */
 async function load(): Promise<{ ctx: Context; root: string }> {
-  const root = await mkdtemp(join(tmpdir(), 'ah-browser-duplication-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-browser-duplication-'))
   roots.push(root)
   const ctx = new Context()
   contexts.push(ctx)
@@ -68,8 +68,8 @@ it('reproduces the second-Agent failure a profile install causes', async () => {
   // What npm installs beside the installation: one second copy of both packages
   // in the profile, so the copy's client resolves the copy's scope module.
   vi.resetModules()
-  const profileScope = await import('@anotherharness/ah-scope')
-  const profileMcpClient = await import('@anotherharness/ah-mcp-client')
+  const profileScope = await import('@squidharness/squid-scope')
+  const profileMcpClient = await import('@squidharness/squid-mcp-client')
   ctx.on('agent/created', async ({ agent }) => {
     await profileScope.createScope(ctx, agent).ctx.plugin(profileMcpClient, profileMcpClient.Config({
       transport: 'stdio', serverName: 'browser-fixture', command: process.execPath, args: [FIXTURE, root],

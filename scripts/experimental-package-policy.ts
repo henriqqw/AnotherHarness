@@ -2,20 +2,20 @@
 
 /** Existing npm names retained by capabilities now housed under experimental/. */
 export const EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS: Readonly<Record<string, string>> = {
-  'packages/experimental/tool-session-query': '@anotherharness/ah-tool-session-query',
-  'packages/experimental/session-title-all-prompts-llm': '@anotherharness/ah-session-title-all-prompts-llm',
-  'packages/experimental/tool-terminal': '@anotherharness/ah-tool-terminal',
-  'packages/experimental/tool-ralph': '@anotherharness/ah-tool-ralph',
-  'packages/experimental/skill-badge': '@anotherharness/ah-skill-badge',
-  'packages/experimental/hook-protocol': '@anotherharness/ah-hook-protocol',
-  'packages/experimental/hooks-claude-code': '@anotherharness/ah-hooks-claude-code',
-  'packages/experimental/hooks-codex': '@anotherharness/ah-hooks-codex',
-  'packages/experimental/webhook': '@anotherharness/ah-webhook',
-  'packages/experimental/webhook-github': '@anotherharness/ah-webhook-github',
-} satisfies Record<`packages/experimental/${string}`, `@anotherharness/ah-${string}`>
+  'packages/experimental/tool-session-query': '@squidharness/squid-tool-session-query',
+  'packages/experimental/session-title-all-prompts-llm': '@squidharness/squid-session-title-all-prompts-llm',
+  'packages/experimental/tool-terminal': '@squidharness/squid-tool-terminal',
+  'packages/experimental/tool-ralph': '@squidharness/squid-tool-ralph',
+  'packages/experimental/skill-badge': '@squidharness/squid-skill-badge',
+  'packages/experimental/hook-protocol': '@squidharness/squid-hook-protocol',
+  'packages/experimental/hooks-claude-code': '@squidharness/squid-hooks-claude-code',
+  'packages/experimental/hooks-codex': '@squidharness/squid-hooks-codex',
+  'packages/experimental/webhook': '@squidharness/squid-webhook',
+  'packages/experimental/webhook-github': '@squidharness/squid-webhook-github',
+} satisfies Record<`packages/experimental/${string}`, `@squidharness/squid-${string}`>
 
 /** npm namespace for experimental packages without retained-name exceptions. */
-export const EXPERIMENTAL_PACKAGE_NAME_PREFIX = '@anotherharness/ah-experimental-'
+export const EXPERIMENTAL_PACKAGE_NAME_PREFIX = '@squidharness/squid-experimental-'
 const retainedNames = new Set(Object.values(EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS))
 
 /**
@@ -34,7 +34,7 @@ export function isExperimentalPackageName(name: string): boolean {
  */
 export function hasExperimentalPackageReference(reference: string): boolean {
   const normalized = reference.replaceAll('\\', '/')
-  return [...normalized.matchAll(/(?:^|[/:\u0000])(@anotherharness\/[^/@?#:\s]+)(?=$|[/@?#:])/g)]
+  return [...normalized.matchAll(/(?:^|[/:\u0000])(@squidharness\/[^/@?#:\s]+)(?=$|[/@?#:])/g)]
     .some(([, name]) => name !== undefined && isExperimentalPackageName(name))
 }
 
@@ -45,7 +45,7 @@ export function hasExperimentalPackageReference(reference: string): boolean {
  */
 export function experimentalPackageRecordNamespace(name: string): string | undefined {
   if (!isExperimentalPackageName(name)) return undefined
-  return name.slice(name.startsWith(EXPERIMENTAL_PACKAGE_NAME_PREFIX) ? EXPERIMENTAL_PACKAGE_NAME_PREFIX.length : '@anotherharness/ah-'.length)
+  return name.slice(name.startsWith(EXPERIMENTAL_PACKAGE_NAME_PREFIX) ? EXPERIMENTAL_PACKAGE_NAME_PREFIX.length : '@squidharness/squid-'.length)
 }
 
 /** Experimental packages excluded from public releases and npm baselines. */
@@ -55,7 +55,7 @@ export const PRIVATE_EXPERIMENTAL_PACKAGE_DIRECTORIES: readonly string[] = []
  * Whether an experimental package publishes under the default-public policy.
  * @param directory - repository-relative package directory.
  * @param privateDirectories - experimental directories excluded from publication.
- * @returns Whether the package publishes with the ah family.
+ * @returns Whether the package publishes with the squid family.
  */
 export function isPublicExperimentalPackageDirectory(
   directory: string,

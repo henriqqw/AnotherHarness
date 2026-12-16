@@ -1,35 +1,35 @@
 /**
- * Browser companion of `@anotherharness/ah-llm-limit-resume` and
- * `@anotherharness/ah-llm-fallback`: the resume mode on the Models page and
+ * Browser companion of `@squidharness/squid-llm-limit-resume` and
+ * `@squidharness/squid-llm-fallback`: the resume mode on the Models page and
  * the resume action on a failed turn, then the fallback chain editor and the
  * composer chip naming an active fallback. Each group registers only while
  * the Host serves its plugin's configuration namespace, which is the sign
  * that the Host plugin is mounted.
  */
-import type { Context } from '@anotherharness/cordis'
-import type { SessionIdOf } from '@anotherharness/ah-client-ui-slots'
+import type { Context } from '@squidharness/cordis'
+import type { SessionIdOf } from '@squidharness/squid-client-ui-slots'
 // Type-only: pulls the generated Remote API and the ctx.remote merge.
-import type {} from '@anotherharness/ah-api-remotes/client'
+import type {} from '@squidharness/squid-api-remotes/client'
 // Type-only: pulls the turn-error-actions slot.
-import type {} from '@anotherharness/ah-client-ui-chat/client'
+import type {} from '@squidharness/squid-client-ui-chat/client'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@anotherharness/ah-client-locale/client'
+import type {} from '@squidharness/squid-client-locale/client'
 // Type-only: pulls the renderer-owned slots service.
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
 // Type-only: pulls the Session standard useProjection seat.
-import type {} from '@anotherharness/ah-client-ui-session/client'
+import type {} from '@squidharness/squid-client-ui-session/client'
 // Type-only: pulls ctx.configForms.
-import type {} from '@anotherharness/ah-client-ui-settings/client'
+import type {} from '@squidharness/squid-client-ui-settings/client'
 // Type-only: pulls the Models page footer slot.
-import type {} from '@anotherharness/ah-client-ui-settings-models/client'
+import type {} from '@squidharness/squid-client-ui-settings-models/client'
 // Type-only: the `llmLimitResume` projection key merge.
-import type {} from '@anotherharness/ah-llm-limit-resume/client'
+import type {} from '@squidharness/squid-llm-limit-resume/client'
 // Type-only: the `llmFallback` projection key merge.
-import type {} from '@anotherharness/ah-llm-fallback/types'
+import type {} from '@squidharness/squid-llm-fallback/types'
 // Type-only: pulls the composer dock slot.
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
-import type { ModelCatalog } from '@anotherharness/ah-api-session-controller/types'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
+import type { ModelCatalog } from '@squidharness/squid-api-session-controller/types'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import { ChainEditor, type ChainEditorInjected } from './ChainEditor.tsx'
 import { ChainPreference, type FallbackConfig } from './fallback-chain.ts'
 import { FallbackChip, type FallbackChipInjected } from './FallbackChip.tsx'
@@ -38,7 +38,7 @@ import { ModePreference, type LimitResumeConfig } from './mode-preference.ts'
 import { ResumeAction, type ResumeActionInjected } from './ResumeAction.tsx'
 import { en, zh } from './locales.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Resume-at-reset mode and failure-row action copy. */
     llmLimits: keyof typeof en
@@ -53,10 +53,10 @@ export type { ModeCardInjected } from './ModeCard.tsx'
 export type { LimitResumeConfig, ModeMutation } from './mode-preference.ts'
 export type { ResumeActionInjected } from './ResumeAction.tsx'
 
-/** Host configuration namespace of `@anotherharness/ah-llm-limit-resume`. */
+/** Host configuration namespace of `@squidharness/squid-llm-limit-resume`. */
 export const LIMIT_RESUME_NAMESPACE = 'llm-limit-resume'
 
-/** Host configuration namespace of `@anotherharness/ah-llm-fallback`. */
+/** Host configuration namespace of `@squidharness/squid-llm-fallback`. */
 export const FALLBACK_NAMESPACE = 'llm-fallback'
 
 /** Services used by the browser companion. */

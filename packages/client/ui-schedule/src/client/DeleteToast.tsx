@@ -8,9 +8,9 @@
  * tab that asked for it.
  */
 import type { ReactNode } from 'react'
-import { IconWarningOutlineRegular, Toast } from '@anotherharness/ah-client-ui-primitives'
-import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type {} from '@anotherharness/ah-client-ui-layout/client'
+import { IconWarningOutlineRegular, Toast } from '@squidharness/squid-client-ui-primitives'
+import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-layout/client'
 import type { CatalogDeleteOutcome } from './catalog-source.ts'
 
 /** One reported deletion outcome; `seq` keys the banner so a re-show restarts it. */

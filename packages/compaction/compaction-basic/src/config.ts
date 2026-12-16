@@ -1,11 +1,11 @@
 /**
  * Load-time validation and routed-model policy resolution for compaction-basic.
  *
- * @module @anotherharness/ah-compaction-basic/config
+ * @module @squidharness/squid-compaction-basic/config
  */
 
-import type { LlmCallConfig } from '@anotherharness/ah-llm'
-import { deepFreeze } from '@anotherharness/ah-util-values'
+import type { LlmCallConfig } from '@squidharness/squid-llm'
+import { deepFreeze } from '@squidharness/squid-util-values'
 import type {
   BasicCompactionConfig,
   CompactionPolicyConfig,

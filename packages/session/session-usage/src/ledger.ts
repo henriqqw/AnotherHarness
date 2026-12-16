@@ -4,19 +4,19 @@
  * model. Events before the fork-inherited cut are counted by the parent, so
  * only route and step tracking read them.
  *
- * @module @anotherharness/ah-session-usage/ledger
+ * @module @squidharness/squid-session-usage/ledger
  */
 
 import { z } from 'zod'
-import { assistantStreamFirstTokenTime, lastAssistantStreamChunk } from '@anotherharness/ah-llm'
-import type { TokenUsage } from '@anotherharness/ah-llm'
+import { assistantStreamFirstTokenTime, lastAssistantStreamChunk } from '@squidharness/squid-llm'
+import type { TokenUsage } from '@squidharness/squid-llm'
 // Type-only: merges the `llm/retry-started` and `compaction/summary` events into SessionEventMap.
-import type {} from '@anotherharness/ah-llm-retry/types'
-import type {} from '@anotherharness/ah-compaction/types'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import type { ProjectionDefinition } from '@anotherharness/ah-session-projection'
-import { normalizeAttemptUsage } from '@anotherharness/ah-token-meter/client'
-import type { AttemptUsage } from '@anotherharness/ah-token-meter/client'
+import type {} from '@squidharness/squid-llm-retry/types'
+import type {} from '@squidharness/squid-compaction/types'
+import type { SessionEvent } from '@squidharness/squid-session'
+import type { ProjectionDefinition } from '@squidharness/squid-session-projection'
+import { normalizeAttemptUsage } from '@squidharness/squid-token-meter/client'
+import type { AttemptUsage } from '@squidharness/squid-token-meter/client'
 import type { UsageKind, UsageTotals } from './types.ts'
 
 const HOUR_MS = 3_600_000
@@ -67,7 +67,7 @@ export interface UsageLedgerState {
   openStep: OpenStep | null
 }
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     usageLedger: UsageLedgerState
   }

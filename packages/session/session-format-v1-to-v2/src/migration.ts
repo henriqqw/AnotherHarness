@@ -1,10 +1,10 @@
-import { AssistantStreamAccumulator } from '@anotherharness/ah-llm'
-import type { AssistantStreamRecord } from '@anotherharness/ah-llm'
+import { AssistantStreamAccumulator } from '@squidharness/squid-llm'
+import type { AssistantStreamRecord } from '@squidharness/squid-llm'
 import {
   SessionFormatUnsupportedMigrationError,
   defineSessionFormatMigration,
   sessionFormatCount,
-} from '@anotherharness/ah-session-format'
+} from '@squidharness/squid-session-format'
 import type {
   SessionFormatEvent,
   SessionFormatEventRun,
@@ -14,13 +14,13 @@ import type {
   SessionFormatMigrationContext,
   SessionFormatMigrationStage,
   SessionFormatMigrationStageInput,
-} from '@anotherharness/ah-session-format'
+} from '@squidharness/squid-session-format'
 import {
   RELEASED_V0_EVENT_DISPOSITIONS,
   assertReleasedEventPayload,
   assertReleasedV1Header,
   isReleasedAssistantChunkRun,
-} from '@anotherharness/ah-session-format-v0-to-v1'
+} from '@squidharness/squid-session-format-v0-to-v1'
 import { assertReleasedV2Header } from './validation.ts'
 
 const CHUNK_EVENT_REQUIRED = ['type', 'seq', 'time', 'data'] as const
@@ -41,7 +41,7 @@ interface AttemptGroup {
 
 /** Adjacent migration that embeds released-v1 top-level Assistant chunks into v2 attempt events. */
 export const sessionFormatV1ToV2 = defineSessionFormatMigration({
-  name: '@anotherharness/ah-session-format-v1-to-v2',
+  name: '@squidharness/squid-session-format-v1-to-v2',
   fromVersion: 1,
   toVersion: 2,
   migrateHeader(header) {

@@ -2,17 +2,17 @@
  * Model-facing foreground Ralph loop over the workflow and subagent seams. A
  * fixed script starts one fresh structured-output child per round, carrying
  * only the immutable objective and the previous bounded handoff between them.
- * @module @anotherharness/ah-tool-ralph
+ * @module @squidharness/squid-tool-ralph
  */
 
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import type { JsonValue } from '@anotherharness/ah-util-values'
-import type { SubagentProvider } from '@anotherharness/ah-subagent'
-import { defineTool } from '@anotherharness/ah-tools'
-import type { ToolCallView, ToolResultView } from '@anotherharness/ah-tools'
-import type { WorkflowResult, WorkflowRun } from '@anotherharness/ah-workflow'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import type { JsonValue } from '@squidharness/squid-util-values'
+import type { SubagentProvider } from '@squidharness/squid-subagent'
+import { defineTool } from '@squidharness/squid-tools'
+import type { ToolCallView, ToolResultView } from '@squidharness/squid-tools'
+import type { WorkflowResult, WorkflowRun } from '@squidharness/squid-workflow'
 
 export const name = 'tool-ralph'
 export const inject = ['tools', 'workflowEngine', 'subagents', 'systemPrompt']

@@ -2,30 +2,30 @@
 
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { entryListSchema } from '@anotherharness/cordis-plugin-include'
+import { entryListSchema } from '@squidharness/cordis-plugin-include'
 import * as yaml from 'js-yaml'
 
 describe('Inspector profile bundle', () => {
   it('publishes one layer containing both inspectors', () => {
     const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
       publishConfig: { access: string }
-      ah: { bundle: { patch: string } }
+      squid: { bundle: { patch: string } }
       dependencies: Record<string, string>
     }
     expect(manifest.publishConfig.access).toBe('public')
-    expect(manifest.ah.bundle.patch).toBe('./cordis.patch.yml')
+    expect(manifest.squid.bundle.patch).toBe('./cordis.patch.yml')
     expect(manifest.dependencies).toEqual({
-      '@anotherharness/ah-experimental-inspector': 'workspace:*',
-      '@anotherharness/ah-experimental-session-inspector': 'workspace:*',
+      '@squidharness/squid-experimental-inspector': 'workspace:*',
+      '@squidharness/squid-experimental-session-inspector': 'workspace:*',
     })
-    expect(yaml.load(readFileSync(new URL(`../${manifest.ah.bundle.patch}`, import.meta.url), 'utf8'), {
+    expect(yaml.load(readFileSync(new URL(`../${manifest.squid.bundle.patch}`, import.meta.url), 'utf8'), {
       schema: entryListSchema,
     })).toEqual([{ insert: [
       {
-        id: 'experimental-inspector', name: '@anotherharness/ah-experimental-inspector',
+        id: 'experimental-inspector', name: '@squidharness/squid-experimental-inspector',
         disabled: false, config: { captureFetch: true },
       },
-      { id: 'session-inspector', name: '@anotherharness/ah-experimental-session-inspector' },
+      { id: 'session-inspector', name: '@squidharness/squid-experimental-session-inspector' },
     ] }])
   })
 })

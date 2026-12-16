@@ -1,8 +1,8 @@
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-agent'
-import { CompactionId, compactCheckpointSource } from '@anotherharness/ah-compaction'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import type {} from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-agent'
+import { CompactionId, compactCheckpointSource } from '@squidharness/squid-compaction'
+import { createUserMessage } from '@squidharness/squid-llm'
+import type {} from '@squidharness/squid-tools'
 
 export const name = 'workspace-context-compaction'
 

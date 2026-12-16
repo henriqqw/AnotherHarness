@@ -3,7 +3,7 @@ description: "IANA time-zone validation and canonicalization for maintainers acc
 kind: "package-library"
 ---
 
-# ah-util-time
+# squid-util-time
 
 English | [中文](README.zh.md)
 
@@ -34,7 +34,7 @@ Call it at the boundary that receives the zone, before the value reaches anythin
 ## API
 
 ```ts
-import { canonicalClientTimeZone } from '@anotherharness/ah-util-time'
+import { canonicalClientTimeZone } from '@squidharness/squid-util-time'
 ```
 
 | Export | Role |
@@ -44,7 +44,7 @@ import { canonicalClientTimeZone } from '@anotherharness/ah-util-time'
 <a id="model-experience"></a>
 ## Model Experience
 
-Indirectly, through the consumer that records a canonical zone on a durable message, from which `ah-time-context` renders the turn's model-visible zone instruction and timestamp.
+Indirectly, through the consumer that records a canonical zone on a durable message, from which `squid-time-context` renders the turn's model-visible zone instruction and timestamp.
 
 #### KV Cache effect
 

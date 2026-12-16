@@ -8,16 +8,16 @@
 import { join, dirname } from 'node:path'
 import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { Context } from '@anotherharness/cordis'
-import { LOADER_SMOKE_TEST_TIMEOUT_MS, runLoaderSmoke } from '@anotherharness/ah-loader-smoke'
+import { Context } from '@squidharness/cordis'
+import { LOADER_SMOKE_TEST_TIMEOUT_MS, runLoaderSmoke } from '@squidharness/squid-loader-smoke'
 import {
   SESSION_FORMAT_VERSION,
   SessionId,
   SessionSeq,
   type SessionEvent,
   type SessionHeader,
-} from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
+} from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
 import {
   generationLogFilename,
   generationLogPath,
@@ -33,8 +33,8 @@ const tsconfigPath = fileURLToPath(new URL('../../../../../../tsconfig.json', im
 // The resumed-agent fixture in the shared config resumes exactly this id.
 const sessionId = SessionId('workspace-context-resume')
 const fixtureEnv = {
-  AH_SNAPSHOT_FILE: replayFixture,
-  AH_LOADER_SMOKE_REQUIRED_ENTRY_ID: 'resumed-agent',
+  SQUID_SNAPSHOT_FILE: replayFixture,
+  SQUID_LOADER_SMOKE_REQUIRED_ENTRY_ID: 'resumed-agent',
 }
 
 /** Persist one session with the given header version and events, returning its log path. */
@@ -82,7 +82,7 @@ describe('session format guard through the assembled app', () => {
     let sourceIdentity: { readonly dev: bigint; readonly ino: bigint } | undefined
     await runLoaderSmoke({
       label: 'v0 migration before resume',
-      tempDirPrefix: 'ah-format-migrate-v0-',
+      tempDirPrefix: 'squid-format-migrate-v0-',
       binScript,
       libBinScript: binScript,
       configPath,
@@ -122,7 +122,7 @@ describe('session format guard through the assembled app', () => {
     let sessionPath = ''
     const result = await runLoaderSmoke({
       label: 'newer-format resume refusal',
-      tempDirPrefix: 'ah-format-guard-version-',
+      tempDirPrefix: 'squid-format-guard-version-',
       binScript,
       libBinScript: binScript,
       configPath,
@@ -149,7 +149,7 @@ describe('session format guard through the assembled app', () => {
     let sourceIdentity: { readonly dev: bigint; readonly ino: bigint } | undefined
     const result = await runLoaderSmoke({
       label: 'unaudited V2 content resume refusal',
-      tempDirPrefix: 'ah-format-guard-content-',
+      tempDirPrefix: 'squid-format-guard-content-',
       binScript,
       libBinScript: binScript,
       configPath,
@@ -195,7 +195,7 @@ describe('session format guard through the assembled app', () => {
     let sessionPath = ''
     const result = await runLoaderSmoke({
       label: 'unknown-event resume refusal',
-      tempDirPrefix: 'ah-format-guard-event-',
+      tempDirPrefix: 'squid-format-guard-event-',
       binScript,
       libBinScript: binScript,
       configPath,

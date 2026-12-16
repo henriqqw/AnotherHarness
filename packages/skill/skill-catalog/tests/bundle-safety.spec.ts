@@ -31,7 +31,7 @@ describe('skill catalog bundle safety', { timeout: GIT_SUITE_TIMEOUT_MS }, () =>
   })
 
   it('AC-11: a symbolic link or junction makes a bundle invalid, and discovery never follows one', async () => {
-    const folder = scratch('ah-skill-catalog-local-')
+    const folder = scratch('squid-skill-catalog-local-')
     writeTree(folder, {
       'junc/SKILL.md': skillText('junc'), 'outside/secret.txt': 'secret\n', 'elsewhere/target/SKILL.md': skillText('target'),
       'loop/SKILL.md': skillText('looped'), 'dirskill/SKILL.md/inner.md': 'Inner.\n',
@@ -55,7 +55,7 @@ describe('skill catalog bundle safety', { timeout: GIT_SUITE_TIMEOUT_MS }, () =>
   })
 
   it('AC-11: bundles over maxFilesPerSkill or maxSkillBytes are listed as invalid', async () => {
-    const folder = scratch('ah-skill-catalog-local-')
+    const folder = scratch('squid-skill-catalog-local-')
     writeTree(folder, {
       'many/SKILL.md': skillText('many'), 'many/a.md': 'a', 'many/sub/b.md': 'b',
       'big/SKILL.md': skillText('big'), 'big/data.txt': 'x'.repeat(200),
@@ -73,7 +73,7 @@ describe('skill catalog bundle safety', { timeout: GIT_SUITE_TIMEOUT_MS }, () =>
   })
 
   it('AC-11: malformed names, ids, and paths in Remote requests are refused before any file access', async () => {
-    const folder = scratch('ah-skill-catalog-local-')
+    const folder = scratch('squid-skill-catalog-local-')
     writeTree(folder, { 'tool/SKILL.md': skillText('tool'), 'tool/notes.md': 'notes\n' })
     const { catalog, root } = await catalogHarness({ config: { sources: [{ id: 'mine', kind: 'local', path: folder }] } })
     await catalog.refresh({ sourceId: sourceId('mine') })

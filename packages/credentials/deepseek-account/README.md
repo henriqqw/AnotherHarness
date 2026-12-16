@@ -3,7 +3,7 @@ description: "Account consumers read stored login state, start or cancel a brows
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-deepseek-account
+# @squidharness/squid-deepseek-account
 
 English | [中文](README.zh.md)
 

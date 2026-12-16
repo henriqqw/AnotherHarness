@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-llm-health",
+  "name": "@squidharness/squid-llm-health",
   "description": "Explicit, token-free provider health checks and site-icon fetches behind the providerHealth Remote namespace",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -50,18 +50,18 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/schemastery": "workspace:~",
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cosmokit": "workspace:~"
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cosmokit": "workspace:~"
   }
 }

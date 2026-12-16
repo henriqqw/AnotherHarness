@@ -1,7 +1,7 @@
 import type { TurnBoundaryProjection } from './types.ts'
-import type {} from '@anotherharness/ah-session-projection'
+import type {} from '@squidharness/squid-session-projection'
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     /** The agent session's open/last turn and step boundary facts (whole value). */
     turnBoundary: TurnBoundaryProjection

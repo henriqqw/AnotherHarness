@@ -4,18 +4,18 @@
  * actor the `fs/*` events carry.
  *
  * The provider vocabulary (`FsTarget`, `FsVersion`, write/edit request types) is
- * re-used from `@anotherharness/ah-fs`; this package owns only the observed-state
+ * re-used from `@squidharness/squid-fs`; this package owns only the observed-state
  * owner structure on top of it.
  *
- * @module @anotherharness/ah-fs-observation-policy/types
+ * @module @squidharness/squid-fs-observation-policy/types
  */
 
 /**
  * Minimal structural view of a tool execution the policy plugin needs to derive
- * an observed-state owner. `@anotherharness/ah-tools`' `ToolExecution` contains
+ * an observed-state owner. `@squidharness/squid-tools`' `ToolExecution` contains
  * these fields, so the tool passes its `exec` straight through as the opaque
  * `object` actor on the `fs/*` events; this plugin narrows that actor to
- * `FsObservationActor` without importing `ah-tools`, `ah-agent`, or `ah-session`.
+ * `FsObservationActor` without importing `squid-tools`, `squid-agent`, or `squid-session`.
  *
  * The owner is `agent.session` when present. It is treated as an opaque object
  * identity (a `WeakMap` key); this package never reads any of its fields.

@@ -2,9 +2,9 @@
  * Host desktop availability, file associations, and open/reveal actions over the Session Remote.
  * The desktop answer is read once per page; a failed read renders no control.
  */
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
-import type { SessionOpenWorkspacePathRequest, SessionWorkspacePathApplication } from '@anotherharness/ah-api-session-controller/types'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
+import type { SessionOpenWorkspacePathRequest, SessionWorkspacePathApplication } from '@squidharness/squid-api-session-controller/types'
 
 /** What a path gesture asks of the Host desktop: the default application, or the file manager showing the file. */
 export type OpenInAppPathAction = 'open' | 'reveal'

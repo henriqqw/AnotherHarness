@@ -1,22 +1,22 @@
 // @vitest-environment jsdom
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 /**
  * Browser-half lifecycle over the real SlotRegistry: the dictionary,
  * header-slot, and document-preview path registrations with fiber teardown
  * proving removal (HMR safety) and the injected controller faces.
  */
 
-import type { PropsRuntime, SlotComponent } from '@anotherharness/ah-client-ui-slots'
-import type { ShortcutCommand } from '@anotherharness/ah-client-shortcuts/client'
-import type { SessionListState } from '@anotherharness/ah-api-session-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { Context } from '@anotherharness/cordis'
+import type { PropsRuntime, SlotComponent } from '@squidharness/squid-client-ui-slots'
+import type { ShortcutCommand } from '@squidharness/squid-client-shortcuts/client'
+import type { SessionListState } from '@squidharness/squid-api-session-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { Context } from '@squidharness/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { LayoutController, type MainPanelId } from '@anotherharness/ah-client-ui-layout/client'
-import { createLayoutStore } from '@anotherharness/ah-client-ui-layout/src/client/stores.ts'
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { LayoutController, type MainPanelId } from '@squidharness/squid-client-ui-layout/client'
+import { createLayoutStore } from '@squidharness/squid-client-ui-layout/src/client/stores.ts'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
 import { apply, inject, type OpenInAppActionInjected, type OpenPathInjected } from '../src/client/index.ts'
 import { apply as nodeApply } from '../src/index.ts'
 import { OpenInAppAction } from '../src/client/OpenInAppAction.tsx'

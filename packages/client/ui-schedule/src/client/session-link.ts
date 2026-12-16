@@ -1,7 +1,7 @@
 /** Original-Session link label and availability from the current public Session and Workspace feeds. */
-import type { SessionListState } from '@anotherharness/ah-api-session-controller/client'
-import type { WorkspaceSnapshot } from '@anotherharness/ah-api-workspace-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { SessionListState } from '@squidharness/squid-api-session-controller/client'
+import type { WorkspaceSnapshot } from '@squidharness/squid-api-workspace-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
 
 /** Navigation state shown beside the retained task's original Session id. */
 export type SessionLinkState = 'available' | 'loading' | 'archived' | 'unavailable'

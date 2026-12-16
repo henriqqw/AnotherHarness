@@ -2,7 +2,7 @@
 
 import { describe, expect, it, vi } from 'vitest'
 import { Ajv2020 } from 'ajv/dist/2020.js'
-import Schema from '@anotherharness/schemastery'
+import Schema from '@squidharness/schemastery'
 import { createConfigProjector, type ConfigProjection } from '../src/config-schema/projector.ts'
 
 const projector = await createConfigProjector()

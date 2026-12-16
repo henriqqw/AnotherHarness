@@ -1,12 +1,12 @@
 /** Client terminal model service; views are keyed independently from Host terminal identities. */
-import { Service, type Context } from '@anotherharness/cordis'
-import { remoteErrorOf } from '@anotherharness/ah-typert-protocol'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type {} from '@anotherharness/ah-api-gateway/client'
+import { Service, type Context } from '@squidharness/cordis'
+import { remoteErrorOf } from '@squidharness/squid-typert-protocol'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type {} from '@squidharness/squid-api-gateway/client'
 import { TerminalView, type TerminalLaunch, type TerminalRemote } from './model.ts'
 import { AgentTerminalView } from './agent-view.ts'
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
-import { randomUUID } from '@anotherharness/ah-util-crypto'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
+import { randomUUID } from '@squidharness/squid-util-crypto'
 import type { AgentTerminalInfo, TerminalProfileView, WebTerminalId, WebTerminalInfo } from '../types.ts'
 import { chooseProfile, rememberProfile } from './shell-preference.ts'
 import { TerminalCloseRequests, type TerminalCloseRequest } from './close-requests.ts'
@@ -16,7 +16,7 @@ import { TerminalBindings } from './bindings.ts'
 export type { TerminalView, TerminalViewState, TerminalViewIssue, TerminalRenderFrame, TerminalRemote, TerminalLaunch, TerminalScreenModel } from './model.ts'
 export { AgentTerminalView } from './agent-view.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** React-free browser terminal views and explicit process cleanup. */
     webTerminals: ClientTerminals

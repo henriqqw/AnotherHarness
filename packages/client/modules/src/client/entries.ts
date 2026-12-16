@@ -1,7 +1,7 @@
 /** Page-owned Loader entries; transport-independent reconciliation, retries and code replacement. */
-import type { FiberState } from '@anotherharness/cordis'
-import type { Entry, Loader } from '@anotherharness/cordis-plugin-loader'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
+import type { FiberState } from '@squidharness/cordis'
+import type { Entry, Loader } from '@squidharness/cordis-plugin-loader'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
 import { parseBootManifest } from './manifest.ts'
 import type { BootManifest, ClientModuleLoader } from './manifest.ts'
 import { removeOwnedStyles, tearDownEntryFiber } from './entry-lifecycle.ts'

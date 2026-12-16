@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
-import type { GoalActivationChanged, GoalId, GoalProjection, GoalView } from '@anotherharness/ah-goal/client'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
+import type { GoalActivationChanged, GoalId, GoalProjection, GoalView } from '@squidharness/squid-goal/client'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
 import { createGoalActivationSource } from '../src/client/activation-source.ts'
 
 const GOAL_ID = 'g-1' as GoalId

@@ -1,11 +1,11 @@
-/** Standard ACP MCP-server declarations translated into Agent-scoped AH MCP clients. */
+/** Standard ACP MCP-server declarations translated into Agent-scoped SQUID MCP clients. */
 
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import { createHash } from 'node:crypto'
 import { validateHeaderName, validateHeaderValue } from 'node:http'
 import { isAbsolute } from 'node:path'
 import type { McpServer } from '@agentclientprotocol/sdk'
-import * as McpClient from '@anotherharness/ah-mcp-client'
+import * as McpClient from '@squidharness/squid-mcp-client'
 
 const VALID_SERVER_NAME = /^[A-Za-z0-9_-]{1,32}$/
 
@@ -107,7 +107,7 @@ function entriesToRecord(
   return result
 }
 
-/** Produce a stable AH tool namespace from ACP's human-readable server name. */
+/** Produce a stable SQUID tool namespace from ACP's human-readable server name. */
 function normalizeServerName(name: string): string {
   if (name.trim().length === 0 || /[\u0000-\u001f\u007f]/.test(name)) {
     throw new AcpMcpConfigError('mcpServers contains an invalid server name')

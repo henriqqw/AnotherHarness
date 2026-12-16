@@ -4,7 +4,7 @@
  * discipline), so `./client` projects the same single-source content
  * `./types` serves to host consumers — zero duplication.
  *
- * @module @anotherharness/ah-tool-todo/client
+ * @module @squidharness/squid-tool-todo/client
  */
 
 export type * from './types.ts'

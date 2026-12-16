@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import type { Fiber } from '@anotherharness/cordis'
-import LlmRuntime, { createUserMessage, ToolCallId, EMPTY_RESPONSE_CODE, LlmAdapter, LlmError, expandAssistantStream, resolveRetryPolicy  } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import type { Fiber } from '@squidharness/cordis'
+import LlmRuntime, { createUserMessage, ToolCallId, EMPTY_RESPONSE_CODE, LlmAdapter, LlmError, expandAssistantStream, resolveRetryPolicy  } from '@squidharness/squid-llm'
 import type {
   AlwaysRetryPolicyConfig,
   BackoffConfig,
@@ -10,16 +10,16 @@ import type {
   ResolvedRetryPolicy,
   RetryPolicyConfig,
   StreamChunk,
-} from '@anotherharness/ah-llm'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import type { SessionEvent, SessionEventMap } from '@anotherharness/ah-session'
-import type { LlmRetryEventData } from '@anotherharness/ah-llm-retry/types'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { defineContentToolFixture } from '@anotherharness/ah-tools'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent, RequestErrorAction } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
+} from '@squidharness/squid-llm'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import type { SessionEvent, SessionEventMap } from '@squidharness/squid-session'
+import type { LlmRetryEventData } from '@squidharness/squid-llm-retry/types'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { defineContentToolFixture } from '@squidharness/squid-tools'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent, RequestErrorAction } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
 import * as retry from '../src/index.ts'
 
 type ScriptEntry = Error | Iterable<StreamChunk> | AsyncIterable<StreamChunk>

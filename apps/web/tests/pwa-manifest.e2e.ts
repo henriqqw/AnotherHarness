@@ -14,8 +14,8 @@ it('AC-1 ships install metadata with jellyfish icons in the built web applicatio
   // so only an absent `id`, which defaults to the resolved `start_url`, gives
   // each mount its own identity. `public-mount.e2e.ts` reads the resolved form.
   expect(manifest).toEqual({
-    name: 'AnotherHarness',
-    short_name: 'AH',
+    name: 'SQUID',
+    short_name: 'SQUID',
     start_url: './',
     scope: './',
     display: 'fullscreen',

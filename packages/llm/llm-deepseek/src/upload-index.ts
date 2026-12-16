@@ -1,12 +1,12 @@
-/** Durable DeepSeek attachment-to-file-id index. @module ah-llm-deepseek/upload-index */
+/** Durable DeepSeek attachment-to-file-id index. @module squid-llm-deepseek/upload-index */
 
 import { createHash } from 'node:crypto'
 import { readFile, mkdir } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { withFileLock, writeFileAtomic } from '@anotherharness/ah-atomic-write'
-import { resolveAhHome } from '@anotherharness/ah-home-paths'
-import { ImageVariantId } from '@anotherharness/ah-attachment'
-import type { AttachmentId, ImageVariantId as ImageVariantIdType } from '@anotherharness/ah-attachment'
+import { withFileLock, writeFileAtomic } from '@squidharness/squid-atomic-write'
+import { resolveSquidHome } from '@squidharness/squid-home-paths'
+import { ImageVariantId } from '@squidharness/squid-attachment'
+import type { AttachmentId, ImageVariantId as ImageVariantIdType } from '@squidharness/squid-attachment'
 import { DeepSeekFileId, DeepSeekFileScope } from './file-id.ts'
 import type { DeepSeekFileId as DeepSeekFileIdType, DeepSeekFileScope as DeepSeekFileScopeType } from './file-id.ts'
 
@@ -108,15 +108,15 @@ function reusable(record: DeepSeekUploadRecord, now: number, refreshMarginMs: nu
   return record.expiresAt - now > refreshMarginMs
 }
 
-/** Atomic local index shared by every DeepSeek session in this AH home. */
+/** Atomic local index shared by every DeepSeek session in this SQUID home. */
 export class DeepSeekUploadIndex {
   /** Absolute owner-private JSON index path. */
   readonly path: string
 
   /**
-   * @param path - explicit test path; omission uses `AH_HOME/llm-deepseek/files-v3.json`.
+   * @param path - explicit test path; omission uses `SQUID_HOME/llm-deepseek/files-v3.json`.
    */
-  constructor(path = join(resolveAhHome(), 'llm-deepseek', 'files-v3.json')) {
+  constructor(path = join(resolveSquidHome(), 'llm-deepseek', 'files-v3.json')) {
     this.path = path
   }
 

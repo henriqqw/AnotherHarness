@@ -4,14 +4,14 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context, type Fiber, type Plugin } from '@anotherharness/cordis'
-import Loader, { Group } from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import Timer from '@anotherharness/cordis-plugin-timer'
-import z from '@anotherharness/schemastery'
+import { Context, type Fiber, type Plugin } from '@squidharness/cordis'
+import Loader, { Group } from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import Timer from '@squidharness/cordis-plugin-timer'
+import z from '@squidharness/schemastery'
 import { Config } from './volatile-config.fixture.ts'
-import Hmr from '@anotherharness/ah-hmr'
-import { boot, reconcileProfilePatches } from '@anotherharness/ah-app-boot'
+import Hmr from '@squidharness/squid-hmr'
+import { boot, reconcileProfilePatches } from '@squidharness/squid-app-boot'
 
 function context() {
   const ctx = new Context()
@@ -205,7 +205,7 @@ describe('volatile Loader updates', () => {
 })
 
 it('reloads real YAML and persists plain values independently of custom update hooks', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'ah-volatile-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-volatile-'))
   const ctx = new Context()
   onTestFinished(async () => { await ctx.fiber.dispose(); await rm(root, { recursive: true, force: true }) })
   ctx.baseUrl = pathToFileURL(root).href + '/'
@@ -268,7 +268,7 @@ it('reloads real YAML and persists plain values independently of custom update h
 })
 
 it('updates volatile children through Group and Include custom updates and saves ordinary config', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'ah-volatile-tree-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-volatile-tree-'))
   const ctx = new Context()
   onTestFinished(async () => { await ctx.fiber.dispose(); await rm(root, { recursive: true, force: true }) })
   ctx.baseUrl = pathToFileURL(root).href + '/'
@@ -418,7 +418,7 @@ it.each([true, false])('keeps old references untouched when isolation replaces a
 })
 
 it.each(['group', 'include'] as const)('applies profile patches to a %s subtree without HMR and keeps mixed updates on the normal lifecycle', async (kind) => {
-  const root = await mkdtemp(join(tmpdir(), 'ah-volatile-profile-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-volatile-profile-'))
   onTestFinished(() => rm(root, { recursive: true, force: true }))
   const configs: ReturnType<typeof Config>[] = []
   const events = vi.fn()

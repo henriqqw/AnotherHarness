@@ -1,18 +1,18 @@
-import { Context, Inject, Service, type Plugin } from '@anotherharness/cordis'
-import type { Dict } from '@anotherharness/cosmokit'
-import { ModuleLoader, type ModuleJob, type ResolveResult } from '@anotherharness/cordis-plugin-loader'
-import type { Include } from '@anotherharness/cordis-plugin-include'
+import { Context, Inject, Service, type Plugin } from '@squidharness/cordis'
+import type { Dict } from '@squidharness/cosmokit'
+import { ModuleLoader, type ModuleJob, type ResolveResult } from '@squidharness/cordis-plugin-loader'
+import type { Include } from '@squidharness/cordis-plugin-include'
 import { FSWatcher, watch, type ChokidarOptions } from 'chokidar'
 import { relative, resolve } from 'node:path'
 import { realpath } from 'node:fs/promises'
 import { handleError } from './error.ts'
-import type {} from '@anotherharness/cordis-plugin-timer'
+import type {} from '@squidharness/cordis-plugin-timer'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { createRequire } from 'node:module'
 import picomatch from 'picomatch'
-import z from '@anotherharness/schemastery'
+import z from '@squidharness/schemastery'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     hmr: Hmr
   }
@@ -419,7 +419,7 @@ namespace Hmr {
     ]),
     debounce: z.natural().role('ms').default(100),
   })
-  // [another-harness] vendored modification: removed `.i18n({ 'en-US': enUS, 'zh-CN': zhCN })`
+  // [squidharness] vendored modification: removed `.i18n({ 'en-US': enUS, 'zh-CN': zhCN })`
   // and the corresponding `./locales/*.yml` imports, to avoid a runtime YAML import hook
   // (@cordisjs/unyaml) that we don't vendor. See vendor/README.md.
 }

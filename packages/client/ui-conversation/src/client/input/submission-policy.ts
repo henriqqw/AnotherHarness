@@ -5,8 +5,8 @@
  */
 import {
   createSnapshotStore, type SnapshotStore,
-} from '@anotherharness/ah-client-store'
-import type { ConfigForm } from '@anotherharness/ah-client-ui-settings/client'
+} from '@squidharness/squid-client-store'
+import type { ConfigForm } from '@squidharness/squid-client-ui-settings/client'
 import type {
   BusyEnterBehavior, ComposerSubmitGesture, InputSubmitMode,
 } from '../contract/composer-submission.ts'

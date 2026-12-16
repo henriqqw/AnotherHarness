@@ -64,7 +64,7 @@ describe('tierExternalDeps', () => {
     }
     for (const dependency of [
       { name: 'unrelated-library', license: 'MPL-2.0' },
-      { name: '@anotherharness/ah-libreoffice-kit', license: 'MPL-2.0' },
+      { name: '@squidharness/squid-libreoffice-kit', license: 'MPL-2.0' },
       { name: '@deepseek-ai/libreoffice-kit-unreviewed', license: 'MPL-2.0' },
       { name: '@deepseek-ai/libreoffice-kit', license: 'GPL-3.0-only' },
       { name: '@deepseek-ai/libreoffice-kit', license: 'UNKNOWN' },
@@ -109,12 +109,12 @@ describe('tierExternalDeps', () => {
     const { manifests, names } = workspace({
       // Root tooling and test infrastructure never ship, whichever section declares them.
       'package.json': { dependencies: { 'root-runtime-looking': '^1' }, devDependencies: { 'lint-tool': '^1' } },
-      'packages/test-support/loader-smoke/package.json': { name: '@anotherharness/ah-loader-smoke', dependencies: { 'smoke-helper': '^1' } },
-      'packages/test-support/client-runtime/package.json': { name: '@anotherharness/ah-client-test-runtime', dependencies: { 'test-lib': '^1' } },
+      'packages/test-support/loader-smoke/package.json': { name: '@squidharness/squid-loader-smoke', dependencies: { 'smoke-helper': '^1' } },
+      'packages/test-support/client-runtime/package.json': { name: '@squidharness/squid-client-test-runtime', dependencies: { 'test-lib': '^1' } },
       'website/package.json': { devDependencies: { 'site-tool': '^1' } },
       // A plugin package's runtime dependency ships even when no app mounts it by default.
-      'packages/mcp/mcp-client/package.json': { name: '@anotherharness/ah-mcp-client', dependencies: { 'protocol-sdk': '^1' }, devDependencies: { 'protocol-fixture-server': '^1' } },
-      'apps/cli/package.json': { name: '@anotherharness/ah-cli', dependencies: { 'cli-lib': '^1', '@anotherharness/ah-mcp-client': 'workspace:^' } },
+      'packages/mcp/mcp-client/package.json': { name: '@squidharness/squid-mcp-client', dependencies: { 'protocol-sdk': '^1' }, devDependencies: { 'protocol-fixture-server': '^1' } },
+      'apps/cli/package.json': { name: '@squidharness/squid-cli', dependencies: { 'cli-lib': '^1', '@squidharness/squid-mcp-client': 'workspace:^' } },
     })
 
     expect(tierExternalDeps(manifests, names)).toEqual(new Map([
@@ -133,18 +133,18 @@ describe('tierExternalDeps', () => {
   it('keeps a package runtime when any shipping area declares it, and excludes workspace links', () => {
     const { manifests, names } = workspace({
       'package.json': { devDependencies: { shared: '^1' } },
-      'packages/interaction/tui/package.json': { name: '@anotherharness/ah-tui', dependencies: { shared: '^1', '@anotherharness/ah-cli': 'workspace:^' } },
-      'apps/cli/package.json': { name: '@anotherharness/ah-cli' },
+      'packages/interaction/tui/package.json': { name: '@squidharness/squid-tui', dependencies: { shared: '^1', '@squidharness/squid-cli': 'workspace:^' } },
+      'apps/cli/package.json': { name: '@squidharness/squid-cli' },
     })
 
     expect(tierExternalDeps(manifests, names).get('shared')).toBe(true)
-    expect(tierExternalDeps(manifests, names).has('@anotherharness/ah-cli')).toBe(false)
+    expect(tierExternalDeps(manifests, names).has('@squidharness/squid-cli')).toBe(false)
   })
 })
 
 describe('virtualManifest', () => {
   it('resolves a manifest from an ordinary prefix-matching store directory', () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-notices-prefix-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-notices-prefix-'))
     try {
       const name = '@scope/pkg'
       const version = '1.0.0'
@@ -160,7 +160,7 @@ describe('virtualManifest', () => {
   })
 
   it('falls back to a content scan when pnpm 11 truncates the store directory name', () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-notices-truncated-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-notices-truncated-'))
     try {
       const name = '@scope/pkg'
       const version = '2.0.0'
@@ -178,7 +178,7 @@ describe('virtualManifest', () => {
   })
 
   it('selects the requested version when the store retains historical copies', () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-notices-version-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-notices-version-'))
     try {
       const name = '@scope/pkg'
       const store = join(root, 'store')
@@ -196,7 +196,7 @@ describe('virtualManifest', () => {
   })
 
   it('returns undefined when neither the prefix nor the content scan finds the package', () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-notices-miss-'))
+    const root = mkdtempSync(join(tmpdir(), 'squid-notices-miss-'))
     try {
       const store = join(root, 'store')
       const other = join(store, 'other-pkg@1.0.0', 'node_modules', 'other-pkg')
@@ -216,7 +216,7 @@ describe('parseVendoredRows', () => {
 
     expect(rows.length).toBeGreaterThan(0)
     expect(rows).toContainEqual({
-      npmName: '@anotherharness/cordis',
+      npmName: '@squidharness/cordis',
       upstreamName: 'cordis',
       upstream: 'https://github.com/cordiverse/cordis',
     })
@@ -225,7 +225,7 @@ describe('parseVendoredRows', () => {
   })
 
   it('yields nothing when the table columns change, so the generator fails loud', () => {
-    expect(parseVendoredRows('| `cordis/` | `@anotherharness/cordis` | cordis | 4.0.0 | https://example.com | `abc123` |\n')).toEqual([])
+    expect(parseVendoredRows('| `cordis/` | `@squidharness/cordis` | cordis | 4.0.0 | https://example.com | `abc123` |\n')).toEqual([])
   })
 
   it('covers every vendored directory, so no package can drop out of the notices', () => {
@@ -259,7 +259,7 @@ describe('parsePyprojectRequirements', () => {
       'docs = ["sphinx>=7"]',
       '',
       '[tool.hatch.build.targets.wheel]',
-      'packages = ["src/another_harness"]',
+      'packages = ["src/squidharness"]',
       '',
       '[tool.pytest.ini_options]',
       'testpaths = ["tests"]',
@@ -316,8 +316,8 @@ describe('collectPythonDependencies', () => {
 
   it('excludes normalized local project names without exempting a third-party prefix', () => {
     const pyprojects = [
-      '[project]\nname = "another-harness-runtime-bin"\ndependencies = ["pydantic"]\n',
-      '[project]\nname = "another-harness-sdk"\ndependencies = ["Another.Harness_Runtime-Bin", "another-unrelated"]\n',
+      '[project]\nname = "squidharness-runtime-bin"\ndependencies = ["pydantic"]\n',
+      '[project]\nname = "squidharness-sdk"\ndependencies = ["SquidHarness_Runtime.Bin", "another-unrelated"]\n',
     ]
     expect(() => collectPythonDependencies(pyprojects)).toThrow(
       'python dependency another-unrelated is missing from PYTHON_METADATA',

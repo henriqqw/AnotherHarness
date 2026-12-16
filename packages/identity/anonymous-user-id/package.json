@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-anonymous-user-id",
-  "description": "Shared anonymous user identity for AnotherHarness telemetry and feedback correlation",
+  "name": "@squidharness/squid-anonymous-user-id",
+  "description": "Shared anonymous user identity for SQUID telemetry and feedback correlation",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -27,13 +27,13 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-home-paths": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-home-paths": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-home-paths": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-home-paths": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

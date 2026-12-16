@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { SettingsPathOpView } from '@anotherharness/ah-api-remotes/client'
-import { stubConfigForm, type StubConfigForm } from '@anotherharness/ah-client-test-runtime'
+import type { SettingsPathOpView } from '@squidharness/squid-api-remotes/client'
+import { stubConfigForm, type StubConfigForm } from '@squidharness/squid-client-test-runtime'
 import { ShellCardController, type ShellSettings } from '../src/client/shell-card-controller.ts'
 
 /** Make the stub behave like a Host that accepts every write. */

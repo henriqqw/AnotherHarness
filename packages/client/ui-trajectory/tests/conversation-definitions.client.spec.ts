@@ -1,16 +1,16 @@
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import { describe, expect, it } from 'vitest'
 import type {
   SessionEventLikeEntry, SessionLiveEventEntry,
-} from '@anotherharness/ah-api-session-controller/client'
+} from '@squidharness/squid-api-session-controller/client'
 import type {
   ConversationNodeDefinition, ConversationViewDefinition,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import { ConversationNodeAssembler, inspectRequestPrompt } from '@anotherharness/ah-client-ui-conversation/client'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
+} from '@squidharness/squid-client-ui-conversation/client'
+import { ConversationNodeAssembler, inspectRequestPrompt } from '@squidharness/squid-client-ui-conversation/client'
+import type { SessionEvent } from '@squidharness/squid-session/types'
 import { inspectSystemPrompt } from '../../ui-conversation/src/client/contract/system-prompt.ts'
-import { AssistantStreamAccumulator } from '@anotherharness/ah-llm/assistant-stream'
-import type { StreamChunk } from '@anotherharness/ah-llm'
+import { AssistantStreamAccumulator } from '@squidharness/squid-llm/assistant-stream'
+import type { StreamChunk } from '@squidharness/squid-llm'
 import { registerTrajectoryAssistantDefinition } from '../src/client/trajectory-assistant-definition.ts'
 import { registerTrajectoryCompactionDefinitions } from '../src/client/trajectory-compaction-definition.ts'
 import type { TrajectorySnapshot } from '../src/client/trajectory-contract.ts'

@@ -7,12 +7,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import * as AppBoot from '@anotherharness/ah-app-boot'
-import { createLaunchEnvironmentSnapshot, AH_LAUNCH_ENVIRONMENT_KEY } from '@anotherharness/ah-launch-environment'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import type { WebServer } from '@anotherharness/ah-host-webserver'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import * as AppBoot from '@squidharness/squid-app-boot'
+import { createLaunchEnvironmentSnapshot, SQUID_LAUNCH_ENVIRONMENT_KEY } from '@squidharness/squid-launch-environment'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import type { WebServer } from '@squidharness/squid-host-webserver'
 import { apply, Config, internals } from '../src/index.ts'
 
 vi.mock('node:child_process', async importOriginal => ({
@@ -49,7 +49,7 @@ function launcher(): BrowserLauncher {
 
 /** Stage a dist fixture and point the bundle's resolver at it. */
 function stageDist(): string {
-  dist = mkdtempSync(join(tmpdir(), 'ah-web-app-'))
+  dist = mkdtempSync(join(tmpdir(), 'squid-web-app-'))
   mkdirSync(join(dist, 'dist'))
   const index = join(dist, 'dist', 'index.html')
   writeFileSync(index, '<head></head><body>shell</body>')
@@ -106,7 +106,7 @@ describe('web-app runtime glue', () => {
     const ctx = new Context()
     onTestFinished(() => ctx.fiber.dispose())
     // Editor markers and a project .env SSH value do not establish a remote launch.
-    ctx.provide(AH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([
+    ctx.provide(SQUID_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([
       { source: 'process', values: { VSCODE_IPC_HOOK_CLI: '/tmp/local-vscode-ipc' } },
       { source: 'project-env', path: '/work/.env', values: { SSH_CONNECTION: 'stale-project-value' } },
     ]))
@@ -129,23 +129,23 @@ describe('web-app runtime glue', () => {
     await ctx.plugin(SystemPrompt, { personaPrefix: '' })
     await vi.waitFor(() => { expect(openBrowser).toHaveBeenCalled() })
 
-    expect(log).toHaveBeenCalledWith('ah web: http://127.0.0.1:4567/?token=test-token')
-    expect(log).toHaveBeenCalledWith('ah web: opening the default browser; pass --no-open to disable')
+    expect(log).toHaveBeenCalledWith('squid web: http://127.0.0.1:4567/?token=test-token')
+    expect(log).toHaveBeenCalledWith('squid web: opening the default browser; pass --no-open to disable')
     expect(openBrowser).toHaveBeenCalledWith('http://127.0.0.1:4567/?token=test-token')
     expect(lifecycle).toEqual([
-      'ah web: http://127.0.0.1:4567/?token=test-token',
-      'ah web: opening the default browser; pass --no-open to disable',
+      'squid web: http://127.0.0.1:4567/?token=test-token',
+      'squid web: opening the default browser; pass --no-open to disable',
       'open:http://127.0.0.1:4567/?token=test-token',
     ])
     const assembly = await ctx.systemPrompt.assemble()
-    expect(assembly.sections.find(entry => entry.name === 'harness:source')?.text).toContain('AnotherHarness implementation checkout')
+    expect(assembly.sections.find(entry => entry.name === 'harness:source')?.text).toContain('SQUID implementation checkout')
     const section = assembly.sections.find(entry => entry.name === 'app:web-surface')
     expect(section?.text).toContain('http://127.0.0.1:4567')
     // The single update contract: the receiver is always on; no-refresh
     // reloads additionally need the rebuild watcher.
     expect(section?.text).toContain('pnpm run dev:web')
     const webRuntime = contributions.find(contribution => contribution.name === 'web-runtime')
-    expect(webRuntime?.resolve()).toEqual({ AH_WEB_URL: 'http://127.0.0.1:4567' })
+    expect(webRuntime?.resolve()).toEqual({ SQUID_WEB_URL: 'http://127.0.0.1:4567' })
   })
 
   it('advertises and opens the configured public root behind a prefix-stripping proxy', async () => {
@@ -177,8 +177,8 @@ describe('web-app runtime glue', () => {
     await vi.waitFor(() => { expect(openBrowser).toHaveBeenCalled() })
 
     expect(lifecycle).toEqual([
-      'ah web: https://proxy.example:8443/web/?token=test-token',
-      'ah web: opening the default browser; pass --no-open to disable',
+      'squid web: https://proxy.example:8443/web/?token=test-token',
+      'squid web: opening the default browser; pass --no-open to disable',
       'open:https://proxy.example:8443/web/?token=test-token',
     ])
     const assembly = await ctx.systemPrompt.assemble()
@@ -186,7 +186,7 @@ describe('web-app runtime glue', () => {
     expect(section?.text).toContain('https://proxy.example:8443/web/')
     expect(section?.text).not.toContain('127.0.0.1')
     const urlContribution = contributions.find(contribution => contribution.name === 'web-runtime')
-    expect(urlContribution?.resolve()).toEqual({ AH_WEB_URL: 'https://proxy.example:8443/web/' })
+    expect(urlContribution?.resolve()).toEqual({ SQUID_WEB_URL: 'https://proxy.example:8443/web/' })
   })
 
   it('publishes no readiness side effect when printing and browser opening are disabled', async () => {
@@ -248,7 +248,7 @@ describe('web-app runtime glue', () => {
     const openBrowser = vi.fn(async () => {})
     internals.openBrowser = openBrowser
     apply(ctx, new Config({ openBrowser: false, printUrl: true, surfaceContext: true }))
-    await vi.waitFor(() => { expect(log).toHaveBeenCalledWith(`ah web: http://${printed}:4567/?token=test-token`) })
+    await vi.waitFor(() => { expect(log).toHaveBeenCalledWith(`squid web: http://${printed}:4567/?token=test-token`) })
     expect(warn).not.toHaveBeenCalled()
     expect(openBrowser).not.toHaveBeenCalled()
   })
@@ -275,9 +275,9 @@ describe('web-app runtime glue', () => {
     // root names the bind address; startup warns that the port is plain HTTP.
     expect(warn).toHaveBeenCalledTimes(1)
     expect(warn).toHaveBeenCalledWith(
-      `ah web: listening on ${bind} over plain HTTP; restrict this port to a trusted proxy or network`,
+      `squid web: listening on ${bind} over plain HTTP; restrict this port to a trusted proxy or network`,
     )
-    expect(log).toHaveBeenCalledWith(`ah web: http://${printed}:4567/?token=test-token`)
+    expect(log).toHaveBeenCalledWith(`squid web: http://${printed}:4567/?token=test-token`)
     expect(openBrowser).toHaveBeenCalledWith(`http://${printed}:4567/?token=test-token`)
   })
 
@@ -295,7 +295,7 @@ describe('web-app runtime glue', () => {
     apply(ctx, new Config({ openBrowser: false, printUrl: true, surfaceContext: false }))
     await vi.waitFor(() => { expect(log).toHaveBeenCalled() })
 
-    expect(log).toHaveBeenCalledWith('ah web: http://[::1]:4567/?token=test-token')
+    expect(log).toHaveBeenCalledWith('squid web: http://[::1]:4567/?token=test-token')
   })
 
   it.each(['fe80::1%lo', '::127.0.0.1%lo'])('refuses its own activation when %s carries an interface zone id', async (bind) => {
@@ -320,7 +320,7 @@ describe('web-app runtime glue', () => {
       openBrowser: false, printUrl: true, surfaceContext: false, publicUrl: 'https://app.example/ui/',
     }))
     await vi.waitFor(() => { expect(log).toHaveBeenCalled() })
-    expect(log).toHaveBeenCalledWith('ah web: https://app.example/ui/?token=test-token')
+    expect(log).toHaveBeenCalledWith('squid web: https://app.example/ui/?token=test-token')
   })
 
 
@@ -350,7 +350,7 @@ describe('web-app runtime glue', () => {
     provideConnection(ctx)
     const log = vi.spyOn(console, 'log').mockImplementation(() => {})
     apply(ctx, new Config({ openBrowser: false, printUrl: true, surfaceContext: false, publicUrl: null as never }))
-    await vi.waitFor(() => { expect(log).toHaveBeenCalledWith('ah web: http://127.0.0.1:4567/?token=test-token') })
+    await vi.waitFor(() => { expect(log).toHaveBeenCalledWith('squid web: http://127.0.0.1:4567/?token=test-token') })
   })
 
   it.each([
@@ -367,7 +367,7 @@ describe('web-app runtime glue', () => {
     internals.openBrowser = openBrowser
     apply(ctx, new Config({ openBrowser: true, printUrl: true, surfaceContext: false }))
     await new Promise(resolve => setTimeout(resolve, 0))
-    expect(log).toHaveBeenCalledWith('ah web: http://127.0.0.1:4567/?token=test-token')
+    expect(log).toHaveBeenCalledWith('squid web: http://127.0.0.1:4567/?token=test-token')
     expect(openBrowser).not.toHaveBeenCalled()
     await ctx.fiber.dispose()
   })
@@ -391,7 +391,7 @@ describe('web-app runtime glue', () => {
     expect(openBrowser).not.toHaveBeenCalled()
     release!()
     await new Promise(resolve => setTimeout(resolve, 0))
-    expect(log).toHaveBeenCalledWith('ah web: http://127.0.0.1:4567/?token=test-token')
+    expect(log).toHaveBeenCalledWith('squid web: http://127.0.0.1:4567/?token=test-token')
     expect(openBrowser).toHaveBeenCalledWith('http://127.0.0.1:4567/?token=test-token')
     await settled.fiber.dispose()
 
@@ -457,7 +457,7 @@ describe('web-app runtime glue', () => {
     await vi.waitFor(() => { expect(audit).toHaveBeenCalledOnce() })
     await Promise.allSettled(audit.mock.results.map(result => result.value as Promise<void>))
     if (announces) {
-      expect(log).toHaveBeenCalledWith('ah web: http://127.0.0.1:4567/?token=test-token')
+      expect(log).toHaveBeenCalledWith('squid web: http://127.0.0.1:4567/?token=test-token')
       expect(openBrowser).toHaveBeenCalledWith('http://127.0.0.1:4567/?token=test-token')
     } else {
       expect(log).not.toHaveBeenCalled()
@@ -502,9 +502,9 @@ describe('web-app runtime glue', () => {
     const diagnostic = vi.spyOn(console, 'error').mockImplementation(() => {})
     apply(ctx, new Config({ openBrowser: true, printUrl: false, surfaceContext: false }))
     await new Promise(resolve => setTimeout(resolve, 0))
-    expect(log).toHaveBeenCalledWith('ah web: opening the default browser; pass --no-open to disable')
+    expect(log).toHaveBeenCalledWith('squid web: opening the default browser; pass --no-open to disable')
     expect(diagnostic).toHaveBeenCalledWith(
-      `web-app: could not open the default browser because ${reason}; use the ah web URL printed at startup`,
+      `web-app: could not open the default browser because ${reason}; use the squid web URL printed at startup`,
     )
     expect(ctx.get('webServer')).toBeDefined()
     await ctx.fiber.dispose()
@@ -512,7 +512,7 @@ describe('web-app runtime glue', () => {
 
   it('scrubs the helper environment and reports helper spawn or exit failures', async () => {
     vi.stubEnv('DEEPSEEK_API_KEY', 'must-not-reach-browser')
-    vi.stubEnv('AH_HOME', '/must-not-reach-browser')
+    vi.stubEnv('SQUID_HOME', '/must-not-reach-browser')
     const completed = launcher()
     vi.mocked(spawn).mockReturnValueOnce(completed)
     const completion = originalOpenBrowser('http://127.0.0.1:4567')
@@ -526,7 +526,7 @@ describe('web-app runtime glue', () => {
     expect(args?.[2]).toContain("if (process.platform === 'win32')")
     expect(args?.[2]).toContain('launcher.ref()')
     expect(options?.env).not.toHaveProperty('DEEPSEEK_API_KEY')
-    expect(options?.env).not.toHaveProperty('AH_HOME')
+    expect(options?.env).not.toHaveProperty('SQUID_HOME')
     expect(options?.env?.PATH).toBe(process.env.PATH)
     expect(options?.stdio).toEqual(['ignore', 'inherit', 'pipe'])
     completed.emit('close', 0)

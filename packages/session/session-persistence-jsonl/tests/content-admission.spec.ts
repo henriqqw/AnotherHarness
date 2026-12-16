@@ -1,10 +1,10 @@
 /** V2 content admission refuses entire generations without publishing a valid prefix. */
 
-import { Context } from '@anotherharness/cordis'
-import { SESSION_FORMAT_VERSION, SessionId } from '@anotherharness/ah-session'
-import type { SessionFormatJsonObject } from '@anotherharness/ah-session-format'
-import { SessionFormatUnsupportedError } from '@anotherharness/ah-session-persistence'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
+import { Context } from '@squidharness/cordis'
+import { SESSION_FORMAT_VERSION, SessionId } from '@squidharness/squid-session'
+import type { SessionFormatJsonObject } from '@squidharness/squid-session-format'
+import { SessionFormatUnsupportedError } from '@squidharness/squid-session-persistence'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
 import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
@@ -114,7 +114,7 @@ let root: string | undefined
 const contexts: Context[] = []
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'ah-content-admission-'))
+  root = await mkdtemp(join(tmpdir(), 'squid-content-admission-'))
 })
 
 afterEach(async () => {

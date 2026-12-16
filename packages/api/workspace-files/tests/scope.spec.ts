@@ -1,7 +1,7 @@
 import { resolve } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import SessionStore, { SESSION_FORMAT_VERSION, SessionId, type SessionHeader } from '@anotherharness/ah-session'
-import TypertRegistry from '@anotherharness/ah-typert-registry'
+import { Context } from '@squidharness/cordis'
+import SessionStore, { SESSION_FORMAT_VERSION, SessionId, type SessionHeader } from '@squidharness/squid-session'
+import TypertRegistry from '@squidharness/squid-typert-registry'
 import { describe, expect, it, vi } from 'vitest'
 import WorkspaceFiles from '../src/index.ts'
 
@@ -52,8 +52,8 @@ describe('Workspace Files Session scope lookup', () => {
       expect(lookup).toMatchObject({
         parameter: 'workspaceFileScope',
         wire: 'workspaceFileScopeId',
-        hostTypeSymbol: '@anotherharness/ah-api-workspace-files#WorkspaceFileScope',
-        wireTypeSymbol: '@anotherharness/ah-session/types#SessionId',
+        hostTypeSymbol: '@squidharness/squid-api-workspace-files#WorkspaceFileScope',
+        wireTypeSymbol: '@squidharness/squid-session/types#SessionId',
       })
       if (lookup === undefined) throw new Error('workspaceFileScope lookup did not register')
 

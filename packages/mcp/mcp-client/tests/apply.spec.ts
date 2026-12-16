@@ -4,11 +4,11 @@
  */
 import assert from 'node:assert/strict'
 import { describe, expect, it, vi, beforeEach } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import SystemPrompt, { renderPrompt } from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import { createScope } from '@anotherharness/ah-scope'
-import type { Config } from '@anotherharness/ah-mcp-client'
+import { Context } from '@squidharness/cordis'
+import SystemPrompt, { renderPrompt } from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import { createScope } from '@squidharness/squid-scope'
+import type { Config } from '@squidharness/squid-mcp-client'
 
 // ---- Mock MCP SDK ----
 
@@ -48,7 +48,7 @@ vi.mock('@modelcontextprotocol/client/stdio', () => ({
 
 // vi.mock is hoisted above static imports, so the module under test sees the
 // mocked SDK even through a static import.
-import { apply, name, inject, Config as ConfigSchema } from '@anotherharness/ah-mcp-client/src/index.ts'
+import { apply, name, inject, Config as ConfigSchema } from '@squidharness/squid-mcp-client/src/index.ts'
 
 // ---- Helpers ----
 

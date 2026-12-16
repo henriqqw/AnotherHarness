@@ -1,5 +1,5 @@
 /** Derived observable sources for the row actions' injected hooks. */
-import type { HostObservable } from '@anotherharness/ah-client-ui-slots'
+import type { HostObservable } from '@squidharness/squid-client-ui-slots'
 
 /**
  * Project one observable into another, recomputing only when the source

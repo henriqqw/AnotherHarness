@@ -3,15 +3,15 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { basename, join, relative } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import Storage from '@anotherharness/ah-storage'
-import type { StorageBackend } from '@anotherharness/ah-storage'
-import { DomainFacility } from '@anotherharness/ah-storage-domain'
-import type { DomainChanged } from '@anotherharness/ah-storage-domain'
-import SessionStore, { SESSION_FORMAT_VERSION, SessionId } from '@anotherharness/ah-session'
-import type { SessionHeader } from '@anotherharness/ah-session'
-import { SessionPersistenceRevision } from '@anotherharness/ah-session-persistence'
-import type { SessionPersistenceSnapshot } from '@anotherharness/ah-session-persistence'
+import { Context } from '@squidharness/cordis'
+import Storage from '@squidharness/squid-storage'
+import type { StorageBackend } from '@squidharness/squid-storage'
+import { DomainFacility } from '@squidharness/squid-storage-domain'
+import type { DomainChanged } from '@squidharness/squid-storage-domain'
+import SessionStore, { SESSION_FORMAT_VERSION, SessionId } from '@squidharness/squid-session'
+import type { SessionHeader } from '@squidharness/squid-session'
+import { SessionPersistenceRevision } from '@squidharness/squid-session-persistence'
+import type { SessionPersistenceSnapshot } from '@squidharness/squid-session-persistence'
 import { MemoryMediaPool, MemoryStorageBackend } from '../../../storage/storage-domain/tests/helpers/memory-backend.ts'
 import WorkspaceRegistry, {
   WorkspaceId,
@@ -178,7 +178,7 @@ let base: string
 const tempDirs: string[] = []
 
 async function makeDir(name: string): Promise<string> {
-  base ??= await realpath(await mkdtemp(join(tmpdir(), 'ah-workspace-')))
+  base ??= await realpath(await mkdtemp(join(tmpdir(), 'squid-workspace-')))
   if (tempDirs.length === 0) tempDirs.push(base)
   const dir = join(base, name)
   await mkdir(dir, { recursive: true })
@@ -1431,7 +1431,7 @@ describe('first-use Workspace preparation', () => {
 })
 
 // The registry knows no family: the providers merge theirs, and this suite merges its own.
-declare module '@anotherharness/ah-workspace/types' {
+declare module '@squidharness/squid-workspace/types' {
   interface SessionActivityKindMap {
     probe: true
     'probe-items': true

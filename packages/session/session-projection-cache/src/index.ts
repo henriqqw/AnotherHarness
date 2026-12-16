@@ -13,26 +13,26 @@
  * next cold read) and a `ver` mismatch discards the row instead of migrating
  * it. Design authority: the session-projection RFC
  * (.agents/notes/proposed/architecture/2026-07-27-session-projection-and-command-log.md).
- * @module @anotherharness/ah-session-projection-cache
+ * @module @squidharness/squid-session-projection-cache
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { snapshotJsonValue } from '@anotherharness/ah-util-values'
-import { SessionLogOffset } from '@anotherharness/ah-session'
+import { Context, Service } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { snapshotJsonValue } from '@squidharness/squid-util-values'
+import { SessionLogOffset } from '@squidharness/squid-session'
 import type {
   Session,
   SessionEvent,
   SessionHeader,
   SessionId,
-} from '@anotherharness/ah-session'
+} from '@squidharness/squid-session'
 import type {
   ProjectionCheckpoint,
   ProjectionSnapshot,
   SessionProjectionMap,
   SessionProjectionStateMap,
-} from '@anotherharness/ah-session-projection'
-import type { KvTable } from '@anotherharness/ah-storage-domain'
+} from '@squidharness/squid-session-projection'
+import type { KvTable } from '@squidharness/squid-storage-domain'
 import { projectionCacheDomainSpec } from './spec.ts'
 import type { CheckpointIdentity, CheckpointRecord } from './spec.ts'
 
@@ -60,7 +60,7 @@ const PREDECESSOR_TITLE_KEY = 'title' as Extract<keyof SessionProjectionMap, str
 export { checkpointIdentity, checkpointRecord, checkpointRow, projectionCacheDomainSpec } from './spec.ts'
 export type { CheckpointIdentity, CheckpointRecord } from './spec.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     sessionProjectionCache: SessionProjectionCache
   }

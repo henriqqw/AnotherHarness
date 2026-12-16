@@ -1,12 +1,12 @@
-/** Content-block structure helpers. @module @anotherharness/ah-llm/content */
+/** Content-block structure helpers. @module @squidharness/squid-llm/content */
 
 import type { ContentBlock, ImageBlock, LlmImageRequestBudget, ToolSchema, ToolUpdate, ToolHistory } from './types.ts'
 import type { RequestMessage } from './types.ts'
 import type { Message } from './message.ts'
 import type {
   AttachmentStore, FileAttachmentRef, ImageAttachmentRef, ImageMediaType, RequestImageAttachment,
-} from '@anotherharness/ah-attachment'
-import { assertNever } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-attachment'
+import { assertNever } from '@squidharness/squid-util-values'
 
 /** Execution-world path that model tools can use to read one normalized attachment. */
 export interface ImageAttachmentAccess {

@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-session-reference",
+  "name": "@squidharness/squid-session-reference",
   "description": "Cross-session snapshot references and durable untrusted model context (ctx.sessionReferenceResolver)",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -44,57 +44,57 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-util-values": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-util-values": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
     "zod": "^4.4.3"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-compaction": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-output-retention": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-session-projection-cache": "workspace:*",
-    "@anotherharness/ah-session-query": "workspace:*",
-    "@anotherharness/ah-session-title": "workspace:*",
-    "@anotherharness/ah-spill": "workspace:*",
-    "@anotherharness/ah-subagent": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-compaction": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-output-retention": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-session-projection-cache": "workspace:*",
+    "@squidharness/squid-session-query": "workspace:*",
+    "@squidharness/squid-session-title": "workspace:*",
+    "@squidharness/squid-spill": "workspace:*",
+    "@squidharness/squid-subagent": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@anotherharness/ah-spill": {
+    "@squidharness/squid-spill": {
       "optional": true
     },
-    "@anotherharness/ah-session-projection-cache": {
+    "@squidharness/squid-session-projection-cache": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-compaction": "workspace:*",
-    "@anotherharness/ah-fs-local": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-output-retention": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-session-projection-cache": "workspace:*",
-    "@anotherharness/ah-session-query": "workspace:*",
-    "@anotherharness/ah-session-query-sqlite": "workspace:*",
-    "@anotherharness/ah-session-title": "workspace:*",
-    "@anotherharness/ah-spill": "workspace:*",
-    "@anotherharness/ah-subagent": "workspace:*",
-    "@anotherharness/ah-spill-local": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*",
-    "@anotherharness/ah-tool-fs": "workspace:*",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*",
-    "@anotherharness/ah-working-directory": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-compaction": "workspace:*",
+    "@squidharness/squid-fs-local": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-output-retention": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-session-projection-cache": "workspace:*",
+    "@squidharness/squid-session-query": "workspace:*",
+    "@squidharness/squid-session-query-sqlite": "workspace:*",
+    "@squidharness/squid-session-title": "workspace:*",
+    "@squidharness/squid-spill": "workspace:*",
+    "@squidharness/squid-subagent": "workspace:*",
+    "@squidharness/squid-spill-local": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*",
+    "@squidharness/squid-tool-fs": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*",
+    "@squidharness/squid-working-directory": "workspace:*"
   }
 }

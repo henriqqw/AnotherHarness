@@ -409,9 +409,9 @@ const KIND_EXAMPLE: Readonly<Record<string, readonly string[]>> = {
   chain: ['select: owner => null'],
 }
 
-/** Drop the `@anotherharness/ah-` prefix so rows stay readable. */
+/** Drop the `@squidharness/squid-` prefix so rows stay readable. */
 function shortPackage(name: string): string {
-  return name.replace('@anotherharness/ah-', '')
+  return name.replace('@squidharness/squid-', '')
 }
 
 /** Truncate an over-long declaration, naming the truncation. */
@@ -470,7 +470,7 @@ export function renderClientCatalog(entries: readonly SlotEntry[]): string {
     ' * mounted for the seat to exist. Data only — this module is the one legitimate',
     ' * meeting point of the two planes, so it carries strings, never client imports.',
     ' *',
-    ' * @module @anotherharness/ah-cordis-client-runner/client/slot-catalog',
+    ' * @module @squidharness/squid-cordis-client-runner/client/slot-catalog',
     ' */',
     '',
     '/* jscpd:ignore-start */',

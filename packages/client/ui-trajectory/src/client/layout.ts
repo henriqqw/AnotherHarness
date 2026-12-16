@@ -11,8 +11,8 @@ import type {
   RequestView,
   ToolCallBlock,
   ToolResultNode,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@anotherharness/ah-attachment'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@squidharness/squid-attachment'
 import type {
   TrajectoryCellProps,
   TrajectorySourceBlock,

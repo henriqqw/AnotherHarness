@@ -3,7 +3,7 @@
  * of the package's types outlet, so client code names the `usage` request and
  * summary fields without importing Host values.
  *
- * @module @anotherharness/ah-session-usage/client
+ * @module @squidharness/squid-session-usage/client
  */
 
 export type * from './types.ts'

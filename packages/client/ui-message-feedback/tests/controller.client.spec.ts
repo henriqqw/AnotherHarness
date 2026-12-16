@@ -5,13 +5,13 @@
  * reconciles from the authoritative item carried by the reply, mutations
  * serialize per Session, and a disposed controller stops publishing.
  */
-import { RemoteMock, ok } from '@anotherharness/ah-remote-mock'
+import { RemoteMock, ok } from '@squidharness/squid-remote-mock'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type { MessageId, SessionId } from '@anotherharness/ah-api-remotes/client'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
+import type { MessageId, SessionId } from '@squidharness/squid-api-remotes/client'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
 import type {
   MessageFeedbackItem, MessageFeedbackVersion,
-} from '@anotherharness/ah-message-feedback/types'
+} from '@squidharness/squid-message-feedback/types'
 import { MessageFeedbackController } from '../src/client/controller.ts'
 
 const SESSION = 's-1' as SessionId

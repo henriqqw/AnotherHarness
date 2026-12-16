@@ -4,7 +4,7 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { FsError } from '@anotherharness/ah-fs'
+import { FsError } from '@squidharness/squid-fs'
 import { remediateFsError } from '../src/error.ts'
 
 describe('remediateFsError', () => {

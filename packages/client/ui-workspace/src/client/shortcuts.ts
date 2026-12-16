@@ -1,10 +1,10 @@
 /** Workspace command registration and browser-owned opening requests. */
-import type { Context } from '@anotherharness/cordis'
-import type { SessionForkError } from '@anotherharness/ah-api-session-controller/client'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { ShortcutCommand, ShortcutCommandId } from '@anotherharness/ah-client-shortcuts/client'
-import type { SnapshotStore } from '@anotherharness/ah-client-store'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { Context } from '@squidharness/cordis'
+import type { SessionForkError } from '@squidharness/squid-api-session-controller/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { ShortcutCommand, ShortcutCommandId } from '@squidharness/squid-client-shortcuts/client'
+import type { SnapshotStore } from '@squidharness/squid-client-store'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type { UiWorkspace } from './navigation.ts'
 
 /** Transient requests consumed by the existing workspace browser. */

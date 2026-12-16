@@ -1,7 +1,7 @@
 /** Synchronous schema introspection and immutable settings-draft edits. */
-import { Service } from '@anotherharness/cordis'
-import type { Context } from '@anotherharness/cordis'
-import Schema from '@anotherharness/schemastery'
+import { Service } from '@squidharness/cordis'
+import type { Context } from '@squidharness/cordis'
+import Schema from '@squidharness/schemastery'
 
 /** Live schemastery node used for settings introspection and validation. */
 export type SchemaNode = Schema
@@ -150,7 +150,7 @@ export class SettingsSchemaService extends Service {
   }
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Settings-owned synchronous schema and immutable path operations. */
     settingsSchema: SettingsSchemaService

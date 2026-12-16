@@ -1,9 +1,9 @@
 /** Slot-owned tab information derived from framework-bound store and navigation hooks. */
-import type { ShortcutCatalogEntry } from '@anotherharness/ah-client-shortcuts/client'
+import type { ShortcutCatalogEntry } from '@squidharness/squid-client-shortcuts/client'
 import { useMemo } from 'react'
-import { findTabPane } from '@anotherharness/ah-client-ui-dockkit'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
-import type { KeyedSnapshotSelectorHook, PropsStore, SlotHookFactory } from '@anotherharness/ah-client-ui-slots'
+import { findTabPane } from '@squidharness/squid-client-ui-dockkit'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
+import type { KeyedSnapshotSelectorHook, PropsStore, SlotHookFactory } from '@squidharness/squid-client-ui-slots'
 import type { SidebarRightTabActions, SidebarRightTabNavigation, UseSidebarRightTabInfo } from './contract/slots.ts'
 import type { createSidebarRightStore } from './stores.ts'
 

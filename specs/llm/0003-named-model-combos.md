@@ -65,7 +65,7 @@ The composer model picker selects one provider/model route. [Spec llm/0002](0002
 
 ### Packages
 
-- `ah-llm-fallback` (`packages/llm/llm-fallback`) gains:
+- `squid-llm-fallback` (`packages/llm/llm-fallback`) gains:
   - the `combos` field;
   - the `combo` route;
   - the event `llm/combo`;
@@ -73,10 +73,10 @@ The composer model picker selects one provider/model route. [Spec llm/0002](0002
   - the listener changes below.
 
   Its browser-safe `./types` subpath gains `ComboId`, `LlmComboEventData`, and the wire view field.
-- `ah-llm` (`packages/llm/llm`) gains:
+- `squid-llm` (`packages/llm/llm`) gains:
   - `LlmProviderInfo.virtual?: true`, which `prepareRoutes` copies (`packages/llm/llm/src/index.ts:441-443`) and `listProviders()` returns;
   - the error codes `COMBO_EMPTY` and `COMBO_EXHAUSTED`, exported with the other code constants.
-- `ah-agent` (`packages/core/agent`) gains the notice rule under [Model-selection notice](#model-selection-notice).
+- `squid-agent` (`packages/core/agent`) gains the notice rule under [Model-selection notice](#model-selection-notice).
 
 ### Configuration
 
@@ -258,7 +258,7 @@ Nothing breaks for existing users, so no upgrade-guide entry is needed.
 
 ## Implementation plan
 
-1. Add `LlmProviderInfo.virtual`, copy it in `prepareRoutes`, and export `COMBO_EMPTY` and `COMBO_EXHAUSTED` from `ah-llm`.
+1. Add `LlmProviderInfo.virtual`, copy it in `prepareRoutes`, and export `COMBO_EMPTY` and `COMBO_EXHAUSTED` from `squid-llm`.
 2. Add contract tests for the `combos` rules and the `chain` refusal of `combo` first, then the field and its transform.
 3. Add `ComboId`, declare `llm/combo`, and extend the projection with `combo` and `stateVersion: 2`.
 4. Register the dormant `combo` route and replace its routes on `loader/volatile-update`.
@@ -288,7 +288,7 @@ Nothing breaks for existing users, so no upgrade-guide entry is needed.
 | AC-15 | `packages/llm/llm-fallback/tests/persistence.spec.ts` | ☑ |
 | AC-16 | `packages/llm/llm-fallback/tests/subagent.spec.ts` | ☑ |
 
-Each test name contains its criterion ID. The `model-combo-switch` session snapshot was authored on Windows, where the headless replay differs only in the runtime-context working directory (a Windows-only normalization gap shared by every headless scenario); its Linux replay is still to be confirmed. Its Web rendering has no `ui.expected.md` golden yet: in replay mode the row, phase, and reply checks pass and the test stops at the missing golden, which a Linux `AH_SNAPSHOT=refresh pnpm run test:web` generates. The existing TypeScript (`snapshots/sdk/`) and Python (`scripts/snapshots/python-sdk-single-exe/`) SDK expected outputs do not change, because no shipped composition declares a combo. Additional checks: the loader composition test in `packages/llm/llm-fallback/tests/loader-composition.spec.ts`, `pnpm run test:snapshot -t model-combo`, `pnpm run gen-persistence-catalog` with `pnpm --silent run verify-persistence-changes --json`, and the root `AGENTS.md` gates, plus `test:gui`, `test:web` in replay mode, and `verify-client-ui-i18n` for P2.
+Each test name contains its criterion ID. The `model-combo-switch` session snapshot was authored on Windows, where the headless replay differs only in the runtime-context working directory (a Windows-only normalization gap shared by every headless scenario); its Linux replay is still to be confirmed. Its Web rendering has no `ui.expected.md` golden yet: in replay mode the row, phase, and reply checks pass and the test stops at the missing golden, which a Linux `SQUID_SNAPSHOT=refresh pnpm run test:web` generates. The existing TypeScript (`snapshots/sdk/`) and Python (`scripts/snapshots/python-sdk-single-exe/`) SDK expected outputs do not change, because no shipped composition declares a combo. Additional checks: the loader composition test in `packages/llm/llm-fallback/tests/loader-composition.spec.ts`, `pnpm run test:snapshot -t model-combo`, `pnpm run gen-persistence-catalog` with `pnpm --silent run verify-persistence-changes --json`, and the root `AGENTS.md` gates, plus `test:gui`, `test:web` in replay mode, and `verify-client-ui-i18n` for P2.
 
 ## Implementation notes
 

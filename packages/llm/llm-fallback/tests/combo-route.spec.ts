@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { updateVolatile } from '@anotherharness/cosmokit'
-import { createUserMessage, LlmAdapter, type GenerateOptions, type StreamChunk } from '@anotherharness/ah-llm'
+import { updateVolatile } from '@squidharness/cosmokit'
+import { createUserMessage, LlmAdapter, type GenerateOptions, type StreamChunk } from '@squidharness/squid-llm'
 import * as fallback from '../src/index.ts'
 import { efforts, harness, text, type Harness } from './harness.ts'
 

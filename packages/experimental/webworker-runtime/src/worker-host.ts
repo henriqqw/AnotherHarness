@@ -19,12 +19,12 @@
  * image, so entry mounting, the activation audit, and its diagnostics are the
  * same code the Node deployment runs. The Worker supplies module loading,
  * profile locations, and the command line.
- * @module @anotherharness/ah-experimental-webworker-runtime/src/worker-host
+ * @module @squidharness/squid-experimental-webworker-runtime/src/worker-host
  */
 import { setActiveModuleLoader, WorkerModuleLoader, type StaticModuleFactory } from './module-system/module-loader.ts'
-import type { ProfileContext } from '@anotherharness/ah-app-boot'
-import type { TypertGateway } from '@anotherharness/ah-api-gateway'
-import type { HostConnectionHandle } from '@anotherharness/ah-client-connection'
+import type { ProfileContext } from '@squidharness/squid-app-boot'
+import type { TypertGateway } from '@squidharness/squid-api-gateway'
+import type { HostConnectionHandle } from '@squidharness/squid-client-connection'
 import type { AlsCausality } from './polyfill/async-context/als-runtime.ts'
 import { dirname, join } from './module-system/posix-path.ts'
 import { installProcessGlobal } from './node/globals/process.ts'
@@ -103,7 +103,7 @@ export interface WorkerHostOptions {
   readonly cmdlineArgs?: readonly string[]
   /** Port named on the default command line; defaults to {@link DEFAULT_PORT}. */
   readonly port?: number
-  /** Environment for the process shim; `AH_HOME` defaults to `<root>/home`. */
+  /** Environment for the process shim; `SQUID_HOME` defaults to `<root>/home`. */
   readonly env?: Readonly<Record<string, string>>
   /**
    * Image manifest path; defaults to `<root>/config/vfs-manifest.json`. Its
@@ -185,7 +185,7 @@ export function createWorkerHost(options: WorkerHostOptions): WorkerHost {
   const start = async (): Promise<void> => {
     try {
       const home = join(root, IMAGE_HOME_DIRECTORY)
-      installProcessGlobal({ cwd: root, env: { AH_HOME: home, HOME: home, ...options.env } })
+      installProcessGlobal({ cwd: root, env: { SQUID_HOME: home, HOME: home, ...options.env } })
 
       const [bytes, overlays] = await Promise.all([
         readImage(options.image),
@@ -220,7 +220,7 @@ export function createWorkerHost(options: WorkerHostOptions): WorkerHost {
       modules = loader
 
       const require = loader.requireFrom(dirname(configPath))
-      const appBoot = require('@anotherharness/ah-app-boot') as {
+      const appBoot = require('@squidharness/squid-app-boot') as {
         boot(
           binName: string,
           configPath: string,
@@ -228,7 +228,7 @@ export function createWorkerHost(options: WorkerHostOptions): WorkerHost {
           prepare: (ctx: HostContext) => void,
         ): Promise<HostContext>
       }
-      const cmdline = require('@anotherharness/ah-cmdline') as {
+      const cmdline = require('@squidharness/squid-cmdline') as {
         provideCmdline(ctx: unknown, host: {
           args: readonly string[]
           exit: (code: number) => void
@@ -240,7 +240,7 @@ export function createWorkerHost(options: WorkerHostOptions): WorkerHost {
 
       const { patches, profile } = bootPatches(loader, mounted, configPath, root)
       const profileConfig = join(profile.dir, 'cordis.yml')
-      const ctx = await appBoot.boot('ah-webworker', profileConfig, patches, (hostCtx) => {
+      const ctx = await appBoot.boot('squid-webworker', profileConfig, patches, (hostCtx) => {
         hostCtx.provide('profileContext', profile)
         // Before any entry mounts: the Loader would otherwise fall back to the
         // runtime's own dynamic import for every row.
@@ -322,7 +322,7 @@ export interface LogRenderer {
  * @param require - Image resolver, for cordis's own message renderer.
  */
 export function installLogSink(ctx: HostContext, require: (specifier: string) => unknown): void {
-  const { Logger } = require('@anotherharness/cordis') as { Logger: LogRenderer }
+  const { Logger } = require('@squidharness/cordis') as { Logger: LogRenderer }
   const exporter: LogExporter = {
     colors: false,
     // cordis compares `exporter.levels ?? logger.level ?? INFO` against the
@@ -383,7 +383,7 @@ function bootPatches(
   root: string,
 ): { patches: unknown[]; profile: ProfileContext } {
   const text = vfs.readFileSync(configPath, 'utf8') as string
-  const include = loader.load(loader.resolve('@anotherharness/cordis-plugin-include', root)) as { entryListSchema: unknown }
+  const include = loader.load(loader.resolve('@squidharness/cordis-plugin-include', root)) as { entryListSchema: unknown }
   const yaml = loader.load(loader.resolve('js-yaml', root)) as {
     load(source: string, options: { schema: unknown }): unknown
     dump(value: unknown, options: { schema: unknown }): string
@@ -423,15 +423,15 @@ function bootPatches(
     home: join(root, IMAGE_HOME_DIRECTORY), startedBundles: [],
     overlays: patches, telemetryDisabledEnv: undefined,
   }
-  vfs.seed(join(dir, 'package.json'), '{"private":true,"ah":{"profile":{"bundles":[]}}}\n')
+  vfs.seed(join(dir, 'package.json'), '{"private":true,"squid":{"profile":{"bundles":[]}}}\n')
   vfs.seed(join(dir, 'cordis.yml'), '[]\n')
   if (!vfs.existsSync(profile.patchPath)) {
     vfs.seed(profile.patchPath, yaml.dump([{ insert: rows }], { schema: include.entryListSchema }))
   }
-  const appBoot = loader.load(loader.resolve('@anotherharness/ah-app-boot', root)) as {
+  const appBoot = loader.load(loader.resolve('@squidharness/squid-app-boot', root)) as {
     readProfilePatches(binName: string, profile: ProfileContext): unknown[]
   }
-  return { patches: appBoot.readProfilePatches('ah-webworker', profile), profile }
+  return { patches: appBoot.readProfilePatches('squid-webworker', profile), profile }
 }
 
 /**

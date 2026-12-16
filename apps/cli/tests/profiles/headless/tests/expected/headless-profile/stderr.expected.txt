@@ -1,1 +1,1 @@
-ah: SERVER: CLI mock provider failed
+squid: SERVER: CLI mock provider failed

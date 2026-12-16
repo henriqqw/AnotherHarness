@@ -4,7 +4,7 @@ import type { AfterPackContext, BeforePackContext } from 'app-builder-lib'
 export interface DesktopElectronBuilderConfig {
   readonly appId: string
   readonly artifactName: string
-  readonly protocols: readonly [{ readonly name: 'AnotherHarness'; readonly schemes: readonly ['ah'] }]
+  readonly protocols: readonly [{ readonly name: 'SQUID'; readonly schemes: readonly ['squid'] }]
   readonly directories: {
     readonly output: string
   }
@@ -13,10 +13,10 @@ export interface DesktopElectronBuilderConfig {
     string,
     string,
     string,
-    { readonly from: string, readonly to: 'ah', readonly filter: readonly ['**/*'] },
-    { readonly from: string, readonly to: 'ah/node_modules', readonly filter: readonly ['**/*'] },
+    { readonly from: string, readonly to: 'squid', readonly filter: readonly ['**/*'] },
+    { readonly from: string, readonly to: 'squid/node_modules', readonly filter: readonly ['**/*'] },
   ]
-  readonly extraMetadata: { readonly ahDesktopAppId: string }
+  readonly extraMetadata: { readonly squidDesktopAppId: string }
   readonly asarUnpack: readonly string[]
   readonly extraResources: readonly [
     { readonly from: string, readonly to: 'runtime' },

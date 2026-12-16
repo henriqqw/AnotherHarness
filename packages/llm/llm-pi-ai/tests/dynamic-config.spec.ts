@@ -1,15 +1,15 @@
 import { getBuiltinModels } from '@earendil-works/pi-ai/providers/all'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import LlmRuntime, { LlmAdapter } from '@anotherharness/ah-llm'
-import { credentialRef } from '@anotherharness/ah-credentials'
-import { LocalCredentialProvider } from '@anotherharness/ah-credentials-local'
+import LlmRuntime, { LlmAdapter } from '@squidharness/squid-llm'
+import { credentialRef } from '@squidharness/squid-credentials'
+import { LocalCredentialProvider } from '@squidharness/squid-credentials-local'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
-import * as LlmPiAi from '@anotherharness/ah-llm-pi-ai'
-import AuthorizationService from '@anotherharness/ah-authorization'
+import * as LlmPiAi from '@squidharness/squid-llm-pi-ai'
+import AuthorizationService from '@squidharness/squid-authorization'
 import { assemble } from './assemble.ts'
 import { closeMockServers, mockServer, textEvents } from './mock-server.ts'
 
@@ -33,7 +33,7 @@ afterEach(async () => {
 })
 
 async function home(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'ah-pi-dynamic-'))
+  const dir = await mkdtemp(join(tmpdir(), 'squid-pi-dynamic-'))
   cleanups.push(() => rm(dir, { recursive: true, force: true }))
   return dir
 }

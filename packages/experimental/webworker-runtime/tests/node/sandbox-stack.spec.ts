@@ -1,15 +1,15 @@
 /** The unchanged sandbox-local → bash-sandbox → subprocess stack over the Worker Node layer. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { SandboxBashExecutor } from '@anotherharness/ah-bash-sandbox'
-import LocalSandboxProvider from '@anotherharness/ah-sandbox-local'
-import { SandboxPolicyService } from '@anotherharness/ah-sandbox-policy'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
+import { Context } from '@squidharness/cordis'
+import { SandboxBashExecutor } from '@squidharness/squid-bash-sandbox'
+import LocalSandboxProvider from '@squidharness/squid-sandbox-local'
+import { SandboxPolicyService } from '@squidharness/squid-sandbox-policy'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
 import { MemoryVfs } from '../../src/storage/memory.ts'
 import { setActiveVfs } from '../../src/storage/active.ts'
 import { processAlive, signalProcess } from '../../src/node/process-table.ts'
-import type { ShellExecSpec, ShellExecution, ShellRunResult } from '@anotherharness/ah-shell'
+import type { ShellExecSpec, ShellExecution, ShellRunResult } from '@squidharness/squid-shell'
 
 /** Historical foreground shorthand over the unified execute() seam. */
 async function run(x: { execute(spec: ShellExecSpec): Promise<ShellExecution> }, spec: ShellExecSpec): Promise<ShellRunResult> {
@@ -19,8 +19,8 @@ async function run(x: { execute(spec: ShellExecSpec): Promise<ShellExecution> },
 
 vi.mock('node:child_process', async () => await import('../../src/node/builtin_modules/implemented/child_process.ts'))
 
-const WORKSPACE = '/ah/workspace'
-const OUTSIDE = '/ah/home'
+const WORKSPACE = '/squid/workspace'
+const OUTSIDE = '/squid/home'
 let vfs: MemoryVfs
 const contexts: Context[] = []
 
@@ -29,7 +29,7 @@ beforeEach(() => {
   setActiveVfs(vfs)
   vfs.mkdirSync(WORKSPACE, { recursive: true })
   vfs.mkdirSync(OUTSIDE, { recursive: true })
-  vfs.mkdirSync('/ah/tmp', { recursive: true })
+  vfs.mkdirSync('/squid/tmp', { recursive: true })
   vi.spyOn(process, 'kill').mockImplementation((pid: number, signal?: string | number): true => {
     if (signal === 0) {
       if (processAlive(pid)) return true
@@ -67,7 +67,7 @@ describe('Worker Landlock through the production sandbox stack', () => {
     }))
     expect(allowed.sandbox).toEqual({ mode: 'workspace-write', denied: false, enforcement: 'full' })
     expect(vfs.readFileSync(`${WORKSPACE}/allowed.txt`, 'utf8')).toBe('workspace\n')
-    expect(vfs.readFileSync('/ah/tmp/allowed.txt', 'utf8')).toBe('temp\n')
+    expect(vfs.readFileSync('/squid/tmp/allowed.txt', 'utf8')).toBe('temp\n')
 
     const denied = await run(bash, bash.resolve({ command: `echo denied > ${OUTSIDE}/denied.txt` }))
     expect(denied.exitCode).toBe(1)

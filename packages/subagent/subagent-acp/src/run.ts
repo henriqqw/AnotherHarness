@@ -2,7 +2,7 @@
  * Fresh-process ACP subagent client. Drives one child session and owns cancellation and
  * quiescent disposal.
  *
- * @module @anotherharness/ah-subagent-acp/run
+ * @module @squidharness/squid-subagent-acp/run
  */
 
 import { randomUUID } from 'node:crypto'
@@ -16,12 +16,12 @@ import {
   type StopReason,
   type ToolKind,
 } from '@agentclientprotocol/sdk'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import { brandString } from '@anotherharness/ah-brand'
-import type { SessionId } from '@anotherharness/ah-session'
-import { AssistantOutputFold, settleRunResult, subprocessRunHandle } from '@anotherharness/ah-subagent'
-import type { SubagentResult, SubagentRun, SubagentStartRequest, SubagentStopReason } from '@anotherharness/ah-subagent'
-import type { SubprocessHandle, SubprocessOutcome, SubprocessSpawnSpec } from '@anotherharness/ah-subprocess'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import { brandString } from '@squidharness/squid-brand'
+import type { SessionId } from '@squidharness/squid-session'
+import { AssistantOutputFold, settleRunResult, subprocessRunHandle } from '@squidharness/squid-subagent'
+import type { SubagentResult, SubagentRun, SubagentStartRequest, SubagentStopReason } from '@squidharness/squid-subagent'
+import type { SubprocessHandle, SubprocessOutcome, SubprocessSpawnSpec } from '@squidharness/squid-subprocess'
 
 /** Fixed response to child permission requests: reject by default, or select the first allow option. */
 export type PermissionPolicy = 'allow' | 'reject'
@@ -44,8 +44,8 @@ export interface AcpRunSpec {
    * `DEEPSEEK_API_KEY`). Merged on top of the subprocess seam's scrubbed
    * parent env. A value here is forwarded even if its name matches the
    * credential-scrub pattern (an explicit opt-in for the child's own creds).
-   * Explicit `AH_*` entries are deployment-owned facts for the child harness
-   * (e.g. `AH_PERMISSION_MODE`); they simply merge after the scrub that
+   * Explicit `SQUID_*` entries are deployment-owned facts for the child harness
+   * (e.g. `SQUID_PERMISSION_MODE`); they simply merge after the scrub that
    * dropped their stale ambient namesakes.
    */
   env: Record<string, string>
@@ -341,7 +341,7 @@ export async function startAcpRun(request: SubagentStartRequest, spec: AcpRunSpe
   const id = brandString<SessionId>(randomUUID())
 
   // Keep diagnostics on parent stderr ('inherit'); only ACP output contributes
-  // to the result. The seam's scrub drops ambient credentials and AH_* names
+  // to the result. The seam's scrub drops ambient credentials and SQUID_* names
   // while spec.env (the child's own key, its deployment facts) merges after it.
   let child: SubprocessHandle
   try {
@@ -417,7 +417,7 @@ export async function startAcpRun(request: SubagentStartRequest, spec: AcpRunSpe
   const flags = { cancelled: false }
   let latestPermission: AcpPermissionDecision | undefined
 
-  const clientApp = createAcpClientApp({ name: 'another-harness-subagent-acp' })
+  const clientApp = createAcpClientApp({ name: 'squidharness-subagent-acp' })
     .onNotification(methods.client.session.update, ({ params }) => {
       const update = params.update
       if (update.sessionUpdate === 'agent_message_chunk') {

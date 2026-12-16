@@ -1,9 +1,9 @@
 ---
-description: "Trajectory view for the ah web client: a turn-aware event ledger with an interactive timing overview, registered into the conversation view ring."
+description: "Trajectory view for the squid web client: a turn-aware event ledger with an interactive timing overview, registered into the conversation view ring."
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-trajectory
+# @squidharness/squid-client-ui-trajectory
 
 English | [中文](README.zh.md)
 

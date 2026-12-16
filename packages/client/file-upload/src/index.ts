@@ -1,20 +1,20 @@
 /** Host file-upload service: streamed intake and Session-owned staged receipts. */
 
 import { randomUUID } from 'node:crypto'
-import type { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { FileAttachmentRef } from '@anotherharness/ah-attachment'
-import type {} from '@anotherharness/ah-client-connection'
-import type { CommandFileReceiptResolver } from '@anotherharness/ah-commands'
-import type { Session, SessionEvent, SessionId } from '@anotherharness/ah-session'
-import { Remote, RemoteError, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
+import type { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import type { FileAttachmentRef } from '@squidharness/squid-attachment'
+import type {} from '@squidharness/squid-client-connection'
+import type { CommandFileReceiptResolver } from '@squidharness/squid-commands'
+import type { Session, SessionEvent, SessionId } from '@squidharness/squid-session'
+import { Remote, RemoteError, TypertRemoteService } from '@squidharness/squid-typert-protocol'
 import { handleFileUploadHttp } from './http-route.ts'
 import { FILE_UPLOAD_PATH } from './protocol.ts'
 import type { EncodedFileUploadRequest, FileUploadReceiptId, FileUploadValue } from './types.ts'
 
 export type * from './types.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Host storage and staged-receipt service for browser file uploads. */
     fileUploads: FileUploads

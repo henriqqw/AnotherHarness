@@ -1,5 +1,5 @@
 /** Desktop client identity for one Platform account call. */
-import type { AccountClientMetadata } from '@anotherharness/ah-deepseek-account/types'
+import type { AccountClientMetadata } from '@squidharness/squid-deepseek-account/types'
 
 /**
  * Read the client build version inlined by the Desktop build.
@@ -7,9 +7,9 @@ import type { AccountClientMetadata } from '@anotherharness/ah-deepseek-account/
  * @throws Error when the build carries no client version, instead of reporting a guessed one.
  */
 export function desktopClientVersion(): string {
-  const version = process.env.AH_CLIENT_VERSION
+  const version = process.env.SQUID_CLIENT_VERSION
   if (version === undefined || version === '') {
-    throw new Error('desktop account: this application build carries no AH_CLIENT_VERSION')
+    throw new Error('desktop account: this application build carries no SQUID_CLIENT_VERSION')
   }
   return version
 }

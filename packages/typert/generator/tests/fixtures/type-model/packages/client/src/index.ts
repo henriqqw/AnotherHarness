@@ -1,4 +1,4 @@
-import { Service } from '@anotherharness/cordis'
+import { Service } from '@squidharness/cordis'
 import type HostDefault from '@fixture/host'
 import type * as Host from '@fixture/host'
 import type { AgentPhase } from '@fixture/host'
@@ -30,7 +30,7 @@ export class ClientBridge extends Service {
   }
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     clientBridge: ClientBridge
   }

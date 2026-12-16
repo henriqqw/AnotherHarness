@@ -7,9 +7,9 @@
 
 import { describe, expect, it } from 'vitest'
 import fc from 'fast-check'
-import { isJsonValue } from '@anotherharness/ah-util-values'
-import { parameterSchemaSpecToJsonSchema, validateArgs } from '@anotherharness/ah-tools'
-import type { ParameterPropertySpec, ParameterSchemaSpec, ValueSchemaSpec } from '@anotherharness/ah-tools'
+import { isJsonValue } from '@squidharness/squid-util-values'
+import { parameterSchemaSpecToJsonSchema, validateArgs } from '@squidharness/squid-tools'
+import type { ParameterPropertySpec, ParameterSchemaSpec, ValueSchemaSpec } from '@squidharness/squid-tools'
 
 /** Remove parameter-only requiredness before nesting a schema as an array item. */
 function asValueSchema(prop: ParameterPropertySpec): ValueSchemaSpec {

@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/engineering-principles.md
 /engineering-principles:
-  en: a946195674d61ddd
-  zh: 75e59aa1c490fff9
+  en: c6de26bb0392bb46
+  zh: 976540b6dc9d5035
 /engineering-principles/solid-in-a-plugin-architecture:
   en: c1e71c96edecc574
   zh: d09ed5893852938b

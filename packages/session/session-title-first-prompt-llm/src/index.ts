@@ -1,15 +1,15 @@
 /** First-human-message model provider for `ctx.sessionTitle`. */
 
 /* jscpd:ignore-start -- both shipped providers import the same shared packages. */
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { LlmResolvedModelInfo, ReasoningEffortId } from '@anotherharness/ah-llm'
-import { assertNever } from '@anotherharness/ah-util-values'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { LlmResolvedModelInfo, ReasoningEffortId } from '@squidharness/squid-llm'
+import { assertNever } from '@squidharness/squid-util-values'
 import {
   normalizeSessionTitle,
   SessionTitleProviderId,
   type SessionTitleUserMessage,
-} from '@anotherharness/ah-session-title'
+} from '@squidharness/squid-session-title'
 import {
   executeSessionTitleLlm,
   resolveSessionTitleLlmConfig,
@@ -17,7 +17,7 @@ import {
   type ResolvedSessionTitleLlmConfig,
   type SessionTitleLlmConfig,
   type SessionTitleLlmResponse,
-} from '@anotherharness/ah-session-title-llm'
+} from '@squidharness/squid-session-title-llm'
 /* jscpd:ignore-end */
 
 export const name = 'session-title-first-prompt-llm'

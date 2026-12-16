@@ -7,20 +7,20 @@
  * disposal removes the contribution (HMR safety). The same plugin registers
  * its Settings row and invalidates that row on host settings changes.
  */
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { TestRemote } from '@anotherharness/ah-client-test-runtime'
-import { remoteDefaultResponses } from '@anotherharness/ah-client-test-runtime/src/assembly/remote-default-responses.ts'
-import { RemoteMock } from '@anotherharness/ah-remote-mock'
-import { apply as settingsApply, inject as settingsInject } from '@anotherharness/ah-client-ui-settings/client'
-import type { CommandDecoration, PopupSelectSpec } from '@anotherharness/ah-client-ui-commands/client'
-import { PopupSelectController } from '@anotherharness/ah-client-ui-commands/client'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { TestRemote } from '@squidharness/squid-client-test-runtime'
+import { remoteDefaultResponses } from '@squidharness/squid-client-test-runtime/src/assembly/remote-default-responses.ts'
+import { RemoteMock } from '@squidharness/squid-remote-mock'
+import { apply as settingsApply, inject as settingsInject } from '@squidharness/squid-client-ui-settings/client'
+import type { CommandDecoration, PopupSelectSpec } from '@squidharness/squid-client-ui-commands/client'
+import { PopupSelectController } from '@squidharness/squid-client-ui-commands/client'
 import type {
   PermissionCatalog, PermissionSelection,
-} from '@anotherharness/ah-permission-presets/client'
+} from '@squidharness/squid-permission-presets/client'
 import {
   PermissionRow, type PermissionRowInjected,
 } from '../src/client/PermissionRow.tsx'

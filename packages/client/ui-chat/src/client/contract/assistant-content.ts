@@ -1,4 +1,4 @@
-import type { AssistantBlock } from '@anotherharness/ah-client-ui-conversation/client'
+import type { AssistantBlock } from '@squidharness/squid-client-ui-conversation/client'
 
 /**
  * Test whether Assistant blocks contain a user-facing reply rather than only

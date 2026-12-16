@@ -21,23 +21,23 @@ describe.skipIf(!built)('built workflow PTC runtime', () => {
     const driverRoot = await mkdtemp(join(packageRoot, '.built-runtime-'))
     let root: string | undefined
     try {
-      root = await mkdtemp(join(homedir(), '.ah-built-workflow-'))
+      root = await mkdtemp(join(homedir(), '.squid-built-workflow-'))
       const cwd = join(root, 'workspace')
       const outside = join(root, 'outside.txt')
       await mkdir(cwd)
       await writeFile(outside, 'unchanged')
       const driver = join(driverRoot, 'driver.mjs')
       await writeFile(driver, `
-import { Context } from '@anotherharness/cordis'
-import PtcWorkflowEngine from '@anotherharness/ah-workflow-ptc'
+import { Context } from '@squidharness/cordis'
+import PtcWorkflowEngine from '@squidharness/squid-workflow-ptc'
 const ctx = new Context()
 try {
   for (const name of ['session', 'session-projection', 'agent', 'system-prompt', 'fs-local', 'working-directory', 'subprocess-local', 'sandbox-local']) {
-    await ctx.plugin((await import('@anotherharness/ah-' + name)).default, {})
+    await ctx.plugin((await import('@squidharness/squid-' + name)).default, {})
   }
-  await ctx.plugin((await import('@anotherharness/ah-sandbox-policy')).default, { mode: 'read-only', workspaceRoot: process.argv[2] })
-  await ctx.plugin((await import('@anotherharness/ah-ptc-runtime-node')).default, {})
-  await ctx.plugin((await import('@anotherharness/ah-subagent')).default, {})
+  await ctx.plugin((await import('@squidharness/squid-sandbox-policy')).default, { mode: 'read-only', workspaceRoot: process.argv[2] })
+  await ctx.plugin((await import('@squidharness/squid-ptc-runtime-node')).default, {})
+  await ctx.plugin((await import('@squidharness/squid-subagent')).default, {})
   let selectedStarts = 0
   ctx.subagents.registerProvider({
     name: 'built-selected',

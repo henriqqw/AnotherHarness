@@ -2,10 +2,10 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import TypertRegistry from '@anotherharness/ah-typert-registry'
-import type { TypertContribution } from '@anotherharness/ah-typert-registry/types'
-import { EVENT_API, SERVICE_API, TYPE_API } from '@anotherharness/ah-tool-cordis/src/api-catalog.ts'
+import { Context } from '@squidharness/cordis'
+import TypertRegistry from '@squidharness/squid-typert-registry'
+import type { TypertContribution } from '@squidharness/squid-typert-registry/types'
+import { EVENT_API, SERVICE_API, TYPE_API } from '@squidharness/squid-tool-cordis/src/api-catalog.ts'
 import { WorkspaceAnalyzer } from '../src/analyzer.ts'
 import { FaceModelEmitter } from '../src/emitter.ts'
 
@@ -16,16 +16,16 @@ afterEach(() => {
   for (const root of temporaryRoots.splice(0)) rmSync(root, { recursive: true, force: true })
 })
 
-describe('model-driven ah-tools generation', () => {
+describe('model-driven squid-tools generation', () => {
   it('round-trips the complete service and event structure through the runtime registry', { timeout: 30_000 }, async () => {
     const workspace = new WorkspaceAnalyzer({
       root: workspaceRoot,
       faces: ['host'],
-      packages: ['@anotherharness/ah-tools'],
+      packages: ['@squidharness/squid-tools'],
     }).analyze()
     const host = workspace.faces.find(candidate => candidate.face === 'host')
-    if (host === undefined) throw new Error('ah-tools has no analyzed host face')
-    const artifact = new FaceModelEmitter(host).emit('@anotherharness/ah-tools')
+    if (host === undefined) throw new Error('squid-tools has no analyzed host face')
+    const artifact = new FaceModelEmitter(host).emit('@squidharness/squid-tools')
 
     const root = mkdtempSync(join(import.meta.dirname, '.generated-tools-'))
     temporaryRoots.push(root)
@@ -38,7 +38,7 @@ describe('model-driven ah-tools generation', () => {
     const ctx = new Context()
     await ctx.plugin(TypertRegistry)
     const dispose = ctx.typert.register(generated.TYPERT)
-    const record = ctx.typert.getPackage('@anotherharness/ah-tools', 'host')
+    const record = ctx.typert.getPackage('@squidharness/squid-tools', 'host')
     const service = record?.model.services.find(candidate => candidate.key === 'tools')
     expect(service).toBeDefined()
     expect({
@@ -71,6 +71,6 @@ describe('model-driven ah-tools generation', () => {
     )
 
     await dispose()
-    expect(ctx.typert.getPackage('@anotherharness/ah-tools', 'host')).toBeUndefined()
+    expect(ctx.typert.getPackage('@squidharness/squid-tools', 'host')).toBeUndefined()
   })
 })

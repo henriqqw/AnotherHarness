@@ -1,6 +1,6 @@
 /** Block-indexed hierarchy for one live or durable Assistant stream. */
 
-import type { StreamChunk } from '@anotherharness/ah-llm'
+import type { StreamChunk } from '@squidharness/squid-llm'
 import type { InspectorRow } from '../table-model.ts'
 import { INSPECTOR_PREVIEW_LIMIT } from '../format.ts'
 

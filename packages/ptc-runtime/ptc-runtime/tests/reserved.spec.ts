@@ -4,7 +4,7 @@ import {
   PORTABLE_RESERVED_WORDS,
   RESERVED_BINDING_GLOBALS,
   RESERVED_ERROR_MEMBERS,
-} from '@anotherharness/ah-ptc-runtime'
+} from '@squidharness/squid-ptc-runtime'
 
 /**
  * The Service Definition owns the portable-identifier exclusion sets so every backend
@@ -15,7 +15,7 @@ import {
 describe('seam-owned portable identifier exclusions', () => {
   it('RESERVED_BINDING_GLOBALS covers each backend-owned slot', () => {
     expect(RESERVED_BINDING_GLOBALS.has('console')).toBe(true)
-    expect(RESERVED_BINDING_GLOBALS.has('__ah_main__')).toBe(true)
+    expect(RESERVED_BINDING_GLOBALS.has('__squid_main__')).toBe(true)
     expect(RESERVED_BINDING_GLOBALS.has('__builtins__')).toBe(true)
     expect(RESERVED_BINDING_GLOBALS.has('__name__')).toBe(true)
     expect(RESERVED_BINDING_GLOBALS.has('__debug__')).toBe(true)

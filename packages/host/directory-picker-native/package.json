@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-host-directory-picker-native",
-  "description": "Native-OS-chooser backend of the directory-picker seam for the AnotherHarness web GUI host",
+  "name": "@squidharness/squid-host-directory-picker-native",
+  "description": "Native-OS-chooser backend of the directory-picker seam for the SQUID web GUI host",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -32,15 +32,15 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-host-directory-picker": "workspace:*",
-    "@anotherharness/ah-native-command": "workspace:*",
+    "@squidharness/squid-host-directory-picker": "workspace:*",
+    "@squidharness/squid-native-command": "workspace:*",
     "koffi": "3.1.1"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
+    "@squidharness/cordis": "workspace:~",
     "tsx": "^4.23.13"
   }
 }

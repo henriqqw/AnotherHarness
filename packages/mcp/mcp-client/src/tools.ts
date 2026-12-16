@@ -15,14 +15,14 @@
 import { createHash } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
 import { specTypeSchemas, type Client, type ImageContent } from '@modelcontextprotocol/client'
-import type { Context } from '@anotherharness/cordis'
-import { isImageAdmissionError } from '@anotherharness/ah-attachment'
-import type { AttachmentStore, ImageAttachmentRef, ImageMediaType, SaveImageAttachment } from '@anotherharness/ah-attachment'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import type { ToolDefinition, ToolExecution, ToolExecutionResult } from '@anotherharness/ah-tools'
-import { assertSupportedJsonSchema } from '@anotherharness/ah-tools'
-import type { JsonSchemaNode } from '@anotherharness/ah-tools'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+import type { Context } from '@squidharness/cordis'
+import { isImageAdmissionError } from '@squidharness/squid-attachment'
+import type { AttachmentStore, ImageAttachmentRef, ImageMediaType, SaveImageAttachment } from '@squidharness/squid-attachment'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import type { ToolDefinition, ToolExecution, ToolExecutionResult } from '@squidharness/squid-tools'
+import { assertSupportedJsonSchema } from '@squidharness/squid-tools'
+import type { JsonSchemaNode } from '@squidharness/squid-tools'
+import type { JsonValue } from '@squidharness/squid-util-values'
 
 /** Resolved options relevant to tool bridging. */
 export interface ToolBridgeOptions {

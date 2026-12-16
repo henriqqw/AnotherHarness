@@ -1,12 +1,12 @@
 /** What the browser half registers, when, and that it all leaves with the fiber. */
 
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import { resolveSlotLabel } from '@anotherharness/ah-client-ui-slots'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import { RemoteError, TestRemote } from '@anotherharness/ah-client-test-runtime'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { apply as settingsApply, inject as settingsInject } from '@anotherharness/ah-client-ui-settings/client'
+import { resolveSlotLabel } from '@squidharness/squid-client-ui-slots'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import { RemoteError, TestRemote } from '@squidharness/squid-client-test-runtime'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { apply as settingsApply, inject as settingsInject } from '@squidharness/squid-client-ui-settings/client'
 import { apply, inject, NS } from '../src/client/index.ts'
 import type { AgentLoopCardFace } from '../src/client/index.ts'
 import { apply as hostApply } from '../src/index.ts'

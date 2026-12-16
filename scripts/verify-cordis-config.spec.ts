@@ -20,7 +20,7 @@ import {
 describe('verify-cordis-config metadata expressions', () => {
   it('accepts a disabled !!js expression', () => {
     const problems = metadataExpressionErrors(
-      { id: 'tool-bash', name: '@anotherharness/ah-tool-bash', disabled: { __jsExpr: "process.platform === 'win32'" } },
+      { id: 'tool-bash', name: '@squidharness/squid-tool-bash', disabled: { __jsExpr: "process.platform === 'win32'" } },
       '[0]',
     )
     expect(problems).toEqual([])
@@ -50,18 +50,18 @@ describe('verify-cordis-config metadata expressions', () => {
 
 describe('workspace Bundle discovery and product dependency closures', () => {
   it('discovers a Bundle outside packages/bundle from its manifest declaration', () => {
-    const fixture = mkdtempSync(join(tmpdir(), 'ah-bundle-discovery-'))
+    const fixture = mkdtempSync(join(tmpdir(), 'squid-bundle-discovery-'))
     try {
       const bundleDir = join(fixture, 'packages/subagent/example')
       const plainDir = join(fixture, 'packages/bundle/plain')
       mkdirSync(bundleDir, { recursive: true })
       mkdirSync(plainDir, { recursive: true })
       writeFileSync(join(bundleDir, 'package.json'), JSON.stringify({
-        name: '@anotherharness/ah-subagent-example',
-        ah: { bundle: { patch: './cordis.patch.yml' } },
+        name: '@squidharness/squid-subagent-example',
+        squid: { bundle: { patch: './cordis.patch.yml' } },
       }))
       writeFileSync(join(plainDir, 'package.json'), JSON.stringify({
-        name: '@anotherharness/ah-plain',
+        name: '@squidharness/squid-plain',
       }))
 
       expect(bundleManifestPaths(fixture)).toEqual([
@@ -76,55 +76,55 @@ describe('workspace Bundle discovery and product dependency closures', () => {
     const manifestPath = 'packages/subagent/example/package.json'
     const file = 'packages/subagent/example/cordis.patch.yml'
     const manifest = {
-      name: '@anotherharness/ah-subagent-example',
+      name: '@squidharness/squid-subagent-example',
       dependencies: {},
     }
-    const self = { file, name: '@anotherharness/ah-subagent-example' }
+    const self = { file, name: '@squidharness/squid-subagent-example' }
     expect(bundlePluginDependencyErrors(manifestPath, manifest, [self])).toEqual([])
     expect(bundlePluginDependencyErrors(manifestPath, manifest, [
       self,
-      { file, name: '@anotherharness/ah-missing-plugin' },
+      { file, name: '@squidharness/squid-missing-plugin' },
     ])).toEqual([
-      `${file}: @anotherharness/ah-missing-plugin must be declared in ${manifestPath} dependencies`,
+      `${file}: @squidharness/squid-missing-plugin must be declared in ${manifestPath} dependencies`,
     ])
   })
 })
 
 describe('example overlay package resolution', () => {
-  const installation = { '@anotherharness/ah-mcp-client': 'workspace:*' }
+  const installation = { '@squidharness/squid-mcp-client': 'workspace:*' }
   const workspace = {
-    '@anotherharness/ah-browser-use': 'packages/browser-use/browser-use',
-    '@anotherharness/ah-experimental-browser-use-playwright-mcp': 'packages/experimental/browser-use-playwright-mcp',
-    '@anotherharness/ah-mcp-client': 'packages/mcp/mcp-client',
+    '@squidharness/squid-browser-use': 'packages/browser-use/browser-use',
+    '@squidharness/squid-experimental-browser-use-playwright-mcp': 'packages/experimental/browser-use-playwright-mcp',
+    '@squidharness/squid-mcp-client': 'packages/mcp/mcp-client',
   }
   const browserOverlay = 'apps/cli/config/examples/browser-use/playwright.cordis.yml'
   const memoryOverlay = 'apps/cli/config/examples/mcp-memory/memorix.cordis.yml'
 
   it('AC-10: resolves an overlay that names an experimental package from workspace packages', () => {
     const references = [
-      { file: browserOverlay, name: '@anotherharness/ah-browser-use' },
-      { file: browserOverlay, name: '@anotherharness/ah-experimental-browser-use-playwright-mcp' },
+      { file: browserOverlay, name: '@squidharness/squid-browser-use' },
+      { file: browserOverlay, name: '@squidharness/squid-experimental-browser-use-playwright-mcp' },
     ]
     expect(exampleOverlayDependencyErrors(references, installation, workspace)).toEqual([])
     expect(exampleOverlayDependencyErrors([
       ...references,
-      { file: browserOverlay, name: '@anotherharness/ah-missing' },
+      { file: browserOverlay, name: '@squidharness/squid-missing' },
     ], installation, workspace)).toEqual([
-      `${browserOverlay}: @anotherharness/ah-missing must be declared in the workspace: `
+      `${browserOverlay}: @squidharness/squid-missing must be declared in the workspace: `
       + 'an example overlay that names an experimental package runs from a source checkout',
     ])
   })
 
-  it('AC-10: keeps every other overlay on the packages the ah installation declares', () => {
+  it('AC-10: keeps every other overlay on the packages the squid installation declares', () => {
     expect(exampleOverlayDependencyErrors([
-      { file: memoryOverlay, name: '@anotherharness/ah-mcp-client' },
+      { file: memoryOverlay, name: '@squidharness/squid-mcp-client' },
     ], installation, workspace)).toEqual([])
     expect(exampleOverlayDependencyErrors([
-      { file: browserOverlay, name: '@anotherharness/ah-experimental-browser-use-playwright-mcp' },
-      { file: memoryOverlay, name: '@anotherharness/ah-mcp-client' },
-      { file: memoryOverlay, name: '@anotherharness/ah-browser-use' },
+      { file: browserOverlay, name: '@squidharness/squid-experimental-browser-use-playwright-mcp' },
+      { file: memoryOverlay, name: '@squidharness/squid-mcp-client' },
+      { file: memoryOverlay, name: '@squidharness/squid-browser-use' },
     ], installation, workspace)).toEqual([
-      `${memoryOverlay}: @anotherharness/ah-browser-use must be declared in `
+      `${memoryOverlay}: @squidharness/squid-browser-use must be declared in `
       + 'apps/cli/package.json dependencies or a bundle manifest',
     ])
   })
@@ -135,47 +135,47 @@ describe('package-owned Loader test dependency closures', () => {
     const manifestPath = 'packages/example/owner/package.json'
     const file = 'packages/example/owner/tests/fixtures/cordis.yml'
     const manifest = {
-      name: '@anotherharness/ah-owner',
+      name: '@squidharness/squid-owner',
       dependencies: {},
       devDependencies: {
-        '@anotherharness/ah-declared': 'workspace:^',
+        '@squidharness/squid-declared': 'workspace:^',
       },
     }
     expect(packageTestPluginDependencyErrors(manifestPath, manifest, [
-      { file, name: '@anotherharness/ah-owner' },
-      { file, name: '@anotherharness/ah-declared' },
-      { file, name: '@anotherharness/ah-missing' },
+      { file, name: '@squidharness/squid-owner' },
+      { file, name: '@squidharness/squid-declared' },
+      { file, name: '@squidharness/squid-missing' },
     ])).toEqual([
-      `${file}: @anotherharness/ah-missing must be declared in ${manifestPath} dependencies or devDependencies`,
+      `${file}: @squidharness/squid-missing must be declared in ${manifestPath} dependencies or devDependencies`,
     ])
   })
 
   it('requires executable package test fixtures to declare their bare imports', () => {
-    const fixture = mkdtempSync(join(tmpdir(), 'ah-package-test-entrypoint-'))
+    const fixture = mkdtempSync(join(tmpdir(), 'squid-package-test-entrypoint-'))
     try {
       const packageDir = join(fixture, 'packages/example/owner')
       const driverDir = join(packageDir, 'tests/fixtures/loader')
       mkdirSync(driverDir, { recursive: true })
       writeFileSync(join(packageDir, 'package.json'), JSON.stringify({
-        name: '@anotherharness/ah-owner',
+        name: '@squidharness/squid-owner',
         devDependencies: {
-          '@anotherharness/ah-declared': 'workspace:^',
+          '@squidharness/squid-declared': 'workspace:^',
         },
       }))
       writeFileSync(join(driverDir, 'driver.ts'), [
-        "import '@anotherharness/ah-owner'",
-        "import '@anotherharness/ah-declared'",
-        "import '@anotherharness/ah-missing'",
+        "import '@squidharness/squid-owner'",
+        "import '@squidharness/squid-declared'",
+        "import '@squidharness/squid-missing'",
       ].join('\n'))
       writeFileSync(join(driverDir, 'cordis.yml'), '[]\n')
-      writeFileSync(join(driverDir, 'fixture.mjs'), "import '@anotherharness/ah-declared'\n")
+      writeFileSync(join(driverDir, 'fixture.mjs'), "import '@squidharness/squid-declared'\n")
       const unrelatedDir = join(packageDir, 'tests/fixtures/unrelated')
       mkdirSync(unrelatedDir, { recursive: true })
-      writeFileSync(join(unrelatedDir, 'driver.ts'), "import '@anotherharness/ah-unrelated'\n")
+      writeFileSync(join(unrelatedDir, 'driver.ts'), "import '@squidharness/squid-unrelated'\n")
 
       expect(packageTestFixtureDependencyErrors(fixture)).toEqual([
         'packages/example/owner/tests/fixtures/loader/driver.ts: '
-        + '@anotherharness/ah-missing must be declared in '
+        + '@squidharness/squid-missing must be declared in '
         + 'packages/example/owner/package.json dependencies or devDependencies',
       ])
     } finally {
@@ -184,7 +184,7 @@ describe('package-owned Loader test dependency closures', () => {
   })
 
   it('fails loud when package-owned Loader fixtures disappear from the scan', () => {
-    const fixture = mkdtempSync(join(tmpdir(), 'ah-empty-package-test-entrypoint-'))
+    const fixture = mkdtempSync(join(tmpdir(), 'squid-empty-package-test-entrypoint-'))
     try {
       expect(packageTestFixtureDependencyErrors(fixture)).toEqual([
         'package test fixture dependency scan found no package-owned Loader configs',

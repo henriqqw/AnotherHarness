@@ -1,12 +1,12 @@
 /** Host registration for the browser theme preference and pre-plugin palette. */
-import type {} from '@anotherharness/ah-settings'
+import type {} from '@squidharness/squid-settings'
 
-import type { Volatile } from '@anotherharness/cordis'
+import type { Volatile } from '@squidharness/cordis'
 import type { ThemePreference } from './theme-settings.ts'
-import z from '@anotherharness/schemastery'
+import z from '@squidharness/schemastery'
 
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-host-webserver'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-host-webserver'
 import { bootThemeInjections } from './boot-theme.ts'
 import { DEFAULT_PREFERENCE, FONT_SIZE_SPECS, fontSizeSchema, THEME_PREFERENCES } from './theme-settings.ts'
 

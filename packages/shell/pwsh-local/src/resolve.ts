@@ -5,7 +5,7 @@
  * resolved differently from the code under test could exempt a file whose
  * suites actually run.
  *
- * @module @anotherharness/ah-pwsh-local/resolve
+ * @module @squidharness/squid-pwsh-local/resolve
  */
 
 import { lstatSync } from 'node:fs'

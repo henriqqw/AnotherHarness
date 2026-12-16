@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import type { McpServer } from '@agentclientprotocol/sdk'
-import type { Config as McpClientConfig } from '@anotherharness/ah-mcp-client'
+import type { Config as McpClientConfig } from '@squidharness/squid-mcp-client'
 import { mountAcpMcpServers } from '../src/mcp.ts'
 
 /** Context stand-in that captures validated MCP configs without opening transports. */

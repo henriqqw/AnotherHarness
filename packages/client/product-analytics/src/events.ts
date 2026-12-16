@@ -1,6 +1,6 @@
 /** Desktop analytics fields selected by product event owners. */
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { MessageId } from '@anotherharness/ah-llm/brand'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { MessageId } from '@squidharness/squid-llm/brand'
 
 /** Event names and their selected product attributes. */
 export interface ProductEventMap {

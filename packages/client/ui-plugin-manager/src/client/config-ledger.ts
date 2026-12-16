@@ -6,8 +6,8 @@
  * locale and keeps its snapshot until one of them moves.
  */
 
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import { resolveSlotLabel, type HostObservable } from '@anotherharness/ah-client-ui-slots'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import { resolveSlotLabel, type HostObservable } from '@squidharness/squid-client-ui-slots'
 import type {} from './slot-contract.ts'
 
 /** One official plugin as the page lists it: its registration id and its title in the active locale. */

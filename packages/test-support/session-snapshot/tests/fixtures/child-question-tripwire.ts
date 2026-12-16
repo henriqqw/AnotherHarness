@@ -1,5 +1,5 @@
-import type { Context } from '@anotherharness/cordis'
-import '@anotherharness/ah-user-questions'
+import type { Context } from '@squidharness/cordis'
+import '@squidharness/squid-user-questions'
 
 /** Snapshot-only answerer whose invocation means the child guard failed. */
 export const name = 'child-question-tripwire'

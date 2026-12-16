@@ -1,8 +1,8 @@
 /** Account-route quota classification stays separate from API-key and third-party quota. */
-import { Context } from '@anotherharness/cordis'
-import { BlockAssembler, LlmRuntime } from '@anotherharness/ah-llm'
-import type { DeepSeekAccount } from '@anotherharness/ah-deepseek-account'
-import * as ApiKey from '@anotherharness/ah-llm-deepseek-api-key'
+import { Context } from '@squidharness/cordis'
+import { BlockAssembler, LlmRuntime } from '@squidharness/squid-llm'
+import type { DeepSeekAccount } from '@squidharness/squid-deepseek-account'
+import * as ApiKey from '@squidharness/squid-llm-deepseek-api-key'
 import { afterEach, expect, it, vi } from 'vitest'
 import * as Account from '../src/index.ts'
 

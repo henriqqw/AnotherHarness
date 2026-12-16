@@ -23,7 +23,7 @@
  * so a configuration change rebuilds the collection without forgetting who is
  * signed in.
  *
- * @module ah-llm-pi-ai/adapter
+ * @module squid-llm-pi-ai/adapter
  */
 
 import type {
@@ -43,7 +43,7 @@ import {
   LlmAdapter,
   LlmError,
   ReasoningEffortId,
-} from '@anotherharness/ah-llm'
+} from '@squidharness/squid-llm'
 import type {
   GenerateOptions,
   ImageAttachmentAccess,
@@ -56,9 +56,9 @@ import type {
   ResolvedRetryPolicy,
   StreamChunk,
   ToolSchema,
-} from '@anotherharness/ah-llm'
-import type { AttachmentStore, ImageAttachmentRef } from '@anotherharness/ah-attachment'
-import { idleWatchdog, timeoutOf } from '@anotherharness/ah-timeout'
+} from '@squidharness/squid-llm'
+import type { AttachmentStore, ImageAttachmentRef } from '@squidharness/squid-attachment'
+import { idleWatchdog, timeoutOf } from '@squidharness/squid-timeout'
 import { catalogProvider } from './catalog.ts'
 import type { ResolvedPiAiProviderProfile } from './config.ts'
 import { toPiContext } from './context.ts'

@@ -1,12 +1,12 @@
 /** Team membership, continuable-child provisioning, and roster-owned teardown. */
 
 import { randomUUID } from 'node:crypto'
-import type { Context } from '@anotherharness/cordis'
-import { brandString } from '@anotherharness/ah-brand'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { MessageId } from '@anotherharness/ah-llm'
-import type { SessionId } from '@anotherharness/ah-session'
-import { foldSubagentDescriptor } from '@anotherharness/ah-subagent'
+import type { Context } from '@squidharness/cordis'
+import { brandString } from '@squidharness/squid-brand'
+import type { Agent } from '@squidharness/squid-agent'
+import type { MessageId } from '@squidharness/squid-llm'
+import type { SessionId } from '@squidharness/squid-session'
+import { foldSubagentDescriptor } from '@squidharness/squid-subagent'
 import { errorMessage, TeamError } from './error.ts'
 import type { TeamJournal } from './journal.ts'
 import type { TeamRuntimeLifecycle } from './lifecycle.ts'

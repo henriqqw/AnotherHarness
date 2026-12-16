@@ -1,6 +1,6 @@
 /**
  * Persistent append-only lists with bounded copying and JSON checkpoint validation.
- * @module @anotherharness/ah-chunked-list
+ * @module @squidharness/squid-chunked-list
  */
 
 import { z } from 'zod'

@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-spill-local",
-  "description": "Local-filesystem implementation of the AnotherHarness spill storage seam (private session-scoped files)",
+  "name": "@squidharness/squid-spill-local",
+  "description": "Local-filesystem implementation of the SQUID spill storage seam (private session-scoped files)",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -27,19 +27,19 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-spill": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-spill": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-spill": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-spill": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

@@ -1,21 +1,21 @@
 /** Chat-owned Slot declarations and composed component props. */
 import type { RefObject } from 'react'
-import type { MessageId } from '@anotherharness/ah-llm/brand'
-import type { SessionId, SessionSeq } from '@anotherharness/ah-session/types'
-import type { PendingSubmission } from '@anotherharness/ah-api-session-controller/client'
-import type { InboxState } from '@anotherharness/ah-agent/types'
+import type { MessageId } from '@squidharness/squid-llm/brand'
+import type { SessionId, SessionSeq } from '@squidharness/squid-session/types'
+import type { PendingSubmission } from '@squidharness/squid-api-session-controller/client'
+import type { InboxState } from '@squidharness/squid-agent/types'
 import type {
   CommandNode, CompactionSummaryNode, ConversationLocationDataStore, ConversationTurnDataMap,
   ConversationGroupData, GroupSnapshot,
   MessageImageLoader, MessageImagesOwnerProps, RenderEntry, RenderMessageImages, TurnErrorNode, TurnLocation,
-} from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-ui-conversation/client'
 import type {
   HostObservable, InjectFace, KeyedSnapshotSelectorHook, PropsLocale, PropsRenderSlots, PropsRuntime,
   PropsStore, SlotHookFactory, SnapshotSelectorHook,
-} from '@anotherharness/ah-client-ui-slots'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
-import type { MarkdownFileMentions, MarkdownLabels } from '@anotherharness/ah-client-ui-primitives'
-import type {} from '@anotherharness/ah-client-ui-layout/client'
+} from '@squidharness/squid-client-ui-slots'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
+import type { MarkdownFileMentions, MarkdownLabels } from '@squidharness/squid-client-ui-primitives'
+import type {} from '@squidharness/squid-client-ui-layout/client'
 import type { createChatStore } from '../stores.ts'
 import type { ChatPresentationPolicy } from '../presentation-policy.ts'
 import type { FlowMotionRows } from '../chat/flow-motion.ts'
@@ -155,7 +155,7 @@ export interface ChatFileMentions {
   forClosing(owner: TurnTailOwnerProps, sessionId: SessionId): MarkdownFileMentions | undefined
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Optional prose file-mention provider. */
     chatFileMentions: ChatFileMentions
@@ -369,7 +369,7 @@ export type ChatViewSlotProps =
 /** Full props of the durable-message image renderer. */
 export type MessageImagesProps = PropsRuntime<'conversation.message.images'> & PropsLocale<'conversation'>
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface SessionStandardProps {
     /** Selector hook over the current Conversation binding's Chat target. */
     useChat: UseChat

@@ -6,11 +6,11 @@ English | [中文](2026-10-05-shared-agents-root-instructions.zh.md)
 
 ## Problem
 
-AH loads one user-global instruction file, `$AH_HOME/AGENTS.md`. People who run several agent tools keep the instructions they share across those tools in the shared agent configuration root (`~/.agents/AGENTS.md`, or `$AH_AGENTS_HOME`) that `ah-skill-filesystem` already scans for skills. Those instructions reached AH only when the person copied or symlinked them into the harness home, which duplicates one source of truth into AH-owned data and leaves no way to tell which copy a session loaded.
+SQUID loads one user-global instruction file, `$SQUID_HOME/AGENTS.md`. People who run several agent tools keep the instructions they share across those tools in the shared agent configuration root (`~/.agents/AGENTS.md`, or `$SQUID_AGENTS_HOME`) that `squid-skill-filesystem` already scans for skills. Those instructions reached SQUID only when the person copied or symlinked them into the harness home, which duplicates one source of truth into SQUID-owned data and leaves no way to tell which copy a session loaded.
 
 ## Decision
 
-The user-global instruction scope has two ordered roots: `$AH_HOME/AGENTS.md` first, then `<agentsHome>/AGENTS.md`. The instruction loader resolves the harness home from `$AH_HOME` or `~/.ah`, and `agentsHome` from `$AH_AGENTS_HOME` or `~/.agents`. `resolveAgentsHome` and `agentsHomeDisplay` in `ah-home-paths` own that resolution for both `ah-agent-instructions` and `ah-skill-filesystem`, so the shared root has one resolver whose tilde expansion and blank-environment handling match the harness home.
+The user-global instruction scope has two ordered roots: `$SQUID_HOME/AGENTS.md` first, then `<agentsHome>/AGENTS.md`. The instruction loader resolves the harness home from `$SQUID_HOME` or `~/.squid`, and `agentsHome` from `$SQUID_AGENTS_HOME` or `~/.agents`. `resolveAgentsHome` and `agentsHomeDisplay` in `squid-home-paths` own that resolution for both `squid-agent-instructions` and `squid-skill-filesystem`, so the shared root has one resolver whose tilde expansion and blank-environment handling match the harness home.
 
 The two files are candidates of one candidate group. They deduplicate by trimmed content, so identical copies render once from the harness home, and an unobservable candidate preserves the group's last-good state. A duplicate of budget-retained content keeps being reconciled, so deleting or changing the retained candidate promotes it; a byte-budget omission leaves that candidate and its content duplicates unprobed. The harness-home file keeps the `user-global` scope key that earlier sessions recorded; the shared file carries `agents-global`, and reconciliation probes both roots on resume, so an external edit, a removal, or a newly created file appears as a change notice instead of a new baseline.
 
@@ -20,18 +20,18 @@ A user-global scope directory is an internal reconciliation key, so it stays out
 
 ## Alternatives considered
 
-**Replace the harness-home file with the shared root.** The harness home owns AH-specific configuration, and its `AGENTS.md` is the user-global file the package documents, tests, and renders today. Removing it would drop a AH-only layer for anyone who shares instructions across tools, and sessions that recorded `user-global` state would lose their referent.
+**Replace the harness-home file with the shared root.** The harness home owns SQUID-specific configuration, and its `AGENTS.md` is the user-global file the package documents, tests, and renders today. Removing it would drop a SQUID-only layer for anyone who shares instructions across tools, and sessions that recorded `user-global` state would lose their referent.
 
-**Load the shared root only when the harness-home file is absent.** The two files then alternate as the session-visible user-global file, which makes a AH-specific file silently suppress the shared one instead of composing with it.
+**Load the shared root only when the harness-home file is absent.** The two files then alternate as the session-visible user-global file, which makes a SQUID-specific file silently suppress the shared one instead of composing with it.
 
 **Load the shared file as a second candidate name in the harness home.** `instructionFileCandidates` names files within one directory; the two roots are different directories, so the option cannot express this chain without redefining candidate semantics.
 
-**Rely on path identity instead of content for the duplicate case.** The common layout is `$AH_HOME/AGENTS.md` symlinked to `~/.agents/AGENTS.md`, which is two paths for one file. Path identity drops neither, so the same text would render twice under two display labels.
+**Rely on path identity instead of content for the duplicate case.** The common layout is `$SQUID_HOME/AGENTS.md` symlinked to `~/.agents/AGENTS.md`, which is two paths for one file. Path identity drops neither, so the same text would render twice under two display labels.
 
 ## Consequences
 
 - Shared instructions load without a copy or symlink, and the symlinked layout still renders once, from the harness home.
 - A session that started before this change receives one transition when the shared file exists with content that differs from the harness-home file.
-- `ah-agent-instructions` exposes no `ahHome` or `agentsHome` config field; its two roots are process policy. `ah-skill-filesystem` retains its explicit home fields, which select that provider's own skill roots.
+- `squid-agent-instructions` exposes no `squidHome` or `agentsHome` config field; its two roots are process policy. `squid-skill-filesystem` retains its explicit home fields, which select that provider's own skill roots.
 - The two user-global files share one fate on probe failure: the group preserves its last-good state together, because one digest decides which member renders.
-- `packages/context/agent-instructions/tests/agent-instructions.spec.ts` pins the two-root order, content deduplication, duplicate promotion after the retained candidate changes or disappears, the global delta wording, the `replace` and `remove` transitions, `$AH_AGENTS_HOME` resolution, the `~/.agents` display label, and the escaped project directory name.
+- `packages/context/agent-instructions/tests/agent-instructions.spec.ts` pins the two-root order, content deduplication, duplicate promotion after the retained candidate changes or disappears, the global delta wording, the `replace` and `remove` transitions, `$SQUID_AGENTS_HOME` resolution, the `~/.agents` display label, and the escaped project directory name.

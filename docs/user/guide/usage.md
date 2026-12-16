@@ -38,4 +38,4 @@ Deleting a conversation removes its usage, and an open Usage section refreshes. 
 
 ## Configuration
 
-The Host plugin `@anotherharness/ah-session-usage` accepts `backfillConcurrency` (conversations read at once while indexing, default 2) and `heatmapDays` (heatmap length, a multiple of 7, default 84). See the [package README](../../../packages/session/session-usage/README.md).
+The Host plugin `@squidharness/squid-session-usage` accepts `backfillConcurrency` (conversations read at once while indexing, default 2) and `heatmapDays` (heatmap length, a multiple of 7, default 84). See the [package README](../../../packages/session/session-usage/README.md).

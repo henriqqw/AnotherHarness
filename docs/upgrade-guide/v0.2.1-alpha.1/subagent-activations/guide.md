@@ -31,8 +31,8 @@ The published `@anotherharness/ah-subagent-in-process-driver` package is removed
 3. For host code that must await a result, replace `ctx.subagents.start()` or `startContinuable()` with `startActivation()` and caller delivery. Given a composed service and live parent:
 
    ```ts
-   import type { Agent } from '@anotherharness/ah-agent'
-   import type SubagentRuntime from '@anotherharness/ah-subagent'
+   import type { Agent } from '@squidharness/squid-agent'
+   import type SubagentRuntime from '@squidharness/squid-subagent'
 
    async function collect(subagents: SubagentRuntime, parent: Agent, signal: AbortSignal) {
      const activation = await subagents.startActivation({

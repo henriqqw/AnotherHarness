@@ -18,14 +18,14 @@
 
 - id: shell-env
   config:
-    ahHome: './.ah-home'
+    squidHome: './.squid-home'
 
 - id: agent-instructions
   disabled: true
 
 - id: skill-filesystem
   config:
-    ahHome: './.ah-home'
+    squidHome: './.squid-home'
     agentsHome: './.agents-home'
 
 - id: session-persistence-jsonl

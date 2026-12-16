@@ -1,7 +1,7 @@
 /** Select and log permanent image omissions in current model-request order. */
 
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import type { Session, SessionSeq } from '@anotherharness/ah-session'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import type { Session, SessionSeq } from '@squidharness/squid-session'
 import type { ImageOffloadTarget } from './projection.ts'
 
 /**

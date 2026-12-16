@@ -1,6 +1,6 @@
 /** Tab-local zoom preferences for renderers without additional view state. */
-import { defineStore, type EngineStoreHandle } from '@anotherharness/ah-client-store'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
+import { defineStore, type EngineStoreHandle } from '@squidharness/squid-client-store'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
 import { FIT_WIDTH, type ZoomPreference } from './types.ts'
 
 /** Tab-lifetime callback supplied by a zoomable renderer registration. */

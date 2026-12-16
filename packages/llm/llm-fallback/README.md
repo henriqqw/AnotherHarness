@@ -3,13 +3,13 @@ description: "The fallback executor for users and maintainers who want a limited
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-llm-fallback
+# @squidharness/squid-llm-fallback
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-Mount `@anotherharness/ah-llm-fallback` to continue a rate- or quota-limited model request on the first eligible route of an ordered chain the user configured. The switch happens inside the same turn and step, a later turn returns to the primary model once its cooldown ends, and every route change is a durable `llm/fallback` event written before the request it explains. The chain is empty by default, which disables the plugin.
+Mount `@squidharness/squid-llm-fallback` to continue a rate- or quota-limited model request on the first eligible route of an ordered chain the user configured. The switch happens inside the same turn and step, a later turn returns to the primary model once its cooldown ends, and every route change is a durable `llm/fallback` event written before the request it explains. The chain is empty by default, which disables the plugin.
 
 ## Table of Contents
 
@@ -29,13 +29,13 @@ Mount this plugin when a user holds working credentials for more than one provid
 
 ### When to choose it
 
-Choose it for agent runs where a provider limit should not stop the conversation. Skip it when every request must stay on one route; `ah-llm-retry` alone then keeps recovering the same route. Direct `ctx.llm.stream()` callers and out-of-process subagents do not use the chain.
+Choose it for agent runs where a provider limit should not stop the conversation. Skip it when every request must stay on one route; `squid-llm-retry` alone then keeps recovering the same route. Direct `ctx.llm.stream()` callers and out-of-process subagents do not use the chain.
 
 ### Minimal configuration
 
 ```yaml
 - id: llm-fallback
-  name: '@anotherharness/ah-llm-fallback'
+  name: '@squidharness/squid-llm-fallback'
   config:
     chain:
       - { provider: deepseek-official, model: deepseek-chat }
@@ -106,7 +106,7 @@ The user's chain is the only source of routes, and the Session log is the only s
 - [Spec llm/0003](../../../specs/llm/0003-named-model-combos.md) — named model combos.
 - [User-configured model fallback](../../../.agents/notes/implemented/feature/2026-12-14-user-configured-model-fallback.md) — the decision record.
 - [Bounded LLM request recovery](../../../.agents/notes/implemented/architecture/2026-06-21-bounded-llm-request-recovery.md) — the same-route recovery this package extends.
-- [ah-llm-retry](../llm-retry/README.md) — the same-route retry executor that runs before a fallback.
+- [squid-llm-retry](../llm-retry/README.md) — the same-route retry executor that runs before a fallback.
 
 -----
 

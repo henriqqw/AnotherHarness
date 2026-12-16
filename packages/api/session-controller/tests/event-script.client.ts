@@ -1,18 +1,18 @@
 import {
   ToolCallId, createMessage, createToolResultMessage, createUserMessage,
-} from '@anotherharness/ah-llm'
-import { SessionSeq } from '@anotherharness/ah-session/types'
+} from '@squidharness/squid-llm'
+import { SessionSeq } from '@squidharness/squid-session/types'
 // Minimal SessionEvent builders for orchestration tests (shape mirrors what the
 // host emits; only the fields the object layer reads).
-import type { ContentBlock } from '@anotherharness/ah-llm/types'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
+import type { ContentBlock } from '@squidharness/squid-llm/types'
+import type { SessionEvent } from '@squidharness/squid-session/types'
 import type {
   SessionEventEntry,
   SessionPage,
   SessionWireEvent,
 } from '../src/types.ts'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'compact-checkpoint': { kind: 'compact-checkpoint'; compactionId: string }
   }

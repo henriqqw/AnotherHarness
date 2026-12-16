@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-client-store",
+  "name": "@squidharness/squid-client-store",
   "description": "React-free observable and snapshot-store contracts with the shared Zustand/Immer engine",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -23,10 +23,10 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
+    "@squidharness/cordis": "workspace:~",
     "zustand": "~4.5.7",
     "immer": "^10.1.1"
   },

@@ -4,10 +4,10 @@
  * target metadata for matching queued and live invalidations.
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { Deque } from '@anotherharness/ah-deque'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import type { FsObservation, FsTarget } from '@anotherharness/ah-fs'
+import type { Context } from '@squidharness/cordis'
+import { Deque } from '@squidharness/squid-deque'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import type { FsObservation, FsTarget } from '@squidharness/squid-fs'
 import type { WorkspaceFileWatchFrame } from './types.ts'
 
 /** One target invalidation, optionally carrying its instrumented observation. */

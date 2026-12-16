@@ -1,19 +1,19 @@
 /** Source-safe browser registration of the mods band: the Remote stream behind a store, the dock entry, the press. */
 
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-api-remotes/client'
-import type {} from '@anotherharness/ah-api-session-controller/client'
-import type {} from '@anotherharness/ah-client-locale/client'
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-experimental-claude-code-mods/remote'
-import type { SurfaceSnapshot } from '@anotherharness/ah-experimental-claude-code-mods/types'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { TypertRemoteContribution } from '@anotherharness/ah-typert-protocol'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-api-remotes/client'
+import type {} from '@squidharness/squid-api-session-controller/client'
+import type {} from '@squidharness/squid-client-locale/client'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-experimental-claude-code-mods/remote'
+import type { SurfaceSnapshot } from '@squidharness/squid-experimental-claude-code-mods/types'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { TypertRemoteContribution } from '@squidharness/squid-typert-protocol'
 import { Band, type BandInjected } from './Band.tsx'
 import { en, NS, zh, type ModsBandKey } from './locales.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Chrome copy around a mod's band. */
     'claude-code-mods': ModsBandKey

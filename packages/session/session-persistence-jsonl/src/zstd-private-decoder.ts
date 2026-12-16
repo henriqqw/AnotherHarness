@@ -1,6 +1,6 @@
 /**
  * Node-private synchronous Zstandard frame decoder optimization.
- * @module ah-session-persistence-jsonl/zstd-private-decoder
+ * @module squid-session-persistence-jsonl/zstd-private-decoder
  */
 
 import { constants as bufferConstants } from 'node:buffer'

@@ -1,10 +1,10 @@
 /**
  * Configuration vocabulary for the replay-aware basic compaction backend.
  *
- * @module @anotherharness/ah-compaction-basic/types
+ * @module @squidharness/squid-compaction-basic/types
  */
 
-import type { LlmCallConfig } from '@anotherharness/ah-llm'
+import type { LlmCallConfig } from '@squidharness/squid-llm'
 
 /** Policy fields shared by the default policy and exact model overrides. */
 export interface CompactionPolicyConfig {

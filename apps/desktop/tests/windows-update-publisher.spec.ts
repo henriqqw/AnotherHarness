@@ -34,7 +34,7 @@ const builderRequire = createRequire(require.resolve('app-builder-lib/package.js
 const { parseDn } = builderRequire('builder-util-runtime') as { parseDn: (value: string) => Map<string, string> }
 
 async function withCertificate(subject: unknown, action: (file: string, signTool: string) => Promise<void>): Promise<void> {
-  const directory = await mkdtemp(join(tmpdir(), 'ah-update-publisher-'))
+  const directory = await mkdtemp(join(tmpdir(), 'squid-update-publisher-'))
   try {
     const certificate = join(directory, 'publisher.cer')
     const signTool = join(directory, 'signtool.exe')
@@ -49,11 +49,11 @@ async function withCertificate(subject: unknown, action: (file: string, signTool
 
 describe('Windows update publisher', () => {
   beforeAll(() => {
-    vi.stubEnv('AH_DESKTOP_APP_ID', 'com.example.publisher-test')
-    vi.stubEnv('AH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN', 'https://policy.example.com')
-    vi.stubEnv('AH_DESKTOP_MANDATORY_UPDATE_CONFIG', JSON.stringify({ allowedAuthOrigins: ['https://login.example.com'] }))
-    vi.stubEnv('AH_DESKTOP_TARGET_PLATFORM', 'win32')
-    vi.stubEnv('AH_DESKTOP_UNSIGNED', '1')
+    vi.stubEnv('SQUID_DESKTOP_APP_ID', 'com.example.publisher-test')
+    vi.stubEnv('SQUID_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN', 'https://policy.example.com')
+    vi.stubEnv('SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG', JSON.stringify({ allowedAuthOrigins: ['https://login.example.com'] }))
+    vi.stubEnv('SQUID_DESKTOP_TARGET_PLATFORM', 'win32')
+    vi.stubEnv('SQUID_DESKTOP_UNSIGNED', '1')
   })
   afterAll(() => vi.unstubAllEnvs())
 
@@ -79,18 +79,18 @@ describe('Windows update publisher', () => {
     const { createElectronBuilderConfig } = await import('../electron-builder.config.mjs')
     await withCertificate({ CN: 'Publisher', O: 'Company', C: 'CN' }, async (file, signTool) => {
       const config = createElectronBuilderConfig({
-        AH_DESKTOP_APP_ID: 'com.example.publisher-test',
-        AH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://policy.example.com',
-        AH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN: 'https://policy.example.com',
-        ...(explicitTarget ? { AH_DESKTOP_TARGET_PLATFORM: 'win32' } : {}),
-        AH_DESKTOP_WINDOWS_CER_FILE: file,
-        AH_DESKTOP_WINDOWS_SIGNTOOL: signTool,
-        AH_DESKTOP_WINDOWS_KEY_CONTAINER: 'test-container',
-        AH_DESKTOP_WINDOWS_TOKEN_PIN: 'test-pin',
-        AH_DESKTOP_AUTO_UPDATE_ENV: 'production',
+        SQUID_DESKTOP_APP_ID: 'com.example.publisher-test',
+        SQUID_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://policy.example.com',
+        SQUID_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN: 'https://policy.example.com',
+        ...(explicitTarget ? { SQUID_DESKTOP_TARGET_PLATFORM: 'win32' } : {}),
+        SQUID_DESKTOP_WINDOWS_CER_FILE: file,
+        SQUID_DESKTOP_WINDOWS_SIGNTOOL: signTool,
+        SQUID_DESKTOP_WINDOWS_KEY_CONTAINER: 'test-container',
+        SQUID_DESKTOP_WINDOWS_TOKEN_PIN: 'test-pin',
+        SQUID_DESKTOP_AUTO_UPDATE_ENV: 'production',
       }, 'win32', 'x64')
       expect(config.win.forceCodeSigning).toBe(true)
-      expect(config.artifactName).toBe('another-harness-${version}-${os}-${arch}.${ext}')
+      expect(config.artifactName).toBe('squidharness-${version}-${os}-${arch}.${ext}')
       expect(typeof config.win.signtoolOptions.sign).toBe('function')
       const manager = new WindowsSignToolManager({ platformSpecificBuildOptions: config.win, getCscLink: () => undefined })
       expect(await manager.computedPublisherName.value).toEqual(['CN=Publisher,O=Company,C=CN'])

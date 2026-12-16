@@ -5,9 +5,9 @@
  */
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { TranslateNS } from '@anotherharness/ah-client-ui-slots'
-import { Button, MenuSurface, Modal } from '@anotherharness/ah-client-ui-primitives'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { TranslateNS } from '@squidharness/squid-client-ui-slots'
+import { Button, MenuSurface, Modal } from '@squidharness/squid-client-ui-primitives'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { joinEntry, nameOf, parentOf, validEntryName, type FileOperations } from './operations.ts'
 import type {} from './locales.ts'
 import css from './FilesBody.module.css'

@@ -22,11 +22,11 @@ export function handleScaffold(
   target: CdpTargetDescriptor,
 ): object | typeof CDP_METHOD_NOT_HANDLED {
   const frame = {
-    id: 'ah-inspector-host-frame',
-    loaderId: 'ah-inspector-loader',
-    url: 'ah://host',
+    id: 'squid-inspector-host-frame',
+    loaderId: 'squid-inspector-loader',
+    url: 'squid://host',
     domainAndRegistry: '',
-    securityOrigin: 'ah://host',
+    securityOrigin: 'squid://host',
     mimeType: 'text/html',
     secureContextType: 'Secure',
     crossOriginIsolatedContextType: 'NotIsolated',
@@ -66,9 +66,9 @@ export function handleScaffold(
     case 'Browser.getVersion':
       return {
         protocolVersion: '1.3',
-        product: 'ah-experimental-inspector/0',
+        product: 'squid-experimental-inspector/0',
         revision: '@experimental',
-        userAgent: 'ah-experimental-inspector',
+        userAgent: 'squid-experimental-inspector',
         jsVersion: process.versions.v8,
       }
     default:

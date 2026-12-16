@@ -1,9 +1,9 @@
 /** Fixed Escape routing into the current Conversation turn's scoped cancellation. */
-import type { ISessions, SessionBinding } from '@anotherharness/ah-api-session-controller/client'
-import type { Shortcuts } from '@anotherharness/ah-client-shortcuts/client'
-import type { UiSession } from '@anotherharness/ah-client-ui-session/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
+import type { ISessions, SessionBinding } from '@squidharness/squid-api-session-controller/client'
+import type { Shortcuts } from '@squidharness/squid-client-shortcuts/client'
+import type { UiSession } from '@squidharness/squid-client-ui-session/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { ObservableSnapshot } from '@squidharness/squid-client-store'
 import { StopSequence } from './stop-sequence.ts'
 
 /**

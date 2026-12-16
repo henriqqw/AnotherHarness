@@ -2,11 +2,11 @@
 /** The credential onboarding step owns login until dismissal or completion. */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import type { GlobalStandardProps } from '@anotherharness/ah-client-ui-slots'
-import type { ThemeSnapshot } from '@anotherharness/ah-client-ui-theme/client'
+import type { GlobalStandardProps } from '@squidharness/squid-client-ui-slots'
+import type { ThemeSnapshot } from '@squidharness/squid-client-ui-theme/client'
 import { AccountOnboarding } from '../src/client/AccountOnboarding.tsx'
 import type { AccountSnapshot } from '../src/client/AccountSection.tsx'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
 import { en } from '../src/client/locales.ts'
 
 afterEach(cleanup)

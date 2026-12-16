@@ -23,14 +23,14 @@
  * as the empty unit. Any new document path, including one whose contents are
  * unreadable or stale, suppresses the bootstrap for the whole unit. The
  * legacy file is never changed or deleted.
- * @module @anotherharness/ah-storage-json/src/per-record-unit
+ * @module @squidharness/squid-storage-json/src/per-record-unit
  */
 
 import { mkdir, readFile, readdir, rename, rm } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import type { Dirent } from 'node:fs'
-import { StorageError } from '@anotherharness/ah-storage'
-import type { KvUnit, KvUnitDescriptor } from '@anotherharness/ah-storage'
+import { StorageError } from '@squidharness/squid-storage'
+import type { KvUnit, KvUnitDescriptor } from '@squidharness/squid-storage'
 import { writeAtomic } from './atomic.ts'
 import { parseRecord, serializeRecord } from './format.ts'
 import type { UnitState } from './format.ts'

@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-spill",
-  "description": "Abstract spill storage seam (ctx.spillStore) for the AnotherHarness — save oversized tool text and return a retrieval locator",
+  "name": "@squidharness/squid-spill",
+  "description": "Abstract spill storage seam (ctx.spillStore) for the SQUID — save oversized tool text and return a retrieval locator",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -27,15 +27,15 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

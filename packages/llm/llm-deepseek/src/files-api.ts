@@ -1,7 +1,7 @@
-/** DeepSeek Files API transport. @module ah-llm-deepseek/files-api */
+/** DeepSeek Files API transport. @module squid-llm-deepseek/files-api */
 
-import { attributionHeaders, LlmError } from '@anotherharness/ah-llm'
-import type { ImageMediaType } from '@anotherharness/ah-attachment'
+import { attributionHeaders, LlmError } from '@squidharness/squid-llm'
+import type { ImageMediaType } from '@squidharness/squid-attachment'
 import { DeepSeekFileId } from './file-id.ts'
 import type { DeepSeekFileId as DeepSeekFileIdType } from './file-id.ts'
 import { messagesApiRoot, MESSAGES_FILES_BETA } from './messages-api.ts'

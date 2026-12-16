@@ -1,4 +1,4 @@
-/** Durable attachment vocabulary. @module @anotherharness/ah-attachment/types */
+/** Durable attachment vocabulary. @module @squidharness/squid-attachment/types */
 
 import type { AttachmentId, ImageVariantId } from './brand.ts'
 

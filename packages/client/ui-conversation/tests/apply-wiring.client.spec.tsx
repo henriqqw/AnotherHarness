@@ -2,11 +2,11 @@
 import { describe, expect, it, vi } from 'vitest'
 import {
   SlotTestRuntime, stubConfigForm, usePinnedBrowserLanguages,
-} from '@anotherharness/ah-client-test-runtime'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { createSnapshotStore, type ObservableSnapshot } from '@anotherharness/ah-client-store'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { apply, inject, type ViewTab } from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-client-test-runtime'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { createSnapshotStore, type ObservableSnapshot } from '@squidharness/squid-client-store'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { apply, inject, type ViewTab } from '@squidharness/squid-client-ui-conversation/client'
 
 usePinnedBrowserLanguages('zh-CN')
 

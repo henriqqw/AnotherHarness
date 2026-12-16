@@ -6,7 +6,7 @@
  * Decorative only: every icon is aria-hidden beside its visible label.
  */
 import type { ReactElement } from 'react'
-import type { DirectoryPlaceKind } from '@anotherharness/ah-api-remotes/client'
+import type { DirectoryPlaceKind } from '@squidharness/squid-api-remotes/client'
 
 /** Size and placement shared by every glyph. */
 interface GlyphProps {

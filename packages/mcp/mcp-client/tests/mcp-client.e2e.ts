@@ -1,5 +1,5 @@
 /**
- * End-to-end tests for ah-mcp-client. Exercises the REAL MCP protocol against:
+ * End-to-end tests for squid-mcp-client. Exercises the REAL MCP protocol against:
  * 1. A self-written fixture server over stdio (controlled edge cases)
  * 2. @modelcontextprotocol/server-everything (official integration test server)
  * 3. @modelcontextprotocol/server-filesystem (real filesystem operations)
@@ -14,18 +14,18 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { createMcpHandler, McpServer, type CallToolResult } from '@modelcontextprotocol/server'
 import { toNodeHandler, type NodeIncomingMessageLike } from '@modelcontextprotocol/node'
 import { z } from 'zod'
-import LocalAttachmentStore from '@anotherharness/ah-attachment-local'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import { ToolCallId, LlmAdapter, LlmRuntime } from '@anotherharness/ah-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@anotherharness/ah-llm'
-import { apply } from '@anotherharness/ah-mcp-client/src/index.ts'
-import { publicToolName } from '@anotherharness/ah-mcp-client/src/tools.ts'
-import type { Config } from '@anotherharness/ah-mcp-client'
+import LocalAttachmentStore from '@squidharness/squid-attachment-local'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import { ToolCallId, LlmAdapter, LlmRuntime } from '@squidharness/squid-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@squidharness/squid-llm'
+import { apply } from '@squidharness/squid-mcp-client/src/index.ts'
+import { publicToolName } from '@squidharness/squid-mcp-client/src/tools.ts'
+import type { Config } from '@squidharness/squid-mcp-client'
 
 const testToolSignal = new AbortController().signal
 
@@ -55,9 +55,9 @@ class ImageAdapter extends LlmAdapter {
   }
 }
 
-async function mountImageRegistry(ahHome: string): Promise<Context> {
+async function mountImageRegistry(squidHome: string): Promise<Context> {
   const ctx = await mountRegistry()
-  await ctx.plugin(LocalAttachmentStore, { ahHome })
+  await ctx.plugin(LocalAttachmentStore, { squidHome })
   await ctx.plugin(LlmRuntime)
   ctx.llm.registerAdapter(['visual'], new ImageAdapter())
   return ctx

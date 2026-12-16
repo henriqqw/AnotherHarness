@@ -6,12 +6,12 @@
  * across Loader rebuilds of the declaring chain.
  */
 import { describe, expect, onTestFinished, vi } from 'vitest'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import { ok, type RemoteMock } from '@anotherharness/ah-remote-mock'
-import type { SettingsNamespaceView } from '@anotherharness/ah-settings/types'
-import { createClientTest, type TestClient, webApp } from '@anotherharness/ah-client-test-runtime/src/assembly/index.ts'
-import { resolveSlotLabel } from '@anotherharness/ah-client-ui-slots'
-import { LOCALE_SETTINGS_NAMESPACE, LocaleSettingsSchema } from '@anotherharness/ah-client-locale/src/locale-settings.ts'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import { ok, type RemoteMock } from '@squidharness/squid-remote-mock'
+import type { SettingsNamespaceView } from '@squidharness/squid-settings/types'
+import { createClientTest, type TestClient, webApp } from '@squidharness/squid-client-test-runtime/src/assembly/index.ts'
+import { resolveSlotLabel } from '@squidharness/squid-client-ui-slots'
+import { LOCALE_SETTINGS_NAMESPACE, LocaleSettingsSchema } from '@squidharness/squid-client-locale/src/locale-settings.ts'
 import { inject } from '../src/client/index.ts'
 import type { DeveloperToolsRowInjected } from '../src/client/DeveloperToolsRow.tsx'
 import { CloseLabel, HeaderContent, TriggerContent } from '../src/client/chrome.tsx'
@@ -19,8 +19,8 @@ import { GeneralSection } from '../src/client/GeneralSection.tsx'
 import { SettingsDocumentAction } from '../src/client/SettingsDocumentAction.tsx'
 import type { SettingsDocumentActionInjected } from '../src/client/SettingsDocumentAction.tsx'
 
-const SELF = '@anotherharness/ah-client-ui-settings-general'
-const SIDEBAR = '@anotherharness/ah-client-ui-sidebar'
+const SELF = '@squidharness/squid-client-ui-settings-general'
+const SIDEBAR = '@squidharness/squid-client-ui-sidebar'
 const it = createClientTest({ roster: webApp })
 /** The whole roster's first boot pays the cold module transform of every plugin package. */
 const COLD_BOOT_TIMEOUT_MS = 60_000

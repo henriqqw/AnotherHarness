@@ -6,15 +6,15 @@
  * scope → popupFor; unknown id fails loud), both fold up on fiber disposal
  * (HMR safety), and the service satisfies the frozen CommandUiContract.
  */
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { TestSessions } from '@anotherharness/ah-client-test-runtime'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { InputTriggerSource } from '@anotherharness/ah-client-ui-input-trigger/client'
+import { TestSessions } from '@squidharness/squid-client-test-runtime'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { InputTriggerSource } from '@squidharness/squid-client-ui-input-trigger/client'
 import type { CommandUiContract } from '../src/client/contract.ts'
 import type { PopupSelectInjected } from '../src/client/PopupSelectView.tsx'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
 import { apply, CommandUiRuntime, inject } from '../src/client/index.ts'
 
 const sid = (k: string): SessionId => k as SessionId

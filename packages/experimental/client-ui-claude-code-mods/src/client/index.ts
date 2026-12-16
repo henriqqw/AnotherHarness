@@ -1,7 +1,7 @@
 /** Browser entry: mounts the bridge's Remote and registers the band above the prompt. */
 
-import type { Context } from '@anotherharness/cordis'
-import modsRemote from '@anotherharness/ah-experimental-claude-code-mods/remote'
+import type { Context } from '@squidharness/cordis'
+import modsRemote from '@squidharness/squid-experimental-claude-code-mods/remote'
 import { mountModsBand } from './mount.ts'
 
 export { inject } from './mount.ts'

@@ -1,9 +1,9 @@
 /** A window hold accepts each physical acknowledgement and releases pending consumers. */
 import { afterEach, expect, it, vi } from 'vitest'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { RemoteStream, type ClientRemote } from '@anotherharness/ah-api-gateway/client'
-import { streamMethod } from '@anotherharness/ah-remote-mock'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { RemoteStream, type ClientRemote } from '@squidharness/squid-api-gateway/client'
+import { streamMethod } from '@squidharness/squid-remote-mock'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type { TerminalRemote } from '../src/client/model.ts'
 import { TerminalWindowHold } from '../src/client/retention.ts'
 import type { TerminalRetentionFrame, WebTerminalId } from '../src/types.ts'

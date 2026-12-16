@@ -37,9 +37,9 @@ export async function verifyInstalledUpdatePackageContent(manifest: string, vers
   await verifyInstalledUpdateApplication(run.root)
   const archive = await readAsar(join(payload, 'resources/app.asar'))
   const metadata = object(await archive.readJson('package.json'))
-  const policy = resolveDesktopPolicyConfig(metadata.ahMandatoryUpdatePolicy)
-  if (metadata.name !== `ah-update-test-${run.id}` || metadata.version !== version
-    || metadata.ahDesktopAppId !== run.appId || metadata.main !== 'qualification-bootstrap.mjs'
+  const policy = resolveDesktopPolicyConfig(metadata.squidMandatoryUpdatePolicy)
+  if (metadata.name !== `squid-update-test-${run.id}` || metadata.version !== version
+    || metadata.squidDesktopAppId !== run.appId || metadata.main !== 'qualification-bootstrap.mjs'
     || metadata.type !== 'module' || policy?.authentication !== 'feishu-test') {
     throw new Error('installed update: packaged application identity, version, entry, or policy differs')
   }
@@ -49,7 +49,7 @@ export async function verifyInstalledUpdatePackageContent(manifest: string, vers
   const expectedPaths = new Set(inventory.files.map(file => file.path))
   const inspect = (node: AsarNode, path = ''): void => {
     if (path === 'node_modules' || path === 'package.json') return
-    if (node.link !== undefined || (node.unpacked === true && !path.startsWith('ah/'))) {
+    if (node.link !== undefined || (node.unpacked === true && !path.startsWith('squid/'))) {
       throw new Error('installed update: application archive contains external entries')
     }
     if (node.files !== undefined) {
@@ -59,12 +59,12 @@ export async function verifyInstalledUpdatePackageContent(manifest: string, vers
         }
         inspect(child, path === '' ? name : `${path}/${name}`)
       }
-    } else if (!path.startsWith('ah/') && !expectedPaths.has(path)) {
+    } else if (!path.startsWith('squid/') && !expectedPaths.has(path)) {
       throw new Error('installed update: application archive contains additional files')
     }
   }
   inspect(archive.header)
-  if (archive.header.files?.ah?.files === undefined) throw new Error('installed update: application archive lacks the ah runtime')
+  if (archive.header.files?.squid?.files === undefined) throw new Error('installed update: application archive lacks the squid runtime')
   for (const file of inventory.files) {
     const path = file.path.split('/').join(process.platform === 'win32' ? '\\' : '/')
     const node = archive.getFile(path, false)
@@ -83,20 +83,20 @@ export async function verifyInstalledUpdatePackageContent(manifest: string, vers
   const update = object(load(await readFile(join(payload, 'resources/app-update.yml'), 'utf8')))
   const url = `${run.origin}/${run.feedKey.slice(0, -'nightly.yml'.length)}`
   if (update.provider !== 'generic' || update.url !== url || update.channel !== 'nightly'
-    || update.updaterCacheDirName !== `ah-update-test-${run.id}-updater`
+    || update.updaterCacheDirName !== `squid-update-test-${run.id}-updater`
     || !Array.isArray(update.publisherName) || update.publisherName.length !== 1 || update.publisherName[0] !== publisher) {
     throw new Error('installed update: packaged feed, cache identity, channel, or publisher differs')
   }
   const extracted = await mkdtemp(join(dirname(payload), 'asar-'))
   extractAll(join(payload, 'resources/app.asar'), extracted)
-  const prepared = await verifyDesktopRuntime(join(run.root, version, 'ah'), version, { platform: 'win32', arch: 'x64' })
-  const runtime = readDesktopRuntime(join(extracted, 'ah'))
+  const prepared = await verifyDesktopRuntime(join(run.root, version, 'squid'), version, { platform: 'win32', arch: 'x64' })
+  const runtime = readDesktopRuntime(join(extracted, 'squid'))
   if (JSON.stringify(runtime.release) !== JSON.stringify(prepared.release)
     || JSON.stringify(runtime.sharedPackages) !== JSON.stringify(prepared.sharedPackages)
     || JSON.stringify(runtime.files.map(file => file.path)) !== JSON.stringify(prepared.files.map(file => file.path))) {
     throw new Error('installed update: packaged runtime does not describe the prepared release')
   }
-  const actualFiles = inventoryDesktopRuntime(join(extracted, 'ah'))
+  const actualFiles = inventoryDesktopRuntime(join(extracted, 'squid'))
   if (JSON.stringify(actualFiles.map(file => file.path)) !== JSON.stringify(prepared.files.map(file => file.path))) {
     throw new Error('installed update: packaged runtime file list differs from prepared inputs')
   }
@@ -107,7 +107,7 @@ export async function verifyInstalledUpdatePackageContent(manifest: string, vers
       throw new Error('installed update: non-executable runtime descriptor differs from prepared inputs')
     }
     const transformed = file.path.startsWith('node_modules/') && file.path.endsWith('/package.json')
-      ? await transform(runtimePath(join(run.root, version, 'ah'), file.path)) : null
+      ? await transform(runtimePath(join(run.root, version, 'squid'), file.path)) : null
     const bytes = transformed === null ? file.bytes : Buffer.byteLength(transformed)
     const hash = transformed === null ? file.sha256 : createHash('sha256').update(transformed).digest('hex')
     if (actualFiles[index]!.sha256 !== hash || actualFiles[index]!.bytes !== bytes) {
@@ -117,9 +117,9 @@ export async function verifyInstalledUpdatePackageContent(manifest: string, vers
   return { version, appId: run.appId, applicationFiles: inventory.files.length, dependencies, dependenciesFrozen: false,
     runtimeFiles: runtime.files.length, feedUrl: `${run.origin}/${run.feedKey}`, installed: false,
     resignedExecutables: runtime.files.filter(file => file.path.endsWith('.exe')).map((file) => {
-      if (archive.getFile(join('ah', file.path), false).unpacked !== true) {
+      if (archive.getFile(join('squid', file.path), false).unpacked !== true) {
         throw new Error('installed update: executable runtime file must be outside ASAR')
       }
-      return join(payload, 'resources/app.asar.unpacked/ah', file.path)
+      return join(payload, 'resources/app.asar.unpacked/squid', file.path)
     }) }
 }

@@ -8,10 +8,10 @@ import { join } from 'node:path'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import type { StreamChunk } from '@anotherharness/ah-llm'
-import type { ReplayEntry } from '@anotherharness/ah-llm-replay'
-import { sessionFixtureName } from '@anotherharness/ah-session-snapshot'
-import { SESSION_FORMAT_VERSION } from '@anotherharness/ah-session'
+import type { StreamChunk } from '@squidharness/squid-llm'
+import type { ReplayEntry } from '@squidharness/squid-llm-replay'
+import { sessionFixtureName } from '@squidharness/squid-session-snapshot'
+import { SESSION_FORMAT_VERSION } from '@squidharness/squid-session'
 import { createChatScrollFixture } from './chat-scroll-fixture.ts'
 import {
   captureStableAria,
@@ -186,7 +186,7 @@ describe('web e2e: Trajectory virtualization over tail-paged history', () => {
   let replayDir: string
 
   beforeAll(async () => {
-    replayDir = await mkdtemp(join(tmpdir(), 'ah-trajectory-virtualization-'))
+    replayDir = await mkdtemp(join(tmpdir(), 'squid-trajectory-virtualization-'))
     const replayFixture = join(replayDir, sessionFixtureName(0, SESSION_FORMAT_VERSION))
     const replayOverride = join(replayDir, 'replay.override.json')
     await writeFile(replayFixture, FIXTURE.log)

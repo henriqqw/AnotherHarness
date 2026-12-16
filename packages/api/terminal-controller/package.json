@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-api-terminal-controller",
+  "name": "@squidharness/squid-api-terminal-controller",
   "description": "Session-owned interactive terminals with shell discovery, screen recovery and typed Remote control",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -37,13 +37,13 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
-  "ah": {
+  "squid": {
     "client": {
       "inject": [
-        "@anotherharness/ah-api-gateway"
+        "@squidharness/squid-api-gateway"
       ],
       "external": [
-        "@anotherharness/ah-api-gateway/client"
+        "@squidharness/squid-api-gateway/client"
       ],
       "platform": "web"
     }
@@ -54,36 +54,36 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-deque": "workspace:*",
-    "@anotherharness/ah-lazy-require": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/squid-deque": "workspace:*",
+    "@squidharness/squid-lazy-require": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
     "@xterm/headless": "^6.0.0",
     "@xterm/addon-serialize": "^0.14.0",
     "zod": "^4.4.3"
   },
   "peerDependencies": {
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-terminal": "workspace:*"
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-terminal": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-api-gateway": "workspace:*",
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-client-store": "workspace:*",
-    "@anotherharness/ah-fs": "workspace:*",
-    "@anotherharness/ah-remote-mock": "workspace:*",
-    "@anotherharness/ah-sandbox": "workspace:*",
-    "@anotherharness/ah-sandbox-policy": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-subprocess": "workspace:*",
-    "@anotherharness/ah-subprocess-local": "workspace:*",
-    "@anotherharness/ah-util-crypto": "workspace:*",
-    "@anotherharness/ah-working-directory": "workspace:*",
-    "@anotherharness/ah-terminal": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-api-gateway": "workspace:*",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-client-store": "workspace:*",
+    "@squidharness/squid-fs": "workspace:*",
+    "@squidharness/squid-remote-mock": "workspace:*",
+    "@squidharness/squid-sandbox": "workspace:*",
+    "@squidharness/squid-sandbox-policy": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-subprocess": "workspace:*",
+    "@squidharness/squid-subprocess-local": "workspace:*",
+    "@squidharness/squid-util-crypto": "workspace:*",
+    "@squidharness/squid-working-directory": "workspace:*",
+    "@squidharness/squid-terminal": "workspace:*"
   },
   "files": [
     "lib/index.js",
@@ -96,7 +96,7 @@
     "lib/typert.remote-client.d.ts"
   ],
   "peerDependenciesMeta": {
-    "@anotherharness/ah-terminal": {
+    "@squidharness/squid-terminal": {
       "optional": true
     }
   }

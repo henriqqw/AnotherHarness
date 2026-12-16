@@ -1,26 +1,26 @@
 /** Register the Chat Conversation target, renderers, stats, and details surface. */
-import type {} from '@anotherharness/ah-client-product-analytics/client'
-import type { Context } from '@anotherharness/cordis'
-import type { ImageAttachmentRef } from '@anotherharness/ah-attachment'
-import type {} from '@anotherharness/ah-api-remotes/client'
-import type { SessionBinding } from '@anotherharness/ah-api-session-controller/client'
-import type { GroupKey } from '@anotherharness/ah-client-ui-conversation/client'
-import { createSnapshotStore, type ObservableSnapshot } from '@anotherharness/ah-client-store'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type {} from '@anotherharness/ah-client-ui-sidebar-right/client'
-import type {} from '@anotherharness/ah-client-ui-sidebar-browser/client'
-import type {} from '@anotherharness/ah-client-ui-input-trigger/client'
+import type {} from '@squidharness/squid-client-product-analytics/client'
+import type { Context } from '@squidharness/cordis'
+import type { ImageAttachmentRef } from '@squidharness/squid-attachment'
+import type {} from '@squidharness/squid-api-remotes/client'
+import type { SessionBinding } from '@squidharness/squid-api-session-controller/client'
+import type { GroupKey } from '@squidharness/squid-client-ui-conversation/client'
+import { createSnapshotStore, type ObservableSnapshot } from '@squidharness/squid-client-store'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type {} from '@squidharness/squid-client-ui-sidebar-right/client'
+import type {} from '@squidharness/squid-client-ui-sidebar-browser/client'
+import type {} from '@squidharness/squid-client-ui-input-trigger/client'
 // The `file` entry of `SidebarRightResourceParamsMap`, which types `{ params: { line } }` below.
-import type {} from '@anotherharness/ah-client-ui-sidebar-documentpreview/client'
-import { fileAddressFor } from '@anotherharness/ah-util-workspace-path'
+import type {} from '@squidharness/squid-client-ui-sidebar-documentpreview/client'
+import { fileAddressFor } from '@squidharness/squid-util-workspace-path'
 // Type-only service and declaration merges used by the apply world.
-import type {} from '@anotherharness/ah-client-locale/client'
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
-import type {} from '@anotherharness/ah-client-ui-layout/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-session/client'
-import type {} from '@anotherharness/ah-client-ui-settings/client'
-import type {} from '@anotherharness/ah-client-ui-workspace/client'
+import type {} from '@squidharness/squid-client-locale/client'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
+import type {} from '@squidharness/squid-client-ui-layout/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-session/client'
+import type {} from '@squidharness/squid-client-ui-settings/client'
+import type {} from '@squidharness/squid-client-ui-workspace/client'
 import type {
   ChatFlowDataInjected, ChatFlowInjected, ChatNodeInjected, ChatScrollPosition, ChatViewInjected,
   QuotaNoticeInjected, QuotaNoticeState, TurnTailOwnerProps,
@@ -166,7 +166,7 @@ export function apply(ctx: Context): void {
       }),
     }, LinkOpeningRow))
   })
-  const transcriptView = new TranscriptViewPolicy(chatSettings, 'ahDesktop' in globalThis ? 'standard' : DEFAULT_TRANSCRIPT_VIEW_MODE)
+  const transcriptView = new TranscriptViewPolicy(chatSettings, 'squidDesktop' in globalThis ? 'standard' : DEFAULT_TRANSCRIPT_VIEW_MODE)
   const presentation = derivePresentationPolicy(transcriptView.mode, transcriptView.collapseTiming)
   const performancePolicy = new PerformanceUsagePolicy(chatSettings)
   ctx.effect(() => () => { transcriptView.dispose(); performancePolicy.dispose() })
@@ -246,7 +246,7 @@ export function apply(ctx: Context): void {
           // content stays in the product, beside the conversation that produced
           // it. A relative path, or an absolute one inside the session's
           // workspace, is addressed under this session's scope,
-          // `ah-resource://file/session/<id>/<path>`; an absolute path
+          // `squid-resource://file/session/<id>/<path>`; an absolute path
           // elsewhere keeps its absolute spelling in the same Session's address.
           // Which tab type claims the
           // address is the Sidebar's decision, not this call site's.

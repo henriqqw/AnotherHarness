@@ -1,9 +1,9 @@
 /** The section's fetch discipline and the ratios it derives (session/0002 AC-6, AC-7, AC-9). */
 
 import { describe, expect, it, vi } from 'vitest'
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
-import type { UsageSummary, UsageSummaryRequest } from '@anotherharness/ah-session-usage/client'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
+import type { UsageSummary, UsageSummaryRequest } from '@squidharness/squid-session-usage/client'
 import { UsageController, usageEfficiency, type UsageSource } from '../src/client/usage-controller.ts'
 import { summary, totals } from './summary-fixture.client.ts'
 

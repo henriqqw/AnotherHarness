@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest'
-import { AttachmentId } from '@anotherharness/ah-attachment'
-import type { SessionFace } from '@anotherharness/ah-api-session-controller/client'
-import { RemoteError, SlotTestRuntime } from '@anotherharness/ah-client-test-runtime'
+import { AttachmentId } from '@squidharness/squid-attachment'
+import type { SessionFace } from '@squidharness/squid-api-session-controller/client'
+import { RemoteError, SlotTestRuntime } from '@squidharness/squid-client-test-runtime'
 import { HistoricalImageCache } from '../src/client/conversation/historical-images.ts'
 
 describe('HistoricalImageCache', () => {

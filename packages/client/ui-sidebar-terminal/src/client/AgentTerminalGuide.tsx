@@ -1,9 +1,9 @@
 /** Agent terminal menu owned by the terminal provider's second guide entry. */
 import { useEffect, useState, type ReactNode } from 'react'
-import { Button, IconChevronDownOutlineRegular, Menu, PluginArtworkTerminal } from '@anotherharness/ah-client-ui-primitives'
-import type { AgentTerminalInfo } from '@anotherharness/ah-api-terminal-controller/types'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type {} from '@anotherharness/ah-client-ui-sidebar-right/client'
+import { Button, IconChevronDownOutlineRegular, Menu, PluginArtworkTerminal } from '@squidharness/squid-client-ui-primitives'
+import type { AgentTerminalInfo } from '@squidharness/squid-api-terminal-controller/types'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import type {} from '@squidharness/squid-client-ui-sidebar-right/client'
 import type {} from './locales.ts'
 import css from './TerminalGuide.module.css'
 

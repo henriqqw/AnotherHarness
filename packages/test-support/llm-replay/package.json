@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-llm-replay",
+  "name": "@squidharness/squid-llm-replay",
   "description": "Replay LLM plugin: short-circuits llm/stream with model chunks reconstructed from a recorded session JSONL (keyless snapshot tests)",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -27,26 +27,26 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-compaction": "workspace:*",
-    "@anotherharness/ah-deepseek-llm-api-extensions": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-compaction": "workspace:*",
+    "@squidharness/squid-deepseek-llm-api-extensions": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@anotherharness/ah-deepseek-llm-api-extensions": {
+    "@squidharness/squid-deepseek-llm-api-extensions": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-compaction": "workspace:*",
-    "@anotherharness/ah-deepseek-llm-api-extensions": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-compaction": "workspace:*",
+    "@squidharness/squid-deepseek-llm-api-extensions": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*"
   },
   "dependencies": {
-    "@anotherharness/ah-session-format-catalog": "workspace:*",
-    "@anotherharness/ah-util-values": "workspace:*"
+    "@squidharness/squid-session-format-catalog": "workspace:*",
+    "@squidharness/squid-util-values": "workspace:*"
   }
 }

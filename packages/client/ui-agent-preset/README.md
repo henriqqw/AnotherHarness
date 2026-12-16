@@ -3,7 +3,7 @@ description: "Choose Agent presets and the new-task default in Web, read what ea
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-agent-preset
+# @squidharness/squid-client-ui-agent-preset
 
 English | [中文](README.zh.md)
 

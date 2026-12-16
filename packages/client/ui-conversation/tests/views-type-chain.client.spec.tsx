@@ -1,8 +1,8 @@
 // Target-neutral View-ring type chain and runtime ledger projection.
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it } from 'vitest'
 import type { ReactNode } from 'react'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
 import type { ConvViewProps } from '../src/client/contract/slots.ts'
 
 describe('view-ring type negatives (compile-time; body never runs)', () => {

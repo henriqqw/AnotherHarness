@@ -1,18 +1,18 @@
 import { mountWorkingDirectoryFixture } from './working-directory-fixture.ts'
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createUserMessage, ToolCallId, type ContentBlock, type GenerateOptions } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import type {} from '@anotherharness/ah-system-prompt'
+import { Context } from '@squidharness/cordis'
+import { createUserMessage, ToolCallId, type ContentBlock, type GenerateOptions } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import type {} from '@squidharness/squid-system-prompt'
 import SubagentRuntime, {
   type SubagentStartRequest,
   type SubagentActivation,
   type SubagentResult,
-} from '@anotherharness/ah-subagent'
-import type { Config as ToolConfig, ObjectJsonSchema } from '@anotherharness/ah-tools'
-import { defineContentToolFixture, RUN_CODE_NAME } from '@anotherharness/ah-tools'
+} from '@squidharness/squid-subagent'
+import type { Config as ToolConfig, ObjectJsonSchema } from '@squidharness/squid-tools'
+import { defineContentToolFixture, RUN_CODE_NAME } from '@squidharness/squid-tools'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import { TestSessionQuery } from './test-session-query.ts'
 import { mountLocalActivations, startTestActivation } from './local-activation.ts'
@@ -54,7 +54,7 @@ async function setup(script: Script, options: SetupOptions = {}) {
     ctx.provide('ptcRuntime', {
       language: 'typescript',
       isolation: 'test',
-      resolve: (request: import('@anotherharness/ah-ptc-runtime').PtcRunRequest) => ({ ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: 120_000 }),
+      resolve: (request: import('@squidharness/squid-ptc-runtime').PtcRunRequest) => ({ ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: 120_000 }),
       run: options.codeRun ?? (() => Promise.resolve({ logs: [] })),
     } as never)
   }

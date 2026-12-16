@@ -1,6 +1,6 @@
-import { describedImageText, type VisionBridge } from '@anotherharness/ah-llm-vision-bridge'
-import type { UserMessage } from '@anotherharness/ah-session'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
+import { describedImageText, type VisionBridge } from '@squidharness/squid-llm-vision-bridge'
+import type { UserMessage } from '@squidharness/squid-session'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
 
 /**
  * Replace each stored image with its offloaded placeholder plus a description,

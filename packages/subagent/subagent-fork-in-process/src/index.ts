@@ -4,19 +4,19 @@
  * parent's session log — so the child inherits the parent's conversation context instead of
  * starting fresh. The seed ends at the last `turn/end`: the current tool-call turn is
  * unbalanced and cannot be replayed as a valid child session.
- * @module @anotherharness/ah-subagent-fork-in-process
+ * @module @squidharness/squid-subagent-fork-in-process
  */
 
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import type { Agent } from '@anotherharness/ah-agent'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { SessionEvent } from '@squidharness/squid-session'
+import type { Agent } from '@squidharness/squid-agent'
 import type {
   ContinuableCreateRequest,
   ContinuableCreateSpec,
   SubagentCapabilities,
   SubagentProvider,
-} from '@anotherharness/ah-subagent'
+} from '@squidharness/squid-subagent'
 
 export const name = 'subagent-fork-in-process'
 // `tools` is deliberately NOT injected — same rationale as subagent-spawn-in-process: the

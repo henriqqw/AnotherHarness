@@ -2,7 +2,7 @@
 /** AC-10: one search field filters the open tab in `rankByName` order, and View shows an installed skill as source text. */
 import { cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { fileSizeText, rankByName } from '@anotherharness/ah-client-ui-primitives'
+import { fileSizeText, rankByName } from '@squidharness/squid-client-ui-primitives'
 import { en } from '../src/client/locales.ts'
 import { bundle, installedSkill, renderSection, SKILL_TEXT, skillFile, sourceView } from './fixtures.client.tsx'
 

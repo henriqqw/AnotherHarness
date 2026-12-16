@@ -9,7 +9,7 @@ import { performance } from 'node:perf_hooks'
 import type { Browser, CDPSession, Locator, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import type { StreamChunk } from '@anotherharness/ah-llm'
+import type { StreamChunk } from '@squidharness/squid-llm'
 import {
   ToolCallId,
   createAssistantMessage,
@@ -17,16 +17,16 @@ import {
   createToolResultMessage,
   createUserMessage,
   expandAssistantStream,
-} from '@anotherharness/ah-llm'
-import type { ReplayEntry, ReplayOverrideDoc } from '@anotherharness/ah-llm-replay'
-import type { SessionEvent, SessionSeq } from '@anotherharness/ah-session'
+} from '@squidharness/squid-llm'
+import type { ReplayEntry, ReplayOverrideDoc } from '@squidharness/squid-llm-replay'
+import type { SessionEvent, SessionSeq } from '@squidharness/squid-session'
 import {
   SESSION_FORMAT_VERSION,
   Session,
   SessionId,
-} from '@anotherharness/ah-session'
+} from '@squidharness/squid-session'
 // Carries the session/title event declaration into the fixture builder.
-import type {} from '@anotherharness/ah-session-title'
+import type {} from '@squidharness/squid-session-title'
 import {
   launchWebScaffold,
   seedSession,
@@ -615,18 +615,18 @@ async function startMutationProbe(page: Page): Promise<void> {
       childList: true,
       subtree: true,
     })
-    Reflect.set(globalThis, '__ahPerfMutationProbe', probe)
+    Reflect.set(globalThis, '__squidPerfMutationProbe', probe)
   })
 }
 
 async function stopMutationProbe(page: Page): Promise<MutationProbeResult> {
   return page.evaluate(() => {
-    const probe = Reflect.get(globalThis, '__ahPerfMutationProbe') as
+    const probe = Reflect.get(globalThis, '__squidPerfMutationProbe') as
       | { batches: number; records: number; observer: MutationObserver }
       | undefined
     if (probe === undefined) throw new Error('stream mutation probe was not started')
     probe.observer.disconnect()
-    Reflect.deleteProperty(globalThis, '__ahPerfMutationProbe')
+    Reflect.deleteProperty(globalThis, '__squidPerfMutationProbe')
     return { batches: probe.batches, records: probe.records }
   })
 }
@@ -697,11 +697,11 @@ async function startUserRenderProbe(
       childList: true,
       subtree: true,
     })
-    Reflect.set(globalThis, '__ahPerfUserRenderProbe', probe)
+    Reflect.set(globalThis, '__squidPerfUserRenderProbe', probe)
   }, marker)
   await send.evaluate((button) => {
     button.addEventListener('click', (event) => {
-      const probe = Reflect.get(globalThis, '__ahPerfUserRenderProbe') as
+      const probe = Reflect.get(globalThis, '__squidPerfUserRenderProbe') as
         | { sendAt?: number; trustedClick?: boolean; pollForMarker?: () => void }
         | undefined
       if (probe?.pollForMarker === undefined) throw new Error('user render probe was not started')
@@ -723,14 +723,14 @@ async function stopUserRenderProbe(
 ): Promise<UserRenderProbeResult> {
   try {
     await page.waitForFunction(() => {
-      const probe = Reflect.get(globalThis, '__ahPerfUserRenderProbe') as
+      const probe = Reflect.get(globalThis, '__squidPerfUserRenderProbe') as
         | { paintAt?: number }
         | undefined
       return probe?.paintAt !== undefined
     }, undefined, { timeout: 15_000 })
   } catch (error) {
     const diagnostic = await page.evaluate((expectedMarker) => {
-      const probe = Reflect.get(globalThis, '__ahPerfUserRenderProbe') as
+      const probe = Reflect.get(globalThis, '__squidPerfUserRenderProbe') as
         | {
           sendAt?: number
           domAt?: number
@@ -763,7 +763,7 @@ async function stopUserRenderProbe(
     throw new Error(`user render probe timed out: ${JSON.stringify(diagnostic)}`, { cause: error })
   }
   return page.evaluate(() => {
-    const probe = Reflect.get(globalThis, '__ahPerfUserRenderProbe') as
+    const probe = Reflect.get(globalThis, '__squidPerfUserRenderProbe') as
       | {
         sendAt?: number
         domAt?: number
@@ -773,7 +773,7 @@ async function stopUserRenderProbe(
         records: number
       }
       | undefined
-    Reflect.deleteProperty(globalThis, '__ahPerfUserRenderProbe')
+    Reflect.deleteProperty(globalThis, '__squidPerfUserRenderProbe')
     if (
       probe?.trustedClick !== true
       || probe.sendAt === undefined
@@ -842,7 +842,7 @@ async function launchPerformanceWorld(
     if (options.replay === undefined) {
       scaffold = await launchWebScaffold()
     } else {
-      replayDir = await mkdtemp(join(tmpdir(), 'ah-web-perf-replay-'))
+      replayDir = await mkdtemp(join(tmpdir(), 'squid-web-perf-replay-'))
       const replayOverride = join(replayDir, 'replay.override.json')
       await writeFile(replayOverride, JSON.stringify(options.replay))
       scaffold = await launchWebScaffold({

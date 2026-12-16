@@ -1,7 +1,7 @@
-import { Context, Service } from '@anotherharness/cordis'
+import { Context, Service } from '@squidharness/cordis'
 import { resolve } from 'node:path'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { Session } from '@anotherharness/ah-session'
+import type { Agent } from '@squidharness/squid-agent'
+import type { Session } from '@squidharness/squid-session'
 
 /** Directory selection for orchestration fixtures whose paths are symbolic and whose logs exclude context providers. */
 class FixtureWorkingDirectory extends Service {

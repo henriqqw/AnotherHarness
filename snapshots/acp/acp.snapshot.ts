@@ -1,4 +1,4 @@
-/** Recorded ACP protocol behavior through the shipped `ah --profile acp` interface. */
+/** Recorded ACP protocol behavior through the shipped `squid --profile acp` interface. */
 
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -8,7 +8,7 @@ import {
   parseSnapshotManifest,
   type Scenario,
   type SnapshotSuiteOptions,
-} from '@anotherharness/ah-session-snapshot'
+} from '@squidharness/squid-session-snapshot'
 
 const corpusDir = fileURLToPath(new URL('./', import.meta.url))
 
@@ -19,7 +19,7 @@ function snapshotMode(value: string | undefined): SnapshotSuiteOptions['mode'] {
     case 'replay': return 'replay'
     case 'record': return 'record'
     case 'refresh': return 'refresh'
-    default: throw new Error(`unknown AH_SNAPSHOT mode: ${value}`)
+    default: throw new Error(`unknown SQUID_SNAPSHOT mode: ${value}`)
   }
 }
 
@@ -73,7 +73,7 @@ const scenarios: Scenario[] = controllerCases.map((controller) => {
       : {
           env: {
             ...manifest.environment,
-            ...(manifest.permission === undefined ? {} : { AH_PERMISSION_MODE: manifest.permission }),
+            ...(manifest.permission === undefined ? {} : { SQUID_PERMISSION_MODE: manifest.permission }),
           },
         },
   }
@@ -88,5 +88,5 @@ defineAcpSnapshotSuite({
   },
   snapshotsDir: corpusDir,
   scenarios,
-  mode: snapshotMode(process.env.AH_SNAPSHOT),
+  mode: snapshotMode(process.env.SQUID_SNAPSHOT),
 })

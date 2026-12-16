@@ -1,21 +1,21 @@
-import { createUserMessage, ToolCallId } from '@anotherharness/ah-llm'
+import { createUserMessage, ToolCallId } from '@squidharness/squid-llm'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { SessionId, type SessionEvent } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import type { Agent } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { PtcRuntime, type PtcRunRequest, type PtcRunResult, type PtcRunSpec } from '@anotherharness/ah-ptc-runtime'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import LocalJobRegistry from '@anotherharness/ah-jobs-local'
-import * as ToolJobs from '@anotherharness/ah-tool-jobs'
-import { LocalBashExecutor } from '@anotherharness/ah-bash-local'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import * as ToolBash from '@anotherharness/ah-tool-bash'
-import * as BashEnvPlugin from '@anotherharness/ah-shell-env'
+import { SessionId, type SessionEvent } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import type { Agent } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { PtcRuntime, type PtcRunRequest, type PtcRunResult, type PtcRunSpec } from '@squidharness/squid-ptc-runtime'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import LocalJobRegistry from '@squidharness/squid-jobs-local'
+import * as ToolJobs from '@squidharness/squid-tool-jobs'
+import { LocalBashExecutor } from '@squidharness/squid-bash-local'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import * as ToolBash from '@squidharness/squid-tool-bash'
+import * as BashEnvPlugin from '@squidharness/squid-shell-env'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
 /**
@@ -24,7 +24,7 @@ import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent
  * (tool/call + tool/result session events, the generic `ctx.jobs` runtime,
  * agent.inject completion notices).
  */
-async function harness(adapter: MockAdapter, sessionRoot?: string, ahHome?: string) {
+async function harness(adapter: MockAdapter, sessionRoot?: string, squidHome?: string) {
   const ctx = new Context()
   await mountAgentLoopTestDependencies(ctx, { workingDirectory: true })
   if (sessionRoot !== undefined) {
@@ -34,7 +34,7 @@ async function harness(adapter: MockAdapter, sessionRoot?: string, ahHome?: stri
   await ctx.plugin(LocalJobRegistry)
   await ctx.plugin(ToolJobs)
   await ctx.plugin(LocalSubprocessRuntime)
-  await ctx.plugin(BashEnvPlugin, ahHome === undefined ? {} : { ahHome })
+  await ctx.plugin(BashEnvPlugin, squidHome === undefined ? {} : { squidHome })
   await ctx.plugin(LocalBashExecutor, { timeoutMs: 10_000 })
   await ctx.plugin(ToolBash)
   ctx.llm.registerAdapter(['mock'], adapter)
@@ -95,7 +95,7 @@ async function pollUntil(predicate: () => boolean, timeoutMs = 5_000): Promise<v
 
 describe('bash tool through the agent loop', () => {
   it('logs the real nested shell launch directory after the Session changes directories again', async () => {
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'ah-nested-bash-cwd-')))
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'squid-nested-bash-cwd-')))
     dirs.push(root)
     const selected = join(root, 'selected')
     mkdirSync(selected)
@@ -135,19 +135,19 @@ describe('bash tool through the agent loop', () => {
     }
   })
 
-  it('first-turn bash receives session identity in a scrubbed AH_* namespace', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'ah-bash-session-env-'))
+  it('first-turn bash receives session identity in a scrubbed SQUID_* namespace', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'squid-bash-session-env-'))
     dirs.push(root)
-    const ahHome = join(root, 'ah-home')
-    vi.stubEnv('AH_STALE_PARENT', 'stale')
+    const squidHome = join(root, 'squid-home')
+    vi.stubEnv('SQUID_STALE_PARENT', 'stale')
     const adapter = new MockAdapter([
       toolCallResponse('call-1', 'bash', {
-        command: 'printf \'%s\\n%s\\n%s\\n%s\\n\' "$AH_HOME" "$AH_SHELL" "$AH_SESSION_ID" "${AH_STALE_PARENT-unset}"',
+        command: 'printf \'%s\\n%s\\n%s\\n%s\\n\' "$SQUID_HOME" "$SQUID_SHELL" "$SQUID_SESSION_ID" "${SQUID_STALE_PARENT-unset}"',
         description: 'inspect session environment',
       }),
       textResponse('Session environment inspected.'),
     ])
-    const ctx = await harness(adapter, root, ahHome)
+    const ctx = await harness(adapter, root, squidHome)
     const handle = await ctx.agents.create({
       sessionId: SessionId('session-env-id'),
       agentOptions: { provider: 'mock', model: 'mock' },
@@ -158,7 +158,7 @@ describe('bash tool through the agent loop', () => {
     await waitForIdle(ctx, agent)
 
     const result = findEvent(events(agent), 'tool/result')
-    expect(resultText(result)).toBe(`${ahHome}\n1\nsession-env-id\nunset\n`)
+    expect(resultText(result)).toBe(`${squidHome}\n1\nsession-env-id\nunset\n`)
     await handle.dispose()
   })
 
@@ -215,7 +215,7 @@ describe('bash tool through the agent loop', () => {
     // claim, which folds the notice into a turn whose scripted reply is final:
     // the turn then closes with an empty next-step inbox and the collection
     // entries are never reached.
-    const dir = mkdtempSync(join(tmpdir(), 'ah-bg-'))
+    const dir = mkdtempSync(join(tmpdir(), 'squid-bg-'))
     dirs.push(dir)
     const sentinel = join(dir, 'release')
     // The job id is deterministic (a fresh LocalJobRegistry counts per kind from 1),

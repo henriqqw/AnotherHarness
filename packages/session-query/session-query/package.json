@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-session-query",
+  "name": "@squidharness/squid-session-query",
   "description": "Combined session query service contract with concrete reads, traces, and filters",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -27,39 +27,39 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-title": "workspace:*",
-    "@anotherharness/ah-tool-todo": "workspace:*",
-    "@anotherharness/ah-session-persistence": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-session-projection-cache": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-title": "workspace:*",
+    "@squidharness/squid-tool-todo": "workspace:*",
+    "@squidharness/squid-session-persistence": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-session-projection-cache": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "peerDependenciesMeta": {
-    "@anotherharness/ah-session-persistence": {
+    "@squidharness/squid-session-persistence": {
       "optional": true
     },
-    "@anotherharness/ah-session-projection": {
+    "@squidharness/squid-session-projection": {
       "optional": true
     },
-    "@anotherharness/ah-session-projection-cache": {
+    "@squidharness/squid-session-projection-cache": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-title": "workspace:*",
-    "@anotherharness/ah-tool-todo": "workspace:*",
-    "@anotherharness/ah-session-persistence": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-session-projection-cache": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-title": "workspace:*",
+    "@squidharness/squid-tool-todo": "workspace:*",
+    "@squidharness/squid-session-persistence": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-session-projection-cache": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/ah-session-format-catalog": "workspace:*"
+    "@squidharness/squid-session-format-catalog": "workspace:*"
   }
 }

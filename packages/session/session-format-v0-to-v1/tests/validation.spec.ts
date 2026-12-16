@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { SessionFormatEvent, SessionFormatJsonValue } from '@anotherharness/ah-session-format'
-import { KNOWN_SESSION_EVENT_TYPES } from '@anotherharness/ah-session'
+import type { SessionFormatEvent, SessionFormatJsonValue } from '@squidharness/squid-session-format'
+import { KNOWN_SESSION_EVENT_TYPES } from '@squidharness/squid-session'
 import {
   RELEASED_V0_EVENT_TYPES,
   RELEASED_V0_EVENT_DISPOSITIONS,

@@ -1,8 +1,8 @@
 /** Threshold-free, built-runtime measurements of historical catalog reads as the corpus grows. */
 
-import { Context } from '@anotherharness/cordis'
-import { SessionId } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
+import { Context } from '@squidharness/cordis'
+import { SessionId } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
 import { spawnSync } from 'node:child_process'
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -15,7 +15,7 @@ const CHILD_EVENTS = 1_000
 const SAMPLES = 3
 
 async function measure(unrelated: number) {
-  const root = await mkdtemp(join(tmpdir(), 'ah-catalog-perf-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-catalog-perf-'))
   const ctx = new Context()
   try {
     for (let i = 0; i < unrelated + CHILDREN + 1; i++) {

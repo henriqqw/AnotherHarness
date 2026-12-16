@@ -25,9 +25,9 @@ import {
   IconAgentPresetOutlineMedium, IconArchiveOutlineMedium, IconCloseOutlineRegular, IconDataOutlineMedium,
   IconGaugeOutlineMedium, IconPersonalizationOutlineMedium, IconSearchOutlineRegular, IconSettingsOutlineMedium,
   IconSkillOutlineMedium, IconUserOutlineMedium,
-} from '@anotherharness/ah-client-ui-primitives'
-import type { ConnectionIndicatorState } from '@anotherharness/ah-client-ui-primitives'
-import type { SettingsNavGroup } from '@anotherharness/ah-client-ui-settings/client'
+} from '@squidharness/squid-client-ui-primitives'
+import type { ConnectionIndicatorState } from '@squidharness/squid-client-ui-primitives'
+import type { SettingsNavGroup } from '@squidharness/squid-client-ui-settings/client'
 import type { SettingsRootComponentProps, SettingsSectionRow } from './shell-contract.ts'
 import { searchSettings, type SettingsSearchEntry } from './search.ts'
 import type { SettingsShellRequest } from './shell-store.ts'

@@ -3,11 +3,11 @@
  * pure context-breakdown projection, so both surfaces price identical content
  * to identical numbers.
  *
- * @module @anotherharness/ah-token-meter/estimate
+ * @module @squidharness/squid-token-meter/estimate
  */
 
-import type { ContentBlock, Message } from '@anotherharness/ah-llm'
-import type { EpochHeader } from '@anotherharness/ah-session'
+import type { ContentBlock, Message } from '@squidharness/squid-llm'
+import type { EpochHeader } from '@squidharness/squid-session'
 
 /** Fixed text-density estimate used until exact tokenization is needed. */
 const CHARS_PER_TOKEN = 4

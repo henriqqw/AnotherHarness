@@ -4,8 +4,8 @@
 import type { ReactNode, RefObject } from 'react'
 import {
   BrandMark, IconChevronDownOutlineRegular, IconFolderCloseRegular, IconFolderOpenRegular,
-} from '@anotherharness/ah-client-ui-primitives'
-import { workspaceTitleOf } from '@anotherharness/ah-util-workspace-path'
+} from '@squidharness/squid-client-ui-primitives'
+import { workspaceTitleOf } from '@squidharness/squid-util-workspace-path'
 import type { ConversationContentProps } from '../contract/slots.ts'
 import css from './HeroShell.module.css'
 

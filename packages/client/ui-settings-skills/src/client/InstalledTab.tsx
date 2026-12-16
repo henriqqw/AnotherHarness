@@ -1,7 +1,7 @@
 /** The Installed tab: each installed skill with its origin, its switch, its warnings, View, and Remove. */
 import type { ReactNode } from 'react'
-import type { InstalledSkillView } from '@anotherharness/ah-api-remotes/client'
-import { Button, rankByName, Switch, Tag } from '@anotherharness/ah-client-ui-primitives'
+import type { InstalledSkillView } from '@squidharness/squid-api-remotes/client'
+import { Button, rankByName, Switch, Tag } from '@squidharness/squid-client-ui-primitives'
 import { sourceLocation, timeText, type SkillsTranslate } from './text.ts'
 import css from './SkillsSection.module.css'
 

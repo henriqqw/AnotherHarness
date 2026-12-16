@@ -1,2 +1,2 @@
 /** Shared page-side interpreter for asynchronous Host startup. */
-export { applyIndexInjections } from '@anotherharness/ah-client-web/injections'
+export { applyIndexInjections } from '@squidharness/squid-client-web/injections'

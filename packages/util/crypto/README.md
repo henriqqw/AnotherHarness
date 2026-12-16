@@ -3,7 +3,7 @@ description: "Cross-runtime UUID generation for maintainers replacing secure-con
 kind: "package-library"
 ---
 
-# ah-util-crypto
+# squid-util-crypto
 
 English | [中文](README.zh.md)
 
@@ -32,7 +32,7 @@ It is a **library, not a service or plugin**: no `ctx`, registers nothing, holds
 ## API
 
 ```ts
-import { bytesToBase64, randomUUID, type Uuid } from '@anotherharness/ah-util-crypto'
+import { bytesToBase64, randomUUID, type Uuid } from '@squidharness/squid-util-crypto'
 ```
 
 | Export | Role |

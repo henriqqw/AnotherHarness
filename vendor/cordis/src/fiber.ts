@@ -1,5 +1,5 @@
-import { defineProperty, isNullable } from '@anotherharness/cosmokit'
-import type { Awaitable, Dict } from '@anotherharness/cosmokit'
+import { defineProperty, isNullable } from '@squidharness/cosmokit'
+import type { Awaitable, Dict } from '@squidharness/cosmokit'
 import { Context } from './context.ts'
 import type { Plugin } from './registry.ts'
 import { buildOuterStack, composeError, DisposableList, getTraceable, isConstructor, isObject, symbols } from './utils.ts'

@@ -1,5 +1,5 @@
 /** Provider-independent inputs to the experimental translation service. */
-import type { SessionId, SessionSeq } from '@anotherharness/ah-session/types'
+import type { SessionId, SessionSeq } from '@squidharness/squid-session/types'
 
 /** Anonymous browser endpoint selected for one translation. */
 export type AnonymousTranslationProvider = 'google' | 'bing'
@@ -77,7 +77,7 @@ export interface TranslationResultRecord {
   readonly text: string
 }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface PluginRecordMap {
     /** Provider-independent translation input, retained before dispatch. */
     'plugin:translator/request': TranslationRequestRecord

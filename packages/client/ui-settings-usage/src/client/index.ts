@@ -3,19 +3,19 @@
  * heatmap, streaks, and per-model efficiency read from the Host `usage`
  * Remote namespace. The plugin injects `remote.usage`, so it activates only
  * while the Host serves that namespace, and a composition without
- * `@anotherharness/ah-session-usage` shows no Usage section.
+ * `@squidharness/squid-session-usage` shows no Usage section.
  */
 
-import type { Context as ClientContext } from '@anotherharness/cordis'
+import type { Context as ClientContext } from '@squidharness/cordis'
 // Type-only: the locale plugin's Context merge (ctx.locale).
-import type {} from '@anotherharness/ah-client-locale/client'
+import type {} from '@squidharness/squid-client-locale/client'
 // Type-only: the shell's SlotMap merge (the 'settings.section' entry).
-import type {} from '@anotherharness/ah-client-ui-settings/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-settings/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
 // Type-only: the ctx.remote merge and the forwarded-event face (usage/updated).
-import type {} from '@anotherharness/ah-api-remotes/client'
+import type {} from '@squidharness/squid-api-remotes/client'
 // Type-only: the 'connection/reset' event.
-import type {} from '@anotherharness/ah-client-connection/client'
+import type {} from '@squidharness/squid-client-connection/client'
 import { UsageSection } from './UsageSection.tsx'
 import { UsageController } from './usage-controller.ts'
 import { en, zh, type UsageSettingsLocaleKey } from './locales.ts'
@@ -24,7 +24,7 @@ export type { UsageSectionProps } from './UsageSection.tsx'
 export type { UsageEfficiency, UsageSectionFace, UsageSectionState, UsageSource } from './usage-controller.ts'
 export type { UsageSettingsLocaleKey } from './locales.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Usage settings section copy. */
     'settings.usage': UsageSettingsLocaleKey

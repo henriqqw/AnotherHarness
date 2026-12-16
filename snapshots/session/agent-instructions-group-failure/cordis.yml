@@ -1,25 +1,25 @@
-# The snapshot harness supplies scenario-local .ah and .agents roots.
+# The snapshot harness supplies scenario-local .squid and .agents roots.
 - id: agent-default-model
-  name: '@anotherharness/ah-agent-default-model'
+  name: '@squidharness/squid-agent-default-model'
   config:
     provider: deepseek-official
     model: deepseek-v4-pro
 
 - id: session-persistence-jsonl
-  name: '@anotherharness/ah-session-persistence-jsonl'
+  name: '@squidharness/squid-session-persistence-jsonl'
   config:
-    root: !!js ahHomePath('sessions')
+    root: !!js squidHomePath('sessions')
     compression: none
 
 - id: agent-instructions
-  name: '@anotherharness/ah-agent-instructions'
+  name: '@squidharness/squid-agent-instructions'
   config:
     maxBytes: 65536
     projectRootMarkers:
-      - .ah-project
+      - .squid-project
 
 - id: system-prompt
-  name: '@anotherharness/ah-system-prompt'
+  name: '@squidharness/squid-system-prompt'
   config:
     personaPrefix: |
       You are a coding assistant powered by the {{model}} model.

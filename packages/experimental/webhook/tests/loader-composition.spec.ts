@@ -2,9 +2,9 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@anotherharness/cordis'
-import Include from '@anotherharness/cordis-plugin-include'
-import Loader from '@anotherharness/cordis-plugin-loader'
+import { Context } from '@squidharness/cordis'
+import Include from '@squidharness/cordis-plugin-include'
+import Loader from '@squidharness/cordis-plugin-loader'
 import { afterEach, describe, expect, it } from 'vitest'
 import WebhookRuntime, {
   WebhookDeliveryId,
@@ -24,11 +24,11 @@ afterEach(async () => {
 
 describe('real Loader composition', () => {
   it('loads the default Service export and an effect-scoped rule', { timeout: 60_000 }, async () => {
-    root = await mkdtemp(join(tmpdir(), 'ah-webhook-loader-'))
+    root = await mkdtemp(join(tmpdir(), 'squid-webhook-loader-'))
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
       '- name: fixture-dependencies',
-      "- name: '@anotherharness/ah-webhook'",
+      "- name: '@squidharness/squid-webhook'",
       '- name: fixture-rule',
       '',
     ].join('\n'))
@@ -65,7 +65,7 @@ describe('real Loader composition', () => {
     context.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
       ['fixture-dependencies', dependencies],
-      ['@anotherharness/ah-webhook', WebhookRuntime],
+      ['@squidharness/squid-webhook', WebhookRuntime],
       ['fixture-rule', rule],
     ])
     context.loader.internal = {

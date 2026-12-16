@@ -1,10 +1,10 @@
 /** Shared Host wiring for the DeepSeek protocol adapter. */
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-settings'
-import type {} from '@anotherharness/cordis-plugin-loader'
-import type {} from '@anotherharness/ah-fs'
-import { resolveImageAttachmentAccess } from '@anotherharness/ah-llm'
-import { deepEqualJson } from '@anotherharness/ah-util-values'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-settings'
+import type {} from '@squidharness/cordis-plugin-loader'
+import type {} from '@squidharness/squid-fs'
+import { resolveImageAttachmentAccess } from '@squidharness/squid-llm'
+import { deepEqualJson } from '@squidharness/squid-util-values'
 import { DeepSeekAdapter } from './adapter.ts'
 import type { DeepSeekAdapterOptions, DeepSeekConnectionOptions } from './types.ts'
 

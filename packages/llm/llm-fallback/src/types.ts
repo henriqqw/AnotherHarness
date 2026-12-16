@@ -3,16 +3,16 @@
  * combos: the durable `llm/fallback` and `llm/combo` events and the
  * `llmFallback` projection view.
  *
- * @module @anotherharness/ah-llm-fallback/types
+ * @module @squidharness/squid-llm-fallback/types
  */
 
-import type { ReasoningEffortId } from '@anotherharness/ah-llm/brand'
-import type { LlmFailure } from '@anotherharness/ah-llm/types'
+import type { ReasoningEffortId } from '@squidharness/squid-llm/brand'
+import type { LlmFailure } from '@squidharness/squid-llm/types'
 import type { ComboId, FallbackId } from './brand.ts'
 
 export type { ComboId, FallbackId }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /** Durable, non-surface record of one route switch, restore, or exhausted chain, appended before the request it explains. */
     'llm/fallback': LlmFallbackEventData
@@ -21,7 +21,7 @@ declare module '@anotherharness/ah-session/types' {
   }
 }
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionMap {
     /** Active fallback route, the primary it replaces, when the primary is tried again, and the serving combo entry. */
     llmFallback: LlmFallbackView

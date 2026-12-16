@@ -1,6 +1,6 @@
 /** Public page-bootstrap options shared by the Host and Client halves. */
 
-import z from '@anotherharness/schemastery'
+import z from '@squidharness/schemastery'
 
 /** Onboarding options after schema defaults are applied. */
 export interface Config {
@@ -14,4 +14,4 @@ export const Config: z<Partial<Config>, Config> = z.object({
 })
 
 /** Page-global key carrying only the public onboarding options. */
-export const ONBOARDING_CONFIG_GLOBAL = '__AH_MODELS_ONBOARDING__'
+export const ONBOARDING_CONFIG_GLOBAL = '__SQUID_MODELS_ONBOARDING__'

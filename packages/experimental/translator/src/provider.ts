@@ -1,6 +1,6 @@
 /** Anonymous provider protocols, bounded JSON intake and normalized Chinese language tags. */
-import { deadline, timeoutOf } from '@anotherharness/ah-timeout'
-import { assertNever } from '@anotherharness/ah-util-values'
+import { deadline, timeoutOf } from '@squidharness/squid-timeout'
+import { assertNever } from '@squidharness/squid-util-values'
 import type { Config } from './index.ts'
 import type { AnonymousTranslationProvider, AnonymousTranslationSpec } from './types.ts'
 import { TranslationError } from './error.ts'

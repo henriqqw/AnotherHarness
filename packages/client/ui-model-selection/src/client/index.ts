@@ -11,18 +11,18 @@
  * history outside the direct-parent continuation path.
  */
 // Type-only: the carrier types, the forwarded Host-event face and the ctx.remote merge.
-import type { ModelSelection } from '@anotherharness/ah-api-session-controller/types'
-import type {} from '@anotherharness/ah-api-session-controller/client'
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type { CommandUiContract, SelectOption } from '@anotherharness/ah-client-ui-commands/client'
+import type { ModelSelection } from '@squidharness/squid-api-session-controller/types'
+import type {} from '@squidharness/squid-api-session-controller/client'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type { CommandUiContract, SelectOption } from '@squidharness/squid-client-ui-commands/client'
 // Type-only: pulls the ui-conversation SlotMap merge (the input.model seat).
-import type {} from '@anotherharness/ah-client-ui-conversation/client'
+import type {} from '@squidharness/squid-client-ui-conversation/client'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@anotherharness/ah-client-locale/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-session/client'
-import type { TranslateNS } from '@anotherharness/ah-client-ui-slots'
-import { IconDataOutlineRegular } from '@anotherharness/ah-client-ui-primitives'
+import type {} from '@squidharness/squid-client-locale/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-session/client'
+import type { TranslateNS } from '@squidharness/squid-client-ui-slots'
+import { IconDataOutlineRegular } from '@squidharness/squid-client-ui-primitives'
 import type { ModelDirectoryState } from './directory.ts'
 import { ModelDirectoryResolver } from './service.ts'
 import type { ModelSelectInjected } from './slots.ts'
@@ -36,7 +36,7 @@ export { ModelDirectoryResolver } from './service.ts'
 export type { ModelSelectInjected } from './slots.ts'
 export type { ModelKey } from './locales.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** The model selection surfaces' copy (/model popup + composer seat). */
     model: ModelKey

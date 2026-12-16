@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-api-workspace-files",
+  "name": "@squidharness/squid-api-workspace-files",
   "description": "Workspace file service and Client resource provider: bounded reads, directory listing, and live metadata over the workspaceFiles Remote namespace",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -37,11 +37,11 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
-  "ah": {
+  "squid": {
     "client": {
       "inject": [
-        "@anotherharness/ah-api-gateway",
-        "@anotherharness/ah-client-resources"
+        "@squidharness/squid-api-gateway",
+        "@squidharness/squid-client-resources"
       ],
       "platform": "web"
     }
@@ -52,29 +52,29 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-deque": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/squid-deque": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
     "zod": "^4.4.3"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-api-gateway": "workspace:*",
-    "@anotherharness/ah-client-connection": "workspace:*",
-    "@anotherharness/ah-client-resources": "workspace:*",
-    "@anotherharness/ah-client-ui-slots": "workspace:*",
-    "@anotherharness/ah-fs": "workspace:*",
-    "@anotherharness/ah-lsp": "workspace:*",
-    "@anotherharness/ah-remote-mock": "workspace:*",
-    "@anotherharness/ah-sandbox": "workspace:*",
-    "@anotherharness/ah-sandbox-policy": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-persistence": "workspace:*",
-    "@anotherharness/ah-util-workspace-path": "workspace:*",
-    "@anotherharness/ah-workspace-changes": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-api-gateway": "workspace:*",
+    "@squidharness/squid-client-connection": "workspace:*",
+    "@squidharness/squid-client-resources": "workspace:*",
+    "@squidharness/squid-client-ui-slots": "workspace:*",
+    "@squidharness/squid-fs": "workspace:*",
+    "@squidharness/squid-lsp": "workspace:*",
+    "@squidharness/squid-remote-mock": "workspace:*",
+    "@squidharness/squid-sandbox": "workspace:*",
+    "@squidharness/squid-sandbox-policy": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-persistence": "workspace:*",
+    "@squidharness/squid-util-workspace-path": "workspace:*",
+    "@squidharness/squid-workspace-changes": "workspace:*"
   },
   "files": [
     "lib/index.js",

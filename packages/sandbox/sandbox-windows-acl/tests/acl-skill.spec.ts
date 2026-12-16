@@ -1,9 +1,9 @@
 /** The bundled skill owns its registry candidate and extracted resource directory. */
 
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import SkillRegistry from '@anotherharness/ah-skill'
+import SkillRegistry from '@squidharness/squid-skill'
 import { describe, expect, it } from 'vitest'
 import { ACL_DIAGNOSIS_SKILL, registerAclDiagnosisSkill } from '../src/acl-skill.ts'
 
@@ -25,7 +25,7 @@ describe('bundled Windows ACL diagnosis skill', () => {
       expect(entry.description.length).toBeLessThanOrEqual(500)
       expect(entry).toMatchObject({
         source: 'bundled',
-        provider: 'ah-windows-acl',
+        provider: 'squid-windows-acl',
         invocation: { modelInvocable: true, userInvocable: true },
       })
 

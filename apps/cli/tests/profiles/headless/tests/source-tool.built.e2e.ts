@@ -14,18 +14,18 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { clearedProxyEnv } from '@anotherharness/ah-http-proxy'
+import { clearedProxyEnv } from '@squidharness/squid-http-proxy'
 import { execa } from 'execa'
 import { describe, expect, it } from 'vitest'
 import type { SourceToolEvidence } from '../../../fixtures/source-tool-driver.ts'
 
 const repoRoot = fileURLToPath(new URL('../../../../../../', import.meta.url))
-const ahSourceBin = 'apps/cli/src/bin.ts'
+const squidSourceBin = 'apps/cli/src/bin.ts'
 const sourceToolTimeoutMs = 90_000
 
-describe.skipIf(!existsSync(join(repoRoot, 'apps/cli/lib/bin.js')))('ah SOURCE tools with prepared runtime artifacts', () => {
+describe.skipIf(!existsSync(join(repoRoot, 'apps/cli/lib/bin.js')))('squid SOURCE tools with prepared runtime artifacts', () => {
   it('dispatches a source-profile shell call to a result, including sandbox-unavailable hosts, without mixing tools src/lib', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'ah-source-tool-'))
+    const root = await mkdtemp(join(tmpdir(), 'squid-source-tool-'))
     try {
       const cwd = join(root, 'workspace')
       await mkdir(cwd)
@@ -49,16 +49,16 @@ describe.skipIf(!existsSync(join(repoRoot, 'apps/cli/lib/bin.js')))('ah SOURCE t
       ]))
       // Source modules and driver stay unbuilt; native and generated runtime artifacts are required.
       const result = await execa(process.execPath, [
-        '--import', 'tsx/esm', ahSourceBin, '--profile', 'headless', '--patch', patch,
+        '--import', 'tsx/esm', squidSourceBin, '--profile', 'headless', '--patch', patch,
       ], {
         cwd: repoRoot,
         env: {
           ...clearedProxyEnv(),
-          AH_HOME: join(root, 'home'),
-          AH_AGENTS_HOME: join(root, 'agents'),
-          AH_TELEMETRY_DISABLED: '1',
-          AH_TOOLS_MODE: 'native',
-          AH_CLI_MOCK_FAILURE: '0',
+          SQUID_HOME: join(root, 'home'),
+          SQUID_AGENTS_HOME: join(root, 'agents'),
+          SQUID_TELEMETRY_DISABLED: '1',
+          SQUID_TOOLS_MODE: 'native',
+          SQUID_CLI_MOCK_FAILURE: '0',
         },
         input: '',
         timeout: sourceToolTimeoutMs - 15_000,
@@ -69,9 +69,9 @@ describe.skipIf(!existsSync(join(repoRoot, 'apps/cli/lib/bin.js')))('ah SOURCE t
       expect(result.timedOut, diagnostic).toBe(false)
       expect(result.signal, diagnostic).toBeUndefined()
       expect(result.exitCode, diagnostic).toBe(0)
-      const records = result.stdout.split('\n').filter(line => line.startsWith('AH_SOURCE_TOOL_RESULT '))
+      const records = result.stdout.split('\n').filter(line => line.startsWith('SQUID_SOURCE_TOOL_RESULT '))
       expect(records, diagnostic).toHaveLength(1)
-      const evidence = JSON.parse(records[0]!.slice('AH_SOURCE_TOOL_RESULT '.length)) as SourceToolEvidence
+      const evidence = JSON.parse(records[0]!.slice('SQUID_SOURCE_TOOL_RESULT '.length)) as SourceToolEvidence
       expect(evidence.execArgv).toEqual(['--import', 'tsx/esm'])
       expect(evidence.errors).toEqual([])
       for (const pkg of ['tools', 'agent-loop']) {

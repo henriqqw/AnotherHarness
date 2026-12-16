@@ -22,9 +22,9 @@ import type {
   WorkspaceId,
   WorkspaceView,
 } from '../src/types.ts'
-import { RemoteError, type RemoteFailure, type RemoteResult, type RemoteStreamHandle } from '@anotherharness/ah-typert-protocol'
-import { streamHandle } from '@anotherharness/ah-remote-mock'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { RemoteError, type RemoteFailure, type RemoteResult, type RemoteStreamHandle } from '@squidharness/squid-typert-protocol'
+import { streamHandle } from '@squidharness/squid-remote-mock'
+import type { SessionId } from '@squidharness/squid-session/types'
 
 const sid = (id: string): SessionId => id as SessionId
 const wid = (id: string): WorkspaceId => id as WorkspaceId

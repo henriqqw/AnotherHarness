@@ -1,5 +1,5 @@
 /** Localizable rejections shared by profile management operations. */
-import type { PluginCompatibility } from '@anotherharness/ah-app-boot'
+import type { PluginCompatibility } from '@squidharness/squid-app-boot'
 import type { IncompatiblePlugin, ManagementError } from './types.ts'
 
 /** Expected management rejection; presentation belongs to the caller's locale. */
@@ -10,7 +10,7 @@ export class ManagementFailure extends Error {
   readonly incompatible: IncompatiblePlugin[] | undefined
   /**
    * @param code Localizable management rejection.
-   * @param incompatible Packages the running AH version rejects, for `incompatible-version`.
+   * @param incompatible Packages the running SQUID version rejects, for `incompatible-version`.
    */
   constructor(code: ManagementError['code'], incompatible?: IncompatiblePlugin[]) {
     super(code)

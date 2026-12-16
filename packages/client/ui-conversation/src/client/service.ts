@@ -7,25 +7,25 @@
  * through one property read; assignment through the tracker proxy and `#`
  * private fields bypass that rebinding.
  */
-import { Service } from '@anotherharness/cordis'
-import type { Context } from '@anotherharness/cordis'
-import { randomUUID } from '@anotherharness/ah-util-crypto'
+import { Service } from '@squidharness/cordis'
+import type { Context } from '@squidharness/cordis'
+import { randomUUID } from '@squidharness/squid-util-crypto'
 // Type-only imports: a plugin-to-plugin value import is a bundle purity
 // error, so scope resolution goes through the sessions service (scopeOf
 // method) instead of the standalone helper.
 import type {
   ISessions, PendingSubmissionRetirement, SessionFace,
-} from '@anotherharness/ah-api-session-controller/client'
-import type {} from '@anotherharness/ah-client-file-upload/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { ImageMediaType } from '@anotherharness/ah-attachment'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { SnapshotStore } from '@anotherharness/ah-client-store'
+} from '@squidharness/squid-api-session-controller/client'
+import type {} from '@squidharness/squid-client-file-upload/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { ImageMediaType } from '@squidharness/squid-attachment'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { SnapshotStore } from '@squidharness/squid-client-store'
 import type {
   ComposerAttachment, ComposerFileAttachment, ComposerImageAttachment, DraftFileUpload,
 } from './contract/slots.ts'
-import type { QueueAction } from '@anotherharness/ah-api-session-controller/types'
-import type { MessageId } from '@anotherharness/ah-llm/brand'
+import type { QueueAction } from '@squidharness/squid-api-session-controller/types'
+import type { MessageId } from '@squidharness/squid-llm/brand'
 import type { ComposerBlocks } from './contract/composer-blocks.ts'
 import type {
   DraftAttachmentId, DraftAttachmentSerializationResult, SessionInputResolver, SubmitAttachment, SubmitOutcome,

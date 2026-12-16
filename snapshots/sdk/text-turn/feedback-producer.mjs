@@ -3,7 +3,7 @@ export const name = 'snapshot-feedback-producer'
 export const inject = ['commands', 'messageFeedback', 'sessionFeedback']
 
 /**
- * @param {import('@anotherharness/cordis').Context} ctx - Composed runtime services.
+ * @param {import('@squidharness/cordis').Context} ctx - Composed runtime services.
  */
 export function apply(ctx) {
   ctx.on('agent/turn-stopping', async ({ agent, signal }) => {

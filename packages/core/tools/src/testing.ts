@@ -1,7 +1,7 @@
-/** Canonical tool-definition fixtures for repository tests. @module ah-tools/testing */
+/** Canonical tool-definition fixtures for repository tests. @module squid-tools/testing */
 
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import type { JsonValue } from '@squidharness/squid-util-values'
 import { defineTool } from './schema.ts'
 import type { DefineToolOptions, ParameterSchemaSpec } from './schema.ts'
 import type { ToolDefinition, ToolRunContext } from './index.ts'

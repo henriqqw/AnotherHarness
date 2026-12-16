@@ -1,5 +1,5 @@
 /** Host-side response comparison for pinned model files on Hugging Face-compatible origins. */
-import { deadline } from '@anotherharness/ah-timeout'
+import { deadline } from '@squidharness/squid-timeout'
 
 /**
  * Prefer the first successful HEAD response while retaining other sources for download fallback.

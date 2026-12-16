@@ -10,13 +10,13 @@
  * it draws (`FilesBody.tsx`, `FilesTitle.tsx`), what it says (`locales.ts`),
  * and this module, which only wires them together.
  */
-import type { ShortcutCommandId } from '@anotherharness/ah-client-shortcuts/client'
-import type { Context as ClientContext } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-api-remotes/client'
-import type {} from '@anotherharness/ah-api-session-controller/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-session/client'
-import type {} from '@anotherharness/ah-client-ui-sidebar-right/client'
+import type { ShortcutCommandId } from '@squidharness/squid-client-shortcuts/client'
+import type { Context as ClientContext } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-api-remotes/client'
+import type {} from '@squidharness/squid-api-session-controller/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-session/client'
+import type {} from '@squidharness/squid-client-ui-sidebar-right/client'
 import { FILES_ID, filesDefinition } from './definition.tsx'
 import { createList, createWatch, filesFace } from './face.ts'
 import { createFileOperations } from './operations.ts'
@@ -37,7 +37,7 @@ export type { GitDecorations, WorkspaceGitStatusRemote } from './git-status.ts'
 export type { FileReveal, WorkspaceRevealRemote } from './reveal.ts'
 export type { ActionTarget, FileDialog, FileMenu } from './FileActions.tsx'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /**
      * The Files tree renamed or deleted an entry. Open views of the entry, or of
@@ -51,7 +51,7 @@ declare module '@anotherharness/cordis' {
   }
 }
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface SlotMap {
     /** Workspace directory actions after the file tree's reload control. */
     'sidebar.right.tab.files.actions': {

@@ -1,5 +1,5 @@
 /**
- * Unit + real-load-path coverage for @anotherharness/ah-tool-call-timeout-policy. The
+ * Unit + real-load-path coverage for @squidharness/squid-tool-call-timeout-policy. The
  * timeout-wins cases drive the deadline under fake timers (deterministic — no
  * wall-clock race) and use a COOPERATIVE tool that settles only when its
  * `exec.signal` aborts, mirroring how a real capability forwards the signal and
@@ -7,13 +7,13 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import { ToolCallId, HarnessError } from '@anotherharness/ah-llm'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { defineContentToolFixture, TOOL_ABORTED, type ToolExecutionInput, type PostToolDecision } from '@anotherharness/ah-tools'
-import * as timeoutPolicy from '@anotherharness/ah-tool-call-timeout-policy'
-import { TOOL_TIMEOUT } from '@anotherharness/ah-tool-call-timeout-policy'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import { ToolCallId, HarnessError } from '@squidharness/squid-llm'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { defineContentToolFixture, TOOL_ABORTED, type ToolExecutionInput, type PostToolDecision } from '@squidharness/squid-tools'
+import * as timeoutPolicy from '@squidharness/squid-tool-call-timeout-policy'
+import { TOOL_TIMEOUT } from '@squidharness/squid-tool-call-timeout-policy'
 
 const testToolSignal = new AbortController().signal
 
@@ -217,7 +217,7 @@ describe('timeout-policy disposal (HMR safety)', () => {
   })
 })
 
-describe('ah-tool-call-timeout-policy real-load-path guard', () => {
+describe('squid-tool-call-timeout-policy real-load-path guard', () => {
   it('has no default export and keeps name/inject through unwrapExports', () => {
     expect('default' in timeoutPolicy).toBe(false)
     const loader = Object.create(Loader.prototype) as Loader

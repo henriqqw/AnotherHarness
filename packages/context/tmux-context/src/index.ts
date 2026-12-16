@@ -15,18 +15,18 @@
  * absent `ctx.shell`, or a failed query is a no-op, never an error: an executor
  * rejection is contained and logged as a warning so the turn continues.
  *
- * @module @anotherharness/ah-tmux-context
+ * @module @squidharness/squid-tmux-context
  */
 
-import type { Context, LoggerService } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
+import type { Context, LoggerService } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
 import { z as zod } from 'zod'
-import type { PreStepDecision } from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-session-projection'
-import type { ShellExecutor, ShellRunResult } from '@anotherharness/ah-shell'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-declare module '@anotherharness/ah-llm' {
+import type { PreStepDecision } from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-session-projection'
+import type { ShellExecutor, ShellRunResult } from '@squidharness/squid-shell'
+import { createUserMessage } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     /** Location attribution; readers preserve the content without this producer.
      * Its projection uses the kind to avoid repeated injection.
@@ -216,7 +216,7 @@ type TmuxContextState = zod.infer<typeof tmuxContextStateSchema>
  * @param config - durable refresh scheduling configuration.
  * @throws when the refresh interval is invalid.
  */
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionStateMap {
     /** The stable state block of this plugin's latest durable injection, or null. */
     tmuxContext: TmuxContextState

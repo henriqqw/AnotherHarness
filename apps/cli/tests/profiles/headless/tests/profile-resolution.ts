@@ -5,7 +5,7 @@ import { mkdir, mkdtemp, readFile, readdir, readlink, rm, symlink, unlink, write
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { resolveExampleLaunch, type ExampleMode } from '@anotherharness/ah-loader-smoke'
+import { resolveExampleLaunch, type ExampleMode } from '@squidharness/squid-loader-smoke'
 import { execa } from 'execa'
 import { expect, it } from 'vitest'
 
@@ -18,7 +18,7 @@ const pluginName = 'profile-resolution-plugin'
 const sourceProbeName = 'source-probe'
 const externalName = 'profile-resolution-external'
 const externalLeafName = 'profile-resolution-external-leaf'
-const marker = 'AH_PROFILE_RESOLUTION '
+const marker = 'SQUID_PROFILE_RESOLUTION '
 
 interface ResolutionEvidence {
   execArgv: string[]
@@ -58,9 +58,9 @@ export function testProfileResolution(mode: ExampleMode): void {
   it.each(['installed', 'npm-link'] as const)(`resolves a %s profile dependency graph in ${mode} mode`, {
     timeout: processTimeoutMs + 15_000, retry: 0,
   }, async (layout) => {
-    // The child reports loaded module paths in the form AH_HOME was given; hand it the native realpath so
+    // The child reports loaded module paths in the form SQUID_HOME was given; hand it the native realpath so
     // Windows 8.3 tmpdir names and macOS /var symlinks match the expectations computed below.
-    const root = realpathSync.native(await mkdtemp(join(tmpdir(), 'ah-profile-resolution-')))
+    const root = realpathSync.native(await mkdtemp(join(tmpdir(), 'squid-profile-resolution-')))
     const links: string[] = []
     try {
       const home = join(root, 'home')
@@ -76,7 +76,7 @@ export function testProfileResolution(mode: ExampleMode): void {
       const exports = { import: './index.mjs', require: './index.cjs' }
       await writePackage(bundleDir, {
         name: bundleName, version: '1.0.0', dependencies: { [bridgeName]: '*' },
-        ah: { bundle: { patch: './cordis.patch.yml' } },
+        squid: { bundle: { patch: './cordis.patch.yml' } },
       }, { 'cordis.patch.yml': '[]' })
       await writePackage(bridgeDir, {
         name: bridgeName, version: '1.0.0', exports, dependencies: { [leafName]: '*' },
@@ -104,7 +104,7 @@ export function testProfileResolution(mode: ExampleMode): void {
       const sharedModules = join(home, 'profiles', 'node_modules')
       const installedPlugin = join(profileDir, 'node_modules', pluginName)
       // npm-link keeps the plugin as a linked root outside the profile tree, so its own node_modules hold the
-      // developer's devDependency ah-tools copy (stale, never read) and the declared dependency's install.
+      // developer's devDependency squid-tools copy (stale, never read) and the declared dependency's install.
       const pluginDir = layout === 'npm-link' ? join(root, 'work', pluginName) : installedPlugin
       const sharedExternal = join(sharedModules, externalName)
       const externalDir = layout === 'npm-link' ? join(root, 'external', externalName) : sharedExternal
@@ -114,11 +114,11 @@ export function testProfileResolution(mode: ExampleMode): void {
       const ancestorLeaf = join(home, 'node_modules', externalLeafName)
       await writePackage(pluginDir, {
         name: pluginName, version: '1.0.0', exports, dependencies: { [externalName]: '*' },
-        peerDependencies: { '@anotherharness/ah-tools': '*' }, devDependencies: { '@anotherharness/ah-tools': '*' },
+        peerDependencies: { '@squidharness/squid-tools': '*' }, devDependencies: { '@squidharness/squid-tools': '*' },
       }, {
         'index.mjs': [
           `export { external } from '${externalName}'`,
-          "import Tools from '@anotherharness/ah-tools'",
+          "import Tools from '@squidharness/squid-tools'",
           'export { Tools as PluginTools }',
           'export function apply() {}',
         ].join('\n'),
@@ -137,21 +137,21 @@ export function testProfileResolution(mode: ExampleMode): void {
         })
       }
       const staleTools = join(root, 'stale-tools')
-      const staleToolsLink = join(sharedModules, '@anotherharness', 'ah-tools')
-      await writePackage(staleTools, { name: '@anotherharness/ah-tools', version: '0.0.0', exports }, {
-        'index.mjs': "export default class Tools {}\nexport const TOOL_RUNTIME_SCHEDULER = Symbol()\nthrow new Error('STALE_AH_TOOLS')",
-        'index.cjs': "throw new Error('STALE_AH_TOOLS')",
+      const staleToolsLink = join(sharedModules, '@squidharness', 'squid-tools')
+      await writePackage(staleTools, { name: '@squidharness/squid-tools', version: '0.0.0', exports }, {
+        'index.mjs': "export default class Tools {}\nexport const TOOL_RUNTIME_SCHEDULER = Symbol()\nthrow new Error('STALE_SQUID_TOOLS')",
+        'index.cjs': "throw new Error('STALE_SQUID_TOOLS')",
       })
       const sourceDir = join(sourcePackageDir, 'src')
-      const toolsCjsExpression = mode === 'lib' ? "require.resolve('@anotherharness/ah-tools')" : 'null'
+      const toolsCjsExpression = mode === 'lib' ? "require.resolve('@squidharness/squid-tools')" : 'null'
       await mkdir(sourceDir, { recursive: true })
       // The ESM-only source hook does not map CommonJS exports to source, so its CJS probe uses a fixture-owned peer.
       await writePackage(sourcePackageDir, {
-        name: 'source-package', version: '1.0.0', peerDependencies: { '@anotherharness/ah-tools': '*', [leafName]: '*' },
+        name: 'source-package', version: '1.0.0', peerDependencies: { '@squidharness/squid-tools': '*', [leafName]: '*' },
       }, {
         'src/query.mjs': [
           "import { createRequire } from 'node:module'",
-          "import Tools from '@anotherharness/ah-tools'",
+          "import Tools from '@squidharness/squid-tools'",
           'export { Tools as SourceTools }',
           'const require = createRequire(import.meta.url)',
           `export const sourceToolsCjs = ${toolsCjsExpression}`,
@@ -162,11 +162,11 @@ export function testProfileResolution(mode: ExampleMode): void {
       for (const [target, link] of [
         [staleTools, staleToolsLink],
         [sourceDir, join(profileDir, 'node_modules', sourceProbeName)],
-        [staleTools, join(sourcePackageDir, 'node_modules', '@anotherharness', 'ah-tools')],
+        [staleTools, join(sourcePackageDir, 'node_modules', '@squidharness', 'squid-tools')],
         ...layout === 'npm-link' ? [
           [externalDir, sharedExternal],
           [pluginDir, installedPlugin],
-          [staleTools, join(pluginDir, 'node_modules', '@anotherharness', 'ah-tools')],
+          [staleTools, join(pluginDir, 'node_modules', '@squidharness', 'squid-tools')],
           [externalDir, join(pluginDir, 'node_modules', externalName)],
         ] as const : [],
       ] as const) {
@@ -178,12 +178,12 @@ export function testProfileResolution(mode: ExampleMode): void {
       // The probe imports from the profile, where the bundle's transitive dependencies need fallback.
       await writePackage(profileDir, {
         name: 'resolution-profile', private: true, dependencies: { [bundleName]: '*', [pluginName]: '*' },
-        ah: { profile: { bundles: ['@anotherharness/ah-base', '@anotherharness/ah-headless', bundleName] } },
+        squid: { profile: { bundles: ['@squidharness/squid-base', '@squidharness/squid-headless', bundleName] } },
       }, {
         'probe.mjs': [
           "import { createRequire } from 'node:module'",
           "import { getEnvironmentData } from 'node:worker_threads'",
-          "import Tools, { TOOL_RUNTIME_SCHEDULER } from '@anotherharness/ah-tools'",
+          "import Tools, { TOOL_RUNTIME_SCHEDULER } from '@squidharness/squid-tools'",
           `import { leaf } from '${leafName}'`,
           `import { leaf as bridgeLeaf } from '${bridgeName}'`,
           `import { external } from '${externalName}'`,
@@ -198,7 +198,7 @@ export function testProfileResolution(mode: ExampleMode): void {
           '  ctx.effect(() => ready.onReady(() => {',
           `    const cjs = require('${leafName}').leaf`,
           `    const externalCjs = require('${externalName}').external`,
-          "    const entries = getEnvironmentData('@anotherharness/ah-app-boot/profile-resolution').resolution.entries",
+          "    const entries = getEnvironmentData('@squidharness/squid-app-boot/profile-resolution').resolution.entries",
           '    const evidence = {',
           '      execArgv: process.execArgv, esm: leaf, cjs,',
           '      sameEsmLeaf: leaf === bridgeLeaf,',
@@ -247,7 +247,7 @@ export function testProfileResolution(mode: ExampleMode): void {
         mode, sourceImport: 'tsx/esm', tsconfigPath: join(repoRoot, 'tsconfig.json'),
         configArgs: ['--profile', 'headless'],
         env: {
-          AH_HOME: home, AH_AGENTS_HOME: join(root, 'agents'), AH_TELEMETRY_DISABLED: '1',
+          SQUID_HOME: home, SQUID_AGENTS_HOME: join(root, 'agents'), SQUID_TELEMETRY_DISABLED: '1',
           NODE_OPTIONS: undefined, TSX_TSCONFIG_PATH: undefined,
         },
       })

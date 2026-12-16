@@ -2,28 +2,28 @@
  * The model-facing `workflow` tool: run a JavaScript orchestration script that fans out
  * subagents, and return the script's final value. It owns the model-facing schema and run lifecycle; script
  * parsing, execution, caps, and cancellation live behind `ctx.workflowEngine`
- * (`@anotherharness/ah-workflow`), so a hardened engine swaps in without touching what the model
+ * (`@squidharness/squid-workflow`), so a hardened engine swaps in without touching what the model
  * sees. Foreground execution awaits `run.result` and always disposes the run; non-completed reasons
  * become tool errors. `run_in_background: true` instead registers the run as an owned `ctx.jobs` job
  * and returns its id immediately — the job's output ring streams live progress, and the run's value
  * arrives with the job's completion notice. Presentation is an args-only generic card
  * titled from `meta.name`. Explicit-ask usage guidance is registered as the tool's own prompt
  * section rather than deployment persona prose.
- * @module @anotherharness/ah-tool-workflow
+ * @module @squidharness/squid-tool-workflow
  */
 
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { defineTool } from '@anotherharness/ah-tools'
-import type { ToolCallView, ToolResultView } from '@anotherharness/ah-tools'
-import type { Agent } from '@anotherharness/ah-agent'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import type { JobId, JobOutcome } from '@anotherharness/ah-jobs'
-import type { Session, SessionEventMap } from '@anotherharness/ah-session'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { defineTool } from '@squidharness/squid-tools'
+import type { ToolCallView, ToolResultView } from '@squidharness/squid-tools'
+import type { Agent } from '@squidharness/squid-agent'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import type { JobId, JobOutcome } from '@squidharness/squid-jobs'
+import type { Session, SessionEventMap } from '@squidharness/squid-session'
+import type { JsonValue } from '@squidharness/squid-util-values'
 import type {
   WorkflowResult, WorkflowRun, WorkflowRunId, WorkflowStopReason,
-} from '@anotherharness/ah-workflow'
+} from '@squidharness/squid-workflow'
 import { createWorkflowRecordMirror } from './record.ts'
 import type { WorkflowRecordMirror } from './record.ts'
 import type {
@@ -31,7 +31,7 @@ import type {
   ToolWorkflowRunEndData, ToolWorkflowRunStartData,
 } from './types.ts'
 
-declare module '@anotherharness/ah-jobs' {
+declare module '@squidharness/squid-jobs' {
   interface JobKindMap {
     workflow: 'workflow'
   }
@@ -49,7 +49,7 @@ export interface Config {
   /**
    * Expose `run_in_background` (default true); disabled calls are also
    * rejected. A background run needs a live `ctx.jobs` registry with a
-   * controller serving the caller (`ah-jobs-local` plus `ah-tool-jobs` in
+   * controller serving the caller (`squid-jobs-local` plus `squid-tool-jobs` in
    * the shipped composition); without one the call fails with the missing
    * piece named.
    */
@@ -268,7 +268,7 @@ function startBackgroundRun(
 ): { kind: 'background'; jobId: JobId; runId: WorkflowRunId } {
   const jobs = ctx.get('jobs')
   if (jobs === undefined) {
-    throw new Error('background jobs unavailable: load @anotherharness/ah-jobs and @anotherharness/ah-tool-jobs')
+    throw new Error('background jobs unavailable: load @squidharness/squid-jobs and @squidharness/squid-tool-jobs')
   }
   let run!: WorkflowRun
   const jobId = jobs.start({

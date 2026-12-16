@@ -1,17 +1,17 @@
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import WorkingDirectory from '@anotherharness/ah-working-directory'
-import { Context } from '@anotherharness/cordis'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import WorkingDirectory from '@squidharness/squid-working-directory'
+import { Context } from '@squidharness/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import SystemPrompt, { renderPrompt } from '@anotherharness/ah-system-prompt'
-import ToolRegistry, { defineContentToolFixture } from '@anotherharness/ah-tools'
-import { FILE_REFERENCE_PROMPT } from '@anotherharness/ah-file-reference'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import SystemPrompt, { renderPrompt } from '@squidharness/squid-system-prompt'
+import ToolRegistry, { defineContentToolFixture } from '@squidharness/squid-tools'
+import { FILE_REFERENCE_PROMPT } from '@squidharness/squid-file-reference'
 import LocalFileReferenceService, { WorkspaceFileSearch } from '../src/index.ts'
 
 const roots: string[] = []
@@ -38,7 +38,7 @@ async function stubAgent(
   id = 'file-reference-agent',
   includeCwd = true,
 ): Promise<{ agent: Agent; dispose: () => Promise<void> }> {
-  const root = await mkdtemp(join(tmpdir(), 'ah-file-reference-service-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-file-reference-service-'))
   roots.push(root)
   await writeFile(join(root, 'README.md'), 'readme')
   const session = ctx.sessions.create(SessionId(id), { meta: includeCwd ? { cwd: root } : {} })
@@ -110,7 +110,7 @@ describe('LocalFileReferenceService', () => {
     const ctx = await harness()
     try {
       const { agent } = await stubAgent(ctx)
-      const nextRoot = await mkdtemp(join(tmpdir(), 'ah-file-reference-next-'))
+      const nextRoot = await mkdtemp(join(tmpdir(), 'squid-file-reference-next-'))
       roots.push(nextRoot)
       await writeFile(join(nextRoot, 'NEXT.md'), 'next')
       await ctx.plugin(LocalFileReferenceService)

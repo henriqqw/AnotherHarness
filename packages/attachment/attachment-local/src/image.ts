@@ -1,8 +1,8 @@
 /** Raster inspection: full decode at admission, header-only probe on verified reads. */
 
 import type { Sharp } from 'sharp'
-import { AttachmentError } from '@anotherharness/ah-attachment'
-import type { ImageMediaType } from '@anotherharness/ah-attachment'
+import { AttachmentError } from '@squidharness/squid-attachment'
+import type { ImageMediaType } from '@squidharness/squid-attachment'
 import { requireSharp } from './sharp.ts'
 
 /** Decoded metadata from a supported image. */

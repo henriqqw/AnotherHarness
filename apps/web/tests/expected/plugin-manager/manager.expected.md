@@ -45,5 +45,5 @@
     - text: Registry description for the fixture bundle.
     - switch "启用 @fixture/bundle"
   - listitem:
-    - button "查看 ah-web-scaffold-defaults": ah-web-scaffold-defaults
-    - switch "启用 ah-web-scaffold-defaults" [checked]
+    - button "查看 squid-web-scaffold-defaults": squid-web-scaffold-defaults
+    - switch "启用 squid-web-scaffold-defaults" [checked]

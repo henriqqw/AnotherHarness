@@ -5,22 +5,22 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import AgentRegistry from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import LlmRuntime, { ToolCallId } from '@anotherharness/ah-llm'
-import LocalSandbox from '@anotherharness/ah-sandbox-local'
-import SandboxPolicyService from '@anotherharness/ah-sandbox-policy'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import WorkingDirectoryService from '@anotherharness/ah-working-directory'
-import WorktreeService from '@anotherharness/ah-experimental-worktree'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import AgentRegistry from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import LlmRuntime, { ToolCallId } from '@squidharness/squid-llm'
+import LocalSandbox from '@squidharness/squid-sandbox-local'
+import SandboxPolicyService from '@squidharness/squid-sandbox-policy'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import WorkingDirectoryService from '@squidharness/squid-working-directory'
+import WorktreeService from '@squidharness/squid-experimental-worktree'
 import * as ToolWorktree from '../src/index.ts'
 
 const exec = promisify(execFile)
@@ -36,7 +36,7 @@ afterEach(async () => {
 
 describe('worktree tool through real Loader composition', () => {
   it('creates and enters a new checkout, reports canonical fields, and unregisters on disposal', async () => {
-    root = await realpath(await mkdtemp(join(tmpdir(), 'ah-worktree-loader-')))
+    root = await realpath(await mkdtemp(join(tmpdir(), 'squid-worktree-loader-')))
     const repository = join(root, 'repo')
     await mkdir(repository)
     const git = (...args: string[]) => exec('git', ['-c', 'core.hooksPath=/dev/null', ...args], {
@@ -51,25 +51,25 @@ describe('worktree tool through real Loader composition', () => {
     const baseCommit = (await git('rev-parse', 'HEAD')).stdout.trim()
 
     const modules = new Map<string, unknown>([
-      ['@anotherharness/ah-agent', AgentRegistry],
-      ['@anotherharness/ah-session', SessionStore],
-      ['@anotherharness/ah-session-projection', SessionProjectionRegistry],
-      ['@anotherharness/ah-system-prompt', SystemPrompt],
-      ['@anotherharness/ah-llm', LlmRuntime],
-      ['@anotherharness/ah-tools', ToolRuntime],
-      ['@anotherharness/ah-fs-local', LocalFileSystem],
-      ['@anotherharness/ah-subprocess-local', LocalSubprocessRuntime],
-      ['@anotherharness/ah-sandbox-local', LocalSandbox],
-      ['@anotherharness/ah-sandbox-policy', SandboxPolicyService],
-      ['@anotherharness/ah-working-directory', WorkingDirectoryService],
-      ['@anotherharness/ah-experimental-worktree', WorktreeService],
-      ['@anotherharness/ah-experimental-tool-worktree', ToolWorktree],
-      ['@anotherharness/ah-agent-loop', AgentLoop],
+      ['@squidharness/squid-agent', AgentRegistry],
+      ['@squidharness/squid-session', SessionStore],
+      ['@squidharness/squid-session-projection', SessionProjectionRegistry],
+      ['@squidharness/squid-system-prompt', SystemPrompt],
+      ['@squidharness/squid-llm', LlmRuntime],
+      ['@squidharness/squid-tools', ToolRuntime],
+      ['@squidharness/squid-fs-local', LocalFileSystem],
+      ['@squidharness/squid-subprocess-local', LocalSubprocessRuntime],
+      ['@squidharness/squid-sandbox-local', LocalSandbox],
+      ['@squidharness/squid-sandbox-policy', SandboxPolicyService],
+      ['@squidharness/squid-working-directory', WorkingDirectoryService],
+      ['@squidharness/squid-experimental-worktree', WorktreeService],
+      ['@squidharness/squid-experimental-tool-worktree', ToolWorktree],
+      ['@squidharness/squid-agent-loop', AgentLoop],
     ])
     const config = [...modules.keys()].flatMap(name => [
       `- name: 'cordis:${name}'`,
-      ...name === '@anotherharness/ah-sandbox-policy' ? ['  config:', '    mode: danger-full-access'] : [],
-      ...name === '@anotherharness/ah-agent-loop' ? ['  config:', '    agents: []'] : [],
+      ...name === '@squidharness/squid-sandbox-policy' ? ['  config:', '    mode: danger-full-access'] : [],
+      ...name === '@squidharness/squid-agent-loop' ? ['  config:', '    agents: []'] : [],
     ]).join('\n') + '\n'
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, config)
@@ -99,7 +99,7 @@ describe('worktree tool through real Loader composition', () => {
     expect(failure.isError).toBe(true)
     expect(failure.content.flatMap(block => block.type === 'text' ? [block.text] : []).join('\n')).toContain('requires a calling agent')
     expect(context.tools.get('create_worktree')!.presentCall!({ name: 'named' })).toEqual({ card: 'generic', title: 'create_worktree', rawInput: { name: 'named' } })
-    const entry = [...context.loader.entries()].find(candidate => candidate.options.name === 'cordis:@anotherharness/ah-experimental-tool-worktree')
+    const entry = [...context.loader.entries()].find(candidate => candidate.options.name === 'cordis:@squidharness/squid-experimental-tool-worktree')
     await entry!.fiber!.dispose()
     expect(context.tools.schemas().some(tool => tool.name === 'create_worktree')).toBe(false)
   })

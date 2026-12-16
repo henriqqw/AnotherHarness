@@ -1,14 +1,14 @@
 /** ui-theme apply wiring: service provision, settings dictionaries riding the
  * locale service, declaration-aware Appearance row registration, snapshot
  * projection into the row store, and HMR collapse recovery. */
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { TestRemote } from '@anotherharness/ah-client-test-runtime'
-import { apply as settingsApply, inject as settingsInject } from '@anotherharness/ah-client-ui-settings/client'
-import { apply, inject, SETTINGS_NS } from '@anotherharness/ah-client-ui-theme/client'
-import type { AppearanceRowInjected, FontSettingsInjected, ThemeRuntime } from '@anotherharness/ah-client-ui-theme/client'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { TestRemote } from '@squidharness/squid-client-test-runtime'
+import { apply as settingsApply, inject as settingsInject } from '@squidharness/squid-client-ui-settings/client'
+import { apply, inject, SETTINGS_NS } from '@squidharness/squid-client-ui-theme/client'
+import type { AppearanceRowInjected, FontSettingsInjected, ThemeRuntime } from '@squidharness/squid-client-ui-theme/client'
 import { THEME_SETTINGS_NAMESPACE, ThemeSettingsSchema } from '../src/theme-settings.ts'
 import { AppearanceRow } from '../src/client/AppearanceRow.tsx'
 import type { createAppearanceRowStore, createFontRowStore } from '../src/client/settings-store.ts'

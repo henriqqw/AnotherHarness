@@ -1,18 +1,18 @@
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { Context } from '@anotherharness/cordis'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import type {
   ISessions, SessionListState, SessionReference, SessionSnapshot, SessionSummary,
-} from '@anotherharness/ah-api-session-controller/client'
-import { SessionForkError } from '@anotherharness/ah-api-session-controller/client'
-import type { WorkspaceId, WorkspaceSnapshot, WorkspaceView } from '@anotherharness/ah-api-workspace-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import type { StoredEntry } from '@anotherharness/ah-client-ui-slots'
-import { RemoteError, TestRemote } from '@anotherharness/ah-client-test-runtime'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { apply, inject } from '@anotherharness/ah-client-ui-workspace/client'
-import type { WorkspaceBrowserInjected, WorkspacePickerInjected } from '@anotherharness/ah-client-ui-workspace/client'
+} from '@squidharness/squid-api-session-controller/client'
+import { SessionForkError } from '@squidharness/squid-api-session-controller/client'
+import type { WorkspaceId, WorkspaceSnapshot, WorkspaceView } from '@squidharness/squid-api-workspace-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import type { StoredEntry } from '@squidharness/squid-client-ui-slots'
+import { RemoteError, TestRemote } from '@squidharness/squid-client-test-runtime'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { apply, inject } from '@squidharness/squid-client-ui-workspace/client'
+import type { WorkspaceBrowserInjected, WorkspacePickerInjected } from '@squidharness/squid-client-ui-workspace/client'
 import {
   type ArchiveSessionInjected,
   DeleteSessionInjected, SessionDeleteConfirmInjected, type ForkSessionInjected, menuOpenStateFactory, type PinSessionInjected,

@@ -3,28 +3,28 @@
  * durable session metadata, the resolved child `AgentOptions`, the delegated
  * policy seed, and the scoped setup used by local activations.
  *
- * @module @anotherharness/ah-subagent/child-agent
+ * @module @squidharness/squid-subagent/child-agent
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type { Agent, AgentOptions, CreateAgentOptions } from '@anotherharness/ah-agent'
-import type { SandboxMode } from '@anotherharness/ah-sandbox'
-import type { Session, SessionId } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-system-prompt'
-import type { ToolRestriction } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import type { Agent, AgentOptions, CreateAgentOptions } from '@squidharness/squid-agent'
+import type { SandboxMode } from '@squidharness/squid-sandbox'
+import type { Session, SessionId } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-system-prompt'
+import type { ToolRestriction } from '@squidharness/squid-tools'
 // Type-only: make `ctx.get('sandboxPolicy')`, `ctx.get('approval')`, and
 // `ctx.get('permissionPresets')` resolve to their services when composed — delegation consumes them
 // opportunistically (the documented `ctx.get` pattern), never as a hard dep —
 // and merge the inherited permission session-event payloads.
-import type {} from '@anotherharness/ah-sandbox-policy'
-import type {} from '@anotherharness/ah-user-approval'
-import type {} from '@anotherharness/ah-permission-presets'
+import type {} from '@squidharness/squid-sandbox-policy'
+import type {} from '@squidharness/squid-user-approval'
+import type {} from '@squidharness/squid-permission-presets'
 // Type-only: make `ctx.get('agentPresets')` resolve to the preset roster when
 // composed — a child inherits its parent's composition opportunistically (the
 // documented `ctx.get` pattern), never as a hard dep. A rosterless deployment
 // keeps its model-facing rows on the host plane, where the child already sees
 // them through the tool registry's global layer.
-import type {} from '@anotherharness/ah-agent-preset-registry'
+import type {} from '@squidharness/squid-agent-preset-registry'
 import { delegationDepthOf } from './depth.ts'
 
 /** Thrown when starting a child would exceed the requested depth cap. */
@@ -237,7 +237,7 @@ export interface DelegatedPolicyOverrides {
  * Capture the permission state to seed into one delegation. Call synchronously before
  * the child start's first await: a later parent switch belongs to the
  * parent's future, not to this child. Auto and Full access identities are
- * inherited only through the in-process AH path so either can replace a stale
+ * inherited only through the in-process SQUID path so either can replace a stale
  * same-bundle fork value. Only the parent session's explicit sandbox override
  * is captured — never deployment defaults or one-shot grants — and the approval
  * policy is pinned to `'never'` regardless of the parent's own policy.

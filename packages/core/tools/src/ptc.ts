@@ -3,24 +3,24 @@
  * tools through nested executions scheduled under the native concurrency
  * contract; each sub-dispatch is logged for reconstruction, while only the
  * outer curated result enters model history.
- * @module @anotherharness/ah-tools/src/ptc
+ * @module @squidharness/squid-tools/src/ptc
  */
 
-import { brandString } from '@anotherharness/ah-brand'
-import { createUserMessage, HarnessError } from '@anotherharness/ah-llm'
-declare module '@anotherharness/ah-llm' {
+import { brandString } from '@squidharness/squid-brand'
+import { createUserMessage, HarnessError } from '@squidharness/squid-llm'
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     /** Images deferred from a successful PTC subcall's final result. */
     'ptc-mode': { kind: 'ptc-mode' }
   }
 }
 
-import type { ContentBlock, ToolCallId, ToolSchema } from '@anotherharness/ah-llm'
-import type { PtcBindingFunction, PtcRunResult, PtcRunSandbox, PtcRuntime } from '@anotherharness/ah-ptc-runtime'
-import { approveEscalation, ESCALATION_TARGETS, validateEscalationArgs } from '@anotherharness/ah-sandbox'
-import type { SandboxExecutionPolicy } from '@anotherharness/ah-sandbox'
-import type { ApprovalService } from '@anotherharness/ah-user-approval'
-import { deepFreeze, snapshotJsonValue, type JsonValue } from '@anotherharness/ah-util-values'
+import type { ContentBlock, ToolCallId, ToolSchema } from '@squidharness/squid-llm'
+import type { PtcBindingFunction, PtcRunResult, PtcRunSandbox, PtcRuntime } from '@squidharness/squid-ptc-runtime'
+import { approveEscalation, ESCALATION_TARGETS, validateEscalationArgs } from '@squidharness/squid-sandbox'
+import type { SandboxExecutionPolicy } from '@squidharness/squid-sandbox'
+import type { ApprovalService } from '@squidharness/squid-user-approval'
+import { deepFreeze, snapshotJsonValue, type JsonValue } from '@squidharness/squid-util-values'
 import { defineTool, parameterSchemaSpecToJsonSchema } from './schema.ts'
 import { TOOL_RUNTIME_SCHEDULER } from './index.ts'
 import type { PtcDispatchLog, ToolDefinition, ToolExecutionResult, ToolRuntime, ToolRunContext } from './index.ts'
@@ -160,7 +160,7 @@ function resolveFlavor(peekRuntime: () => PtcRuntime | undefined): RunCodeFlavor
   const flavor = RUN_CODE_FLAVORS[runtime.language]
   if (!Object.hasOwn(RUN_CODE_FLAVORS, runtime.language) || flavor === undefined) {
     const known = Object.keys(RUN_CODE_FLAVORS).map(name => JSON.stringify(name)).join(', ')
-    throw new Error(`ah-tools: no run_code schema flavor registered for runtime language ${JSON.stringify(runtime.language)} (known: ${known})`)
+    throw new Error(`squid-tools: no run_code schema flavor registered for runtime language ${JSON.stringify(runtime.language)} (known: ${known})`)
   }
   return flavor
 }

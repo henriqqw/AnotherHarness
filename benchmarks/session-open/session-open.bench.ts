@@ -4,9 +4,9 @@ import { copyFile, mkdir, mkdtemp, readFile, readdir, rm } from 'node:fs/promise
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { Session, SessionId, SESSION_FORMAT_VERSION } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
+import { Context } from '@squidharness/cordis'
+import { Session, SessionId, SESSION_FORMAT_VERSION } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
 import {
   runBuiltBenchmarkWorker,
   type BuiltBenchmarkWorkerRun,
@@ -76,7 +76,7 @@ const AGENT_RETAINED_HEAP_BUDGET_MB = Math.ceil(
   EXPECTED_AGENT_RETAINED_HEAP_MB * PERFORMANCE_BUDGET_HEADROOM,
 )
 
-const WORKER = join(import.meta.dirname, '..', '.ah-build', 'session-open', 'session-open.worker.js')
+const WORKER = join(import.meta.dirname, '..', '.squid-build', 'session-open', 'session-open.worker.js')
 /**
  * Estimated storage wait of the phase endpoints, whose worker reports CPU time only for the whole run: open
  * and read access one Session log that the page cache usually holds; restore and projection start after the
@@ -85,8 +85,8 @@ const WORKER = join(import.meta.dirname, '..', '.ah-build', 'session-open', 'ses
 const PHASE_IO_SHARE = { file: 0.1, memory: 0 } as const
 /** User scenario of each access kind. */
 const ACCESS_AFFECTS: Readonly<Record<SessionAccessKind, string>> = {
-  'first-open': 'Opening a large Session for the first time after upgrading AH.',
-  'post-upgrade-reopen': 'Opening a large Session again in a new AH process.',
+  'first-open': 'Opening a large Session for the first time after upgrading SQUID.',
+  'post-upgrade-reopen': 'Opening a large Session again in a new SQUID process.',
 }
 
 /**
@@ -202,7 +202,7 @@ class SessionOpenBenchmarkSuite {
   private rootIndex = 0
 
   async prepare(): Promise<void> {
-    this.scratch = await mkdtemp(join(tmpdir(), 'ah-session-open-bench-'))
+    this.scratch = await mkdtemp(join(tmpdir(), 'squid-session-open-bench-'))
     this.facts = await writeSyntheticReleasedV0Session(join(this.scratch, 'source'), SHAPE)
     this.legacySourcePath = this.facts.path
     // Produce one real post-upgrade directory outside every measured interval.
@@ -350,7 +350,7 @@ describe('Session opening benchmark prerequisites', () => {
   })
 
   it('migrates the generated workload and reopens its successor without changing V0', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'ah-session-bench-fixture-'))
+    const root = await mkdtemp(join(tmpdir(), 'squid-session-bench-fixture-'))
     const contexts: Context[] = []
     const mount = async () => {
       const ctx = new Context()

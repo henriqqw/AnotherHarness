@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from another_harness import AnotherHarness
+from squidharness import SQUID
 
 
 EXPECTED = Path(__file__).parent / "expected" / "cot-translation-projection.json"
@@ -51,7 +51,7 @@ for line in sys.stdin:
     print(json.dumps({"jsonrpc": "2.0", "id": message["id"], "result": result}), flush=True)
 """.strip(), encoding="utf-8",
     )
-    with AnotherHarness(
+    with SQUID(
         _launch_args=(sys.executable, str(script)), cwd=str(tmp_path),
         env={"MAIN_RESPONSE": expected["finalResponse"], "AUDIT_EVENTS": json.dumps(expected["auditEvents"])},
     ) as harness:

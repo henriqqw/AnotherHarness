@@ -1,7 +1,7 @@
 /**
  * Text utilities of the command table. Each one reads its operands as files
  * and falls back to standard input, the way its POSIX counterpart does.
- * @module @anotherharness/ah-experimental-webworker-runtime/src/shell/programs/text
+ * @module @squidharness/squid-experimental-webworker-runtime/src/shell/programs/text
  */
 
 import { describeFailure, resolveIn } from '../fs-access.ts'

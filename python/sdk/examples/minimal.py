@@ -7,37 +7,37 @@ import argparse
 import os
 from pathlib import Path
 
-from another_harness import AnotherHarness
+from squidharness import SQUID
 
 
 def main() -> None:
     """Parse one task and print the agent's final response."""
     parser = argparse.ArgumentParser()
-    configured_home = os.environ.get("AH_HOME", "")
+    configured_home = os.environ.get("SQUID_HOME", "")
     parser.add_argument("prompt", help="Task for the minimal agent")
     parser.add_argument("--workspace", type=Path, default=Path.cwd())
     parser.add_argument(
-        "--ah-home",
+        "--squid-home",
         type=Path,
         default=Path(configured_home) if configured_home.strip() else None,
     )
     parser.add_argument("--profile", default="sdk-minimal")
     parser.add_argument("--session-id")
     parser.add_argument("--provider", default="deepseek-official")
-    parser.add_argument("--model", default=os.environ.get("AH_MODEL", "deepseek-v4-flash"))
+    parser.add_argument("--model", default=os.environ.get("SQUID_MODEL", "deepseek-v4-flash"))
     parser.add_argument("--max-tokens", type=int)
     args = parser.parse_args()
-    if args.ah_home is None:
-        parser.error("--ah-home or a non-empty AH_HOME is required")
+    if args.squid_home is None:
+        parser.error("--squid-home or a non-empty SQUID_HOME is required")
 
     workspace = args.workspace.resolve()
-    ah_home = args.ah_home.resolve()
-    with AnotherHarness(
+    squid_home = args.squid_home.resolve()
+    with SQUID(
         provider=args.provider,
         model=args.model,
         max_tokens=args.max_tokens,
         cwd=str(workspace),
-        ah_home=str(ah_home),
+        squid_home=str(squid_home),
         profile=args.profile,
     ) as harness:
         result = harness.run(args.prompt, session_id=args.session_id)

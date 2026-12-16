@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-client-file-upload",
+  "name": "@squidharness/squid-client-file-upload",
   "description": "Agent-scoped browser file upload, streaming intake, and staged receipt service",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -37,10 +37,10 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
-  "ah": {
+  "squid": {
     "client": {
       "inject": [
-        "@anotherharness/ah-api-remotes"
+        "@squidharness/squid-api-remotes"
       ],
       "platform": "web",
       "immediately": true
@@ -63,20 +63,20 @@
   ],
   "dependencies": {
     "zod": "^4.4.3",
-    "@anotherharness/ah-typert-protocol": "workspace:*",
-    "@anotherharness/ah-brand": "workspace:*"
+    "@squidharness/squid-typert-protocol": "workspace:*",
+    "@squidharness/squid-brand": "workspace:*"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-client-connection": "workspace:*",
-    "@anotherharness/ah-commands": "workspace:*",
-    "@anotherharness/ah-util-crypto": "workspace:*",
-    "@anotherharness/ah-api-remotes": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-attachment": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-client-connection": "workspace:*",
+    "@squidharness/squid-commands": "workspace:*",
+    "@squidharness/squid-util-crypto": "workspace:*",
+    "@squidharness/squid-api-remotes": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-attachment": "workspace:*"
   }
 }

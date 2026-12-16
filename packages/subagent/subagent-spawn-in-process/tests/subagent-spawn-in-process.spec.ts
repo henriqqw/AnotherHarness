@@ -1,19 +1,19 @@
 import { mountWorkingDirectoryFixture } from '../../subagent/tests/working-directory-fixture.ts'
 import { mountLocalActivations, startTestActivation as start } from '../../subagent/tests/local-activation.ts'
-import { createUserMessage, type GenerateOptions } from '@anotherharness/ah-llm'
+import { createUserMessage, type GenerateOptions } from '@squidharness/squid-llm'
 import { describe, expect, it } from 'vitest'
-import { Context, symbols, type EffectMeta } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import AgentRegistry, { type Agent } from '@anotherharness/ah-agent'
-import { SessionId } from '@anotherharness/ah-session'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import SubagentRuntime from '@anotherharness/ah-subagent'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+import { Context, symbols, type EffectMeta } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import AgentRegistry, { type Agent } from '@squidharness/squid-agent'
+import { SessionId } from '@squidharness/squid-session'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import SubagentRuntime from '@squidharness/squid-subagent'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 import { MockAdapter, maxTokensResponse, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import * as spawn from '../src/index.ts'
-import { STRUCTURED_OUTPUT_TOOL } from '@anotherharness/ah-subagent'
-import { defineContentToolFixture } from '@anotherharness/ah-tools'
+import { STRUCTURED_OUTPUT_TOOL } from '@squidharness/squid-subagent'
+import { defineContentToolFixture } from '@squidharness/squid-tools'
 
 type Script = ConstructorParameters<typeof MockAdapter>[0]
 
@@ -62,7 +62,7 @@ function systemPromptOf(request: GenerateOptions): string {
   return head.content.flatMap(block => block.type === 'text' ? [block.text] : []).join('')
 }
 
-describe('ah-subagent-spawn-in-process', () => {
+describe('squid-subagent-spawn-in-process', () => {
   it('runs a fresh child to completion and returns its final assistant output', async () => {
     // One model call for the child: a plain text answer.
     const { ctx, parent } = await setup([textResponse('child answer')])

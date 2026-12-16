@@ -1,6 +1,6 @@
 /** Landlock launcher parsing and per-process VFS enforcement for the worker shell. */
 import { resolve } from '../../module-system/posix-path.ts'
-import { AH_TMP } from '../../storage/paths.ts'
+import { SQUID_TMP } from '../../storage/paths.ts'
 import { filesystemError } from '../fs-access.ts'
 import type { ShellDirent, ShellFileSystem, ShellStats } from '../types.ts'
 import type { VirtualExecutable, VirtualExecutableExit } from './virtual-executables.ts'
@@ -53,8 +53,8 @@ export function parseLandlockArguments(args: readonly string[]): LandlockInvocat
 function vfsPath(path: string, cwd: string): string {
   const resolved = resolve(cwd, path)
   const absolute = resolved.length > 1 ? resolved.replace(/\/+$/u, '') : resolved
-  if (absolute === '/tmp') return AH_TMP
-  if (absolute.startsWith('/tmp/')) return `${AH_TMP}${absolute.slice('/tmp'.length)}`
+  if (absolute === '/tmp') return SQUID_TMP
+  if (absolute.startsWith('/tmp/')) return `${SQUID_TMP}${absolute.slice('/tmp'.length)}`
   return absolute
 }
 
@@ -63,7 +63,7 @@ function contains(root: string, path: string): boolean {
   return root === '/' || path === root || path.startsWith(`${root}/`)
 }
 
-/** Throw the denial dialect consumed by `ah-bash-sandbox`. */
+/** Throw the denial dialect consumed by `squid-bash-sandbox`. */
 function deny(syscall: string, path: string): never {
   throw filesystemError('EACCES', syscall, path)
 }

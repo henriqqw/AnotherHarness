@@ -66,7 +66,7 @@ export class AnimatedRows extends Component<AnimatedRowsProps> {
       clone.removeAttribute('data-row-key')
       clone.inert = true
       clone.style.setProperty(
-        '--ah-workspace-indent', getComputedStyle(row.element).getPropertyValue('--ah-workspace-indent'),
+        '--squid-workspace-indent', getComputedStyle(row.element).getPropertyValue('--squid-workspace-indent'),
       )
       removed.set(key, { ...row, element: clone })
     }

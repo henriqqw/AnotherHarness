@@ -1,13 +1,13 @@
 /** Filesystem provider preserving remote identities and helper-owned atomic mutations. */
 import { posix } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { FileSystem, FsError } from '@anotherharness/ah-fs'
-import type { FsDirEntry, FsEditOutcome, FsEditRequest, FsErrorCode, FsInfo, FsPathInfo, FsTarget, FsVersion, FsWriteIntent, FsWriteOutcome } from '@anotherharness/ah-fs'
-import type { SandboxExecutionPolicy, SandboxMode } from '@anotherharness/ah-sandbox'
-import type {} from '@anotherharness/ah-sandbox-policy'
-import type {} from '@anotherharness/ah-ssh'
-import { RemoteOperationError } from '@anotherharness/ah-ssh/protocol'
-import { editResultSchema, entriesSchema, infoSchema, pathInfoSchema, targetSchema, textStreamIdSchema, writeResultSchema } from '@anotherharness/ah-ssh/schemas'
+import { FileSystem, FsError } from '@squidharness/squid-fs'
+import type { FsDirEntry, FsEditOutcome, FsEditRequest, FsErrorCode, FsInfo, FsPathInfo, FsTarget, FsVersion, FsWriteIntent, FsWriteOutcome } from '@squidharness/squid-fs'
+import type { SandboxExecutionPolicy, SandboxMode } from '@squidharness/squid-sandbox'
+import type {} from '@squidharness/squid-sandbox-policy'
+import type {} from '@squidharness/squid-ssh'
+import { RemoteOperationError } from '@squidharness/squid-ssh/protocol'
+import { editResultSchema, entriesSchema, infoSchema, pathInfoSchema, targetSchema, textStreamIdSchema, writeResultSchema } from '@squidharness/squid-ssh/schemas'
 import { z } from 'zod'
 
 const errorCodes: Record<FsErrorCode, true> = {

@@ -1833,12 +1833,12 @@
     },
     {
       "doc": "docs/subsystems/subprocess.md",
-      "symbol": "AhEnvironmentKey",
+      "symbol": "SquidEnvironmentKey",
       "source": "packages/subprocess/subprocess/src/types.ts"
     },
     {
       "doc": "docs/subsystems/subprocess.md",
-      "symbol": "AhEnvironment",
+      "symbol": "SquidEnvironment",
       "source": "packages/subprocess/subprocess/src/types.ts"
     },
     {

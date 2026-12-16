@@ -1,7 +1,7 @@
 /** Metadata inventory of saved and adopted layouts without mounting their content. */
-import { createSnapshotStore, type ObservableSnapshot } from '@anotherharness/ah-client-store'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { TabId, TabRecord } from '@anotherharness/ah-client-ui-dockkit'
+import { createSnapshotStore, type ObservableSnapshot } from '@squidharness/squid-client-store'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { TabId, TabRecord } from '@squidharness/squid-client-ui-dockkit'
 import { readSidebarLayout, sidebarPersistence } from './persistence.ts'
 
 /** One open occurrence; resource recovery belongs to its kind's provider. */

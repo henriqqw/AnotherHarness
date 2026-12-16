@@ -1,11 +1,11 @@
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it } from 'vitest'
 import * as HostPlugin from '../src/index.ts'
 import { liveConfig, omitsGeneratedPage } from '../../../settings/settings/tests/live-config.ts'
 import { plainConfig } from '../../../settings/settings/src/schema.ts'
 import {
   DEFAULT_BUSY_ENTER_BEHAVIOR, Config, apply,
-} from '@anotherharness/ah-client-ui-conversation'
+} from '@squidharness/squid-client-ui-conversation'
 
 
 describe('ui-conversation host', () => {

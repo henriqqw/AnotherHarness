@@ -11,10 +11,10 @@
  * stop-on-throw) or touch the agent loop. Composed by a backend in its
  * constructor.
  *
- * @module @anotherharness/ah-session-telemetry/coordinator
+ * @module @squidharness/squid-session-telemetry/coordinator
  */
 
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import {
   SessionSeq,
   SessionLogOffset,
@@ -22,8 +22,8 @@ import {
   type SessionEvent,
   type SessionSeq as SessionSeqType,
   type SessionSeqCursor,
-} from '@anotherharness/ah-session'
-import type { Agent } from '@anotherharness/ah-agent'
+} from '@squidharness/squid-session'
+import type { Agent } from '@squidharness/squid-agent'
 import type { SessionTelemetrySink, SessionTelemetryRecord, SessionTelemetrySeverity } from './index.ts'
 
 /** Whether capture follows live events or reads the canonical log only when requested. */

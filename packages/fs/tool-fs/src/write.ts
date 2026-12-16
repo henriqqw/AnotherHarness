@@ -2,14 +2,14 @@
  * Model-facing full-file write. It obtains an optional intent from the single policy slot, calls
  * `ctx.fs.writeText` without a stat, then records the resulting version; no policy means an
  * unconditional atomic create-or-overwrite.
- * @module @anotherharness/ah-tool-fs/src/write
+ * @module @squidharness/squid-tool-fs/src/write
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { defineTool } from '@anotherharness/ah-tools'
-import type { DiffCallView, DiffResultView, ToolResult } from '@anotherharness/ah-tools'
-import type { FsWriteOutcome } from '@anotherharness/ah-fs'
-import type {} from '@anotherharness/ah-fs'
+import type { Context } from '@squidharness/cordis'
+import { defineTool } from '@squidharness/squid-tools'
+import type { DiffCallView, DiffResultView, ToolResult } from '@squidharness/squid-tools'
+import type { FsWriteOutcome } from '@squidharness/squid-fs'
+import type {} from '@squidharness/squid-fs'
 import { computeHunkDiffs, diffsFromMeta, pathFromMeta } from './diff.ts'
 import { remediateFsError } from './error.ts'
 import { mutationResult } from './mutation-result.ts'

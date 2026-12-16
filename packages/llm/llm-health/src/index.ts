@@ -5,14 +5,14 @@
  * timer, or on a registry change, and results are returned to the caller only:
  * no Session event, settings write, cache, broadcast, or log carries them.
  *
- * @module @anotherharness/ah-llm-health
+ * @module @squidharness/squid-llm-health
  */
 
-import type { Context, Volatile } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { Remote, RemoteError, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
-import { LlmError } from '@anotherharness/ah-llm'
-import type { LlmHealthRequest, LlmProviderInfo } from '@anotherharness/ah-llm'
+import type { Context, Volatile } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { Remote, RemoteError, TypertRemoteService } from '@squidharness/squid-typert-protocol'
+import { LlmError } from '@squidharness/squid-llm'
+import type { LlmHealthRequest, LlmProviderInfo } from '@squidharness/squid-llm'
 import { Limiter } from './limiter.ts'
 import { probe } from './probe.ts'
 import { fetchSiteIcon } from './site-icon.ts'
@@ -28,7 +28,7 @@ import type {
 export type * from './types.ts'
 export { SITE_ICON_MAX_BYTES, sniffIconType } from './site-icon.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Explicit provider checks and site-icon fetches behind the `providerHealth` Remote. */
     providerHealth: ProviderHealthService

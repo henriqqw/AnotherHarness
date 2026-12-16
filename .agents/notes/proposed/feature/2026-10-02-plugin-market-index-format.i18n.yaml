@@ -6,14 +6,14 @@
   en: 4c5af91120002317
   zh: 4cfae62812a07378
 /agent-note-plugin-market-index-format/problem:
-  en: 1468519f22ca6bc6
-  zh: 832e0ab035f5a3e2
+  en: 93b05c2fc487f438
+  zh: 34e425239d8c4e44
 /agent-note-plugin-market-index-format/proposal:
-  en: 9d467abe16ffa057
-  zh: 81d61fd4396635fa
+  en: 086fe71fdcc62352
+  zh: 80c95c6903e35a26
 /agent-note-plugin-market-index-format/proposal/example:
-  en: c3254ee4f95424a2
-  zh: 979f0e7208512682
+  en: 508f517ca6d13c88
+  zh: 58bc836e7a3ed0d7
 /agent-note-plugin-market-index-format/proposal/root-fields:
   en: 4fac5a9b8261342d
   zh: f9168a8a4209feab
@@ -21,26 +21,26 @@
   en: 19d743bd04dc65b3
   zh: 810a7f98c4fe8301
 /agent-note-plugin-market-index-format/proposal/version-fields:
-  en: a376f6ff47e3946c
-  zh: ecc3f97b2c08e672
+  en: 8e1eced473bbfe52
+  zh: 37cc3aee5746a09a
 /agent-note-plugin-market-index-format/proposal/install-arguments:
-  en: 84c88cdc7ce53b3f
-  zh: e5b01826ffd7b087
-/agent-note-plugin-market-index-format/proposal/ah-compatibility:
-  en: 887138c5b1d87570
-  zh: 2491f0182fb10a16
+  en: a06fbb40a318629f
+  zh: 72be831bbd718ea9
+/agent-note-plugin-market-index-format/proposal/squid-compatibility:
+  en: 03d67b4d6930ce73
+  zh: b1bd0f6fc2dbca0c
 /agent-note-plugin-market-index-format/proposal/generator-obligations:
-  en: 62df74c5fe036719
-  zh: 0776ce05ff1b16e2
+  en: 7d20f13fda9ae373
+  zh: c8add2c413e07b3a
 /agent-note-plugin-market-index-format/proposal/reader-rules:
-  en: 9b59c611de404313
-  zh: 29c5675abdbe2eea
+  en: a46de14271ffa48c
+  zh: 8ecbe668c4da275f
 /agent-note-plugin-market-index-format/alternatives-considered:
-  en: 8943e1f8fc8c01ca
-  zh: 1bf8fa9f5f8bcc82
+  en: 7c54594126cc3494
+  zh: 7349b0dd2a3c1d81
 /agent-note-plugin-market-index-format/acceptance-criteria:
-  en: 303ffd10c409e87c
-  zh: 94d83919ac1319dc
+  en: 5dd48f0ee321c7d2
+  zh: fd00a819b22d153e
 /agent-note-plugin-market-index-format/risks:
-  en: 49370c745145ceef
-  zh: ab3bc8d0f8ef5f2a
+  en: d23f950cb1f01960
+  zh: 5ccbf7fd0f88e37b

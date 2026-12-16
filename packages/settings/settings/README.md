@@ -3,7 +3,7 @@ description: "Inspect and edit live plugin configuration through Config-derived 
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-settings
+# @squidharness/squid-settings
 
 English | [中文](README.zh.md)
 
@@ -27,7 +27,7 @@ Mount this plugin with Loader and [config-editor](../../boot/config-editor/READM
 
 ```yaml
 - id: settings
-  name: '@anotherharness/ah-settings'
+  name: '@squidharness/squid-settings'
 ```
 
 This plugin has no configuration fields. Forms expose only volatile fields from active, uniquely addressed profile entries. Ordinary configuration remains editable through Cordis configuration files. A transform on a volatile field reaches the client as callback source text that the browser compiles to validate the form, so the callback may use only built-ins: one that reads its module's scope fails there, and the form never becomes ready.

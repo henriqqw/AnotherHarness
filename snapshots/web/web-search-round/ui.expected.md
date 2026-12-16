@@ -6,12 +6,12 @@
   - tablist:
     - tab "Chat" [selected]
     - tab "Trajectory"
-- text: Use web_search once with queries ["AnotherHarness snapshot search","AnotherHarness multi-query search"]. Then reply exactly SEARCH_DONE and stop. {{clock}}
+- text: Use web_search once with queries ["SQUID snapshot search","SQUID multi-query search"]. Then reply exactly SEARCH_DONE and stop. {{clock}}
 - button "Copy"
 - status: Completed
 - button "Completed in {{duration}}" [expanded]
 - button "Searched the web" [expanded]
-- button "Search AnotherHarness snapshot search, AnotherHarness multi-query search"
+- button "Search SQUID snapshot search, SQUID multi-query search"
 - paragraph: SEARCH_DONE
 - button "Copy"
 - button "Good response"

@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import { AddressInfo } from 'node:net'
-import { Context } from '@anotherharness/cordis'
-import WebRuntime from '@anotherharness/ah-web'
-import { HttpFetchProvider, LOCAL_FETCH_PROVIDER_ID } from '@anotherharness/ah-web-fetch-http'
-import type { HttpFetchLimits, HttpFetchResolver } from '@anotherharness/ah-web-fetch-http'
-import * as fetchPlugin from '@anotherharness/ah-web-fetch-http'
+import { Context } from '@squidharness/cordis'
+import WebRuntime from '@squidharness/squid-web'
+import { HttpFetchProvider, LOCAL_FETCH_PROVIDER_ID } from '@squidharness/squid-web-fetch-http'
+import type { HttpFetchLimits, HttpFetchResolver } from '@squidharness/squid-web-fetch-http'
+import * as fetchPlugin from '@squidharness/squid-web-fetch-http'
 import { createPinnedLookup, isPublicIpAddress, publicHttpNetwork, requestPinned, resolvePublicAddresses } from '../src/network.ts'
 import {
   classifyContentType,

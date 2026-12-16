@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-client-ui-settings-plugins",
-  "description": "Built-in plugins settings section for the ah web client: the Settings navigation entry and the tab chrome feature-owned tabs register into",
+  "name": "@squidharness/squid-client-ui-settings-plugins",
+  "description": "Built-in plugins settings section for the squid web client: the Settings navigation entry and the tab chrome feature-owned tabs register into",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -25,11 +25,11 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
-  "ah": {
+  "squid": {
     "client": {
       "inject": [
-        "@anotherharness/ah-client-locale",
-        "@anotherharness/ah-client-ui-settings"
+        "@squidharness/squid-client-locale",
+        "@squidharness/squid-client-ui-settings"
       ],
       "platform": "web"
     }
@@ -40,16 +40,16 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-client-locale": "workspace:*",
-    "@anotherharness/ah-client-test-runtime": "workspace:*",
-    "@anotherharness/ah-client-ui-renderer": "workspace:*",
-    "@anotherharness/ah-client-ui-settings": "workspace:*",
-    "@anotherharness/ah-client-ui-slots": "workspace:*",
-    "@anotherharness/ah-util-values": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-client-locale": "workspace:*",
+    "@squidharness/squid-client-test-runtime": "workspace:*",
+    "@squidharness/squid-client-ui-renderer": "workspace:*",
+    "@squidharness/squid-client-ui-settings": "workspace:*",
+    "@squidharness/squid-client-ui-slots": "workspace:*",
+    "@squidharness/squid-util-values": "workspace:*",
     "@types/react": "~18.3.1",
     "react": "^18.2.0"
   },

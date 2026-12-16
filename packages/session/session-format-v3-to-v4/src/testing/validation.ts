@@ -1,5 +1,5 @@
-import { SessionFormatEventCollector } from '@anotherharness/ah-session-format'
-import type { SessionFormatArtifact } from '@anotherharness/ah-session-format'
+import { SessionFormatEventCollector } from '@squidharness/squid-session-format'
+import type { SessionFormatArtifact } from '@squidharness/squid-session-format'
 import { releasedV4SessionFormatCodec } from '../codec.ts'
 
 /**

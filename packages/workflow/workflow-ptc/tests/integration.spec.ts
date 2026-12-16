@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { SessionId } from '@anotherharness/ah-session'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import SubagentRuntime from '@anotherharness/ah-subagent'
-import * as spawn from '@anotherharness/ah-subagent-spawn-in-process'
-import { STRUCTURED_OUTPUT_TOOL } from '@anotherharness/ah-subagent'
+import { Context } from '@squidharness/cordis'
+import { SessionId } from '@squidharness/squid-session'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import SubagentRuntime from '@squidharness/squid-subagent'
+import * as spawn from '@squidharness/squid-subagent-spawn-in-process'
+import { STRUCTURED_OUTPUT_TOOL } from '@squidharness/squid-subagent'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import PtcWorkflowEngine from '../src/index.ts'
 import { mountPtcRuntime } from './setup.ts'
@@ -26,7 +26,7 @@ async function setup(script: Script) {
   return { ctx, parent, adapter }
 }
 
-describe('ah-workflow-ptc over the real in-process stack', () => {
+describe('squid-workflow-ptc over the real in-process stack', () => {
   it('runs a two-stage workflow: a plain child, then a schema child through the structured runtime', async () => {
     const { ctx, parent } = await setup([
       textResponse('the file list is a.ts'),

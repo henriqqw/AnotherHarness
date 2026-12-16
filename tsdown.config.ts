@@ -4,7 +4,7 @@ import { typertPlugin } from './packages/typert/generator/lib/types/tsdown-plugi
 function isBuildFaceClient(value: unknown): boolean {
   if (value === undefined || value === 'host') return false
   if (value === 'client') return true
-  throw new Error(`tsdown: --env.AH_BUILD_FACE must be host or client, received ${String(value)}`)
+  throw new Error(`tsdown: --env.SQUID_BUILD_FACE must be host or client, received ${String(value)}`)
 }
 
 /**
@@ -17,7 +17,7 @@ function isBuildFaceClient(value: unknown): boolean {
  * workspace members concurrently without ordering them.
  */
 export default defineConfig(({ env }) => {
-  const client = isBuildFaceClient(env?.AH_BUILD_FACE)
+  const client = isBuildFaceClient(env?.SQUID_BUILD_FACE)
   return {
     workspace: client
       ? ['vendor/*', 'packages/*/*', 'apps/cli']

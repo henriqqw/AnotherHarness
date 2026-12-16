@@ -4,16 +4,16 @@
  */
 
 import { describe, expect, onTestFinished, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import type { SessionId } from '@anotherharness/ah-api-remotes/client'
-import type { SubagentAddress } from '@anotherharness/ah-subagent/client'
-import { SessionSeq } from '@anotherharness/ah-session/types'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import { ok, type RemoteMock } from '@anotherharness/ah-remote-mock'
+import { Context } from '@squidharness/cordis'
+import type { SessionId } from '@squidharness/squid-api-remotes/client'
+import type { SubagentAddress } from '@squidharness/squid-subagent/client'
+import { SessionSeq } from '@squidharness/squid-session/types'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import { ok, type RemoteMock } from '@squidharness/squid-remote-mock'
 import {
   createClientTest, type ClientTestFixtures, webApp,
-} from '@anotherharness/ah-client-test-runtime/src/assembly/index.ts'
-import type {} from '@anotherharness/ah-session-title/client'
+} from '@squidharness/squid-client-test-runtime/src/assembly/index.ts'
+import type {} from '@squidharness/squid-session-title/client'
 import { SessionManager } from '../src/client/sessions/manager.ts'
 import { ClientSessions } from '../src/client/sessions/service.ts'
 import type { SessionRemotes } from '../src/client/sessions/remotes.ts'
@@ -23,7 +23,7 @@ import { FOLLOW, err, followScript, sessionWorld } from './remote/session.client
 const S1 = 'fk-m1' as SessionId
 const S2 = 'fk-m2' as SessionId
 /** Gateway Client cone used by the subagent-catalog and connected-generation cases. */
-const API_ROSTER = webApp.closure(['@anotherharness/ah-api-gateway'])
+const API_ROSTER = webApp.closure(['@squidharness/squid-api-gateway'])
 const it = createClientTest({ roster: API_ROSTER })
 
 type SummaryOver = Partial<{

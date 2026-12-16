@@ -1,4 +1,4 @@
-import { compactTokenCount, tokenDigitGroups } from '@anotherharness/ah-client-ui-primitives'
+import { compactTokenCount, tokenDigitGroups } from '@squidharness/squid-client-ui-primitives'
 import type { ChatViewSlotProps } from '../contract/slots.ts'
 
 /**

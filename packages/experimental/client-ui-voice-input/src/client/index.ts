@@ -1,6 +1,6 @@
 /** Browser entry for the optional speech Remote contribution and composer control. */
-import type { Context } from '@anotherharness/cordis'
-import speechRemote from '@anotherharness/ah-experimental-api-speech-to-text/remote'
+import type { Context } from '@squidharness/cordis'
+import speechRemote from '@squidharness/squid-experimental-api-speech-to-text/remote'
 import { mountVoiceInput } from './mount.ts'
 
 export { inject } from './mount.ts'

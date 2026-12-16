@@ -4,11 +4,11 @@ import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import semver from 'semver'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { evaluatePluginCompatibility, getAhRuntimeVersion, pluginCompatibilityWarning } from '../src/plugin-compatibility.ts'
+import { evaluatePluginCompatibility, getSquidRuntimeVersion, pluginCompatibilityWarning } from '../src/plugin-compatibility.ts'
 
 const runtime = '0.1.7-alpha.1'
 const identity = { name: '@example/plugin', version: '2.0.0' }
-const incompatible = { ...identity, peerDependencies: { '@anotherharness/ah': '^0.2.0' } }
+const incompatible = { ...identity, peerDependencies: { '@squidharness/squid': '^0.2.0' } }
 
 function check(peerDependencies: object) {
   return evaluatePluginCompatibility({ ...identity, peerDependencies }, {}, runtime)
@@ -16,11 +16,11 @@ function check(peerDependencies: object) {
 
 afterEach(() => vi.restoreAllMocks())
 
-describe('ah runtime version', () => {
+describe('squid runtime version', () => {
   it('reads the exact version with a string path accepted by executable virtual filesystems', () => {
     const { version: expected } = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string }
     const read = vi.spyOn(fs, 'readFileSync')
-    expect(getAhRuntimeVersion()).toBe(expected)
+    expect(getSquidRuntimeVersion()).toBe(expected)
     expect(semver.valid(expected)).not.toBeNull()
     expect(read).toHaveBeenCalledWith(fileURLToPath(new URL('../package.json', import.meta.url)), 'utf8')
   })
@@ -28,67 +28,67 @@ describe('ah runtime version', () => {
   it.each([{}, { version: null }, { version: 1 }, { version: '' }, { version: 'not-semver' }])(
     'rejects an invalid or absent package version: %j', (manifest) => {
       vi.spyOn(fs, 'readFileSync').mockReturnValueOnce(JSON.stringify(manifest))
-      expect(() => getAhRuntimeVersion()).toThrow('Invalid ah runtime version')
+      expect(() => getSquidRuntimeVersion()).toThrow('Invalid squid runtime version')
     },
   )
 
   it.each(['null', '[]', '1', '"text"'])('rejects non-object package JSON: %s', (contents) => {
     vi.spyOn(fs, 'readFileSync').mockReturnValueOnce(contents)
-    expect(() => getAhRuntimeVersion()).toThrow('app-boot package.json must be an object')
+    expect(() => getSquidRuntimeVersion()).toThrow('app-boot package.json must be an object')
   })
 
   it('propagates malformed JSON and read failures', () => {
     const read = vi.spyOn(fs, 'readFileSync').mockReturnValueOnce('{')
-    expect(() => getAhRuntimeVersion()).toThrow(SyntaxError)
+    expect(() => getSquidRuntimeVersion()).toThrow(SyntaxError)
     read.mockImplementationOnce(() => { throw new Error('manifest unavailable') })
-    expect(() => getAhRuntimeVersion()).toThrow('manifest unavailable')
+    expect(() => getSquidRuntimeVersion()).toThrow('manifest unavailable')
   })
 })
 
 describe('plugin compatibility', () => {
   it('defaults to the installed runtime and needs no identity without mismatches', () => {
     expect(evaluatePluginCompatibility({})).toBeUndefined()
-    expect(evaluatePluginCompatibility({ peerDependencies: { '@anotherharness/ah': getAhRuntimeVersion() } })).toBeUndefined()
+    expect(evaluatePluginCompatibility({ peerDependencies: { '@squidharness/squid': getSquidRuntimeVersion() } })).toBeUndefined()
     expect(check({})).toBeUndefined()
   })
 
   it.each(['*', '^0.1.0', '~0.1.0', '>=0.1.0 <0.2.0', '0.1.x', '0.1.0 - 0.1.9', '^0.2.0 || ^0.1.0', runtime])(
     'includes prereleases in supported semver range %s', (range) => {
-      expect(check({ '@anotherharness/ah': range, '@anotherharness/ah-session': range })).toBeUndefined()
+      expect(check({ '@squidharness/squid': range, '@squidharness/squid-session': range })).toBeUndefined()
     },
   )
 
   it.each(['workspace:^', 'workspace:~', 'workspace:*'])('uses the source runtime for %s', (range) => {
-    expect(check({ '@anotherharness/ah-session': range })).toBeUndefined()
+    expect(check({ '@squidharness/squid-session': range })).toBeUndefined()
   })
 
-  it('checks the intersection of ah requirements and returns only mismatches', () => {
+  it('checks the intersection of squid requirements and returns only mismatches', () => {
     expect(check({
-      '@anotherharness/ah': '^0.1.0',
-      '@anotherharness/ah-session': '>=0.2.0',
-      '@anotherharness/ah-tools': '<0.1.0',
-      '@anotherharness/cordis': '^99.0.0',
+      '@squidharness/squid': '^0.1.0',
+      '@squidharness/squid-session': '>=0.2.0',
+      '@squidharness/squid-tools': '<0.1.0',
+      '@squidharness/cordis': '^99.0.0',
     })).toEqual({
       ...identity,
       runtimeVersion: runtime,
-      peers: { '@anotherharness/ah-session': '>=0.2.0', '@anotherharness/ah-tools': '<0.1.0' },
+      peers: { '@squidharness/squid-session': '>=0.2.0', '@squidharness/squid-tools': '<0.1.0' },
       exempted: false,
     })
   })
 
-  it.each(['^0.2.0', '>=0.1.7', 'broken', '', ' ', 'workspace:>=0.2.0', 'file:../ah', 'npm:ah@*'])(
+  it.each(['^0.2.0', '>=0.1.7', 'broken', '', ' ', 'workspace:>=0.2.0', 'file:../squid', 'npm:squid@*'])(
     'fails closed for an incompatible or malformed range %j', (range) => {
-      expect(check({ '@anotherharness/ah': range })?.peers).toEqual({ '@anotherharness/ah': range })
+      expect(check({ '@squidharness/squid': range })?.peers).toEqual({ '@squidharness/squid': range })
     },
   )
 
   it('ignores unrelated names and dependency fields', () => {
     expect(check({
-      '@anotherharness/cordis': 'broken', '@anotherharness/cordis-plugin-loader': '^99',
-      '@other/ah': '^99', '@anotherharness/dshx': '^99', ah: '^99',
+      '@squidharness/cordis': 'broken', '@squidharness/cordis-plugin-loader': '^99',
+      '@other/squid': '^99', '@squidharness/dshx': '^99', squid: '^99',
       constructor: '^99', hasOwnProperty: '^99', ['__proto__']: '^99',
     })).toBeUndefined()
-    expect(evaluatePluginCompatibility({ dependencies: { '@anotherharness/ah': '^99' } }, {}, runtime)).toBeUndefined()
+    expect(evaluatePluginCompatibility({ dependencies: { '@squidharness/squid': '^99' } }, {}, runtime)).toBeUndefined()
   })
 
   it.each([null, [], 'bad', 1, false, undefined])('rejects malformed peerDependencies: %j', (peerDependencies) => {
@@ -96,7 +96,7 @@ describe('plugin compatibility', () => {
   })
 
   it.each([null, [], {}, 1, false, undefined])('rejects non-string peer ranges: %j', (range) => {
-    for (const name of ['@anotherharness/ah', '@anotherharness/cordis']) {
+    for (const name of ['@squidharness/squid', '@squidharness/cordis']) {
       expect(() => check({ [name]: range })).toThrow(`peerDependencies[${JSON.stringify(name)}] must be a string`)
     }
   })
@@ -116,11 +116,11 @@ describe('plugin compatibility', () => {
   it('ignores inherited peer declarations and inherited peer entries', () => {
     expect(evaluatePluginCompatibility(Object.create(incompatible) as object, {}, runtime)).toBeUndefined()
     expect(check(Object.create(incompatible.peerDependencies) as object)).toBeUndefined()
-    expect(check(Object.assign(Object.create({ '@anotherharness/ah': '^99' }) as object, { '@anotherharness/ah-session': '*' }))).toBeUndefined()
+    expect(check(Object.assign(Object.create({ '@squidharness/squid': '^99' }) as object, { '@squidharness/squid-session': '*' }))).toBeUndefined()
   })
 
   it('rejects an invalid explicit runtime even when no peers are declared', () => {
-    expect(() => evaluatePluginCompatibility({}, {}, 'invalid')).toThrow('Invalid ah runtime version')
+    expect(() => evaluatePluginCompatibility({}, {}, 'invalid')).toThrow('Invalid squid runtime version')
   })
 
   it('rejects array plugin manifests', () => {
@@ -156,7 +156,7 @@ describe('exact-version exemptions', () => {
   })
 
   it('does not produce issues for compatible exempted plugins', () => {
-    expect(evaluatePluginCompatibility({ ...identity, peerDependencies: { '@anotherharness/ah': '*' } }, exemptions, runtime)).toBeUndefined()
+    expect(evaluatePluginCompatibility({ ...identity, peerDependencies: { '@squidharness/squid': '*' } }, exemptions, runtime)).toBeUndefined()
   })
 })
 
@@ -164,14 +164,14 @@ describe('compatibility warning', () => {
   it.each([false, true])('retains mismatch details and risk when exemption status is %s', (exempted) => {
     expect(pluginCompatibilityWarning({
       ...identity, runtimeVersion: runtime,
-      peers: { '@anotherharness/ah': '^0.2.0', '@anotherharness/ah-session': 'broken' }, exempted,
+      peers: { '@squidharness/squid': '^0.2.0', '@squidharness/squid-session': 'broken' }, exempted,
     })).toBe(
-      'Plugin @example/plugin@2.0.0 is incompatible with ah 0.1.7-alpha.1: '
-      + 'peerDependencies {"@anotherharness/ah":"^0.2.0","@anotherharness/ah-session":"broken"}. '
+      'Plugin @example/plugin@2.0.0 is incompatible with squid 0.1.7-alpha.1: '
+      + 'peerDependencies {"@squidharness/squid":"^0.2.0","@squidharness/squid-session":"broken"}. '
       + 'Running it may cause crashes or data loss. '
-      + 'Update the plugin or install a plugin version compatible with this ah runtime. '
-      + 'To accept this risk explicitly, grant the exact-version exemption for @example/plugin@2.0.0 on ah 0.1.7-alpha.1 '
-      + 'with `ah plugin allow-version` or the plugin manager, then retry the installation or restart ah. '
+      + 'Update the plugin or install a plugin version compatible with this squid runtime. '
+      + 'To accept this risk explicitly, grant the exact-version exemption for @example/plugin@2.0.0 on squid 0.1.7-alpha.1 '
+      + 'with `squid plugin allow-version` or the plugin manager, then retry the installation or restart squid. '
       + `Exact-version exemption: ${exempted ? 'active' : 'not active'}.`,
     )
   })

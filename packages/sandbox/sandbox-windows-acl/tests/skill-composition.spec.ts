@@ -4,17 +4,17 @@ import { copyFile, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import * as SkillRegistry from '@anotherharness/ah-skill'
-import * as SandboxLocal from '@anotherharness/ah-sandbox-local'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import * as SkillRegistry from '@squidharness/squid-skill'
+import * as SandboxLocal from '@squidharness/squid-sandbox-local'
 import { expect, it } from 'vitest'
 import { ACL_DIAGNOSIS_SKILL } from '../src/acl-skill.ts'
 
 // sandbox-local's POSIX suites are excluded on Windows; this owner runs in Windows coverage.
 it.skipIf(process.platform !== 'win32')('loads and unloads the ACL skill through the real sandbox-local composition', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'ah-acl-composition-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-acl-composition-'))
   const ctx = new Context()
   try {
     // Loader persists disposal as disabled config; the committed seed stays read-only.
@@ -31,8 +31,8 @@ it.skipIf(process.platform !== 'win32')('loads and unloads the ACL skill through
       resolveSync: unexpectedLoaderOperation,
       load: unexpectedLoaderOperation,
       async import(specifier: string) {
-        if (specifier === '@anotherharness/ah-skill') return SkillRegistry
-        if (specifier === '@anotherharness/ah-sandbox-local') return SandboxLocal
+        if (specifier === '@squidharness/squid-skill') return SkillRegistry
+        if (specifier === '@squidharness/squid-sandbox-local') return SandboxLocal
         throw new Error(`Unexpected Loader import: ${specifier}`)
       },
     }
@@ -40,7 +40,7 @@ it.skipIf(process.platform !== 'win32')('loads and unloads the ACL skill through
     await ctx.loader.await()
     expect((await ctx.skills.list()).map(entry => entry.name)).toEqual([ACL_DIAGNOSIS_SKILL])
     const loaded = await ctx.skills.get(ACL_DIAGNOSIS_SKILL)
-    expect(loaded).toMatchObject({ source: 'bundled', provider: 'ah-windows-acl' })
+    expect(loaded).toMatchObject({ source: 'bundled', provider: 'squid-windows-acl' })
     expect(loaded?.content).toContain('Stop after any failed or refused repair')
     if (loaded?.resourceBase?.kind !== 'directory') throw new Error('Missing extracted skill resources')
     const resources = loaded.resourceBase.path
@@ -52,7 +52,7 @@ it.skipIf(process.platform !== 'win32')('loads and unloads the ACL skill through
     expect(await ctx.skills.list()).toEqual([])
     expect(existsSync(resources)).toBe(false)
     await ctx.loader.create({
-      name: '@anotherharness/ah-sandbox-local',
+      name: '@squidharness/squid-sandbox-local',
       config: { runnerCommand: ['operator-runner'], runnerFailureSignatures: ['operator runner unavailable'] },
     })
     await ctx.loader.await()

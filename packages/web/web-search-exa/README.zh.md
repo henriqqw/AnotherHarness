@@ -3,13 +3,13 @@ description: "ctx.web 的 Exa 搜索提供方：部署方如何挂载厂商原�
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-web-search-exa
+# @squidharness/squid-web-search-exa
 
 [English](README.md) | 中文
 
 ## 概述
 
-有了 `ah-web-search-exa`，harness 可以通过 Exa 搜索 web，获得带可移植 snippet 与发布日期的厂商原生结果。当部署持有 Exa API 密钥、并希望使用 Exa 的关键词或神经搜索时选择它。Exa 不返回生成答案，因此结果不携带 `content`——只产出可引用的来源。没有非空白高亮的来源会被丢弃，因此一次调用返回的来源可能少于请求数量。面向模型的 `web_search` 工具位于 `ah-tool-web`。
+有了 `squid-web-search-exa`，harness 可以通过 Exa 搜索 web，获得带可移植 snippet 与发布日期的厂商原生结果。当部署持有 Exa API 密钥、并希望使用 Exa 的关键词或神经搜索时选择它。Exa 不返回生成答案，因此结果不携带 `content`——只产出可引用的来源。没有非空白高亮的来源会被丢弃，因此一次调用返回的来源可能少于请求数量。面向模型的 `web_search` 工具位于 `squid-tool-web`。
 
 ## 目录
 
@@ -36,8 +36,8 @@ kind: "package-reference"
 加载 web 服务与本提供方；API 密钥回退到启动环境中的 `$EXA_API_KEY`，其余设置都有安全默认值。
 
 ```yaml
-- name: '@anotherharness/ah-web'
-- name: '@anotherharness/ah-web-search-exa'
+- name: '@squidharness/squid-web'
+- name: '@squidharness/squid-web-search-exa'
   config:
     apiKey: !!js process.env.EXA_API_KEY
 ```
@@ -50,7 +50,7 @@ kind: "package-reference"
 | `numResults` | （未设置） | 请求不含 `maxResults` 时使用的默认结果数；必须是正整数 |
 | `highlightsPerResult` | `1` | 每个结果请求的 highlight 句子数（Exa `highlightsPerUrl`）；必须是正整数 |
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#anotherharnessah-web-search-exa)是每个受支持字段及其 JSDoc 的穷尽式真源。
+生成的[配置目录](../../../docs/config-catalog.zh.md#squidharnesssquid-web-search-exa)是每个受支持字段及其 JSDoc 的穷尽式真源。
 
 ### 搜索返回什么
 
@@ -58,7 +58,7 @@ kind: "package-reference"
 
 ### 失败与恢复
 
-提供方失败——HTTP 错误、网络失败、响应体无法解析或结构不符——以 `WebError` `WEB_PROVIDER_ERROR` 呈现。取消（即调用方的信号在请求或响应体读取进行期间中止）以 `WEB_ABORTED` 呈现，无论信号携带什么原因，该原因（例如 `ah-timeout` 的 `TimeoutReason`）都会成为错误的 `cause`。HTTP 重定向会在访问 `Location` 指向的目标之前被拒绝，并以 `WEB_PROVIDER_ERROR` 呈现。调用方根据错误码进行分流；面向模型的 `web_search` 工具会在自己的错误包装层内把失败呈现给模型。
+提供方失败——HTTP 错误、网络失败、响应体无法解析或结构不符——以 `WebError` `WEB_PROVIDER_ERROR` 呈现。取消（即调用方的信号在请求或响应体读取进行期间中止）以 `WEB_ABORTED` 呈现，无论信号携带什么原因，该原因（例如 `squid-timeout` 的 `TimeoutReason`）都会成为错误的 `cause`。HTTP 重定向会在访问 `Location` 指向的目标之前被拒绝，并以 `WEB_PROVIDER_ERROR` 呈现。调用方根据错误码进行分流；面向模型的 `web_search` 工具会在自己的错误包装层内把失败呈现给模型。
 
 -----
 
@@ -87,7 +87,7 @@ kind: "package-reference"
 
 ### 请求与映射流程
 
-`search()` 以 `redirect: 'error'` 把查询、检索模式、高亮请求与可选结果数 POST 到 `{baseURL}/search`，因此重定向会在不接触目标的情况下使请求失败。请求携带来自 `ah-llm` 的 `attributionHeaders()` 的应用归属 `user-agent`，即 LLM 适配器发送的值。解析后的 `results[]` 逐项映射，没有 snippet 的条目被丢弃，服务在返回路径上应用最终的 `maxResults` 上限。调用方的信号已中止时，请求或响应体读取的拒绝会变为 `WEB_ABORTED`，并以信号的原因作为 `cause`，因为信号携带原因时 `fetch` 以该原因拒绝，而不是以 `AbortError` 拒绝；其余情况变为 `WEB_PROVIDER_ERROR`。
+`search()` 以 `redirect: 'error'` 把查询、检索模式、高亮请求与可选结果数 POST 到 `{baseURL}/search`，因此重定向会在不接触目标的情况下使请求失败。请求携带来自 `squid-llm` 的 `attributionHeaders()` 的应用归属 `user-agent`，即 LLM 适配器发送的值。解析后的 `results[]` 逐项映射，没有 snippet 的条目被丢弃，服务在返回路径上应用最终的 `maxResults` 上限。调用方的信号已中止时，请求或响应体读取的拒绝会变为 `WEB_ABORTED`，并以信号的原因作为 `cause`，因为信号携带原因时 `fetch` 以该原因拒绝，而不是以 `AbortError` 拒绝；其余情况变为 `WEB_PROVIDER_ERROR`。
 
 </details>
 
@@ -100,9 +100,9 @@ kind: "package-reference"
 
 - [web 子系统](../../../docs/subsystems/web.zh.md)——穷尽式的搜索请求／结果词汇与错误码。
 - [web 包映射](../README.zh.md)——六包家族与各角色。
-- [ah-web](../web/README.zh.md)——本提供方注册进入的 web 服务。
-- [ah-tool-web](../tool-web/README.zh.md)——渲染本提供方来源的面向模型 `web_search` 工具。
-- [生成配置目录](../../../docs/config-catalog.zh.md#anotherharnessah-web-search-exa)——每个受支持配置字段及其源声明。
+- [squid-web](../web/README.zh.md)——本提供方注册进入的 web 服务。
+- [squid-tool-web](../tool-web/README.zh.md)——渲染本提供方来源的面向模型 `web_search` 工具。
+- [生成配置目录](../../../docs/config-catalog.zh.md#squidharnesssquid-web-search-exa)——每个受支持配置字段及其源声明。
 - [web 能力 seam 决策](../../../.agents/notes/implemented/architecture/2026-06-24-web-capability-seam.zh.md)——搜索与抓取为何共用一项提供方选择服务。
 
 -----
@@ -110,7 +110,7 @@ kind: "package-reference"
 <a id="model-experience"></a>
 ## 模型体验
 
-通过 `ah-tool-web` 间接影响模型体验。该工具保留本提供方经 `maxResults` 限制的 URL、标题、首条高亮与发布日期；如果发生失败，则会在消费方的错误包装层内保留原样错误消息 `Exa search aborted`、`Exa search request failed: <error>` 和 `Exa returned an unprocessable response body: <error>`。
+通过 `squid-tool-web` 间接影响模型体验。该工具保留本提供方经 `maxResults` 限制的 URL、标题、首条高亮与发布日期；如果发生失败，则会在消费方的错误包装层内保留原样错误消息 `Exa search aborted`、`Exa search request failed: <error>` 和 `Exa returned an unprocessable response body: <error>`。
 
 #### KV Cache 影响
 

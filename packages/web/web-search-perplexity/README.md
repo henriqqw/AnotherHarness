@@ -3,13 +3,13 @@ description: "The Perplexity-backed search provider for ctx.web: how deployments
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-web-search-perplexity
+# @squidharness/squid-web-search-perplexity
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-With `ah-web-search-perplexity`, the harness searches the web through Perplexity and gets a model-generated answer plus citeable sources in one call. Choose it when a deployment has a Perplexity API key and wants a generated answer. Perplexity has no result-count control, so the returned sources are truncated to the requested bound after the fact. When Perplexity omits structured result metadata, sources fall back to URL-only citations. The model-facing `web_search` tool lives in `ah-tool-web`.
+With `squid-web-search-perplexity`, the harness searches the web through Perplexity and gets a model-generated answer plus citeable sources in one call. Choose it when a deployment has a Perplexity API key and wants a generated answer. Perplexity has no result-count control, so the returned sources are truncated to the requested bound after the fact. When Perplexity omits structured result metadata, sources fall back to URL-only citations. The model-facing `web_search` tool lives in `squid-tool-web`.
 
 ## Table of Contents
 
@@ -36,8 +36,8 @@ Choose this backend when a deployment holds a Perplexity API key and wants a mod
 Load the web service and the provider; the API key falls back to `$PERPLEXITY_API_KEY` from the launch environment, and all other settings have safe defaults.
 
 ```yaml
-- name: '@anotherharness/ah-web'
-- name: '@anotherharness/ah-web-search-perplexity'
+- name: '@squidharness/squid-web'
+- name: '@squidharness/squid-web-search-perplexity'
   config:
     apiKey: !!js process.env.PERPLEXITY_API_KEY
 ```
@@ -50,7 +50,7 @@ Load the web service and the provider; the API key falls back to `$PERPLEXITY_AP
 | `maxTokens` | `1024` | Upper bound on generated answer tokens (`max_tokens`); must be a positive integer |
 | `searchRecency` | (unset) | Recency window sent as `search_recency_filter`: `day`, `week`, `month`, or `year`. Unset sends no filter |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#anotherharnessah-web-search-perplexity) is the exhaustive source for every accepted field and its JSDoc.
+The generated [configuration catalog](../../../docs/config-catalog.md#squidharnesssquid-web-search-perplexity) is the exhaustive source for every accepted field and its JSDoc.
 
 ### What a search returns
 
@@ -58,7 +58,7 @@ The generated [configuration catalog](../../../docs/config-catalog.md#anotherhar
 
 ### Failures and recovery
 
-Provider failures — HTTP errors, network failures, unparseable or wrong-shape bodies — surface as `WebError` `WEB_PROVIDER_ERROR`. A cancellation, meaning the caller's signal aborts while the request or a body read is in progress, surfaces as `WEB_ABORTED` whatever reason the signal carries, and that reason, such as an `ah-timeout` `TimeoutReason`, becomes the error's `cause`. HTTP redirects are rejected before the `Location` target is contacted and surface as `WEB_PROVIDER_ERROR`. Callers route on the code; the model-facing `web_search` tool surfaces failures to the model under its own error wrapper.
+Provider failures — HTTP errors, network failures, unparseable or wrong-shape bodies — surface as `WebError` `WEB_PROVIDER_ERROR`. A cancellation, meaning the caller's signal aborts while the request or a body read is in progress, surfaces as `WEB_ABORTED` whatever reason the signal carries, and that reason, such as an `squid-timeout` `TimeoutReason`, becomes the error's `cause`. HTTP redirects are rejected before the `Location` target is contacted and surface as `WEB_PROVIDER_ERROR`. Callers route on the code; the model-facing `web_search` tool surfaces failures to the model under its own error wrapper.
 
 -----
 
@@ -87,7 +87,7 @@ The provider is a thin adapter over Perplexity's chat-completions endpoint with 
 
 ### Request and mapping flow
 
-`search()` posts the query with the model, token cap, and optional recency filter to `{baseURL}/chat/completions` with `redirect: 'error'` and the harness attribution `user-agent` from `ah-llm`'s `attributionHeaders()`, the value the LLM adapters send. The response's `content` becomes `content`; `search_results[]` becomes `sources[]` when present, otherwise each `citations[]` entry becomes a URL-only source; and the service applies the final `maxResults` bound on the way back. A rejection of the request or a body read while the caller's signal is aborted becomes `WEB_ABORTED` with the signal's reason as `cause`, because `fetch` rejects with that reason rather than an `AbortError` when the signal carries one; anything else becomes `WEB_PROVIDER_ERROR`.
+`search()` posts the query with the model, token cap, and optional recency filter to `{baseURL}/chat/completions` with `redirect: 'error'` and the harness attribution `user-agent` from `squid-llm`'s `attributionHeaders()`, the value the LLM adapters send. The response's `content` becomes `content`; `search_results[]` becomes `sources[]` when present, otherwise each `citations[]` entry becomes a URL-only source; and the service applies the final `maxResults` bound on the way back. A rejection of the request or a body read while the caller's signal is aborted becomes `WEB_ABORTED` with the signal's reason as `cause`, because `fetch` rejects with that reason rather than an `AbortError` when the signal carries one; anything else becomes `WEB_PROVIDER_ERROR`.
 
 </details>
 
@@ -100,9 +100,9 @@ Read these pages when the package-level contract is not enough. They move from t
 
 - [Web subsystem](../../../docs/subsystems/web.md) — the exhaustive search request/result vocabulary and error codes.
 - [Web package map](../README.md) — the six-package family and each role.
-- [ah-web](../web/README.md) — the web service this provider registers into.
-- [ah-tool-web](../tool-web/README.md) — the model-facing `web_search` tool that renders this provider's sources.
-- [Generated configuration catalog](../../../docs/config-catalog.md#anotherharnessah-web-search-perplexity) — every accepted config field and its source declaration.
+- [squid-web](../web/README.md) — the web service this provider registers into.
+- [squid-tool-web](../tool-web/README.md) — the model-facing `web_search` tool that renders this provider's sources.
+- [Generated configuration catalog](../../../docs/config-catalog.md#squidharnesssquid-web-search-perplexity) — every accepted config field and its source declaration.
 - [Web capability seam decision](../../../.agents/notes/implemented/architecture/2026-06-24-web-capability-seam.md) — why search and fetch share one provider-selection service.
 
 -----
@@ -128,7 +128,7 @@ Independent of the conversation request cache. An identical query under the same
 
 #### What the model sees
 
-Through `ah-tool-web`, the conversation model sees the generated answer plus structured result metadata or URL-only citations. This provider's exact failures are `Perplexity search aborted`, `Perplexity search request failed: <error>`, and `Perplexity returned an unprocessable response body: <error>`; HTTP failures preserve the provider message. The consumer owns the error wrapper.
+Through `squid-tool-web`, the conversation model sees the generated answer plus structured result metadata or URL-only citations. This provider's exact failures are `Perplexity search aborted`, `Perplexity search request failed: <error>`, and `Perplexity returned an unprocessable response body: <error>`; HTTP failures preserve the provider message. The consumer owns the error wrapper.
 
 #### Token effect
 

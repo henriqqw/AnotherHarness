@@ -1,6 +1,6 @@
 /** Client-supplied request identity and client-safe account state; credentials never cross this projection. */
-import type {} from '@anotherharness/cordis'
-import type { Branded } from '@anotherharness/ah-brand'
+import type {} from '@squidharness/cordis'
+import type { Branded } from '@squidharness/squid-brand'
 
 /** Identity of the requesting UI for one account operation; the Host derives Platform request headers from it. */
 export interface AccountClientMetadata {
@@ -83,7 +83,7 @@ export interface AccountBonusBatch {
   readonly bonuses: readonly AccountBonusNotification[]
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /** Server rejection removed the current account credential; this notification is not replayed.
      * @mode emit

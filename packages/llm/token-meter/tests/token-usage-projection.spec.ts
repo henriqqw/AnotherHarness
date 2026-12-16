@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createMessage, createUserMessage } from '@anotherharness/ah-llm'
-import type { TokenUsage } from '@anotherharness/ah-llm'
-import SessionStore from '@anotherharness/ah-session'
-import type { Session, SessionSeq } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import TokenMeter from '@anotherharness/ah-token-meter'
-import type { ContextPressureProjection, TokenUsageProjection } from '@anotherharness/ah-token-meter/client'
-import { RetryId } from '@anotherharness/ah-llm-retry'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import { CompactionId } from '@anotherharness/ah-compaction'
+import { Context } from '@squidharness/cordis'
+import { createMessage, createUserMessage } from '@squidharness/squid-llm'
+import type { TokenUsage } from '@squidharness/squid-llm'
+import SessionStore from '@squidharness/squid-session'
+import type { Session, SessionSeq } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import TokenMeter from '@squidharness/squid-token-meter'
+import type { ContextPressureProjection, TokenUsageProjection } from '@squidharness/squid-token-meter/client'
+import { RetryId } from '@squidharness/squid-llm-retry'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import { CompactionId } from '@squidharness/squid-compaction'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

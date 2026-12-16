@@ -5,23 +5,23 @@
  * collected to the owning agent: injected into a busy owner's next step, or
  * opening a turn on an idle one under the default `wakeup` delivery, unbounded
  * unless `maxConsecutiveWakes` caps it per owner.
- * @module @anotherharness/ah-tool-jobs
+ * @module @squidharness/squid-tool-jobs
  */
 
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { boundContextSummary, createUserMessage, type ContentBlock } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import { TextRetainer } from '@anotherharness/ah-output-retention'
-import { defineTool } from '@anotherharness/ah-tools'
-import type { GenericCallView, ToolDefinition, ToolExecution } from '@anotherharness/ah-tools'
-import { JobId } from '@anotherharness/ah-jobs'
-import type { JobView, JobRead } from '@anotherharness/ah-jobs'
-import type { Agent } from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-agent'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { boundContextSummary, createUserMessage, type ContentBlock } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import { TextRetainer } from '@squidharness/squid-output-retention'
+import { defineTool } from '@squidharness/squid-tools'
+import type { GenericCallView, ToolDefinition, ToolExecution } from '@squidharness/squid-tools'
+import { JobId } from '@squidharness/squid-jobs'
+import type { JobView, JobRead } from '@squidharness/squid-jobs'
+import type { Agent } from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-agent'
 import { publicJob, renderModelDelta, statusLine } from './render.ts'
 import type { PublicJobSnapshot } from './render.ts'
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'tool-jobs': { kind: 'tool-jobs' } & ContextFormed
   }

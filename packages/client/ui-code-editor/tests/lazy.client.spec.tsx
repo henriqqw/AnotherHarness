@@ -2,7 +2,7 @@
 /** The editor chunk loads lazily, with a loading line while it arrives. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, render } from '@testing-library/react'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
 import type { EditorBodyProps } from '../src/client/EditorBody.tsx'
 import { LazyEditorBody } from '../src/client/LazyEditorBody.tsx'
 import { zh } from '../src/client/locales.ts'

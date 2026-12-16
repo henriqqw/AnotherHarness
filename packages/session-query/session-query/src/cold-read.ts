@@ -1,9 +1,9 @@
 /** One-shot cold session read through the handle-based persistence seam. */
 
-import { interruptedTurnClosers } from '@anotherharness/ah-session'
-import type { SessionEvent, SessionHeader, SessionId, SessionLogOffset, SessionSeedEventState } from '@anotherharness/ah-session'
-import type SessionPersistence from '@anotherharness/ah-session-persistence'
-import type { SessionHandleReadResult } from '@anotherharness/ah-session-persistence'
+import { interruptedTurnClosers } from '@squidharness/squid-session'
+import type { SessionEvent, SessionHeader, SessionId, SessionLogOffset, SessionSeedEventState } from '@squidharness/squid-session'
+import type SessionPersistence from '@squidharness/squid-session-persistence'
+import type { SessionHandleReadResult } from '@squidharness/squid-session-persistence'
 
 /** A stored session log balanced for read-only viewing. */
 export interface ColdSessionLog {

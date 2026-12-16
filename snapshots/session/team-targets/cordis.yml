@@ -10,6 +10,6 @@
   disabled: true
 - insert:
     - id: agent-team
-      name: '@anotherharness/ah-experimental-agent-team'
+      name: '@squidharness/squid-experimental-agent-team'
     - id: tool-agent-team
-      name: '@anotherharness/ah-experimental-tool-agent-team'
+      name: '@squidharness/squid-experimental-tool-agent-team'

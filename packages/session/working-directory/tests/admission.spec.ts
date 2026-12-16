@@ -2,18 +2,18 @@
 import { mkdtemp, mkdir, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import { Session, SessionId } from '@anotherharness/ah-session'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@anotherharness/ah-agent-loop-testkit'
-import SandboxPolicy, { setSandboxMode } from '@anotherharness/ah-sandbox-policy'
-import ApprovalService from '@anotherharness/ah-user-approval'
+import { Context } from '@squidharness/cordis'
+import { createUserMessage } from '@squidharness/squid-llm'
+import { Session, SessionId } from '@squidharness/squid-session'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@squidharness/squid-agent-loop-testkit'
+import SandboxPolicy, { setSandboxMode } from '@squidharness/squid-sandbox-policy'
+import ApprovalService from '@squidharness/squid-user-approval'
 import { describe, expect, it, vi } from 'vitest'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
 describe.each(['pre-step', 'prepareCall'] as const)('%s context changes', (phase) => {
   it.each([false, true])('admits current directory and permissions with optional context=%s', async (optional) => {
-    const root = await realpath(await mkdtemp(join(tmpdir(), 'ah-directory-admission-')))
+    const root = await realpath(await mkdtemp(join(tmpdir(), 'squid-directory-admission-')))
     const selected = join(root, 'selected')
     await mkdir(selected)
     const ctx = new Context()
@@ -59,9 +59,9 @@ describe.each(['pre-step', 'prepareCall'] as const)('%s context changes', (phase
       const body = snapshots.flatMap(message => message.content).map(block => block.type === 'text' ? block.text : '').join('')
       expect(body).toContain(`Current working directory: ${JSON.stringify(selected)}.`)
       expect(body).not.toContain(`Current working directory: ${JSON.stringify(root)}.`)
-      expect(body.includes('Current AH file policy: danger-full-access')).toBe(optional)
+      expect(body.includes('Current SQUID file policy: danger-full-access')).toBe(optional)
       expect(body.includes('Approval policy: ask.')).toBe(optional)
-      expect(body).not.toContain('Current AH file policy: read-only')
+      expect(body).not.toContain('Current SQUID file policy: read-only')
       expect(body).not.toContain('Approval prompts are disabled')
       expect(ctx.workingDirectory.get(agent.session)).toBe(selected)
       expect(agent.session.header.cwd).toBe(root)

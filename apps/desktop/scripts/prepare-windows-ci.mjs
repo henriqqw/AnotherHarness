@@ -16,12 +16,12 @@ export function windowsCiSettings(environment, productVersion, now = new Date())
   if (deployment !== 'test' && deployment !== 'production') throw new Error('Select test or production deployment')
   const loginOrigins = (environment.PACKAGE_LOGIN_ORIGINS ?? '').split(',').map(value => value.trim()).filter(Boolean)
   if (deployment === 'production' && loginOrigins.length > 0) throw new Error('Production must not supply login origins')
-  const originKey = deployment === 'test' ? 'AH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN' : 'AH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN'
+  const originKey = deployment === 'test' ? 'SQUID_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN' : 'SQUID_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN'
   const config = deployment === 'test' ? { allowedAuthOrigins: loginOrigins } : {}
   const policy = resolveDesktopPolicyEnvironment({
-    AH_DESKTOP_AUTO_UPDATE_ENV: deployment,
+    SQUID_DESKTOP_AUTO_UPDATE_ENV: deployment,
     [originKey]: environment.PACKAGE_POLICY_ORIGIN,
-    AH_DESKTOP_MANDATORY_UPDATE_CONFIG: JSON.stringify(config),
+    SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG: JSON.stringify(config),
   })
   const requested = environment.PACKAGE_BUILD_VERSION?.trim()
   if (!requested) throw new Error('Build version is required; use auto or a full version')
@@ -35,10 +35,10 @@ export function windowsCiSettings(environment, productVersion, now = new Date())
   }
   const version = validateDesktopBuildVersion(candidate, productVersion)
   const settings = [
-    'AH_DESKTOP_APP_ID=com.deepseek.harness',
-    `AH_DESKTOP_AUTO_UPDATE_ENV=${deployment}`,
+    'SQUID_DESKTOP_APP_ID=com.deepseek.harness',
+    `SQUID_DESKTOP_AUTO_UPDATE_ENV=${deployment}`,
     `${originKey}=${policy.origin}`,
-    `AH_DESKTOP_MANDATORY_UPDATE_CONFIG=${JSON.stringify(config)}`,
+    `SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG=${JSON.stringify(config)}`,
   ].join('\n') + '\n'
   return { version, settings }
 }

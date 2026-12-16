@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import type { ClientEntryState } from '@anotherharness/ah-client-modules/client'
-import type { PluginEntryId } from '@anotherharness/ah-api-remotes/client'
-import { Context } from '@anotherharness/cordis'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { bindSnapshotSelector } from '@anotherharness/ah-client-test-runtime'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { ClientEntryState } from '@squidharness/squid-client-modules/client'
+import type { PluginEntryId } from '@squidharness/squid-api-remotes/client'
+import { Context } from '@squidharness/cordis'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { bindSnapshotSelector } from '@squidharness/squid-client-test-runtime'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { PluginInventorySettingsTab } from '../src/client/PluginInventorySettingsTab.tsx'
@@ -57,10 +57,10 @@ const SNAPSHOT = {
   entries: [
     { entryId: 'telemetry', moduleName: '@fixture/telemetry', enabled: true, fiberPhase: 'failed' },
     { entryId: 'timer', moduleName: 'cordis:timer', enabled: true, fiberPhase: 'active' },
-    { entryId: '8a1b2c3d', moduleName: '@anotherharness/cordis-plugin-hmr', enabled: true, fiberPhase: 'active' },
+    { entryId: '8a1b2c3d', moduleName: '@squidharness/cordis-plugin-hmr', enabled: true, fiberPhase: 'active' },
     { entryId: 'unobserved', moduleName: '@fixture/unobserved-name', enabled: true, fiberPhase: null },
-    { entryId: 'bash-host', moduleName: '@anotherharness/ah-tool-bash', enabled: false, fiberPhase: null },
-    { entryId: 'fs-host', moduleName: '@anotherharness/ah-tool-fs', enabled: false, fiberPhase: null },
+    { entryId: 'bash-host', moduleName: '@squidharness/squid-tool-bash', enabled: false, fiberPhase: null },
+    { entryId: 'fs-host', moduleName: '@squidharness/squid-tool-fs', enabled: false, fiberPhase: null },
     { entryId: 'dormant', moduleName: '@fixture/dormant', enabled: false, fiberPhase: null },
   ],
   agentPresets: [
@@ -69,8 +69,8 @@ const SNAPSHOT = {
       name: '标准模式',
       isDefault: true,
       rows: [
-        { entryId: 'bash', moduleName: '@anotherharness/ah-tool-bash', enabled: true, fiberPhase: 'active' },
-        { entryId: 'fs', moduleName: '@anotherharness/ah-tool-fs', enabled: true, fiberPhase: null },
+        { entryId: 'bash', moduleName: '@squidharness/squid-tool-bash', enabled: true, fiberPhase: 'active' },
+        { entryId: 'fs', moduleName: '@squidharness/squid-tool-fs', enabled: true, fiberPhase: null },
         {
           entryId: 'pwsh',
           moduleName: '@fixture/pwsh',
@@ -87,9 +87,9 @@ const SNAPSHOT = {
       id: 'ptc',
       isDefault: false,
       rows: [
-        { entryId: 'bash', moduleName: '@anotherharness/ah-tool-bash', enabled: true, fiberPhase: null },
-        { entryId: 'bash-fork', moduleName: '@anotherharness/ah-tool-bash', enabled: true, fiberPhase: null },
-        { entryId: 'fs', moduleName: '@anotherharness/ah-tool-fs', enabled: 'conditional', fiberPhase: null },
+        { entryId: 'bash', moduleName: '@squidharness/squid-tool-bash', enabled: true, fiberPhase: null },
+        { entryId: 'bash-fork', moduleName: '@squidharness/squid-tool-bash', enabled: true, fiberPhase: null },
+        { entryId: 'fs', moduleName: '@squidharness/squid-tool-fs', enabled: 'conditional', fiberPhase: null },
       ],
     },
     { id: 'shattered', name: '坏预设', isDefault: false, broken: 'the composition file is missing', rows: [] },
@@ -109,12 +109,12 @@ const presetToggle = (): HTMLElement => screen.getByRole('button', { name: en.pr
 describe('PluginInventorySettingsTab', () => {
   it.each(['global', 'preset'])('shortens package and module name fallbacks in the %s inventory', async (scope) => {
     const names = [
-      ['@anotherharness/ah-tool-subagent', 'tool-subagent'],
-      ['@anotherharness/ah-host-web', 'web'],
-      ['@anotherharness/ah-client-tabs', 'tabs'],
-      ['@anotherharness/cordis-plugin-hmr', 'hmr'],
+      ['@squidharness/squid-tool-subagent', 'tool-subagent'],
+      ['@squidharness/squid-host-web', 'web'],
+      ['@squidharness/squid-client-tabs', 'tabs'],
+      ['@squidharness/cordis-plugin-hmr', 'hmr'],
       ['cordis:timer', 'timer'],
-      ['@acme/ah-sidebar/navigation', 'sidebar/navigation'],
+      ['@acme/squid-sidebar/navigation', 'sidebar/navigation'],
       ['plain-plugin', 'plain-plugin'],
     ] as const
     const rows = names.flatMap(([moduleName], index) => [false, true].map(fromManifest => ({
@@ -143,7 +143,7 @@ describe('PluginInventorySettingsTab', () => {
       }
     }
     fireEvent.change(screen.getByRole('searchbox', { name: en.search }), {
-      target: { value: '@anotherharness/ah-tool-subagent' },
+      target: { value: '@squidharness/squid-tool-subagent' },
     })
     expect(screen.getAllByRole('listitem')).toHaveLength(2)
     expect(screen.getAllByRole('button', { name: /^tool-subagent, include:short-0-/ })).toHaveLength(2)
@@ -152,17 +152,17 @@ describe('PluginInventorySettingsTab', () => {
   it('keeps authored locale titles verbatim when they resemble module names', async () => {
     const { locale, pageProps } = localizedProps(async () => ({
       entries: [{
-        entryId: 'include:navigation' as PluginEntryId, moduleName: '@acme/ah-navigation', enabled: true, fiberPhase: null,
-        meta: { title: { en: 'ah-Navigation', zh: 'ah-导航' } },
+        entryId: 'include:navigation' as PluginEntryId, moduleName: '@acme/squid-navigation', enabled: true, fiberPhase: null,
+        meta: { title: { en: 'squid-Navigation', zh: 'squid-导航' } },
       }],
     }))
     const view = render(<PluginInventorySettingsTab {...pageProps} />)
     await screen.findByRole('searchbox', { name: en.search })
     fireEvent.click(globalToggle())
-    expect(screen.getByRole('button', { name: 'ah-Navigation, include:navigation, Enabled' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'squid-Navigation, include:navigation, Enabled' })).toBeTruthy()
     locale.setLocale('zh')
     view.rerender(<PluginInventorySettingsTab {...pageProps} />)
-    expect(screen.getByRole('button', { name: 'ah-导航, include:navigation, 已启用' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'squid-导航, include:navigation, 已启用' })).toBeTruthy()
   })
 
   it('localizes global and preset metadata at render time while preserving identities and query state', async () => {
@@ -236,16 +236,16 @@ describe('PluginInventorySettingsTab', () => {
   it.each(['global', 'preset'])('resolves each %s row field independently and hides empty English descriptions', async (scope) => {
     const rows: Snapshot['entries'] = [
       {
-        entryId: 'include:navigation' as PluginEntryId, moduleName: '@acme/ah-sidebar/navigation', enabled: true, fiberPhase: null,
+        entryId: 'include:navigation' as PluginEntryId, moduleName: '@acme/squid-sidebar/navigation', enabled: true, fiberPhase: null,
         meta: { description: { en: 'Navigation description.' } },
       },
       {
-        entryId: 'include:commands' as PluginEntryId, moduleName: '@acme/ah-sidebar/commands', enabled: true, fiberPhase: null,
+        entryId: 'include:commands' as PluginEntryId, moduleName: '@acme/squid-sidebar/commands', enabled: true, fiberPhase: null,
         meta: { title: { en: 'English title' }, description: { en: 'Package description.', zh: '中文命令说明。' } },
       },
       {
-        entryId: 'include:theme' as PluginEntryId, moduleName: '@acme/ah-theme/client', enabled: true, fiberPhase: null,
-        meta: { title: { en: '@acme/ah-theme', zh: '主题插件' }, description: { en: '', zh: '中文主题说明。' } },
+        entryId: 'include:theme' as PluginEntryId, moduleName: '@acme/squid-theme/client', enabled: true, fiberPhase: null,
+        meta: { title: { en: '@acme/squid-theme', zh: '主题插件' }, description: { en: '', zh: '中文主题说明。' } },
       },
     ]
     const snapshot: Snapshot = scope === 'global'
@@ -260,7 +260,7 @@ describe('PluginInventorySettingsTab', () => {
     expect(screen.getByText('Navigation description.')).toBeTruthy()
     expect(screen.getByRole('button', { name: 'English title, include:commands, Enabled' })).toBeTruthy()
     expect(screen.getByText('Package description.')).toBeTruthy()
-    const theme = screen.getByRole('button', { name: '@acme/ah-theme, include:theme, Enabled' })
+    const theme = screen.getByRole('button', { name: '@acme/squid-theme, include:theme, Enabled' })
     expect(theme.getAttribute('aria-describedby')).toBeNull()
     expect(screen.queryByText('中文主题说明。')).toBeNull()
 
@@ -278,16 +278,16 @@ describe('PluginInventorySettingsTab', () => {
     expect(screen.queryByText('Package description.')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: '主题插件, include:theme, 已启用' }))
     expect(view.container.querySelector('[data-loader-entry]')?.textContent).toBe('include:theme')
-    expect(screen.getByText(zh.moduleLabel).nextElementSibling?.textContent).toBe('@acme/ah-theme/client')
+    expect(screen.getByText(zh.moduleLabel).nextElementSibling?.textContent).toBe('@acme/squid-theme/client')
 
     fireEvent.change(screen.getByRole('searchbox', { name: zh.search }), { target: { value: '中文主题说明。' } })
     expect(screen.getAllByRole('listitem')).toHaveLength(1)
     locale.setLocale('en')
     view.rerender(<PluginInventorySettingsTab {...pageProps} />)
     expect(screen.getByText(en.emptySearch)).toBeTruthy()
-    fireEvent.change(screen.getByRole('searchbox', { name: en.search }), { target: { value: '@acme/ah-theme/client' } })
+    fireEvent.change(screen.getByRole('searchbox', { name: en.search }), { target: { value: '@acme/squid-theme/client' } })
     expect(screen.getAllByRole('listitem')).toHaveLength(1)
-    expect(screen.getByRole('button', { name: '@acme/ah-theme, include:theme, Enabled' }).getAttribute('aria-describedby')).toBeNull()
+    expect(screen.getByRole('button', { name: '@acme/squid-theme, include:theme, Enabled' }).getAttribute('aria-describedby')).toBeNull()
     expect(list).toHaveBeenCalledOnce()
   })
 
@@ -295,7 +295,7 @@ describe('PluginInventorySettingsTab', () => {
     const error = 'locale/zh.json: invalid title'
     await renderReady({
       entries: [{
-        entryId: 'include:legacy' as PluginEntryId, moduleName: '@acme/ah-legacy', enabled: false, fiberPhase: null,
+        entryId: 'include:legacy' as PluginEntryId, moduleName: '@acme/squid-legacy', enabled: false, fiberPhase: null,
         meta: { error },
       }],
     })
@@ -305,7 +305,7 @@ describe('PluginInventorySettingsTab', () => {
     expect(card).toHaveProperty('disabled', false)
     expect(card.closest('li')?.getAttribute('data-failed')).toBeNull()
     fireEvent.click(card)
-    expect(screen.getByText(en.moduleLabel).nextElementSibling?.textContent).toBe('@acme/ah-legacy')
+    expect(screen.getByText(en.moduleLabel).nextElementSibling?.textContent).toBe('@acme/squid-legacy')
   })
 
   it('shows the default preset first with its group open and the global plane folded', async () => {
@@ -398,8 +398,8 @@ describe('PluginInventorySettingsTab', () => {
         id: 'same-module',
         isDefault: true,
         rows: [
-          { entryId: 'tool-subagent-primary', moduleName: '@anotherharness/ah-tool-subagent', enabled: true, fiberPhase: null },
-          { entryId: longId, moduleName: '@anotherharness/ah-tool-subagent', enabled: false, fiberPhase: null },
+          { entryId: 'tool-subagent-primary', moduleName: '@squidharness/squid-tool-subagent', enabled: true, fiberPhase: null },
+          { entryId: longId, moduleName: '@squidharness/squid-tool-subagent', enabled: false, fiberPhase: null },
         ],
       }],
     })
@@ -425,7 +425,7 @@ describe('PluginInventorySettingsTab', () => {
     await renderReady({
       entries: [
         { entryId: 'timer' as PluginEntryId, moduleName: 'cordis:timer', enabled: true, fiberPhase: 'active' },
-        { entryId: 'include:hmr' as PluginEntryId, moduleName: '@anotherharness/cordis-plugin-hmr', enabled: true, fiberPhase: 'active' },
+        { entryId: 'include:hmr' as PluginEntryId, moduleName: '@squidharness/cordis-plugin-hmr', enabled: true, fiberPhase: 'active' },
         { entryId: 'typert' as PluginEntryId, moduleName: '@fixture/typert-registry', enabled: true, fiberPhase: null },
       ],
     })
@@ -588,7 +588,7 @@ describe('PluginInventorySettingsTab', () => {
   it('renders a rosterless deployment as one global list, folded until opened', async () => {
     const view = await renderReady({
       entries: [
-        { entryId: 'hmr', moduleName: '@anotherharness/cordis-plugin-hmr', enabled: true, fiberPhase: 'active' },
+        { entryId: 'hmr', moduleName: '@squidharness/cordis-plugin-hmr', enabled: true, fiberPhase: 'active' },
         { entryId: 'off', moduleName: '@fixture/off', enabled: false, fiberPhase: null },
       ],
     } as unknown as Snapshot)

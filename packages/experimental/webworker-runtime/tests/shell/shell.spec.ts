@@ -7,12 +7,12 @@
  * must be the same copy of `src/storage/memory.ts`.
  */
 import { beforeEach, describe, expect, it } from 'vitest'
-import { MemoryVfs } from '@anotherharness/ah-experimental-webworker-runtime/src/storage/memory.ts'
-import { setActiveVfs } from '@anotherharness/ah-experimental-webworker-runtime/src/storage/active.ts'
-import { runShellCommand } from '@anotherharness/ah-experimental-webworker-runtime/src/shell/interpret.ts'
-import type { ShellRunOutcome } from '@anotherharness/ah-experimental-webworker-runtime/src/shell/types.ts'
+import { MemoryVfs } from '@squidharness/squid-experimental-webworker-runtime/src/storage/memory.ts'
+import { setActiveVfs } from '@squidharness/squid-experimental-webworker-runtime/src/storage/active.ts'
+import { runShellCommand } from '@squidharness/squid-experimental-webworker-runtime/src/shell/interpret.ts'
+import type { ShellRunOutcome } from '@squidharness/squid-experimental-webworker-runtime/src/shell/types.ts'
 
-const WORKSPACE = '/ah/workspace'
+const WORKSPACE = '/squid/workspace'
 
 let vfs: MemoryVfs
 
@@ -20,7 +20,7 @@ let vfs: MemoryVfs
 async function run(command: string, options: { stdin?: string; cwd?: string } = {}): Promise<ShellRunOutcome> {
   return await runShellCommand(command, {
     cwd: options.cwd ?? WORKSPACE,
-    env: { HOME: '/ah/home', PWD: WORKSPACE, GREETING: 'hello world' },
+    env: { HOME: '/squid/home', PWD: WORKSPACE, GREETING: 'hello world' },
     stdin: options.stdin,
   })
 }

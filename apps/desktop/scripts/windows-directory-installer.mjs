@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path'
 
 const require = createRequire(import.meta.url)
 const templates = join(dirname(require.resolve('app-builder-lib/package.json')), 'templates/nsis')
-const patched = Symbol.for('@anotherharness/ah-desktop/directory-installer')
+const patched = Symbol.for('@squidharness/squid-desktop/directory-installer')
 
 function replaceOnce(source, before, after) {
   if (source.split(before).length !== 2) throw new Error(`Desktop NSIS template changed: ${before}`)
@@ -22,7 +22,7 @@ export function directoryInstallSection(source) {
   result = replaceOnce(result, '!include installer.nsh', `!include installer.nsh
 !macroundef extractUsing7za
 !macro extractUsing7za FILE
-  !insertmacro ahExtractPayload "\${FILE}"
+  !insertmacro squidExtractPayload "\${FILE}"
 !macroend
 !macroundef uninstallOldVersion
 !macro uninstallOldVersion ROOT_KEY
@@ -36,8 +36,8 @@ export function directoryInstallSection(source) {
   \${EndIf}
 !macroend`)
   result = replaceOnce(result, '!insertmacro setLinkVars', `!insertmacro setLinkVars
-!insertmacro ahStageApplication`)
-  result = replaceOnce(result, '!insertmacro installApplicationFiles', 'Call ahPromoteDirectories\nIfErrors 0 +4\n  SetErrorLevel 2\n  MessageBox MB_OK|MB_ICONEXCLAMATION "$(appCannotBeClosed)" /SD IDOK\n  Quit')
+!insertmacro squidStageApplication`)
+  result = replaceOnce(result, '!insertmacro installApplicationFiles', 'Call squidPromoteDirectories\nIfErrors 0 +4\n  SetErrorLevel 2\n  MessageBox MB_OK|MB_ICONEXCLAMATION "$(appCannotBeClosed)" /SD IDOK\n  Quit')
   result = replaceOnce(result, '!ifdef UNINSTALLER_ICON\n  File /oname=uninstallerIcon.ico "${UNINSTALLER_ICON}"\n!endif\n', '')
   // The staging macro uses the upstream installer macro, including its signed uninstaller.
   return result
@@ -49,7 +49,7 @@ export function directoryInstallSection(source) {
  * @returns {string} Helper with cleanup before installer exits.
  */
 export function directoryInstallerExits(source) {
-  return source.replaceAll(/^(\s*)Quit\s*$/gm, '$1!ifndef BUILD_UNINSTALLER\n$1Call ahCleanupDirectories\n$1!endif\n$1Quit')
+  return source.replaceAll(/^(\s*)Quit\s*$/gm, '$1!ifndef BUILD_UNINSTALLER\n$1Call squidCleanupDirectories\n$1!endif\n$1Quit')
 }
 
 /** Install the build-only NSIS adapter without replacing electron-builder's signed bootstrap path. */
@@ -80,7 +80,7 @@ export function installWindowsDirectoryInstaller() {
     const uninstaller = join(directory, 'uninstaller.nsh')
     await writeFile(uninstaller, directoryUninstaller(await readFile(join(templates, 'uninstaller.nsh'), 'utf8')))
     adapted = replaceOnce(adapted, '!include "uninstaller.nsh"', `!include "${uninstaller}"`)
-    return `!define AH_UPDATER_CACHE_NAME "${this.packager.appInfo.updaterCacheDirName}"\n!define AH_SEVENZIP_PATH "${tool}"\n!define AH_SEVENZIP_LICENSE_DIR "${dirname(dirname(sourceTool))}"\n${await compute.call(this, adapted, ...args)}`
+    return `!define SQUID_UPDATER_CACHE_NAME "${this.packager.appInfo.updaterCacheDirName}"\n!define SQUID_SEVENZIP_PATH "${tool}"\n!define SQUID_SEVENZIP_LICENSE_DIR "${dirname(dirname(sourceTool))}"\n${await compute.call(this, adapted, ...args)}`
   }
 }
 

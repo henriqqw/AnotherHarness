@@ -67,7 +67,7 @@ interface Paste {
 
 /** One package's catalog entry. */
 export interface CatalogEntry {
-  /** npm package name, e.g. `@anotherharness/ah-agent-loop`. */
+  /** npm package name, e.g. `@squidharness/squid-agent-loop`. */
   pkg: string
   /** Repo-relative package dir, e.g. `packages/core/agent-loop`. */
   dir: string

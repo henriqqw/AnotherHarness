@@ -1,10 +1,10 @@
 /** Caller-owned stream closure and bounded observations across remote allocation. */
 import { duplexPair, type Duplex } from 'node:stream'
 import { getEventListeners } from 'node:events'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { z } from 'zod'
-import type { SubprocessSpawnSpec } from '@anotherharness/ah-subprocess'
+import type { SubprocessSpawnSpec } from '@squidharness/squid-subprocess'
 import { SshSubprocessRuntime } from '../src/index.ts'
 
 type Stage = 'prepare' | 'connect' | 'start' | 'wait' | 'terminate'

@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { act, cleanup, render } from '@testing-library/react'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { bindSnapshotSelector } from '@anotherharness/ah-client-test-runtime'
-import type { SessionListState } from '@anotherharness/ah-api-session-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { bindSnapshotSelector } from '@squidharness/squid-client-test-runtime'
+import type { SessionListState } from '@squidharness/squid-api-session-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { DocumentTitle } from '../src/client/DocumentTitle.tsx'
 import type { MainPanelId, PanelInfo } from '../src/client/service.ts'
 
@@ -33,12 +33,12 @@ describe('DocumentTitle', () => {
   it('projects a durable title and restores the product title', () => {
     const { sessionId, sessions, props } = titleSources()
     document.title = 'stale title'
-    const mounted = render(<DocumentTitle {...props} productTitle="AnotherHarness" />)
-    expect(document.title).toBe('AnotherHarness')
+    const mounted = render(<DocumentTitle {...props} productTitle="SQUID" />)
+    expect(document.title).toBe('SQUID')
     act(() => { sessions.update((state) => { state.byId[sessionId]!.title = 'First title' }) })
-    expect(document.title).toBe('First title — AnotherHarness')
+    expect(document.title).toBe('First title — SQUID')
     act(() => { sessions.update((state) => { state.byId[sessionId]!.title = 'Revised title' }) })
-    expect(document.title).toBe('Revised title — AnotherHarness')
+    expect(document.title).toBe('Revised title — SQUID')
     act(() => {
       const state = sessions.getSnapshot()
       sessions.set({
@@ -46,18 +46,18 @@ describe('DocumentTitle', () => {
         byId: { ...state.byId, [sessionId]: { ...state.byId[sessionId]!, retainedBy: {} } },
       })
     })
-    expect(document.title).toBe('AnotherHarness')
+    expect(document.title).toBe('SQUID')
     mounted.unmount()
-    expect(document.title).toBe('AnotherHarness')
+    expect(document.title).toBe('SQUID')
   })
 
   it('uses the localized product title supplied by the frame', () => {
     const { sessionId, sessions, props } = titleSources()
     sessions.update((state) => { state.byId[sessionId]!.title = 'First title' })
-    const mounted = render(<DocumentTitle {...props} productTitle="AH Local Build" />)
-    expect(document.title).toBe('First title — AH Local Build')
+    const mounted = render(<DocumentTitle {...props} productTitle="SQUID Local Build" />)
+    expect(document.title).toBe('First title — SQUID Local Build')
     mounted.unmount()
-    expect(document.title).toBe('AH Local Build')
+    expect(document.title).toBe('SQUID Local Build')
   })
 
   it('keeps the product title across global panels and restores the latest Session title on return', () => {

@@ -3,11 +3,11 @@ import { existsSync } from 'node:fs'
 import { readFile, rename } from 'node:fs/promises'
 import { join } from 'node:path'
 import { parse } from 'yaml'
-import { Context, FiberState, Service, resolveConfig, type Fiber } from '@anotherharness/cordis'
-import type z from '@anotherharness/schemastery'
-import { interpolate, type Entry } from '@anotherharness/cordis-plugin-loader'
-import type {} from '@anotherharness/ah-config-editor'
-import type {} from '@anotherharness/ah-app-boot'
+import { Context, FiberState, Service, resolveConfig, type Fiber } from '@squidharness/cordis'
+import type z from '@squidharness/schemastery'
+import { interpolate, type Entry } from '@squidharness/cordis-plugin-loader'
+import type {} from '@squidharness/squid-config-editor'
+import type {} from '@squidharness/squid-app-boot'
 import { redactSecrets, type RedactedSecret } from './redact.ts'
 import { isVolatilePath, plainConfig, projectForm, volatileForm } from './schema.ts'
 import type { SettingsNamespace } from './types.ts'
@@ -35,7 +35,7 @@ export interface SettingsDescribeOptions {
   redactSecrets?: boolean
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Schema-derived plugin configuration forms. */
     settings: SettingsForms

@@ -10,8 +10,8 @@
  * execute through `ctx.subprocess.spawn()` with fixed ripgrep argv templates —
  * never `ctx.shell`, never `ctx.shell.start()`, never a model-visible background
  * task. The tool layer owns schemas, argument validation, argv construction
- * ({@link module:@anotherharness/ah-tool-fs-search/glob} /
- * {@link module:@anotherharness/ah-tool-fs-search/grep}), result parsing,
+ * ({@link module:@squidharness/squid-tool-fs-search/glob} /
+ * {@link module:@squidharness/squid-tool-fs-search/grep}), result parsing,
  * retention, formatted-result spill, and timeout declaration; the subprocess
  * seam owns spawn execution, process-tree termination, environment scrubbing,
  * and raw output capture. The package injects `tools`, `systemPrompt`, and
@@ -23,13 +23,13 @@
  * filesystem `read` root are the same workspace — a documented v1 deployment
  * requirement, not runtime-validated.
  *
- * @module @anotherharness/ah-tool-fs-search
+ * @module @squidharness/squid-tool-fs-search
  */
 
-import type {} from '@anotherharness/ah-working-directory'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
+import type {} from '@squidharness/squid-working-directory'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
 import { GLOB_MAX_RESULTS, applyGlobTool } from './glob.ts'
 import { GREP_MAX_LINE_BYTES, GREP_MAX_MATCHES, applyGrepTool } from './grep.ts'
 import { RAW_OUTPUT_MAX_BYTES, SEARCH_GRACE_MS, SEARCH_META_MAX_BYTES, SEARCH_STDERR_MAX_BYTES, SEARCH_TIMEOUT_MS } from './search-core.ts'
@@ -90,7 +90,7 @@ export interface Config {
   stderrMaxBytes?: number
   /**
    * Cooperative tool-call timeout budget (ms) on both tools, enforced by
-   * `@anotherharness/ah-tool-call-timeout-policy` through `exec.signal`.
+   * `@squidharness/squid-tool-call-timeout-policy` through `exec.signal`.
    */
   timeoutMs?: number
 }

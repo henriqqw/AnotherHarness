@@ -4,8 +4,8 @@
  *
  * Quick start:
  * ```yaml
- * - name: '@anotherharness/ah-web'
- * - name: '@anotherharness/ah-web-search-searxng'
+ * - name: '@squidharness/squid-web'
+ * - name: '@squidharness/squid-web-search-searxng'
  *   config:
  *     baseURL: http://127.0.0.1:8888   # default; omit if SearXNG runs there
  * ```
@@ -15,13 +15,13 @@
  * docker compose -f docker/searxng.yml up -d
  * ```
  *
- * @module @anotherharness/ah-web-search-searxng
+ * @module @squidharness/squid-web-search-searxng
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { launchEnvironmentOf } from '@anotherharness/ah-launch-environment'
-import z from '@anotherharness/schemastery'
-import type {} from '@anotherharness/ah-web'
+import type { Context } from '@squidharness/cordis'
+import { launchEnvironmentOf } from '@squidharness/squid-launch-environment'
+import z from '@squidharness/schemastery'
+import type {} from '@squidharness/squid-web'
 import {
   SearXNGSearchProvider,
   SEARXNG_DEFAULT_BASE_URL,

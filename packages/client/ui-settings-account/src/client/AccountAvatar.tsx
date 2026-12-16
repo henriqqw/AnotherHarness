@@ -1,6 +1,6 @@
 /** Shared account picture with an icon fallback for missing or unavailable images. */
 import { useState } from 'react'
-import { IconUserOutlineMedium } from '@anotherharness/ah-client-ui-primitives'
+import { IconUserOutlineMedium } from '@squidharness/squid-client-ui-primitives'
 import css from './AccountAvatar.module.css'
 
 /**

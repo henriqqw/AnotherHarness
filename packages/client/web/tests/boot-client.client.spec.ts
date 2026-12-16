@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import {
   createClientModuleSystem, parseBootManifest,
   type ClientBundleRegistration, type ClientModuleLoader, type ClientModuleLoaderTarget, type WebBootEntry, type WebBootGraph,
-} from '@anotherharness/ah-client-modules/client'
+} from '@squidharness/squid-client-modules/client'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { assertEntriesActive, bootClient, type EntryStateLabel } from '../src/boot-client.ts'
 import { FIBER_STATE } from '../src/loader-status.ts'
 
-const BOOTSTRAP_ID = '@anotherharness/ah-client-modules'
+const BOOTSTRAP_ID = '@squidharness/squid-client-modules'
 
 function graphOf(ids: readonly string[]): WebBootGraph {
   const entries: WebBootEntry[] = ids.map(id => ({ id, url: `/${id}.js`, rev: '1' }))

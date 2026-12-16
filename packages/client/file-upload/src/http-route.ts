@@ -1,8 +1,8 @@
 /** Authenticated raw-byte upload route registered on the Connection fetch registry. */
 
-import { brandString } from '@anotherharness/ah-brand'
-import type { SessionId } from '@anotherharness/ah-session'
-import { remoteErrorOf } from '@anotherharness/ah-typert-protocol'
+import { brandString } from '@squidharness/squid-brand'
+import type { SessionId } from '@squidharness/squid-session'
+import { remoteErrorOf } from '@squidharness/squid-typert-protocol'
 import type { FileUploads } from './index.ts'
 import type { FileUploadValue } from './types.ts'
 

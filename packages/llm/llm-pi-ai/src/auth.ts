@@ -5,20 +5,20 @@
  * name nothing from this library, so another adapter family can arrive with a
  * different auth model and share the same two seams.
  *
- * @module ah-llm-pi-ai/auth
+ * @module squid-llm-pi-ai/auth
  */
 
 import { homedir } from 'node:os'
 import { access } from 'node:fs/promises'
 import { resolve as resolvePath } from 'node:path'
 import type { AuthContext, Credential, CredentialInfo, CredentialStore } from '@earendil-works/pi-ai'
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import {
   credentialKey, credentialKeyId, credentialKeyScope, credentialRef, isCredentialKeySegment, isCredentialRefName,
-} from '@anotherharness/ah-credentials'
-import type { CredentialKey, CredentialProvider, CredentialRecord } from '@anotherharness/ah-credentials'
-import { launchEnvironmentOf } from '@anotherharness/ah-launch-environment'
-import { LlmError } from '@anotherharness/ah-llm'
+} from '@squidharness/squid-credentials'
+import type { CredentialKey, CredentialProvider, CredentialRecord } from '@squidharness/squid-credentials'
+import { launchEnvironmentOf } from '@squidharness/squid-launch-environment'
+import { LlmError } from '@squidharness/squid-llm'
 
 /**
  * The record scope every credential this adapter family stores is written
@@ -114,7 +114,7 @@ function writableStore(ctx: Context): CredentialProvider {
   if (credentials === undefined) {
     throw new LlmError(
       'llm-pi-ai: this composition mounts no credentials service, so there is nowhere to store the'
-      + ' credential a sign-in produces; mount one (ah-credentials-local) to sign in',
+      + ' credential a sign-in produces; mount one (squid-credentials-local) to sign in',
       'NO_CREDENTIAL_STORE',
     )
   }

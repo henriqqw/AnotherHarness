@@ -1,12 +1,12 @@
 /** Real bundle dependency closures activate their requested client plugins without extra roster rows. */
-import { FiberState } from '@anotherharness/cordis'
+import { FiberState } from '@squidharness/cordis'
 import { describe, expect, vi } from 'vitest'
 import { createClientTest, webApp } from '../src/assembly/index.ts'
 
-const HMR = '@anotherharness/ah-client-hmr'
-const MODULES = '@anotherharness/ah-client-modules'
-const SESSIONS = '@anotherharness/ah-api-session-controller'
-const FILE_UPLOAD = '@anotherharness/ah-client-file-upload'
+const HMR = '@squidharness/squid-client-hmr'
+const MODULES = '@squidharness/squid-client-modules'
+const SESSIONS = '@squidharness/squid-api-session-controller'
+const FILE_UPLOAD = '@squidharness/squid-client-file-upload'
 const hmrRoster = webApp.closure([HMR])
 const sessionRoster = webApp.closure([SESSIONS])
 const hmrTest = createClientTest({ roster: hmrRoster }, { awaitConnected: false })

@@ -3,15 +3,15 @@
 import { Profiler } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type {
   TeamMemberProjection, TeamProjection, TeamTaskId, TeamTaskView as TeamTask,
-} from '@anotherharness/ah-experimental-agent-team/client'
-import type { SessionListState, SessionSnapshot, SessionSummary, UseProjection } from '@anotherharness/ah-api-session-controller/client'
-import type { SessionStatusSnapshot } from '@anotherharness/ah-client-ui-session/client'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { bindSnapshotSelector, makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { zh as commonZh } from '@anotherharness/ah-client-locale/src/locales/zh.ts'
+} from '@squidharness/squid-experimental-agent-team/client'
+import type { SessionListState, SessionSnapshot, SessionSummary, UseProjection } from '@squidharness/squid-api-session-controller/client'
+import type { SessionStatusSnapshot } from '@squidharness/squid-client-ui-session/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { bindSnapshotSelector, makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { zh as commonZh } from '@squidharness/squid-client-locale/src/locales/zh.ts'
 import { TeamAction, type TeamActionInjected, type TeamActionProps } from '../src/client/TeamAction.tsx'
 import { zh } from '../src/client/locales.ts'
 

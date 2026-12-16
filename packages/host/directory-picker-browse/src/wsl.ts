@@ -2,7 +2,7 @@
  * Parsers for the WSL facts root discovery and path translation read: the
  * `wsl.exe` list commands on a Windows host, and `/proc/mounts` plus
  * `/etc/wsl.conf` inside a distribution. Pure functions over captured text.
- * @module @anotherharness/ah-host-directory-picker-browse/wsl
+ * @module @squidharness/squid-host-directory-picker-browse/wsl
  */
 
 /** The automount root WSL uses when `/etc/wsl.conf` does not set one. */

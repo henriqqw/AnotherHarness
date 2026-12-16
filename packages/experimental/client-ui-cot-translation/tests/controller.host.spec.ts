@@ -1,10 +1,10 @@
 /** Remote translation enforces accepted routing and sanitizes provider failures. */
-import { Context } from '@anotherharness/cordis'
-import { SessionId } from '@anotherharness/ah-session/types'
+import { Context } from '@squidharness/cordis'
+import { SessionId } from '@squidharness/squid-session/types'
 import { afterEach, expect, it, vi } from 'vitest'
-import { TranslationError } from '@anotherharness/ah-experimental-translator'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import type { TranslationProvider, TranslationRequest } from '@anotherharness/ah-experimental-translator/types'
+import { TranslationError } from '@squidharness/squid-experimental-translator'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import type { TranslationProvider, TranslationRequest } from '@squidharness/squid-experimental-translator/types'
 import type { CotTranslationPreferences } from '../src/preferences.ts'
 import CotTranslationController from '../src/index.ts'
 

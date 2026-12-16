@@ -15,12 +15,12 @@ The upstream defaults sent user data off the machine without an explicit user ac
 - `session-log-deepseek` uploaded complete Session logs (up to 8 MiB per request) with every official DeepSeek API request, enabled by default.
 - `session-telemetry-otel` exported the complete canonical Session prefix (message text, tool arguments and results, workspace paths) to a DeepSeek-controlled collector (`*.deepseeksvc.com`) whenever the user rated, edited, or wrote feedback, for every model provider.
 - `host-product-telemetry-otel` and `client-product-analytics` exported product usage events from Desktop, with the account user id and device identity.
-- `llm-deepseek` sent `x-another-harness-user-id`, a persistent installation UUID, on every DeepSeek request, linking all conversations of one installation.
+- `llm-deepseek` sent `x-squidharness-user-id`, a persistent installation UUID, on every DeepSeek request, linking all conversations of one installation.
 - `plugin-package-inventory-deepseek` added the installed plugin names and versions to official DeepSeek requests.
 - The support link prefilled the account UID, Harness version, OS, CPU, memory, and screen resolution into a third-party form.
 - The plugin installer probed public npm registries in the background, and `web-fetch-http` named the product and repository in its `user-agent`.
 
-AnotherHarness must be anonymous and private by default.
+SQUID must be anonymous and private by default.
 
 ## Goals
 
@@ -47,9 +47,9 @@ AnotherHarness must be anonymous and private by default.
 - **AC-1** — Given the shipped `base` bundle, when its rows are composed, then it contains no `otel`, `session-telemetry-otel`, or `session-log-deepseek` row and does not depend on their packages.
 - **AC-2** — Given the shipped `web-app` bundle, when its rows are composed, then it contains no `desktop-product-telemetry`, `product-analytics`, or `ui-settings-session-log` row and does not depend on their packages.
 - **AC-3** — Given the shipped `sdk-minimal` bundle, when its rows are composed, then it contains no `session-log-deepseek` row.
-- **AC-4** — Given `AH_TELEMETRY_DISABLED` is set and no telemetry row exists, when a profile boots, then boot succeeds without a disable patch.
+- **AC-4** — Given `SQUID_TELEMETRY_DISABLED` is set and no telemetry row exists, when a profile boots, then boot succeeds without a disable patch.
 - **AC-5** — Given an operator inserts the optional rows explicitly, when the profile boots, then the optional capability works as before.
-- **AC-6** — Given any DeepSeek model request, when it is sent, then it has no `x-another-harness-user-id` header and no installation identity file is created.
+- **AC-6** — Given any DeepSeek model request, when it is sent, then it has no `x-squidharness-user-id` header and no installation identity file is created.
 - **AC-7** — Given the shipped bundles, when composed, then `plugin-package-inventory-deepseek` is not mounted and `ui-plugin-manager` has `registryProbeEnabled: false`.
 - **AC-8** — Given a signed-in account and a Desktop device reader, when the user opens support, then the configured URL opens unchanged and the device reader is not called.
 
@@ -70,7 +70,7 @@ Rows are removed from the bundle patches and their dependencies from the bundle 
 
 ## Deferred
 
-- Desktop packaging: the auto-updater feed and mandatory-update policy point at upstream infrastructure, and the native device-information IPC is now unused. AnotherHarness does not ship Desktop builds yet; a follow-up spec covers update channels before it does.
+- Desktop packaging: the auto-updater feed and mandatory-update policy point at upstream infrastructure, and the native device-information IPC is now unused. SQUID does not ship Desktop builds yet; a follow-up spec covers update channels before it does.
 - The model-provider `user-agent` and the per-conversation Session id remain; neither identifies the user, and the Session id supports provider prompt caching.
 
 ## Rollout

@@ -1,14 +1,14 @@
 /** Per-Session target-neutral Conversation assembly. */
-import { Service, type Context } from '@anotherharness/cordis'
-import type { ImageAttachmentRef } from '@anotherharness/ah-attachment'
+import { Service, type Context } from '@squidharness/cordis'
+import type { ImageAttachmentRef } from '@squidharness/squid-attachment'
 import type {
   ISessions, SessionBinding, SessionEventSource, SessionEventWindow,
-} from '@anotherharness/ah-api-session-controller/client'
-import type { SessionEvent, SessionId } from '@anotherharness/ah-session/types'
-import { WeakMapWithValues } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-api-session-controller/client'
+import type { SessionEvent, SessionId } from '@squidharness/squid-session/types'
+import { WeakMapWithValues } from '@squidharness/squid-util-values'
 import {
   createSnapshotStore, type ObservableSnapshot, type SnapshotStore,
-} from '@anotherharness/ah-client-store'
+} from '@squidharness/squid-client-store'
 import type {
   ConversationPublication, ConversationViewSnapshotMap,
   ConversationViewSnapshotStore,

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import SessionStore, { SessionId, SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
-import type { Session, SessionSeq as SessionSeqType } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SessionTitleService from '@anotherharness/ah-session-title'
+import { Context } from '@squidharness/cordis'
+import { createUserMessage } from '@squidharness/squid-llm'
+import SessionStore, { SessionId, SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
+import type { Session, SessionSeq as SessionSeqType } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SessionTitleService from '@squidharness/squid-session-title'
 
 const CONFIG = { fallbackMaxWords: 8, fallbackMaxBytes: 64, maxTitleBytes: 256 }
 

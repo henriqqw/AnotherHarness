@@ -15,7 +15,7 @@ export default defineConfig([
     dts: false,
     clean: false,
     deps: {
-      alwaysBundle: ['@anotherharness/cordis-plugin-include'],
+      alwaysBundle: ['@squidharness/cordis-plugin-include'],
     },
   },
   {

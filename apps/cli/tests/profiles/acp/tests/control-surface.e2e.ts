@@ -1,4 +1,4 @@
-/** Generic keyless ACP v1 automation-control conformance over the real ah profile. */
+/** Generic keyless ACP v1 automation-control conformance over the real squid profile. */
 
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -9,7 +9,7 @@ import {
   launchAcpTestAgent,
   type AgentUnderTest,
   type LaunchedAcpTestAgent,
-} from '@anotherharness/ah-session-snapshot'
+} from '@squidharness/squid-session-snapshot'
 import { describe, expect, it } from 'vitest'
 
 const repoRoot = fileURLToPath(new URL('../../../../../../', import.meta.url))
@@ -38,9 +38,9 @@ function selectValue(
 
 describe('standard ACP v1 control surface', () => {
   it('selects, mounts MCP, closes, restarts, resumes, and cancels through the SDK only', async () => {
-    const cwd = await mkdtemp(join(tmpdir(), 'ah-acp-control-'))
+    const cwd = await mkdtemp(join(tmpdir(), 'squid-acp-control-'))
     const persistenceRoot = join(cwd, '.sessions')
-    const env = { AH_CONFORMANCE_PERSISTENCE_ROOT: persistenceRoot, AH_TELEMETRY_DISABLED: '1' }
+    const env = { SQUID_CONFORMANCE_PERSISTENCE_ROOT: persistenceRoot, SQUID_TELEMETRY_DISABLED: '1' }
     const mcpServers = [{ name: 'fixture', command: process.execPath, args: [mcpServer], env: [] }]
     let first: LaunchedAcpTestAgent | undefined
     let second: LaunchedAcpTestAgent | undefined

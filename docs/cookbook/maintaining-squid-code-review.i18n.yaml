@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for maintaining-squid-code-review.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/cookbook/maintaining-squid-code-review.md
+/maintaining-the-squid-code-review-skill:
+  en: 72cdd1fdf1e27003
+  zh: 0ca10467fb0ffe7a
+/maintaining-the-squid-code-review-skill/what-the-maintainer-receives:
+  en: 822fb3fcc6850cbc
+  zh: ee4e8333335791c1
+/maintaining-the-squid-code-review-skill/what-the-operator-does-with-a-candidate-diff:
+  en: e1df1d14f818b39f
+  zh: fe0aae7b8853e717
+/maintaining-the-squid-code-review-skill/when-a-run-produces-no-candidate:
+  en: feb6d261939d6c19
+  zh: 044d8238cd6537d3
+/maintaining-the-squid-code-review-skill/interruptions-and-handoff:
+  en: 025d3e8fe36ca80b
+  zh: 834e3c49941ddd51
+/maintaining-the-squid-code-review-skill/where-the-operator-s-private-setup-lives:
+  en: ae06145764738c16
+  zh: d527b944db8c52be

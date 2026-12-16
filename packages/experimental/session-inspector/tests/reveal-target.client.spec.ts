@@ -1,9 +1,9 @@
 /** Inspector ranks precise and nearby reveal candidates from the loaded Chat model. */
 
 import { expect, it } from 'vitest'
-import { ConversationLocationIndex } from '@anotherharness/ah-client-ui-conversation/client'
-import { SessionSeq, type SessionEvent } from '@anotherharness/ah-session/types'
-import type { ChatConversationViewNode } from '@anotherharness/ah-client-ui-chat/client'
+import { ConversationLocationIndex } from '@squidharness/squid-client-ui-conversation/client'
+import { SessionSeq, type SessionEvent } from '@squidharness/squid-session/types'
+import type { ChatConversationViewNode } from '@squidharness/squid-client-ui-chat/client'
 import { resolveChatRevealTargets } from '../src/client/views/chat-node/reveal-target.ts'
 
 function node(key: string, anchorSeq: number, kind = 'user', turnNumber = 1, stepNumber = 1): ChatConversationViewNode {

@@ -6,14 +6,14 @@
  * type-only.
  */
 
-import type {} from '@anotherharness/ah-api-session-controller/remote-events'
-import type {} from '@anotherharness/ah-deepseek-account/types'
-import type {} from '@anotherharness/ah-permission-presets/types'
-import type {} from '@anotherharness/ah-plugin-manager/types'
-import type {} from '@anotherharness/ah-schedule/client'
-import type {} from '@anotherharness/ah-session-usage/client'
-import type {} from '@anotherharness/ah-skill-catalog/client'
-import type { TypertForwardableEventEntry } from '@anotherharness/ah-typert-protocol'
+import type {} from '@squidharness/squid-api-session-controller/remote-events'
+import type {} from '@squidharness/squid-deepseek-account/types'
+import type {} from '@squidharness/squid-permission-presets/types'
+import type {} from '@squidharness/squid-plugin-manager/types'
+import type {} from '@squidharness/squid-schedule/client'
+import type {} from '@squidharness/squid-session-usage/client'
+import type {} from '@squidharness/squid-skill-catalog/client'
+import type { TypertForwardableEventEntry } from '@squidharness/squid-typert-protocol'
 
 /**
  * Host events this application forwards without renaming. The explicit mode is

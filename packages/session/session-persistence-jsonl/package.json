@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-session-persistence-jsonl",
-  "description": "JSONL durable session persistence backend for the AnotherHarness",
+  "name": "@squidharness/squid-session-persistence-jsonl",
+  "description": "JSONL durable session persistence backend for the SQUID",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -28,23 +28,23 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-persistence": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-persistence": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session-format": "workspace:*",
-    "@anotherharness/ah-session-format-catalog": "workspace:*",
-    "@anotherharness/ah-session-format-v3-to-v4": "workspace:*",
-    "@anotherharness/node-addon-system": "workspace:~",
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session-format": "workspace:*",
+    "@squidharness/squid-session-format-catalog": "workspace:*",
+    "@squidharness/squid-session-format-v3-to-v4": "workspace:*",
+    "@squidharness/node-addon-system": "workspace:~",
+    "@squidharness/schemastery": "workspace:~",
     "koffi": "3.1.1"
   },
   "devDependencies": {
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-format-v0-to-v1": "workspace:*",
-    "@anotherharness/ah-session-persistence": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-format-v0-to-v1": "workspace:*",
+    "@squidharness/squid-session-persistence": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

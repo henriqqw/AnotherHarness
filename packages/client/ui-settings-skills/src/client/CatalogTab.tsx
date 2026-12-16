@@ -1,7 +1,7 @@
 /** The Catalog tab: the Add source form, then each source with its refresh state and its bundles. */
 import { useId, useState, type FormEvent, type ReactNode } from 'react'
-import type { SkillBundleView, SkillSourceId, SkillSourceRequest, SkillSourceView } from '@anotherharness/ah-api-remotes/client'
-import { Button, Input, rankByName, SegmentedControl, Tag } from '@anotherharness/ah-client-ui-primitives'
+import type { SkillBundleView, SkillSourceId, SkillSourceRequest, SkillSourceView } from '@squidharness/squid-api-remotes/client'
+import { Button, Input, rankByName, SegmentedControl, Tag } from '@squidharness/squid-client-ui-primitives'
 import type { SkillsFailure } from './skills-store.ts'
 import {
   failureText, refreshErrorText, sizeText, sourceLocation, timeText, unavailableText, type SkillsTranslate,
@@ -47,7 +47,7 @@ function AddSourceForm({ t, onAdd }: {
       />
       <div className={css.addFields} role="tabpanel" id={`${id}-${kind}-panel`} aria-labelledby={`${id}-${kind}`}>
         <Input
-          className={css.addInput as string}
+          className={css.addInput}
           aria-label={t(kind === 'git' ? 'gitUrl' : 'folderPath')}
           placeholder={t(kind === 'git' ? 'gitUrl' : 'folderPath')}
           value={location}
@@ -56,7 +56,7 @@ function AddSourceForm({ t, onAdd }: {
         {kind === 'git'
           ? (
             <Input
-              className={css.refInput as string}
+              className={css.refInput}
               aria-label={t('gitRef')}
               placeholder={t('gitRef')}
               value={ref}

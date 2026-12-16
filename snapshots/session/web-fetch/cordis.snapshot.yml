@@ -1,12 +1,12 @@
 # Keyless replay counterpart: deterministic HTTP remains real; only the model
 # adapter is replaced by replay.
 - id: llm-deepseek
-  name: '@anotherharness/ah-llm-deepseek-api-key'
+  name: '@squidharness/squid-llm-deepseek-api-key'
   disabled: true
 
 - insert:
     - id: llm-replay
-      name: '@anotherharness/ah-llm-replay'
+      name: '@squidharness/squid-llm-replay'
       config:
         providers:
           - id: deepseek-official
@@ -19,13 +19,13 @@
       name: './web-fetch-fixture-server.mjs'
 
 - id: web
-  name: '@anotherharness/ah-web'
+  name: '@squidharness/squid-web'
 
 - id: web-fetch-http
-  name: '@anotherharness/ah-web-fetch-http'
+  name: '@squidharness/squid-web-fetch-http'
   disabled: true
 
 - id: tool-web
-  name: '@anotherharness/ah-tool-web'
+  name: '@squidharness/squid-tool-web'
   config:
     search: false

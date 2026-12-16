@@ -1,6 +1,6 @@
 /** Protocol-independent model capabilities and reasoning choices. */
-import { ReasoningEffortId } from '@anotherharness/ah-llm'
-import type { LlmModelInfo, LlmResolvedModelInfo } from '@anotherharness/ah-llm'
+import { ReasoningEffortId } from '@squidharness/squid-llm'
+import type { LlmModelInfo, LlmResolvedModelInfo } from '@squidharness/squid-llm'
 import type { DeepSeekCatalogModel, DeepSeekConnectionOptions } from './types.ts'
 
 const OFF_REASONING_EFFORT = ReasoningEffortId('off')

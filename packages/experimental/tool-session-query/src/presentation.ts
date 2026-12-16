@@ -1,7 +1,7 @@
 /**
  * Model text rendering and generic tool-call presentation.
  *
- * @module @anotherharness/ah-tool-session-query/presentation
+ * @module @squidharness/squid-tool-session-query/presentation
  */
 
 import {
@@ -12,12 +12,12 @@ import {
   type SessionLineageTrace,
   type SessionRecord,
   type SessionSearchHit,
-} from '@anotherharness/ah-session-query'
+} from '@squidharness/squid-session-query'
 import type {
   SessionEvent,
   SessionId,
-} from '@anotherharness/ah-session'
-import type { GenericCallView } from '@anotherharness/ah-tools'
+} from '@squidharness/squid-session'
+import type { GenericCallView } from '@squidharness/squid-tools'
 import { workspaceAccess } from './workspace-access.ts'
 
 type TitleView = Awaited<ReturnType<typeof workspaceAccess.readTitle>>

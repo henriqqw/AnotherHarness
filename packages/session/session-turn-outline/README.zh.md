@@ -3,7 +3,7 @@ description: "面向组合或调试 turnOutline 投影单元的客户端与维�
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-session-turn-outline
+# @squidharness/squid-session-turn-outline
 
 [English](README.md) | 中文
 
@@ -30,9 +30,9 @@ kind: "package-reference"
 ### 组合
 
 ```yaml
-- name: '@anotherharness/ah-session'
-- name: '@anotherharness/ah-session-projection'
-- name: '@anotherharness/ah-session-turn-outline'
+- name: '@squidharness/squid-session'
+- name: '@squidharness/squid-session-projection'
+- name: '@squidharness/squid-session-turn-outline'
 ```
 
 ### 各字段含义

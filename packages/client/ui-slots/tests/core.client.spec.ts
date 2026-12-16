@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { SlotComponent, StoreHandle } from '@anotherharness/ah-client-ui-slots'
-import { SlotCore, slotOptionsOf } from '@anotherharness/ah-client-ui-slots'
+import type { SlotComponent, StoreHandle } from '@squidharness/squid-client-ui-slots'
+import { SlotCore, slotOptionsOf } from '@squidharness/squid-client-ui-slots'
 
 // 'root' is NOT merged here: ui-renderer owns the built-in row, and
 // the client aggregate program would see both merges collide.
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface SlotMap {
     'test.single': { kind: 'single'; scope: 'root' }
     'test.session': { kind: 'single'; scope: 'session' }

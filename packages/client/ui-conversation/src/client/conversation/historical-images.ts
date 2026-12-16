@@ -1,10 +1,10 @@
 /** Session-scoped durable image URL cache shared by Conversation targets. */
-import type { Context } from '@anotherharness/cordis'
-import type { ImageAttachmentRef } from '@anotherharness/ah-attachment'
-import type { ISessions, SessionBinding } from '@anotherharness/ah-api-session-controller/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { bytesToBase64 } from '@anotherharness/ah-util-crypto'
-import { WeakMapWithValues } from '@anotherharness/ah-util-values'
+import type { Context } from '@squidharness/cordis'
+import type { ImageAttachmentRef } from '@squidharness/squid-attachment'
+import type { ISessions, SessionBinding } from '@squidharness/squid-api-session-controller/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { bytesToBase64 } from '@squidharness/squid-util-crypto'
+import { WeakMapWithValues } from '@squidharness/squid-util-values'
 
 interface ImageUrlEntry {
   readonly binding: SessionBinding

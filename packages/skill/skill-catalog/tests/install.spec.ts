@@ -46,7 +46,7 @@ describe('skill catalog install', { timeout: GIT_SUITE_TIMEOUT_MS }, () => {
   })
 
   it('AC-4: a bundle that changed after its review is refused with changed-since-review and nothing is written', async () => {
-    const folder = scratch('ah-skill-catalog-local-')
+    const folder = scratch('squid-skill-catalog-local-')
     writeTree(folder, { 'tidy/SKILL.md': skillText('tidy'), 'tidy/run.py': 'print(1)\n' })
     const { catalog, root } = await catalogHarness({ config: { sources: [{ id: 'mine', kind: 'local', path: folder }] } })
     await catalog.refresh({ sourceId: sourceId('mine') })

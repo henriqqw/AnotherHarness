@@ -3,10 +3,10 @@
  * one pure decision from sampled host facts to a concrete backend kind. The
  * caller samples exactly once per boot, so the mounted capability stays
  * stable for the service lifetime as the seam requires.
- * @module @anotherharness/ah-host-directory-picker-auto/resolve
+ * @module @squidharness/squid-host-directory-picker-auto/resolve
  */
 
-import { isLoopbackHost, type Config as HttpServerConfig } from '@anotherharness/ah-host-webserver'
+import { isLoopbackHost, type Config as HttpServerConfig } from '@squidharness/squid-host-webserver'
 
 /** Concrete interaction backend the resolver chooses between. */
 export type DirectoryPickerBackendKind = 'native' | 'browse'

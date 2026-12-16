@@ -1,6 +1,6 @@
 /**
  * Fork seed construction over an exact source-event prefix.
- * @module @anotherharness/ah-session/fork
+ * @module @squidharness/squid-session/fork
  */
 
 import { openTurnClosers } from './repair.ts'

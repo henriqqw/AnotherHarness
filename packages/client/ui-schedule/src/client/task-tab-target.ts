@@ -10,8 +10,8 @@
  * @module
  */
 import { useEffect, useMemo } from 'react'
-import type { SidebarRightNavigationParams } from '@anotherharness/ah-client-ui-sidebar-right/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { SidebarRightNavigationParams } from '@squidharness/squid-client-ui-sidebar-right/client'
+import type { SessionId } from '@squidharness/squid-session/types'
 import { scheduleTaskParams } from './definition.ts'
 import type { TaskTabBindings, TaskTabPage, TaskTabTarget } from './task-tab-bindings.ts'
 

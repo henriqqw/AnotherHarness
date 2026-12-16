@@ -1,5 +1,5 @@
 /**
- * Real-load-path guard for @anotherharness/ah-tool-fs-search. `tool-fs-search` is
+ * Real-load-path guard for @squidharness/squid-tool-fs-search. `tool-fs-search` is
  * a NAMESPACE plugin with `inject` — so a stray `export default apply` would
  * make the cordis Loader's `unwrapExports` (`exports.default ?? exports`)
  * collapse the module to the bare `apply` function, DROPPING `inject`. The
@@ -14,16 +14,16 @@
  * red, revert.
  */
 
-import { provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
+import { provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import * as toolFsSearch from '@anotherharness/ah-tool-fs-search'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import * as toolFsSearch from '@squidharness/squid-tool-fs-search'
 
-describe('ah-tool-fs-search real-load-path guard', () => {
+describe('squid-tool-fs-search real-load-path guard', () => {
   it('has no default export and keeps name/inject/Config through unwrapExports', () => {
     expect('default' in toolFsSearch).toBe(false)
 

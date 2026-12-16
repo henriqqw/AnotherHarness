@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-llm-deepseek-api-key",
+  "name": "@squidharness/squid-llm-deepseek-api-key",
   "description": "DeepSeek api-key provider authentication and discovery",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -27,27 +27,27 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-llm-deepseek": "workspace:*",
-    "@anotherharness/ah-launch-environment": "workspace:*",
-    "@anotherharness/ah-credentials": "workspace:*",
-    "@anotherharness/cordis-plugin-loader": "workspace:~"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-llm-deepseek": "workspace:*",
+    "@squidharness/squid-launch-environment": "workspace:*",
+    "@squidharness/squid-credentials": "workspace:*",
+    "@squidharness/cordis-plugin-loader": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-llm-deepseek": "workspace:*",
-    "@anotherharness/ah-launch-environment": "workspace:*",
-    "@anotherharness/ah-credentials": "workspace:*",
-    "@anotherharness/cordis-plugin-loader": "workspace:~"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-llm-deepseek": "workspace:*",
+    "@squidharness/squid-launch-environment": "workspace:*",
+    "@squidharness/squid-credentials": "workspace:*",
+    "@squidharness/cordis-plugin-loader": "workspace:~"
   },
   "peerDependenciesMeta": {
-    "@anotherharness/cordis-plugin-loader": {
+    "@squidharness/cordis-plugin-loader": {
       "optional": true
     }
   },
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   }
 }

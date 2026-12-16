@@ -6,26 +6,26 @@
   en: a6d20afc49097a27
   zh: ab8e732d3e1e2d73
 /agent-note-private-npm-publication-as-three-independent-sequences/problem:
-  en: b7b6396cba4f9e34
-  zh: 148efd723c33fa76
+  en: e1db88c1c6367ff4
+  zh: 0610da6cee271b35
 /agent-note-private-npm-publication-as-three-independent-sequences/decision:
   en: a15c7c13f167e5ac
   zh: 63bcc2ef60c2f344
 /agent-note-private-npm-publication-as-three-independent-sequences/decision/three-independent-sequences:
-  en: 7f5f16804986d4b2
-  zh: 2c3c92b04cfe6572
+  en: 07c70224e15cd8fc
+  zh: a21463ae0c3b6f7e
 /agent-note-private-npm-publication-as-three-independent-sequences/decision/versions-land-in-the-repository-from-a-local-command-ci-only-checks-and-uploads:
-  en: 42ff9559889a5223
-  zh: 1396939f028b6a59
+  en: aa51f541a4a51d51
+  zh: e0f06259c433e4ac
 /agent-note-private-npm-publication-as-three-independent-sequences/decision/vendor-advance-the-complete-family-with-per-package-tags:
-  en: aa51762de0b95659
-  zh: ad6591529464f43a
+  en: be3bbcdebe21bf79
+  zh: 42c0598ee06b1ce1
 /agent-note-private-npm-publication-as-three-independent-sequences/decision/publication-runs-only-on-github-and-the-registry-decides-what-goes-out:
-  en: 28c40278ffc3e48b
-  zh: 226770e35ccb625c
+  en: 4c508605a62e9b15
+  zh: a1468957c011697d
 /agent-note-private-npm-publication-as-three-independent-sequences/decision/workspace-internal-references-use-the-workspace-protocol:
-  en: fd33e8abf4f466e3
-  zh: 6ab5c1370c37ca2d
+  en: 527e8fceecb4e4e8
+  zh: 46bb8a9cb47b95d1
 /agent-note-private-npm-publication-as-three-independent-sequences/decision/published-dependency-faces-use-an-explicit-policy:
   en: 6259601207a8f1a8
   zh: a89697a0a6422585
@@ -33,17 +33,17 @@
   en: d83f6cf38529c5b5
   zh: 4df5659b2154d3b7
 /agent-note-private-npm-publication-as-three-independent-sequences/decision/release-family-objects:
-  en: 6b9fd48ffd94f12a
-  zh: f67464aa1bde4ecb
+  en: 455f67dbb23b14ec
+  zh: fbb0e006d2a72bc8
 /agent-note-private-npm-publication-as-three-independent-sequences/decision/workflow-shape-pack-on-pr-push-publish-from-a-manual-dispatch-workflow:
-  en: 30b2bf25c55bbdff
-  zh: 01bd51084fe6d723
+  en: 46e08fc7a629f093
+  zh: f8d90971a72aff03
 /agent-note-private-npm-publication-as-three-independent-sequences/decision/repository-changes-this-carried:
-  en: 236520ccfdc3af30
-  zh: 47b6f19e9fc6aaf0
+  en: 8cea53789057b0da
+  zh: 8d30ddf562d5fb16
 /agent-note-private-npm-publication-as-three-independent-sequences/alternatives-considered:
-  en: aeaf8e6dc94004d7
-  zh: b4589845698ba508
+  en: 0a39ca5449bfb9f9
+  zh: 502bf04c7b8b0848
 /agent-note-private-npm-publication-as-three-independent-sequences/consequences:
-  en: 7d4aaaee1ef5fc03
-  zh: 96688de1b4462798
+  en: fa6c4bb40fceadb8
+  zh: 03c82dda553fea85

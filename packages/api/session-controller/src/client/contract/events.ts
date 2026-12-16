@@ -1,7 +1,7 @@
 /** Observable contiguous Session event window consumed by domain assemblers. */
-import { notifySubscribers, type ObservableSnapshot } from '@anotherharness/ah-client-store'
-import type { LlmAttemptId, StreamChunk } from '@anotherharness/ah-llm'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
+import { notifySubscribers, type ObservableSnapshot } from '@squidharness/squid-client-store'
+import type { LlmAttemptId, StreamChunk } from '@squidharness/squid-llm'
+import type { SessionEvent } from '@squidharness/squid-session/types'
 
 /** Client-only live chunk presentation; `seq` orders the transient row between durable Session seqs. */
 export interface AssistantLiveChunkEvent {

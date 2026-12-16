@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { jsonSchemaToTs, renderToolsSdk } from '@anotherharness/ah-tools/src/ts-types.ts'
-import type { ToolSdkSchema } from '@anotherharness/ah-tools/src/ts-types.ts'
-import type { JsonSchemaNode } from '@anotherharness/ah-tools/src/json-schema.ts'
-import { parameterSchemaSpecToJsonSchema } from '@anotherharness/ah-tools'
+import { jsonSchemaToTs, renderToolsSdk } from '@squidharness/squid-tools/src/ts-types.ts'
+import type { ToolSdkSchema } from '@squidharness/squid-tools/src/ts-types.ts'
+import type { JsonSchemaNode } from '@squidharness/squid-tools/src/json-schema.ts'
+import { parameterSchemaSpecToJsonSchema } from '@squidharness/squid-tools'
 
 describe('jsonSchemaToTs', () => {
   it('maps every unified schema construct', () => {

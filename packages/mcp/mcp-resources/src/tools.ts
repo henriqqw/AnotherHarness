@@ -1,12 +1,12 @@
 /**
  * Three shared tools adapt model arguments to scoped resource operations.
  *
- * @module @anotherharness/ah-mcp-resources
+ * @module @squidharness/squid-mcp-resources
  */
 
-import type { Context } from '@anotherharness/cordis'
-import { defineTool, type ToolExecution } from '@anotherharness/ah-tools'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+import type { Context } from '@squidharness/cordis'
+import { defineTool, type ToolExecution } from '@squidharness/squid-tools'
+import type { JsonValue } from '@squidharness/squid-util-values'
 import type { McpResourceRequest } from './index.ts'
 import { renderResourceResult } from './render.ts'
 

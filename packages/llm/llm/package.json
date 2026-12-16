@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-llm",
-  "description": "Provider-neutral LLM service interface for the AnotherHarness",
+  "name": "@squidharness/squid-llm",
+  "description": "Provider-neutral LLM service interface for the SQUID",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -56,19 +56,19 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
-    "@anotherharness/ah-util-crypto": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/squid-util-crypto": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
     "zod": "^4.4.3",
-    "@anotherharness/ah-timeout": "workspace:*",
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-util-values": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*"
+    "@squidharness/squid-timeout": "workspace:*",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-util-values": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/ah-attachment": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-attachment": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

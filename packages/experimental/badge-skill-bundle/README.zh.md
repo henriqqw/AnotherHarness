@@ -1,15 +1,15 @@
 ---
-description: "提供可发现的 powered-by-AH 徽章技能。"
+description: "提供可发现的 powered-by-SQUID 徽章技能。"
 kind: "package-bundle"
 ---
 
-# @anotherharness/ah-experimental-badge-skill-bundle
+# @squidharness/squid-experimental-badge-skill-bundle
 
 [English](README.md) | 中文
 
 ## 概述
 
-向预设支持技能加载的智能体提供实验性 AH 徽章技能。共享提供者不添加模型工具。 Web 和 Desktop 随附此功能，默认关闭。在插件页选择它即可启用。
+向预设支持技能加载的智能体提供实验性 SQUID 徽章技能。共享提供者不添加模型工具。 Web 和 Desktop 随附此功能，默认关闭。在插件页选择它即可启用。
 
 ## 目录
 
@@ -25,7 +25,7 @@ kind: "package-bundle"
 <a id="use-this-package"></a>
 ## 使用此包
 
-在 Web 或 Desktop 中打开插件页，在官方分组启用 **AH 徽章技能**。关闭后移除其配置层。
+在 Web 或 Desktop 中打开插件页，在官方分组启用 **SQUID 徽章技能**。关闭后移除其配置层。
 
 开关为已有和新建智能体添加或移除 Host 级技能提供方。提供技能加载能力的预设可以使用徽章；minimal 的工具目录保持不变。
 

@@ -8,25 +8,25 @@
  *
  * TODO(permissions): deployment policy belongs in `tools/pre-execute` and
  * sandboxing executors; see docs/architecture.md § Where new behavior goes.
- * @module @anotherharness/ah-tool-bash
+ * @module @squidharness/squid-tool-bash
  */
 
-import type {} from '@anotherharness/ah-working-directory'
-import { FiberState } from '@anotherharness/cordis'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
+import type {} from '@squidharness/squid-working-directory'
+import { FiberState } from '@squidharness/cordis'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
 import { isAbsolute, sep } from 'node:path'
-import { defineTool, TOOL_ABORTED } from '@anotherharness/ah-tools'
-import type { GenericCallView, TerminalCallView, ToolDefinition, ToolExecution, ToolResult, ToolResultView } from '@anotherharness/ah-tools'
-import { HarnessError } from '@anotherharness/ah-llm'
-import type { JobId, JobRegistry, JobView } from '@anotherharness/ah-jobs'
-import type {} from '@anotherharness/ah-user-approval'
-import type {} from '@anotherharness/ah-shell-env'
-import type { SandboxExecutionPolicy, SandboxMode } from '@anotherharness/ah-sandbox'
-import { ESCALATION_TARGETS, approveEscalation, sandboxPermissionsDescription, validateEscalationArgs } from '@anotherharness/ah-sandbox'
-import type { SandboxPolicyService } from '@anotherharness/ah-sandbox-policy'
-import { AH_ENV_PREFIX } from '@anotherharness/ah-shell'
-import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellRunResult } from '@anotherharness/ah-shell'
+import { defineTool, TOOL_ABORTED } from '@squidharness/squid-tools'
+import type { GenericCallView, TerminalCallView, ToolDefinition, ToolExecution, ToolResult, ToolResultView } from '@squidharness/squid-tools'
+import { HarnessError } from '@squidharness/squid-llm'
+import type { JobId, JobRegistry, JobView } from '@squidharness/squid-jobs'
+import type {} from '@squidharness/squid-user-approval'
+import type {} from '@squidharness/squid-shell-env'
+import type { SandboxExecutionPolicy, SandboxMode } from '@squidharness/squid-sandbox'
+import { ESCALATION_TARGETS, approveEscalation, sandboxPermissionsDescription, validateEscalationArgs } from '@squidharness/squid-sandbox'
+import type { SandboxPolicyService } from '@squidharness/squid-sandbox-policy'
+import { SQUID_ENV_PREFIX } from '@squidharness/squid-shell'
+import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellRunResult } from '@squidharness/squid-shell'
 import { processJob, processOutcome, processSources, ringDelta } from './background.ts'
 import { parseExitStatus, renderJobRead, renderPromoted, renderResult } from './render.ts'
 
@@ -90,7 +90,7 @@ function validateBashArgs(args: BashToolArgs, effectiveMode: SandboxMode | undef
 function bashDescription(): string {
   return 'Execute a bash command (`bash -c`) and return its stdout/stderr. '
     + 'Each call runs in a fresh shell; pass `workdir` instead of using `cd`. '
-    + `Managed \`$${AH_ENV_PREFIX}*\` variables expose current harness environment facts. `
+    + `Managed \`$${SQUID_ENV_PREFIX}*\` variables expose current harness environment facts. `
     + 'Long output is truncated to its tail; the full output is saved to a file whose path is reported when available. '
     + 'Provide `description` before `command` in the arguments. '
     + 'Before any delete or move, verify that the resolved absolute target path is the intended one; never run it against a computed path you have not checked. '
@@ -487,12 +487,12 @@ export function apply(ctx: Context, config: Config = {}): void {
           : { ...(standingPolicy as SandboxExecutionPolicy), mode: approvedMode }
         const cwd = exec.agent === undefined ? undefined : await ctx.workingDirectory.ensure(exec.agent, exec.signal)
         const workdir = resolveWorkdir(args.workdir, cwd)
-        const ahEnv = ctx.shellEnv.collect(exec)
+        const squidEnv = ctx.shellEnv.collect(exec)
         const request: ShellExecRequest = {
           command: args.command,
           ...workdir !== undefined ? { workdir } : {},
           ...args.timeoutMs !== undefined ? { timeoutMs: args.timeoutMs } : {},
-          ahEnv,
+          squidEnv,
           ...policy !== undefined ? { sandboxPolicy: policy } : {},
         }
         if (args.run_in_background === true) {
@@ -501,7 +501,7 @@ export function apply(ctx: Context, config: Config = {}): void {
             throw new Error('run_in_background is disabled for this deployment (enableRunInBackground: false)')
           }
           if (jobs === undefined) {
-            throw new Error('background jobs unavailable: load @anotherharness/ah-jobs and @anotherharness/ah-tool-jobs')
+            throw new Error('background jobs unavailable: load @squidharness/squid-jobs and @squidharness/squid-tool-jobs')
           }
           // The caller owns cancellation until ctx.jobs commits detached ownership.
           if (exec.signal.aborted) throw toolAborted()

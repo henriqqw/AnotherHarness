@@ -1,15 +1,15 @@
 /** Recorded todo predecessors follow incremental history repair and nested invocations. */
 import { describe, expect, it } from 'vitest'
-import { ConversationNodeAssembler } from '@anotherharness/ah-client-ui-conversation/client'
-import type { SessionEvent } from '@anotherharness/ah-session/types'
-import type { SessionLiveEventEntry } from '@anotherharness/ah-api-session-controller/client'
-import { makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { en } from '@anotherharness/ah-client-ui-conversation/src/client/locales.ts'
-import { en as commonEn } from '@anotherharness/ah-client-locale/src/locales/en.ts'
+import { ConversationNodeAssembler } from '@squidharness/squid-client-ui-conversation/client'
+import type { SessionEvent } from '@squidharness/squid-session/types'
+import type { SessionLiveEventEntry } from '@squidharness/squid-api-session-controller/client'
+import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { en } from '@squidharness/squid-client-ui-conversation/src/client/locales.ts'
+import { en as commonEn } from '@squidharness/squid-client-locale/src/locales/en.ts'
 import { todoCallDefinition, todoHistoryView, todoWriteDefinition, type TodoHistory } from '../src/client/tool/models/todo-history.ts'
 import { todoDiffModel } from '../src/client/tool/models/todo-diff-model.ts'
-import type { ToolResultNode } from '@anotherharness/ah-client-ui-chat/client'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+import type { ToolResultNode } from '@squidharness/squid-client-ui-chat/client'
+import { PartialArguments } from '@squidharness/squid-util-values'
 
 const t = makeTranslate(en, commonEn)
 const first = [{ content: 'Build', status: 'in_progress' }, { content: 'Review', status: 'pending' }, { content: 'Old task', status: 'pending' }] as const

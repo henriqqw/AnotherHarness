@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { SessionLogOffset, SessionSeq, TOOL_OUTCOME_UNKNOWN, type SessionEvent } from '@anotherharness/ah-session'
-import { createToolResultMessage, createUserMessage, ToolCallId, type ToolSchema } from '@anotherharness/ah-llm'
-import type {} from '@anotherharness/ah-tools/types'
+import { SessionLogOffset, SessionSeq, TOOL_OUTCOME_UNKNOWN, type SessionEvent } from '@squidharness/squid-session'
+import { createToolResultMessage, createUserMessage, ToolCallId, type ToolSchema } from '@squidharness/squid-llm'
+import type {} from '@squidharness/squid-tools/types'
 import {
   applyUserQuestionEvent, foldUserQuestions, isTimedAskUserQuestionSchema, questionsOf, TIMED_WAIT_PARAMETER,
   userQuestionProjectionDefinition,

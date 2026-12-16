@@ -3,13 +3,13 @@ description: "Persistent terminal sessions for deployments and consumers choosin
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-terminal
+# @squidharness/squid-terminal
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-`ah-terminal` provides persistent, owner-scoped terminal sessions to the harness: a session keeps shell or REPL state across tool calls, and every operation is fenced to the exact agent that created it. It provides the `ctx.terminals` service, which mints opaque session ids, routes session creation through registered backends, and waits for quiescent cleanup when an owner or the service disposes. It defines no terminal mechanics itself: backends such as the shipped `ah-terminal-bash` own spawning and readiness, and the model-facing tools in `ah-tool-terminal` own presentation. Sessions are process-local: they do not survive a harness restart.
+`squid-terminal` provides persistent, owner-scoped terminal sessions to the harness: a session keeps shell or REPL state across tool calls, and every operation is fenced to the exact agent that created it. It provides the `ctx.terminals` service, which mints opaque session ids, routes session creation through registered backends, and waits for quiescent cleanup when an owner or the service disposes. It defines no terminal mechanics itself: backends such as the shipped `squid-terminal-bash` own spawning and readiness, and the model-facing tools in `squid-tool-terminal` own presentation. Sessions are process-local: they do not survive a harness restart.
 
 ## Table of Contents
 
@@ -25,7 +25,7 @@ English | [中文](README.zh.md)
 <a id="use-this-package"></a>
 ## Use this package
 
-Mount `@anotherharness/ah-terminal` whenever a composition needs terminal sessions whose state survives across tool calls. The service alone does nothing useful: pair it with a backend such as `@anotherharness/ah-terminal-bash` and a tool package such as `@anotherharness/ah-tool-terminal`, and load all three in one composition.
+Mount `@squidharness/squid-terminal` whenever a composition needs terminal sessions whose state survives across tool calls. The service alone does nothing useful: pair it with a backend such as `@squidharness/squid-terminal-bash` and a tool package such as `@squidharness/squid-tool-terminal`, and load all three in one composition.
 
 ### When to choose it
 
@@ -36,9 +36,9 @@ Choose persistent terminals for work whose state lives in the terminal rather th
 Load the session service together with a backend and a tool package:
 
 ```yaml
-- name: '@anotherharness/ah-terminal'
-- name: '@anotherharness/ah-terminal-bash'
-- name: '@anotherharness/ah-tool-terminal'
+- name: '@squidharness/squid-terminal'
+- name: '@squidharness/squid-terminal-bash'
+- name: '@squidharness/squid-tool-terminal'
 ```
 
 A backend provides one stable type — the shipped shell backend provides `shell` — and the tools open sessions by that type. The shell backend additionally requires the sandbox, sandbox-policy, and subprocess providers; see its [README](../terminal-bash/README.md) for the full composition.
@@ -114,7 +114,7 @@ Read these pages when the package-level contract is not enough. They move from t
 
 #### What the model sees
 
-Nothing directly. This package registers no prompt or tool; `@anotherharness/ah-tool-terminal` owns visible schemas and result text.
+Nothing directly. This package registers no prompt or tool; `@squidharness/squid-tool-terminal` owns visible schemas and result text.
 
 #### Token effect
 
@@ -122,7 +122,7 @@ None directly. Live session state stays process-local until a consumer returns a
 
 #### KV Cache effect
 
-No direct invalidation; `@anotherharness/ah-tool-terminal` owns request-prefix changes.
+No direct invalidation; `@squidharness/squid-tool-terminal` owns request-prefix changes.
 
 ## Known Limitations and Deferred Work
 

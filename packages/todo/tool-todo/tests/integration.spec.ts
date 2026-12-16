@@ -1,11 +1,11 @@
-import { createUserMessage } from '@anotherharness/ah-llm'
+import { createUserMessage } from '@squidharness/squid-llm'
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { SessionId, type SessionEvent } from '@anotherharness/ah-session'
-import type { Agent } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import * as ToolTodo from '@anotherharness/ah-tool-todo'
+import { Context } from '@squidharness/cordis'
+import { SessionId, type SessionEvent } from '@squidharness/squid-session'
+import type { Agent } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import * as ToolTodo from '@squidharness/squid-tool-todo'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
 /**

@@ -3,26 +3,26 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/user/guide/python-sdk.md
 /get-started-with-the-python-sdk:
-  en: 814c68baa96d9ad4
-  zh: 5f1c9b467f68fc04
+  en: d2009cc6cce12f01
+  zh: a66c14d60c37bc01
 /get-started-with-the-python-sdk/prerequisites:
   en: b5a921f7d6c4a420
   zh: ef51283857d18c64
 /get-started-with-the-python-sdk/install-the-sdk:
-  en: f92a3fa38f08f8c8
-  zh: 48e620c10b80bfaa
+  en: 33b59d11640c1056
+  zh: 3b11a1b388854164
 /get-started-with-the-python-sdk/run-the-checked-in-example:
-  en: cc1e6acde66818ca
-  zh: c696d5dc6557cb44
+  en: 51dd403ba0c80fb9
+  zh: 26931b9fe9f95b78
 /get-started-with-the-python-sdk/use-the-sdk-in-your-program:
-  en: cabf99905d00d3af
-  zh: 700e5856d180ab5d
+  en: 37f13d5946e46bbb
+  zh: 29433832d9e69a6d
 /get-started-with-the-python-sdk/install-or-define-plugins:
-  en: 2c3422b72d75308f
-  zh: e9ed611f790847ac
+  en: 1523ec6c402a3d93
+  zh: 390466225d16d58c
 /get-started-with-the-python-sdk/install-or-define-plugins/opt-in-to-str-replace-editor:
-  en: 1533d741e36d1259
-  zh: 456c071479ff254c
+  en: 42a9a7a12a49b597
+  zh: ae4e52d32f0c051e
 /get-started-with-the-python-sdk/understand-the-minimal-profile:
-  en: d50a4d3af86b509d
-  zh: f66a1a2b4f66de63
+  en: 846c5420ce345ace
+  zh: 18feae51f71f0dbd

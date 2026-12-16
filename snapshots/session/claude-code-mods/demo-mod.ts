@@ -1,4 +1,4 @@
-import { defineMod } from '@anotherharness/ah-experimental-claude-code-mods'
+import { defineMod } from '@squidharness/squid-experimental-claude-code-mods'
 
 /**
  * Scenario mod: adds prompt context, reports current-directory operations,

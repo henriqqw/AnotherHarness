@@ -1,11 +1,11 @@
 /** Per-session Conversation store shared by the shell body and header. */
-import { defineStore, type EngineStoreHandle } from '@anotherharness/ah-client-store'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import { defineStore, type EngineStoreHandle } from '@squidharness/squid-client-store'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type { ConversationStoreState } from './contract/views.ts'
 import type { DraftInput, DraftSnapshot } from './contract/draft-editor.ts'
 import { parseStoredDraft } from './draft.ts'
 
-const CONVERSATION_STORE_KEY = 'ah.conversation'
+const CONVERSATION_STORE_KEY = 'squid.conversation'
 
 /** Declared write set for the Conversation shell. */
 type ConversationActions = {

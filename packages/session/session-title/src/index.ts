@@ -1,24 +1,24 @@
 /**
  * Log-backed session title service, deterministic fallback, and provider contract.
- * @module @anotherharness/ah-session-title
+ * @module @squidharness/squid-session-title
  */
 
-import { Context, FiberState, Service, type Fiber } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
+import { Context, FiberState, Service, type Fiber } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
 import { z as zod } from 'zod'
 import type { ZodType } from 'zod'
-import type { Branded } from '@anotherharness/ah-brand'
-import { isAgentLoopRequest } from '@anotherharness/ah-llm'
-import type { GenerateOptions } from '@anotherharness/ah-llm'
-import { assertNever, deepFreeze } from '@anotherharness/ah-util-values'
+import type { Branded } from '@squidharness/squid-brand'
+import { isAgentLoopRequest } from '@squidharness/squid-llm'
+import type { GenerateOptions } from '@squidharness/squid-llm'
+import { assertNever, deepFreeze } from '@squidharness/squid-util-values'
 import type {
   Session,
   SessionEvent,
-} from '@anotherharness/ah-session'
-import { SessionSeq } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-session-projection'
-import type { ProjectionDefinition } from '@anotherharness/ah-session-projection'
-import type {} from '@anotherharness/ah-agent'
+} from '@squidharness/squid-session'
+import { SessionSeq } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-session-projection'
+import type { ProjectionDefinition } from '@squidharness/squid-session-projection'
+import type {} from '@squidharness/squid-agent'
 export type {
   SessionTitleEventData,
   SessionTitleModelIdentity,
@@ -62,13 +62,13 @@ export interface Config {
   readonly maxTitleBytes: number
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     sessionTitle: SessionTitleService
   }
 }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /**
      * Latest-wins session title snapshot. Log-only: it never enters the model

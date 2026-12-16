@@ -1,9 +1,9 @@
 /** Child LLM route selection for the subagent tool. */
 
-import { ReasoningEffortId } from '@anotherharness/ah-llm'
-import type { LlmRuntime } from '@anotherharness/ah-llm'
-import type { AgentOptions } from '@anotherharness/ah-agent'
-import z from '@anotherharness/schemastery'
+import { ReasoningEffortId } from '@squidharness/squid-llm'
+import type { LlmRuntime } from '@squidharness/squid-llm'
+import type { AgentOptions } from '@squidharness/squid-agent'
+import z from '@squidharness/schemastery'
 
 /** One exact child LLM route authorized by a user setting. */
 export interface AllowedModelRoute {

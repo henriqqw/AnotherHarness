@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-desktop-host",
+  "name": "@squidharness/squid-desktop-host",
   "description": "Private Node-mode host process for the Electron desktop application",
   "version": "0.2.1-alpha.2",
   "private": true,
@@ -13,23 +13,23 @@
   "dependencies": {
     "koffi": "^3.1.0",
     "@deepseek-ai/libreoffice-kit": "^0.1.5",
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah": "workspace:*",
-    "@anotherharness/ah-agent": "workspace:*",
-    "@anotherharness/ah-app-boot": "workspace:*",
-    "@anotherharness/ah-client-connection": "workspace:*",
-    "@anotherharness/ah-host-webserver": "workspace:*",
-    "@anotherharness/ah-home-paths": "workspace:*",
-    "@anotherharness/ah-jobs": "workspace:*",
-    "@anotherharness/ah-schedule": "workspace:*",
-    "@anotherharness/ah-tool-workspace-dependencies": "workspace:*",
-    "@anotherharness/ah-skill-office": "workspace:*",
-    "@anotherharness/ah-deepseek-account": "workspace:*",
-    "@anotherharness/ah-workspace": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid": "workspace:*",
+    "@squidharness/squid-agent": "workspace:*",
+    "@squidharness/squid-app-boot": "workspace:*",
+    "@squidharness/squid-client-connection": "workspace:*",
+    "@squidharness/squid-host-webserver": "workspace:*",
+    "@squidharness/squid-home-paths": "workspace:*",
+    "@squidharness/squid-jobs": "workspace:*",
+    "@squidharness/squid-schedule": "workspace:*",
+    "@squidharness/squid-tool-workspace-dependencies": "workspace:*",
+    "@squidharness/squid-skill-office": "workspace:*",
+    "@squidharness/squid-deepseek-account": "workspace:*",
+    "@squidharness/squid-workspace": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/cordis-plugin-include": "workspace:~",
-    "@anotherharness/ah-skill": "workspace:*"
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/cordis-plugin-include": "workspace:~",
+    "@squidharness/squid-skill": "workspace:*"
   }
 }

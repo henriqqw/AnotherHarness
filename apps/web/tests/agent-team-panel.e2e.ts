@@ -7,9 +7,9 @@ import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed, onTestFinished, vi } from 'vitest'
 import * as yaml from 'js-yaml'
-import { entryListSchema } from '@anotherharness/cordis-plugin-include'
-import type {} from '@anotherharness/ah-experimental-agent-team'
-import { createMessage, createUserMessage } from '@anotherharness/ah-llm'
+import { entryListSchema } from '@squidharness/cordis-plugin-include'
+import type {} from '@squidharness/squid-experimental-agent-team'
+import { createMessage, createUserMessage } from '@squidharness/squid-llm'
 import {
   assertFixtureInventory, captureStableAria, compareOrRefreshGolden,
   launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold,

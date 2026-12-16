@@ -1,8 +1,8 @@
 import { Readable } from 'node:stream'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { SubprocessOutcome, SubprocessTerminalForeground, SubprocessTerminalHandle } from '@anotherharness/ah-subprocess'
-import type { TerminalSendOperation, TerminalSendResult } from '@anotherharness/ah-terminal'
-import { CONTROLLED_PROMPT, TerminalSanitizer } from '@anotherharness/ah-terminal-bash/src/sanitize.ts'
+import type { SubprocessOutcome, SubprocessTerminalForeground, SubprocessTerminalHandle } from '@squidharness/squid-subprocess'
+import type { TerminalSendOperation, TerminalSendResult } from '@squidharness/squid-terminal'
+import { CONTROLLED_PROMPT, TerminalSanitizer } from '@squidharness/squid-terminal-bash/src/sanitize.ts'
 import { ReadinessTimeline, TIMELINE_HEADER, replayPromptEvidence } from './readiness-timeline.ts'
 
 const MARKER = '\x1b]133;D;0\x07'
@@ -59,9 +59,9 @@ describe('replayPromptEvidence', () => {
       .toEqual({ promptSeen: true, promptTail: CONTROLLED_PROMPT, promptTextSeen: true })
     expect(replayPromptEvidence([{ prompt: true, promptTail: '' }, { prompt: false, promptTail: `${CONTROLLED_PROMPT}Write-Output` }]))
       .toEqual({ promptSeen: true, promptTail: `${CONTROLLED_PROMPT}\0`, promptTextSeen: false })
-    expect(replayPromptEvidence([{ prompt: true, promptTail: '' }, { prompt: false, promptTail: 'ah' }]))
-      .toEqual({ promptSeen: true, promptTail: 'ah', promptTextSeen: false })
-    expect(replayPromptEvidence([{ prompt: false, promptTail: undefined }, { prompt: false, promptTail: 'ah> ' }]))
+    expect(replayPromptEvidence([{ prompt: true, promptTail: '' }, { prompt: false, promptTail: 'squid' }]))
+      .toEqual({ promptSeen: true, promptTail: 'squid', promptTextSeen: false })
+    expect(replayPromptEvidence([{ prompt: false, promptTail: undefined }, { prompt: false, promptTail: 'squid> ' }]))
       .toEqual({ promptSeen: false, promptTail: '', promptTextSeen: false })
     // A later marker restarts the tail, as the session's onData does.
     expect(replayPromptEvidence([
@@ -111,7 +111,7 @@ describe('ReadinessTimeline', () => {
     expect(windowA).toMatch(/^#1 a \(from \+\d+ ms\) → stdin_read after \d+ ms\n/)
     expect(windowA).toContain('write s0 7 units (input)')
     expect(windowA).toContain('write s0 6 units (reply)')
-    expect(windowA).toContain('replayed evidence at settle: promptSeen=true promptTail="ah> " promptTextSeen=true')
+    expect(windowA).toContain('replayed evidence at settle: promptSeen=true promptTail="squid> " promptTextSeen=true')
     expect(windowA).not.toContain('b-output')
     expect(windowB).toMatch(/^#2 b \(from \+\d+ ms\) → rejected after \d+ ms\n/)
     expect(windowB).toContain('polls 1')

@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-client-ui-plugin-manager",
-  "description": "Plugin management for the ah web client: the sidebar Plugins panel installs, enables, disables, retries, and composes installed plugin packages",
+  "name": "@squidharness/squid-client-ui-plugin-manager",
+  "description": "Plugin management for the squid web client: the sidebar Plugins panel installs, enables, disables, retries, and composes installed plugin packages",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -33,13 +33,13 @@
       "default": "./lib/typert.remote-client.js"
     }
   },
-  "ah": {
+  "squid": {
     "client": {
       "inject": [
-        "@anotherharness/ah-api-remotes",
-        "@anotherharness/ah-client-locale",
-        "@anotherharness/ah-client-ui-layout",
-        "@anotherharness/ah-client-ui-sidebar"
+        "@squidharness/squid-api-remotes",
+        "@squidharness/squid-client-locale",
+        "@squidharness/squid-client-ui-layout",
+        "@squidharness/squid-client-ui-sidebar"
       ],
       "platform": "web"
     }
@@ -50,30 +50,30 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-api-remotes": "workspace:*",
-    "@anotherharness/ah-client-locale": "workspace:*",
-    "@anotherharness/ah-client-store": "workspace:*",
-    "@anotherharness/ah-client-test-runtime": "workspace:*",
-    "@anotherharness/ah-client-ui-layout": "workspace:*",
-    "@anotherharness/ah-client-ui-primitives": "workspace:*",
-    "@anotherharness/ah-client-ui-renderer": "workspace:*",
-    "@anotherharness/ah-client-ui-sidebar": "workspace:*",
-    "@anotherharness/ah-client-ui-slots": "workspace:*",
-    "@anotherharness/ah-package-manifest": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-api-remotes": "workspace:*",
+    "@squidharness/squid-client-locale": "workspace:*",
+    "@squidharness/squid-client-store": "workspace:*",
+    "@squidharness/squid-client-test-runtime": "workspace:*",
+    "@squidharness/squid-client-ui-layout": "workspace:*",
+    "@squidharness/squid-client-ui-primitives": "workspace:*",
+    "@squidharness/squid-client-ui-renderer": "workspace:*",
+    "@squidharness/squid-client-ui-sidebar": "workspace:*",
+    "@squidharness/squid-client-ui-slots": "workspace:*",
+    "@squidharness/squid-package-manifest": "workspace:*",
     "@testing-library/react": "^16.3.3",
     "@types/react": "~18.3.1",
     "@types/react-dom": "~18.3.0",
     "clsx": "^2.1.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "@anotherharness/ah-util-crypto": "workspace:*",
-    "@anotherharness/ah-client-ui-settings": "workspace:*",
-    "@anotherharness/ah-plugin-manager": "workspace:*",
-    "@anotherharness/ah-client-product-analytics": "workspace:*"
+    "@squidharness/squid-util-crypto": "workspace:*",
+    "@squidharness/squid-client-ui-settings": "workspace:*",
+    "@squidharness/squid-plugin-manager": "workspace:*",
+    "@squidharness/squid-client-product-analytics": "workspace:*"
   },
   "files": [
     "lib/index.js",
@@ -85,9 +85,9 @@
     "lib/typert.remote-client.d.ts"
   ],
   "dependencies": {
-    "@anotherharness/ah-timeout": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/squid-timeout": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
     "zod": "^4.4.3",
-    "@anotherharness/ah-typert-protocol": "workspace:*"
+    "@squidharness/squid-typert-protocol": "workspace:*"
   }
 }

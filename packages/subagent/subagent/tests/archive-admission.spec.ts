@@ -1,13 +1,13 @@
 import { mountWorkingDirectoryFixture } from './working-directory-fixture.ts'
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent, AgentCancelCause, AgentStatus, CancelOptions } from '@anotherharness/ah-agent'
-import { unsupportedInbox } from '@anotherharness/ah-agent-loop-testkit'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import type { Session } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import type { SessionActivity } from '@anotherharness/ah-workspace'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent, AgentCancelCause, AgentStatus, CancelOptions } from '@squidharness/squid-agent'
+import { unsupportedInbox } from '@squidharness/squid-agent-loop-testkit'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import type { Session } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import type { SessionActivity } from '@squidharness/squid-workspace'
 import SubagentRuntime, { SUBAGENT_DESCRIPTOR_VERSION } from '../src/index.ts'
 import { TestSessionQuery } from './test-session-query.ts'
 
@@ -178,7 +178,7 @@ describe('Subagent archive admission: lifetime', () => {
 })
 
 // The runtime knows only its own family; this suite merges a trailing one to observe ordering.
-declare module '@anotherharness/ah-workspace/types' {
+declare module '@squidharness/squid-workspace/types' {
   interface SessionActivityKindMap {
     probe: true
   }

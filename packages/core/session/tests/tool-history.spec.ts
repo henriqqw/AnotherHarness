@@ -1,9 +1,9 @@
 /** Capability-independent tool history folded from committed headers and developer messages. */
 import { describe, expect, it } from 'vitest'
-import { createDeveloperMessage, projectToolUpdates } from '@anotherharness/ah-llm'
-import type { ContentBlock, ToolSchema } from '@anotherharness/ah-llm'
-import { Session, SessionId, SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import { createDeveloperMessage, projectToolUpdates } from '@squidharness/squid-llm'
+import type { ContentBlock, ToolSchema } from '@squidharness/squid-llm'
+import { Session, SessionId, SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
 import { ToolHistoryProjection } from '../src/tool-history.ts'
 
 const search: ToolSchema = { name: 'search', description: 'Search', parameters: {} }

@@ -4,7 +4,7 @@
  * `shell.quota-notice` entry may replace the generic Toast for codes it claims.
  */
 import { Fragment } from 'react'
-import { IconWarningOutlineRegular, Toast } from '@anotherharness/ah-client-ui-primitives'
+import { IconWarningOutlineRegular, Toast } from '@squidharness/squid-client-ui-primitives'
 import type { QuotaNoticeHostProps, QuotaNoticeOwnerProps } from '../contract/slots.ts'
 import { withResetTime } from './message-chrome.ts'
 

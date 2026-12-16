@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/i18n/translation-rules.md
 /translation-rules:
-  en: 754626b5adf2ced4
-  zh: 1722a7a6bc41757d
+  en: 1a2ed5468c4c139d
+  zh: f806748c7cb7319d
 /translation-rules/faithfulness:
   en: 8ce28f619f598d6e
   zh: 2d594d5c48dca50e

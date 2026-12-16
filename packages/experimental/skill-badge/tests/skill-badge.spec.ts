@@ -1,12 +1,12 @@
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it } from 'vitest'
-import SkillRegistry from '@anotherharness/ah-skill'
-import * as SkillBadge from '@anotherharness/ah-skill-badge'
+import SkillRegistry from '@squidharness/squid-skill'
+import * as SkillBadge from '@squidharness/squid-skill-badge'
 
-describe('ah-skill-badge', () => {
+describe('squid-skill-badge', () => {
   it('registers and disposes the bundled badge skill', async () => {
     const ctx = new Context()
     await ctx.plugin(SkillRegistry)
@@ -14,14 +14,14 @@ describe('ah-skill-badge', () => {
     const resourcePath = fileURLToPath(new URL('../assets/', import.meta.url))
 
     expect(await ctx.skills.list()).toEqual([{
-      name: 'ah-badge',
-      description: 'Add the official “powered by ah” badge to documents, pull requests, merge requests, and other content produced with AnotherHarness. Use whenever creating a pull request or merge request. Also use when the user asks for a ah badge, powered-by-ah attribution, or a reusable ah badge asset or snippet.',
+      name: 'squid-badge',
+      description: 'Add the official “powered by squid” badge to documents, pull requests, merge requests, and other content produced with SQUID. Use whenever creating a pull request or merge request. Also use when the user asks for a squid badge, powered-by-squid attribution, or a reusable squid badge asset or snippet.',
       invocation: { modelInvocable: true, userInvocable: true },
-      provider: 'ah-badge',
+      provider: 'squid-badge',
       source: 'bundled',
       resourceBase: { kind: 'directory', path: resourcePath },
     }])
-    const loaded = await ctx.skills.get('ah-badge')
+    const loaded = await ctx.skills.get('squid-badge')
     expect(loaded?.content).toContain('Preserve the badge\'s 121×20 dimensions')
     expect(loaded?.resourceBase).toEqual({ kind: 'directory', path: resourcePath })
 
@@ -30,7 +30,7 @@ describe('ah-skill-badge', () => {
   })
 
   it('ships the official 726×120 PNG unchanged', async () => {
-    const image = await readFile(new URL('../assets/ah-badge.png', import.meta.url))
+    const image = await readFile(new URL('../assets/squid-badge.png', import.meta.url))
     expect(image.readUInt32BE(16)).toBe(726)
     expect(image.readUInt32BE(20)).toBe(120)
     expect(createHash('sha256').update(image).digest('hex')).toBe(

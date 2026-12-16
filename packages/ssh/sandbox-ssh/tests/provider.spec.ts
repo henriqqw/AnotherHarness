@@ -1,6 +1,6 @@
 /** Each confinement request resolves remotely before any subprocess receives its argv. */
-import { Context, Service } from '@anotherharness/cordis'
-import { SandboxUnavailableError, type SandboxPolicy } from '@anotherharness/ah-sandbox'
+import { Context, Service } from '@squidharness/cordis'
+import { SandboxUnavailableError, type SandboxPolicy } from '@squidharness/squid-sandbox'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { z } from 'zod'
 import { SshSandboxProvider } from '../src/index.ts'

@@ -1,4 +1,4 @@
-/** External browser/Stagehand fixture; AH registries, tools, and result logging remain real. */
+/** External browser/Stagehand fixture; SQUID registries, tools, and result logging remain real. */
 
 import type { ModelConfig } from '@browserbasehq/stagehand'
 import { z } from 'zod'

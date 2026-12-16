@@ -3,7 +3,7 @@ description: "Web band above the prompt for Claude Code mods: draws each session
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-experimental-client-ui-claude-code-mods
+# @squidharness/squid-experimental-client-ui-claude-code-mods
 
 English | [中文](README.zh.md)
 

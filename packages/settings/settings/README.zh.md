@@ -3,7 +3,7 @@ description: "通过 Config 派生表单查看和编辑插件的即时配置。"
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-settings
+# @squidharness/squid-settings
 
 [English](README.md) | 中文
 
@@ -27,7 +27,7 @@ kind: "package-reference"
 
 ```yaml
 - id: settings
-  name: '@anotherharness/ah-settings'
+  name: '@squidharness/squid-settings'
 ```
 
 此插件没有配置字段。表单只展示活动且可唯一定位的 profile 条目中的 volatile 字段。普通配置仍通过 Cordis 配置文件编辑。volatile 字段上的 transform 以回调源码的形式到达客户端，浏览器会编译该回调来校验表单，因此回调只能使用内置对象：读取所在模块作用域的回调会在浏览器中失败，表单也永远不会就绪。

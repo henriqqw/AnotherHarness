@@ -9,9 +9,9 @@ export type {
   ServerResponse,
 } from '../rpc.ts'
 export { RpcId, transportError } from '../rpc.ts'
-export type { SessionId, SessionEvent } from '@anotherharness/ah-session/types'
-export type { MessageId } from '@anotherharness/ah-llm/brand'
-export type { ContentBlock, StreamChunk } from '@anotherharness/ah-llm/types'
+export type { SessionId, SessionEvent } from '@squidharness/squid-session/types'
+export type { MessageId } from '@squidharness/squid-llm/brand'
+export type { ContentBlock, StreamChunk } from '@squidharness/squid-llm/types'
 
 import type { RpcResponse, RpcResult } from '../rpc.ts'
 

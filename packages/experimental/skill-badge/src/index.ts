@@ -1,29 +1,29 @@
 /**
- * Bundled `ah-badge` skill provider.
+ * Bundled `squid-badge` skill provider.
  *
- * @module @anotherharness/ah-skill-badge
+ * @module @squidharness/squid-skill-badge
  */
 
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import {
   BUNDLED_SKILL_RANK,
   type SkillCandidate,
   type SkillDefinition,
   type SkillProvider,
-} from '@anotherharness/ah-skill'
+} from '@squidharness/squid-skill'
 
-const PROVIDER_NAME = 'ah-badge'
-const SKILL_BODY_URL = new URL('../assets/ah-badge.md', import.meta.url)
+const PROVIDER_NAME = 'squid-badge'
+const SKILL_BODY_URL = new URL('../assets/squid-badge.md', import.meta.url)
 const RESOURCE_BASE = {
   kind: 'directory',
   path: fileURLToPath(new URL('../assets/', import.meta.url)),
 } as const
 const INVOCATION = { modelInvocable: true, userInvocable: true } as const
-const DESCRIPTION = 'Add the official “powered by ah” badge to documents, pull requests, merge requests, and other content produced with AnotherHarness. Use whenever creating a pull request or merge request. Also use when the user asks for a ah badge, powered-by-ah attribution, or a reusable ah badge asset or snippet.'
+const DESCRIPTION = 'Add the official “powered by squid” badge to documents, pull requests, merge requests, and other content produced with SQUID. Use whenever creating a pull request or merge request. Also use when the user asks for a squid badge, powered-by-squid attribution, or a reusable squid badge asset or snippet.'
 const CANDIDATE: SkillCandidate = {
-  name: 'ah-badge',
+  name: 'squid-badge',
   description: DESCRIPTION,
   invocation: INVOCATION,
   provider: PROVIDER_NAME,
@@ -54,7 +54,7 @@ export const name = 'skill-badge'
 /** Service required by the bundled provider. */
 export const inject = ['skills']
 
-/** Register the bundled `ah-badge` provider on `ctx.skills`. */
+/** Register the bundled `squid-badge` provider on `ctx.skills`. */
 export function apply(ctx: Context): void {
   ctx.skills.registerProvider(() => provider)
 }

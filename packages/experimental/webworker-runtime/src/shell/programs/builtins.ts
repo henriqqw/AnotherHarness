@@ -1,7 +1,7 @@
 /**
  * Shell builtins: the programs that read or change the shell's own state
  * (directory, environment, exit status) rather than the filesystem.
- * @module @anotherharness/ah-experimental-webworker-runtime/src/shell/programs/builtins
+ * @module @squidharness/squid-experimental-webworker-runtime/src/shell/programs/builtins
  */
 
 import { readVariable } from '../expand.ts'

@@ -1,12 +1,12 @@
 /** Session Controller adapter for Agent-scoped file-reference discovery. */
 
-import type { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-file-reference'
-import type { FileReferenceCandidate } from '@anotherharness/ah-file-reference/types'
-import { Remote, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
+import type { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-file-reference'
+import type { FileReferenceCandidate } from '@squidharness/squid-file-reference/types'
+import { Remote, TypertRemoteService } from '@squidharness/squid-typert-protocol'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Host owner of the `fileReferences` Remote namespace. */
     sessionFileReferences: SessionFileReferences

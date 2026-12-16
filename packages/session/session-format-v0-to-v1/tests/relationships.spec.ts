@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { SessionFormatUnsupportedMigrationError } from '@anotherharness/ah-session-format'
+import { SessionFormatUnsupportedMigrationError } from '@squidharness/squid-session-format'
 import {
   assertReleasedArtifactRelationships,
 } from '../src/index.ts'

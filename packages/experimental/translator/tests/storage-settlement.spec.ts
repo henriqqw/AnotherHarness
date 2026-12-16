@@ -1,6 +1,6 @@
 /** Accepted writes retain translation admission after a consumer's cancellation race settles. */
-import type { Context } from '@anotherharness/cordis'
-import { pluginRecordOf } from '@anotherharness/ah-session'
+import type { Context } from '@squidharness/cordis'
+import { pluginRecordOf } from '@squidharness/squid-session'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { TranslationError } from '../src/error.ts'
 import { TranslationStorage } from '../src/storage.ts'

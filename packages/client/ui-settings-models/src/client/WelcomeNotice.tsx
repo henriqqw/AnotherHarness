@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
-import type { SnapshotStore } from '@anotherharness/ah-client-store'
-import type { InjectFace, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import { Button } from '@anotherharness/ah-client-ui-primitives'
+import type { SnapshotStore } from '@squidharness/squid-client-store'
+import type { InjectFace, PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import { Button } from '@squidharness/squid-client-ui-primitives'
 import type { WelcomeNoticeState, WelcomeNoticeStore } from './welcome-store.ts'
 import type { en } from './locales.ts'
 import { OnboardingModal } from './OnboardingModal.tsx'

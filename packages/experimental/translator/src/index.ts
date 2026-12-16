@@ -1,20 +1,20 @@
 /** Anonymous text translation with optional durable provider-independent Session results. */
-import { Context, Service } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
+import { Context, Service } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
 import type { TranslationProvider, TranslationRequest, TranslationSpec } from './types.ts'
 import { TranslationError } from './error.ts'
 import { anonymousRecipe, translateText } from './provider.ts'
 import { TranslationStorage } from './storage.ts'
 import { addAbortListener } from 'node:events'
-import { assertNever } from '@anotherharness/ah-util-values'
+import { assertNever } from '@squidharness/squid-util-values'
 import { availablePaidProviders, deepseekRecipe, translateWithDeepSeek } from './deepseek.ts'
 import type { TranslationIdentity } from './types.ts'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { SessionId } from '@squidharness/squid-session/types'
 
 export type * from './types.ts'
 export { TranslationError } from './error.ts'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Experimental text translator with optional durable Session reuse. */
     translator: Translator

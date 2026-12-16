@@ -10,8 +10,8 @@ import {
   parseLspArgs,
   presentLspCall,
   renderUri,
-} from '@anotherharness/ah-tool-lsp'
-import type { LspLocation } from '@anotherharness/ah-lsp'
+} from '@squidharness/squid-tool-lsp'
+import type { LspLocation } from '@squidharness/squid-lsp'
 
 const WS = resolve('/home/u/proj')
 const WS_URI = pathToFileURL(WS).href

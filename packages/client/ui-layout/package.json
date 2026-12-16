@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-client-ui-layout",
+  "name": "@squidharness/squid-client-ui-layout",
   "description": "Shell plugin: three-column AppFrame with drag handles, ctx.layout viewing-state service (navigation + panels)",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -25,14 +25,14 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
-  "ah": {
+  "squid": {
     "client": {
       "inject": [
-        "@anotherharness/ah-client-locale",
-        "@anotherharness/ah-client-ui-renderer",
-        "@anotherharness/ah-client-ui-session",
-        "@anotherharness/ah-client-ui-theme",
-        "@anotherharness/ah-client-shortcuts"
+        "@squidharness/squid-client-locale",
+        "@squidharness/squid-client-ui-renderer",
+        "@squidharness/squid-client-ui-session",
+        "@squidharness/squid-client-ui-theme",
+        "@squidharness/squid-client-shortcuts"
       ],
       "platform": "web"
     }
@@ -43,20 +43,20 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-client-locale": "workspace:*",
-    "@anotherharness/ah-client-store": "workspace:*",
-    "@anotherharness/ah-client-ui-renderer": "workspace:*",
-    "@anotherharness/ah-client-ui-session": "workspace:*",
-    "@anotherharness/ah-client-ui-slots": "workspace:*",
-    "@anotherharness/ah-client-ui-theme": "workspace:*",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-client-locale": "workspace:*",
+    "@squidharness/squid-client-store": "workspace:*",
+    "@squidharness/squid-client-ui-renderer": "workspace:*",
+    "@squidharness/squid-client-ui-session": "workspace:*",
+    "@squidharness/squid-client-ui-slots": "workspace:*",
+    "@squidharness/squid-client-ui-theme": "workspace:*",
     "@types/react": "~18.3.1",
-    "@anotherharness/cordis": "workspace:~",
+    "@squidharness/cordis": "workspace:~",
     "react": "^18.2.0",
-    "@anotherharness/ah-client-shortcuts": "workspace:*"
+    "@squidharness/squid-client-shortcuts": "workspace:*"
   },
   "files": [
     "lib/index.js",

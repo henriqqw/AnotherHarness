@@ -1,9 +1,9 @@
 /** Raw log pagination and settlement preserve original delta boundaries. */
 
-import { MutableSessionEventSource } from '@anotherharness/ah-api-session-controller/client'
-import type { SessionEventLikeEntry } from '@anotherharness/ah-api-session-controller/client'
-import { SessionSeq } from '@anotherharness/ah-session/types'
-import type { LlmAttemptId, StreamChunk, ToolCallId } from '@anotherharness/ah-llm'
+import { MutableSessionEventSource } from '@squidharness/squid-api-session-controller/client'
+import type { SessionEventLikeEntry } from '@squidharness/squid-api-session-controller/client'
+import { SessionSeq } from '@squidharness/squid-session/types'
+import type { LlmAttemptId, StreamChunk, ToolCallId } from '@squidharness/squid-llm'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { SessionLogModel } from '../src/client/views/session-log/model.ts'
 import { InspectorTableHierarchy } from '../src/client/views/table-model.ts'

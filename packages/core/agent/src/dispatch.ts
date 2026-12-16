@@ -3,13 +3,13 @@
  * {@link agentEvents} couples the agent subject to its scope carrier, so the
  * scope key and the payload's `agent` cannot diverge; repeat dispatchers (the
  * loop driver) build it once in the agent's constructor and reuse it.
- * @module @anotherharness/ah-agent/dispatch
+ * @module @squidharness/squid-agent/dispatch
  */
 
-import type { Context, Events } from '@anotherharness/cordis'
-import { scopeTarget } from '@anotherharness/ah-scope'
-import type { Scoped } from '@anotherharness/ah-scope'
-import type { AssembleContext } from '@anotherharness/ah-system-prompt'
+import type { Context, Events } from '@squidharness/cordis'
+import { scopeTarget } from '@squidharness/squid-scope'
+import type { Scoped } from '@squidharness/squid-scope'
+import type { AssembleContext } from '@squidharness/squid-system-prompt'
 import type { Agent } from './types.ts'
 
 /** Extract the parameter tuple from an event handler type (its `this` is not part of the tuple). */

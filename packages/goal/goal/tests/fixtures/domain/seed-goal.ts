@@ -1,7 +1,7 @@
 /** Test-only Loader plugin that creates a goal at the first real step edge. */
 
-import type { Context } from '@anotherharness/cordis'
-import type {} from '@anotherharness/ah-goal'
+import type { Context } from '@squidharness/cordis'
+import type {} from '@squidharness/squid-goal'
 
 export const name = 'seed-goal'
 export const inject = ['goals']

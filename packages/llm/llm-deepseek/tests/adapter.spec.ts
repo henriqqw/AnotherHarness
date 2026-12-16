@@ -1,32 +1,32 @@
 /** HTTP lifecycle, routing and optional Cordis services under real composition. */
-import { installAccountTaskCancellation, type DeepSeekAccount } from '@anotherharness/ah-deepseek-account'
+import { installAccountTaskCancellation, type DeepSeekAccount } from '@squidharness/squid-deepseek-account'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context, LoggerLevel, Service } from '@anotherharness/cordis'
-import LocalAttachments from '@anotherharness/ah-attachment-local'
-import AgentRegistry, { installModelSelection } from '@anotherharness/ah-agent'
-import type { Agent, ModelSelectionRef } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import { AttachmentId } from '@anotherharness/ah-attachment'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import LlmRuntime, { createAssistantMessage, createDeveloperMessage, createSystemMessage, createToolResultMessage, createUserMessage, ToolCallId } from '@anotherharness/ah-llm'
-import type { Message } from '@anotherharness/ah-llm'
-import { credentialRef } from '@anotherharness/ah-credentials'
-import LocalCredentials from '@anotherharness/ah-credentials-local'
+import { Context, LoggerLevel, Service } from '@squidharness/cordis'
+import LocalAttachments from '@squidharness/squid-attachment-local'
+import AgentRegistry, { installModelSelection } from '@squidharness/squid-agent'
+import type { Agent, ModelSelectionRef } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import { AttachmentId } from '@squidharness/squid-attachment'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import LlmRuntime, { createAssistantMessage, createDeveloperMessage, createSystemMessage, createToolResultMessage, createUserMessage, ToolCallId } from '@squidharness/squid-llm'
+import type { Message } from '@squidharness/squid-llm'
+import { credentialRef } from '@squidharness/squid-credentials'
+import LocalCredentials from '@squidharness/squid-credentials-local'
 import { profileComposition } from '../../../settings/settings/tests/profile-composition.ts'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
 import { DeepSeekAdapter } from '../src/adapter.ts'
 import { object } from '../src/replay.ts'
 import { DeepSeekFileStore } from '../src/file-store.ts'
-import * as Messages from '@anotherharness/ah-llm-deepseek-api-key'
-import * as AccountProvider from '@anotherharness/ah-llm-deepseek-account'
+import * as Messages from '@squidharness/squid-llm-deepseek-api-key'
+import * as AccountProvider from '@squidharness/squid-llm-deepseek-account'
 import { adapter, assemble, chunks, MODEL, options, prepareExtensions, server, sse, textEvents, user, sourceModuleLoader } from './helpers.ts'
 
 const cleanup: (() => Promise<unknown>)[] = []
@@ -42,9 +42,9 @@ async function endpoint(...args: Parameters<typeof server>) {
   return instance
 }
 async function context() {
-  const home = await mkdtemp(join(tmpdir(), 'ah-messages-test-'))
+  const home = await mkdtemp(join(tmpdir(), 'squid-messages-test-'))
   cleanup.push(() => rm(home, { recursive: true, force: true }))
-  vi.stubEnv('AH_HOME', home)
+  vi.stubEnv('SQUID_HOME', home)
   const ctx = new Context()
   cleanup.push(() => ctx.fiber.dispose())
   return { ctx, home }
@@ -56,7 +56,7 @@ async function send(agent: Agent, text: string) {
   expect(agent.session.snapshotEvents().at(-1)).toMatchObject({ type: 'turn/end', data: { reason: { kind: 'completed' } } })
 }
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'saved-notice': { kind: 'saved-notice' }
   }
@@ -134,8 +134,8 @@ describe('direct Messages HTTP', () => {
     })
     expect(http.requests[0]).toMatchObject({ path: '/anthropic/v1/messages', headers: {
       'x-api-key': 'test-key', 'anthropic-version': '2023-06-01',
-      'user-agent': expect.stringContaining('another-harness/') as string,
-      'x-another-harness-session-id': 'session-test', 'x-another-harness-compact': '1',
+      'user-agent': expect.stringContaining('squidharness/') as string,
+      'x-squidharness-session-id': 'session-test', 'x-squidharness-compact': '1',
     }, body: { thinking: { type: 'enabled' }, output_config: { effort: 'high' } } })
     expect(llm.providerInfo('deepseek-official')).toEqual({ id: 'deepseek-official', name: 'DeepSeek' })
     expect(await llm.listModels('deepseek-official')).toEqual([])
@@ -283,7 +283,7 @@ describe('Cordis provider composition', () => {
     const price = () => ctx.llm.imageRequestPricing('deepseek-official', model)!
     const dummy = { attachmentId: AttachmentId(`sha256:${'a'.repeat(64)}`), width: 1, height: 1, bytes: 3, mediaType: 'image/png' as const }
     expect(price().priceImages([{ type: 'image', attachment: dummy }])[0]?.text).toBeDefined()
-    await ctx.plugin(LocalAttachments, { ahHome: home })
+    await ctx.plugin(LocalAttachments, { squidHome: home })
     const attachment = await ctx.attachments.saveImage({ data: await readFile(new URL('fixtures/red.png', import.meta.url)), mediaType: 'image/png' })
     expect(price().priceImages([{ type: 'image', attachment }])[0]?.text).not.toContain('/mounted/image.png')
     class MappedFiles extends Service {
@@ -308,11 +308,11 @@ describe('Cordis provider composition', () => {
     await ctx.plugin(Loader)
     ctx.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@anotherharness/ah-llm', LlmRuntime], ['@anotherharness/ah-llm-deepseek-api-key', Messages], ['@anotherharness/ah-llm-deepseek-account', AccountProvider],
-      ['@anotherharness/ah-credentials-local', LocalCredentials],
-      ['@anotherharness/ah-agent', AgentRegistry], ['@anotherharness/ah-agent-loop', AgentLoop],
-      ['@anotherharness/ah-session', SessionStore], ['@anotherharness/ah-session-projection', SessionProjectionRegistry],
-      ['@anotherharness/ah-system-prompt', SystemPrompt], ['@anotherharness/ah-tools', ToolRuntime],
+      ['@squidharness/squid-llm', LlmRuntime], ['@squidharness/squid-llm-deepseek-api-key', Messages], ['@squidharness/squid-llm-deepseek-account', AccountProvider],
+      ['@squidharness/squid-credentials-local', LocalCredentials],
+      ['@squidharness/squid-agent', AgentRegistry], ['@squidharness/squid-agent-loop', AgentLoop],
+      ['@squidharness/squid-session', SessionStore], ['@squidharness/squid-session-projection', SessionProjectionRegistry],
+      ['@squidharness/squid-system-prompt', SystemPrompt], ['@squidharness/squid-tools', ToolRuntime],
     ])
     // The importer supplies source modules while Loader still owns configuration and effects.
     for (const name of modules.keys()) {
@@ -330,7 +330,7 @@ describe('Cordis provider composition', () => {
 
   it.each(['deepseek-account', 'deepseek-official'].flatMap(provider => [
     { provider, body: JSON.stringify({ error: { type: 'authentication_error', message: 'API key is invalid' } }) },
-    { provider, body: JSON.stringify({ error: { message: 'Authentication Fails (invalid ah token)' } }) },
+    { provider, body: JSON.stringify({ error: { message: 'Authentication Fails (invalid squid token)' } }) },
     { provider, body: 'Unauthorized' },
     { provider, body: '' },
   ]))('handles $provider HTTP 401 independently of the response body ($body)', async ({ provider, body }) => {
@@ -365,7 +365,7 @@ describe('Cordis provider composition', () => {
   it('finishes the active account turn when rejected credentials publish sign-out', async () => {
     const { ctx } = await boot((response) => {
       response.writeHead(401)
-      response.end(JSON.stringify({ error: { message: 'Authentication Fails (invalid ah token)' } }))
+      response.end(JSON.stringify({ error: { message: 'Authentication Fails (invalid squid token)' } }))
     })
     ctx.provide('deepseekAccount', { resolveToken: async (_url: string): Promise<string | undefined> => 'fixture-token',
       rejectToken: async (_token: string): Promise<void> => { ctx.emit('deepseek-account/signed-out') } } as DeepSeekAccount)
@@ -381,7 +381,7 @@ describe('Cordis provider composition', () => {
   it('preserves the inference error when rejected credential removal fails', async () => {
     const { ctx } = await boot((response) => {
       response.writeHead(401)
-      response.end(JSON.stringify({ error: { message: 'Authentication Fails (invalid ah token)' } }))
+      response.end(JSON.stringify({ error: { message: 'Authentication Fails (invalid squid token)' } }))
     })
     ctx.provide('deepseekAccount', { resolveToken: async (_url: string): Promise<string | undefined> => 'fixture-token',
       rejectToken: async (_token: string): Promise<void> => { throw new Error('credential storage unavailable') } } as DeepSeekAccount)
@@ -596,7 +596,7 @@ it.each([
     const headers = new Headers(init?.headers)
     expect(headers.has('authorization')).toBe(false)
     expect(headers.get('x-api-key')).toBe(expected === 'account-token' ? null : expected)
-    expect(headers.get('x-ah-auth-token')).toBe(expected === 'account-token' ? expected : null)
+    expect(headers.get('x-squid-auth-token')).toBe(expected === 'account-token' ? expected : null)
     expect(init?.redirect).toBe('error')
     return Promise.resolve(new Response(sse(textEvents), { status: 200 }))
   })

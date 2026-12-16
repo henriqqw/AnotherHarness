@@ -1,11 +1,11 @@
 /**
  * Public configuration and measurement vocabulary for replay token metering.
  *
- * @module @anotherharness/ah-token-meter/types
+ * @module @squidharness/squid-token-meter/types
  */
 
-import type { TokenUsage } from '@anotherharness/ah-llm'
-import type { SessionLogOffset, SessionSeq } from '@anotherharness/ah-session/types'
+import type { TokenUsage } from '@squidharness/squid-llm'
+import type { SessionLogOffset, SessionSeq } from '@squidharness/squid-session/types'
 
 export type { ContextBreakdownProjection, ContextPressureProjection, TokenUsageProjection } from './projection.ts'
 

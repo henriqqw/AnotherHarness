@@ -3,11 +3,11 @@ import { mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Timer from '@anotherharness/cordis-plugin-timer'
-import { boot, initProfile, readProfileManifest, readProfilePatches, type ProfileContext } from '@anotherharness/ah-app-boot'
-import { withFileLock } from '@anotherharness/ah-atomic-write'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Timer from '@squidharness/cordis-plugin-timer'
+import { boot, initProfile, readProfileManifest, readProfilePatches, type ProfileContext } from '@squidharness/squid-app-boot'
+import { withFileLock } from '@squidharness/squid-atomic-write'
 import { FSWatcher } from 'chokidar'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import Hmr from '../src/index.ts'
@@ -107,16 +107,16 @@ it('ignores dependency-only manifest changes and reloads a changed bundle list',
   const manifestPath = join(f.dir, 'package.json')
   const manifest = readProfileManifest('test', f.dir)
   manifest.dependencies = { added: '1.0.0' }
-  delete manifest.ah!.profile!.bundles
+  delete manifest.squid!.profile!.bundles
   writeFileSync(manifestPath, JSON.stringify(manifest))
   f.emit(2, manifestPath)
   await f.drain()
   expect(update).not.toHaveBeenCalled()
   const packageDir = join(f.dir, 'node_modules', 'added')
   mkdirSync(packageDir, { recursive: true })
-  writeFileSync(join(packageDir, 'package.json'), JSON.stringify({ name: 'added', ah: { bundle: { patch: './cordis.patch.yml' } } }))
+  writeFileSync(join(packageDir, 'package.json'), JSON.stringify({ name: 'added', squid: { bundle: { patch: './cordis.patch.yml' } } }))
   writeFileSync(join(packageDir, 'cordis.patch.yml'), '- insert:\n    - id: bundled\n      name: cordis:probe\n      disabled: true\n')
-  manifest.ah!.profile!.bundles = ['added']
+  manifest.squid!.profile!.bundles = ['added']
   writeFileSync(manifestPath, JSON.stringify(manifest))
   f.emit(2, manifestPath)
   await f.drain()

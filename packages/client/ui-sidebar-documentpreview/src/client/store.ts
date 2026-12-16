@@ -12,10 +12,10 @@
  * one listener on the owner's `signal` that forgets the bucket when the record
  * ends, and a tab that never read has no bucket to forget.
  */
-import type { RemoteFailure } from '@anotherharness/ah-api-remotes/client'
-import { defineStore, type EngineStoreHandle } from '@anotherharness/ah-client-store'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
-import type { WorkspaceFileText } from '@anotherharness/ah-api-workspace-files/types'
+import type { RemoteFailure } from '@squidharness/squid-api-remotes/client'
+import { defineStore, type EngineStoreHandle } from '@squidharness/squid-client-store'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
+import type { WorkspaceFileText } from '@squidharness/squid-api-workspace-files/types'
 import type { DocumentFileBytes } from './rpc.ts'
 import type { DocumentLoadMode } from './document/registry.ts'
 

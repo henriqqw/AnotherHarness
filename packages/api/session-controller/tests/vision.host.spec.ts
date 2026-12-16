@@ -1,4 +1,4 @@
-import type { UserMessage } from '@anotherharness/ah-session'
+import type { UserMessage } from '@squidharness/squid-session'
 import { describe, expect, it, vi } from 'vitest'
 import { describeImages } from '../src/vision.ts'
 

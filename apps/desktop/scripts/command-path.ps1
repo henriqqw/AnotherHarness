@@ -1,5 +1,5 @@
 <# Per-user PATH ownership. The worker owns its mutex through registry publication. #>
-function Invoke-AhCommandPath {
+function Invoke-SquidCommandPath {
     param([hashtable]$Request, [string]$EnvironmentKey, [string]$OwnerKey, [string]$MachinePath, [string]$MutexName)
     $ErrorActionPreference = 'Stop'
     function Fail([string]$Code, [string]$Message) {
@@ -58,7 +58,7 @@ function Invoke-AhCommandPath {
             }
         }
         if ($Request.operation -eq 'install') {
-            if (-not (Test-Path -LiteralPath (Join-Path $directory 'ah.cmd') -PathType Leaf)) { Fail 'ENOENT' 'The installed launcher is unavailable.' }
+            if (-not (Test-Path -LiteralPath (Join-Path $directory 'squid.cmd') -PathType Leaf)) { Fail 'ENOENT' 'The installed launcher is unavailable.' }
             $next = (@($directory) + $kept) -join ';'
             $environment = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($EnvironmentKey)
             $owner = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($OwnerKey)
@@ -96,7 +96,7 @@ function Invoke-AhCommandPath {
             $extensions = if ($env:PATHEXT) { @($env:PATHEXT.Split(';')) } else { @('.com','.exe','.bat','.cmd') }
             foreach ($extension in (@('.ps1') + $extensions)) {
                 try {
-                    $candidate = Join-Path $path ('ah' + $extension)
+                    $candidate = Join-Path $path ('squid' + $extension)
                     if (Test-Path -LiteralPath $candidate -PathType Leaf) { $active = $candidate; break }
                 } catch {
                     # Invalid or unavailable PATH candidates do not prevent checking later entries.
@@ -106,20 +106,20 @@ function Invoke-AhCommandPath {
             if ($active) { break }
         }
         $onPath = @(([string]$raw).Split(';') | Where-Object { (Comparable $_) -eq $current }).Count -gt 0
-        return [ordered]@{ fingerprint=$fingerprint; directory=$directory; ownedDirectory=$owned; managed=([bool]$owned -and (Comparable ([string]$owned)) -eq $current); activeCommand=$active; available=($onPath -and (Test-Path -LiteralPath (Join-Path $directory 'ah.cmd') -PathType Leaf)) }
+        return [ordered]@{ fingerprint=$fingerprint; directory=$directory; ownedDirectory=$owned; managed=([bool]$owned -and (Comparable ([string]$owned)) -eq $current); activeCommand=$active; available=($onPath -and (Test-Path -LiteralPath (Join-Path $directory 'squid.cmd') -PathType Leaf)) }
     } finally {
         if ($locked) { $mutex.ReleaseMutex() }
         $mutex.Dispose()
     }
 }
 
-function Send-AhCommandEnvironmentChange {
+function Send-SquidCommandEnvironmentChange {
     try {
-        if (-not ('AhCommandEnvironment' -as [type])) {
-            Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public static class AhCommandEnvironment { [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern IntPtr SendMessageTimeout(IntPtr h, uint m, IntPtr w, string l, uint f, uint t, out IntPtr r); }'
+        if (-not ('SquidCommandEnvironment' -as [type])) {
+            Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public static class SquidCommandEnvironment { [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern IntPtr SendMessageTimeout(IntPtr h, uint m, IntPtr w, string l, uint f, uint t, out IntPtr r); }'
         }
         $ignored = [IntPtr]::Zero
-        [void][AhCommandEnvironment]::SendMessageTimeout([IntPtr]0xffff, 0x1a, [IntPtr]::Zero, 'Environment', 2, 2000, [ref]$ignored)
+        [void][SquidCommandEnvironment]::SendMessageTimeout([IntPtr]0xffff, 0x1a, [IntPtr]::Zero, 'Environment', 2, 2000, [ref]$ignored)
     } catch {
         # The PATH write is committed. A failed notification only delays other processes observing it.
         return
@@ -137,9 +137,9 @@ if ($MyInvocation.InvocationName -ne '.') {
         try { $machinePath = [string]$machine.GetValue('Path', '', [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames) }
         finally { $machine.Dispose() }
         $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-        $state = Invoke-AhCommandPath -Request $request -EnvironmentKey 'Environment' -OwnerKey 'Software\AnotherHarness\Command' -MachinePath $machinePath -MutexName ('Global\AnotherHarness.Command.' + $sid)
+        $state = Invoke-SquidCommandPath -Request $request -EnvironmentKey 'Environment' -OwnerKey 'Software\SQUID\Command' -MachinePath $machinePath -MutexName ('Global\SQUID.Command.' + $sid)
         if ($request.operation -ne 'inspect') {
-            Send-AhCommandEnvironmentChange
+            Send-SquidCommandEnvironmentChange
         }
         @{ ok=$true; state=$state } | ConvertTo-Json -Compress -Depth 5
     } catch {

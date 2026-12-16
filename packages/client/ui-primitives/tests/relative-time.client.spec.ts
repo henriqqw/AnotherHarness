@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { relativeTime } from '@anotherharness/ah-client-ui-primitives'
+import { relativeTime } from '@squidharness/squid-client-ui-primitives'
 
 const MIN = 60_000
 const HOUR = 3_600_000

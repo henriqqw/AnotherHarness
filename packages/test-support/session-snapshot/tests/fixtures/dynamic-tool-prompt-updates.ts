@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
-import type { Context } from '@anotherharness/cordis'
-import type { GenerateOptions } from '@anotherharness/ah-llm'
-import type {} from '@anotherharness/ah-system-prompt'
+import type { Context } from '@squidharness/cordis'
+import type { GenerateOptions } from '@squidharness/squid-llm'
+import type {} from '@squidharness/squid-system-prompt'
 import { apply as registerDynamicTools } from './dynamic-tool-updates.ts'
 
 export const name = 'snapshot-dynamic-tool-prompt-updates'

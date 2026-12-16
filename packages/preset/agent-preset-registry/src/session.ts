@@ -11,13 +11,13 @@
  *
  * Reconstruction reads the `agentPreset` Session projection, never the header
  * alone.
- * @module @anotherharness/ah-agent-preset-registry/session
+ * @module @squidharness/squid-agent-preset-registry/session
  */
 
-import type { ProjectionDefinition } from '@anotherharness/ah-session-projection'
+import type { ProjectionDefinition } from '@squidharness/squid-session-projection'
 import { z } from 'zod'
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /**
      * The session's agent preset was chosen after creation, while the session

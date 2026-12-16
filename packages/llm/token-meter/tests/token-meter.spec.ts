@@ -1,15 +1,15 @@
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { AssistantStreamAccumulator, createAssistantMessage, createUserMessage, createSystemMessage, ToolCallId, createMessage } from '@anotherharness/ah-llm'
-import type { ContentBlock, Message, TokenUsage } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-import SessionStore, { Session, SessionId, SessionSeq, canonicalHeader } from '@anotherharness/ah-session'
-import type { EpochHeader, SessionEvent, SessionSeq as SessionSeqType } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import TokenMeter from '@anotherharness/ah-token-meter'
-import type { TokenMeasurement, TokenMeterConfig } from '@anotherharness/ah-token-meter'
+import { Context } from '@squidharness/cordis'
+import { AssistantStreamAccumulator, createAssistantMessage, createUserMessage, createSystemMessage, ToolCallId, createMessage } from '@squidharness/squid-llm'
+import type { ContentBlock, Message, TokenUsage } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+import SessionStore, { Session, SessionId, SessionSeq, canonicalHeader } from '@squidharness/squid-session'
+import type { EpochHeader, SessionEvent, SessionSeq as SessionSeqType } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import TokenMeter from '@squidharness/squid-token-meter'
+import type { TokenMeasurement, TokenMeterConfig } from '@squidharness/squid-token-meter'
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

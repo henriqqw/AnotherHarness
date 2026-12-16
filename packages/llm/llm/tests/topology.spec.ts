@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import LlmRuntime, { LlmAdapter, LlmError } from '@anotherharness/ah-llm'
-import type { GenerateOptions, LlmConfigurableProvider, StreamChunk } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import LlmRuntime, { LlmAdapter, LlmError } from '@squidharness/squid-llm'
+import type { GenerateOptions, LlmConfigurableProvider, StreamChunk } from '@squidharness/squid-llm'
 
 class NoopAdapter extends LlmAdapter {
 

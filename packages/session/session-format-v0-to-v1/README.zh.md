@@ -3,7 +3,7 @@ description: "冻结的已发布 v0 会话标头、事件与打包行解码器�
 kind: "package-library"
 ---
 
-# @anotherharness/ah-session-format-v0-to-v1
+# @squidharness/squid-session-format-v0-to-v1
 
 [English](README.md) | 中文
 
@@ -27,7 +27,7 @@ kind: "package-library"
 
 ### 何时使用
 
-持久化通过 `ah-session-format-catalog` 获取该迁移边；功能组合不会挂载它。只有在装配或测试静态已发布格式目录时，才直接导入本包。
+持久化通过 `squid-session-format-catalog` 获取该迁移边；功能组合不会挂载它。只有在装配或测试静态已发布格式目录时，才直接导入本包。
 
 ### 入口
 

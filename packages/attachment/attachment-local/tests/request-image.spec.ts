@@ -1,7 +1,7 @@
 import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import sharp from 'sharp'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { CompressionLimiter } from '../src/compression-limiter.ts'
@@ -10,13 +10,13 @@ import LocalAttachmentStore from '../src/index.ts'
 const homes: string[] = []
 
 async function home(): Promise<string> {
-  const ahHome = await mkdtemp(join(tmpdir(), 'ah-request-image-'))
-  homes.push(ahHome)
-  return ahHome
+  const squidHome = await mkdtemp(join(tmpdir(), 'squid-request-image-'))
+  homes.push(squidHome)
+  return squidHome
 }
 
 async function store(): Promise<LocalAttachmentStore> {
-  return new LocalAttachmentStore(new Context(), { ahHome: await home() })
+  return new LocalAttachmentStore(new Context(), { squidHome: await home() })
 }
 
 async function image(width: number, height: number): Promise<Uint8Array> {
@@ -50,10 +50,10 @@ afterEach(async () => {
 describe('local request-image cache', () => {
   it('rebuilds a cleared cache without moving or losing durable attachments', async () => {
     const fallbackHome = await home()
-    vi.stubEnv('AH_HOME', fallbackHome)
+    vi.stubEnv('SQUID_HOME', fallbackHome)
     try {
-      const ahHome = await home()
-      const attachments = new LocalAttachmentStore(new Context(), { ahHome })
+      const squidHome = await home()
+      const attachments = new LocalAttachmentStore(new Context(), { squidHome })
       const attachment = await attachments.saveImage({ data: await image(64, 32), mediaType: 'image/png' })
       const stored = await attachments.readImage(attachment)
       const fileData = Uint8Array.of(0, 1, 2, 255)
@@ -61,16 +61,16 @@ describe('local request-image cache', () => {
       const policy = { width: 22, height: 11, maxBytes: 4_096 }
       const initial = await attachments.readImageRequest(attachment, policy)
       const hash = String(initial.variantId).slice('sha256:'.length)
-      const cacheRoot = join(ahHome, 'cache')
+      const cacheRoot = join(squidHome, 'cache')
       const path = join(cacheRoot, 'attachments', 'request-images', hash.slice(0, 2), hash)
 
-      expect(attachments.root).toBe(join(ahHome, 'attachments', 'v1'))
+      expect(attachments.root).toBe(join(squidHome, 'attachments', 'v1'))
       await expect(readFile(path)).resolves.toEqual(Buffer.from(initial.data))
       await expect(readFile(join(attachments.root, 'request-images', hash.slice(0, 2), hash)))
         .rejects.toMatchObject({ code: 'ENOENT' })
       await rm(cacheRoot, { recursive: true })
 
-      const reopened = new LocalAttachmentStore(new Context(), { ahHome })
+      const reopened = new LocalAttachmentStore(new Context(), { squidHome })
       await expect(reopened.readImage(attachment)).resolves.toEqual(stored)
       await expect(readFile(reopened.fileHostPath(file))).resolves.toEqual(Buffer.from(fileData))
       await expect(reopened.readImageRequest(attachment, policy)).resolves.toEqual(initial)
@@ -159,13 +159,13 @@ describe('local request-image cache', () => {
   })
 
   it('regenerates invalid, oversized, incompatible, or mismatched cached variants', async () => {
-    const ahHome = await home()
-    const attachments = new LocalAttachmentStore(new Context(), { ahHome })
+    const squidHome = await home()
+    const attachments = new LocalAttachmentStore(new Context(), { squidHome })
     const attachment = await attachments.saveImage({ data: await image(64, 32), mediaType: 'image/png' })
     const policy = { width: 22, height: 11, maxBytes: 4_096 }
     const initial = await attachments.readImageRequest(attachment, policy)
     const hash = String(initial.variantId).slice('sha256:'.length)
-    const path = join(ahHome, 'cache', 'attachments', 'request-images', hash.slice(0, 2), hash)
+    const path = join(squidHome, 'cache', 'attachments', 'request-images', hash.slice(0, 2), hash)
     const noisyPixels = new Uint8Array(64 * 64 * 3)
     let state = 0x2545f491
     for (let index = 0; index < noisyPixels.length; index += 1) {

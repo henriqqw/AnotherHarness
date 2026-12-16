@@ -3,7 +3,7 @@ description: "Web GUI 的输入触发流水线：光标处的 / 与 @ 检测、�
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-input-trigger
+# @squidharness/squid-client-ui-input-trigger
 
 [English](README.md) | 中文
 

@@ -1,6 +1,6 @@
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
-import { NPMMIRROR_REGISTRY, OFFICIAL_NPM_REGISTRY } from '@anotherharness/ah-plugin-manager/registry'
+import { NPMMIRROR_REGISTRY, OFFICIAL_NPM_REGISTRY } from '@squidharness/squid-plugin-manager/registry'
 import PluginRegistryProbe, { type Config } from '../src/index.ts'
 
 afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers() })

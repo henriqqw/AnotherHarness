@@ -2,22 +2,22 @@
  * Workflow VM hooks, child callbacks, ordinary concurrency limits and result serialization.
  * PTC owns process confinement and cancellation. Fatal hook and provider failures propagate
  * through combinators; ordinary child failures and stage errors become per-item nulls.
- * @module @anotherharness/ah-workflow-ptc/runtime
+ * @module @squidharness/squid-workflow-ptc/runtime
  */
 
 import * as vm from 'node:vm'
-import { brandString } from '@anotherharness/ah-brand'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import type { SessionId } from '@anotherharness/ah-session'
-import { assertObjectJsonSchema, JsonSchemaError } from '@anotherharness/ah-tools'
-import type { ObjectJsonSchema } from '@anotherharness/ah-tools'
-import { isFatalWorkflowError, WorkflowError } from '@anotherharness/ah-workflow'
+import { brandString } from '@squidharness/squid-brand'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import type { SessionId } from '@squidharness/squid-session'
+import { assertObjectJsonSchema, JsonSchemaError } from '@squidharness/squid-tools'
+import type { ObjectJsonSchema } from '@squidharness/squid-tools'
+import { isFatalWorkflowError, WorkflowError } from '@squidharness/squid-workflow'
 import type {
   WorkflowAgentEndInfo,
   WorkflowAgentInfo,
   WorkflowMeta,
   WorkflowResult,
-} from '@anotherharness/ah-workflow'
+} from '@squidharness/squid-workflow'
 import { materializeFromRealm, MaterializeError, renderThrown } from './realm.ts'
 import type { ChildHandle, ChildPort, WorkerLimits } from './types.ts'
 

@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { act } from '@testing-library/react'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { RemoteMock } from '@anotherharness/ah-remote-mock'
-import { TestClient, remoteDefaultResponses, webApp } from '@anotherharness/ah-client-test-runtime/src/assembly/index.ts'
-import type {} from '@anotherharness/ah-client-ui-session/client'
+import { RemoteMock } from '@squidharness/squid-remote-mock'
+import { TestClient, remoteDefaultResponses, webApp } from '@squidharness/squid-client-test-runtime/src/assembly/index.ts'
+import type {} from '@squidharness/squid-client-ui-session/client'
 
 describe('assembled renderer connection recovery', () => {
   it('keeps the mounted root across a transport reconnect', async () => {

@@ -3,7 +3,7 @@ description: "在 Web 中选择 Agent preset 和新任务默认值，查看各�
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-agent-preset
+# @squidharness/squid-client-ui-agent-preset
 
 [English](README.md) | 中文
 

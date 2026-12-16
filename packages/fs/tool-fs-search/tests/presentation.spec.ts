@@ -9,7 +9,7 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import type { JsonValue } from '@anotherharness/ah-util-values'
+import type { JsonValue } from '@squidharness/squid-util-values'
 import {
   globSearchMeta,
   grepSearchMeta,

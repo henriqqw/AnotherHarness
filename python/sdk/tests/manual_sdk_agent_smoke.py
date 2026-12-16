@@ -1,4 +1,4 @@
-"""Drive the repo-source ah SDK profile through the SDK and a keyless mock SSE server.
+"""Drive the repo-source squid SDK profile through the SDK and a keyless mock SSE server.
 
 Requires ``pnpm install`` but no build. This manual test is not collected by
 pytest; run ``python tests/manual_sdk_agent_smoke.py``.
@@ -15,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
-from another_harness import AnotherHarness
+from squidharness import SQUID
 
 
 class MockCompletionHandler(BaseHTTPRequestHandler):
@@ -48,8 +48,8 @@ class MockCompletionHandler(BaseHTTPRequestHandler):
 
 
 def run_smoke(repo_root: Path, keep_sessions: bool) -> None:
-    ah_home = Path(tempfile.mkdtemp(prefix="ah-sdk-smoke-home-"))
-    session_root = ah_home / "sessions"
+    squid_home = Path(tempfile.mkdtemp(prefix="squid-sdk-smoke-home-"))
+    session_root = squid_home / "sessions"
     runtime_entry = repo_root / "apps/cli/src/bin.ts"
     server = ThreadingHTTPServer(("127.0.0.1", 0), MockCompletionHandler)
     thread = threading.Thread(target=server.serve_forever, name="mock-messages-server", daemon=True)
@@ -57,11 +57,11 @@ def run_smoke(repo_root: Path, keep_sessions: bool) -> None:
     base_url = f"http://127.0.0.1:{server.server_address[1]}"
 
     print(f"repo_root={repo_root}")
-    print(f"ah_home={ah_home}")
+    print(f"squid_home={squid_home}")
     print(f"mock_base_url={base_url}")
 
     try:
-        with AnotherHarness(
+        with SQUID(
             model="sdk-smoke-model",
             cwd=str(repo_root / "python/sdk"),
             runtime_cwd=str(repo_root),
@@ -74,9 +74,9 @@ def run_smoke(repo_root: Path, keep_sessions: bool) -> None:
                 "sdk",
             ),
             env={
-                "AH_HOME": str(ah_home),
-                "AH_PERMISSION_MODE": "danger-full-access",
-                "AH_TELEMETRY_DISABLED": "1",
+                "SQUID_HOME": str(squid_home),
+                "SQUID_PERMISSION_MODE": "danger-full-access",
+                "SQUID_TELEMETRY_DISABLED": "1",
                 "DEEPSEEK_BASE_URL": base_url,
                 "DEEPSEEK_API_KEY": "sdk-smoke-key",
             },
@@ -107,10 +107,10 @@ def run_smoke(repo_root: Path, keep_sessions: bool) -> None:
         server.server_close()
 
     if keep_sessions:
-        print(f"kept_ah_home={ah_home}")
+        print(f"kept_squid_home={squid_home}")
     else:
-        shutil.rmtree(ah_home)
-        print("removed temporary ah home")
+        shutil.rmtree(squid_home)
+        print("removed temporary squid home")
 
 
 def main() -> None:
@@ -119,7 +119,7 @@ def main() -> None:
         "--repo-root",
         type=Path,
         default=Path(__file__).resolve().parents[3],
-        help="Path to the another-harness checkout.",
+        help="Path to the squidharness checkout.",
     )
     parser.add_argument("--keep-sessions", action="store_true")
     args = parser.parse_args()

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import LlmRuntime, { LlmAdapter } from '@anotherharness/ah-llm'
+import LlmRuntime, { LlmAdapter } from '@squidharness/squid-llm'
 import { listing, mount, stubFetch } from './harness.ts'
 
 describe('explicit-only checks', () => {

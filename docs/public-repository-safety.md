@@ -2,7 +2,7 @@
 
 English | [中文](public-repository-safety.zh.md)
 
-This reference defines what may never enter the public AnotherHarness repository and the checks that keep it out. Everything committed, pushed, or written into an issue, pull request, commit message, or CI log is world-readable and permanent: a deleted line remains in Git history, forks, and caches.
+This reference defines what may never enter the public SQUID repository and the checks that keep it out. Everything committed, pushed, or written into an issue, pull request, commit message, or CI log is world-readable and permanent: a deleted line remains in Git history, forks, and caches.
 
 ## Never publish
 

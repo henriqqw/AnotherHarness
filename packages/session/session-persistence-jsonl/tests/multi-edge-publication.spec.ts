@@ -1,16 +1,16 @@
 /** Durable composition of historical chunk collapse and V3 system/reference migration. */
 
-import { Context } from '@anotherharness/cordis'
-import { SESSION_FORMAT_VERSION, Session, SessionId, SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
-import type { SessionEvent, SessionHeader } from '@anotherharness/ah-session'
-import { createSessionFormatCatalog } from '@anotherharness/ah-session-format'
-import { releasedV0SessionFormatCodec, releasedV1SessionFormatCodec, sessionFormatV0ToV1 } from '@anotherharness/ah-session-format-v0-to-v1'
+import { Context } from '@squidharness/cordis'
+import { SESSION_FORMAT_VERSION, Session, SessionId, SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
+import type { SessionEvent, SessionHeader } from '@squidharness/squid-session'
+import { createSessionFormatCatalog } from '@squidharness/squid-session-format'
+import { releasedV0SessionFormatCodec, releasedV1SessionFormatCodec, sessionFormatV0ToV1 } from '@squidharness/squid-session-format-v0-to-v1'
 import {
   assertReleasedV2Header, RELEASED_V2_EVENT_TYPES, releasedV2SessionFormatCodec,
   restoreReleasedV2Artifact, sessionFormatV1ToV2,
-} from '@anotherharness/ah-session-format-v1-to-v2'
-import { SessionFormatUnsupportedError } from '@anotherharness/ah-session-persistence'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
+} from '@squidharness/squid-session-format-v1-to-v2'
+import { SessionFormatUnsupportedError } from '@squidharness/squid-session-persistence'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
 import { appendFile, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
@@ -97,7 +97,7 @@ async function mount(root: string, compression: JsonlCompression) {
 }
 
 async function seed(version: 0 | 1, compression: JsonlCompression, refuse = false) {
-  const root = await mkdtemp(join(tmpdir(), 'ah-multi-edge-publication-'))
+  const root = await mkdtemp(join(tmpdir(), 'squid-multi-edge-publication-'))
   roots.push(root)
   const path = generationLogPath(root, undefined, id, version, compression)
   await mkdir(dirname(path), { recursive: true })

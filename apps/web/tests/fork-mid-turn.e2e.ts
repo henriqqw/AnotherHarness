@@ -7,9 +7,9 @@ import { fileURLToPath } from 'node:url'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import type { StreamChunk } from '@anotherharness/ah-llm'
-import type { ReplayEntry } from '@anotherharness/ah-llm-replay'
-import { SessionId, type SessionEvent } from '@anotherharness/ah-session'
+import type { StreamChunk } from '@squidharness/squid-llm'
+import type { ReplayEntry } from '@squidharness/squid-llm-replay'
+import { SessionId, type SessionEvent } from '@squidharness/squid-session'
 import {
   assertFixtureInventory, captureStableAria, compareOrRefreshGolden,
   launchWebScaffold, parseSeedFixture, seedSession,
@@ -65,7 +65,7 @@ describe('web e2e: exact-boundary fork seeds branch closers and continues', () =
   let forkAt: number
 
   beforeAll(async () => {
-    replayDir = await mkdtemp(join(tmpdir(), 'ah-fork-mid-turn-replay-'))
+    replayDir = await mkdtemp(join(tmpdir(), 'squid-fork-mid-turn-replay-'))
     const replayOverride = join(replayDir, 'replay.override.json')
     await writeFile(replayOverride, JSON.stringify(continuationScript()))
     scaffold = await launchWebScaffold({

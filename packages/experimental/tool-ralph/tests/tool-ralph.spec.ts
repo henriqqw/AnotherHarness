@@ -1,18 +1,18 @@
-import { provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
+import { provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import type { Agent } from '@anotherharness/ah-agent'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SubagentRuntime from '@anotherharness/ah-subagent'
-import type { SubagentCapabilities, SubagentProvider, SubagentRun, SubagentStartRequest } from '@anotherharness/ah-subagent'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { TOOL_ABORTED_BEFORE_DISPATCH } from '@anotherharness/ah-tools'
-import type { ToolExecutionResult } from '@anotherharness/ah-tools'
-import { WorkflowRunId, WorkflowEngine } from '@anotherharness/ah-workflow'
-import type { WorkflowResult, WorkflowRun, WorkflowStartRequest } from '@anotherharness/ah-workflow'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import type { Agent } from '@squidharness/squid-agent'
+import { ToolCallId } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SubagentRuntime from '@squidharness/squid-subagent'
+import type { SubagentCapabilities, SubagentProvider, SubagentRun, SubagentStartRequest } from '@squidharness/squid-subagent'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime, { TOOL_ABORTED_BEFORE_DISPATCH } from '@squidharness/squid-tools'
+import type { ToolExecutionResult } from '@squidharness/squid-tools'
+import { WorkflowRunId, WorkflowEngine } from '@squidharness/squid-workflow'
+import type { WorkflowResult, WorkflowRun, WorkflowStartRequest } from '@squidharness/squid-workflow'
 import * as toolRalph from '../src/index.ts'
 
 const testToolSignal = new AbortController().signal
@@ -146,7 +146,7 @@ async function settleCompleted(
   return pending
 }
 
-describe('ah-tool-ralph', () => {
+describe('squid-tool-ralph', () => {
   it('starts the fixed workflow through the configured fresh provider and renders completion', async () => {
     const { ctx, engine, parent } = await setup({ config: { maxRounds: 9, maxHandoffChars: 9000 } })
     const pending = execute(ctx, { objective: '  Finish the migration.  ', maxRounds: 4 }, { agent: parent })

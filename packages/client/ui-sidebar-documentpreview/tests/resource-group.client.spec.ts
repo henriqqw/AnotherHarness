@@ -1,8 +1,8 @@
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
-import type { Resources, ResourceSnapshot } from '@anotherharness/ah-client-resources/client'
-import type { WorkspaceFileStat } from '@anotherharness/ah-api-workspace-files/types'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
+import type { Resources, ResourceSnapshot } from '@squidharness/squid-client-resources/client'
+import type { WorkspaceFileStat } from '@squidharness/squid-api-workspace-files/types'
 import { ResourceGroup } from '../src/client/document/resource-group.ts'
 
 function harness() {

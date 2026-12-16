@@ -1,6 +1,6 @@
 /** Persisted Browser tab snapshots shared by the body and title slots. */
-import { defineStore, type EngineStoreHandle } from '@anotherharness/ah-client-store'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
+import { defineStore, type EngineStoreHandle } from '@squidharness/squid-client-store'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
 import type { BrowserTabState } from './BrowserPersistence.ts'
 
 /** All Browser tabs in one Session-scoped store. */
@@ -20,7 +20,7 @@ type BrowserActions = {
 export function createBrowserStore(): EngineStoreHandle<BrowserState, BrowserActions> {
   return defineStore({
     init: (): BrowserState => ({ byTab: {} }),
-    persist: 'ah.sidebar-browser.v1',
+    persist: 'squid.sidebar-browser.v1',
     actions: {
       replace: (draft, tabId: TabId, state: BrowserTabState) => { draft.byTab[tabId] = state },
       forget: (draft, tabId: TabId) => {

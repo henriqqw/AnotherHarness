@@ -1,19 +1,19 @@
 // @vitest-environment jsdom
 /** Session Inspector's Sidebar page follows slot and plugin lifetimes. */
 
-import { Context } from '@anotherharness/cordis'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import { SidebarRightTabRegistry } from '@anotherharness/ah-client-ui-sidebar-right/src/client/tab-registry.ts'
-import type { PropsRenderSlots } from '@anotherharness/ah-client-ui-slots'
+import { Context } from '@squidharness/cordis'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import { SidebarRightTabRegistry } from '@squidharness/squid-client-ui-sidebar-right/src/client/tab-registry.ts'
+import type { PropsRenderSlots } from '@squidharness/squid-client-ui-slots'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { MutableSessionEventSource } from '@anotherharness/ah-api-session-controller/client'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
-import { ChatSnapshotBuilder } from '@anotherharness/ah-client-ui-chat/src/client/conversation-nodes/chat-snapshot-builder.ts'
-import type { ChatSnapshot } from '@anotherharness/ah-client-ui-chat/client'
-import { ConversationGroupStore } from '@anotherharness/ah-client-ui-conversation/src/client/conversation/group-store.ts'
-import type { ConversationSnapshot, GroupKey, NodeKey } from '@anotherharness/ah-client-ui-conversation/client'
-import { SessionSeq, type SessionId } from '@anotherharness/ah-session/types'
+import { MutableSessionEventSource } from '@squidharness/squid-api-session-controller/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { ChatSnapshotBuilder } from '@squidharness/squid-client-ui-chat/src/client/conversation-nodes/chat-snapshot-builder.ts'
+import type { ChatSnapshot } from '@squidharness/squid-client-ui-chat/client'
+import { ConversationGroupStore } from '@squidharness/squid-client-ui-conversation/src/client/conversation/group-store.ts'
+import type { ConversationSnapshot, GroupKey, NodeKey } from '@squidharness/squid-client-ui-conversation/client'
+import { SessionSeq, type SessionId } from '@squidharness/squid-session/types'
 import type { SessionInspectorInjected } from '../src/client/views/View.tsx'
 import { chatNodeWithLocation } from './chat-node-fixture.client.ts'
 import { apply, inject } from '../src/client/index.ts'
@@ -44,7 +44,7 @@ async function fixture(services?: { sessions: object; uiConversation: object; ui
   return { ctx, tabs, declare }
 }
 
-const ID = '@anotherharness/ah-experimental-session-inspector'
+const ID = '@squidharness/squid-experimental-session-inspector'
 const KIND = 'session-inspector-log'
 
 function inspectorInjector(ctx: Context) {

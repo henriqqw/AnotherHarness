@@ -1,8 +1,8 @@
 /** Host Workspace Remote owner: explicit commands and reconnect-safe state. */
 
-import { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import { Remote, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
+import { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import { Remote, TypertRemoteService } from '@squidharness/squid-typert-protocol'
 import { WorkspaceCommands } from './commands.ts'
 import { DirectoryPickerController } from './directory-picker.ts'
 import { WorkspaceFeed, workspaceView } from './feed.ts'
@@ -40,7 +40,7 @@ export interface Config {
 /** Directory policy after schema defaults have been applied. */
 type ResolvedConfig = Config & { documentsLookupTimeoutMs: number }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Host Workspace business API and Remote namespace owner. */
     workspaceController: WorkspaceController

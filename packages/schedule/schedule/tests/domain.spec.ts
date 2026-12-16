@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { SessionLogOffset } from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
+import { SessionLogOffset } from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
 import {
   ScheduleId,
   ScheduleInputError,

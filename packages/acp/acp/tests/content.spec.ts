@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { Context } from '@anotherharness/cordis'
-import { AttachmentError, AttachmentId } from '@anotherharness/ah-attachment'
-import type { ImageAttachmentRef, SaveImageAttachment } from '@anotherharness/ah-attachment'
-import type { ModelSelection } from '@anotherharness/ah-agent'
+import type { Context } from '@squidharness/cordis'
+import { AttachmentError, AttachmentId } from '@squidharness/squid-attachment'
+import type { ImageAttachmentRef, SaveImageAttachment } from '@squidharness/squid-attachment'
+import type { ModelSelection } from '@squidharness/squid-agent'
 import {
   AcpContentError,
   admitAcpPrompt,

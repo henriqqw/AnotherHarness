@@ -6,13 +6,13 @@ English | [中文](2026-09-10-public-package-manifest.zh.md)
 
 ## Problem
 
-Plugin authors need npm identity, runtime requirements, and AH declarations from one public import. Internal image-packaging, Session catalog, and generated proxy metadata do not define extension points for community plugins. Exposing those fields together makes internal mechanisms appear available to external authors.
+Plugin authors need npm identity, runtime requirements, and SQUID declarations from one public import. Internal image-packaging, Session catalog, and generated proxy metadata do not define extension points for community plugins. Exposing those fields together makes internal mechanisms appear available to external authors.
 
 ## Decision
 
-[`AhPackageManifest`](../../../../packages/util/package-manifest/src/types.ts) describes the package.json fields AH uses, with required `name` and `version`. Its optional `ah` member uses `AhManifest` for public composition and author metadata. The type is a selected npm field set, not a complete package.json schema. App-boot adapts it with `Partial` for local profiles, which need no published identity.
+[`SquidPackageManifest`](../../../../packages/util/package-manifest/src/types.ts) describes the package.json fields SQUID uses, with required `name` and `version`. Its optional `squid` member uses `SquidManifest` for public composition and author metadata. The type is a selected npm field set, not a complete package.json schema. App-boot adapts it with `Partial` for local profiles, which need no published identity.
 
-Runtime requirements live at top-level `engines`: `ah`, `node`, and `npm` are optional version strings, and other engine names are allowed. `ah.manifestVersion` identifies declaration format `1`. Format and AH compatibility declarations are not enforced by current installers or loaders.
+Runtime requirements live at top-level `engines`: `squid`, `node`, and `npm` are optional version strings, and other engine names are allowed. `squid.manifestVersion` identifies declaration format `1`. Format and SQUID compatibility declarations are not enforced by current installers or loaders.
 
 The image packer owns `configTrees`, and the workspace catalog generator owns Session migration declarations. Their existing on-disk keys remain readable by those internal tools, but the public manifest types do not expose them.
 
@@ -22,14 +22,14 @@ Each consumer owns JSON parsing, field validation, default resolution, and adapt
 
 **Keep internal metadata in the public declaration.** A workspace-only migration catalog and an experimental image packer cannot offer public plugin behavior merely because their metadata is discoverable.
 
-**Put AH compatibility under `ah.engines`.** [VS Code](https://code.visualstudio.com/api/references/extension-manifest) places its host requirement in top-level `engines.vscode`. Top-level `engines.ah` gives authors one location for runtime requirements; AH still owns enforcement of its custom key.
+**Put SQUID compatibility under `squid.engines`.** [VS Code](https://code.visualstudio.com/api/references/extension-manifest) places its host requirement in top-level `engines.vscode`. Top-level `engines.squid` gives authors one location for runtime requirements; SQUID still owns enforcement of its custom key.
 
-**Use peer dependencies as the sole host requirement.** Peer dependencies constrain installed npm packages, including the CLI package `@anotherharness/ah`. They do not identify the currently running AH process when plugins live in a separate profile project.
+**Use peer dependencies as the sole host requirement.** Peer dependencies constrain installed npm packages, including the CLI package `@squidharness/squid`. They do not identify the currently running SQUID process when plugins live in a separate profile project.
 
 **Parse every domain through one mandatory parser.** Existing readers consume different subsets and own different errors and defaults. Combining them would make a client reader validate unrelated profile declarations. The public types remain independent of filesystem access and parsing policy.
 
 ## Consequences
 
-External authors gain a complete package-level declaration and a smaller AH author API. Consumers of removed internal types must use their owning implementations. The packer and repository catalog no longer depend on the public declaration package; app-boot retains a production dependency because its published profile type references it.
+External authors gain a complete package-level declaration and a smaller SQUID author API. Consumers of removed internal types must use their owning implementations. The packer and repository catalog no longer depend on the public declaration package; app-boot retains a production dependency because its published profile type references it.
 
 Compiler and built NodeNext import checks verify required package identity, partial profiles, top-level engine declarations, and the absence of internal fields from the public API. Existing profile, packer, and Session catalog tests retain coverage of their accepted files and malformed declarations. No Session format, plugin loading rule, or model-visible behavior changes.

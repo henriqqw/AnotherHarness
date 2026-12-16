@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/cordis-plugin-hmr",
+  "name": "@squidharness/cordis-plugin-hmr",
   "description": "Hot Module Replacement Plugin for Cordis",
   "version": "1.0.20-alpha.1",
   "publishConfig": {
@@ -29,7 +29,7 @@
   ],
   "author": "Shigma <shigma10826@gmail.com>",
   "license": "MIT",
-  "@anotherharness/cordis": {
+  "@squidharness/cordis": {
     "services": {
       "required": [
         "timer"
@@ -41,15 +41,15 @@
     }
   },
   "peerDependencies": {
-    "@anotherharness/cordis-plugin-timer": "workspace:~",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis-plugin-timer": "workspace:~",
+    "@squidharness/cordis": "workspace:~"
   },
   "dependencies": {
     "@babel/code-frame": "^7.29.0",
     "chokidar": "^4.0.3",
-    "@anotherharness/cosmokit": "workspace:~",
+    "@squidharness/cosmokit": "workspace:~",
     "picomatch": "^4.0.3",
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "devDependencies": {
     "@types/babel__code-frame": "^7.27.0",

@@ -7,8 +7,8 @@
  */
 
 import { writeFile } from 'node:fs/promises'
-import { boot, resolveConfigPath } from '@anotherharness/ah-app-boot'
-import { ToolCallId } from '@anotherharness/ah-llm'
+import { boot, resolveConfigPath } from '@squidharness/squid-app-boot'
+import { ToolCallId } from '@squidharness/squid-llm'
 
 const configPath = process.argv[2]
 if (configPath === undefined) throw new Error('tool-pwsh driver requires a config path')

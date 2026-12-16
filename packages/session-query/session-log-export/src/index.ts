@@ -1,12 +1,12 @@
 /** Session-log download command and Host-owned streaming route. */
 
-import type { Context } from '@anotherharness/cordis'
-import type { CommandDefinitionId } from '@anotherharness/ah-commands/brand'
-import Schema from '@anotherharness/schemastery'
-import { brandString } from '@anotherharness/ah-brand'
-import type {} from '@anotherharness/ah-attachment'
-import type { CommandResult } from '@anotherharness/ah-commands'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { Context } from '@squidharness/cordis'
+import type { CommandDefinitionId } from '@squidharness/squid-commands/brand'
+import Schema from '@squidharness/schemastery'
+import { brandString } from '@squidharness/squid-brand'
+import type {} from '@squidharness/squid-attachment'
+import type { CommandResult } from '@squidharness/squid-commands'
+import type { SessionId } from '@squidharness/squid-session/types'
 import {
   DEFAULT_SESSION_LOG_COMPRESSION_LEVEL,
   flushLiveSessionLog,
@@ -77,7 +77,7 @@ const REQUESTED: CommandResult = {
  */
 export function apply(ctx: Context, config: Config = {}): void {
   ctx.effect(() => ctx.commands.register({
-    definitionId: brandString<CommandDefinitionId>('@anotherharness/ah-session-log-export'),
+    definitionId: brandString<CommandDefinitionId>('@squidharness/squid-session-log-export'),
     name: 'export',
     description: 'Download this Session log as a ZIP archive',
     handler: invocation => Promise.resolve(invocation.rawInput.trim() === ''

@@ -1,5 +1,5 @@
 /** Storage helpers classify their own failures before a provider consumer can catch them. */
-import { SessionSeq } from '@anotherharness/ah-session'
+import { SessionSeq } from '@squidharness/squid-session'
 import { rm } from 'node:fs/promises'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { TranslationStorage } from '../src/storage.ts'

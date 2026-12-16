@@ -10,10 +10,10 @@
  * Writers run between `start` and `forget`: the owner's `signal` is what ends a
  * bucket's life, and the face stops dispatching once it aborts.
  */
-import { defineStore, type EngineStoreHandle } from '@anotherharness/ah-client-store'
-import type { RemoteFailure } from '@anotherharness/ah-api-remotes/client'
-import type { TabId } from '@anotherharness/ah-client-ui-dockkit'
-import type { WorkspaceDirectoryEntry } from '@anotherharness/ah-api-workspace-files/types'
+import { defineStore, type EngineStoreHandle } from '@squidharness/squid-client-store'
+import type { RemoteFailure } from '@squidharness/squid-api-remotes/client'
+import type { TabId } from '@squidharness/squid-client-ui-dockkit'
+import type { WorkspaceDirectoryEntry } from '@squidharness/squid-api-workspace-files/types'
 
 /**
  * One directory's contents, as one expanded level of the tree.

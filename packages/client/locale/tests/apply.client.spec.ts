@@ -1,15 +1,15 @@
 /** locale apply wiring: service + dictionaries provision, declaration-aware
  * Language row registration, snapshot projection into the row store, and
  * recovery after an HMR collapse of the declaring entry. */
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import { apply as settingsApply, inject as settingsInject } from '@anotherharness/ah-client-ui-settings/client'
-import { TestRemote } from '@anotherharness/ah-client-test-runtime'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import { apply as settingsApply, inject as settingsInject } from '@squidharness/squid-client-ui-settings/client'
+import { TestRemote } from '@squidharness/squid-client-test-runtime'
 import {
   apply, inject, SETTINGS_NS,
-} from '@anotherharness/ah-client-locale/client'
-import type { LanguageRowInjected, LocaleRuntime } from '@anotherharness/ah-client-locale/client'
+} from '@squidharness/squid-client-locale/client'
+import type { LanguageRowInjected, LocaleRuntime } from '@squidharness/squid-client-locale/client'
 import { LOCALE_SETTINGS_NAMESPACE, LocaleSettingsSchema } from '../src/locale-settings.ts'
 import { LanguageRow } from '../src/client/LanguageRow.tsx'
 import type { createLanguageRowStore } from '../src/client/settings-store.ts'
@@ -70,7 +70,7 @@ describe('locale apply', () => {
     const ready = Promise.withResolvers<unknown>()
     const read = vi.fn(() => ready.promise)
     const onChange = vi.fn()
-    vi.stubGlobal('__AH_LOCALE__', { read, onChange })
+    vi.stubGlobal('__SQUID_LOCALE__', { read, onChange })
     const fiber = b.ctx.plugin({ inject: [...inject], apply })
     try {
       await vi.waitFor(() => { expect(read).toHaveBeenCalledOnce() })
@@ -90,7 +90,7 @@ describe('locale apply', () => {
     const b = await bench('zh')
     const ready = Promise.withResolvers<unknown>()
     const onChange = vi.fn()
-    vi.stubGlobal('__AH_LOCALE__', { read: () => ready.promise, onChange })
+    vi.stubGlobal('__SQUID_LOCALE__', { read: () => ready.promise, onChange })
     const fiber = b.ctx.plugin({ inject: [...inject], apply })
     try {
       expect(b.ctx.get('locale')).toBeUndefined()

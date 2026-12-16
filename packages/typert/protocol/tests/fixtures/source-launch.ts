@@ -1,10 +1,10 @@
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import {
   TypertRemoteService,
   Remote,
   RemoteScope,
   remoteMethods,
-} from '@anotherharness/ah-typert-protocol'
+} from '@squidharness/squid-typert-protocol'
 
 class Goals extends TypertRemoteService {
   constructor(ctx: Context) {

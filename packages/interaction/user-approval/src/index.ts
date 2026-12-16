@@ -1,33 +1,33 @@
 /**
  * Service Definition for the approval capability seam, covering requests, cancellation, audit, and per-session policy. Missing
  * answerers fail closed; grants apply only to the requested action.
- * @module @anotherharness/ah-user-approval
+ * @module @squidharness/squid-user-approval
  */
 
 import { randomUUID } from 'node:crypto'
-import { Context, Service } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { Agent } from '@anotherharness/ah-agent'
-import { createUserMessage, type ToolCallId } from '@anotherharness/ah-llm'
-import type { ContextFormed } from '@anotherharness/ah-llm'
-declare module '@anotherharness/ah-llm' {
+import { Context, Service } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { Agent } from '@squidharness/squid-agent'
+import { createUserMessage, type ToolCallId } from '@squidharness/squid-llm'
+import type { ContextFormed } from '@squidharness/squid-llm'
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     'user-approval': { kind: 'user-approval' } & ContextFormed
   }
 }
 
-import { scopeTarget } from '@anotherharness/ah-scope'
-import type { Session } from '@anotherharness/ah-session'
-import { SessionSeq } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-system-prompt'
+import { scopeTarget } from '@squidharness/squid-scope'
+import type { Session } from '@squidharness/squid-session'
+import { SessionSeq } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-system-prompt'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     approval: ApprovalService
   }
 }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /**
      * The session's approval policy was switched — log-only, durable,

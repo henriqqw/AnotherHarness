@@ -7,17 +7,17 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import * as yaml from 'js-yaml'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import type { EntryOptions } from '@anotherharness/cordis-plugin-loader'
-import { applyEntryPatches, entryListSchema } from '@anotherharness/cordis-plugin-include'
-import type { PatchOptions } from '@anotherharness/cordis-plugin-include'
-import * as Web from '@anotherharness/ah-web'
-import { WebError } from '@anotherharness/ah-web'
-import * as WebSearchDeepSeek from '@anotherharness/ah-web-search-deepseek'
-import { DeepSeekSearchProvider } from '@anotherharness/ah-web-search-deepseek'
-import * as WebSearchSearXNG from '@anotherharness/ah-web-search-searxng'
-import { SearXNGSearchProvider } from '@anotherharness/ah-web-search-searxng'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import type { EntryOptions } from '@squidharness/cordis-plugin-loader'
+import { applyEntryPatches, entryListSchema } from '@squidharness/cordis-plugin-include'
+import type { PatchOptions } from '@squidharness/cordis-plugin-include'
+import * as Web from '@squidharness/squid-web'
+import { WebError } from '@squidharness/squid-web'
+import * as WebSearchDeepSeek from '@squidharness/squid-web-search-deepseek'
+import { DeepSeekSearchProvider } from '@squidharness/squid-web-search-deepseek'
+import * as WebSearchSearXNG from '@squidharness/squid-web-search-searxng'
+import { SearXNGSearchProvider } from '@squidharness/squid-web-search-searxng'
 
 /** The rows that decide search selection, mounted from the real modules under their shipped ids. */
 const MODULES: Readonly<Record<string, unknown>> = {
@@ -27,7 +27,7 @@ const MODULES: Readonly<Record<string, unknown>> = {
 }
 
 /** Every variable the rows or providers read; a case that does not set one runs with it unset. */
-const ENV_NAMES = ['AH_WEB_SEARCH_PROVIDER', 'SEARXNG_BASE_URL', 'DEEPSEEK_SEARCH_BASE_URL'] as const
+const ENV_NAMES = ['SQUID_WEB_SEARCH_PROVIDER', 'SEARXNG_BASE_URL', 'DEEPSEEK_SEARCH_BASE_URL'] as const
 type Env = Partial<Record<typeof ENV_NAMES[number], string>>
 
 afterEach(() => {
@@ -80,22 +80,22 @@ it.each<{ ac: string; label: string; env: Env; patches: PatchOptions[]; serves: 
   { ac: 'AC-1', label: 'nothing set', env: {}, patches: [], serves: 'deepseek-official' },
   { ac: 'AC-1', label: 'only SEARXNG_BASE_URL', env: { SEARXNG_BASE_URL: SEARXNG_URL }, patches: [], serves: 'deepseek-official' },
   {
-    ac: 'AC-2', label: 'AH_WEB_SEARCH_PROVIDER=searxng',
-    env: { AH_WEB_SEARCH_PROVIDER: 'searxng' }, patches: [], serves: `searxng ${SEARXNG_DEFAULT_URL}`,
+    ac: 'AC-2', label: 'SQUID_WEB_SEARCH_PROVIDER=searxng',
+    env: { SQUID_WEB_SEARCH_PROVIDER: 'searxng' }, patches: [], serves: `searxng ${SEARXNG_DEFAULT_URL}`,
   },
   {
-    ac: 'AC-2', label: 'AH_WEB_SEARCH_PROVIDER=searxng and SEARXNG_BASE_URL',
-    env: { AH_WEB_SEARCH_PROVIDER: 'searxng', SEARXNG_BASE_URL: SEARXNG_URL }, patches: [], serves: `searxng ${SEARXNG_URL}`,
+    ac: 'AC-2', label: 'SQUID_WEB_SEARCH_PROVIDER=searxng and SEARXNG_BASE_URL',
+    env: { SQUID_WEB_SEARCH_PROVIDER: 'searxng', SEARXNG_BASE_URL: SEARXNG_URL }, patches: [], serves: `searxng ${SEARXNG_URL}`,
   },
-  { ac: 'AC-3', label: 'an unmounted provider id', env: { AH_WEB_SEARCH_PROVIDER: 'exa' }, patches: [], serves: 'WEB_PROVIDER_CONFIGURED_MISSING' },
-  { ac: 'AC-4', label: 'an empty AH_WEB_SEARCH_PROVIDER', env: { AH_WEB_SEARCH_PROVIDER: '' }, patches: [], serves: 'deepseek-official' },
+  { ac: 'AC-3', label: 'an unmounted provider id', env: { SQUID_WEB_SEARCH_PROVIDER: 'exa' }, patches: [], serves: 'WEB_PROVIDER_CONFIGURED_MISSING' },
+  { ac: 'AC-4', label: 'an empty SQUID_WEB_SEARCH_PROVIDER', env: { SQUID_WEB_SEARCH_PROVIDER: '' }, patches: [], serves: 'deepseek-official' },
   {
-    ac: 'AC-5', label: 'a patch pinning searxng over AH_WEB_SEARCH_PROVIDER=deepseek-official',
-    env: { AH_WEB_SEARCH_PROVIDER: 'deepseek-official' }, patches: [PIN_SEARXNG, ENABLE_SEARXNG], serves: `searxng ${SEARXNG_DEFAULT_URL}`,
+    ac: 'AC-5', label: 'a patch pinning searxng over SQUID_WEB_SEARCH_PROVIDER=deepseek-official',
+    env: { SQUID_WEB_SEARCH_PROVIDER: 'deepseek-official' }, patches: [PIN_SEARXNG, ENABLE_SEARXNG], serves: `searxng ${SEARXNG_DEFAULT_URL}`,
   },
   {
-    ac: 'AC-6', label: 'AH_WEB_SEARCH_PROVIDER=searxng and an empty SEARXNG_BASE_URL',
-    env: { AH_WEB_SEARCH_PROVIDER: 'searxng', SEARXNG_BASE_URL: '' }, patches: [], serves: `searxng ${SEARXNG_DEFAULT_URL}`,
+    ac: 'AC-6', label: 'SQUID_WEB_SEARCH_PROVIDER=searxng and an empty SEARXNG_BASE_URL',
+    env: { SQUID_WEB_SEARCH_PROVIDER: 'searxng', SEARXNG_BASE_URL: '' }, patches: [], serves: `searxng ${SEARXNG_DEFAULT_URL}`,
   },
 ])('$ac: base bundle web search with $label resolves to $serves', async ({ env, patches, serves }) => {
   expect(await servingProvider(env, patches)).toBe(serves)

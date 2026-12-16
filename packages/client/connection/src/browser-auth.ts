@@ -1,8 +1,8 @@
 /** Browser-session authentication for the Host Connection carrier. */
 
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
-import { credentialKey } from '@anotherharness/ah-credentials'
-import type { CredentialProvider, CredentialRecord } from '@anotherharness/ah-credentials'
+import { credentialKey } from '@squidharness/squid-credentials'
+import type { CredentialProvider, CredentialRecord } from '@squidharness/squid-credentials'
 import type {
   ConnectionIndexRequest,
   ConnectionIndexResponse,
@@ -13,7 +13,7 @@ const AUTH_RECORD_KEY = credentialKey('client-connection', 'browser-session')
 const DAY_MILLISECONDS = 24 * 60 * 60 * 1000
 const SECRET_BYTES = 32
 const TOKEN_QUERY = 'token'
-const COOKIE_PREFIX = 'ah-auth-'
+const COOKIE_PREFIX = 'squid-auth-'
 const COOKIE_PAYLOAD_VERSION = 1
 const STORED_SECRET_VERSION = 1
 const BASE64URL_PATTERN = /^[A-Za-z0-9_-]*$/
@@ -249,7 +249,7 @@ export class BrowserAuth {
    */
   authorizeIndex(req: ConnectionIndexRequest, res: ConnectionIndexResponse, secure = false): boolean {
     /* v8 ignore next -- node:http always supplies url on server requests. */
-    const url = new URL(req.url ?? '/', 'http://ah.invalid')
+    const url = new URL(req.url ?? '/', 'http://squid.invalid')
     const tokens = url.searchParams.getAll(TOKEN_QUERY)
     if (tokens.length > 0) {
       const authority = requestAudience(req.headers, secure)
@@ -319,6 +319,6 @@ export class BrowserAuth {
     })
     res.end(req.method === 'HEAD'
       ? undefined
-      : 'ah web authentication required; reopen the URL printed by ah web.\n')
+      : 'squid web authentication required; reopen the URL printed by squid web.\n')
   }
 }

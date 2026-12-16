@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { assembleContextFor } from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
+import { assembleContextFor } from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import { createUserMessage } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
 import * as fallback from '../src/index.ts'
 import { ComboId, routeKey } from '../src/index.ts'
 import {

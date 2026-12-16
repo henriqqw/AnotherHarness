@@ -1,14 +1,14 @@
 /**
  * Durable and model-facing Schedule value types.
- * @module @anotherharness/ah-schedule
+ * @module @squidharness/squid-schedule
  */
 
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { MessageId } from '@anotherharness/ah-llm/brand'
-import type { Branded } from '@anotherharness/ah-brand'
-import type {} from '@anotherharness/ah-session/types'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { MessageId } from '@squidharness/squid-llm/brand'
+import type { Branded } from '@squidharness/squid-brand'
+import type {} from '@squidharness/squid-session/types'
 // Type-only: the Workspace registry's archive-admission family map this plugin merges `schedule` into.
-import type {} from '@anotherharness/ah-workspace/types'
+import type {} from '@squidharness/squid-workspace/types'
 
 /** Stable globally unique reminder identity. */
 export type ScheduleId = Branded<'ScheduleId'>
@@ -349,14 +349,14 @@ export type ScheduleDeleteResult =
 /** Canonical `schedule_delete` value. */
 export type ScheduleDeleteValue = ScheduleDeleteResult | ScheduleToolError
 
-declare module '@anotherharness/ah-workspace/types' {
+declare module '@squidharness/squid-workspace/types' {
   interface SessionActivityKindMap {
     /** A scheduled follow-up for this session is still active. */
     schedule: true
   }
 }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /**
      * Versioned Schedule mutation. The owning package validates the complete
@@ -470,7 +470,7 @@ export type ScheduleDeliveryHistoryResult =
   }
   | { readonly id: ScheduleId; readonly code: 'schedule_not_found' | 'delivery_cursor_not_found' }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /** Durable task set changed; clients refetch global task and Session-active catalogs.
      * @mode emit

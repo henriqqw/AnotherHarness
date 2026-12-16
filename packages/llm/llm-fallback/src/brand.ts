@@ -1,4 +1,4 @@
-import type { Branded } from '@anotherharness/ah-brand'
+import type { Branded } from '@squidharness/squid-brand'
 
 /** Stable identity shared by every event of one fallback episode. */
 export type FallbackId = Branded<'FallbackId'>

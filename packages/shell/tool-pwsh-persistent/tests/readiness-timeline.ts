@@ -4,10 +4,10 @@
  * every input write, and how each send settled, formatted for a failure message so a
  * lost controlled-prompt fast path names the state that lost it.
  */
-import type { SubprocessTerminalForeground, SubprocessTerminalHandle } from '@anotherharness/ah-subprocess'
-import type { TerminalSendOperation, TerminalSendRequest, TerminalWaitReason } from '@anotherharness/ah-terminal'
-import { CONTROLLED_PROMPT, TerminalSanitizer } from '@anotherharness/ah-terminal-bash/src/sanitize.ts'
-import type { SanitizedChunk } from '@anotherharness/ah-terminal-bash/src/sanitize.ts'
+import type { SubprocessTerminalForeground, SubprocessTerminalHandle } from '@squidharness/squid-subprocess'
+import type { TerminalSendOperation, TerminalSendRequest, TerminalWaitReason } from '@squidharness/squid-terminal'
+import { CONTROLLED_PROMPT, TerminalSanitizer } from '@squidharness/squid-terminal-bash/src/sanitize.ts'
+import type { SanitizedChunk } from '@squidharness/squid-terminal-bash/src/sanitize.ts'
 import { vi } from 'vitest'
 
 /** First line of the formatted timeline; a failure message carrying it needs no second print. */

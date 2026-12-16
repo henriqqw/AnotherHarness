@@ -2,7 +2,7 @@
  * Pack the local dependency closure of the Official on-demand bundles and serve
  * it as a loopback npm registry.
  *
- * A packaged application installs an Official bundle as `name@<running AH
+ * A packaged application installs an Official bundle as `name@<running SQUID
  * version>`, and the plugin manager asks a custom registry *alone*
  * ([registry plan](../packages/boot/plugin-manager/src/registry.ts)). Every
  * transitive dependency of the packed bundles must therefore be answerable by
@@ -113,8 +113,8 @@ export interface RegistryManifest {
     readonly commit: string
     /** Whether the checkout had uncommitted changes, so the commit alone is not the snapshot. */
     readonly dirty: boolean
-    /** Running AH version the catalog installation target names. */
-    readonly ahVersion: string
+    /** Running SQUID version the catalog installation target names. */
+    readonly squidVersion: string
   }
   /** Catalog roots in admission order. */
   readonly entries: readonly string[]
@@ -199,7 +199,7 @@ export function readWorkspacePackages(root: string): Map<string, WorkspacePackag
  */
 export function readReleaseMembers(root: string): Map<string, ReleaseEntry> {
   const members = new Map<string, ReleaseEntry>()
-  for (const id of ['ah', 'vendor']) {
+  for (const id of ['squid', 'vendor']) {
     const family = releaseFamily(id)
     for (const member of family.members(root)) members.set(member.name, { family, member })
   }
@@ -211,7 +211,7 @@ export function readReleaseMembers(root: string): Map<string, ReleaseEntry> {
  * @param root - repository root containing the release families.
  */
 export function verifyReleaseVersions(root: string): void {
-  for (const id of ['ah', 'vendor']) {
+  for (const id of ['squid', 'vendor']) {
     const family = releaseFamily(id)
     family.verifyVersions(family.members(root))
   }
@@ -238,10 +238,10 @@ export function verifyBuiltBundles(options: {
     if (!existsSync(entry) || !statSync(entry).isFile()) {
       throw new Error(`${name}: built runtime is missing at ${entry}; run pnpm run build:official first`)
     }
-    const ah = member.manifest.ah
-    if (!isRecord(ah) || !isRecord(ah.bundle)) throw new Error(`${name} declares no ah.bundle`)
+    const squid = member.manifest.squid
+    if (!isRecord(squid) || !isRecord(squid.bundle)) throw new Error(`${name} declares no squid.bundle`)
     const patches = declaredBundlePatches(member.manifest)
-    if (patches.length === 0) throw new Error(`${name}: ah.bundle.patch must be a file path or a list of file paths`)
+    if (patches.length === 0) throw new Error(`${name}: squid.bundle.patch must be a file path or a list of file paths`)
     for (const patch of patches) {
       const path = join(member.directory, patch)
       if (!existsSync(path) || !statSync(path).isFile()) throw new Error(`${name}: bundle patch ${path} is missing`)
@@ -489,14 +489,14 @@ export async function writeRegistryManifest(path: string, manifest: RegistryMani
 /**
  * Record which checkout produced a run.
  * @param root - repository root.
- * @param ahVersion - running AH version the catalog installation target names.
+ * @param squidVersion - running SQUID version the catalog installation target names.
  * @returns The commit, whether the tree was dirty, and the version served.
  */
-export function sourceEvidence(root: string, ahVersion: string): RegistryManifest['source'] {
+export function sourceEvidence(root: string, squidVersion: string): RegistryManifest['source'] {
   return {
     commit: capture('git', ['rev-parse', 'HEAD'], { cwd: root }),
     dirty: capture('git', ['status', '--porcelain'], { cwd: root }) !== '',
-    ahVersion,
+    squidVersion,
   }
 }
 
@@ -739,9 +739,9 @@ function payloadPath(file: string): string {
  * @returns Package-relative patch paths, or nothing when the package is not a bundle.
  */
 function declaredBundlePatches(manifest: Record<string, unknown>): string[] {
-  const ah = manifest.ah
-  if (!isRecord(ah) || !isRecord(ah.bundle)) return []
-  const declared = ah.bundle.patch
+  const squid = manifest.squid
+  if (!isRecord(squid) || !isRecord(squid.bundle)) return []
+  const declared = squid.bundle.patch
   if (typeof declared === 'string') return [declared]
   return Array.isArray(declared) && declared.every(entry => typeof entry === 'string') ? declared : []
 }

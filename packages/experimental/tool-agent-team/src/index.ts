@@ -1,12 +1,12 @@
 /** Scoped model-facing tools for the opt-in Agent Teams runtime. */
 
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { Agent } from '@anotherharness/ah-agent'
-import { TeamTaskId } from '@anotherharness/ah-experimental-agent-team'
-import type { TeamMemberView } from '@anotherharness/ah-experimental-agent-team'
-import { defineTool } from '@anotherharness/ah-tools'
-import type { InferValue, ValueSchemaSpec } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { Agent } from '@squidharness/squid-agent'
+import { TeamTaskId } from '@squidharness/squid-experimental-agent-team'
+import type { TeamMemberView } from '@squidharness/squid-experimental-agent-team'
+import { defineTool } from '@squidharness/squid-tools'
+import type { InferValue, ValueSchemaSpec } from '@squidharness/squid-tools'
 
 /** Cordis plugin name. */
 export const name = 'tool-agent-team'

@@ -12,13 +12,13 @@
 
 以 Bash 执行能力为例：
 
-- **Service Definition** (`ah-shell`)：定义 Cordis 服务以及 Bash 请求和结果类型
-- **Service Provider** (`ah-bash-local`)：在本地计算机上执行命令
-- **Consumer** (`ah-tool-bash`)：将该能力公开为模型可调用的工具
+- **Service Definition** (`squid-shell`)：定义 Cordis 服务以及 Bash 请求和结果类型
+- **Service Provider** (`squid-bash-local`)：在本地计算机上执行命令
+- **Consumer** (`squid-tool-bash`)：将该能力公开为模型可调用的工具
 
 ```
 ┌─────────────┐     ┌──────────────────┐     ┌──────────────┐
-│  ah-shell   │────▶│  ah-bash-local  │     │ ah-tool-bash│
+│  squid-shell   │────▶│  squid-bash-local  │     │ squid-tool-bash│
 │(definition) │     │    (provider)     │     │(consumer/tool)│
 └─────────────┘     └──────────────────┘     └──────────────┘
        ▲                                            │
@@ -34,7 +34,7 @@
 
 ```yaml
 # Local execution
-- name: '@anotherharness/ah-bash-local'
+- name: '@squidharness/squid-bash-local'
 
 # Replace this row with another package that provides the same service.
 ```
@@ -61,9 +61,9 @@
 
 ```ts ignore-check
 // packages/my-cap/my-cap/src/index.ts
-import { Service, type Context } from '@anotherharness/cordis'
+import { Service, type Context } from '@squidharness/cordis'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     myCap: MyCapService
   }
@@ -91,8 +91,8 @@ export interface MyCapResult {
 
 ```ts ignore-check
 // packages/my-cap/my-cap-local/src/index.ts
-import type { Context } from '@anotherharness/cordis'
-import { MyCapService, type MyCapRequest, type MyCapResult } from '@anotherharness/ah-my-cap'
+import type { Context } from '@squidharness/cordis'
+import { MyCapService, type MyCapRequest, type MyCapResult } from '@squidharness/squid-my-cap'
 
 class MyCapLocal extends MyCapService {
   async execute(request: MyCapRequest): Promise<MyCapResult> {
@@ -112,8 +112,8 @@ export function apply(ctx: Context) {
 
 ```ts ignore-check
 // packages/my-cap/tool-my-cap/src/index.ts
-import type { Context } from '@anotherharness/cordis'
-import { defineTool } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import { defineTool } from '@squidharness/squid-tools'
 
 export const name = 'tool-my-cap'
 export const inject = ['tools', 'myCap']
@@ -140,8 +140,8 @@ export function apply(ctx: Context) {
 ### 在 cordis.yml 中组合
 
 ```yaml
-- name: '@anotherharness/ah-my-cap-local'
-- name: '@anotherharness/ah-tool-my-cap'
+- name: '@squidharness/squid-my-cap-local'
+- name: '@squidharness/squid-tool-my-cap'
 ```
 
 ## 设计要点

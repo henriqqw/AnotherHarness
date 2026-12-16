@@ -1,9 +1,9 @@
 ---
-description: "CodeMirror 6 code editor for workspace files in the ah web client: edit and save from the right-Sidebar preview with VS Code keys, version-guarded saves, conflict handling, and language-server navigation."
+description: "CodeMirror 6 code editor for workspace files in the squid web client: edit and save from the right-Sidebar preview with VS Code keys, version-guarded saves, conflict handling, and language-server navigation."
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-client-ui-code-editor
+# @squidharness/squid-client-ui-code-editor
 
 English | [中文](README.zh.md)
 
@@ -24,7 +24,7 @@ Edit workspace files in the right Sidebar. Source files open in a CodeMirror 6 e
 <a id="what-it-registers"></a>
 ## What it registers
 
-- **Two document renderers** on [`ctx.documentPreviews`](../ui-sidebar-documentpreview/README.md): `@anotherharness/ah-client-ui-code-editor` in the `extension` band for source and text files, so it opens by default and the read-only code preview stays in the viewer menu as **Code**; and `…/alternative` in the `builtin` band for files with a rendered view (Markdown, HTML, CSV, notebooks, SVG), where the rendered view stays the default and **Editor** is offered beside it. Files above 1 MiB are refused with a pointer to **Code**. Both load the renderer lazily: CodeMirror and its grammars arrive in the `client.EditorBody.js` chunk on first open.
+- **Two document renderers** on [`ctx.documentPreviews`](../ui-sidebar-documentpreview/README.md): `@squidharness/squid-client-ui-code-editor` in the `extension` band for source and text files, so it opens by default and the read-only code preview stays in the viewer menu as **Code**; and `…/alternative` in the `builtin` band for files with a rendered view (Markdown, HTML, CSV, notebooks, SVG), where the rendered view stays the default and **Editor** is offered beside it. Files above 1 MiB are refused with a pointer to **Code**. Both load the renderer lazily: CodeMirror and its grammars arrive in the `client.EditorBody.js` chunk on first open.
 - **A close guard** for the `text` tab kind through `ctx.sidebarRight.registerCloseGuard`: closing a tab whose file has unsaved changes keeps the tab and opens the Save / Don't save / Cancel dialog, registered in `shell.overlay` under `codeEditor.close-prompt`.
 - **A listener** for `workspace-file/moved`, emitted by [`ui-sidebar-files`](../ui-sidebar-files/README.md): drafts move to the new address and tabs reopen there after a rename; tabs close after a delete, asking first when they hold unsaved changes.
 - **A `beforeunload` guard** while any draft is unsaved.

@@ -1,18 +1,18 @@
 /** Registers the target-neutral Conversation assembly, shell, input, and docks. */
-import type {} from '@anotherharness/ah-client-product-analytics/client'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { ISessions, SessionBinding } from '@anotherharness/ah-api-session-controller/client'
-import { IconPaperclipOutlineRegular } from '@anotherharness/ah-client-ui-primitives'
-import { createSnapshotStore, type BoundActions } from '@anotherharness/ah-client-store'
-import { resolveSlotLabel } from '@anotherharness/ah-client-ui-slots'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type {} from '@squidharness/squid-client-product-analytics/client'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { ISessions, SessionBinding } from '@squidharness/squid-api-session-controller/client'
+import { IconPaperclipOutlineRegular } from '@squidharness/squid-client-ui-primitives'
+import { createSnapshotStore, type BoundActions } from '@squidharness/squid-client-store'
+import { resolveSlotLabel } from '@squidharness/squid-client-ui-slots'
+import type { SessionId } from '@squidharness/squid-session/types'
 // Type-only service and declaration merges used by this assembly.
-import type {} from '@anotherharness/ah-client-locale/client'
-import type {} from '@anotherharness/ah-client-ui-renderer/client'
-import type {} from '@anotherharness/ah-client-ui-session/client'
-import type {} from '@anotherharness/ah-client-ui-settings/client'
-import type { ShortcutCommandId, ShortcutFixedCommand } from '@anotherharness/ah-client-shortcuts/client'
+import type {} from '@squidharness/squid-client-locale/client'
+import type {} from '@squidharness/squid-client-ui-renderer/client'
+import type {} from '@squidharness/squid-client-ui-session/client'
+import type {} from '@squidharness/squid-client-ui-settings/client'
+import type { ShortcutCommandId, ShortcutFixedCommand } from '@squidharness/squid-client-shortcuts/client'
 import { UiConversation } from './conversation/assembly.ts'
 import type { ViewTab } from './contract/views.ts'
 import type {
@@ -22,8 +22,8 @@ import type {
 import type { InputNotice } from './contract/input.ts'
 import type { ReferenceInsert } from './contract/draft-editor.ts'
 import { createConversationStore, readConversationViewPreference } from './stores.ts'
-import { formatFileMention } from '@anotherharness/ah-file-reference/grammar'
-import { relativizeToCwd, workspaceTitleOf } from '@anotherharness/ah-util-workspace-path'
+import { formatFileMention } from '@squidharness/squid-file-reference/grammar'
+import { relativizeToCwd, workspaceTitleOf } from '@squidharness/squid-util-workspace-path'
 import { ConversationController, UnsupportedImageMediaTypeError, isImageMediaType } from './service.ts'
 import type { IConversation } from './service.ts'
 import { ComposerBlockRegistry } from './input/blocks.ts'
@@ -45,7 +45,7 @@ import { TRAJECTORY_VIEW_ID, resolveActiveView } from './view-selection.ts'
 import { en, NS, zh, type ConversationKey } from './locales.ts'
 import { CONVERSATION_SETTINGS_NAMESPACE, type ConversationSettings } from '../submission-settings.ts'
 
-declare module '@anotherharness/ah-client-ui-slots' {
+declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Conversation shell, composer, queue, and dock copy. */
     conversation: ConversationKey
@@ -105,7 +105,7 @@ interface HostPathBridge {
 
 /** The shell-installed bridge, when this document runs inside the Desktop application. */
 function hostPathBridge(): HostPathBridge | undefined {
-  return (globalThis as { __AH_HOST_PATHS__?: HostPathBridge }).__AH_HOST_PATHS__
+  return (globalThis as { __SQUID_HOST_PATHS__?: HostPathBridge }).__SQUID_HOST_PATHS__
 }
 
 interface WorkspaceNavigation {

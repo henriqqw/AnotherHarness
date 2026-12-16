@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-client-connection",
+  "name": "@squidharness/squid-client-connection",
   "description": "Authenticated RPC transport and generation lifecycle",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -25,7 +25,7 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
-  "ah": {
+  "squid": {
     "client": {
       "inject": [],
       "platform": "web",
@@ -34,8 +34,8 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-credentials": "workspace:*",
-    "@anotherharness/schemastery": "workspace:~",
+    "@squidharness/squid-credentials": "workspace:*",
+    "@squidharness/schemastery": "workspace:~",
     "zod": "^4.4.3"
   },
   "files": [
@@ -44,17 +44,17 @@
     "lib/types/**/*.d.ts"
   ],
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-scope": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-scope": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-attachment": "workspace:*",
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-host-webserver": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-scope": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-typert-protocol": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-attachment": "workspace:*",
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-host-webserver": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-scope": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-typert-protocol": "workspace:*"
   }
 }

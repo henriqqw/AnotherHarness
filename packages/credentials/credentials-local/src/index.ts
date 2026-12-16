@@ -1,15 +1,15 @@
 /**
- * File-backed credentials provider over `$AH_HOME/.credentials.yaml`, layered
+ * File-backed credentials provider over `$SQUID_HOME/.credentials.yaml`, layered
  * against the environment by how much each layer is trusted:
  *
  * ```text
  * inherited process environment      (read-only, wins)
- * > $AH_HOME/.credentials.yaml      (provider-managed, writable)
+ * > $SQUID_HOME/.credentials.yaml      (provider-managed, writable)
  * > <invocation cwd>/.env            (read-only fallback)
- * > $AH_HOME/.env                   (read-only fallback)
+ * > $SQUID_HOME/.env                   (read-only fallback)
  * ```
  *
- * The inherited environment wins because `DEEPSEEK_API_KEY=… ah`, a CI
+ * The inherited environment wins because `DEEPSEEK_API_KEY=… squid`, a CI
  * secret, or a container `-e` is this run's explicit intent; it cannot be
  * edited from inside, so it must be *visibly* read-only rather than silently
  * shadow writes. Everything below it loses to the managed store, so a key the
@@ -32,19 +32,19 @@
  * as the user's environment layer; a store that doubled as the environment
  * layer would shadow non-secret entries behind its precedence, making them
  * silently unreachable.
- * @module @anotherharness/ah-credentials-local
+ * @module @squidharness/squid-credentials-local
  */
 
-import { Context, Service } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
+import { Context, Service } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
 import { watch as chokidarWatch } from 'chokidar'
 import { mkdir, readFile, stat } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { Document, isMap, isScalar, parseDocument, type YAMLError } from 'yaml'
-import { withFileLock, writeFileAtomic } from '@anotherharness/ah-atomic-write'
-import { canonicalizeWatchPath, resolveAhHome } from '@anotherharness/ah-home-paths'
-import { launchEnvironmentOf } from '@anotherharness/ah-launch-environment'
-import { CredentialProvider, credentialRef, parseCredentialKey } from '@anotherharness/ah-credentials'
+import { withFileLock, writeFileAtomic } from '@squidharness/squid-atomic-write'
+import { canonicalizeWatchPath, resolveSquidHome } from '@squidharness/squid-home-paths'
+import { launchEnvironmentOf } from '@squidharness/squid-launch-environment'
+import { CredentialProvider, credentialRef, parseCredentialKey } from '@squidharness/squid-credentials'
 import type {
   ApiKeyRecord,
   CredentialInfo,
@@ -54,8 +54,8 @@ import type {
   CredentialRecordInfo,
   CredentialRef,
   ResolvedCredential,
-} from '@anotherharness/ah-credentials'
-import type { LaunchEnvironmentEntry } from '@anotherharness/ah-launch-environment'
+} from '@squidharness/squid-credentials'
+import type { LaunchEnvironmentEntry } from '@squidharness/squid-launch-environment'
 
 /** Basename of the credentials document inside the harness home. */
 export const CREDENTIALS_FILENAME = '.credentials.yaml'
@@ -64,8 +64,8 @@ export const CREDENTIALS_FILENAME = '.credentials.yaml'
 export interface Config {
   /** Credentials document path; defaults to `.credentials.yaml` under the harness home. */
   path?: string
-  /** Harness home used when `path` is omitted; defaults to `$AH_HOME` or `~/.ah`. */
-  ahHome?: string
+  /** Harness home used when `path` is omitted; defaults to `$SQUID_HOME` or `~/.squid`. */
+  squidHome?: string
   /** Watch the document and hot-publish external edits; defaults to true. */
   watch?: boolean
   /** Watcher write-settle window in milliseconds; defaults to 100. */
@@ -87,7 +87,7 @@ interface ResolvedSpec {
  */
 export function resolveSpec(config: Config): ResolvedSpec {
   return {
-    filename: resolve(config.path ?? join(resolveAhHome(config.ahHome), CREDENTIALS_FILENAME)),
+    filename: resolve(config.path ?? join(resolveSquidHome(config.squidHome), CREDENTIALS_FILENAME)),
     watch: config.watch ?? true,
     debounceMs: config.debounceMs ?? 100,
   }
@@ -105,7 +105,7 @@ const GROUP_OTHER_BITS = 0o077
  * wait is sized by the longest holder it can meet, and refs and records share
  * one file and one lock, so every writer of this document — reference writes
  * and record deletes included — waits this long, not only the mutation that
- * holds it. Like the retry cadence in `ah-atomic-write`, this is a
+ * holds it. Like the retry cadence in `squid-atomic-write`, this is a
  * robustness bound of the write protocol rather than a deployment choice: it
  * is sized by what a provider request costs, which no deployment varies.
  */
@@ -509,11 +509,11 @@ function sameJsonValue(left: unknown, right: unknown): boolean {
     && sameJsonValue((left as Record<string, unknown>)[key], (right as Record<string, unknown>)[key]))
 }
 
-/** File-backed credentials provider (`$AH_HOME/.credentials.yaml`). */
+/** File-backed credentials provider (`$SQUID_HOME/.credentials.yaml`). */
 export class LocalCredentialProvider extends CredentialProvider {
   static Config: z<Config> = z.object({
     path: z.string(),
-    ahHome: z.string(),
+    squidHome: z.string(),
     watch: z.boolean().default(true),
     debounceMs: z.number().min(0).default(100),
   })
@@ -786,7 +786,7 @@ export class LocalCredentialProvider extends CredentialProvider {
     if (this.inherited(ref) !== undefined) {
       throw new Error(
         `credentials-local: "${ref}" is supplied read-only by the launching environment, so ${verb} would be`
-        + ' shadowed; unset it in the shell you start ah from instead',
+        + ' shadowed; unset it in the shell you start squid from instead',
       )
     }
   }

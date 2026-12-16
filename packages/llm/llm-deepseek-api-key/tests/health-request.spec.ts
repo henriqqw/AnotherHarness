@@ -1,6 +1,6 @@
 /** The provider health check's request for the official DeepSeek route: `{origin}/models` with bearer auth. */
-import { Context } from '@anotherharness/cordis'
-import LlmRuntime, { attributionHeaders } from '@anotherharness/ah-llm'
+import { Context } from '@squidharness/cordis'
+import LlmRuntime, { attributionHeaders } from '@squidharness/squid-llm'
 import { afterEach, expect, it, vi } from 'vitest'
 import * as ApiKey from '../src/index.ts'
 

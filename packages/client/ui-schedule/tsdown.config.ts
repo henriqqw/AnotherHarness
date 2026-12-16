@@ -1,3 +1,3 @@
 import { clientBundle } from '../tsdown.client.ts'
 
-export default clientBundle('@anotherharness/ah-client-ui-schedule', ['lib/types/index.js'])
+export default clientBundle('@squidharness/squid-client-ui-schedule', ['lib/types/index.js'])

@@ -1,5 +1,5 @@
 /**
- * Real-process tests for `@anotherharness/ah-pwsh-local`: the LOCAL subprocess
+ * Real-process tests for `@squidharness/squid-pwsh-local`: the LOCAL subprocess
  * service plus a REAL pwsh executable, exercised through the executor seam
  * (`resolve` → `run`/`start`). These verify the world — actual PowerShell
  * runs, output capture, truncation and spill, deadlines, kill escalation, and
@@ -14,13 +14,13 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { afterAll, afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { PwshLocalExecutor, ENCODING_PREAMBLE, candidatePwshPaths, resolvePwshPath } from '@anotherharness/ah-pwsh-local'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import SubprocessRuntime from '@anotherharness/ah-subprocess'
-import type { SubprocessHandle, SubprocessOutcome, SubprocessOutputReader, SubprocessSpawnSpec } from '@anotherharness/ah-subprocess'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
-import type { ShellExecSpec, ShellExecution, ShellProcess, ShellRunResult } from '@anotherharness/ah-shell'
+import { Context } from '@squidharness/cordis'
+import { PwshLocalExecutor, ENCODING_PREAMBLE, candidatePwshPaths, resolvePwshPath } from '@squidharness/squid-pwsh-local'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import SubprocessRuntime from '@squidharness/squid-subprocess'
+import type { SubprocessHandle, SubprocessOutcome, SubprocessOutputReader, SubprocessSpawnSpec } from '@squidharness/squid-subprocess'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
+import type { ShellExecSpec, ShellExecution, ShellProcess, ShellRunResult } from '@squidharness/squid-shell'
 
 /** Historical foreground shorthand over the unified execute() seam. */
 async function run(x: { execute(spec: ShellExecSpec): Promise<ShellExecution> }, spec: ShellExecSpec): Promise<ShellRunResult> {
@@ -33,7 +33,7 @@ function start(x: { execute(spec: ShellExecSpec): Promise<ShellExecution> }, spe
 }
 
 
-const spillDir = mkdtempSync(join(tmpdir(), 'ah-pwsh-exec-spec-'))
+const spillDir = mkdtempSync(join(tmpdir(), 'squid-pwsh-exec-spec-'))
 
 afterAll(() => {
   rmSync(spillDir, { recursive: true, force: true })
@@ -59,12 +59,12 @@ function createContext(): Context {
 
 /** A private file barrier keeps the command alive until the test releases it. */
 function commandBarrier() {
-  const dir = mkdtempSync(join(tmpdir(), 'ah-pwsh-barrier-'))
+  const dir = mkdtempSync(join(tmpdir(), 'squid-pwsh-barrier-'))
   tempDirs.push(dir)
   const path = join(dir, 'release')
   return {
-    command: 'while (-not (Test-Path -LiteralPath $env:AH_TEST_RELEASE)) { Start-Sleep -Milliseconds 20 }',
-    env: { AH_TEST_RELEASE: path },
+    command: 'while (-not (Test-Path -LiteralPath $env:SQUID_TEST_RELEASE)) { Start-Sleep -Milliseconds 20 }',
+    env: { SQUID_TEST_RELEASE: path },
     release: () => { writeFileSync(path, '') },
   }
 }
@@ -155,7 +155,7 @@ describe('resolvePwshPath and candidatePwshPaths (pure, every platform)', () => 
   })
 
   it('returns the first EXISTING win32 candidate, else pwsh', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'ah-pwsh-resolve-'))
+    const dir = mkdtempSync(join(tmpdir(), 'squid-pwsh-resolve-'))
     tempDirs.push(dir)
     const store = join(dir, 'store')
     mkdirSync(store, { recursive: true })
@@ -173,7 +173,7 @@ describe('resolvePwshPath and candidatePwshPaths (pure, every platform)', () => 
   it('accepts a link-shaped PATH candidate whose target cannot be stat-ed', () => {
     // Store app execution aliases stat as EACCES but lstat as a link; a
     // dangling symlink reproduces that split on every platform.
-    const dir = mkdtempSync(join(tmpdir(), 'ah-pwsh-resolve-link-'))
+    const dir = mkdtempSync(join(tmpdir(), 'squid-pwsh-resolve-link-'))
     tempDirs.push(dir)
     const store = join(dir, 'store')
     mkdirSync(store, { recursive: true })
@@ -184,7 +184,7 @@ describe('resolvePwshPath and candidatePwshPaths (pure, every platform)', () => 
   })
 
   it('skips a directory candidate and falls through to the PATH-resolution default', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'ah-pwsh-resolve-dir-'))
+    const dir = mkdtempSync(join(tmpdir(), 'squid-pwsh-resolve-dir-'))
     tempDirs.push(dir)
     const store = join(dir, 'store')
     mkdirSync(join(store, 'pwsh.exe'), { recursive: true })
@@ -444,8 +444,8 @@ describe.skipIf(!hasPwsh)('PwshLocalExecutor.run', () => {
   })
 
   it('uses config cwd, overridable per call', async () => {
-    const first = mkdtempSync(join(tmpdir(), 'ah-pwsh-cwd-a-'))
-    const second = mkdtempSync(join(tmpdir(), 'ah-pwsh-cwd-b-'))
+    const first = mkdtempSync(join(tmpdir(), 'squid-pwsh-cwd-a-'))
+    const second = mkdtempSync(join(tmpdir(), 'squid-pwsh-cwd-b-'))
     tempDirs.push(first, second)
     const { bash } = await setup({ cwd: first })
     const fromConfig = await run(bash, bash.resolve({ command: '(Get-Location).Path' }))
@@ -536,31 +536,31 @@ describe.skipIf(!hasPwsh)('PwshLocalExecutor.run', () => {
 
   it('rejects on spawn failure (bad workdir)', async () => {
     const { bash } = await setup()
-    await expect(run(bash, bash.resolve({ command: 'Write-Output ok', workdir: '/nonexistent-ah' }))).rejects.toThrow(/ENOENT/)
+    await expect(run(bash, bash.resolve({ command: 'Write-Output ok', workdir: '/nonexistent-squid' }))).rejects.toThrow(/ENOENT/)
   })
 
-  it('resolve() carries stdin/env/ahEnv onto the spec, and run() threads them to the command', async () => {
+  it('resolve() carries stdin/env/squidEnv onto the spec, and run() threads them to the command', async () => {
     const { bash } = await setup()
     const spec = bash.resolve({
-      command: '$s = ([Console]::In.ReadToEnd()).TrimEnd(); Write-Output $s; Write-Output "[$env:SEAM_VAR][$env:AH_SEAM_VAR]"',
+      command: '$s = ([Console]::In.ReadToEnd()).TrimEnd(); Write-Output $s; Write-Output "[$env:SEAM_VAR][$env:SQUID_SEAM_VAR]"',
       stdin: 'piped\n',
       env: { SEAM_VAR: 'env-ok' },
-      ahEnv: { AH_SEAM_VAR: 'ah-ok' },
+      squidEnv: { SQUID_SEAM_VAR: 'squid-ok' },
     })
     // resolve() keeps the optional input/environment fields verbatim.
     expect(spec.stdin).toBe('piped\n')
     expect(spec.env).toEqual({ SEAM_VAR: 'env-ok' })
-    expect(spec.ahEnv).toEqual({ AH_SEAM_VAR: 'ah-ok' })
+    expect(spec.squidEnv).toEqual({ SQUID_SEAM_VAR: 'squid-ok' })
     const result = await run(bash, spec)
-    expect(lf(result.stdout.text)).toBe('piped\n[env-ok][ah-ok]\n')
+    expect(lf(result.stdout.text)).toBe('piped\n[env-ok][squid-ok]\n')
   })
 
-  it('resolve() omits stdin/env/ahEnv when the request supplies none', async () => {
+  it('resolve() omits stdin/env/squidEnv when the request supplies none', async () => {
     const { bash } = await setup()
     const spec = bash.resolve({ command: 'Write-Output ok' })
     expect('stdin' in spec).toBe(false)
     expect('env' in spec).toBe(false)
-    expect('ahEnv' in spec).toBe(false)
+    expect('squidEnv' in spec).toBe(false)
   })
 })
 
@@ -586,16 +586,16 @@ describe.skipIf(!hasPwsh)('PwshLocalExecutor.start (background process handles)'
   it('threads stdin and extra env into a background process', async () => {
     const { bash } = await setup()
     const proc = (await start(bash, bash.resolve({
-      command: '$s = ([Console]::In.ReadToEnd()).TrimEnd(); Write-Output $s; Write-Output "[$env:BG_VAR][$env:AH_BG_VAR]"',
+      command: '$s = ([Console]::In.ReadToEnd()).TrimEnd(); Write-Output $s; Write-Output "[$env:BG_VAR][$env:SQUID_BG_VAR]"',
       stdin: 'bg-stdin\n',
       env: { BG_VAR: 'bg-env' },
-      ahEnv: { AH_BG_VAR: 'bg-ah-env' },
+      squidEnv: { SQUID_BG_VAR: 'bg-squid-env' },
     })))
     await proc.done
     expect(proc.status).toBe('completed')
     expect(proc.signal).toBeNull()
     expect(proc.exitCode).toBe(0)
-    expect(lf(proc.readOutput().delta)).toBe('bg-stdin\n[bg-env][bg-ah-env]\n')
+    expect(lf(proc.readOutput().delta)).toBe('bg-stdin\n[bg-env][bg-squid-env]\n')
   })
 
   it('readOutput is consuming: increments are never re-delivered, and reads stay valid after exit', async ({ task }) => {
@@ -699,7 +699,7 @@ describe.skipIf(!hasPwsh)('PwshLocalExecutor.start (background process handles)'
 
   it('an asynchronous creation failure settles as killed with a stage-neutral note', async () => {
     const { bash } = await setup()
-    const proc = (await start(bash, bash.resolve({ command: 'Write-Output ok', workdir: '/nonexistent-ah' })))
+    const proc = (await start(bash, bash.resolve({ command: 'Write-Output ok', workdir: '/nonexistent-squid' })))
     // done resolves (never rejects) even though the process never ran.
     await expect(proc.done).resolves.toBeUndefined()
     expect(proc.status).toBe('killed')

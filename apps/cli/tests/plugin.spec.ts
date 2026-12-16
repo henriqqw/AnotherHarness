@@ -3,20 +3,20 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, onTestFinished, vi } from 'vitest'
-import { getAhRuntimeVersion, initProfile, PROFILE_TEMPLATES, readProfileVersionExemptions } from '@anotherharness/ah-app-boot'
-import { runPluginCommand, runProfilePnpm } from '@anotherharness/ah-plugin-manager/operations'
+import { getSquidRuntimeVersion, initProfile, PROFILE_TEMPLATES, readProfileVersionExemptions } from '@squidharness/squid-app-boot'
+import { runPluginCommand, runProfilePnpm } from '@squidharness/squid-plugin-manager/operations'
 import { runPlugin } from '../src/plugin.ts'
 
 vi.mock('../src/profile-boot.ts', () => ({ INSTALL_ANCHOR: '/installation/package.json' }))
-vi.mock('@anotherharness/ah-plugin-manager/operations', async importOriginal => ({
-  ...await importOriginal<typeof import('@anotherharness/ah-plugin-manager/operations')>(),
+vi.mock('@squidharness/squid-plugin-manager/operations', async importOriginal => ({
+  ...await importOriginal<typeof import('@squidharness/squid-plugin-manager/operations')>(),
   runPluginCommand: vi.fn(),
   runProfilePnpm: vi.fn(),
 }))
 
 function fixture() {
   const home = mkdtempSync(join(tmpdir(), 'cli-version-exemptions-'))
-  vi.stubEnv('AH_HOME', home)
+  vi.stubEnv('SQUID_HOME', home)
   const stdout = vi.spyOn(process.stdout, 'write').mockImplementation(() => true)
   const stderr = vi.spyOn(process.stderr, 'write').mockImplementation(() => true)
   onTestFinished(() => {
@@ -31,10 +31,10 @@ function fixture() {
 
 it('requires explicit acknowledgement, grants only the exact pair, lists and revokes it without pnpm', async () => {
   const { dir, stdout, stderr } = fixture()
-  const runtime = getAhRuntimeVersion()
-  expect(await runPlugin('test', ['allow-version', '@example/plugin@1.2.3', '--ah-version', runtime, '--accept-risk'])).toBe(0)
+  const runtime = getSquidRuntimeVersion()
+  expect(await runPlugin('test', ['allow-version', '@example/plugin@1.2.3', '--squid-version', runtime, '--accept-risk'])).toBe(0)
   expect(stderr.mock.calls.map(call => call[0]).join('')).toMatchInlineSnapshot(`
-    "ah: warning: allowing incompatible plugin versions can break the application or corrupt data. Approval applies only to the exact package and AH versions.
+    "squid: warning: allowing incompatible plugin versions can break the application or corrupt data. Approval applies only to the exact package and SQUID versions.
     "
   `)
   expect(stderr.mock.invocationCallOrder[0]).toBeLessThan(stdout.mock.invocationCallOrder[0]!)
@@ -42,23 +42,23 @@ it('requires explicit acknowledgement, grants only the exact pair, lists and rev
   expect(JSON.parse(readFileSync(join(dir, 'compatibility.json'), 'utf8'))).toEqual({ '@example/plugin@1.2.3': [runtime] })
   expect(await runPlugin('test', ['version-exemptions'])).toBe(0)
   expect(stdout).toHaveBeenLastCalledWith(JSON.stringify({ '@example/plugin@1.2.3': [runtime] }, undefined, 2) + '\n')
-  expect(await runPlugin('test', ['revoke-version', '@example/plugin@1.2.3', `--ah-version=${runtime}`])).toBe(0)
+  expect(await runPlugin('test', ['revoke-version', '@example/plugin@1.2.3', `--squid-version=${runtime}`])).toBe(0)
   expect(readProfileVersionExemptions(dir)).toEqual({})
   expect(runPluginCommand).not.toHaveBeenCalled()
 })
 
 it.each([
-  ['allow-version', 'plugin@1.2.3', '--ah-version', 'CURRENT'],
+  ['allow-version', 'plugin@1.2.3', '--squid-version', 'CURRENT'],
   ['allow-version', 'plugin@1.2.3', '--accept-risk'],
-  ['allow-version', 'plugin@^1.2.3', '--ah-version', 'CURRENT', '--accept-risk'],
-  ['allow-version', 'plugin@1.2.3', '--ah-version', '999.0.0', '--accept-risk'],
-  ['allow-version', 'plugin@1.2.3', '--ah-version', 'CURRENT', '--accept-risk=false'],
-  ['allow-version', 'plugin@1.2.3', '--ah-version', 'CURRENT', '--accept-risk', '--accept-risk'],
+  ['allow-version', 'plugin@^1.2.3', '--squid-version', 'CURRENT', '--accept-risk'],
+  ['allow-version', 'plugin@1.2.3', '--squid-version', '999.0.0', '--accept-risk'],
+  ['allow-version', 'plugin@1.2.3', '--squid-version', 'CURRENT', '--accept-risk=false'],
+  ['allow-version', 'plugin@1.2.3', '--squid-version', 'CURRENT', '--accept-risk', '--accept-risk'],
   ['revoke-version', 'plugin@1.2.3'],
   ['version-exemptions', 'extra'],
 ])('rejects malformed or unacknowledged exemption command %j', async (...arguments_) => {
   const { dir, stderr } = fixture()
-  const args = arguments_.map(value => value === 'CURRENT' ? getAhRuntimeVersion() : value)
+  const args = arguments_.map(value => value === 'CURRENT' ? getSquidRuntimeVersion() : value)
   expect(await runPlugin('test', args)).toBe(1)
   expect(stderr).toHaveBeenCalled()
   expect(existsSync(join(dir, 'compatibility.json'))).toBe(false)
@@ -80,19 +80,19 @@ it.each([0, 1])('forwards ordinary pnpm output and exit status %s', async (exitC
   expect(await runPlugin('test', ['list'])).toBe(exitCode)
   expect(stdout).toHaveBeenCalledWith('pnpm output')
   if (exitCode === 0) expect(stderr).not.toHaveBeenCalled()
-  else expect(stderr).toHaveBeenCalledWith('ah: plugin command failed; diagnostics: /profile/log\n')
+  else expect(stderr).toHaveBeenCalledWith('squid: plugin command failed; diagnostics: /profile/log\n')
 })
 
 it('names the exact grant command for each package a compatibility check refused', async () => {
   const { stderr } = fixture()
   vi.mocked(runPluginCommand).mockResolvedValue({
     exitCode: 1, output: '', truncated: false, logPath: '/profile/log',
-    incompatible: [{ name: '@example/plugin', version: '1.2.3', runtimeVersion: '0.1.0', peers: { '@anotherharness/ah': '^9.0.0' } }],
+    incompatible: [{ name: '@example/plugin', version: '1.2.3', runtimeVersion: '0.1.0', peers: { '@squidharness/squid': '^9.0.0' } }],
   })
   expect(await runPlugin('test', ['add', '@example/plugin'])).toBe(1)
   expect(stderr.mock.calls.map(call => call[0])).toEqual([
-    'ah: to accept the risk, run: ah plugin --profile test allow-version @example/plugin@1.2.3 --ah-version 0.1.0 --accept-risk\n',
-    'ah: plugin command failed; diagnostics: /profile/log\n',
+    'squid: to accept the risk, run: squid plugin --profile test allow-version @example/plugin@1.2.3 --squid-version 0.1.0 --accept-risk\n',
+    'squid: plugin command failed; diagnostics: /profile/log\n',
   ])
 })
 
@@ -123,14 +123,14 @@ it('uses the installation package runtime without changing CLI authentication or
 it.each([
   ['list'], ['add', 'example-plugin'],
   ['version-exemptions'],
-  ['allow-version', 'example-plugin@1.2.3', '--ah-version', 'CURRENT', '--accept-risk'],
-  ['revoke-version', 'example-plugin@1.2.3', '--ah-version', 'CURRENT'],
+  ['allow-version', 'example-plugin@1.2.3', '--squid-version', 'CURRENT', '--accept-risk'],
+  ['revoke-version', 'example-plugin@1.2.3', '--squid-version', 'CURRENT'],
 ])('requires Desktop initialization before %j without creating a profile', async (...arguments_) => {
   const { home, stderr } = fixture()
-  const args = arguments_.map(value => value === 'CURRENT' ? getAhRuntimeVersion() : value)
+  const args = arguments_.map(value => value === 'CURRENT' ? getSquidRuntimeVersion() : value)
   expect(await runPlugin('desktop', args)).toBe(1)
   expect(stderr.mock.calls.map(call => call[0]).join('')).toMatchInlineSnapshot(`
-    "ah: Error: Open AnotherHarness Desktop once to initialize its profile, then fully quit it before running ah plugin --profile desktop.
+    "squid: Error: Open SQUID Desktop once to initialize its profile, then fully quit it before running squid plugin --profile desktop.
     "
   `)
   expect(existsSync(join(home, 'profiles', 'desktop'))).toBe(false)
@@ -164,11 +164,11 @@ it('applies version approvals to the existing Desktop profile without replacing 
   const dir = join(home, 'profiles', 'desktop')
   initProfile(dir, PROFILE_TEMPLATES.web!.bundles)
   const manifest = readFileSync(join(dir, 'package.json'), 'utf8')
-  const runtime = getAhRuntimeVersion()
-  expect(await runPlugin('desktop', ['allow-version', 'example-plugin@1.2.3', '--ah-version', runtime, '--accept-risk'])).toBe(0)
+  const runtime = getSquidRuntimeVersion()
+  expect(await runPlugin('desktop', ['allow-version', 'example-plugin@1.2.3', '--squid-version', runtime, '--accept-risk'])).toBe(0)
   expect(readProfileVersionExemptions(dir)).toEqual({ 'example-plugin@1.2.3': [runtime] })
   expect(await runPlugin('desktop', ['version-exemptions'])).toBe(0)
-  expect(await runPlugin('desktop', ['revoke-version', 'example-plugin@1.2.3', '--ah-version', runtime])).toBe(0)
+  expect(await runPlugin('desktop', ['revoke-version', 'example-plugin@1.2.3', '--squid-version', runtime])).toBe(0)
   expect(readProfileVersionExemptions(dir)).toEqual({})
   expect(readFileSync(join(dir, 'package.json'), 'utf8')).toBe(manifest)
   expect(existsSync(join(dir, 'package.json.lock'))).toBe(false)

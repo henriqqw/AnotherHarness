@@ -1,15 +1,15 @@
 /** Test-only direct Remote face over the Session Controller's internal controllers. */
 import type { SessionControllerInternals } from '../src/index.ts'
 
-import { SessionLogOffset } from '@anotherharness/ah-session'
-import type { Context } from '@anotherharness/cordis'
-import type { ModelSelection as AgentModelSelection } from '@anotherharness/ah-agent'
+import { SessionLogOffset } from '@squidharness/squid-session'
+import type { Context } from '@squidharness/cordis'
+import type { ModelSelection as AgentModelSelection } from '@squidharness/squid-agent'
 import type {
   AdmittedPromptContentPart,
   AttachmentAdmissionPart,
   ImageAttachmentLimits,
-} from '@anotherharness/ah-attachment'
-import type { SessionEvent, SessionHeader, SessionId } from '@anotherharness/ah-session'
+} from '@squidharness/squid-attachment'
+import type { SessionEvent, SessionHeader, SessionId } from '@squidharness/squid-session'
 import type { SessionProjectionsValue } from '../src/types.ts'
 import {
   SessionPersistenceNotFoundError,
@@ -22,15 +22,15 @@ import {
   type SessionPersistenceOpenOptions,
   type SessionPersistenceSnapshot,
   type SessionPersistenceStatOptions,
-} from '@anotherharness/ah-session-persistence'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SessionQueryEngine from '@anotherharness/ah-session-query'
+} from '@squidharness/squid-session-persistence'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SessionQueryEngine from '@squidharness/squid-session-query'
 import { vi } from 'vitest'
 import {
   RemoteError,
   remoteErrorOf,
   type RemoteResult,
-} from '@anotherharness/ah-typert-protocol'
+} from '@squidharness/squid-typert-protocol'
 import SessionController from '../src/index.ts'
 import type {
   ModelCatalog,

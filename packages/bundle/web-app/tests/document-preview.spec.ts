@@ -3,20 +3,20 @@ import { mkdtemp, readFile, realpath, rm, symlink, writeFile } from 'node:fs/pro
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include, { applyEntryPatches } from '@anotherharness/cordis-plugin-include'
-import { loadOverlayPatches } from '@anotherharness/ah-app-boot'
-import WorkspaceFiles, { type WorkspaceFileScope } from '@anotherharness/ah-api-workspace-files'
-import OfficeToPdf from '@anotherharness/ah-office-to-pdf'
-import * as DocumentPreview from '@anotherharness/ah-client-ui-sidebar-documentpreview'
-import type { IndexInjection } from '@anotherharness/ah-host-webserver'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import SandboxPolicyService from '@anotherharness/ah-sandbox-policy'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import { FsError } from '@anotherharness/ah-fs'
-import TypertRegistry from '@anotherharness/ah-typert-registry'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include, { applyEntryPatches } from '@squidharness/cordis-plugin-include'
+import { loadOverlayPatches } from '@squidharness/squid-app-boot'
+import WorkspaceFiles, { type WorkspaceFileScope } from '@squidharness/squid-api-workspace-files'
+import OfficeToPdf from '@squidharness/squid-office-to-pdf'
+import * as DocumentPreview from '@squidharness/squid-client-ui-sidebar-documentpreview'
+import type { IndexInjection } from '@squidharness/squid-host-webserver'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import SandboxPolicyService from '@squidharness/squid-sandbox-policy'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import { FsError } from '@squidharness/squid-fs'
+import TypertRegistry from '@squidharness/squid-typert-registry'
 import type { Converter, ConverterOptions } from '@deepseek-ai/libreoffice-kit'
 import { expect, it, onTestFinished, vi } from 'vitest'
 
@@ -24,7 +24,7 @@ const kit = vi.hoisted(() => ({ create: vi.fn<(options?: ConverterOptions) => Pr
 vi.mock('@deepseek-ai/libreoffice-kit', () => ({ createConverter: kit.create }))
 
 it('loads the shipped Office rows with separately patched settings and authorized PDF output', async () => {
-  const directory = await realpath(await mkdtemp(join(tmpdir(), 'ah-web-office-')))
+  const directory = await realpath(await mkdtemp(join(tmpdir(), 'squid-web-office-')))
   const ctx = new Context()
   onTestFinished(async () => {
     try { await ctx.fiber.dispose() }
@@ -32,8 +32,8 @@ it('loads the shipped Office rows with separately patched settings and authorize
   })
   const configPath = join(directory, 'cordis.yml')
   const expectedRows = {
-    'office-to-pdf': '@anotherharness/ah-office-to-pdf',
-    'ui-sidebar-documentpreview': '@anotherharness/ah-client-ui-sidebar-documentpreview',
+    'office-to-pdf': '@squidharness/squid-office-to-pdf',
+    'ui-sidebar-documentpreview': '@squidharness/squid-client-ui-sidebar-documentpreview',
   }
   const rows = loadOverlayPatches('web-office-test', fileURLToPath(new URL('../cordis.patch.yml', import.meta.url)))
     .flatMap(patch => patch.insert ?? []).filter(row => row.id !== undefined && Object.hasOwn(expectedRows, row.id))
@@ -46,12 +46,12 @@ it('loads the shipped Office rows with separately patched settings and authorize
   ], (message) => { throw new Error(message) })
   expect(configured.find(row => row.id === 'ui-sidebar-documentpreview')!.config).toEqual(clientConfig)
   await writeFile(configPath, JSON.stringify([
-    { name: '@anotherharness/ah-session' },
-    { name: '@anotherharness/ah-session-projection' },
-    { name: '@anotherharness/ah-sandbox-policy', config: { workspaceRoot: directory } },
-    { name: '@anotherharness/ah-fs-local', config: { cwd: directory } },
-    { name: '@anotherharness/ah-typert-registry' },
-    { name: '@anotherharness/ah-api-workspace-files', config: { maxFileBytes: 1 } },
+    { name: '@squidharness/squid-session' },
+    { name: '@squidharness/squid-session-projection' },
+    { name: '@squidharness/squid-sandbox-policy', config: { workspaceRoot: directory } },
+    { name: '@squidharness/squid-fs-local', config: { cwd: directory } },
+    { name: '@squidharness/squid-typert-registry' },
+    { name: '@squidharness/squid-api-workspace-files', config: { maxFileBytes: 1 } },
     ...configured,
   ]))
   const pdf = Buffer.from('%PDF-1.7\nLoader preview\n%%EOF\n')
@@ -71,14 +71,14 @@ it('loads the shipped Office rows with separately patched settings and authorize
   ctx.loader.builtins.include = Include
   // Loader's native imports must share the test's source-plane Service classes.
   const modules = new Map<string, unknown>([
-    ['@anotherharness/ah-session', SessionStore],
-    ['@anotherharness/ah-session-projection', SessionProjectionRegistry],
-    ['@anotherharness/ah-sandbox-policy', SandboxPolicyService],
-    ['@anotherharness/ah-fs-local', LocalFileSystem],
-    ['@anotherharness/ah-typert-registry', TypertRegistry],
-    ['@anotherharness/ah-api-workspace-files', WorkspaceFiles],
-    ['@anotherharness/ah-office-to-pdf', OfficeToPdf],
-    ['@anotherharness/ah-client-ui-sidebar-documentpreview', DocumentPreview],
+    ['@squidharness/squid-session', SessionStore],
+    ['@squidharness/squid-session-projection', SessionProjectionRegistry],
+    ['@squidharness/squid-sandbox-policy', SandboxPolicyService],
+    ['@squidharness/squid-fs-local', LocalFileSystem],
+    ['@squidharness/squid-typert-registry', TypertRegistry],
+    ['@squidharness/squid-api-workspace-files', WorkspaceFiles],
+    ['@squidharness/squid-office-to-pdf', OfficeToPdf],
+    ['@squidharness/squid-client-ui-sidebar-documentpreview', DocumentPreview],
   ])
   ctx.loader.internal = {
     version: 'v2',
@@ -94,7 +94,7 @@ it('loads the shipped Office rows with separately patched settings and authorize
   const injections: IndexInjection[] = []
   ctx.emit('webserver/index-inject', injections)
   expect(injections).toEqual([
-    { kind: 'global', name: '__AH_DOCUMENT_PREVIEW_CONFIG__', value: clientConfig },
+    { kind: 'global', name: '__SQUID_DOCUMENT_PREVIEW_CONFIG__', value: clientConfig },
   ])
 
   const id = SessionId('office-loader')

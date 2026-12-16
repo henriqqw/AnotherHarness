@@ -4,10 +4,10 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterEach, beforeEach, describe, expect, it, onTestFailed, vi } from 'vitest'
-import { createMessage, createUserMessage } from '@anotherharness/ah-llm'
-import type {} from '@anotherharness/ah-api-terminal-controller'
-import type { SubprocessTerminalHandle } from '@anotherharness/ah-subprocess'
-import { createProcessInspector, type ProcessIdentity } from '@anotherharness/ah-subprocess-local/src/process-inspector.ts'
+import { createMessage, createUserMessage } from '@squidharness/squid-llm'
+import type {} from '@squidharness/squid-api-terminal-controller'
+import type { SubprocessTerminalHandle } from '@squidharness/squid-subprocess'
+import { createProcessInspector, type ProcessIdentity } from '@squidharness/squid-subprocess-local/src/process-inspector.ts'
 import { compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { openSettings, connectFreshWorkspace, saveFailureShot } from './support.ts'
 
@@ -114,7 +114,7 @@ describe.skipIf(process.platform === 'win32')('Web sidebar terminal', () => {
     }
   })
 
-  it('preserves program palettes and keeps ANSI text and cursors readable across AH themes', async () => {
+  it('preserves program palettes and keeps ANSI text and cursors readable across SQUID themes', async () => {
     onTestFailed(() => saveFailureShot(page, 'terminal-colors'))
     await page.emulateMedia({ colorScheme: 'light' })
     await openTerminal(page)
@@ -206,7 +206,7 @@ describe.skipIf(process.platform === 'win32')('Web sidebar terminal', () => {
     const process = processIdentity(0)
     const terminal = page.locator('[data-sidebar-terminal]')
     const screen = page.locator('.xterm-rows:visible')
-    await command(page, "AH_THEME_PROBE=retained; PS1=''; printf '\\033cTHEME_CONTENT_RETAINED\\n'")
+    await command(page, "SQUID_THEME_PROBE=retained; PS1=''; printf '\\033cTHEME_CONTENT_RETAINED\\n'")
     await expect.poll(() => screen.innerText()).toContain('THEME_CONTENT_RETAINED')
     const readColors = () => terminal.evaluate((root) => {
       const xterm = root.querySelector('.xterm')!
@@ -238,7 +238,7 @@ describe.skipIf(process.platform === 'win32')('Web sidebar terminal', () => {
     await page.emulateMedia({ colorScheme: 'light' })
     await expect.poll(readColors).toEqual(light)
     await expect.poll(() => screen.innerText()).toContain('THEME_CONTENT_RETAINED')
-    await command(page, 'printf "THEME_STATE:%s\\n" "$AH_THEME_PROBE"')
+    await command(page, 'printf "THEME_STATE:%s\\n" "$SQUID_THEME_PROBE"')
     await expect.poll(() => screen.innerText()).toContain('THEME_STATE:retained')
     expect(handles).toHaveLength(1)
     expect(alive(process)).toBe(true)
@@ -293,14 +293,14 @@ describe.skipIf(process.platform === 'win32')('Web sidebar terminal', () => {
     await expect.poll(async () => await screen.innerText()).toContain('TERMINAL_READY')
     const aria = await terminal.ariaSnapshot()
     await compareOrRefreshGolden(expected, aria, webSnapshotMode())
-    await command(page, "printf 'AH_PID:%s\\n' \"$$\"")
-    await expect.poll(async () => await screen.innerText()).toMatch(/AH_PID:\d+/u)
-    const pid = Number((await screen.innerText()).match(/AH_PID:(\d+)/u)?.[1])
+    await command(page, "printf 'SQUID_PID:%s\\n' \"$$\"")
+    await expect.poll(async () => await screen.innerText()).toMatch(/SQUID_PID:\d+/u)
+    const pid = Number((await screen.innerText()).match(/SQUID_PID:(\d+)/u)?.[1])
     const firstProcess = processIdentity(0)
     expect(alive(firstProcess)).toBe(true)
-    await command(page, 'ah_terminal_completion_probe(){ printf "completed_from_shell\\n"; }')
+    await command(page, 'squid_terminal_completion_probe(){ printf "completed_from_shell\\n"; }')
     await page.keyboard.press('Control+l')
-    await page.keyboard.insertText('ah_terminal_completion_pro')
+    await page.keyboard.insertText('squid_terminal_completion_pro')
     await page.keyboard.press('Tab')
     await page.keyboard.press('Enter')
     await expect.poll(async () => await screen.innerText()).toContain('completed_from_shell')
@@ -396,7 +396,7 @@ describe.skipIf(process.platform === 'win32')('Web sidebar terminal', () => {
     expect(handles).toHaveLength(0)
     await selector.click()
     await page.getByRole('menuitem', { name: 'sh', exact: true }).click()
-    expect(await page.evaluate(() => localStorage.getItem('ah.terminal.shell'))).toBe('/bin/sh')
+    expect(await page.evaluate(() => localStorage.getItem('squid.terminal.shell'))).toBe('/bin/sh')
     await page.locator('.xterm-helper-textarea:visible').waitFor()
     await command(page, "printf 'CHOSEN_SHELL:%s\\n' \"$0\"")
     const screen = page.locator('.xterm-rows:visible')
@@ -465,7 +465,7 @@ describe.skipIf(process.platform === 'win32')('Web sidebar terminal', () => {
     expect(await second.locator('.xterm-rows:visible').innerText()).not.toContain('WINDOW_A')
     expect(await page.locator('.xterm-rows:visible').innerText()).not.toContain('WINDOW_B')
     const bindings = () => page.evaluate(() => Object.keys(localStorage)
-      .filter(key => key.startsWith('ah.terminal.binding.v1.')).map(key => localStorage.getItem(key)))
+      .filter(key => key.startsWith('squid.terminal.binding.v1.')).map(key => localStorage.getItem(key)))
     const saved = await bindings()
     expect(saved).toHaveLength(2)
     const selected = second.locator('[data-dockkit-tab][aria-selected="true"]')

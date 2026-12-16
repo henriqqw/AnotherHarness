@@ -8,6 +8,6 @@
  */
 export function profileWorkerBanner(format: 'cjs' | 'esm'): string {
   return format === 'cjs'
-    ? '"use strict";\nrequire("@anotherharness/ah-app-boot/worker/profile-resolution-bootstrap");'
-    : 'import "@anotherharness/ah-app-boot/worker/profile-resolution-bootstrap";'
+    ? '"use strict";\nrequire("@squidharness/squid-app-boot/worker/profile-resolution-bootstrap");'
+    : 'import "@squidharness/squid-app-boot/worker/profile-resolution-bootstrap";'
 }

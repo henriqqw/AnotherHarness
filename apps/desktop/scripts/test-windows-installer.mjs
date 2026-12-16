@@ -34,23 +34,23 @@ const signingEnvironment = process.argv.includes('--signed') ? loadDesktopPackag
 const signingRun = process.argv.includes('--signed')
   ? createPackagingRun(join(output, 'packaging-runs'), { target: 'installer-test' }) : undefined
 const sign = process.argv.includes('--signed') ? createWindowsTokenSigner({
-  certificateFile: signingEnvironment.AH_DESKTOP_WINDOWS_CER_FILE,
-  signTool: signingEnvironment.AH_DESKTOP_WINDOWS_SIGNTOOL,
-  tokenPin: signingEnvironment.AH_DESKTOP_WINDOWS_TOKEN_PIN,
-  keyContainer: signingEnvironment.AH_DESKTOP_WINDOWS_KEY_CONTAINER,
+  certificateFile: signingEnvironment.SQUID_DESKTOP_WINDOWS_CER_FILE,
+  signTool: signingEnvironment.SQUID_DESKTOP_WINDOWS_SIGNTOOL,
+  tokenPin: signingEnvironment.SQUID_DESKTOP_WINDOWS_TOKEN_PIN,
+  keyContainer: signingEnvironment.SQUID_DESKTOP_WINDOWS_KEY_CONTAINER,
   runDirectory: signingRun.directory,
 }) : undefined
 let succeeded = false
 try {
   Object.assign(process.env, {
-    AH_DESKTOP_APP_ID: `com.deepseek.harness.installertest.n${id}`,
-    AH_DESKTOP_TARGET_PLATFORM: 'win32', AH_DESKTOP_TARGET_ARCH: 'x64',
-    AH_DESKTOP_UNSIGNED: '1', CSC_IDENTITY_AUTO_DISCOVERY: 'false', ELECTRON_BUILDER_7Z_FILTER: 'BCJ',
-    AH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: signingEnvironment.AH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN
+    SQUID_DESKTOP_APP_ID: `com.deepseek.harness.installertest.n${id}`,
+    SQUID_DESKTOP_TARGET_PLATFORM: 'win32', SQUID_DESKTOP_TARGET_ARCH: 'x64',
+    SQUID_DESKTOP_UNSIGNED: '1', CSC_IDENTITY_AUTO_DISCOVERY: 'false', ELECTRON_BUILDER_7Z_FILTER: 'BCJ',
+    SQUID_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: signingEnvironment.SQUID_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN
       ?? 'https://test.example.com',
-    AH_DESKTOP_MANDATORY_UPDATE_CONFIG: signingEnvironment.AH_DESKTOP_MANDATORY_UPDATE_CONFIG
+    SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG: signingEnvironment.SQUID_DESKTOP_MANDATORY_UPDATE_CONFIG
       ?? JSON.stringify({ allowedAuthOrigins: ['https://login.example.com'] }),
-    ...signingRun ? { AH_DESKTOP_PACKAGING_RUN_DIR: signingRun.directory } : {},
+    ...signingRun ? { SQUID_DESKTOP_PACKAGING_RUN_DIR: signingRun.directory } : {},
   })
   const { createElectronBuilderConfig } = await import('../electron-builder.config.mjs')
   const childOptions = { env: scrubWindowsSigningEnvironment(process.env), windowsHide: true, maxBuffer: 8 * 1024 * 1024 }

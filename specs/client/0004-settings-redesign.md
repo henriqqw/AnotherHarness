@@ -167,7 +167,7 @@ The undo toast is the existing `Toast` with an action. Primitives own no copy: l
 - **New slot.** `settings.models.top` is a list with the footer's owner props, rendered above the providers. ui-llm-limits registers the Combos section there and the "Fallback for other models" card in `settings.models.footer`. Both registrations sit inside `ctx.configForms.whileServed(['llm-fallback'], …)` and write through one form. The F2 chain editor card (F2 UI, pending) moves into that footer card.
 - **Display names.** In `directoryEntries`, a catalog route is declared with `catalogProvider(id)?.name ?? id` (`packages/llm/llm-pi-ai/src/index.ts:143`). A profile without a `displayName` reports that same name from `providerInfo`.
 - **Profile icon.** pi-ai profiles gain `icon?: string`: a `data:image/png`, `data:image/x-icon`, or `data:image/svg+xml` base64 URI whose decoded size is at most 64 KB. The Host schema refuses anything else.
-- **Site icon fetch.** `ah-llm-health` ([spec llm/0004](../llm/0004-provider-health-check.md)) gains `@Remote('siteIcon') siteIcon({ provider }): Promise<{ icon: string }>`. A new base method, `LlmAdapter.endpointOrigin(provider): string | undefined`, supplies the origin.
+- **Site icon fetch.** `squid-llm-health` ([spec llm/0004](../llm/0004-provider-health-check.md)) gains `@Remote('siteIcon') siteIcon({ provider }): Promise<{ icon: string }>`. A new base method, `LlmAdapter.endpointOrigin(provider): string | undefined`, supplies the origin.
   - **Request.** One `GET {origin}/favicon.ico` with no credential and only the attribution `user-agent`. It follows at most three same-origin redirects, within the llm/0004 timeout.
   - **Accepted content.** The format is sniffed from the bytes (PNG signature, ICO header, or an `svg` root element), and the read stops at 64 KB.
   - **Errors.** `provider-icon/not-found`, `provider-icon/unsupported`, `provider-icon/too-large`, and `provider-icon/unreachable`.
@@ -214,7 +214,7 @@ The URL heuristic picks Anthropic Messages when the path ends in `/anthropic` or
 
 ### Goldens
 
-Changed `test:web` outputs are refreshed only on Linux, never on Windows, with `AH_SNAPSHOT=refresh pnpm run test:web`; CI replays them on Linux. The expected outputs that change are:
+Changed `test:web` outputs are refreshed only on Linux, never on Windows, with `SQUID_SNAPSHOT=refresh pnpm run test:web`; CI replays them on Linux. The expected outputs that change are:
 - settings: `settings-chrome`, `settings-appearance`;
 - models: `models-settings`, `models-settings-recovery`, `deepseek-messages-settings`, `default-model`;
 - other pages: `usage-dashboard`, `agent-preset-selection`, `agent-preset-authoring`, `plugin-config`, `plugin-manager`, `shortcuts`;
@@ -285,7 +285,7 @@ No setting is removed or renamed, so no upgrade-guide entry is needed.
 | AC-23 | `pnpm run verify-client-ui-i18n` and each package's locale test (`packages/client/ui-settings-general/tests/locales.client.spec.ts` for the shell) | ☑ shell; page dictionaries with each page |
 | AC-24 | `apps/web/tests/settings-chrome.e2e.ts` (network log), `packages/llm/llm-health/tests/explicit-only.spec.ts` | ☑ shell web check; health with Models |
 
-Each test name contains its criterion ID. Additional checks: `test:gui`, `AH_SNAPSHOT=replay pnpm run test:web`, `gen-client-catalog`, `gen-config-catalog`, and the root `AGENTS.md` gates.
+Each test name contains its criterion ID. Additional checks: `test:gui`, `SQUID_SNAPSHOT=replay pnpm run test:web`, `gen-client-catalog`, `gen-config-catalog`, and the root `AGENTS.md` gates.
 
 ## Open questions
 

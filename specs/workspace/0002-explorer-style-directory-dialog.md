@@ -89,10 +89,10 @@ A row's tooltip shows its path; the row of the folder on screen is highlighted. 
 
 ## Contracts
 
-- `@anotherharness/ah-host-directory-picker`: `DirectoryPlace { kind, name, path, status }` with `kind` in `home | desktop | documents | downloads | root | drive | network-drive | volume | wsl-distribution` and `status` in `ready | unchecked | unavailable | stopped`; `DirectoryPlaces { host: 'windows' | 'wsl' | 'macos' | 'linux'; places }`; new required `DirectoryPickerBrowseCapability.places(signal?)`; `list` accepts the translated forms; error code `directory-unreachable` with `reason` in `timeout | other-distribution | windows-path | posix-path`.
+- `@squidharness/squid-host-directory-picker`: `DirectoryPlace { kind, name, path, status }` with `kind` in `home | desktop | documents | downloads | root | drive | network-drive | volume | wsl-distribution` and `status` in `ready | unchecked | unavailable | stopped`; `DirectoryPlaces { host: 'windows' | 'wsl' | 'macos' | 'linux'; places }`; new required `DirectoryPickerBrowseCapability.places(signal?)`; `list` accepts the translated forms; error code `directory-unreachable` with `reason` in `timeout | other-distribution | windows-path | posix-path`.
 - Remote `directoryPicker`: new verb `places`; new wire code `directory-picker/unreachable` with details `{ path, reason }`.
 - Client: `ctx.uiWorkspace.listPlaces(signal?)`; the browse flow reads `useWorkspaces` for recents.
-- Config of `ah-host-directory-picker-browse`: `discoverPlaces` (boolean, default `true`), `probeTimeoutMs` (natural, ≥ 100, default 3000), `listTimeoutMs` (natural, ≥ 1000, default 15000).
+- Config of `squid-host-directory-picker-browse`: `discoverPlaces` (boolean, default `true`), `probeTimeoutMs` (natural, ≥ 100, default 3000), `listTimeoutMs` (natural, ≥ 1000, default 15000).
 - Session log, model-visible input, and persistence: none. No network activity: discovery uses in-process Win32 calls, `wsl.exe` list commands, and local file reads.
 
 ## Design

@@ -9,10 +9,10 @@
  * with `removedCount` and marks a cancellation `outcome: 'canceled'`, which
  * separates a turn claiming its input from work being dropped unrun.
  *
- * @module @anotherharness/ah-agent/consumed-work
+ * @module @squidharness/squid-agent/consumed-work
  */
 
-import type { SessionEvent, TurnEndReason } from '@anotherharness/ah-session'
+import type { SessionEvent, TurnEndReason } from '@squidharness/squid-session'
 
 /** How one agent log accounts for the work it consumed. */
 export interface ConsumedWork {

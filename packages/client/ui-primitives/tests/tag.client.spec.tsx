@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Tag } from '@anotherharness/ah-client-ui-primitives'
-import type { TagTone } from '@anotherharness/ah-client-ui-primitives'
+import { Tag } from '@squidharness/squid-client-ui-primitives'
+import type { TagTone } from '@squidharness/squid-client-ui-primitives'
 
 afterEach(cleanup)
 

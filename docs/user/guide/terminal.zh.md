@@ -6,7 +6,7 @@
 
 ## 选择终端配置
 
-打开终端面板，点击**新建终端**旁的箭头选择配置。AH 会探测运行此对话的机器上的 Shell：
+打开终端面板，点击**新建终端**旁的箭头选择配置。SQUID 会探测运行此对话的机器上的 Shell：
 
 - 在 Windows 上：命令提示符、PowerShell、Windows PowerShell、Git Bash，以及每个 WSL 发行版（例如 Ubuntu 或 Debian）一个配置。
 - 在 Linux 和 macOS 上：`/etc/shells` 中的 bash、zsh、fish 和 PowerShell。

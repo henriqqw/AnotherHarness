@@ -1,11 +1,11 @@
 /** Current-surface projection and byte-bounded rendering. */
 
-import { isCompactCheckpointSource } from '@anotherharness/ah-compaction'
-import type { SessionSurfaceSnapshot } from '@anotherharness/ah-session-query'
-import { TextRetainer } from '@anotherharness/ah-output-retention'
-import { assertNever } from '@anotherharness/ah-util-values'
-import { SessionSeq } from '@anotherharness/ah-session'
-import type { OptionalSessionSeq, SessionId } from '@anotherharness/ah-session'
+import { isCompactCheckpointSource } from '@squidharness/squid-compaction'
+import type { SessionSurfaceSnapshot } from '@squidharness/squid-session-query'
+import { TextRetainer } from '@squidharness/squid-output-retention'
+import { assertNever } from '@squidharness/squid-util-values'
+import { SessionSeq } from '@squidharness/squid-session'
+import type { OptionalSessionSeq, SessionId } from '@squidharness/squid-session'
 import { stringifyTagSafeJson } from './serialization.ts'
 import type { ReferencedConversationItem } from './types.ts'
 

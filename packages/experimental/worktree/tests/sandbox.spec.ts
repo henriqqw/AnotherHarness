@@ -1,9 +1,9 @@
 import { access, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { SandboxUnavailableError } from '@anotherharness/ah-sandbox'
-import LocalSandbox from '@anotherharness/ah-sandbox-local'
+import { Context } from '@squidharness/cordis'
+import { SandboxUnavailableError } from '@squidharness/squid-sandbox'
+import LocalSandbox from '@squidharness/squid-sandbox-local'
 import { filterCommand, git, harness, repository, testAgent } from './harness.ts'
 
 let ctx: Context | undefined

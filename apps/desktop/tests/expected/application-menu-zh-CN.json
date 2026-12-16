@@ -3,11 +3,11 @@
     "label": "检查更新…"
   },
   {
-    "label": "管理 ah 命令…"
+    "label": "管理 squid 命令…"
   },
   {
     "role": "hide",
-    "label": "隐藏 AnotherHarness"
+    "label": "隐藏 SQUID"
   },
   {
     "role": "hideOthers",
@@ -19,6 +19,6 @@
   },
   {
     "role": "quit",
-    "label": "退出 AnotherHarness"
+    "label": "退出 SQUID"
   }
 ]

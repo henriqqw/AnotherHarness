@@ -4,36 +4,36 @@
  * registry. The fake executor makes every seam outcome scriptable — output
  * text, truncation, timeout, abort, nonzero exits, background handles — so
  * these tests verify the schema, argument validation, workdir derivation,
- * managed `AH_*` collection, abort translation, canonical result projection,
+ * managed `SQUID_*` collection, abort translation, canonical result projection,
  * sandbox denial rendering with the escalation surface, rendering,
  * background job wiring, and the UI presenters. Real-pwsh behavior
  * is pinned separately in integration.spec.ts.
  */
 
-import { provideWorkingDirectoryFixture } from '@anotherharness/ah-agent-loop-testkit'
+import { provideWorkingDirectoryFixture } from '@squidharness/squid-agent-loop-testkit'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve as resolvePath } from 'node:path'
-import { ToolCallId } from '@anotherharness/ah-llm'
-import SystemPrompt, { renderPrompt } from '@anotherharness/ah-system-prompt'
-import ToolRuntime, { TOOL_ABORTED, TOOL_ABORTED_BEFORE_DISPATCH } from '@anotherharness/ah-tools'
-import LocalJobRegistry from '@anotherharness/ah-jobs-local'
-import * as ToolJobs from '@anotherharness/ah-tool-jobs'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import { SESSION_FORMAT_VERSION, SessionId, SessionLogOffset, SessionSeq } from '@anotherharness/ah-session'
-import ApprovalService from '@anotherharness/ah-user-approval'
-import type { ApprovalOutcome } from '@anotherharness/ah-user-approval'
-import { ShellExecutor } from '@anotherharness/ah-shell'
-import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess, ShellRunResult } from '@anotherharness/ah-shell'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import { turnBoundaryProjectionDefinition } from '@anotherharness/ah-agent-loop'
-import SandboxPolicyService from '@anotherharness/ah-sandbox-policy'
-import { escalationHintMarker, sandboxDenialMarker } from '@anotherharness/ah-sandbox'
-import * as ToolPwsh from '@anotherharness/ah-tool-pwsh'
-import * as BashEnvPlugin from '@anotherharness/ah-shell-env'
+import { ToolCallId } from '@squidharness/squid-llm'
+import SystemPrompt, { renderPrompt } from '@squidharness/squid-system-prompt'
+import ToolRuntime, { TOOL_ABORTED, TOOL_ABORTED_BEFORE_DISPATCH } from '@squidharness/squid-tools'
+import LocalJobRegistry from '@squidharness/squid-jobs-local'
+import * as ToolJobs from '@squidharness/squid-tool-jobs'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import { SESSION_FORMAT_VERSION, SessionId, SessionLogOffset, SessionSeq } from '@squidharness/squid-session'
+import ApprovalService from '@squidharness/squid-user-approval'
+import type { ApprovalOutcome } from '@squidharness/squid-user-approval'
+import { ShellExecutor } from '@squidharness/squid-shell'
+import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess, ShellRunResult } from '@squidharness/squid-shell'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import { turnBoundaryProjectionDefinition } from '@squidharness/squid-agent-loop'
+import SandboxPolicyService from '@squidharness/squid-sandbox-policy'
+import { escalationHintMarker, sandboxDenialMarker } from '@squidharness/squid-sandbox'
+import * as ToolPwsh from '@squidharness/squid-tool-pwsh'
+import * as BashEnvPlugin from '@squidharness/squid-shell-env'
 import { processOutcome } from '../src/background.ts'
 import { renderPwshJobRead, renderPwshResult } from '../src/render.ts'
 
@@ -71,7 +71,7 @@ class FakeBash extends ShellExecutor {
       ...request.signal ? { signal: request.signal } : {},
       ...request.stdin !== undefined ? { stdin: request.stdin } : {},
       ...request.env !== undefined ? { env: request.env } : {},
-      ...request.ahEnv !== undefined ? { ahEnv: request.ahEnv } : {},
+      ...request.squidEnv !== undefined ? { squidEnv: request.squidEnv } : {},
       sandboxPolicy: request.sandboxPolicy,
     }
   }
@@ -140,13 +140,13 @@ function killableProcess(): ShellProcess {
   return proc
 }
 
-async function setup(toolConfig: Partial<ToolPwsh.Config> = {}, ahHome?: string) {
+async function setup(toolConfig: Partial<ToolPwsh.Config> = {}, squidHome?: string) {
   const ctx = new Context()
   provideWorkingDirectoryFixture(ctx)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
   await ctx.plugin(AgentRegistry)
-  await ctx.plugin(BashEnvPlugin, ahHome === undefined ? {} : { ahHome })
+  await ctx.plugin(BashEnvPlugin, squidHome === undefined ? {} : { squidHome })
   await ctx.plugin(FakeBash)
   await ctx.plugin(ToolPwsh, toolConfig)
   const bash = ctx.shell as FakeBash
@@ -154,7 +154,7 @@ async function setup(toolConfig: Partial<ToolPwsh.Config> = {}, ahHome?: string)
 }
 
 /** Full harness: the generic job runtime + its controller, then the pwsh tool. */
-async function setupWithJobs(toolConfig: Partial<ToolPwsh.Config> = {}, ahHome?: string) {
+async function setupWithJobs(toolConfig: Partial<ToolPwsh.Config> = {}, squidHome?: string) {
   const ctx = new Context()
   provideWorkingDirectoryFixture(ctx)
   await ctx.plugin(SystemPrompt)
@@ -162,7 +162,7 @@ async function setupWithJobs(toolConfig: Partial<ToolPwsh.Config> = {}, ahHome?:
   await ctx.plugin(AgentRegistry)
   await ctx.plugin(LocalJobRegistry)
   await ctx.plugin(ToolJobs)
-  await ctx.plugin(BashEnvPlugin, ahHome === undefined ? {} : { ahHome })
+  await ctx.plugin(BashEnvPlugin, squidHome === undefined ? {} : { squidHome })
   await ctx.plugin(FakeBash)
   await ctx.plugin(ToolPwsh, toolConfig)
   const bash = ctx.shell as FakeBash
@@ -193,7 +193,7 @@ class ConfiningFakeBash extends ShellExecutor {
       onExpiry: request.onExpiry ?? 'kill',
       stdoutMaxBytes: request.stdoutMaxBytes ?? 64_000,
       ...request.signal ? { signal: request.signal } : {},
-      ...request.ahEnv !== undefined ? { ahEnv: request.ahEnv } : {},
+      ...request.squidEnv !== undefined ? { squidEnv: request.squidEnv } : {},
       sandboxPolicy: request.sandboxPolicy,
     }
   }
@@ -424,10 +424,10 @@ describe('argument validation', () => {
 })
 
 describe('execution through the bash seam', () => {
-  it('forwards command, session cwd, timeout, and managed AH_* environment', async () => {
-    const ahHome = mkdtempSync(join(tmpdir(), 'ah-tool-pwsh-home-'))
-    tempDirs.push(ahHome)
-    const { ctx, bash } = await setup({}, ahHome)
+  it('forwards command, session cwd, timeout, and managed SQUID_* environment', async () => {
+    const squidHome = mkdtempSync(join(tmpdir(), 'squid-tool-pwsh-home-'))
+    tempDirs.push(squidHome)
+    const { ctx, bash } = await setup({}, squidHome)
     bash.handler = () => runResult('hi\n')
     const agent = await registerFakeAgent(ctx, 'session-1')
     Object.assign(agent.session.header, { cwd: '/sessions/s1' })
@@ -441,10 +441,10 @@ describe('execution through the bash seam', () => {
     expect(request?.command).toBe('Write-Output hi')
     expect(request?.workdir).toBe('/sessions/s1')
     expect(request?.timeoutMs).toBe(1234)
-    expect(request?.ahEnv).toEqual({
-      AH_HOME: ahHome,
-      AH_SHELL: '1',
-      AH_SESSION_ID: 'session-1',
+    expect(request?.squidEnv).toEqual({
+      SQUID_HOME: squidHome,
+      SQUID_SHELL: '1',
+      SQUID_SESSION_ID: 'session-1',
     })
     expect(bash.specs[0]?.workdir).toBe('/sessions/s1')
   })
@@ -465,11 +465,11 @@ describe('execution through the bash seam', () => {
     bash.handler = () => runResult('ok\n')
     await call(ctx, 'pwsh', { command: 'Write-Output ok', description: 'ok' })
     expect(bash.requests[0]).not.toHaveProperty('workdir')
-    const ahEnv = bash.requests[0]?.ahEnv
-    expect(ahEnv).toBeDefined()
-    expect(ahEnv?.['AH_SHELL']).toBe('1')
-    expect(ahEnv?.['AH_HOME']).toEqual(expect.any(String))
-    expect(ahEnv).not.toHaveProperty('AH_SESSION_ID')
+    const squidEnv = bash.requests[0]?.squidEnv
+    expect(squidEnv).toBeDefined()
+    expect(squidEnv?.['SQUID_SHELL']).toBe('1')
+    expect(squidEnv?.['SQUID_HOME']).toEqual(expect.any(String))
+    expect(squidEnv).not.toHaveProperty('SQUID_SESSION_ID')
   })
 
   it('forwards exec.signal into the resolved request', async () => {
@@ -577,7 +577,7 @@ describe('execution through the bash seam', () => {
 describe('per-call sandbox policy resolution', () => {
   it('stamps the CALLING SESSION\'s resolved policy onto the request (session cwd, not the server launch dir)', async () => {
     const { ctx, bash } = await setupSandboxed()
-    const sessionCwd = mkdtempSync(join(tmpdir(), 'ah-tool-pwsh-policy-'))
+    const sessionCwd = mkdtempSync(join(tmpdir(), 'squid-tool-pwsh-policy-'))
     tempDirs.push(sessionCwd)
     const agent = await registerFakeAgent(ctx, 'policy-session')
     Object.assign(agent.session.header, { cwd: sessionCwd })
@@ -845,7 +845,7 @@ describe('background execution through the job runtime', () => {
     const { ctx } = await setup() // no LocalJobRegistry / ToolJobs
     const result = await call(ctx, 'pwsh', { command: 'Start-Sleep -Seconds 60', description: 'test command', run_in_background: true })
     expect(result.isError).toBe(true)
-    expect(text(result)).toContain('background jobs unavailable: load @anotherharness/ah-jobs and @anotherharness/ah-tool-jobs')
+    expect(text(result)).toContain('background jobs unavailable: load @squidharness/squid-jobs and @squidharness/squid-tool-jobs')
   })
 
   it('a pre-aborted call is skipped before the process starts', async () => {
@@ -1226,7 +1226,7 @@ describe('resolved launch directory metadata', () => {
     { background: true, workdir: 'relative' },
   ])('records the executor directory for background=$background and workdir=$workdir', async ({ background, workdir }) => {
     const { ctx, bash } = await setupWithJobs()
-    const directory = mkdtempSync(join(tmpdir(), 'ah-pwsh-cwd-meta-'))
+    const directory = mkdtempSync(join(tmpdir(), 'squid-pwsh-cwd-meta-'))
     bash.handler = () => runResult('metadata-ok')
     bash.backgroundHandler = () => fakeProcess('metadata-ok')
     const current = join(directory, 'current')

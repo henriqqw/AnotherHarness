@@ -12,14 +12,14 @@ import { mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { LAUNCHER_FAILURE_EXIT } from '@anotherharness/node-addon-system/landlock-run'
-import { SANDBOX_UNAVAILABLE, SandboxUnavailableError } from '@anotherharness/ah-sandbox'
-import type { SandboxPolicy } from '@anotherharness/ah-sandbox'
+import { Context } from '@squidharness/cordis'
+import { LAUNCHER_FAILURE_EXIT } from '@squidharness/node-addon-system/landlock-run'
+import { SANDBOX_UNAVAILABLE, SandboxUnavailableError } from '@squidharness/squid-sandbox'
+import type { SandboxPolicy } from '@squidharness/squid-sandbox'
 import {
   LocalSandboxProvider,
-} from '@anotherharness/ah-sandbox-local'
-import type { Config } from '@anotherharness/ah-sandbox-local'
+} from '@squidharness/squid-sandbox-local'
+import type { Config } from '@squidharness/squid-sandbox-local'
 import { bwrapProfileArgs, landlockProfileArgs, seatbeltProfileArgs } from '../src/profiles.ts'
 
 const RO: SandboxPolicy = { mode: 'read-only', workspaceRoot: '/ws' }
@@ -46,14 +46,14 @@ async function setup(config: Config = {}, internals: LocalSandboxProvider['inter
  * `sandbox-windows-acl/lib/runner.js`.
  */
 function absentRunnerEntry(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'ah-absent-acl-entry-'))
+  const dir = mkdtempSync(join(tmpdir(), 'squid-absent-acl-entry-'))
   tempDirs.push(dir)
   return join(dir, 'runner.js')
 }
 
 /** Write an executable fake `landlock-run` that answers `--probe` with `report`. */
 function fakeLauncher(report = 'landlock: fully enforced'): string {
-  const dir = mkdtempSync(join(tmpdir(), 'ah-fake-landlock-'))
+  const dir = mkdtempSync(join(tmpdir(), 'squid-fake-landlock-'))
   tempDirs.push(dir)
   const launcher = join(dir, 'landlock-run')
   writeFileSync(launcher, `#!/bin/sh\nif [ "$1" = "--probe" ]; then echo "${report}"; exit 0; fi\nexit ${LAUNCHER_FAILURE_EXIT}\n`, { mode: 0o755 })
@@ -62,7 +62,7 @@ function fakeLauncher(report = 'landlock: fully enforced'): string {
 
 /** Write an executable fake `sandbox-exec` that exits `status` for any invocation. */
 function fakeSeatbeltExec(status: number): string {
-  const dir = mkdtempSync(join(tmpdir(), 'ah-fake-seatbelt-'))
+  const dir = mkdtempSync(join(tmpdir(), 'squid-fake-seatbelt-'))
   tempDirs.push(dir)
   const exec = join(dir, 'sandbox-exec')
   writeFileSync(exec, `#!/bin/sh\nexit ${status}\n`, { mode: 0o755 })
@@ -231,7 +231,7 @@ describe('the platform chains', () => {
   })
 
   // The win32 chain's argv contract, denial dialect, and runner-failure rules
-  // live in @anotherharness/ah-sandbox-windows-acl/tests/provider-chain.spec.ts
+  // live in @squidharness/squid-sandbox-windows-acl/tests/provider-chain.spec.ts
   // (platform-independent assertions that run in every CI lane, including
   // Windows where this package's POSIX-only suites are excluded).
 
@@ -326,7 +326,7 @@ describe('the default landlock probe (launcher CLI contract)', () => {
   })
 
   it('reads a failing launcher as unusable: the chain ends and fails closed', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'ah-fake-landlock-'))
+    const dir = mkdtempSync(join(tmpdir(), 'squid-fake-landlock-'))
     tempDirs.push(dir)
     const launcher = join(dir, 'landlock-run')
     writeFileSync(launcher, `#!/bin/sh\nexit ${LAUNCHER_FAILURE_EXIT}\n`, { mode: 0o755 })
@@ -348,7 +348,7 @@ describe('probeTimeoutMs config', () => {
     // keep a wide margin from the launcher's 1s runtime so a loaded host (where
     // spawnSync blocks the worker and fork/exec latency inflates wall-clock)
     // cannot flip either verdict; the vitest timeout clears the patient budget.
-    const dir = mkdtempSync(join(tmpdir(), 'ah-slow-landlock-'))
+    const dir = mkdtempSync(join(tmpdir(), 'squid-slow-landlock-'))
     tempDirs.push(dir)
     const launcher = join(dir, 'landlock-run')
     writeFileSync(launcher, '#!/bin/sh\nsleep 1\necho "landlock: fully enforced"\nexit 0\n', { mode: 0o755 })
@@ -445,7 +445,7 @@ describe('the windows-acl probe (runner invocation contract)', () => {
   })
 
   it('loads the full source runner independently of cwd and ambient tsconfig', async () => {
-    const cwd = mkdtempSync(join(tmpdir(), 'ah-acl-source-cwd-'))
+    const cwd = mkdtempSync(join(tmpdir(), 'squid-acl-source-cwd-'))
     tempDirs.push(cwd)
     writeFileSync(join(cwd, 'tsconfig.json'), '{ invalid workspace configuration')
     const { sandbox } = await setup({}, {
@@ -477,7 +477,7 @@ describe('the windows-acl probe (runner invocation contract)', () => {
   })
 
   it('prefers the built lib/runner.js entry when the resolved file exists', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'ah-fake-acl-entry-'))
+    const dir = mkdtempSync(join(tmpdir(), 'squid-fake-acl-entry-'))
     tempDirs.push(dir)
     const builtEntry = join(dir, 'runner.js')
     writeFileSync(builtEntry, '')

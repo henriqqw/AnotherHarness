@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { SessionId } from '@anotherharness/ah-session'
+import { Context } from '@squidharness/cordis'
+import { SessionId } from '@squidharness/squid-session'
 import LlmLimitResumeService, {
   DEFAULT_RESUME_PROMPT,
   DEFAULT_RESUME_TITLE,

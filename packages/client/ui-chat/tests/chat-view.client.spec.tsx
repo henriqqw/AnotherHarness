@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 
 import type { ProcessGroupData } from '../src/client/contract/process-groups.ts'
-import type { InboxState } from '@anotherharness/ah-agent/types'
-import type { GlobalStandardProps, PropsRenderSlots } from '@anotherharness/ah-client-ui-slots'
+import type { InboxState } from '@squidharness/squid-agent/types'
+import type { GlobalStandardProps, PropsRenderSlots } from '@squidharness/squid-client-ui-slots'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { useEffect, useMemo } from 'react'
@@ -13,25 +13,25 @@ import type {
   LegacyConversationSlice, ModelRetryNode, StartedToolCall, SteeringMessageNode,
   ToolCallBlock, ToolResultNode, TurnErrorNode, TurnMaxTokensNode,
   TranscriptViewMode, UserMessageNode,
-} from '@anotherharness/ah-client-ui-chat/client'
+} from '@squidharness/squid-client-ui-chat/client'
 import type {
   SessionListState, SessionSnapshot,
-} from '@anotherharness/ah-api-session-controller/client'
+} from '@squidharness/squid-api-session-controller/client'
 import type {
   ConversationGroupedView,
   ConversationSnapshot, ConversationViewSnapshotStore, GroupKey, GroupSnapshot,
   MessageImagesOwnerProps, NodeKey, TurnLocation,
-} from '@anotherharness/ah-client-ui-conversation/client'
-import type { WorkspaceSnapshot } from '@anotherharness/ah-api-workspace-controller/client'
-import { SessionSeq, type SessionId } from '@anotherharness/ah-session/types'
-import type { SessionStatusSnapshot } from '@anotherharness/ah-client-ui-session/client'
-import type { KeyedSnapshotSelectorHook, SnapshotSelectorHook } from '@anotherharness/ah-client-ui-slots'
-import { bindSnapshotSelector, makeTranslate } from '@anotherharness/ah-client-test-runtime'
-import { createSnapshotStore, type ObservableSnapshot } from '@anotherharness/ah-client-store'
-import { EMPTY_CONVERSATION_SNAPSHOT } from '@anotherharness/ah-client-ui-conversation/client'
-import { en as commonEn } from '@anotherharness/ah-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@anotherharness/ah-client-locale/src/locales/zh.ts'
-import { PartialArguments } from '@anotherharness/ah-util-values'
+} from '@squidharness/squid-client-ui-conversation/client'
+import type { WorkspaceSnapshot } from '@squidharness/squid-api-workspace-controller/client'
+import { SessionSeq, type SessionId } from '@squidharness/squid-session/types'
+import type { SessionStatusSnapshot } from '@squidharness/squid-client-ui-session/client'
+import type { KeyedSnapshotSelectorHook, SnapshotSelectorHook } from '@squidharness/squid-client-ui-slots'
+import { bindSnapshotSelector, makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { createSnapshotStore, type ObservableSnapshot } from '@squidharness/squid-client-store'
+import { EMPTY_CONVERSATION_SNAPSHOT } from '@squidharness/squid-client-ui-conversation/client'
+import { en as commonEn } from '@squidharness/squid-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@squidharness/squid-client-locale/src/locales/zh.ts'
+import { PartialArguments } from '@squidharness/squid-util-values'
 import { createChatStore } from '../src/client/stores.ts'
 import { derivePresentationPolicy, type CollapseTiming } from '../src/client/presentation-policy.ts'
 import { CHAT_FLOW_INJECT, CHAT_NODE_INJECT } from '../src/client/apply.ts'

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { ToolCallId, type ContentBlock } from '@anotherharness/ah-llm'
-import { SessionId } from '@anotherharness/ah-session'
+import { ToolCallId, type ContentBlock } from '@squidharness/squid-llm'
+import { SessionId } from '@squidharness/squid-session'
 import { createSettlementMessage } from '../src/continuation-messages.ts'
 
 const childId = SessionId('settled-child')

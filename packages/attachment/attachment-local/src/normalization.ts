@@ -1,8 +1,8 @@
 /** Deterministic provider-independent image normalization. */
 
 import type { Sharp } from 'sharp'
-import { AttachmentError, requestImageDimensions } from '@anotherharness/ah-attachment'
-import type { ImageMediaType } from '@anotherharness/ah-attachment'
+import { AttachmentError, requestImageDimensions } from '@squidharness/squid-attachment'
+import type { ImageMediaType } from '@squidharness/squid-attachment'
 import { encodeFirstWithinLimit, encodingLadder, isExhaustedEncoding } from './encoding.ts'
 import { detectImage, encodedAlphaIsCompatible } from './image.ts'
 import type { DetectedImage } from './image.ts'

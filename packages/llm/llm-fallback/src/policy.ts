@@ -2,10 +2,10 @@
  * Pure fallback policy: which failures start a fallback and how long the
  * failed route cools, plus exact-route identity helpers.
  *
- * @module @anotherharness/ah-llm-fallback/policy
+ * @module @squidharness/squid-llm-fallback/policy
  */
 
-import type { LlmFailure } from '@anotherharness/ah-llm/types'
+import type { LlmFailure } from '@squidharness/squid-llm/types'
 import type { FallbackRoute } from './types.ts'
 
 /** The Config values one cooldown decision reads. */

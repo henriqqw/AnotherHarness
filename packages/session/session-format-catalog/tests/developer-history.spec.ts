@@ -1,14 +1,14 @@
 /** Initial and incremental tool definitions survive current-format restoration and forks. */
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import { createDeveloperMessage } from '@anotherharness/ah-llm'
-import type { ToolAdditionBlock, ToolSchema } from '@anotherharness/ah-llm'
-import { Session, SessionId, SessionLogOffset } from '@anotherharness/ah-session'
-import type { SessionEvent, SessionHeader } from '@anotherharness/ah-session'
-import { buildForkSeed } from '@anotherharness/ah-session/fork'
-import { createSessionFormatCatalog } from '@anotherharness/ah-session-format'
-import { restoreReleasedV4Artifact } from '@anotherharness/ah-session-format-v3-to-v4'
+import { createDeveloperMessage } from '@squidharness/squid-llm'
+import type { ToolAdditionBlock, ToolSchema } from '@squidharness/squid-llm'
+import { Session, SessionId, SessionLogOffset } from '@squidharness/squid-session'
+import type { SessionEvent, SessionHeader } from '@squidharness/squid-session'
+import { buildForkSeed } from '@squidharness/squid-session/fork'
+import { createSessionFormatCatalog } from '@squidharness/squid-session-format'
+import { restoreReleasedV4Artifact } from '@squidharness/squid-session-format-v3-to-v4'
 import { sessionFormatCatalogOptions } from '../src/generated.ts'
-import type { SessionFormatEvent } from '@anotherharness/ah-session-format'
+import type { SessionFormatEvent } from '@squidharness/squid-session-format'
 import { sessionFormatCatalog } from '../src/index.ts'
 
 function restore(session: Session): Session {

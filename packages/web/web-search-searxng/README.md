@@ -3,13 +3,13 @@ description: "The SearXNG-backed search provider for ctx.web: how deployments se
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-web-search-searxng
+# @squidharness/squid-web-search-searxng
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-With `ah-web-search-searxng`, the harness searches the web through a SearXNG metasearch instance, typically one you host, without an API key or vendor account. Choose it when a deployment can reach an instance that serves JSON output and wants that instance's settings to choose the upstream engines. Results carry the snippets, titles, and publication dates the instance returns; a result without a URL or a snippet is dropped. The provider does not check that the instance is running, so an unreachable instance fails each search. The model-facing `web_search` tool lives in `ah-tool-web`.
+With `squid-web-search-searxng`, the harness searches the web through a SearXNG metasearch instance, typically one you host, without an API key or vendor account. Choose it when a deployment can reach an instance that serves JSON output and wants that instance's settings to choose the upstream engines. Results carry the snippets, titles, and publication dates the instance returns; a result without a URL or a snippet is dropped. The provider does not check that the instance is running, so an unreachable instance fails each search. The model-facing `web_search` tool lives in `squid-tool-web`.
 
 ## Table of Contents
 
@@ -29,15 +29,15 @@ Mount the provider in a composition that already loads the web service; it regis
 
 ### When to choose it
 
-Choose this backend when a deployment can reach a SearXNG instance and wants web search without an API key, with the instance's engine settings deciding which upstream engines answer. The provider requests `format=json`, so the instance must list `json` under `search.formats` in its `settings.yml`. The repository's [docker/searxng.yml](../../../docker/searxng.yml) Compose file publishes an instance on `127.0.0.1:8888`, the default base URL, with a [settings file](../../../docker/searxng-config/settings.yml) that enables `json`. Without a reachable instance, choose a key-based backend such as [`ah-web-search-exa`](../web-search-exa/README.md).
+Choose this backend when a deployment can reach a SearXNG instance and wants web search without an API key, with the instance's engine settings deciding which upstream engines answer. The provider requests `format=json`, so the instance must list `json` under `search.formats` in its `settings.yml`. The repository's [docker/searxng.yml](../../../docker/searxng.yml) Compose file publishes an instance on `127.0.0.1:8888`, the default base URL, with a [settings file](../../../docker/searxng-config/settings.yml) that enables `json`. Without a reachable instance, choose a key-based backend such as [`squid-web-search-exa`](../web-search-exa/README.md).
 
 ### Minimal configuration
 
 Load the web service and the provider; `baseURL`, `categories`, and `language` fall back to launch-environment variables and then to defaults that match a local instance, and a configured value wins over its variable.
 
 ```yaml
-- name: '@anotherharness/ah-web'
-- name: '@anotherharness/ah-web-search-searxng'
+- name: '@squidharness/squid-web'
+- name: '@squidharness/squid-web-search-searxng'
   config:
     baseURL: http://127.0.0.1:8888
 ```
@@ -58,7 +58,7 @@ Each SearXNG result maps to a `WebSearchSource`: the trimmed `url`, the trimmed 
 
 ### Failures and recovery
 
-Provider failures surface as `WebError` `WEB_PROVIDER_ERROR`: an unreachable instance, a non-2xx response, and a body that does not follow SearXNG's JSON format. Such a body does not parse as JSON, lacks the `results` array, or holds a `results[]` entry that is not an object or whose `url`, `title`, `content`, or `publishedDate` is neither a string nor `null`; for a body that parses, the message names the first invalid JSON path, such as `results.1.content`. A cancellation, meaning the caller's signal aborts while the request or the body read is in progress, surfaces as `WEB_ABORTED` whatever reason the signal carries, and that reason, such as an `ah-timeout` `TimeoutReason`, becomes the error's `cause`. Messages for network and HTTP failures name the base URL to check. The request carries no credential and follows HTTP redirects. Callers route on the code; the model-facing `web_search` tool surfaces failures to the model under its own error wrapper.
+Provider failures surface as `WebError` `WEB_PROVIDER_ERROR`: an unreachable instance, a non-2xx response, and a body that does not follow SearXNG's JSON format. Such a body does not parse as JSON, lacks the `results` array, or holds a `results[]` entry that is not an object or whose `url`, `title`, `content`, or `publishedDate` is neither a string nor `null`; for a body that parses, the message names the first invalid JSON path, such as `results.1.content`. A cancellation, meaning the caller's signal aborts while the request or the body read is in progress, surfaces as `WEB_ABORTED` whatever reason the signal carries, and that reason, such as an `squid-timeout` `TimeoutReason`, becomes the error's `cause`. Messages for network and HTTP failures name the base URL to check. The request carries no credential and follows HTTP redirects. Callers route on the code; the model-facing `web_search` tool surfaces failures to the model under its own error wrapper.
 
 -----
 
@@ -102,8 +102,8 @@ Read these pages when the package-level contract is not enough. They move from t
 
 - [Web subsystem](../../../docs/subsystems/web.md) — the search request and result types, provider availability, and error codes.
 - [Web package map](../README.md) — the web package family and each role.
-- [ah-web](../web/README.md) — the web service this provider registers into.
-- [ah-tool-web](../tool-web/README.md) — the model-facing `web_search` tool that renders this provider's sources.
+- [squid-web](../web/README.md) — the web service this provider registers into.
+- [squid-tool-web](../tool-web/README.md) — the model-facing `web_search` tool that renders this provider's sources.
 - [Web capability seam decision](../../../.agents/notes/implemented/architecture/2026-06-24-web-capability-seam.md) — why search and fetch share one provider-selection service.
 - [SearXNG documentation](https://searxng.github.io/searxng/) — instance settings, engines, categories, and the search API this provider calls.
 
@@ -112,7 +112,7 @@ Read these pages when the package-level contract is not enough. They move from t
 <a id="model-experience"></a>
 ## Model Experience
 
-Indirectly, through `ah-tool-web`, which retains this provider's `maxResults`-bounded URLs, titles, snippets, publication dates, and first string answer, or its exact `SearXNG search aborted`, `SearXNG request failed — is SearXNG running at <base>? Error: <error>`, `SearXNG returned HTTP <status> — check the instance at <base>`, and `SearXNG returned an unprocessable response: <error>` failures under the consumer's error wrapper.
+Indirectly, through `squid-tool-web`, which retains this provider's `maxResults`-bounded URLs, titles, snippets, publication dates, and first string answer, or its exact `SearXNG search aborted`, `SearXNG request failed — is SearXNG running at <base>? Error: <error>`, `SearXNG returned HTTP <status> — check the instance at <base>`, and `SearXNG returned an unprocessable response: <error>` failures under the consumer's error wrapper.
 
 #### KV Cache effect
 

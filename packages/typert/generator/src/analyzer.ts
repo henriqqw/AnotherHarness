@@ -2,7 +2,7 @@
  * TypeScript project analyzer for the compiler-independent Typert model.
  * Programs, symbols, and syntax nodes remain extraction-only implementation
  * details; callers receive only the model declared in {@link ./model.ts}.
- * @module @anotherharness/ah-typert-generator/analyzer
+ * @module @squidharness/squid-typert-generator/analyzer
  */
 
 import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
@@ -48,7 +48,7 @@ type WithoutId<T> = T extends { readonly id: TypeNodeId } ? Omit<T, 'id'> : neve
 type TypeNodeInput = WithoutId<TypeNodeModel>
 
 const PUBLIC_REMOTE_TYPE_ROOTS = new Set([
-  '@anotherharness/ah-util-values',
+  '@squidharness/squid-util-values',
 ])
 
 /** Analysis failure with a source-oriented diagnostic. */
@@ -682,7 +682,7 @@ class FaceAnalyzer {
       for (const statement of sourceFile.statements) {
         if (!ts.isModuleDeclaration(statement)
           || !ts.isStringLiteral(statement.name)
-          || statement.name.text !== '@anotherharness/cordis'
+          || statement.name.text !== '@squidharness/cordis'
           || statement.body === undefined
           || !ts.isModuleBlock(statement.body)) continue
         for (const member of statement.body.statements) {
@@ -1499,7 +1499,7 @@ class FaceAnalyzer {
       for (const statement of sourceFile.statements) {
         if (!ts.isModuleDeclaration(statement)
           || !ts.isStringLiteral(statement.name)
-          || statement.name.text !== '@anotherharness/ah-typert-protocol'
+          || statement.name.text !== '@squidharness/squid-typert-protocol'
           || statement.body === undefined
           || !ts.isModuleBlock(statement.body)) continue
         for (const nested of statement.body.statements) {
@@ -1983,11 +1983,11 @@ class FaceAnalyzer {
     const declaration = preferredDeclaration(resolved)
     if (declaration === undefined) return false
     const registration = this.registrationForFile(declaration.getSourceFile().fileName)
-    if (registration?.name === '@anotherharness/ah-typert-protocol') return true
+    if (registration?.name === '@squidharness/squid-typert-protocol') return true
     for (let current: ts.Node | undefined = declaration; current !== undefined; current = optionalParent(current)) {
       if (ts.isModuleDeclaration(current)
         && ts.isStringLiteral(current.name)
-        && current.name.text === '@anotherharness/ah-typert-protocol') return true
+        && current.name.text === '@squidharness/squid-typert-protocol') return true
     }
     return false
   }
@@ -2797,7 +2797,7 @@ function sourceFileHasSurface(sourceFile: ts.SourceFile): boolean {
     }
     if (!ts.isModuleDeclaration(statement)
       || !ts.isStringLiteral(statement.name)
-      || statement.name.text !== '@anotherharness/cordis'
+      || statement.name.text !== '@squidharness/cordis'
       || statement.body === undefined
       || !ts.isModuleBlock(statement.body)) continue
     if (statement.body.statements.some(member => ts.isInterfaceDeclaration(member)
@@ -2816,9 +2816,9 @@ function hasPackageSurface(model: PackageModel): boolean {
 }
 
 function isDualFacePackage(manifest: Record<string, unknown>): boolean {
-  const ah = manifest.ah
-  const client = ah !== null && typeof ah === 'object'
-    ? (ah as Record<string, unknown>).client
+  const squid = manifest.squid
+  const client = squid !== null && typeof squid === 'object'
+    ? (squid as Record<string, unknown>).client
     : undefined
   return client !== null
     && typeof client === 'object'
@@ -3078,7 +3078,7 @@ function stringLiteralValue(node: ts.Node | undefined): string | undefined {
 }
 
 function isRemoteSegment(value: string): boolean {
-  // Generation bootstraps workspace artifacts before ah-typert-protocol is built,
+  // Generation bootstraps workspace artifacts before squid-typert-protocol is built,
   // so this extraction-only copy must mirror isTypertRemoteSegment().
   return value !== '.' && value !== '..' && /^[A-Za-z0-9_$.-]+$/.test(value)
 }

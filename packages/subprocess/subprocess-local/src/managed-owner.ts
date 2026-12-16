@@ -1,7 +1,7 @@
 /** Minimal managed-range ownership bound to one ordinary subprocess handle. */
 
 import type { Duplex, Readable, Writable } from 'node:stream'
-import type { SubprocessOutcome } from '@anotherharness/ah-subprocess'
+import type { SubprocessOutcome } from '@squidharness/squid-subprocess'
 
 /** Platform owner used by termination and whole-range settlement. */
 export interface BoundProcessOwner {

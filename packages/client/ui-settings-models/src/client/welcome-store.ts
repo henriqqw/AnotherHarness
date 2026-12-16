@@ -5,8 +5,8 @@
  * stays process-local here.
  */
 
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
-import type { ConfigForm } from '@anotherharness/ah-client-ui-settings/client'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
+import type { ConfigForm } from '@squidharness/squid-client-ui-settings/client'
 import {
   WELCOME_NOTICE_ACK_FIELD, WELCOME_NOTICE_VERSION,
 } from '../onboarding-copy.ts'

@@ -4,19 +4,19 @@
  * recovery, raw piped streams, and managed-range termination. Command
  * defaulting, shell semantics, protocol framing, and presentation belong to
  * consumers such as the bash executor seam.
- * @module ah-subprocess/types
+ * @module squid-subprocess/types
  */
 
 import type { Duplex, Readable, Writable } from 'node:stream'
 
-/** Namespace prefix reserved for AnotherHarness-managed child environment facts. */
-export const AH_ENV_PREFIX = 'AH_' as const
+/** Namespace prefix reserved for SQUID-managed child environment facts. */
+export const SQUID_ENV_PREFIX = 'SQUID_' as const
 
-/** One environment key inside the managed {@link AH_ENV_PREFIX} namespace. */
-export type AhEnvironmentKey = `${typeof AH_ENV_PREFIX}${string}`
+/** One environment key inside the managed {@link SQUID_ENV_PREFIX} namespace. */
+export type SquidEnvironmentKey = `${typeof SQUID_ENV_PREFIX}${string}`
 
-/** Trusted AnotherHarness variables for one child-process execution. */
-export type AhEnvironment = Readonly<Record<AhEnvironmentKey, string>>
+/** Trusted SQUID variables for one child-process execution. */
+export type SquidEnvironment = Readonly<Record<SquidEnvironmentKey, string>>
 
 /** One captured stream: the (possibly truncated) text plus recovery info. */
 export interface CollectedOutput {
@@ -71,7 +71,7 @@ export interface SubprocessStdio {
 /**
  * A fully-specified spawn request. This seam applies no defaults: every
  * disposition, limit, and directory is explicit, so the caller's own config —
- * not a hidden subprocess-service default — decides them (the `ah-shell`
+ * not a hidden subprocess-service default — decides them (the `squid-shell`
  * request/spec split is the owning template).
  */
 export interface SubprocessSpawnSpec {
@@ -100,7 +100,7 @@ export interface SubprocessSpawnSpec {
    * Explicit environment entries merged onto the implementation's scrubbed
    * parent base (see `scrubbedParentEnv`), with no namespace validation. A
    * string is a deliberate caller opt-in, so a forwarded credential-shaped
-   * entry or current `AH_*` fact survives the scrub; `undefined` is a
+   * entry or current `SQUID_*` fact survives the scrub; `undefined` is a
    * tombstone that removes an ordinary ambient entry from the child.
    */
   env?: NodeJS.ProcessEnv | undefined
@@ -197,7 +197,7 @@ export interface SubprocessHandle {
 
 /**
  * Signals supported by the terminal-process primitive. Kept member-identical
- * to `TerminalSignal` in `@anotherharness/ah-terminal` without a cross-seam dependency;
+ * to `TerminalSignal` in `@squidharness/squid-terminal` without a cross-seam dependency;
  * change both together.
  */
 export type SubprocessTerminalSignal = 'SIGINT' | 'SIGTERM' | 'SIGKILL' | 'SIGTSTP' | 'SIGHUP'

@@ -1,5 +1,5 @@
 /** Typed Cordis plugin exports for the query-spill verification fixture. */
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 
 /** Scenario-local plugin identifier. */
 export const name: 'query-spill-verification-path'

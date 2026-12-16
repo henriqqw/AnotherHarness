@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 
-import type { GlobalStandardProps } from '@anotherharness/ah-client-ui-slots'
+import type { GlobalStandardProps } from '@squidharness/squid-client-ui-slots'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react'
-import { AttachmentId } from '@anotherharness/ah-attachment'
-import { EMPTY_CHAT_SNAPSHOT, type MessageImagesProps } from '@anotherharness/ah-client-ui-chat/client'
-import { EMPTY_CONVERSATION_SNAPSHOT } from '@anotherharness/ah-client-ui-conversation/client'
+import { AttachmentId } from '@squidharness/squid-attachment'
+import { EMPTY_CHAT_SNAPSHOT, type MessageImagesProps } from '@squidharness/squid-client-ui-chat/client'
+import { EMPTY_CONVERSATION_SNAPSHOT } from '@squidharness/squid-client-ui-conversation/client'
 import { ImageGallery, MessageImage } from '../src/MessageImage.tsx'
 import type { MessageImageLabels } from '../src/MessageImage.tsx'
 import { MessageImages } from '../src/client/MessageImages.tsx'

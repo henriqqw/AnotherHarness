@@ -1,6 +1,6 @@
-import { deepEqualJson } from '@anotherharness/ah-util-values'
-import { SessionFormatError } from '@anotherharness/ah-session-format'
-import type { SessionFormatArtifact, SessionFormatEvent, SessionFormatJsonValue } from '@anotherharness/ah-session-format'
+import { deepEqualJson } from '@squidharness/squid-util-values'
+import { SessionFormatError } from '@squidharness/squid-session-format'
+import type { SessionFormatArtifact, SessionFormatEvent, SessionFormatJsonValue } from '@squidharness/squid-session-format'
 import { releasedV0Record } from './validation-helpers.ts'
 import { RELEASED_V0_EVENT_DISPOSITIONS } from './dispositions.ts'
 

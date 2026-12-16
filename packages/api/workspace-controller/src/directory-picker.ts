@@ -3,17 +3,17 @@
  * stable wire failure vocabulary over the `ctx.directoryPicker` seam.
  */
 
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { z } from 'zod'
-import { DirectoryPickerError } from '@anotherharness/ah-host-directory-picker'
+import { DirectoryPickerError } from '@squidharness/squid-host-directory-picker'
 import type {
   DirectoryPickerCapabilities, DirectoryPickerErrorCode,
-} from '@anotherharness/ah-host-directory-picker'
+} from '@squidharness/squid-host-directory-picker'
 // The seam owns the listing declaration; the generator requires the reference
 // site to name that package rather than this package's re-export of it.
-import type { DirectoryListing, DirectoryPlaces } from '@anotherharness/ah-host-directory-picker/types'
-import { Remote, RemoteError, TypertRemoteService } from '@anotherharness/ah-typert-protocol'
-import type { RemoteErrorCode } from '@anotherharness/ah-typert-protocol'
+import type { DirectoryListing, DirectoryPlaces } from '@squidharness/squid-host-directory-picker/types'
+import { Remote, RemoteError, TypertRemoteService } from '@squidharness/squid-typert-protocol'
+import type { RemoteErrorCode } from '@squidharness/squid-typert-protocol'
 
 const createDirectoryRequestSchema = z.object({
   path: z.string(),
@@ -24,7 +24,7 @@ const createDirectoryRequestSchema = z.object({
   { message: 'host.createDirectory requires a single non-blank path segment name' },
 )
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     /** Host directory-picking Remote namespace owner. */
     directoryPickerController: DirectoryPickerController

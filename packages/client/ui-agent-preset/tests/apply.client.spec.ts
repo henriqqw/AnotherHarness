@@ -5,16 +5,16 @@
  * that are already showing, so a default set from one converges the other.
  */
 
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import { resolveSlotLabel } from '@anotherharness/ah-client-ui-slots'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import { createSnapshotStore, type ObservableSnapshot } from '@anotherharness/ah-client-store'
-import { RemoteError, TestRemote } from '@anotherharness/ah-client-test-runtime'
-import { SessionId } from '@anotherharness/ah-session'
-import { apply as settingsApply, inject as settingsInject } from '@anotherharness/ah-client-ui-settings/client'
-import { apply, inject } from '@anotherharness/ah-client-ui-agent-preset/client'
+import { resolveSlotLabel } from '@squidharness/squid-client-ui-slots'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import { createSnapshotStore, type ObservableSnapshot } from '@squidharness/squid-client-store'
+import { RemoteError, TestRemote } from '@squidharness/squid-client-test-runtime'
+import { SessionId } from '@squidharness/squid-session'
+import { apply as settingsApply, inject as settingsInject } from '@squidharness/squid-client-ui-settings/client'
+import { apply, inject } from '@squidharness/squid-client-ui-agent-preset/client'
 import { AgentPresetLabel } from '../src/client/AgentPresetLabel.tsx'
 import type { AgentPresetLabelInjected } from '../src/client/AgentPresetLabel.tsx'
 import { AgentPresetSection } from '../src/client/AgentPresetSection.tsx'
@@ -25,7 +25,7 @@ import { AgentPresetSeatController } from '../src/client/seat-store.ts'
 import { CreatePluginMenuItem, type CreatePluginMenuItemInjected } from '../src/client/CreatePluginMenuItem.tsx'
 import { AgentPresetSectionController } from '../src/client/section-store.ts'
 import { apply as hostApply } from '../src/index.ts'
-import type { AgentPresetRow } from '@anotherharness/ah-agent-preset-registry/types'
+import type { AgentPresetRow } from '@squidharness/squid-agent-preset-registry/types'
 
 // These specs assert the shipped Chinese copy. The lane has no jsdom `window`,
 // so browser-language detection never runs and a fresh LocaleRuntime opens on
@@ -1379,7 +1379,7 @@ describe('AgentPresetSeatController reconciliation', () => {
   })
 
   it('keeps the bare cause of a mount failure, not the frame that names the preset again', async () => {
-    const reason = 'failed to import loader entry ctx (@anotherharness/ah-gone): Cannot find package'
+    const reason = 'failed to import loader entry ctx (@squidharness/squid-gone): Cannot find package'
     const controller = new AgentPresetSeatController({
       ...developerTools(),
       remote: {

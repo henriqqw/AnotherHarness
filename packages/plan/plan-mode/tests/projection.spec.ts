@@ -1,17 +1,17 @@
 /** Plan projection behavior. */
 
 import { describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import SessionStore from '@anotherharness/ah-session'
-import type { Session } from '@anotherharness/ah-session'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
-import ToolRuntime from '@anotherharness/ah-tools'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
-import UserQuestionService from '@anotherharness/ah-user-questions'
-import { CommandId } from '@anotherharness/ah-commands/brand'
-import PlanModeController from '@anotherharness/ah-plan-mode'
+import { Context } from '@squidharness/cordis'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import SessionStore from '@squidharness/squid-session'
+import type { Session } from '@squidharness/squid-session'
+import SystemPrompt from '@squidharness/squid-system-prompt'
+import ToolRuntime from '@squidharness/squid-tools'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
+import UserQuestionService from '@squidharness/squid-user-questions'
+import { CommandId } from '@squidharness/squid-commands/brand'
+import PlanModeController from '@squidharness/squid-plan-mode'
 
 interface Bench {
   ctx: Context

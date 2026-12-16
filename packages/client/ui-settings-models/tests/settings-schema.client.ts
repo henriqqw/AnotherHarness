@@ -1,5 +1,5 @@
-import { Context } from '@anotherharness/cordis'
-import { SettingsSchemaService } from '@anotherharness/ah-client-ui-settings/src/client/schema.ts'
+import { Context } from '@squidharness/cordis'
+import { SettingsSchemaService } from '@squidharness/squid-client-ui-settings/src/client/schema.ts'
 import { createSettingsSchemaOperations } from '../src/client/schema-operations.ts'
 
 /** Stateless schema operations used by settings-model component fixtures. */

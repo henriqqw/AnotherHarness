@@ -1,8 +1,8 @@
 /** Lazy libc execve and descriptor bindings used by the one-shot Linux bootstrap. */
 
 import { getSystemErrorMessage, getSystemErrorName } from 'node:util'
-import { SUBPROCESS_CONTROL_FD } from '@anotherharness/ah-subprocess/control'
-import { createLazyRequire } from '@anotherharness/ah-lazy-require'
+import { SUBPROCESS_CONTROL_FD } from '@squidharness/squid-subprocess/control'
+import { createLazyRequire } from '@squidharness/squid-lazy-require'
 
 const requireKoffi = createLazyRequire<typeof import('koffi')['default']>('koffi', import.meta.url)
 

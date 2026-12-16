@@ -1,8 +1,8 @@
 import { Buffer } from 'node:buffer'
 import { PassThrough } from 'node:stream'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { SubprocessOutcome, SubprocessTerminalHandle } from '@anotherharness/ah-subprocess'
-import type { TerminalReadRequest } from '@anotherharness/ah-terminal'
+import type { SubprocessOutcome, SubprocessTerminalHandle } from '@squidharness/squid-subprocess'
+import type { TerminalReadRequest } from '@squidharness/squid-terminal'
 import type { ResolvedConfig } from '../src/config.ts'
 import { LocalPtySession } from '../src/session.ts'
 

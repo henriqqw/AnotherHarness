@@ -2,13 +2,13 @@
 description: "Observable browser state stores with explicit snapshots, subscriptions, and lifecycle ownership."
 kind: "package-library"
 ---
-# @anotherharness/ah-client-store
+# @squidharness/squid-client-store
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-React-free observable and snapshot-store primitives shared by Client controllers and renderer adapters. The package owns synchronous and animation-frame publication, Immer-backed updates, shallow equality, and optional browser persistence; React hook construction remains in `@anotherharness/ah-client-ui-renderer`. Use it when Client state must publish stable snapshots without depending on React.
+React-free observable and snapshot-store primitives shared by Client controllers and renderer adapters. The package owns synchronous and animation-frame publication, Immer-backed updates, shallow equality, and optional browser persistence; React hook construction remains in `@squidharness/squid-client-ui-renderer`. Use it when Client state must publish stable snapshots without depending on React.
 
 ## Table of Contents
 

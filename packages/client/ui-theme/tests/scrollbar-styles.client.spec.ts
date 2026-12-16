@@ -28,7 +28,7 @@ const DARK_ATTRIBUTE = '[data-ds-dark-theme]'
 /** Alias tokens under test: the prefix the elevation pairs share. */
 const TOKEN_PREFIX = '--dsw-alias-scrollbar-'
 /** Prefix of the rebindable indirection scrollbar.css owns. */
-const INDIRECTION_PREFIX = '--ah-scrollbar-'
+const INDIRECTION_PREFIX = '--squid-scrollbar-'
 /** The elevation-aware colour variables surfaces rebind as one pair. */
 const COLOUR_INDIRECTIONS = new Set([
   `${INDIRECTION_PREFIX}thumb`,
@@ -38,8 +38,8 @@ const COLOUR_INDIRECTIONS = new Set([
 const HIDDEN_THUMB = 'transparent'
 /** The elevation rebind, spelled per property: value-wholeness, not token shape. */
 const ELEVATED_REBIND = new Map([
-  ['--ah-scrollbar-thumb', '--dsw-alias-scrollbar-bg-l2'],
-  ['--ah-scrollbar-thumb-hover', '--dsw-alias-scrollbar-hover-l2'],
+  ['--squid-scrollbar-thumb', '--dsw-alias-scrollbar-bg-l2'],
+  ['--squid-scrollbar-thumb-hover', '--dsw-alias-scrollbar-hover-l2'],
 ].map(([property, token]) => [property!, `var(${token!})`]))
 
 /**
@@ -304,7 +304,7 @@ describe('scrollbar.css geometry variables', () => {
 
   it('every reader of the width variable outside ui-theme references a defined variable', () => {
     // The consumer is ConversationRoot's overlay composer seat
-    // (`right: var(--ah-scrollbar-width)`); a rename in scrollbar.css without
+    // (`right: var(--squid-scrollbar-width)`); a rename in scrollbar.css without
     // the consumer, or a typo in the consumer, leaves the value
     // guaranteed-invalid and the seat loses the band. The equal-rectangle e2e
     // would catch it only on an engine that draws the bar, so the sheet

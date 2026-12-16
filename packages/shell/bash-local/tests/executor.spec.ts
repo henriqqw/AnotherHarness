@@ -2,13 +2,13 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import { LocalBashExecutor } from '@anotherharness/ah-bash-local'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import SubprocessRuntime from '@anotherharness/ah-subprocess'
-import type { SubprocessHandle, SubprocessOutcome, SubprocessOutputReader } from '@anotherharness/ah-subprocess'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
-import type { ShellExecSpec, ShellExecution, ShellProcess, ShellRunResult } from '@anotherharness/ah-shell'
+import { Context } from '@squidharness/cordis'
+import { LocalBashExecutor } from '@squidharness/squid-bash-local'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import SubprocessRuntime from '@squidharness/squid-subprocess'
+import type { SubprocessHandle, SubprocessOutcome, SubprocessOutputReader } from '@squidharness/squid-subprocess'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
+import type { ShellExecSpec, ShellExecution, ShellProcess, ShellRunResult } from '@squidharness/squid-shell'
 
 /** Historical foreground shorthand over the unified execute() seam. */
 async function run(x: { execute(spec: ShellExecSpec): Promise<ShellExecution> }, spec: ShellExecSpec): Promise<ShellRunResult> {
@@ -21,7 +21,7 @@ function start(x: { execute(spec: ShellExecSpec): Promise<ShellExecution> }, spe
 }
 
 
-const spillDir = mkdtempSync(join(tmpdir(), 'ah-bash-exec-spec-'))
+const spillDir = mkdtempSync(join(tmpdir(), 'squid-bash-exec-spec-'))
 
 afterAll(() => {
   rmSync(spillDir, { recursive: true, force: true })
@@ -148,31 +148,31 @@ describe('LocalBashExecutor.run', () => {
 
   it('rejects on spawn failure (bad workdir)', async () => {
     const { bash } = await setup()
-    await expect(run(bash, bash.resolve({ command: 'true', workdir: '/nonexistent-ah' }))).rejects.toThrow(/ENOENT/)
+    await expect(run(bash, bash.resolve({ command: 'true', workdir: '/nonexistent-squid' }))).rejects.toThrow(/ENOENT/)
   })
 
-  it('resolve() carries stdin/env/ahEnv onto the spec, and run() threads them to the command', async () => {
+  it('resolve() carries stdin/env/squidEnv onto the spec, and run() threads them to the command', async () => {
     const { bash } = await setup()
     const spec = bash.resolve({
-      command: 'cat; echo "[$SEAM_VAR][$AH_SEAM_VAR]"',
+      command: 'cat; echo "[$SEAM_VAR][$SQUID_SEAM_VAR]"',
       stdin: 'piped\n',
       env: { SEAM_VAR: 'env-ok' },
-      ahEnv: { AH_SEAM_VAR: 'ah-ok' },
+      squidEnv: { SQUID_SEAM_VAR: 'squid-ok' },
     })
     // resolve() keeps the optional input/environment fields verbatim.
     expect(spec.stdin).toBe('piped\n')
     expect(spec.env).toEqual({ SEAM_VAR: 'env-ok' })
-    expect(spec.ahEnv).toEqual({ AH_SEAM_VAR: 'ah-ok' })
+    expect(spec.squidEnv).toEqual({ SQUID_SEAM_VAR: 'squid-ok' })
     const result = await run(bash, spec)
-    expect(result.stdout.text).toBe('piped\n[env-ok][ah-ok]\n')
+    expect(result.stdout.text).toBe('piped\n[env-ok][squid-ok]\n')
   })
 
-  it('resolve() omits stdin/env/ahEnv when the request supplies none', async () => {
+  it('resolve() omits stdin/env/squidEnv when the request supplies none', async () => {
     const { bash } = await setup()
     const spec = bash.resolve({ command: 'true' })
     expect('stdin' in spec).toBe(false)
     expect('env' in spec).toBe(false)
-    expect('ahEnv' in spec).toBe(false)
+    expect('squidEnv' in spec).toBe(false)
   })
 })
 
@@ -201,12 +201,12 @@ describe('LocalBashExecutor.start (background process handles)', () => {
   it('threads stdin and extra env into a background process', async () => {
     const { bash } = await setup()
     const proc = (await start(bash, bash.resolve({
-      command: 'cat; echo "[$BG_VAR][$AH_BG_VAR]"',
+      command: 'cat; echo "[$BG_VAR][$SQUID_BG_VAR]"',
       stdin: 'bg-stdin\n',
       env: { BG_VAR: 'bg-env' },
-      ahEnv: { AH_BG_VAR: 'bg-ah-env' },
+      squidEnv: { SQUID_BG_VAR: 'bg-squid-env' },
     })))
-    const output = await readUntil(proc, '[bg-env][bg-ah-env]')
+    const output = await readUntil(proc, '[bg-env][bg-squid-env]')
     expect(output).toContain('bg-stdin')
     await proc.done
     expect(proc.exitCode).toBe(0)
@@ -440,7 +440,7 @@ describe('LocalBashExecutor.start (background process handles)', () => {
 
   it('an asynchronous creation failure settles as killed with a stage-neutral note', async () => {
     const { bash } = await setup()
-    const proc = (await start(bash, bash.resolve({ command: 'true', workdir: '/nonexistent-ah' })))
+    const proc = (await start(bash, bash.resolve({ command: 'true', workdir: '/nonexistent-squid' })))
     // done resolves (never rejects) even though the process never ran.
     await expect(proc.done).resolves.toBeUndefined()
     expect(proc.status).toBe('killed')

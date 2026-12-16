@@ -1,15 +1,15 @@
-import { createUserMessage } from '@anotherharness/ah-llm'
-import { Context, type Fiber } from '@anotherharness/cordis'
+import { createUserMessage } from '@squidharness/squid-llm'
+import { Context, type Fiber } from '@squidharness/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import SessionStore, { Session, SessionId, SessionSeq } from '@anotherharness/ah-session'
-import SessionProjectionRegistry from '@anotherharness/ah-session-projection'
+import SessionStore, { Session, SessionId, SessionSeq } from '@squidharness/squid-session'
+import SessionProjectionRegistry from '@squidharness/squid-session-projection'
 import SessionTitleService, {
   SessionTitleProviderId,
   type Config,
   type SessionTitleProvider,
   type SessionTitleProviderRequest,
   type SessionTitleProviderResult,
-} from '@anotherharness/ah-session-title'
+} from '@squidharness/squid-session-title'
 
 const CONFIG = {
   fallbackMaxWords: 5,

@@ -1,17 +1,17 @@
 /**
  * Model-facing persistent `bash` tool over the owner-scoped PTY seam.
- * @module @anotherharness/ah-tool-bash-persistent
+ * @module @squidharness/squid-tool-bash-persistent
  */
 
-import type {} from '@anotherharness/ah-working-directory'
+import type {} from '@squidharness/squid-working-directory'
 import { randomUUID } from 'node:crypto'
-import type { Context } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
-import type { Agent } from '@anotherharness/ah-agent'
-import { truncateWithoutSplittingSurrogatePair } from '@anotherharness/ah-output-retention'
-import type { TerminalReadResult, TerminalSessionId } from '@anotherharness/ah-terminal'
-import { deadline, timeoutOf } from '@anotherharness/ah-timeout'
-import { defineTool } from '@anotherharness/ah-tools'
+import type { Context } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
+import type { Agent } from '@squidharness/squid-agent'
+import { truncateWithoutSplittingSurrogatePair } from '@squidharness/squid-output-retention'
+import type { TerminalReadResult, TerminalSessionId } from '@squidharness/squid-terminal'
+import { deadline, timeoutOf } from '@squidharness/squid-timeout'
+import { defineTool } from '@squidharness/squid-tools'
 
 /**
  * Whether a send failed because the user took over the shell.
@@ -75,8 +75,8 @@ function maybeTruncate(content: string, maxOutputChars: number, incomplete = fal
 function markers(): CommandMarkers {
   const nonce = randomUUID()
   return {
-    start: `__AH_PERSISTENT_BASH_START_${nonce}__`,
-    end: `__AH_PERSISTENT_BASH_END_${nonce}:`,
+    start: `__SQUID_PERSISTENT_BASH_START_${nonce}__`,
+    end: `__SQUID_PERSISTENT_BASH_END_${nonce}:`,
   }
 }
 
@@ -92,7 +92,7 @@ function wrapCommand(command: string, marker: CommandMarkers): string {
   // Keep the wrapper on one physical line. An interactive bash prints PS2 for
   // embedded newlines before executing the buffer, which would leak terminal
   // prompts and marker source text into the model-facing result.
-  return `printf '%s\\n' ${quoteForBash(marker.start)}; eval -- ${quoteForBash(command)}; __ah_persistent_bash_status=$?; printf '%s%s\\n' ${quoteForBash(marker.end)} "$__ah_persistent_bash_status"`
+  return `printf '%s\\n' ${quoteForBash(marker.start)}; eval -- ${quoteForBash(command)}; __squid_persistent_bash_status=$?; printf '%s%s\\n' ${quoteForBash(marker.end)} "$__squid_persistent_bash_status"`
 }
 
 function trimTrailingNewline(text: string): string {

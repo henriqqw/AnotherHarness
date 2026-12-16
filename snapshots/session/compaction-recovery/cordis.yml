@@ -1,7 +1,7 @@
 # Context-overflow composition used by the headless compaction session.
 
 - id: compaction-basic
-  name: '@anotherharness/ah-compaction-basic'
+  name: '@squidharness/squid-compaction-basic'
   config:
     thresholdRatio: 0.99
     retainTokens: 20

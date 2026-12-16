@@ -2,11 +2,11 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import AuthorizationService from '@anotherharness/ah-authorization'
-import type { AuthorizationInteraction, AuthorizationNotice, AuthorizationPrompt } from '@anotherharness/ah-authorization'
-import LocalCredentialProvider from '@anotherharness/ah-credentials-local'
-import type { CredentialKey } from '@anotherharness/ah-credentials'
+import { Context } from '@squidharness/cordis'
+import AuthorizationService from '@squidharness/squid-authorization'
+import type { AuthorizationInteraction, AuthorizationNotice, AuthorizationPrompt } from '@squidharness/squid-authorization'
+import LocalCredentialProvider from '@squidharness/squid-credentials-local'
+import type { CredentialKey } from '@squidharness/squid-credentials'
 import type { AuthEvent, AuthInteraction, AuthPrompt, AuthType, Credential } from '@earendil-works/pi-ai'
 
 const login = vi.hoisted(() => vi.fn())
@@ -28,7 +28,7 @@ const dirs: string[] = []
 
 /** A context with the record store, the seam, and every pi-ai login flow. */
 async function harness(): Promise<Context> {
-  const dir = await mkdtemp(join(tmpdir(), 'ah-pi-login-'))
+  const dir = await mkdtemp(join(tmpdir(), 'squid-pi-login-'))
   dirs.push(dir)
   const ctx = new Context()
   await ctx.plugin(LocalCredentialProvider, { path: join(dir, '.credentials.yaml'), watch: false })

@@ -3,13 +3,13 @@ description: "面向用户与维护者的回退执行器说明：让受限的模
 kind: "package-reference"
 ---
 
-# @anotherharness/ah-llm-fallback
+# @squidharness/squid-llm-fallback
 
 [English](README.md) | 中文
 
 ## 概述
 
-挂载 `@anotherharness/ah-llm-fallback` 后，遇到速率或配额限制的模型请求会在用户配置的有序回退链中第一个合格的路由上继续。切换发生在同一轮次、同一步骤内；主模型冷却结束后，之后的轮次会回到主模型；每次路由变化都是一个持久的 `llm/fallback` 事件，写在它所解释的请求之前。回退链默认为空，此时插件不起作用。
+挂载 `@squidharness/squid-llm-fallback` 后，遇到速率或配额限制的模型请求会在用户配置的有序回退链中第一个合格的路由上继续。切换发生在同一轮次、同一步骤内；主模型冷却结束后，之后的轮次会回到主模型；每次路由变化都是一个持久的 `llm/fallback` 事件，写在它所解释的请求之前。回退链默认为空，此时插件不起作用。
 
 ## 目录
 
@@ -29,13 +29,13 @@ kind: "package-reference"
 
 ### 何时选择
 
-适用于不希望提供方限制中断对话的 agent（智能体）运行。如果每个请求都必须停留在同一路由上，就不要挂载它；此时只用 `ah-llm-retry` 继续恢复同一路由。直接调用 `ctx.llm.stream()` 的代码和进程外子代理不使用回退链。
+适用于不希望提供方限制中断对话的 agent（智能体）运行。如果每个请求都必须停留在同一路由上，就不要挂载它；此时只用 `squid-llm-retry` 继续恢复同一路由。直接调用 `ctx.llm.stream()` 的代码和进程外子代理不使用回退链。
 
 ### 最小配置
 
 ```yaml
 - id: llm-fallback
-  name: '@anotherharness/ah-llm-fallback'
+  name: '@squidharness/squid-llm-fallback'
   config:
     chain:
       - { provider: deepseek-official, model: deepseek-chat }
@@ -106,7 +106,7 @@ kind: "package-reference"
 - [规范 llm/0003](../../../specs/llm/0003-named-model-combos.md)——命名模型组合。
 - [用户配置的模型回退](../../../.agents/notes/implemented/feature/2026-12-14-user-configured-model-fallback.zh.md)——决策记录。
 - [有界 LLM 请求恢复](../../../.agents/notes/implemented/architecture/2026-06-21-bounded-llm-request-recovery.zh.md)——本包所扩展的同路由恢复。
-- [ah-llm-retry](../llm-retry/README.zh.md)——在回退之前运行的同路由重试执行器。
+- [squid-llm-retry](../llm-retry/README.zh.md)——在回退之前运行的同路由重试执行器。
 
 -----
 

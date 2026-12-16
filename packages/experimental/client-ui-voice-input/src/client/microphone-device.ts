@@ -1,5 +1,5 @@
 /** Browser-local microphone preference shared by settings previews and dictation. */
-import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
+import { createSnapshotStore, type SnapshotStore } from '@squidharness/squid-client-store'
 
 /** An empty id follows the system input; labels store browser names without localized placeholders. */
 export interface MicrophoneDevice {
@@ -12,7 +12,7 @@ export interface MicrophoneDevice {
  * @returns validated device selection, persisted through the shared Client store.
  */
 export function createMicrophoneDeviceStore(): SnapshotStore<MicrophoneDevice> {
-  const store = createSnapshotStore<MicrophoneDevice>({ id: '', label: '' }, { persist: { name: 'ah.voice-input.microphone' } })
+  const store = createSnapshotStore<MicrophoneDevice>({ id: '', label: '' }, { persist: { name: 'squid.voice-input.microphone' } })
   const saved: unknown = store.getSnapshot()
   if (!saved || typeof saved !== 'object' || !('id' in saved) || typeof saved.id !== 'string'
     || !('label' in saved) || typeof saved.label !== 'string') store.set({ id: '', label: '' })

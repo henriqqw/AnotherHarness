@@ -1,8 +1,8 @@
 /** Host-resolved file identities across pending stats, reconnects, and disposal. */
-import type { SessionId } from '@anotherharness/ah-session/types'
-import { RemoteError } from '@anotherharness/ah-typert-protocol'
-import type { RemoteResult } from '@anotherharness/ah-typert-protocol'
-import { sessionFileAddress } from '@anotherharness/ah-util-workspace-path'
+import type { SessionId } from '@squidharness/squid-session/types'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
+import type { RemoteResult } from '@squidharness/squid-typert-protocol'
+import { sessionFileAddress } from '@squidharness/squid-util-workspace-path'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { ChangeFeed } from '../src/client/change-feed.ts'
 import { createFileResourceProvider } from '../src/client/provider.ts'

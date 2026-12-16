@@ -1,7 +1,7 @@
 /**
  * Client-namespace projection of token-meter's browser-safe contracts and folds.
  *
- * @module @anotherharness/ah-token-meter/client
+ * @module @squidharness/squid-token-meter/client
  */
 
 export type * from './projection.ts'

@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/privacy.md
 /privacy:
-  en: 57b67f006cb61cb2
-  zh: 685580869750e4b3
+  en: c2823229e5936862
+  zh: 24c501f953ce4f64
 /privacy/what-leaves-the-machine:
   en: 1432c537eb0fa59b
   zh: 8a27fe2173cd2f01
@@ -15,5 +15,5 @@
   en: 5f1db6e3104f1663
   zh: 2843a7c04f5ed23e
 /privacy/data-at-rest:
-  en: 3d7796ebe608a69f
-  zh: eb2786d13603bc5a
+  en: bb108ec2b9cbf9e3
+  zh: caa41b8f0101f87f

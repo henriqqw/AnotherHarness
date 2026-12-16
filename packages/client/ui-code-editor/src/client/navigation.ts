@@ -2,8 +2,8 @@
  * Language-server results as editor targets: which file address to open, and
  * where. Pure helpers, so the views stay thin.
  */
-import type { WorkspaceNavigationLocation } from '@anotherharness/ah-api-workspace-files/types'
-import { fileAddressFor } from '@anotherharness/ah-util-workspace-path'
+import type { WorkspaceNavigationLocation } from '@squidharness/squid-api-workspace-files/types'
+import { fileAddressFor } from '@squidharness/squid-util-workspace-path'
 
 /** One place to open: a file address and a 1-based line and column. */
 export interface EditorTarget {

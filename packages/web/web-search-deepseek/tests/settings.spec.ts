@@ -1,10 +1,10 @@
 /** The `web-search-deepseek` settings section layered over the composition entry. */
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
-import WebRuntime from '@anotherharness/ah-web'
-import * as deepseekPlugin from '@anotherharness/ah-web-search-deepseek'
+import WebRuntime from '@squidharness/squid-web'
+import * as deepseekPlugin from '@squidharness/squid-web-search-deepseek'
 
 function jsonResponse(body: unknown): Response {
   return new Response(JSON.stringify(body), {

@@ -4,7 +4,7 @@
       name: './web-search-error-fixture.mjs'
 
 - id: web-search-deepseek
-  name: '@anotherharness/ah-web-search-deepseek'
+  name: '@squidharness/squid-web-search-deepseek'
   config:
     apiKey: snapshot-key
     # The fixture maps this recorded authority to its OS-assigned listener.

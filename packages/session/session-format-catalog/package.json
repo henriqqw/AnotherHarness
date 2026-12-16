@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-session-format-catalog",
+  "name": "@squidharness/squid-session-format-catalog",
   "description": "Build-static first-party Session format codec and migration catalog",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -32,19 +32,19 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/ah-session-format": "workspace:*",
-    "@anotherharness/ah-session-format-v0-to-v1": "workspace:*",
-    "@anotherharness/ah-session-format-v1-to-v2": "workspace:*",
-    "@anotherharness/ah-session-format-v2-to-v3": "workspace:*",
-    "@anotherharness/ah-session-format-v3-to-v4": "workspace:*",
-    "@anotherharness/ah-compaction-image-offload": "workspace:*"
+    "@squidharness/squid-session-format": "workspace:*",
+    "@squidharness/squid-session-format-v0-to-v1": "workspace:*",
+    "@squidharness/squid-session-format-v1-to-v2": "workspace:*",
+    "@squidharness/squid-session-format-v2-to-v3": "workspace:*",
+    "@squidharness/squid-session-format-v3-to-v4": "workspace:*",
+    "@squidharness/squid-compaction-image-offload": "workspace:*"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-session": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-session": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-session": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-session": "workspace:*"
   }
 }

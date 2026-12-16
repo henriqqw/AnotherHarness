@@ -1,6 +1,6 @@
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it } from 'vitest'
-import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
+import { SlotRegistry } from '@squidharness/squid-client-ui-renderer/client'
 import { apply as applyHost } from '../src/index.ts'
 import { apply, inject } from '../src/client/index.ts'
 import { ComposerAttachments } from '../src/client/ComposerAttachments.tsx'

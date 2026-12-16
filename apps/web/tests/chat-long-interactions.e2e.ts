@@ -8,9 +8,9 @@ import { join } from 'node:path'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import type { StreamChunk } from '@anotherharness/ah-llm'
-import type { ReplayEntry, ReplayOverrideDoc } from '@anotherharness/ah-llm-replay'
-import { SessionId, type SessionEvent } from '@anotherharness/ah-session'
+import type { StreamChunk } from '@squidharness/squid-llm'
+import type { ReplayEntry, ReplayOverrideDoc } from '@squidharness/squid-llm-replay'
+import { SessionId, type SessionEvent } from '@squidharness/squid-session'
 import { createChatScrollFixture } from './chat-scroll-fixture.ts'
 import {
   launchWebScaffold,
@@ -140,7 +140,7 @@ describe('web e2e: long Chat interaction contract', () => {
   let tripwire: ReturnType<typeof watchConsole>
 
   beforeAll(async () => {
-    replayDir = await mkdtemp(join(tmpdir(), 'ah-chat-interaction-replay-'))
+    replayDir = await mkdtemp(join(tmpdir(), 'squid-chat-interaction-replay-'))
     const replayOverride = join(replayDir, 'replay.override.json')
     const replay: ReplayOverrideDoc = [replayEntry(continuationChunks())]
     await writeFile(replayOverride, JSON.stringify(replay))

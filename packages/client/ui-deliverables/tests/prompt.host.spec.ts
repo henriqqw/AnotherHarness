@@ -1,9 +1,9 @@
 /** Node-half coverage for the model guidance paired with Web file references. */
 
 import { readFile } from 'node:fs/promises'
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
-import SystemPrompt from '@anotherharness/ah-system-prompt'
+import SystemPrompt from '@squidharness/squid-system-prompt'
 import { apply, inject } from '../src/index.ts'
 
 let ctx: Context | undefined

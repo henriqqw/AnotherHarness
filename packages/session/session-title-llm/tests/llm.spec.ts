@@ -1,22 +1,22 @@
-import { Context } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import LlmRuntime, { createUserMessage, isAgentLoopRequest, LlmAdapter, ReasoningEffortId, ToolCallId } from '@anotherharness/ah-llm'
+import LlmRuntime, { createUserMessage, isAgentLoopRequest, LlmAdapter, ReasoningEffortId, ToolCallId } from '@squidharness/squid-llm'
 import type {
   FinishReason,
   GenerateOptions,
   LlmResolvedModelInfo,
   StreamChunk,
-} from '@anotherharness/ah-llm'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import { SessionTitleProviderId } from '@anotherharness/ah-session-title'
-import type { SessionTitleProviderRequest } from '@anotherharness/ah-session-title'
-import { MAX_TIMER_DELAY_MS } from '@anotherharness/ah-timeout'
+} from '@squidharness/squid-llm'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import { SessionTitleProviderId } from '@squidharness/squid-session-title'
+import type { SessionTitleProviderRequest } from '@squidharness/squid-session-title'
+import { MAX_TIMER_DELAY_MS } from '@squidharness/squid-timeout'
 import {
   executeSessionTitleLlm,
   resolveSessionTitleLlmConfig,
   SESSION_TITLE_TIMEOUT_CODE,
-} from '@anotherharness/ah-session-title-llm'
-import type { SessionTitleLlmConfig, SessionTitleLlmPreparedRequest } from '@anotherharness/ah-session-title-llm'
+} from '@squidharness/squid-session-title-llm'
+import type { SessionTitleLlmConfig, SessionTitleLlmPreparedRequest } from '@squidharness/squid-session-title-llm'
 
 class RecordingAdapter extends LlmAdapter {
   readonly requests: GenerateOptions[] = []

@@ -1,7 +1,7 @@
 /** Delegation-limit fields inside the shared Subagent settings card. */
 
-import type { PropsLocale } from '@anotherharness/ah-client-ui-slots'
-import { SettingsValueField } from '@anotherharness/ah-client-ui-primitives'
+import type { PropsLocale } from '@squidharness/squid-client-ui-slots'
+import { SettingsValueField } from '@squidharness/squid-client-ui-primitives'
 import type { SubagentLimitsCardFace, SubagentLimitsCardState } from './subagent-limits-card-controller.ts'
 import css from './SubagentLimitsFields.module.css'
 

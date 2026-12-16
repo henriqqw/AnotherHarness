@@ -1,8 +1,8 @@
 /** Fixture-only logical locators for filesystem and subprocess reads of real spill files; preview budgets retain recorded path lengths. */
-import type { Context } from '@anotherharness/cordis'
+import type { Context } from '@squidharness/cordis'
 import { join, relative, resolve, sep } from 'node:path'
-import type { SpillLocator } from '@anotherharness/ah-spill'
-import type {} from '@anotherharness/ah-fs'
+import type { SpillLocator } from '@squidharness/squid-spill'
+import type {} from '@squidharness/squid-fs'
 
 export const name = 'snapshot-spill-locators'
 export const inject = ['spillStore', 'fs']

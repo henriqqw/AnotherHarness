@@ -1,6 +1,6 @@
 /** Deterministic keyless Agent Teams adapter shared by profile snapshot and CLI e2e. */
 
-import { ToolCallId, LlmAdapter } from '@anotherharness/ah-llm'
+import { ToolCallId, LlmAdapter } from '@squidharness/squid-llm'
 
 let nextCall = 0
 

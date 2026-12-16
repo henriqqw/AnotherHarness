@@ -7,9 +7,9 @@
  * activation hook source.
  */
 
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
-import type { HostObservable } from '@anotherharness/ah-client-ui-slots'
-import type { GoalActivation, GoalId } from '@anotherharness/ah-goal/client'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
+import type { HostObservable } from '@squidharness/squid-client-ui-slots'
+import type { GoalActivation, GoalId } from '@squidharness/squid-goal/client'
 
 /**
  * The one failure the strip reports without a wire call: the session projects

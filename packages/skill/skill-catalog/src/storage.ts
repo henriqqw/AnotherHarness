@@ -1,7 +1,7 @@
 /** The installed-skill ledger and the refresh records, in one storage domain. */
 import { z } from 'zod'
-import { isSkillName } from '@anotherharness/ah-skill'
-import { defineDomain, domainTable } from '@anotherharness/ah-storage-domain'
+import { isSkillName } from '@squidharness/squid-skill'
+import { defineDomain, domainTable } from '@squidharness/squid-storage-domain'
 import { treeHashOf } from './bundle.ts'
 import { isBundlePath, isSourceId } from './source.ts'
 import type { InstalledSkillView, SkillSourceId, SkillSourceRefresh } from './types.ts'

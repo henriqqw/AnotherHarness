@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-tool-working-directory",
+  "name": "@squidharness/squid-tool-working-directory",
   "description": "Read and change the active Session working directory",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -27,20 +27,20 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/ah-working-directory": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/squid-working-directory": "workspace:*"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-tools": "workspace:*",
-    "@anotherharness/ah-working-directory": "workspace:*",
-    "@anotherharness/ah-agent-loop-testkit": "workspace:*",
-    "@anotherharness/ah-fs-local": "workspace:*",
-    "@anotherharness/ah-agent-loop": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-session-projection": "workspace:*",
-    "@anotherharness/ah-system-prompt": "workspace:*"
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-tools": "workspace:*",
+    "@squidharness/squid-working-directory": "workspace:*",
+    "@squidharness/squid-agent-loop-testkit": "workspace:*",
+    "@squidharness/squid-fs-local": "workspace:*",
+    "@squidharness/squid-agent-loop": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-system-prompt": "workspace:*"
   }
 }

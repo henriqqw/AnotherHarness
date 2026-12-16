@@ -6,29 +6,29 @@
   en: e2d840efc3b5e1c4
   zh: 4a893fbb0196acbf
 /agent-note-provider-routed-llm-adapters-and-a-generic-pi-ai-backend/problem:
-  en: 5ea0915ad7c6938e
-  zh: cd374eaa08d88c87
+  en: fa8ea66efe1e434d
+  zh: 1974e208ac82dafa
 /agent-note-provider-routed-llm-adapters-and-a-generic-pi-ai-backend/decision:
   en: a15c7c13f167e5ac
   zh: 63bcc2ef60c2f344
 /agent-note-provider-routed-llm-adapters-and-a-generic-pi-ai-backend/decision/provider-is-the-adapter-registration-key:
-  en: 53ca80b2bac0a6fa
-  zh: c4dc23838056d190
+  en: ec5c682c39e8a31d
+  zh: 1b91ce9b22aec102
 /agent-note-provider-routed-llm-adapters-and-a-generic-pi-ai-backend/decision/explicit-pi-ai-provider-profiles:
-  en: 915709469087e51f
-  zh: b25cb59c20e053ba
+  en: 6fcfe856f1dff9a6
+  zh: 924b2d3e144fb47c
 /agent-note-provider-routed-llm-adapters-and-a-generic-pi-ai-backend/decision/recorded-assistant-route-and-replay-state:
   en: 86198893060ce7da
   zh: fb5e1093da74c9e9
 /agent-note-provider-routed-llm-adapters-and-a-generic-pi-ai-backend/decision/propagate-the-target-through-every-request-producer:
-  en: e707b5f27ca8cff1
-  zh: 790361586df069c2
+  en: 3879c1fa6deef119
+  zh: 33d9b67fe2358275
 /agent-note-provider-routed-llm-adapters-and-a-generic-pi-ai-backend/alternatives-considered:
-  en: 3c0e8ede5f482342
-  zh: cab42b08cb692266
+  en: 874d0dfdbb243314
+  zh: c7fd54d7f6fbe892
 /agent-note-provider-routed-llm-adapters-and-a-generic-pi-ai-backend/consequences:
-  en: 306b4a1859a2039d
-  zh: 10d6729f3a0df644
+  en: 12bf9e151623d9a2
+  zh: 9a785265045bec7e
 /agent-note-provider-routed-llm-adapters-and-a-generic-pi-ai-backend/testing:
   en: 5a36121f12701d08
   zh: 90f0f8ed44f7234f

@@ -1,23 +1,23 @@
 import { setImmediate } from 'node:timers/promises'
-import { Context } from '@anotherharness/cordis'
-import { createSnapshotStore } from '@anotherharness/ah-client-store'
+import { Context } from '@squidharness/cordis'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
 import { afterEach, describe, expect, it, vi, type MockInstance } from 'vitest'
 import type {
   ISessions, SessionListState, SessionReference, SessionSummary,
-} from '@anotherharness/ah-api-session-controller/client'
-import { SessionCreateError } from '@anotherharness/ah-api-session-controller/client'
-import type { SubagentAddress } from '@anotherharness/ah-subagent/client'
+} from '@squidharness/squid-api-session-controller/client'
+import { SessionCreateError } from '@squidharness/squid-api-session-controller/client'
+import type { SubagentAddress } from '@squidharness/squid-subagent/client'
 import type {
   IWorkspaces, WorkspaceId, WorkspaceSnapshot, WorkspaceView,
-} from '@anotherharness/ah-api-workspace-controller/client'
-import type { ClientRemote, DirectoryListing, DirectoryPlaces } from '@anotherharness/ah-api-remotes/client'
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
-import type { RemoteResult } from '@anotherharness/ah-api-remotes/client'
-import { SessionId } from '@anotherharness/ah-session/types'
-import { LayoutController } from '@anotherharness/ah-client-ui-layout/client'
-import type { MainPanelId } from '@anotherharness/ah-client-ui-layout/client'
-import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
-import type { DraftInitializationOptions, SessionInputResolver } from '@anotherharness/ah-client-ui-conversation/client'
+} from '@squidharness/squid-api-workspace-controller/client'
+import type { ClientRemote, DirectoryListing, DirectoryPlaces } from '@squidharness/squid-api-remotes/client'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
+import type { RemoteResult } from '@squidharness/squid-api-remotes/client'
+import { SessionId } from '@squidharness/squid-session/types'
+import { LayoutController } from '@squidharness/squid-client-ui-layout/client'
+import type { MainPanelId } from '@squidharness/squid-client-ui-layout/client'
+import { LocaleRuntime } from '@squidharness/squid-client-locale/client'
+import type { DraftInitializationOptions, SessionInputResolver } from '@squidharness/squid-client-ui-conversation/client'
 import type { RowToast } from '../src/client/contract/slots.ts'
 import { DirectoryBrowseError, UiWorkspaceService } from '../src/client/navigation.ts'
 import { en, zh } from '../src/client/locales.ts'
@@ -39,7 +39,7 @@ function persistSelection(selection: {
   readonly sessionId?: SessionId
   readonly subagentAddress?: SubagentAddress
 }): Map<string, string> {
-  const backing = new Map([['ah.sessions.current', JSON.stringify(selection)]])
+  const backing = new Map([['squid.sessions.current', JSON.stringify(selection)]])
   vi.stubGlobal('localStorage', {
     getItem: (key: string) => backing.get(key) ?? null,
     setItem: (key: string, value: string) => { backing.set(key, value) },
@@ -814,7 +814,7 @@ describe('UiWorkspaceService', () => {
         expect(binding.sessionId).toBe(sid('actual-target'))
         expect(target.release).not.toHaveBeenCalled()
         expect(previous.release).not.toHaveBeenCalled()
-        expect(JSON.parse(backing.get('ah.sessions.current')!)).toEqual({ sessionId: sid('previous') })
+        expect(JSON.parse(backing.get('squid.sessions.current')!)).toEqual({ sessionId: sid('previous') })
         expect(b.selectPanel).not.toHaveBeenCalled()
         return 'applied'
       })
@@ -826,7 +826,7 @@ describe('UiWorkspaceService', () => {
       expect(b.sessions.binding).toHaveBeenCalledExactlyOnceWith(sid('actual-target'))
       expect(previous.release).toHaveBeenCalledOnce()
       expect(b.sessions.retained[1]!.release).not.toHaveBeenCalled()
-      expect(JSON.parse(backing.get('ah.sessions.current')!)).toEqual({ sessionId: sid('actual-target') })
+      expect(JSON.parse(backing.get('squid.sessions.current')!)).toEqual({ sessionId: sid('actual-target') })
       expect(b.notify).not.toHaveBeenCalled()
     })
 
@@ -859,7 +859,7 @@ describe('UiWorkspaceService', () => {
       )
       expect(b.sessions.retained[0]!.release).toHaveBeenCalledOnce()
       expect(b.sessions.retained[1]!.release).not.toHaveBeenCalled()
-      expect(JSON.parse(backing.get('ah.sessions.current')!)).toEqual({ sessionId: sid('created-a') })
+      expect(JSON.parse(backing.get('squid.sessions.current')!)).toEqual({ sessionId: sid('created-a') })
       expect(b.notify).not.toHaveBeenCalled()
     })
 
@@ -941,7 +941,7 @@ describe('UiWorkspaceService', () => {
         expect(b.sessions.retained[0]!.release).not.toHaveBeenCalled()
         expect(b.sessions.retained[1]!.release).toHaveBeenCalledOnce()
         expect(b.sessions.binding(sid('created-a'))).toBeUndefined()
-        expect(JSON.parse(backing.get('ah.sessions.current')!)).toEqual({ sessionId: sid('previous') })
+        expect(JSON.parse(backing.get('squid.sessions.current')!)).toEqual({ sessionId: sid('previous') })
         expect(b.selectPanel).not.toHaveBeenCalled()
         expect(b.requestDraftInitialization).toHaveBeenCalledTimes(failure === 'blocked' ? 1 : 0)
       },
@@ -959,7 +959,7 @@ describe('UiWorkspaceService', () => {
       expect(b.sessions.create).not.toHaveBeenCalled()
       expect(b.requestDraftInitialization).not.toHaveBeenCalled()
       expect(b.sessions.retained[0]!.release).not.toHaveBeenCalled()
-      expect(JSON.parse(backing.get('ah.sessions.current')!)).toEqual({ sessionId: sid('ungrouped') })
+      expect(JSON.parse(backing.get('squid.sessions.current')!)).toEqual({ sessionId: sid('ungrouped') })
       expect(b.selectPanel).not.toHaveBeenCalled()
     })
 
@@ -981,7 +981,7 @@ describe('UiWorkspaceService', () => {
       expect(b.requestDraftInitialization).not.toHaveBeenCalled()
       expect(b.sessions.retained).toHaveLength(1)
       expect(b.sessions.retained[0]!.release).not.toHaveBeenCalled()
-      expect(JSON.parse(backing.get('ah.sessions.current')!)).toEqual({ sessionId: sid('previous') })
+      expect(JSON.parse(backing.get('squid.sessions.current')!)).toEqual({ sessionId: sid('previous') })
       expect(b.selectPanel).not.toHaveBeenCalled()
     })
   })
@@ -1254,7 +1254,7 @@ describe('UiWorkspaceService', () => {
 
     b.uiWorkspace.openSession(address.childSessionId)
 
-    expect(JSON.parse(backing.get('ah.sessions.current')!)).toEqual({
+    expect(JSON.parse(backing.get('squid.sessions.current')!)).toEqual({
       sessionId: address.childSessionId,
       subagentAddress: address,
     })

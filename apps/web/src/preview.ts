@@ -4,11 +4,11 @@
  * chooser; the unchanged Host connector then owns the Worker handshake.
  * Everything after those calls is the served startup chain verbatim.
  */
-import AhWorker from '@anotherharness/ah-experimental-webworker-runtime/worker?worker'
+import SquidWorker from '@squidharness/squid-experimental-webworker-runtime/worker?worker'
 import {
   chooseWorkerHostSource, connectWorkerHost, IMAGE_FILE_NAME,
-} from '@anotherharness/ah-experimental-webworker-runtime/client'
+} from '@squidharness/squid-experimental-webworker-runtime/client'
 
 const image = `preview/${IMAGE_FILE_NAME}`
 const source = await chooseWorkerHostSource({ image })
-await connectWorkerHost(new AhWorker({ name: 'ah-host' }), { image, overlays: source.overlays })
+await connectWorkerHost(new SquidWorker({ name: 'squid-host' }), { image, overlays: source.overlays })

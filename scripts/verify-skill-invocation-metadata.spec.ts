@@ -11,7 +11,7 @@ afterEach(() => {
 })
 
 function fixtureRoot(): string {
-  const root = mkdtempSync(join(tmpdir(), 'ah-skill-invocation-metadata-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid-skill-invocation-metadata-'))
   roots.push(root)
   return root
 }

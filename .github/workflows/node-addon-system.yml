@@ -35,7 +35,7 @@ permissions:
 env:
   # CI runs must never report to the production telemetry endpoint baked
   # into apps/cli/cordis.yml (AppCLIEntry disables the row when set).
-  AH_TELEMETRY_DISABLED: '1'
+  SQUID_TELEMETRY_DISABLED: '1'
 
 defaults:
   run:
@@ -76,7 +76,7 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
 
       - name: Install dependencies
-        run: pnpm install --filter @anotherharness/node-addon-system-workspace... --frozen-lockfile
+        run: pnpm install --filter @squidharness/node-addon-system-workspace... --frozen-lockfile
 
       - name: Install musl toolchain
         if: runner.os == 'Linux'

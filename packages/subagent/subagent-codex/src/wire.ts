@@ -4,13 +4,13 @@
  * product methods, current thread/turn association, unattended approval
  * responses, and terminal-answer selection.
  *
- * @module @anotherharness/ah-subagent-codex/wire
+ * @module @squidharness/squid-subagent-codex/wire
  */
 
 import type { Readable, Writable } from 'node:stream'
-import type { ContentBlock } from '@anotherharness/ah-llm'
-import type { SubagentResult } from '@anotherharness/ah-subagent'
-import { JsonRpcLineTransport } from '@anotherharness/ah-sdk-protocol'
+import type { ContentBlock } from '@squidharness/squid-llm'
+import type { SubagentResult } from '@squidharness/squid-subagent'
+import { JsonRpcLineTransport } from '@squidharness/squid-sdk-protocol'
 import type { CodexPermissionMode } from './run.ts'
 
 type JsonObject = Record<string, unknown>
@@ -267,8 +267,8 @@ export class CodexAppServerWire {
   async initialize(signal: AbortSignal): Promise<void> {
     object(await this.guarded(this.transport.request('initialize', {
       clientInfo: {
-        name: 'another-harness',
-        title: 'AnotherHarness',
+        name: 'squidharness',
+        title: 'SQUID',
         version: '0.0.1',
       },
       capabilities: {

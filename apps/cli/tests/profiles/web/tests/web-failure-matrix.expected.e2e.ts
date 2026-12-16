@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { execa } from 'execa'
 import { describe, expect, it } from 'vitest'
-import { FiberState } from '@anotherharness/cordis'
+import { FiberState } from '@squidharness/cordis'
 
 const repoRoot = fileURLToPath(new URL('../../../../../../', import.meta.url))
 const bin = join(repoRoot, 'apps/cli/lib/bin.js')
@@ -25,7 +25,7 @@ const failures = [
 type Failure = typeof failures[number][0]
 
 function fixture() {
-  const root = mkdtempSync(join(tmpdir(), 'ah-web-failure-matrix-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid-web-failure-matrix-'))
   const home = join(root, 'home')
   mkdirSync(home)
   const events = join(root, 'events')
@@ -115,7 +115,7 @@ function fixture() {
 function start(f: ReturnType<typeof fixture>, extra: string[] = [], nodeArgs: string[] = []) {
   const child = execa(process.execPath, [...nodeArgs, bin, '--profile', 'web', '--patch', f.watcher, ...extra, '--no-open', '--port', '0'], {
     cwd: f.root,
-    env: { ...process.env, AH_HOME: f.home, AH_AGENTS_HOME: join(f.root, '.agents'), AH_TELEMETRY_DISABLED: '1', DEEPSEEK_API_KEY: 'keyless-matrix-no-call', NODE_NO_WARNINGS: '1' },
+    env: { ...process.env, SQUID_HOME: f.home, SQUID_AGENTS_HOME: join(f.root, '.agents'), SQUID_TELEMETRY_DISABLED: '1', DEEPSEEK_API_KEY: 'keyless-matrix-no-call', NODE_NO_WARNINGS: '1' },
     input: '', reject: false, timeout: 110_000, killSignal: 'SIGKILL',
   })
   let stdout = ''
@@ -133,8 +133,8 @@ function start(f: ReturnType<typeof fixture>, extra: string[] = [], nodeArgs: st
     } catch (cause) { throw new Error(`Web condition failed\n${stdout}\n${stderr}\n${readFileSync(f.diagnostics, 'utf8')}\n${readFileSync(f.events, 'utf8')}`, { cause }) }
   }
   async function serves(currentServer = false) {
-    await wait(() => /ah web: http:\/\//u.test(stdout))
-    const url = currentServer ? readFileSync(f.serverUrl, 'utf8') : /ah web: (http:\/\/[^\s]+)/u.exec(stdout)?.[1]
+    await wait(() => /squid web: http:\/\//u.test(stdout))
+    const url = currentServer ? readFileSync(f.serverUrl, 'utf8') : /squid web: (http:\/\/[^\s]+)/u.exec(stdout)?.[1]
     if (!url) throw new Error('Missing Web URL')
     const auth = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(10_000) })
     const cookie = auth.headers.get('set-cookie')?.split(';', 1)[0]
@@ -142,7 +142,7 @@ function start(f: ReturnType<typeof fixture>, extra: string[] = [], nodeArgs: st
     const response = await fetch(new URL('/', url), { headers: { cookie }, signal: AbortSignal.timeout(10_000) })
     expect(response.status).toBe(200)
     const html = await response.text()
-    expect(html).toContain('__AH_BOOT__')
+    expect(html).toContain('__SQUID_BOOT__')
     const bundlePath = /<script src="(plugins\/[^"]+)"/u.exec(html)?.[1]?.replaceAll('&amp;', '&')
     if (!bundlePath) throw new Error('Missing bootstrap bundle URL')
     const bundle = await fetch(new URL(bundlePath, url), { headers: { cookie }, signal: AbortSignal.timeout(10_000) })
@@ -200,7 +200,7 @@ describe.skipIf(!built)('Web process failure matrix', () => {
 
   it('rejects a non-loopback zone bind through the required Web runtime before readiness', async () => {
     const f = fixture()
-    const host = 'fe80::1%ah-test'
+    const host = 'fe80::1%squid-test'
     const network = join(f.root, 'zone-listen.mjs')
     // Mock only the OS bind: the real WebServer retains its configured zone,
     // and the shipped runtime row, Loader dependencies, and boot audit stay real.
@@ -219,11 +219,11 @@ describe.skipIf(!built)('Web process failure matrix', () => {
     try {
       const result = await app.child
       exit(result, 1)
-      expect(result.stderr).toContain('ah: startup failed: 1 required plugin did not activate')
-      expect(result.stderr).toContain('  web-runtime (required)\n    Package: @anotherharness/ah-web-app')
+      expect(result.stderr).toContain('squid: startup failed: 1 required plugin did not activate')
+      expect(result.stderr).toContain('  web-runtime (required)\n    Package: @squidharness/squid-web-app')
       expect(result.stderr).toContain(`bind address "${host}" carries an interface zone id`)
       expect(result.stderr).toContain('pass --public-url')
-      expect(result.stdout).not.toContain('ah web: http')
+      expect(result.stdout).not.toContain('squid web: http')
       expect(app.events()).toBe('witness apply 0\nwitness dispose 0\n')
     } finally {
       exit(await app.close(), 1)
@@ -240,7 +240,7 @@ describe.skipIf(!built)('Web process failure matrix', () => {
         if (required) {
           const result = await app.child
           exit(result, 1)
-          expect(result.stdout).not.toContain('ah web: http://')
+          expect(result.stdout).not.toContain('squid web: http://')
           expect(result.stderr).toContain('startup failed:')
           expect(app.events()).toBe('witness apply 1\nwitness dispose 1\n')
         } else {
@@ -302,7 +302,7 @@ describe.skipIf(!built)('Web process failure matrix', () => {
       const result = await app.child
       exit(result, 1)
       expect(result.stderr).toContain(diagnostic)
-      expect(result.stdout).not.toContain('ah web: http://')
+      expect(result.stdout).not.toContain('squid web: http://')
       expect(app.events()).toBe('')
     } finally { exit(await app.close(), 1) }
   })

@@ -1,26 +1,26 @@
 /**
  * Session working directories, durable changes, and model context.
- * @module @anotherharness/ah-working-directory
+ * @module @squidharness/squid-working-directory
  */
 
 import { isAbsolute } from 'node:path'
-import { Context, Service } from '@anotherharness/cordis'
-import z from '@anotherharness/schemastery'
+import { Context, Service } from '@squidharness/cordis'
+import z from '@squidharness/schemastery'
 import { z as zod } from 'zod'
-import type { Agent } from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-fs'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import type { Session } from '@anotherharness/ah-session'
-import type {} from '@anotherharness/ah-session-projection'
-import type {} from '@anotherharness/ah-system-prompt'
+import type { Agent } from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-fs'
+import { createUserMessage } from '@squidharness/squid-llm'
+import type { Session } from '@squidharness/squid-session'
+import type {} from '@squidharness/squid-session-projection'
+import type {} from '@squidharness/squid-system-prompt'
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Context {
     workingDirectory: WorkingDirectoryService
   }
 }
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     /**
      * Committed working-directory transition notices.
@@ -30,7 +30,7 @@ declare module '@anotherharness/ah-llm' {
   }
 }
 
-declare module '@anotherharness/ah-session/types' {
+declare module '@squidharness/squid-session/types' {
   interface SessionEventMap {
     /** Effective working directory; the immutable Session header retains the original project. */
     'working-directory/change': {
@@ -40,7 +40,7 @@ declare module '@anotherharness/ah-session/types' {
   }
 }
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionMap {
     /** Recorded current directory for Session observations, or null when none is recorded. */
     workingDirectory: string | null

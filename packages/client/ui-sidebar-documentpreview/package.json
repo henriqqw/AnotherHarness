@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-client-ui-sidebar-documentpreview",
+  "name": "@squidharness/squid-client-ui-sidebar-documentpreview",
   "description": "Extensible Sidebar previews for Office documents, spreadsheets, Markdown, code, images, PDF, HTML, and plain text",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -25,17 +25,17 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
-  "ah": {
+  "squid": {
     "client": {
       "inject": [
-        "@anotherharness/ah-api-gateway",
-        "@anotherharness/ah-api-workspace-files",
-        "@anotherharness/ah-client-resources",
-        "@anotherharness/ah-client-ui-sidebar-right",
-        "@anotherharness/ah-client-ui-session",
-        "@anotherharness/ah-api-remotes",
-        "@anotherharness/ah-client-locale",
-        "@anotherharness/ah-client-ui-settings"
+        "@squidharness/squid-api-gateway",
+        "@squidharness/squid-api-workspace-files",
+        "@squidharness/squid-client-resources",
+        "@squidharness/squid-client-ui-sidebar-right",
+        "@squidharness/squid-client-ui-session",
+        "@squidharness/squid-api-remotes",
+        "@squidharness/squid-client-locale",
+        "@squidharness/squid-client-ui-settings"
       ],
       "platform": "web"
     }
@@ -46,30 +46,30 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis": "workspace:~",
-    "@anotherharness/ah-api-gateway": "workspace:*",
-    "@anotherharness/ah-api-remotes": "workspace:*",
-    "@anotherharness/ah-api-workspace-files": "workspace:*",
-    "@anotherharness/ah-client-connection": "workspace:*",
-    "@anotherharness/ah-client-locale": "workspace:*",
-    "@anotherharness/ah-client-resources": "workspace:*",
-    "@anotherharness/ah-client-store": "workspace:*",
-    "@anotherharness/ah-client-test-runtime": "workspace:*",
-    "@anotherharness/ah-client-ui-dockkit": "workspace:*",
-    "@anotherharness/ah-client-ui-primitives": "workspace:*",
-    "@anotherharness/ah-client-ui-renderer": "workspace:*",
-    "@anotherharness/ah-client-ui-session": "workspace:*",
-    "@anotherharness/ah-client-ui-settings": "workspace:*",
-    "@anotherharness/ah-client-ui-sidebar-right": "workspace:*",
-    "@anotherharness/ah-client-ui-slots": "workspace:*",
-    "@anotherharness/ah-office-to-pdf": "workspace:*",
-    "@anotherharness/ah-host-webserver": "workspace:*",
-    "@anotherharness/ah-office-to-pdf": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/ah-util-workspace-path": "workspace:*",
+    "@squidharness/cordis": "workspace:~",
+    "@squidharness/squid-api-gateway": "workspace:*",
+    "@squidharness/squid-api-remotes": "workspace:*",
+    "@squidharness/squid-api-workspace-files": "workspace:*",
+    "@squidharness/squid-client-connection": "workspace:*",
+    "@squidharness/squid-client-locale": "workspace:*",
+    "@squidharness/squid-client-resources": "workspace:*",
+    "@squidharness/squid-client-store": "workspace:*",
+    "@squidharness/squid-client-test-runtime": "workspace:*",
+    "@squidharness/squid-client-ui-dockkit": "workspace:*",
+    "@squidharness/squid-client-ui-primitives": "workspace:*",
+    "@squidharness/squid-client-ui-renderer": "workspace:*",
+    "@squidharness/squid-client-ui-session": "workspace:*",
+    "@squidharness/squid-client-ui-settings": "workspace:*",
+    "@squidharness/squid-client-ui-sidebar-right": "workspace:*",
+    "@squidharness/squid-client-ui-slots": "workspace:*",
+    "@squidharness/squid-office-to-pdf": "workspace:*",
+    "@squidharness/squid-host-webserver": "workspace:*",
+    "@squidharness/squid-office-to-pdf": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/squid-util-workspace-path": "workspace:*",
     "@fortune-sheet/core": "1.0.4",
     "@fortune-sheet/react": "1.0.4",
     "@testing-library/react": "^16.3.3",
@@ -95,6 +95,6 @@
     "lib/types/**/*.d.ts"
   ],
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   }
 }

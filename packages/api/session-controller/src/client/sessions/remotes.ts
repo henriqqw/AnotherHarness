@@ -2,16 +2,16 @@
  * Remote namespaces the Session cluster calls. One parameter for one concept:
  * the generated surface a Session and its manager reach the Host through.
  *
- * @module @anotherharness/ah-api-session-controller/client/sessions/remotes
+ * @module @squidharness/squid-api-session-controller/client/sessions/remotes
  */
 
-import type { ClientRemote } from '@anotherharness/ah-api-gateway/client'
-import type { CommandSubmitAttachment } from '@anotherharness/ah-commands/types'
-import type { SessionId } from '@anotherharness/ah-session/types'
+import type { ClientRemote } from '@squidharness/squid-api-gateway/client'
+import type { CommandSubmitAttachment } from '@squidharness/squid-commands/types'
+import type { SessionId } from '@squidharness/squid-session/types'
 import type {
   SubagentInterruptReceipt, SubagentPromptReceipt, SubagentPromptRequest,
-} from '@anotherharness/ah-subagent/client'
-import type { RemoteResult } from '@anotherharness/ah-typert-protocol'
+} from '@squidharness/squid-subagent/client'
+import type { RemoteResult } from '@squidharness/squid-typert-protocol'
 import type { SessionRemote } from '../transport.ts'
 
 /** Narrow Commands namespace consumed by a Client Session. */

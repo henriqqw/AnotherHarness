@@ -1,14 +1,14 @@
 /** Request immutability through the real loop, including adopted restore graphs. */
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import type { Agent } from '@anotherharness/ah-agent'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import { createAssistantMessage, createUserMessage, isAgentLoopRequest } from '@anotherharness/ah-llm'
-import type { GenerateOptions, ToolSchema } from '@anotherharness/ah-llm'
-import { Session, SessionId, SessionLogOffset, SESSION_FORMAT_VERSION } from '@anotherharness/ah-session'
-import * as values from '@anotherharness/ah-util-values'
+import { Context } from '@squidharness/cordis'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import type { Agent } from '@squidharness/squid-agent'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import { createAssistantMessage, createUserMessage, isAgentLoopRequest } from '@squidharness/squid-llm'
+import type { GenerateOptions, ToolSchema } from '@squidharness/squid-llm'
+import { Session, SessionId, SessionLogOffset, SESSION_FORMAT_VERSION } from '@squidharness/squid-session'
+import * as values from '@squidharness/squid-util-values'
 import { ReactLoopAgent } from '../src/agent.ts'
 import { MockAdapter, textResponse } from './mock-adapter.ts'
 

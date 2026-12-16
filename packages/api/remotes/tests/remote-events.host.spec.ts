@@ -1,11 +1,11 @@
-import { Context } from '@anotherharness/cordis'
-import type { Fiber } from '@anotherharness/cordis'
+import { Context } from '@squidharness/cordis'
+import type { Fiber } from '@squidharness/cordis'
 import type {
   RemoteEventHostInfo,
   TypertRemoteEventInvocation,
   TypertRemoteEventSource,
-} from '@anotherharness/ah-api-gateway'
-import { scopeTarget } from '@anotherharness/ah-scope'
+} from '@squidharness/squid-api-gateway'
+import { scopeTarget } from '@squidharness/squid-scope'
 import { describe, expect, it } from 'vitest'
 import { apply, inject } from '../src/index.ts'
 

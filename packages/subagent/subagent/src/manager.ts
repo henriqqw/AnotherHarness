@@ -3,22 +3,22 @@
  * One child lock orders input acceptance and closure; one activation map owns
  * capacity, parent relationships, and resource release across all providers.
  *
- * @module @anotherharness/ah-subagent/manager
+ * @module @squidharness/squid-subagent/manager
  */
 
 import { randomUUID } from 'node:crypto'
 import { isAbsolute, resolve } from 'node:path'
-import type {} from '@anotherharness/ah-working-directory'
-import type { Context } from '@anotherharness/cordis'
-import type { Agent, AgentOptions, CreateAgentOptions } from '@anotherharness/ah-agent'
-import { brandString } from '@anotherharness/ah-brand'
-import { ReasoningEffortId, contentHasImage, createUserMessage, errorChain } from '@anotherharness/ah-llm'
-import type { ContentBlock, MessageId, MessageSource } from '@anotherharness/ah-llm'
-import { SessionLogOffset } from '@anotherharness/ah-session'
-import type { SessionId, SessionEvent, UserMessage } from '@anotherharness/ah-session'
-import type { SessionPersistence } from '@anotherharness/ah-session-persistence'
-import type { SessionObservation, SessionQueryEngine } from '@anotherharness/ah-session-query'
-import type { ToolRestriction, ObjectJsonSchema } from '@anotherharness/ah-tools'
+import type {} from '@squidharness/squid-working-directory'
+import type { Context } from '@squidharness/cordis'
+import type { Agent, AgentOptions, CreateAgentOptions } from '@squidharness/squid-agent'
+import { brandString } from '@squidharness/squid-brand'
+import { ReasoningEffortId, contentHasImage, createUserMessage, errorChain } from '@squidharness/squid-llm'
+import type { ContentBlock, MessageId, MessageSource } from '@squidharness/squid-llm'
+import { SessionLogOffset } from '@squidharness/squid-session'
+import type { SessionId, SessionEvent, UserMessage } from '@squidharness/squid-session'
+import type { SessionPersistence } from '@squidharness/squid-session-persistence'
+import type { SessionObservation, SessionQueryEngine } from '@squidharness/squid-session-query'
+import type { ToolRestriction, ObjectJsonSchema } from '@squidharness/squid-tools'
 import {
   appendDelegatedPolicyOverrides, applyChildComposition, captureDelegatedPolicyOverrides,
   childSessionMeta, resolveChildAgentOptions, resolveChildDepth,
@@ -1452,7 +1452,7 @@ export class SubagentManager {
     const persistence = this.ctx.get('sessionPersistence')
     if (persistence === undefined) {
       throw new SubagentError(
-        'continuable subagents require session persistence (load a ah-session-persistence backend)',
+        'continuable subagents require session persistence (load a squid-session-persistence backend)',
         'PERSISTENCE_UNAVAILABLE',
       )
     }
@@ -1464,7 +1464,7 @@ export class SubagentManager {
     const query = this.ctx.get('sessionQuery')
     if (query === undefined) {
       throw new SubagentError(
-        'continuable subagents require session query (load @anotherharness/ah-session-query)',
+        'continuable subagents require session query (load @squidharness/squid-session-query)',
         'CONTINUATION_UNAVAILABLE',
       )
     }

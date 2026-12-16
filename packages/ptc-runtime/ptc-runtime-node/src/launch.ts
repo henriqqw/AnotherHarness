@@ -1,8 +1,8 @@
 /** Select source or built bootstrap assets in the mounted execution world. */
 import { dirname, isAbsolute, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import type { FileSystem } from '@anotherharness/ah-fs'
-import { assertNever } from '@anotherharness/ah-util-values'
+import type { FileSystem } from '@squidharness/squid-fs'
+import { assertNever } from '@squidharness/squid-util-values'
 
 /** Deployment-owned worker invocation in the subprocess execution world. */
 export type LaunchConfig = {
@@ -61,7 +61,7 @@ function scriptBootstrapArgs(fs: Pick<FileSystem, 'processPathFromHostPath'>, bo
     return [mapped(fileURLToPath(new URL('./process.js', import.meta.url))), String(maxMessageBytes)]
   }
   const entry = mapped(fileURLToPath(new URL('./process.ts', import.meta.url)))
-  const subprocess = dirname(fileURLToPath(import.meta.resolve('@anotherharness/ah-subprocess/package.json')))
+  const subprocess = dirname(fileURLToPath(import.meta.resolve('@squidharness/squid-subprocess/package.json')))
   const helper = mapped(resolve(subprocess, 'src/control.ts'))
   const source = `const {openInheritedControlChannel}=await import(${JSON.stringify(pathToFileURL(helper).href)});const {runNodeMain}=await import(${JSON.stringify(pathToFileURL(entry).href)});await runNodeMain(openInheritedControlChannel(),${maxMessageBytes},process);`
   return ['--input-type=module', '--eval', source]

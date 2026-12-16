@@ -1,7 +1,7 @@
 /** Validated configuration for the local PTY backend. */
 
-import z from '@anotherharness/schemastery'
-import { resolvePwshPath } from '@anotherharness/ah-pwsh-local'
+import z from '@squidharness/schemastery'
+import { resolvePwshPath } from '@squidharness/squid-pwsh-local'
 
 /** One supported interactive shell dialect. */
 export type ShellDialect = 'bash' | 'pwsh'

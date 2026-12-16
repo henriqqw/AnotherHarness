@@ -1,27 +1,27 @@
 # Keyless activation-capacity overlay holds the first child until the parent finishes.
 - id: llm-deepseek
-  name: '@anotherharness/ah-llm-deepseek-api-key'
+  name: '@squidharness/squid-llm-deepseek-api-key'
   disabled: true
 
 - id: agent-default-model
-  name: '@anotherharness/ah-agent-default-model'
+  name: '@squidharness/squid-agent-default-model'
   config:
     provider: deepseek-official
     model: deepseek-v4-flash
 
 - id: session-persistence-jsonl
-  name: '@anotherharness/ah-session-persistence-jsonl'
+  name: '@squidharness/squid-session-persistence-jsonl'
   config:
-    root: !!js ahHomePath('sessions')
+    root: !!js squidHomePath('sessions')
     compression: none
 
 - id: agent-instructions
-  name: '@anotherharness/ah-agent-instructions'
+  name: '@squidharness/squid-agent-instructions'
   config:
     maxBytes: 65536
 
 - id: system-prompt
-  name: '@anotherharness/ah-system-prompt'
+  name: '@squidharness/squid-system-prompt'
   config:
     personaPrefix: |
       You are a coding assistant powered by the {{model}} model. Your bash tool runs under a file sandbox — a `[sandbox: file access denied …]` result is policy, not a command bug.
@@ -29,7 +29,7 @@
       Verify your work by running the code or tests. Keep answers brief and factual.
 
 - id: sandbox
-  name: '@anotherharness/ah-sandbox-local'
+  name: '@squidharness/squid-sandbox-local'
   config:
     runnerCommand:
       - bash
@@ -41,7 +41,7 @@
 
 - insert:
     - id: llm-replay
-      name: '@anotherharness/ah-llm-replay'
+      name: '@squidharness/squid-llm-replay'
       config:
         providers:
           - id: deepseek-official
@@ -53,6 +53,6 @@
       name: '../../../packages/test-support/session-snapshot/tests/fixtures/subagent-activation-limit.ts'
 
 - id: subagent
-  name: '@anotherharness/ah-subagent'
+  name: '@squidharness/squid-subagent'
   config:
     maxActiveSubagents: 8

@@ -1,10 +1,10 @@
-/** Client-safe question, answer, and event types. @module @anotherharness/ah-user-questions/types */
+/** Client-safe question, answer, and event types. @module @squidharness/squid-user-questions/types */
 
-import type { Scoped } from '@anotherharness/ah-scope'
-import type { Agent } from '@anotherharness/ah-agent/types'
-import type { ToolCallId } from '@anotherharness/ah-llm/brand'
-import type {} from '@anotherharness/ah-session/types'
-import type {} from '@anotherharness/ah-session-projection/types'
+import type { Scoped } from '@squidharness/squid-scope'
+import type { Agent } from '@squidharness/squid-agent/types'
+import type { ToolCallId } from '@squidharness/squid-llm/brand'
+import type {} from '@squidharness/squid-session/types'
+import type {} from '@squidharness/squid-session-projection/types'
 
 /** One selectable answer offered to the user. */
 export interface AskUserQuestionOption {
@@ -104,11 +104,11 @@ export interface UserQuestionProjectionView {
   readonly settled: readonly SettledUserQuestion[]
 }
 
-declare module '@anotherharness/ah-llm' {
+declare module '@squidharness/squid-llm' {
   interface MessageSourceMap {
     /**
      * Late reply to a continued `ask_user_question` call, steered into the
-     * agent by `ah-user-questions` as an answer batch. Closing a question
+     * agent by `squid-user-questions` as an answer batch. Closing a question
      * panel persists no reply. Readers preserve this message without the
      * producer; only the `userQuestions` projection reads the kind to close
      * the question and record its answers.
@@ -118,7 +118,7 @@ declare module '@anotherharness/ah-llm' {
   }
 }
 
-declare module '@anotherharness/ah-session-projection/types' {
+declare module '@squidharness/squid-session-projection/types' {
   interface SessionProjectionMap {
     /** Timed questions that remain answerable in this Session, and the ones a late reply settled. */
     userQuestions: UserQuestionProjectionView
@@ -145,12 +145,12 @@ export interface AskUserQuestionRequestEvent {
   }
 }
 
-declare module '@anotherharness/cordis' {
+declare module '@squidharness/cordis' {
   interface Events {
     /**
      * Ask composed answerers for structured user input. Return an answer to
      * claim the request or call `next()` to delegate. Scope-filtered dispatch
-     * (`@anotherharness/ah-scope`): agent-scoped listeners receive only that agent.
+     * (`@squidharness/squid-scope`): agent-scoped listeners receive only that agent.
      * @param request - pending user-question request.
      * @mode waterfall
      */

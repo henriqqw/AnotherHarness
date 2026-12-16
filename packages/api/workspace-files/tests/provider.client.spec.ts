@@ -1,8 +1,8 @@
 /** File-provider metadata reads, target subscriptions, failures, and cancellation. */
-import { RemoteError } from '@anotherharness/ah-client-test-runtime'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { RemoteFailure, RemoteResult } from '@anotherharness/ah-typert-protocol'
-import { absoluteFileAddress, sessionFileAddress } from '@anotherharness/ah-util-workspace-path'
+import { RemoteError } from '@squidharness/squid-client-test-runtime'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { RemoteFailure, RemoteResult } from '@squidharness/squid-typert-protocol'
+import { absoluteFileAddress, sessionFileAddress } from '@squidharness/squid-util-workspace-path'
 import type { WorkspaceFileStat } from '../src/types.ts'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { ChangeFeed } from '../src/client/change-feed.ts'
@@ -60,10 +60,10 @@ async function live(version = 'v0', bytes = 3) {
 
 describe('file provider — the address', () => {
   it.each([
-    ['another scope', 'ah-resource://file/shared/x/w/a.txt'],
-    ['no path', 'ah-resource://file/session/s1'],
-    ['an absolute address with no path', 'ah-resource://file/absolute/'],
-    ['another resource type', 'ah-resource://terminal/session/s1/1'],
+    ['another scope', 'squid-resource://file/shared/x/w/a.txt'],
+    ['no path', 'squid-resource://file/session/s1'],
+    ['an absolute address with no path', 'squid-resource://file/absolute/'],
+    ['another resource type', 'squid-resource://terminal/session/s1/1'],
     ['the retired file:// grammar', 'file://sessions/s1/w/a.txt'],
     ['a bare file URL', 'file:///w/a.txt'],
     ['another protocol', 'sidebar:guide'],

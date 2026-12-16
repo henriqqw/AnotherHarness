@@ -8,13 +8,13 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@anotherharness/cordis'
-import Loader from '@anotherharness/cordis-plugin-loader'
-import Include from '@anotherharness/cordis-plugin-include'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import LocalSubprocessRuntime from '@anotherharness/ah-subprocess-local'
-import LocalFileSystem from '@anotherharness/ah-fs-local'
-import * as WorkspaceChangesPlugin from '@anotherharness/ah-workspace-changes'
+import { Context } from '@squidharness/cordis'
+import Loader from '@squidharness/cordis-plugin-loader'
+import Include from '@squidharness/cordis-plugin-include'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import * as WorkspaceChangesPlugin from '@squidharness/squid-workspace-changes'
 import { changes, endTurn, git, startTurn, toolCall } from './support.ts'
 
 let root: string | undefined
@@ -29,13 +29,13 @@ afterEach(async () => {
 
 describe('real Loader composition', () => {
   it('loads the shipped rows and records a turn’s changes', async () => {
-    root = await mkdtemp(join(tmpdir(), 'ah-workspace-changes-loader-'))
+    root = await mkdtemp(join(tmpdir(), 'squid-workspace-changes-loader-'))
     const cwd = join(root, 'ws')
     await writeFile(join(root, 'cordis.yml'), [
-      "- name: '@anotherharness/ah-session'",
-      "- name: '@anotherharness/ah-subprocess-local'",
-      "- name: '@anotherharness/ah-fs-local'",
-      "- name: '@anotherharness/ah-workspace-changes'",
+      "- name: '@squidharness/squid-session'",
+      "- name: '@squidharness/squid-subprocess-local'",
+      "- name: '@squidharness/squid-fs-local'",
+      "- name: '@squidharness/squid-workspace-changes'",
       '',
     ].join('\n'))
     context = new Context()
@@ -43,10 +43,10 @@ describe('real Loader composition', () => {
     await context.plugin(Loader)
     context.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@anotherharness/ah-session', SessionStore],
-      ['@anotherharness/ah-subprocess-local', LocalSubprocessRuntime],
-      ['@anotherharness/ah-fs-local', LocalFileSystem],
-      ['@anotherharness/ah-workspace-changes', WorkspaceChangesPlugin],
+      ['@squidharness/squid-session', SessionStore],
+      ['@squidharness/squid-subprocess-local', LocalSubprocessRuntime],
+      ['@squidharness/squid-fs-local', LocalFileSystem],
+      ['@squidharness/squid-workspace-changes', WorkspaceChangesPlugin],
     ])
     context.loader.internal = {
       version: 'v2',

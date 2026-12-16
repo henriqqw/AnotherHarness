@@ -1,4 +1,4 @@
-import type { SignInAttemptId } from '@anotherharness/ah-deepseek-account/types'
+import type { SignInAttemptId } from '@squidharness/squid-deepseek-account/types'
 /** Native welcome window and its presentation-only renderer. */
 
 import { join } from 'node:path'
@@ -38,7 +38,7 @@ export function welcomeWindowOptions(platform: NodeJS.Platform, locale: DesktopL
     } as const : {}),
     webPreferences: {
       preload: fileURLToPath(new URL('./preload-welcome.cjs', import.meta.url)),
-      additionalArguments: [`--ah-welcome-locale=${locale.id}`],
+      additionalArguments: [`--squid-welcome-locale=${locale.id}`],
       nodeIntegration: false,
       contextIsolation: true,
       sandbox: true,

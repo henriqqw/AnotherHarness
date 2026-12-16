@@ -2,11 +2,11 @@
 
 import { randomUUID } from 'node:crypto'
 import { onTestFinished } from 'vitest'
-import type { Context } from '@anotherharness/cordis'
-import AgentRegistry from '@anotherharness/ah-agent'
-import type { Agent } from '@anotherharness/ah-agent'
-import SessionStore, { SessionId } from '@anotherharness/ah-session'
-import { createInboxStub } from '@anotherharness/ah-agent-loop-testkit'
+import type { Context } from '@squidharness/cordis'
+import AgentRegistry from '@squidharness/squid-agent'
+import type { Agent } from '@squidharness/squid-agent'
+import SessionStore, { SessionId } from '@squidharness/squid-session'
+import { createInboxStub } from '@squidharness/squid-agent-loop-testkit'
 import type { SubagentActivation, SubagentStartRequest } from '../src/types.ts'
 
 const parents = new WeakMap<Context, Promise<WeakMap<Agent, Agent>>>()

@@ -11,19 +11,19 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@anotherharness/cordis'
-import type { Agent } from '@anotherharness/ah-agent'
-import AgentLoop from '@anotherharness/ah-agent-loop'
-import { mountAgentLoopTestDependencies } from '@anotherharness/ah-agent-loop-testkit'
-import { createUserMessage } from '@anotherharness/ah-llm'
-import SandboxPolicyService, { setSandboxMode } from '@anotherharness/ah-sandbox-policy'
-import { Session, SessionId } from '@anotherharness/ah-session'
-import type { SessionEvent } from '@anotherharness/ah-session'
-import JsonlSessionPersistence from '@anotherharness/ah-session-persistence-jsonl'
-import { queueHostSubagentPrompt } from '@anotherharness/ah-subagent/internal'
-import * as SubagentFork from '@anotherharness/ah-subagent-fork-in-process'
-import * as SubagentSpawn from '@anotherharness/ah-subagent-spawn-in-process'
-import ApprovalService from '@anotherharness/ah-user-approval'
+import { Context } from '@squidharness/cordis'
+import type { Agent } from '@squidharness/squid-agent'
+import AgentLoop from '@squidharness/squid-agent-loop'
+import { mountAgentLoopTestDependencies } from '@squidharness/squid-agent-loop-testkit'
+import { createUserMessage } from '@squidharness/squid-llm'
+import SandboxPolicyService, { setSandboxMode } from '@squidharness/squid-sandbox-policy'
+import { Session, SessionId } from '@squidharness/squid-session'
+import type { SessionEvent } from '@squidharness/squid-session'
+import JsonlSessionPersistence from '@squidharness/squid-session-persistence-jsonl'
+import { queueHostSubagentPrompt } from '@squidharness/squid-subagent/internal'
+import * as SubagentFork from '@squidharness/squid-subagent-fork-in-process'
+import * as SubagentSpawn from '@squidharness/squid-subagent-spawn-in-process'
+import ApprovalService from '@squidharness/squid-user-approval'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import SubagentRuntime from '../src/index.ts'
 import { TestSessionQuery } from './test-session-query.ts'
@@ -43,7 +43,7 @@ async function setup(script: Script) {
   const ctx = new Context()
   contexts.push(ctx)
   await mountAgentLoopTestDependencies(ctx)
-  const root = mkdtempSync(join(tmpdir(), 'ah-continuation-inherit-'))
+  const root = mkdtempSync(join(tmpdir(), 'squid-continuation-inherit-'))
   roots.push(root)
   await ctx.plugin(JsonlSessionPersistence, { root })
   await ctx.plugin(SandboxPolicyService, { mode: 'workspace-write', workspaceRoot: root })

@@ -1,3 +1,3 @@
 import { clientBundle } from '../../client/tsdown.client.ts'
 
-export default clientBundle('@anotherharness/ah-typert-registry', ['lib/types/index.js'])
+export default clientBundle('@squidharness/squid-typert-registry', ['lib/types/index.js'])

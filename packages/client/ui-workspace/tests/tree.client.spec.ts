@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import type { SessionListState, SessionSummary } from '@anotherharness/ah-api-session-controller/client'
-import type { WorkspaceId, WorkspaceView } from '@anotherharness/ah-api-workspace-controller/client'
+import type { SessionListState, SessionSummary } from '@squidharness/squid-api-session-controller/client'
+import type { WorkspaceId, WorkspaceView } from '@squidharness/squid-api-workspace-controller/client'
 import type {
   SessionPendingInteraction, SessionStatus, SessionStatusSnapshot,
-} from '@anotherharness/ah-client-ui-session/client'
-import type { SessionId } from '@anotherharness/ah-session/types'
-import type { SessionProjectionSnapshot } from '@anotherharness/ah-api-session-controller/client'
+} from '@squidharness/squid-client-ui-session/client'
+import type { SessionId } from '@squidharness/squid-session/types'
+import type { SessionProjectionSnapshot } from '@squidharness/squid-api-session-controller/client'
 import {
   type ArchivedFilter,
   deriveFlat, deriveGroups, deriveSearchResults, orderByRecency, owningGroupKey, owningParentFolder,

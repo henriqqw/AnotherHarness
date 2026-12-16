@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/node-addon-system",
+  "name": "@squidharness/node-addon-system",
   "version": "0.1.2",
   "type": "module",
   "description": "Prebuilt system primitives: a Linux Landlock launcher and asynchronous POSIX flock through stable Node-API",
@@ -38,9 +38,9 @@
     "access": "public"
   },
   "optionalDependencies": {
-    "@anotherharness/node-addon-system-darwin-arm64": "workspace:~",
-    "@anotherharness/node-addon-system-darwin-x64": "workspace:~",
-    "@anotherharness/node-addon-system-linux-arm64": "workspace:~",
-    "@anotherharness/node-addon-system-linux-x64": "workspace:~"
+    "@squidharness/node-addon-system-darwin-arm64": "workspace:~",
+    "@squidharness/node-addon-system-darwin-x64": "workspace:~",
+    "@squidharness/node-addon-system-linux-arm64": "workspace:~",
+    "@squidharness/node-addon-system-linux-x64": "workspace:~"
   }
 }

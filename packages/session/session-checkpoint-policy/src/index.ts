@@ -1,15 +1,15 @@
 /**
  * Semantic durability checkpoints for model requests, top-level tool dispatch,
  * and completed agent steps.
- * @module @anotherharness/ah-session-checkpoint-policy
+ * @module @squidharness/squid-session-checkpoint-policy
  */
 
-import type { Context } from '@anotherharness/cordis'
-import type { Session } from '@anotherharness/ah-session'
-import type { StreamChunk } from '@anotherharness/ah-llm'
-import { TOOL_ABORTED_BEFORE_DISPATCH, type ToolExecutionResult } from '@anotherharness/ah-tools'
-import type { PreStepDecision } from '@anotherharness/ah-agent'
-import type {} from '@anotherharness/ah-session-persistence'
+import type { Context } from '@squidharness/cordis'
+import type { Session } from '@squidharness/squid-session'
+import type { StreamChunk } from '@squidharness/squid-llm'
+import { TOOL_ABORTED_BEFORE_DISPATCH, type ToolExecutionResult } from '@squidharness/squid-tools'
+import type { PreStepDecision } from '@squidharness/squid-agent'
+import type {} from '@squidharness/squid-session-persistence'
 
 /** Cordis plugin name used by Loader diagnostics. */
 export const name = 'session-checkpoint-policy'

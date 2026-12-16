@@ -1,6 +1,6 @@
 {
-  "name": "@anotherharness/ah-compaction",
-  "description": "Abstract compaction service seam (ctx.compaction) for the AnotherHarness",
+  "name": "@squidharness/squid-compaction",
+  "description": "Abstract compaction service seam (ctx.compaction) for the SQUID",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
@@ -36,17 +36,17 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-commands": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-commands": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/ah-brand": "workspace:*",
-    "@anotherharness/ah-commands": "workspace:*",
-    "@anotherharness/ah-llm": "workspace:*",
-    "@anotherharness/ah-session": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/squid-brand": "workspace:*",
+    "@squidharness/squid-commands": "workspace:*",
+    "@squidharness/squid-llm": "workspace:*",
+    "@squidharness/squid-session": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   }
 }

@@ -5,9 +5,9 @@
  */
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { ReactNode } from 'react'
-import type { InjectFace, PropsLocale } from '@anotherharness/ah-client-ui-slots'
-import type { DocumentPreviewProps } from '@anotherharness/ah-client-ui-sidebar-documentpreview/client'
-import type {} from '@anotherharness/ah-client-resources/client'
+import type { InjectFace, PropsLocale } from '@squidharness/squid-client-ui-slots'
+import type { DocumentPreviewProps } from '@squidharness/squid-client-ui-sidebar-documentpreview/client'
+import type {} from '@squidharness/squid-client-resources/client'
 import {
   createFileEditor, detectIndent, type EditorCursorInfo, type EditorNavigationHooks, type EditorPosition, type FileEditor,
 } from './file-editor.ts'

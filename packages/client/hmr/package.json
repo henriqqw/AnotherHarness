@@ -1,5 +1,5 @@
 {
-  "name": "@anotherharness/ah-client-hmr",
+  "name": "@squidharness/squid-client-hmr",
   "description": "Web client graph synchronization and rebuilt-bundle reload transport",
   "version": "0.2.1-alpha.2",
   "publishConfig": {
@@ -25,10 +25,10 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
-  "ah": {
+  "squid": {
     "client": {
       "inject": [
-        "@anotherharness/ah-client-modules"
+        "@squidharness/squid-client-modules"
       ],
       "platform": "web",
       "immediately": true
@@ -36,16 +36,16 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@anotherharness/schemastery": "workspace:~"
+    "@squidharness/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@anotherharness/cordis-plugin-loader": "workspace:~",
-    "@anotherharness/ah-client-modules": "workspace:*",
-    "@anotherharness/ah-host-webserver": "workspace:*",
-    "@anotherharness/cordis": "workspace:~"
+    "@squidharness/cordis-plugin-loader": "workspace:~",
+    "@squidharness/squid-client-modules": "workspace:*",
+    "@squidharness/squid-host-webserver": "workspace:*",
+    "@squidharness/cordis": "workspace:~"
   },
   "files": [
     "lib/index.js",

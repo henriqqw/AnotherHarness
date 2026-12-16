@@ -5,66 +5,66 @@
 /:
   en: 770d44b09466af9a
   zh: b8b84ed9464ce41b
-/anotherharness-ah-experimental-tool-agent-team:
-  en: 69c1e3f3be7fe391
-  zh: 984aaee53309c528
-/anotherharness-ah-experimental-tool-agent-team/summary:
+/squidharness-squid-experimental-tool-agent-team:
+  en: 0139bec0bbceb9ce
+  zh: f4338bb4e6b2d894
+/squidharness-squid-experimental-tool-agent-team/summary:
   en: 0cce9e5ec6d1946a
   zh: 6bc76243f494815c
-/anotherharness-ah-experimental-tool-agent-team/table-of-contents:
+/squidharness-squid-experimental-tool-agent-team/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/anotherharness-ah-experimental-tool-agent-team/use-this-package:
-  en: 585bd9d3394200e2
-  zh: d121c8d0a2ea8829
-/anotherharness-ah-experimental-tool-agent-team/use-this-package/when-to-choose-it:
+/squidharness-squid-experimental-tool-agent-team/use-this-package:
+  en: 1eae6a5cf83264d9
+  zh: 87830ce4a7fad7b9
+/squidharness-squid-experimental-tool-agent-team/use-this-package/when-to-choose-it:
   en: 5261677934ea6e71
   zh: a8bafd94d2b293ec
-/anotherharness-ah-experimental-tool-agent-team/use-this-package/smallest-working-example:
-  en: 55fc6b7a0f35d0c7
-  zh: 9d0516d9bfdb49ad
-/anotherharness-ah-experimental-tool-agent-team/use-this-package/what-the-model-can-do:
+/squidharness-squid-experimental-tool-agent-team/use-this-package/smallest-working-example:
+  en: 8931bc8afd670d19
+  zh: 610393aef8616017
+/squidharness-squid-experimental-tool-agent-team/use-this-package/what-the-model-can-do:
   en: be42811bbcc3b438
   zh: 014bd055ca694315
-/anotherharness-ah-experimental-tool-agent-team/use-this-package/what-success-and-failure-look-like:
+/squidharness-squid-experimental-tool-agent-team/use-this-package/what-success-and-failure-look-like:
   en: e49a980372c55892
   zh: d4bcdd36278d040d
-/anotherharness-ah-experimental-tool-agent-team/understand-the-implementation:
+/squidharness-squid-experimental-tool-agent-team/understand-the-implementation:
   en: 3952eb1d9de1f988
   zh: 789d51b88f41b710
-/anotherharness-ah-experimental-tool-agent-team/understand-the-implementation/design-philosophy:
+/squidharness-squid-experimental-tool-agent-team/understand-the-implementation/design-philosophy:
   en: 6be969295ec758bc
   zh: f335fbc7522ecc30
-/anotherharness-ah-experimental-tool-agent-team/understand-the-implementation/source-map:
+/squidharness-squid-experimental-tool-agent-team/understand-the-implementation/source-map:
   en: 29c1bff5023123be
   zh: 079c4819ec9ef277
-/anotherharness-ah-experimental-tool-agent-team/understand-the-implementation/policy-and-tools:
+/squidharness-squid-experimental-tool-agent-team/understand-the-implementation/policy-and-tools:
   en: 3e730667f904c7bd
   zh: 7f48e6c07c615d77
-/anotherharness-ah-experimental-tool-agent-team/understand-the-implementation/scoped-registration-and-teardown:
+/squidharness-squid-experimental-tool-agent-team/understand-the-implementation/scoped-registration-and-teardown:
   en: c2b29f27a74c02c0
   zh: 026f2ef93dd604d8
-/anotherharness-ah-experimental-tool-agent-team/further-exploration:
-  en: 0f9fbd850f762fb9
-  zh: cc13d690b1fbba5d
-/anotherharness-ah-experimental-tool-agent-team/model-experience:
+/squidharness-squid-experimental-tool-agent-team/further-exploration:
+  en: e43f2c3f08b31d74
+  zh: 02e5e55db0013d52
+/squidharness-squid-experimental-tool-agent-team/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/anotherharness-ah-experimental-tool-agent-team/model-experience/team-policy-and-tools:
+/squidharness-squid-experimental-tool-agent-team/model-experience/team-policy-and-tools:
   en: 8e1e365ff3b0dfb2
   zh: c6c91fbf1e1df934
-/anotherharness-ah-experimental-tool-agent-team/model-experience/team-policy-and-tools/what-the-model-sees:
+/squidharness-squid-experimental-tool-agent-team/model-experience/team-policy-and-tools/what-the-model-sees:
   en: 601ef7bfff117b60
   zh: 50435d70524c12e2
-/anotherharness-ah-experimental-tool-agent-team/model-experience/team-policy-and-tools/token-effect:
+/squidharness-squid-experimental-tool-agent-team/model-experience/team-policy-and-tools/token-effect:
   en: fe314af98a2130b8
   zh: ea89cb40dd11d57c
-/anotherharness-ah-experimental-tool-agent-team/model-experience/team-policy-and-tools/kv-cache-effect:
+/squidharness-squid-experimental-tool-agent-team/model-experience/team-policy-and-tools/kv-cache-effect:
   en: cba54e491b29b664
   zh: 288015d4794998f9
-/anotherharness-ah-experimental-tool-agent-team/known-limitations-and-deferred-work:
+/squidharness-squid-experimental-tool-agent-team/known-limitations-and-deferred-work:
   en: c459b2e8236e6a6c
   zh: 7cd2af569e9b751a
-/anotherharness-ah-experimental-tool-agent-team/known-limitations-and-deferred-work/dev-note:
+/squidharness-squid-experimental-tool-agent-team/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

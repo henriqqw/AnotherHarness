@@ -5,8 +5,8 @@
  * this one.
  */
 import type { ReactNode } from 'react'
-import { FileTypeIcon } from '@anotherharness/ah-client-ui-primitives'
-import type { PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import { FileTypeIcon } from '@squidharness/squid-client-ui-primitives'
+import type { PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import css from './FilesBody.module.css'
 
 /**

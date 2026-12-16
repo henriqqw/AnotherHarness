@@ -4,7 +4,7 @@ English | [中文](README.zh.md)
 
 ![SquidHarness: Modular Intelligence for AI Agents]
 
-SquidHarness (`ah`) is an open-source agent harness built on an **everything-is-a-plugin** architecture and powered by [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512).
+SquidHarness (`squid`) is an open-source agent harness built on an **everything-is-a-plugin** architecture and powered by [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512).
 
 SquidHarness is based on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) by DeepSeek AI, used under the MIT License. It is an independent project and is not affiliated with or endorsed by DeepSeek.
 
@@ -27,10 +27,10 @@ git clone https://github.com/henriqqw/SquidHarness.git
 cd SquidHarness
 pnpm install
 pnpm run build
-pnpm ah web
+pnpm squid web
 ```
 
-`pnpm run build` prepares the repository artifacts. `pnpm ah web` uses those built artifacts without rebuilding and starts the Web UI at `http://127.0.0.1:3080`. Pass `--no-open` to run the server without opening a browser. See the [Web UI guide](docs/user/guide/index.md).
+`pnpm run build` prepares the repository artifacts. `pnpm squid web` uses those built artifacts without rebuilding and starts the Web UI at `http://127.0.0.1:3080`. Pass `--no-open` to run the server without opening a browser. See the [Web UI guide](docs/user/guide/index.md).
 
 ### Model credentials
 

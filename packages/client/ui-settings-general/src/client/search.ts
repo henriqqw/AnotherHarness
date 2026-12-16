@@ -4,7 +4,7 @@
  * no locale boundary. Matching is a case- and accent-insensitive substring
  * match over each row's label and keywords.
  */
-import type { SettingsSearchRow, SettingsSearchRows } from '@anotherharness/ah-client-ui-settings/client'
+import type { SettingsSearchRow, SettingsSearchRows } from '@squidharness/squid-client-ui-settings/client'
 
 /** One searchable row, resolved to the page that shows it. */
 export interface SettingsSearchEntry {

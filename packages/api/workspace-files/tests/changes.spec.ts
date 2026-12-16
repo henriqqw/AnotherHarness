@@ -4,9 +4,9 @@ import type { Mock, MockInstance } from 'vitest'
 import { mkdir, rename, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { performance } from 'node:perf_hooks'
-import type { Context } from '@anotherharness/cordis'
-import type { FileSystem, FsObservation, FsTarget } from '@anotherharness/ah-fs'
-import { FsVersion } from '@anotherharness/ah-fs'
+import type { Context } from '@squidharness/cordis'
+import type { FileSystem, FsObservation, FsTarget } from '@squidharness/squid-fs'
+import { FsVersion } from '@squidharness/squid-fs'
 import { WorkspaceFiles } from '../src/index.ts'
 import { failureOf, openWorkspace, type Harness } from './harness.ts'
 
@@ -16,7 +16,7 @@ let unwatch: Mock<() => Promise<void>>
 const cleanups: Array<() => Promise<unknown>> = []
 
 beforeEach(async () => {
-  harness = await openWorkspace('ah-workspace-files-changes-')
+  harness = await openWorkspace('squid-workspace-files-changes-')
   unwatch = vi.fn<() => Promise<void>>().mockResolvedValue(undefined)
   watch = vi.spyOn(harness.ctx.fs, 'watch').mockResolvedValue(unwatch)
 })

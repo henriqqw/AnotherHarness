@@ -1,6 +1,6 @@
 - insert:
     - id: demo-mcp
-      name: '@anotherharness/ah-mcp-client'
+      name: '@squidharness/squid-mcp-client'
       config:
         serverName: demo
         transport: streamable-http
