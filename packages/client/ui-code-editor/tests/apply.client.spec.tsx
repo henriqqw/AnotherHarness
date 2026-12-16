@@ -27,7 +27,7 @@ afterEach(() => { cleanup() })
 async function boot() {
   const ctx = new Context()
   const registered: Recorded[] = []
-  const previews: { id: string; extensions: readonly string[]; priority: string; title: () => string }[] = []
+  const previews: { id: string; extensions: readonly string[]; priority: string; textFallback?: boolean; title: () => string }[] = []
   const guards: ((sessionId: string, tab: GuardedTab) => boolean)[] = []
   const sidebar = {
     registerCloseGuard: vi.fn((kind: string, guard: (sessionId: string, tab: GuardedTab) => boolean) => {
