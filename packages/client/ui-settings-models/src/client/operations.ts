@@ -27,8 +27,11 @@ export type SettingsWriteOutcome =
 export type ModelDiscoveryOutcome =
   /** The candidates the provider disclosed, in its own order. */
   | { readonly kind: 'found'; readonly models: readonly LlmDiscoveredModel[] }
-  /** The interrogation was refused, with the Host's own diagnostic. */
-  | { readonly kind: 'refused'; readonly message: string }
+  /**
+   * The interrogation was refused, with the Host's own diagnostic and, when
+   * the endpoint answered, its HTTP status.
+   */
+  | { readonly kind: 'refused'; readonly message: string; readonly status?: number }
 
 /** The Host operations the Models page and its cards invoke. */
 export interface ModelsOperations {
@@ -101,9 +104,10 @@ export function createModelsOperations(ctx: ClientContext): ModelsOperations {
     },
     discoverModels: async (settingsNs, request) => {
       const response = await ctx.remote.llm.discoverModels(settingsNs, request)
-      return response.ok
-        ? { kind: 'found', models: response.value }
-        : { kind: 'refused', message: response.error.message }
+      if (response.ok) return { kind: 'found', models: response.value }
+      const { code, message } = response.error
+      const status = code === 'llm/model-discovery-rejected' ? response.error.details.status : undefined
+      return { kind: 'refused', message, ...status === undefined ? {} : { status } }
     },
   }
 }

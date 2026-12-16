@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-settings-models/README.md
 /:
-  en: 75ee36015ab7a0c6
-  zh: 3cd6787c4b0e4832
+  en: 8b5b8fb4e65f0690
+  zh: 87eaf912a19cf760
 /anotherharness-ah-client-ui-settings-models:
   en: b23f58b3a8d1b86b
   zh: 294ad96974566f50
 /anotherharness-ah-client-ui-settings-models/summary:
-  en: 139edacc40240d2f
-  zh: 5ab2146ae3282b31
+  en: 3c4a4e32f5c200eb
+  zh: b5353078ad114e13
 /anotherharness-ah-client-ui-settings-models/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /anotherharness-ah-client-ui-settings-models/use-this-package:
-  en: b772a58001f747f9
-  zh: 78697bc691e86178
+  en: 3458e0894ba84a89
+  zh: 4d5aafebea51977b
 /anotherharness-ah-client-ui-settings-models/use-this-package/api-keys:
   en: c2f2a5c06ef20d5b
   zh: 49a7eb0b66b4ed53
@@ -24,14 +24,17 @@
   en: ec0ba62a4e7185b4
   zh: 37d1e1e7a3817d12
 /anotherharness-ah-client-ui-settings-models/use-this-package/adding-and-deleting-providers:
-  en: 9d533c65c82cd4a4
-  zh: 0a5da334e127c035
+  en: 03006e7717dfdf7a
+  zh: 9144a5f078226def
+/anotherharness-ah-client-ui-settings-models/use-this-package/provider-health-and-site-icons:
+  en: 9132d814f2f820a3
+  zh: e48ab7e1f369ad96
 /anotherharness-ah-client-ui-settings-models/use-this-package/first-run-dialogs:
   en: 589397a35f82244e
   zh: 342fbceee2c173a2
 /anotherharness-ah-client-ui-settings-models/use-this-package/extension-slots:
-  en: 65e9d8822b67b6c2
-  zh: 7e83be9defda28ee
+  en: 41497ed90dfe7fb5
+  zh: e560b9e7b18fc754
 /anotherharness-ah-client-ui-settings-models/understand-the-implementation:
   en: a87afbec5e339b36
   zh: 6348c81af7e650e1
@@ -54,8 +57,8 @@
   en: ca75c51c89c2c9b0
   zh: 9779c98fff4c949a
 /anotherharness-ah-client-ui-settings-models/known-limitations-and-deferred-work:
-  en: cc69c9934bf22302
-  zh: 4ea896f4b54aa203
+  en: aaec2c619d54661e
+  zh: 93a7151f7cc1f7d7
 /anotherharness-ah-client-ui-settings-models/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

@@ -3,7 +3,7 @@ import type { JsonValue } from '@anotherharness/ah-util-values'
 import Schema from '@anotherharness/schemastery'
 import { Context } from '@anotherharness/cordis'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { resolveSlotLabel } from '@anotherharness/ah-client-ui-slots'
+import { resolveSlotLabel, slotOptionsOf } from '@anotherharness/ah-client-ui-slots'
 import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
 import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
 import { TestRemote } from '@anotherharness/ah-client-test-runtime'
@@ -17,6 +17,8 @@ import {
 import { ModelsSection } from '../src/client/ModelsSection.tsx'
 import { DeepSeekOnboardingDialog } from '../src/client/DeepSeekOnboardingDialog.tsx'
 import { WelcomeNotice } from '../src/client/WelcomeNotice.tsx'
+import { OpenProviderAction } from '../src/client/OpenProviderAction.tsx'
+import type { ModelsSectionInjected } from '../src/client/ModelsSection.tsx'
 import type { IndexInjection } from '@anotherharness/ah-host-webserver'
 import * as hostPlugin from '../src/index.ts'
 import { ONBOARDING_CONFIG_GLOBAL } from '../src/onboarding-config.ts'
@@ -47,7 +49,10 @@ async function bench(isLoopback = true, mock = RemoteMock.create().load(remoteDe
       ...services,
     },
     settings: mock.remote.settings,
-    session: { initializeDefaultModel: vi.fn(async () => ({ ok: true, value: undefined })) },
+    session: {
+      initializeDefaultModel: vi.fn(async () => ({ ok: true, value: undefined })),
+      modelCatalog: vi.fn(async () => ({ ok: true, value: { groups: [] } })),
+    },
   })
   // The fixed Host facts the settings provider reads its persistence from.
   remote.$host = { home: undefined, isLoopback }
@@ -129,7 +134,7 @@ describe('ui-settings-models apply', () => {
     expect(resolveSlotLabel(entry.options.label)).toBe('模型')
     const injected = (entry.inject as unknown as () => import('../src/client/ModelsSection.tsx').ModelsSectionInjected)()
     expect(injected.t('nav')).toBe('模型')
-    expect(injected.t('deleteTitle')).toBe('删除 {provider}？')
+    expect(injected.t('deleteTitle')).toBe('移除 {provider}？')
     expect(typeof injected.controller.load).toBe('function')
     expect(injected.hooks.snapshot).toBe(injected.controller.store)
     expect(typeof injected.operations.writeSettings).toBe('function')
@@ -173,10 +178,10 @@ describe('ui-settings-models apply', () => {
     b.locale.setLocale('en')
     expect(resolveSlotLabel(b.slots.entries('settings.section')[0]!.options.label)).toBe('Models')
     const injected = b.slots.entries('settings.section')[0]!.inject as unknown as () => import('../src/client/ModelsSection.tsx').ModelsSectionInjected
-    expect(injected().t('deleteTitle')).toBe('Delete {provider}?')
+    expect(injected().t('deleteTitle')).toBe('Remove {provider}?')
     b.locale.setLocale('zh')
     expect(resolveSlotLabel(b.slots.entries('settings.section')[0]!.options.label)).toBe('模型')
-    expect(injected().t('deleteTitle')).toBe('删除 {provider}？')
+    expect(injected().t('deleteTitle')).toBe('移除 {provider}？')
   })
 
   it('locale change while the slot is undeclared stays a no-op', async () => {
@@ -257,6 +262,97 @@ describe('ui-settings-models apply', () => {
     expect(injected.controller.store.getSnapshot()).toEqual({
       status: 'ready', acknowledged: false, error: null,
     })
+  })
+})
+
+/** The section's injected face, read field by field from the registration's inject result. */
+function injectedOf(face: Record<string, unknown>) {
+  return {
+    controller: face['controller'] as ModelsSectionInjected['controller'],
+    health: face['health'] as ModelsSectionInjected['health'],
+    t: face['t'] as ModelsSectionInjected['t'],
+  }
+}
+
+describe('Models page wiring', () => {
+  it('AC-24 AC-3 binds provider health only while the Host serves it, checks only when asked, and raises attention on auth', async () => {
+    const { ctx, slots, remote } = await bench()
+    declare(slots)
+    try {
+      await ctx.plugin({ inject: [...inject], apply }).await()
+      const entry = slots.entries('settings.section')[0]!
+      const injected = injectedOf(entry.inject!())
+      const attention = slotOptionsOf('settings.section', entry).attention!
+      expect(injected.health.store.getSnapshot().available).toBe(false)
+      const providerHealth = {
+        check: vi.fn(async ({ provider }: { provider: string }) =>
+          ({ ok: true as const, value: { provider, checkedAt: 0, result: { kind: 'auth' as const, status: 401 } } })),
+        checkAll: vi.fn(async () => ({ ok: true as const, value: [] })),
+        siteIcon: vi.fn(async () => ({ ok: true as const, value: { icon: 'data:image/png;base64,AA==' } })),
+      }
+      remote.provideNamespaces({ providerHealth })
+      await vi.waitFor(() => { expect(injected.health.store.getSnapshot().available).toBe(true) })
+      expect(providerHealth.check).not.toHaveBeenCalled()
+      expect(providerHealth.checkAll).not.toHaveBeenCalled()
+      expect(providerHealth.siteIcon).not.toHaveBeenCalled()
+      await injected.health.check('openai')
+      expect(providerHealth.check).toHaveBeenCalledWith({ provider: 'openai' })
+      expect(attention.getSnapshot()).toBe(true)
+      await injected.health.checkAll(['openai'])
+      expect(providerHealth.checkAll).toHaveBeenCalledWith({})
+      await injected.health.siteIcon('openai')
+      expect(providerHealth.siteIcon).toHaveBeenCalledWith({ provider: 'openai' })
+    } finally {
+      await ctx.fiber.dispose()
+    }
+  })
+
+  it('offers loaded providers to Settings search without loading the page', async () => {
+    const { ctx, slots } = await bench()
+    declare(slots)
+    try {
+      await ctx.plugin({ inject: [...inject], apply }).await()
+      const entry = slots.entries('settings.section')[0]!
+      const search = slotOptionsOf('settings.section', entry).search as () => unknown[]
+      const injected = injectedOf(entry.inject!())
+      expect(search()).toEqual([])
+      injected.controller.store.update((state) => {
+        state.rows = [
+          { entry: { provider: 'openai', displayName: 'OpenAI', settingsNs: 'llm-pi-ai', settingsPath: [] }, configured: true },
+          { entry: { provider: 'deepseek-account', displayName: 'account', settingsNs: 'x', settingsPath: [] }, configured: true },
+          { entry: { provider: 'anthropic', displayName: 'Anthropic', settingsNs: 'llm-pi-ai', settingsPath: [] }, configured: false },
+        ] as never
+      })
+      expect(search()).toEqual([
+        { anchor: 'provider:openai', label: 'OpenAI', keywords: ['openai', injected.t('searchKeywords')] },
+        { anchor: 'provider:deepseek-account', label: injected.t('deepSeekAccount'), keywords: ['deepseek-account', injected.t('searchKeywords')] },
+      ])
+    } finally {
+      await ctx.fiber.dispose()
+    }
+  })
+
+  it('AC-5 registers Open provider settings on failure rows and opens the card through settingsNavigation', async () => {
+    const { ctx, slots } = await bench()
+    slots.register({ name: 'root', children: {
+      'settings.section': { kind: 'list', scope: 'root' },
+      'settings.onboarding': { kind: 'list', scope: 'root' },
+      'conversation.chat.turn-error-actions': { kind: 'list', scope: 'session' },
+    } } as never, () => null)
+    try {
+      await ctx.plugin({ inject: [...inject], apply }).await()
+      const entry = slots.entries('conversation.chat.turn-error-actions')[0]!
+      expect(entry.component).toBe(OpenProviderAction)
+      const action = entry.inject!('main' as never) as { openProvider: (provider: string) => void }
+      // Without the Settings shell the action does nothing.
+      action.openProvider('openai')
+      const open = vi.fn()
+      ctx.provide('settingsNavigation', { open } as never)
+      action.openProvider('openai')
+      expect(open).toHaveBeenCalledWith({ section: 'models', anchor: 'provider:openai' })
+    } finally {
+      await ctx.fiber.dispose()
+    }
   })
 })
 

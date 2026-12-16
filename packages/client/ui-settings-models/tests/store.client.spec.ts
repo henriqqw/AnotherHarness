@@ -537,3 +537,65 @@ it('removes the account row after sign-out and restores it after sign-in', async
   await store.load()
   expect(store.store.getSnapshot().rows[0]?.entry.provider).toBe('deepseek-account')
 })
+
+describe('card facts', () => {
+  const withProfiles = (providers: Record<string, unknown>) => () => Promise.resolve(remoteOk({
+    writable: true,
+    hasDocument: false,
+    namespaces: NAMESPACES.map(view => view.ns === 'llm-pi-ai' ? { ...view, value: { providers } } : view),
+  }))
+
+  it('AC-17 reads a stored site icon only when it is an allowed data URI', async () => {
+    const { ctx, mirror } = api({ describeSettings: withProfiles({
+      openai: { apiKeyEnv: 'OPENAI_API_KEY', icon: 'data:image/svg+xml;base64,PHN2Zy8+' },
+      anthropic: { icon: 'https://example.com/favicon.ico' },
+    }) as never })
+    const store = new ModelsSettingsStore(ctx, settingsSchema, mirror)
+    await store.load()
+    const byProvider = new Map(store.store.getSnapshot().rows.map(row => [row.entry.provider, row]))
+    expect(byProvider.get('openai')?.icon).toBe('data:image/svg+xml;base64,PHN2Zy8+')
+    expect(byProvider.get('anthropic')?.icon).toBeUndefined()
+    expect(byProvider.get('deepseek-official')?.icon).toBeUndefined()
+    expect(byProvider.get('ghost')?.icon).toBeUndefined()
+  })
+
+  it('AC-12 counts each route\'s models from the catalog and leaves them unknown when it fails', async () => {
+    const { ctx, face, mirror } = api()
+    face.session.modelCatalog = async () => remoteOk({ groups: [{ id: 'openai', models: [{ id: 'a' }, { id: 'b' }] }] })
+    const store = new ModelsSettingsStore(ctx, settingsSchema, mirror)
+    await store.load()
+    const counts = () => new Map(store.store.getSnapshot().rows.map(row => [row.entry.provider, row.modelCount]))
+    expect(counts().get('openai')).toBe(2)
+    expect(counts().get('deepseek-official')).toBeUndefined()
+    face.session.modelCatalog = async () => remoteFail('catalog down') as never
+    await store.load()
+    expect(counts().get('openai')).toBeUndefined()
+    expect(store.store.getSnapshot().status).toBe('ready')
+  })
+
+  it('drops a load superseded while the catalog answers', async () => {
+    const { ctx, face, mirror } = api()
+    const held = Promise.withResolvers<RemoteAnswer<{ groups: never[] }>>()
+    const original = face.session.modelCatalog
+    let first = true
+    face.session.modelCatalog = () => {
+      if (!first) return original()
+      first = false
+      return held.promise
+    }
+    const store = new ModelsSettingsStore(ctx, settingsSchema, mirror)
+    const stale = store.load()
+    await new Promise(resolve => setTimeout(resolve, 0))
+    await store.load()
+    held.resolve(remoteOk({ groups: [] }))
+    await stale
+    expect(store.store.getSnapshot().status).toBe('ready')
+  })
+
+  it('AC-14 carries the endpoint the directory reports', () => {
+    expect(joinProviderDirectory([], [{
+      provider: 'anthropic', displayName: 'Anthropic', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'anthropic'],
+      baseURL: 'https://api.anthropic.com', api: 'anthropic-messages',
+    }])[0]).toMatchObject({ baseURL: 'https://api.anthropic.com', api: 'anthropic-messages' })
+  })
+})
