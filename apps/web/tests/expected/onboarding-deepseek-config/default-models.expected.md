@@ -18,69 +18,77 @@
       - button "用量"
   - button "打开配置文件"
   - button "关闭"
-  - heading "模型" [level=2]
-  - paragraph: 填入各提供商的 API 密钥即可使用其模型。
-  - list:
-    - listitem:
-      - text: DeepSeek
-      - img "API 密钥已配置"
-      - button "编辑 DeepSeek (deepseek-official)": 编辑
-      - text: DeepSeek deepseek-official API 密钥
-      - textbox "API 密钥":
-        - /placeholder: 已配置——输入新值可替换
-      - group:
-        - text: 自定义设置 API 地址
-        - textbox "API 地址":
-          - /placeholder: https://api.deepseek.com/anthropic
-        - text: 请填写兼容 Anthropic Messages 协议的 API 地址。
-        - region "模型目录":
-          - text: 模型目录 正在使用适配器默认模型
-          - textbox "模型 ID 1":
-            - /placeholder: 模型 ID
-            - text: deepseek-flash
-          - textbox "显示名称 1":
-            - /placeholder: 显示名称
-            - text: DeepSeek-V4.1-Flash
-          - button "模型选项 1" [expanded]
-          - button "删除模型 1"
-          - text: 上下文窗口
-          - textbox "上下文窗口 1":
-            - /placeholder: 1M
-            - text: 1M
-          - text: 最大输出 token 数
-          - textbox "最大输出 token 数 1":
-            - /placeholder: 256K
-          - group "输入类型 1":
-            - text: 输入类型
-            - checkbox "文本" [checked]
-            - text: 文本
-            - checkbox "图片" [checked]
-            - text: 图片
-          - textbox "模型 ID 2":
-            - /placeholder: 模型 ID
-            - text: deepseek-v4-pro
-          - textbox "显示名称 2":
-            - /placeholder: 显示名称
-            - text: DeepSeek-V4-Pro
-          - button "模型选项 2"
-          - button "删除模型 2"
-          - button "添加模型"
-      - button "取消"
-      - button "保存"
-  - button "添加模型提供商"
-  - region "提供方限额后继续":
-    - text: 提供方限额后继续 当提供方报告速率限制或配额的重置时间时，在该时间继续对话。
-    - tablist "继续方式":
-      - tab "关闭"
-      - tab "询问" [selected]
-      - tab "自动"
-    - tabpanel "询问": 在失败的轮次上提供继续按钮。
-  - region "备用模型":
-    - text: 备用模型 当前模型触发速率或配额限制时，对话会在此列表中第一个可用的模型上继续，并在原模型限制重置后切回。 没有备用模型。受限的请求会像以前一样失败。 提供方
-    - combobox "提供方":
-      - option "DeepSeek" [selected]
-    - text: 模型
-    - combobox "模型":
-      - option "DeepSeek-V4.1-Flash" [selected]
-      - option "DeepSeek-V4-Pro"
-    - button "添加"
+  - region "模型":
+    - heading "模型" [level=2]
+    - paragraph: 管理提供商、其 API 密钥，以及可选用的模型组合。
+    - button "全部检查"
+    - button "添加提供商"
+    - region "组合":
+      - heading "组合" [level=3]
+      - paragraph: 命名的模型列表，按顺序尝试，可像单个模型一样在输入框中选择。
+      - button "新建组合"
+      - paragraph: 还没有组合
+      - paragraph: 组合会按你设定的顺序尝试模型，并在某个模型触发限制时切换到下一个。
+    - region "提供商":
+      - heading "提供商" [level=3]
+      - paragraph: “测试”会向该提供商发送一个不消耗 token 的请求；在你点击之前不会检查任何内容。
+      - list:
+        - listitem:
+          - text: DeepSeek
+          - paragraph: 2 个模型
+          - img "API 密钥已配置"
+          - button "测试 DeepSeek (deepseek-official)": 测试
+          - button "编辑 DeepSeek (deepseek-official)" [expanded]: 编辑
+          - button "DeepSeek (deepseek-official) 的更多操作"
+          - text: DeepSeek deepseek-official API 密钥
+          - textbox "API 密钥":
+            - /placeholder: 已配置——输入新值可替换
+          - group:
+            - text: 自定义设置 API 地址
+            - textbox "API 地址":
+              - /placeholder: https://api.deepseek.com/anthropic
+            - text: 请填写兼容 Anthropic Messages 协议的 API 地址。
+            - region "模型目录":
+              - text: 模型目录 正在使用适配器默认模型
+              - textbox "模型 ID 1":
+                - /placeholder: 模型 ID
+                - text: deepseek-flash
+              - textbox "显示名称 1":
+                - /placeholder: 显示名称
+                - text: DeepSeek-V4.1-Flash
+              - button "模型选项 1" [expanded]
+              - button "删除模型 1"
+              - text: 上下文窗口
+              - textbox "上下文窗口 1":
+                - /placeholder: 1M
+                - text: 1M
+              - text: 最大输出 token 数
+              - textbox "最大输出 token 数 1":
+                - /placeholder: 256K
+              - group "输入类型 1":
+                - text: 输入类型
+                - checkbox "文本" [checked]
+                - text: 文本
+                - checkbox "图片" [checked]
+                - text: 图片
+              - textbox "模型 ID 2":
+                - /placeholder: 模型 ID
+                - text: deepseek-v4-pro
+              - textbox "显示名称 2":
+                - /placeholder: 显示名称
+                - text: DeepSeek-V4-Pro
+              - button "模型选项 2"
+              - button "删除模型 2"
+              - button "添加模型"
+          - button "取消"
+          - button "保存"
+    - region "提供方限额后继续":
+      - text: 提供方限额后继续 当提供方报告速率限制或配额的重置时间时，在该时间继续对话。
+      - tablist "继续方式":
+        - tab "关闭"
+        - tab "询问" [selected]
+        - tab "自动"
+      - tabpanel "询问": 在失败的轮次上提供继续按钮。
+    - text: 其他模型的备用模型
+    - paragraph: 非组合模型触发速率或配额限制时，对话会在此列表中第一个可用的模型上继续，并在原模型限制重置后切回。
+    - button "展开"
