@@ -8,7 +8,7 @@ import { apply as settingsApply, inject as settingsInject } from '@squidharness/
 import { LimitResumeId } from '@squidharness/squid-llm-limit-resume/client'
 import { apply, FALLBACK_NAMESPACE, inject, LIMIT_RESUME_NAMESPACE } from '../src/client/index.ts'
 import type { FallbackChipInjected } from '../src/client/FallbackChip.tsx'
-import type { ChainEditorInjected, ModeCardInjected, ResumeActionInjected } from '../src/client/index.ts'
+import type { CombosSectionInjected, FallbackCardInjected, ModeCardInjected, ResumeActionInjected } from '../src/client/index.ts'
 import { apply as hostApply } from '../src/index.ts'
 
 const CATALOG = { default: { provider: 'p', model: 'pm' }, routableProviders: ['p'], groups: [], failures: [] }
@@ -39,6 +39,7 @@ it('AC-11 registers each entry only while its namespace is served, wires the Rem
     await ctx.plugin({ inject: [...settingsInject], apply: settingsApply }).await()
     const slots = ctx.get('slots') as SlotRegistry
     slots.register({ name: 'root', children: {
+      'settings.models.top': { kind: 'list', scope: 'root' },
       'settings.models.footer': { kind: 'list', scope: 'root' },
       'conversation.chat.turn-error-actions': { kind: 'list', scope: 'session' },
       'conversation.composer.dock': { kind: 'list', scope: 'session' },
@@ -74,6 +75,7 @@ it('AC-11 registers each entry only while its namespace is served, wires the Rem
     describe.mockResolvedValue({ ok: true, value: { writable: true, hasDocument: true, namespaces: [] } })
     remote.emit('settings/document-updated', [LIMIT_RESUME_NAMESPACE, 2])
     await vi.waitFor(() => { expect(slots.entries('settings.models.footer')).toHaveLength(0) })
+    expect(slots.entries('settings.models.top')).toHaveLength(0)
     expect(slots.entries('conversation.chat.turn-error-actions')).toHaveLength(0)
 
     // AC-11, AC-2: the chain editor and the composer chip follow the llm-fallback namespace.
@@ -82,16 +84,25 @@ it('AC-11 registers each entry only while its namespace is served, wires the Rem
     remote.emit('settings/document-updated', [FALLBACK_NAMESPACE, 3])
     await vi.waitFor(() => { expect(slots.entries('settings.models.footer')).toHaveLength(1) })
     expect(slots.entries('settings.models.footer')[0]!.options).toMatchObject({ id: FALLBACK_NAMESPACE, order: 20 })
+    // AC-13: the Combos section opens the Models page while the namespace is served.
+    expect(slots.entries('settings.models.top')[0]!.options).toMatchObject({ id: FALLBACK_NAMESPACE, order: 10 })
     expect(slots.entries('conversation.composer.dock')[0]!.options).toMatchObject({ id: FALLBACK_NAMESPACE })
     expect(slots.entries('conversation.chat.turn-error-actions')).toHaveLength(0)
 
     const editor = slots.entries('settings.models.footer')[0]!.inject!()
-    const editorHooks = editor.hooks as ChainEditorInjected['hooks']
+    const editorHooks = editor.hooks as FallbackCardInjected['hooks']
     await vi.waitFor(() => { expect(editorHooks.catalog.getSnapshot()).toEqual(CATALOG) })
-    const setChain = editor.setChain as ChainEditorInjected['setChain']
+    const setChain = editor.setChain as FallbackCardInjected['setChain']
     const setFallback = vi.spyOn(ctx.configForms.get(FALLBACK_NAMESPACE), 'set').mockResolvedValue(true)
     await setChain([{ provider: 'p', model: 'pm' }])
     expect(setFallback).toHaveBeenCalledExactlyOnceWith('chain', [{ provider: 'p', model: 'pm' }])
+    await expect((editor.setAdvanced as FallbackCardInjected['setAdvanced'])('returnToPrimary', false)).resolves.toBe(true)
+    expect(setFallback).toHaveBeenLastCalledWith('returnToPrimary', false)
+    const top = slots.entries('settings.models.top')[0]!.inject!()
+    expect((top.hooks as CombosSectionInjected['hooks']).catalog).toBe(editorHooks.catalog)
+    const combo = { id: 'fast', name: 'Fast', entries: [{ provider: 'p', model: 'pm' }] }
+    await expect((top.setCombos as CombosSectionInjected['setCombos'])([combo])).resolves.toBe(true)
+    expect(setFallback).toHaveBeenLastCalledWith('combos', [combo])
     expect(editorHooks.mutation.getSnapshot()).toEqual({ busy: false, failed: false })
 
     // A refused or failed catalog read leaves the last catalog in place.
@@ -99,13 +110,13 @@ it('AC-11 registers each entry only while its namespace is served, wires the Rem
     slots.entries('settings.models.footer')[0]!.inject!()
     modelCatalog.mockRejectedValueOnce(new Error('Disconnected'))
     slots.entries('settings.models.footer')[0]!.inject!()
-    await vi.waitFor(() => { expect(modelCatalog).toHaveBeenCalledTimes(3) })
+    await vi.waitFor(() => { expect(modelCatalog).toHaveBeenCalledTimes(4) })
     expect(editorHooks.catalog.getSnapshot()).toEqual(CATALOG)
 
     // AC-14: the chip reads combo names from the same catalog, loaded when it mounts.
     const chip = slots.entries('conversation.composer.dock')[0]!.inject!('main' as never)
     expect((chip.hooks as FallbackChipInjected['hooks']).catalog).toBe(editorHooks.catalog)
-    await vi.waitFor(() => { expect(modelCatalog).toHaveBeenCalledTimes(4) })
+    await vi.waitFor(() => { expect(modelCatalog).toHaveBeenCalledTimes(5) })
 
     describe.mockResolvedValue({ ok: true, value: { writable: true, hasDocument: true, namespaces: [] } })
     remote.emit('settings/document-updated', [FALLBACK_NAMESPACE, 4])

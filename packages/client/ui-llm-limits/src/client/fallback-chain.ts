@@ -3,10 +3,28 @@ import type { ModelCatalog } from '@squidharness/squid-api-session-controller/ty
 import type { FallbackRoute } from '@squidharness/squid-llm-fallback/types'
 import { FieldPreference } from './field-preference.ts'
 
+/** One named combo as `llm-fallback` stores it (spec llm/0003). */
+export interface ComboConfig {
+  /** Combo id: `^[a-z0-9][a-z0-9-]{0,63}$`, unique. */
+  id: string
+  /** Display name; non-empty after trimming. */
+  name: string
+  /** Routes tried in order. */
+  entries: readonly FallbackRoute[]
+}
+
 /** The `llm-fallback` fields the browser reads and writes. */
 export interface FallbackConfig {
   chain: readonly FallbackRoute[]
+  combos?: readonly ComboConfig[]
+  defaultCooldownMs?: number
+  maxCooldownMs?: number
+  returnToPrimary?: boolean
+  allowTextOnlyWithImages?: boolean
 }
+
+/** The `llm-fallback` fields the fallback card edits beside the chain. */
+export type FallbackAdvancedField = 'defaultCooldownMs' | 'maxCooldownMs' | 'returnToPrimary' | 'allowTextOnlyWithImages'
 
 /** Why a chain entry would never serve: the catalog lacks its provider, its model, or its effort. */
 export type ChainEntryIssue = 'provider' | 'model' | 'effort'
@@ -36,7 +54,26 @@ export class ChainPreference extends FieldPreference<FallbackConfig> {
    * @param chain - the complete next chain, in order.
    * @returns completion after the write settles.
    */
-  setChain(chain: readonly FallbackRoute[]): Promise<void> {
-    return this.write('chain', chain)
+  async setChain(chain: readonly FallbackRoute[]): Promise<void> {
+    await this.write('chain', chain)
+  }
+
+  /**
+   * Persist every combo; a refusal or a transport failure leaves the accepted combos visible.
+   * @param combos - the complete next combo list, in order.
+   * @returns whether the Host accepted the write.
+   */
+  setCombos(combos: readonly ComboConfig[]): Promise<boolean> {
+    return this.write('combos', combos)
+  }
+
+  /**
+   * Persist one advanced field of the fallback card.
+   * @param field - the field.
+   * @param value - its new value.
+   * @returns whether the Host accepted the write.
+   */
+  setAdvanced(field: FallbackAdvancedField, value: number | boolean): Promise<boolean> {
+    return this.write(field, value)
   }
 }

@@ -15,7 +15,7 @@ export class ModePreference extends FieldPreference<LimitResumeConfig> {
    * @param mode - requested mode.
    * @returns completion after the write settles.
    */
-  setMode(mode: LimitResumeMode): Promise<void> {
-    return this.write('mode', mode)
+  async setMode(mode: LimitResumeMode): Promise<void> {
+    await this.write('mode', mode)
   }
 }

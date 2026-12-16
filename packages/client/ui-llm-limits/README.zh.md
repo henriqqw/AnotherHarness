@@ -1,5 +1,5 @@
 ---
-description: "选择对话在提供方限额后是否继续，并在失败的轮次上安排或取消继续；编辑备用模型链，并查看会话正在使用的备用模型。"
+description: "选择对话在提供方限额后是否继续，并在失败的轮次上安排或取消继续；编辑命名模型组合和备用模型链，并查看会话正在使用的备用模型。"
 kind: "package-reference"
 ---
 
@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 概述
 
-在**设置 → 模型**中选择当提供方的速率限制或配额重置时对话是否继续：**关闭**、**询问**或**自动**。选择**询问**时，提供方报告了重置时间的最新失败轮次会提供**在 {time} 继续**；选择**自动**时，宿主无需点击即安排继续。在任何模式下，已安排的继续都会在该轮次上显示其时间和**取消**。该页面还可编辑**备用模型**链，即提供方失败时宿主尝试的模型；输入框下方的标签会显示正在使用的备用模型。每个控件仅在宿主提供其配置（`llm-limit-resume` 或 `llm-fallback`）时出现。
+在**设置 → 模型**中选择当提供方的速率限制或配额重置时对话是否继续：**关闭**、**询问**或**自动**。选择**询问**时，提供方报告了重置时间的最新失败轮次会提供**在 {time} 继续**；选择**自动**时，宿主无需点击即安排继续。在任何模式下，已安排的继续都会在该轮次上显示其时间和**取消**。该页面还可在顶部编辑命名的模型**组合**，并在底部折叠的**其他模型的备用**卡片中编辑不属于任何组合的模型失败时宿主尝试的模型链；输入框下方的标签会显示正在使用的备用模型。每个控件仅在宿主提供其配置（`llm-limit-resume` 或 `llm-fallback`）时出现。
 
 ## 目录
 
@@ -52,11 +52,13 @@ Web bundle 将本配套插件与宿主 [`llm-limit-resume`](../../llm/llm-limit-
 
 两个时间都来自失败行自身的格式化函数，因此操作与失败行的重置时间显示一致。
 
-### 备用模型
+### 组合与备用模型
 
-当宿主提供 [`llm-fallback`](../../llm/llm-fallback/README.zh.md) 配置时，**设置 → 模型** 还会显示**备用模型**卡片。它按顺序列出回退链，每个条目带有**上移**、**下移**和**移除**，提供推理强度的模型还可选择强度，并有一个提供方与模型选择器用于添加条目。每次修改都通过共享配置表单写入整个 `chain` 字段；保存被拒绝或失败时保留已接受的回退链并显示错误。模型目录无法服务的条目会被标记：未配置的提供方、提供方未列出的模型，或模型不提供的推理强度。自身模型列表加载失败的提供方不会被标记。
+当宿主提供 [`llm-fallback`](../../llm/llm-fallback/README.zh.md) 配置时，**设置 → 模型** 以**组合**部分开头。每个组合是一张卡片，以标签列出其模型，每个标签带有页面上该提供方最新的健康状态点，并带有**编辑**和包含**复制**与**删除**的 **⋯** 菜单。编辑器包含名称、在用户自行输入之前由名称派生的 ID（无效或已被其他组合使用时会标出），以及有序的模型列表：模型来自所有已配置的提供方（虚拟的 `combo` 路由除外），可搜索添加，可拖动或用**上移**和**下移**排序。**保存**写入整个 `combos` 字段；**删除**会把卡片隐藏在撤销提示之后，提示结束时才写入。
 
-当备用模型正在为某个会话服务时，输入框下方的标签会根据会话的 `llmFallback` 投影视图，显示当前使用的模型以及原模型何时重试。当模型组合为会话服务时，标签显示组合名称和正在使用的条目；更靠前的条目处于冷却中时，还会显示它何时重试。备用模型链编辑器不会把 `combo` 路由列为可选提供方。
+页面底部折叠的**其他模型的备用**卡片包含不属于任何组合的模型失败时宿主尝试的模型链，使用同样的列表编辑器，随后是高级字段：默认和最长冷却时间（秒）、是否切回原模型，以及纯文本模型是否可以处理带图片的请求。每次修改都通过共享配置表单写入对应的单个字段；保存被拒绝或失败时保留已接受的值并显示错误。模型目录无法服务的条目会被标记：未配置的提供方、提供方未列出的模型，或模型不提供的推理强度。自身模型列表加载失败的提供方不会被标记。
+
+当备用模型正在为某个会话服务时，输入框下方的标签会根据会话的 `llmFallback` 投影视图，显示当前使用的模型以及原模型何时重试。当模型组合为会话服务时，标签显示组合名称和正在使用的条目；更靠前的条目处于冷却中时，还会显示它何时重试。两个列表都不会把 `combo` 路由列为可选提供方。
 
 -----
 
@@ -68,7 +70,7 @@ Web bundle 将本配套插件与宿主 [`llm-limit-resume`](../../llm/llm-limit-
 
 ### 设计理念
 
-继续相关的条目在 `configForms.whileServed(['llm-limit-resume'])` 内注册，备用模型相关的条目在 `configForms.whileServed(['llm-fallback'])` 内注册。命名空间被提供，说明对应的宿主插件、其 Remote 和投影都已挂载，因此没有该插件的宿主不会显示它的任何控件。模式卡片是一个 `settings.models.footer` 条目；`ModePreference` 串行化写入，不发布乐观值。操作是一个会话作用域的 `conversation.chat.turn-error-actions` 条目，其 `inject` 把会话 id 绑定到两个 Remote 调用中。组件通过 `useProjection('llmLimitResume')` 读取视图，用 `formatTime` 所有者属性格式化时间，并从浏览器安全的 `@squidharness/squid-llm-limit-resume/client` 通道导入规则，客户端 bundle 会内联该通道。备用模型卡片是第二个 `settings.models.footer` 条目：它用会话 Remote 的模型目录检查回退链的每个条目，并通过 `FieldPreference` 写入整个 `chain`。标签是一个 `conversation.composer.dock` 条目，读取 `useProjection('llmFallback')`。
+继续相关的条目在 `configForms.whileServed(['llm-limit-resume'])` 内注册，备用模型相关的条目在 `configForms.whileServed(['llm-fallback'])` 内注册。命名空间被提供，说明对应的宿主插件、其 Remote 和投影都已挂载，因此没有该插件的宿主不会显示它的任何控件。模式卡片是一个 `settings.models.footer` 条目；`ModePreference` 串行化写入，不发布乐观值。操作是一个会话作用域的 `conversation.chat.turn-error-actions` 条目，其 `inject` 把会话 id 绑定到两个 Remote 调用中。组件通过 `useProjection('llmLimitResume')` 读取视图，用 `formatTime` 所有者属性格式化时间，并从浏览器安全的 `@squidharness/squid-llm-limit-resume/client` 通道导入规则，客户端 bundle 会内联该通道。组合部分是一个 `settings.models.top` 条目，备用模型卡片是第二个 `settings.models.footer` 条目；两者都从所有者属性读取页面的健康状态点，用会话 Remote 的模型目录检查每个条目，并通过 `FieldPreference` 一次写入一个字段。标签是一个 `conversation.composer.dock` 条目，读取 `useProjection('llmFallback')`。
 
 ### 源码地图
 
@@ -78,8 +80,10 @@ Web bundle 将本配套插件与宿主 [`llm-limit-resume`](../../llm/llm-limit-
 | [`src/client/ModeCard.tsx`](src/client/ModeCard.tsx) | 模式控件及其提示。 |
 | [`src/client/mode-preference.ts`](src/client/mode-preference.ts) | 有序的 `mode` 写入及其失败状态。 |
 | [`src/client/ResumeAction.tsx`](src/client/ResumeAction.tsx) | 失败行按钮、等待期、待执行的继续和取消。 |
-| [`src/client/ChainEditor.tsx`](src/client/ChainEditor.tsx) | 回退链卡片：排序、推理强度、添加行和目录标记。 |
-| [`src/client/fallback-chain.ts`](src/client/fallback-chain.ts) | 回退链条目的目录检查和有序的 `chain` 写入。 |
+| [`src/client/CombosSection.tsx`](src/client/CombosSection.tsx) | 组合部分：组合卡片、组合编辑器和延迟删除。 |
+| [`src/client/FallbackCard.tsx`](src/client/FallbackCard.tsx) | 折叠的备用模型卡片：模型链及其高级字段。 |
+| [`src/client/RouteList.tsx`](src/client/RouteList.tsx) | 共享的有序模型列表：搜索、拖动与键盘排序、推理强度、健康状态点和目录标记。 |
+| [`src/client/fallback-chain.ts`](src/client/fallback-chain.ts) | 条目的目录检查，以及有序的 `chain`、`combos` 和高级字段写入。 |
 | [`src/client/field-preference.ts`](src/client/field-preference.ts) | 单个宿主字段的有序写入及其失败状态。 |
 | [`src/client/FallbackChip.tsx`](src/client/FallbackChip.tsx) | 显示当前备用模型的输入框标签。 |
 | [`src/client/locales.ts`](src/client/locales.ts) | 英文和中文文案。 |
@@ -94,7 +98,7 @@ Web bundle 将本配套插件与宿主 [`llm-limit-resume`](../../llm/llm-limit-
 - [重置时继续](../../llm/llm-limit-resume/README.zh.md) —— 资格判断、安排、取消和继续消息。
 - [聊天](../ui-chat/README.zh.md) —— 失败行、重置时间和 `conversation.chat.turn-error-actions` Slot。
 - [设置表单](../ui-settings/README.zh.md) —— 宿主已接受的值和有序写入。
-- [模型设置](../ui-settings-models/README.zh.md) —— 模型页面及其页脚 Slot。
+- [模型设置](../ui-settings-models/README.zh.md) —— 模型页面及其顶部与页脚 Slot。
 - [如实感知速率限制](../../../.agents/notes/implemented/feature/2026-12-14-honest-rate-limit-awareness.zh.md) —— 本功能的 Agent Note。
 
 -----
