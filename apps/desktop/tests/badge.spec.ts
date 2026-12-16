@@ -23,7 +23,7 @@ function fixture() {
   interface ShownNotification {
     options: { title: string; body: string; silent: boolean }
     click: (() => void) | undefined
-    show: ReturnType<typeof vi.fn>
+    show: ReturnType<typeof vi.fn<() => void>>
   }
   const notifications: ShownNotification[] = []
   const setBadgeCount = vi.fn<(count: number) => boolean>(() => true)
@@ -33,7 +33,7 @@ function fixture() {
     ipc: { handle: (channel, listener) => { handlers.set(channel, listener) } },
     isSupported: () => supported.value,
     createNotification: (options) => {
-      const record: ShownNotification = { options, click: undefined, show: vi.fn() }
+      const record: ShownNotification = { options, click: undefined, show: vi.fn<() => void>() }
       notifications.push(record)
       const native: NativeNotification = {
         on: (_event, listener) => { record.click = listener },
@@ -91,12 +91,16 @@ describe('Desktop completion notifications', () => {
     expect(f.window.show).toHaveBeenCalledOnce()
     expect(f.window.focus).toHaveBeenCalledOnce()
     expect(f.send).toHaveBeenCalledExactlyOnceWith(DESKTOP_IPC.notificationActivate, 's-1')
+    f.window.isMinimized.mockReturnValue(false)
+    f.notifications[0]?.click?.()
+    expect(f.window.restore).toHaveBeenCalledOnce()
+    expect(f.send).toHaveBeenCalledTimes(2)
 
     f.call(DESKTOP_IPC.notificationShow, { title: 't'.repeat(400), body: 'Waiting for you', sessionId: 's-2', sound: true })
     expect(f.notifications[1]?.options).toEqual({ title: 't'.repeat(256), body: 'Waiting for you', silent: false })
     f.window.isDestroyed.mockReturnValue(true)
     f.notifications[1]?.click?.()
-    expect(f.send).toHaveBeenCalledOnce()
+    expect(f.send).toHaveBeenCalledTimes(2)
   })
 
   it('ignores clicks after the window changed and stays quiet where notifications are unsupported', () => {

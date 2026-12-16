@@ -166,8 +166,8 @@ export function silencedSession(
 
 /** Policy inputs of {@link installCompletionNotifications}. */
 export interface CompletionNotificationWiring {
-  readonly sessions: ISessions
-  readonly workspaces: IWorkspaces
+  readonly sessions: Pick<ISessions, 'list'>
+  readonly workspaces: Pick<IWorkspaces, 'list'>
   readonly settings: SnapshotStore<NotificationSettings>
   readonly environment: NotificationEnvironment
   /** Muted Workspace ids from the browser's viewing store. */

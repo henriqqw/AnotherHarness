@@ -135,6 +135,8 @@ export function SubagentActivityPill({ sessionId, useSessions, useSessionStatus,
 
   if (count === 0) return null
 
+  // The rows are read only from menu and post-open handlers, after the menu mounted.
+  /* v8 ignore next */
   const items = (): HTMLElement[] => Array.from(menuRef.current?.querySelectorAll<HTMLElement>('button') ?? [])
   const focusAt = (index: number): void => {
     const list = items()
@@ -202,6 +204,7 @@ export function SubagentActivityPill({ sessionId, useSessions, useSessionStatus,
                     disabled={external}
                     aria-label={t('pill.open.aria', { name: agent.name, route })}
                     onClick={() => {
+                      /* v8 ignore next -- the external row is a disabled button; the check narrows the address mode */
                       if (agent.mode === 'external') return
                       openChild({ parentSessionId: sessionId, childSessionId: agent.id, mode: agent.mode })
                       changeOpen(false)

@@ -174,4 +174,60 @@ describe('subagent activity pill', () => {
     expect(screen.queryByRole('list')).toBeNull()
     expect(document.activeElement).toBe(pill)
   })
+
+  it('AC-2 hover and click combine: a hover-opened list pins on click, closes on a second click and when work stops', async () => {
+    vi.useFakeTimers()
+    const nameless: Child = { id: sid('n'), createdAt: 4, mode: 'external', running: true }
+    const p = props([nameless, WORKER])
+    const statuses = new Map<SessionId, SessionStatus>([
+      [nameless.id, { running: true, pendingInteraction: undefined, completionUnread: false }],
+    ])
+    const list = listOf([nameless, WORKER])
+    // The external child is known only to the catalog, so its id names it.
+    const catalogOnly: SessionListState = { ...list, byId: { [WORKER.id]: list.byId[WORKER.id]! } }
+    p.useSessions = <T,>(select: (state: SessionListState) => T): T => select(catalogOnly)
+    p.useSessionStatus = <T,>(select: (state: SessionStatusSnapshot) => T): T => select(statuses)
+    const view = render(<SubagentActivityPill {...p} />)
+    const pill = screen.getByRole('button', { name: '2 subagents running' })
+    fireEvent.mouseEnter(pill.parentElement!)
+    act(() => { vi.advanceTimersByTime(200) })
+    // Hovering again while open schedules nothing.
+    fireEvent.mouseEnter(pill.parentElement!)
+    const rows = within(screen.getByRole('list')).getAllByRole('button')
+    expect(rows[0]!.textContent).toBe('nmodel unknown')
+    expect(rows[0]!.hasAttribute('disabled')).toBe(true)
+    // Keys the menu does not own, and ArrowUp from outside the rows, wrap to the last row.
+    fireEvent.keyDown(rows[1]!, { key: 'Tab' })
+    pill.focus()
+    fireEvent.keyDown(screen.getByRole('list'), { key: 'ArrowUp' })
+    expect(document.activeElement).toBe(rows[1])
+    // A pointer inside the menu keeps it open.
+    fireEvent.pointerDown(rows[1]!)
+    expect(screen.getByRole('list')).toBeTruthy()
+    fireEvent.click(pill)
+    fireEvent.mouseLeave(pill.parentElement!)
+    act(() => { vi.advanceTimersByTime(200) })
+    expect(screen.getByRole('list')).toBeTruthy()
+    fireEvent.click(pill)
+    expect(screen.queryByRole('list')).toBeNull()
+    // Trigger keys: Escape while closed and other keys do nothing; ArrowDown while open keeps it open.
+    fireEvent.keyDown(pill, { key: 'Escape' })
+    fireEvent.keyDown(pill, { key: 'a' })
+    expect(screen.queryByRole('list')).toBeNull()
+    fireEvent.click(pill)
+    fireEvent.keyDown(pill, { key: 'ArrowDown' })
+    expect(screen.getByRole('list')).toBeTruthy()
+    fireEvent.keyDown(pill, { key: 'Escape' })
+    expect(screen.queryByRole('list')).toBeNull()
+    fireEvent.click(pill)
+    expect(screen.getByRole('list')).toBeTruthy()
+    // Every child stops: the open list closes with the pill.
+    statuses.set(nameless.id, { running: false, pendingInteraction: undefined, completionUnread: false })
+    const stopped: SessionListState = { ...catalogOnly, byId: { [WORKER.id]: { ...catalogOnly.byId[WORKER.id]!, running: false } } }
+    p.useSessions = <T,>(select: (state: SessionListState) => T): T => select(stopped)
+    p.useSessionStatus = <T,>(select: (state: SessionStatusSnapshot) => T): T => select(new Map(statuses))
+    view.rerender(<SubagentActivityPill {...p} />)
+    expect(screen.queryByRole('list')).toBeNull()
+    expect(screen.queryByRole('button')).toBeNull()
+  })
 })

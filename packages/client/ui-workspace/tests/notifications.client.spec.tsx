@@ -92,7 +92,7 @@ describe('notification environment', () => {
     const { bridge } = desktopBridge()
     const { api } = webNotifications('default')
     const focus = vi.fn()
-    const desktopScope = Object.assign(Object.create(globalThis), {
+    const desktopScope: typeof globalThis = Object.assign(Object.create(globalThis) as typeof globalThis, {
       squidDesktop: { protocolVersion: 1, notifications: bridge }, Notification: api, focus,
     })
     const desktop = notificationEnvironment(desktopScope)
@@ -101,13 +101,13 @@ describe('notification environment', () => {
     desktop.focusWindow()
     expect(focus).toHaveBeenCalledOnce()
 
-    const web = notificationEnvironment(Object.assign(Object.create(globalThis), {
+    const web = notificationEnvironment(Object.assign(Object.create(globalThis) as typeof globalThis, {
       squidDesktop: { protocolVersion: 2, notifications: bridge }, Notification: api,
     }))
     expect(web.desktop).toBeUndefined()
     expect(web.web).toBe(api)
 
-    const bare: typeof globalThis = Object.create(null)
+    const bare = Object.create(null) as typeof globalThis
     const none = notificationEnvironment(bare)
     expect(none.desktop).toBeUndefined()
     expect(none.web).toBeUndefined()
@@ -128,7 +128,7 @@ describe('notification environment', () => {
       createOscillator() { return oscillator }
       createGain() { return gain }
     }
-    const scope = Object.assign(Object.create(null), { AudioContext: FakeAudio })
+    const scope: typeof globalThis = Object.assign(Object.create(null) as typeof globalThis, { AudioContext: FakeAudio })
     notificationEnvironment(scope).playTone()
     expect(oscillator.type).toBe('square')
     expect(start).toHaveBeenCalledOnce()

@@ -464,13 +464,13 @@ describe('workspace browser rows', () => {
       sessionCount: 0, expanded: false, containsCurrent: false, sessions: [],
     }
     const { rerender } = render(<ProjectRowItem
-      group={group} onToggle={vi.fn()} onCreate={vi.fn()} actions={{ setMuted }} t={t}
+      group={group} onToggle={vi.fn()} onCreate={vi.fn()} actions={{ rename: vi.fn(), delete: vi.fn(), setMuted }} t={t}
     />)
     fireEvent.click(screen.getByRole('button', { name: '工作区“Project”的操作' }))
     fireEvent.click(screen.getByRole('menuitem', { name: '静音此工作区的通知' }))
     expect(setMuted).toHaveBeenLastCalledWith(true)
     rerender(<ProjectRowItem
-      group={group} onToggle={vi.fn()} onCreate={vi.fn()} actions={{ setMuted }} muted t={t}
+      group={group} onToggle={vi.fn()} onCreate={vi.fn()} actions={{ rename: vi.fn(), delete: vi.fn(), setMuted }} muted t={t}
     />)
     fireEvent.click(screen.getByRole('button', { name: '工作区“Project”的操作' }))
     fireEvent.click(screen.getByRole('menuitem', { name: '取消静音此工作区的通知' }))
