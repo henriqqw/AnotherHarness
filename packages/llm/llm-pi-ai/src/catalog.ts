@@ -201,6 +201,17 @@ export function catalogProvider(provider: string): Provider | undefined {
 }
 
 /**
+ * The name configuration surfaces show for a route that sets no `displayName`:
+ * the installed catalog provider's own name, such as "Moonshot AI", else the
+ * route key.
+ * @param provider - provider route key.
+ * @returns the catalog name, or the route key for a route pi-ai does not ship.
+ */
+export function catalogDisplayName(provider: string): string {
+  return catalogProvider(provider)?.name ?? provider
+}
+
+/**
  * Every provider route the installed pi-ai catalog ships and this adapter
  * serves: a provider whose catalog lists models but no chat model is left out.
  * @returns the catalog provider ids, in catalog order.

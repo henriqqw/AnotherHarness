@@ -288,6 +288,19 @@ describe('model discovery registry', () => {
     })
   })
 
+  it('names the failure status of a discovery the endpoint refused', async () => {
+    const ctx = await setup()
+    ctx.llm.registerModelDiscovery('llm-example', () => Promise.reject(new LlmError('answered 404', 'DISCOVERY_FAILED', { status: 404 })))
+    ctx.llm.registerModelDiscovery('llm-plain', () => Promise.reject(new LlmError('unreachable', 'DISCOVERY_FAILED')))
+    const signal = new AbortController().signal
+    await expect(ctx.llm.remoteDiscoverModels('llm-example', { baseURL: 'https://gateway.example/v1' }, signal))
+      .rejects.toMatchObject({ details: { settingsNs: 'llm-example', baseURL: 'https://gateway.example/v1', status: 404 } })
+    const plain = await ctx.llm.remoteDiscoverModels('llm-plain', { baseURL: 'https://gateway.example/v1' }, signal)
+      .catch((error: unknown) => error)
+    expect(plain).toMatchObject({ code: 'llm/model-discovery-rejected' })
+    expect((plain as { details: object }).details).not.toHaveProperty('status')
+  })
+
   it('refuses a namespace nothing serves and a draft with no endpoint', async () => {
     const ctx = await setup()
     ctx.llm.registerModelDiscovery('llm-example', () => Promise.resolve([]))

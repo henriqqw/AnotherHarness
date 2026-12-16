@@ -24,6 +24,7 @@ import type { ResolvedRetryPolicy, RetryPolicyConfig } from '@anotherharness/ah-
 import { deepEqualJson } from '@anotherharness/ah-util-values'
 import {
   CACHE_CONTROL_FORMATS,
+  catalogDisplayName,
   CHAT_TEMPLATE_VARS,
   MAX_TOKENS_FIELDS,
   MODALITIES,
@@ -92,8 +93,14 @@ export type {
 export interface PiAiProviderProfile {
   /** Credential reference (environment-variable name) resolved per request through `ctx.credentials`. */
   apiKeyEnv?: string
-  /** Name shown by configuration surfaces; defaults to the route key. */
+  /** Name shown by configuration surfaces; defaults to the installed catalog provider's name, else the route key. */
   displayName?: string
+  /**
+   * Provider icon shown by configuration surfaces: a base64 `data:image/png`,
+   * `data:image/x-icon`, or `data:image/svg+xml` URI of at most 64 KB decoded.
+   * It never reaches a request.
+   */
+  icon?: string
   /**
    * Wire protocol every model on this route speaks. Omission keeps each
    * installed catalog model's own protocol, which is why a catalog route needs
@@ -326,6 +333,7 @@ const modelOverride: z<PiAiModelOverride> = z.object(modelFields)
 const profile = z.object({
   apiKeyEnv: z.string().role('credential-ref'),
   displayName: z.string(),
+  icon: z.string(),
   api: z.union(supportedProtocols()),
   baseURL: z.string(),
   models: z.array(modelProfile),
@@ -382,6 +390,25 @@ function rejectRemovedFields(provider: string, source: PiAiProviderProfile): voi
       `llm-pi-ai: provider "${provider}" sets maxRetries or maxRetryDelayMs, which were removed;`
       + ' compose agent recovery with ah-llm-retry',
     )
+  }
+}
+
+/** Largest decoded profile icon, in bytes. */
+const PROFILE_ICON_MAX_BYTES = 64 * 1024
+
+const ICON_PATTERN = /^data:image\/(?:png|x-icon|svg\+xml);base64,([A-Za-z0-9+/]*={0,2})$/u
+
+/** Reject a profile icon that is not a small PNG, ICO, or SVG base64 data URI. */
+function assertValidIcon(provider: string, icon: string): void {
+  const payload = ICON_PATTERN.exec(icon)?.[1]
+  if (payload === undefined || payload.length % 4 !== 0) {
+    throw new Error(
+      `llm-pi-ai: provider "${provider}" icon must be a base64 data:image/png, data:image/x-icon, or data:image/svg+xml URI`,
+    )
+  }
+  const padding = payload.endsWith('==') ? 2 : payload.endsWith('=') ? 1 : 0
+  if (payload.length / 4 * 3 - padding > PROFILE_ICON_MAX_BYTES) {
+    throw new Error(`llm-pi-ai: provider "${provider}" icon is larger than 64 KB`)
   }
 }
 
@@ -455,10 +482,10 @@ export function resolveProfiles(
     if (defaultInput.length === 0) {
       throw new Error(`llm-pi-ai: provider "${provider}" defaultInput must name at least one modality`)
     }
-    // The route key, not the installed provider's own name: the directory has
-    // always shown route keys, and a catalog route must not silently rename
-    // itself on every configuration surface just because it gained a profile.
-    const displayName = source.displayName ?? provider
+    if (source.icon !== undefined) assertValidIcon(provider, source.icon)
+    // The same name the directory shows for the route before it has a profile,
+    // so adopting a catalog route does not rename it.
+    const displayName = source.displayName ?? catalogDisplayName(provider)
     let catalog: RouteCatalog | undefined
     let piProvider: Provider | undefined
     let catalogError: string | undefined
