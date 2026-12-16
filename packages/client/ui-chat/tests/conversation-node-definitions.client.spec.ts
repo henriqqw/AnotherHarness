@@ -2829,3 +2829,31 @@ describe('provider limit reset time', () => {
     expect(failed({ message: 'no code', providerRetryAfterMs: 90_000 })).not.toHaveProperty('resetAt')
   })
 })
+
+describe('turn-error provider (spec client/0004 AC-5)', () => {
+  it('AC-5 names the provider of the request header in force when the turn failed', () => {
+    const value = assembler([
+      at(1, 'request/header', { reason: 'initial', header: { config: { provider: 'openai', model: 'gpt' } } }),
+      at(2, 'turn/start', { turn: 1 }),
+      at(3, 'turn/end', { turn: 1, reason: { kind: 'error', error: { code: 'AUTH', message: 'denied' } } }),
+      at(4, 'turn/start', { turn: 2 }),
+      at(5, 'request/header', { reason: 'change', header: { config: { provider: 'anthropic', model: 'claude' } } }),
+      at(6, 'turn/end', { turn: 2, reason: { kind: 'error', error: { code: 'RATE_LIMIT', message: 'slow down' } } }),
+    ])
+    const errors = snapshot(value).nodes.values().filter(entry => entry.kind === 'turn-error')
+      .sort((left, right) => left.anchorSeq - right.anchorSeq).map(entry => entry.data)
+    expect(errors).toMatchObject([
+      { turn: 1, code: 'AUTH', provider: 'openai' },
+      { turn: 2, code: 'RATE_LIMIT', provider: 'anthropic' },
+    ])
+  })
+
+  it('AC-5 leaves the provider out when no request header precedes the failure', () => {
+    const data = node(snapshot(assembler([
+      at(1, 'turn/start', { turn: 1 }),
+      at(2, 'turn/end', { turn: 1, reason: { kind: 'error', error: { code: 'AUTH', message: 'denied' } } }),
+    ])), 'turn-error')?.data
+    expect(data).toMatchObject({ code: 'AUTH' })
+    expect(data).not.toHaveProperty('provider')
+  })
+})
