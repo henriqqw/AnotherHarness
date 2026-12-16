@@ -305,7 +305,7 @@ it.skipIf(mode === 'record').each([
     await rename.getByLabel('Session name').waitFor()
     await page.keyboard.press('Escape')
     await rename.waitFor({ state: 'hidden' })
-    await page.keyboard.press(`${primary}+Alt+Comma`)
+    await page.keyboard.press(commaOpensSettings ? `${primary}+Comma` : `${primary}+Alt+Comma`)
     const settings = page.getByRole('dialog', { name: 'Settings', exact: true })
     await settings.waitFor()
     await page.keyboard.press(`${primary}+Alt+G`)
