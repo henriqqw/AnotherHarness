@@ -456,7 +456,7 @@
   }
 
   .skeletonBar {
-    animation: plugin-inventory-skeleton 2s cubic-bezier(0.36, 0, 0.64, 1) infinite;
+    animation: plugin-inventory-skeleton 2s var(--squid-motion-steps) infinite;
   }
 }
 

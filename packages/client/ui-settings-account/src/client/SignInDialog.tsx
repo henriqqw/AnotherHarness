@@ -1,6 +1,6 @@
 /** Account authorization dialog; errors allow retry after cancelling any active attempt. */
 import { useEffect, useState } from 'react'
-import { Button, IconCloseOutlineRegular, IconLoadingOutlineRegular, Modal } from '@squidharness/squid-client-ui-primitives'
+import { Button, IconCloseOutlineRegular, Modal, PixelSpinner } from '@squidharness/squid-client-ui-primitives'
 import type { AccountSnapshot } from './AccountSection.tsx'
 import type { SignInAttemptId } from '@squidharness/squid-deepseek-account/types'
 import type { AccountKey } from './locales.ts'
@@ -82,7 +82,7 @@ export function SignInDialog({ account, colorScheme, start, cancel, close, useAp
         onClick={active ? dismiss : useApiKey}>{t(active ? 'cancel' : 'addApiKey')}</Button>
       <Button variant="primary" className={css.primaryButton} disabled={busy || committing || waiting || account.view === undefined}
         aria-label={waiting ? t('waiting') : undefined} onClick={() => { void run(retry) }}>
-        {waiting ? <IconLoadingOutlineRegular className={css.spinner} /> : t(expired || error ? 'retry' : 'signIn')}
+        {waiting ? <PixelSpinner className={css.spinner} /> : t(expired || error ? 'retry' : 'signIn')}
       </Button>
     </div>
   </Modal>

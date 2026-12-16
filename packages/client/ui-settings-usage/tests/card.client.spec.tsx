@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /** The Usage page as Settings renders it (session/0002 AC-4, AC-6, AC-7, AC-10; client/0004 AC-7, AC-21, AC-23, AC-24). */
 
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { bindSnapshotSelector } from '@squidharness/squid-client-test-runtime'
 import { createSnapshotStore } from '@squidharness/squid-client-store'
@@ -75,10 +75,19 @@ const busy = summary({
 })
 
 describe('UsageSection', () => {
-  it('loads when it opens and says it is loading until the first summary', () => {
-    const { load } = renderSection({ summary: null, failed: false })
-    expect(load).toHaveBeenCalledOnce()
-    expect(screen.getByRole('status').textContent).toBe(en.loading)
+  it('loads when it opens and shows the dither skeleton once the load outlasts 150ms (client/0006 AC-4)', () => {
+    vi.useFakeTimers()
+    try {
+      const { load } = renderSection({ summary: null, failed: false })
+      expect(load).toHaveBeenCalledOnce()
+      expect(screen.queryByRole('status')).toBeNull()
+      act(() => { vi.advanceTimersByTime(150) })
+      const skeleton = screen.getByRole('status', { name: en.loading })
+      expect(skeleton.getAttribute('aria-busy')).toBe('true')
+      expect(skeleton.getAttribute('data-pixel-skeleton')).toBe('block')
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('offers a retry when the summary failed, keeping an earlier summary shown', () => {
