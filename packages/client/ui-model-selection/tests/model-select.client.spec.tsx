@@ -934,3 +934,38 @@ it.each([en, zh])('AC-14 lists the localized Combos group first with each combo 
   expect(combos.compareDocumentPosition(official) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   expect(screen.getAllByRole('menuitemradio').map(row => row.textContent)).toEqual(['WorkPro → Flash', 'Flash'])
 })
+
+describe('ModelSelect Manage models', () => {
+  it('AC-5: lists "Manage models…" last in the menu and opens the Models page from it', async () => {
+    const manageModels = vi.fn()
+    const directory = createSnapshotStore<ModelDirectoryState>(state())
+    render(<ModelSelect
+      locked={false}
+      available
+      directory={directory}
+      load={vi.fn()}
+      select={vi.fn()}
+      manageModels={manageModels}
+      t={t}
+    />)
+    fireEvent.click(screen.getByRole('button', { name: /选择模型/ }))
+    const items = screen.getAllByRole('menuitem')
+    expect(items.at(-1)?.textContent).toBe(zh['menu.manageModels'])
+    fireEvent.click(items.at(-1)!)
+    expect(manageModels).toHaveBeenCalledOnce()
+    await waitFor(() => { expect(screen.queryByRole('menuitem')).toBeNull() })
+  })
+
+  it('AC-5: omits the item when no Settings page can be opened', () => {
+    render(<ModelSelect
+      locked={false}
+      available
+      directory={createSnapshotStore<ModelDirectoryState>(state())}
+      load={vi.fn()}
+      select={vi.fn()}
+      t={t}
+    />)
+    fireEvent.click(screen.getByRole('button', { name: /选择模型/ }))
+    expect(screen.queryByRole('menuitem', { name: zh['menu.manageModels'] })).toBeNull()
+  })
+})

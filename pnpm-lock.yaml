@@ -4491,6 +4491,9 @@ importers:
       '@anotherharness/ah-client-ui-session':
         specifier: workspace:*
         version: link:../ui-session
+      '@anotherharness/ah-client-ui-settings':
+        specifier: workspace:*
+        version: link:../ui-settings
       '@anotherharness/ah-client-ui-slots':
         specifier: workspace:*
         version: link:../ui-slots
@@ -5327,6 +5330,12 @@ importers:
       '@anotherharness/ah-client-test-runtime':
         specifier: workspace:*
         version: link:../../test-support/client-runtime
+      '@anotherharness/ah-client-ui-chat':
+        specifier: workspace:*
+        version: link:../ui-chat
+      '@anotherharness/ah-client-ui-conversation':
+        specifier: workspace:*
+        version: link:../ui-conversation
       '@anotherharness/ah-client-ui-primitives':
         specifier: workspace:*
         version: link:../ui-primitives
@@ -5342,6 +5351,9 @@ importers:
       '@anotherharness/ah-host-webserver':
         specifier: workspace:*
         version: link:../../host/webserver
+      '@anotherharness/ah-llm-health':
+        specifier: workspace:*
+        version: link:../../llm/llm-health
       '@anotherharness/ah-remote-mock':
         specifier: workspace:*
         version: link:../../test-support/remote-mock

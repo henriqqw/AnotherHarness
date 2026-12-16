@@ -62,7 +62,7 @@ const MEASURE_STYLE: CSSProperties = { visibility: 'hidden', left: 0, top: 0 }
  * @returns the trigger and, while open, the two-level menu.
  */
 export function ModelSelect(
-  { locked, available, directory, load, select, t }:
+  { locked, available, directory, load, select, manageModels, t }:
   ModelSelectInjected & { locked: boolean } & PropsLocale<'model'>,
 ) {
   const state = useSyncExternalStore(
@@ -499,6 +499,20 @@ export function ModelSelect(
                   <span className={css.cellLabel}>{t('menu.effort')}</span>
                   <span className={css.cellValue}>{effortLabel}</span>
                   <IconChevronRightOutlineRegular className={css.cellChevron} />
+                </button>
+              )}
+              {manageModels !== undefined && (
+                <button
+                  ref={itemRef()}
+                  type="button"
+                  role="menuitem"
+                  className={css.cell}
+                  onClick={() => {
+                    close()
+                    manageModels()
+                  }}
+                >
+                  <span className={css.cellLabel}>{t('menu.manageModels')}</span>
                 </button>
               )}
             </>
