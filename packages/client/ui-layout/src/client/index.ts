@@ -28,7 +28,7 @@ import { ThemePresenter } from './theme-presenter.ts'
 // against; the frame components and the store factory are package-internal.
 export { LayoutController } from './service.ts'
 export { MAIN_SPLIT_MAX_PANES, MAIN_SPLIT_MIN_RATIO } from './columns.ts'
-export type { ILayout, MainPanelId, MainSplitInfo, MainSplitSide, PanelInfo } from './service.ts'
+export type { ILayout, MainPanelId, MainSplitInfo, MainSplitLimits, MainSplitSide, PanelInfo } from './service.ts'
 
 /** Selector hook over root-scoped panel selection. */
 export type UsePanelInfo = SnapshotSelectorHook<PanelInfo>

@@ -45,6 +45,7 @@ async function bench(collapsed = false) {
     openRightbar: vi.fn(),
     closeRightbar: vi.fn(),
     mainSplit: createSnapshotStore({ shown: false, ratio: 0.5, focused: 'primary' as const, available: true, capacity: 2 }),
+    mainSplitLimits: { maxPanes: 4, minRatio: 0.2 },
     openMainSplit: vi.fn(),
     closeMainSplit: vi.fn(),
     focusMainSplit: vi.fn(),
