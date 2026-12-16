@@ -44,7 +44,8 @@
         "@squidharness/squid-client-resources"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",

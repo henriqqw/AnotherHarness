@@ -38,6 +38,9 @@
       "default": "./lib/typert.remote-client.js"
     }
   },
+  "squid": {
+    "category": "models"
+  },
   "files": [
     "locale/*.json",
     "lib/index.js",

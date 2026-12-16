@@ -55,6 +55,10 @@ it('preserves individual causes of import and plugin failures', async () => {
     'string (cordis:stringFailure): string rejection',
     'aggregate (cordis:aggregateFailure): aggregate rejection\n- first member\n- wrapped member\n  - nested member',
   ], pending: [] })
+  // AC-19: the inventory states why a failed row did not load.
+  expect((await mountedCompositionRows(ctx.loader.root.tree)).map(row => row.loadError)).toEqual([
+    undefined, undefined, 'string rejection', 'aggregate rejection',
+  ])
   await expect(mountPreset(ctx, 'unscoped', [])).rejects.toThrow('requires a scope')
 })
 
@@ -70,7 +74,7 @@ it('does not replace the declaring Loader entry subtree or persist runtime tree 
     scopes.push(scope)
     const mount = await mountPreset(scope.ctx, 'owned', [{ id: 'child', name: 'missing', disabled: true }])
     expect([...mount.tree.entries()][0]!.id).toBe('parent:child')
-    expect(mountedCompositionRows(mount.tree)[0]!.entryId).toBe('child')
+    expect((await mountedCompositionRows(mount.tree))[0]!.entryId).toBe('child')
     expect(entry.subtree).toBe(previousTree)
     expect(entry.subgroup).toBe(previousGroup)
     mount.tree.write()
@@ -145,9 +149,9 @@ it('mounts a profile-denied row disabled and the same row active once exempted',
     mounts.push(await mountPreset(exemptedScope.ctx, 'exempted', [row]))
   } })
 
-  expect(mountedCompositionRows(mounts[0]!.tree)).toEqual([{ entryId: 'row', moduleName: row.name, enabled: false }])
+  expect(await mountedCompositionRows(mounts[0]!.tree)).toEqual([{ entryId: 'row', moduleName: row.name, enabled: false }])
   expect(await auditRows(mounts[0]!.tree)).toEqual({ failed: [], pending: [] })
   expect(loadedWhileDenied).toEqual([false])
-  expect(mountedCompositionRows(mounts[1]!.tree)[0]!.enabled).toBe(true)
+  expect((await mountedCompositionRows(mounts[1]!.tree))[0]!.enabled).toBe(true)
   expect(existsSync(loaded)).toBe(true)
 })

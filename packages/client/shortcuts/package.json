@@ -35,7 +35,8 @@
         "@squidharness/squid-client-locale"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",

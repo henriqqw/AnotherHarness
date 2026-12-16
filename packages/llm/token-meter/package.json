@@ -29,6 +29,9 @@
       "default": "./lib/types/estimate.js"
     }
   },
+  "squid": {
+    "category": "models"
+  },
   "files": [
     "lib/index.js",
     "lib/types/**/*.js",

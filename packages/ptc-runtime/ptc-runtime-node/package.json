@@ -24,6 +24,9 @@
       "default": "./lib/process.js"
     }
   },
+  "squid": {
+    "category": "tools"
+  },
   "files": [
     "lib/index.js",
     "lib/process.js",

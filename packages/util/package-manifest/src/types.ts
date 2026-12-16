@@ -36,7 +36,12 @@ export interface SquidManifest {
   profile?: SquidProfileManifest
   /** Client module loading and build metadata. */
   client?: SquidClientManifest
+  /** Settings category of the package-root plugin; Built-in plugins lists an untagged plugin under Other. */
+  category?: PluginCategory
 }
+
+/** Settings category a plugin is grouped under on the Built-in plugins page. */
+export type PluginCategory = 'models' | 'tools' | 'context' | 'sessions' | 'agents' | 'interface' | 'integrations'
 
 /** Literal text or translations indexed by lowercase language id, with a required English fallback. */
 export type LocalizedText = string | { readonly en: string; readonly [locale: string]: string }
@@ -47,6 +52,8 @@ export interface PluginLocalizedMeta {
   readonly title?: LocalizedText
   /** Display introduction after locale and package-field fallback. */
   readonly description?: LocalizedText
+  /** Settings category from a package root's `squid.category`; absent for a subpath plugin or an untagged package. */
+  readonly category?: PluginCategory
   /** Base64 image data URL from a package root's manifest icon or an exported `<specifier>/icon`; render as an image, not inline markup. */
   readonly icon?: string
   /** Unmodified local metadata diagnostic; the plugin remains manageable. */

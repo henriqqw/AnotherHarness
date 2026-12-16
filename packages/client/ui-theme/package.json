@@ -37,7 +37,8 @@
       ],
       "platform": "web",
       "immediately": true
-    }
+    },
+    "category": "interface"
   },
   "license": "MIT",
   "peerDependencies": {

@@ -45,6 +45,9 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
+  "squid": {
+    "category": "models"
+  },
   "files": [
     "lib/index.js",
     "lib/types/**/*.js",

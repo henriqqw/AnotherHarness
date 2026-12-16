@@ -50,7 +50,8 @@
         "@squidharness/squid-client-ui-sidebar-documentpreview"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "peerDependencies": {
     "@squidharness/cordis": "workspace:~"

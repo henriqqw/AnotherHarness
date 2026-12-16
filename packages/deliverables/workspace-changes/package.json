@@ -25,6 +25,9 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
+  "squid": {
+    "category": "tools"
+  },
   "license": "MIT",
   "files": [
     "lib/index.js",

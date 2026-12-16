@@ -22,6 +22,9 @@
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json"
   },
+  "squid": {
+    "category": "context"
+  },
   "files": [
     "locale/*.json",
     "lib/index.js",

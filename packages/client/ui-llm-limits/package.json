@@ -38,7 +38,8 @@
         "@squidharness/squid-client-ui-settings-models"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",

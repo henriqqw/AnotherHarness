@@ -1,7 +1,7 @@
 /** Read-only projection of the current Cordis Loader plugin entries. */
 
-import type { Context, FiberState } from '@squidharness/cordis'
-import type {} from '@squidharness/cordis-plugin-loader'
+import type { Context, Fiber, FiberState } from '@squidharness/cordis'
+import { isJsExpr } from '@squidharness/cordis-plugin-loader'
 // Type-only: the optional agent-preset roster resolved through `ctx.get`.
 import type {} from '@squidharness/squid-agent-preset-registry'
 import type {} from '@squidharness/squid-app-boot'
@@ -47,6 +47,24 @@ const FIBER_PHASE = {
   [FIBER_STATE.UNLOADING]: 'unloading',
 } as const satisfies Record<FiberState, PluginFiberPhase>
 
+/**
+ * Read why a failed root Fiber did not load. A failed Fiber holds no running
+ * transition, so awaiting it rethrows its startup error at once.
+ * @param fiber - the entry's root Fiber.
+ * @returns the startup error's message, or undefined when the Fiber did not fail.
+ */
+async function fiberLoadError(fiber: Fiber | undefined): Promise<string | undefined> {
+  if (fiber?.state !== FIBER_STATE.FAILED) return undefined
+  try {
+    await fiber.await()
+  } catch (error) {
+    /* v8 ignore next -- Cordis wraps a non-Error rejection in an Error before storing it */
+    return error instanceof Error ? error.message : String(error)
+  }
+  /* v8 ignore next -- a FAILED Fiber always rethrows its startup error */
+  return undefined
+}
+
 /** Remote-only service exposing the Loader's current non-group entry state. */
 export class PluginInventoryGateway extends TypertRemoteService {
   static inject = ['loader']
@@ -86,11 +104,14 @@ export async function readPluginInventory(ctx: Context): Promise<PluginInventory
     if (entry.options.group) continue
     const base = entry.parent.tree.ctx.baseUrl
     const meta = base === undefined ? undefined : packages?.metaOf(entry.options.name, base)
+    const loadError = await fiberLoadError(entry.fiber)
     entries.push({
       entryId: pluginEntryId(entry.id),
       moduleName: entry.options.name,
       enabled: !entry.disabled,
+      ...isJsExpr(entry.options.disabled) ? { condition: entry.options.disabled.__jsExpr } : {},
       fiberPhase: entry.fiber === undefined ? null : FIBER_PHASE[entry.fiber.state],
+      ...loadError === undefined ? {} : { loadError },
       ...meta === undefined ? {} : { meta },
     })
   }
