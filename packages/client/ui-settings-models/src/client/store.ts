@@ -31,6 +31,10 @@ export interface ProviderDirectoryEntry {
   readonly active: boolean
   readonly declared?: boolean
   readonly error?: string
+  /** The route's base URL, when its adapter reports one. */
+  readonly baseURL?: string
+  /** The route's wire protocol, when its adapter reports one. */
+  readonly api?: string
 }
 
 /**
@@ -53,6 +57,8 @@ export function joinProviderDirectory(
     active: active.has(entry.provider),
     ...entry.declared === undefined ? {} : { declared: entry.declared },
     ...entry.error === undefined ? {} : { error: entry.error },
+    ...entry.baseURL === undefined ? {} : { baseURL: entry.baseURL },
+    ...entry.api === undefined ? {} : { api: entry.api },
   }))
   for (const provider of registered) {
     if (declared.has(provider.id)) continue
@@ -90,6 +96,24 @@ export interface ProviderRow {
    * own derivation rule.
    */
   derivedCredential?: CredentialInfo
+  /** The profile's stored site icon, a data URI the card renders through `<img>`. */
+  icon?: string
+  /** How many models the route lists in the model catalog, once it answered. */
+  modelCount?: number
+}
+
+/** Data-URI prefixes a stored site icon may carry (client/0004 AC-17). */
+const ICON_PREFIXES = ['data:image/png;base64,', 'data:image/x-icon;base64,', 'data:image/svg+xml;base64,']
+
+/** The stored `icon` field of a resolved profile, when it is a site-icon data URI. */
+function iconOf(
+  namespace: SettingsNamespaceView | undefined,
+  path: readonly string[],
+  schema: SettingsSchemaOperations,
+): string | undefined {
+  if (namespace === undefined || path.length === 0) return undefined
+  const icon = schema.getPath(namespace.value, [...path, 'icon'])
+  return typeof icon === 'string' && ICON_PREFIXES.some(prefix => icon.startsWith(prefix)) ? icon : undefined
 }
 
 /** Page snapshot. */
@@ -224,20 +248,25 @@ export class ModelsSettingsStore {
         && entry.settingsPath.length > 0
         && this.schema.hasPath(namespace.user, entry.settingsPath)
         && !this.schema.hasPath(namespace.base, entry.settingsPath)
+      const icon = iconOf(namespace, entry.settingsPath, this.schema)
       return {
         entry,
         configured,
         removable,
         apiKeyEnv: entry.provider === 'deepseek-account' ? undefined : apiKeyEnvOf(namespace, entry.settingsPath, this.schema),
         credential: undefined,
+        ...icon === undefined ? {} : { icon },
       }
     })
-    if (rows.some(row => row.entry.provider === 'deepseek-account')) {
-      const catalog = await this.ctx.remote.session.modelCatalog()
-      for (const row of rows) {
-        if (row.entry.provider === 'deepseek-account') row.accountAvailable = catalog.ok
-          && catalog.value.groups.some(group => group.id === 'deepseek-account' && group.models.length > 0)
-      }
+    // The catalog lists configured routes from configuration, so reading it
+    // sends nothing to a provider; a failed read leaves the counts unknown.
+    const catalog = await this.ctx.remote.session.modelCatalog()
+    if (generation !== this.generation) return
+    const counts = new Map(catalog.ok ? catalog.value.groups.map(group => [group.id, group.models.length]) : [])
+    for (const row of rows) {
+      const count = counts.get(row.entry.provider)
+      if (count !== undefined) row.modelCount = count
+      if (row.entry.provider === 'deepseek-account') row.accountAvailable = (count ?? 0) > 0
     }
     const refs = [...new Set(rows.filter(row => row.entry.provider !== 'deepseek-account').map(row => row.apiKeyEnv ?? deriveKeyRef(row.entry.provider)))]
     let credentials: Record<string, CredentialInfo> = {}

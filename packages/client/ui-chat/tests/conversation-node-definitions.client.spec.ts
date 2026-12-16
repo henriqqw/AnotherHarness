@@ -27,7 +27,7 @@ import { inspectRequestPrompt } from '@anotherharness/ah-client-ui-conversation/
 import { requestPromptDefinition, systemMessageDefinition } from '../src/client/conversation-nodes/request-prompt.ts'
 import { retryDefinition } from '../src/client/conversation-nodes/retry.ts'
 import { toolDefinition } from '../src/client/conversation-nodes/tool.ts'
-import { turnErrorDefinition } from '../src/client/conversation-nodes/turn-error.ts'
+import { requestRouteDefinition, turnErrorDefinition } from '../src/client/conversation-nodes/turn-error.ts'
 import { turnMaxTokensDefinition } from '../src/client/conversation-nodes/turn-max-tokens.ts'
 import { turnTailDefinition } from '../src/client/conversation-nodes/turn-tail.ts'
 import { turnProcessDefinition } from '../src/client/conversation-nodes/turn-process.ts'
@@ -48,6 +48,7 @@ const DEFINITIONS: readonly ConversationNodeDefinition[] = [
   commandDefinition,
   compactionDefinition,
   retryDefinition,
+  requestRouteDefinition,
   turnErrorDefinition,
   turnMaxTokensDefinition,
   turnTailDefinition,
@@ -2827,5 +2828,59 @@ describe('provider limit reset time', () => {
     }
     expect(failed({ code: 'SERVER', message: 'down', providerRetryAfterMs: 90_000 })).not.toHaveProperty('resetAt')
     expect(failed({ message: 'no code', providerRetryAfterMs: 90_000 })).not.toHaveProperty('resetAt')
+  })
+})
+
+describe('turn-error provider', () => {
+  const header = (seq: number, provider: string) => at(seq, 'request/header', {
+    reason: seq === 1 ? 'initial' : 'change', header: { config: { provider, model: 'm' } },
+  })
+  const failedEnd = (seq: number, turn: number) => at(seq, 'turn/end', {
+    turn, reason: { kind: 'error', error: { code: 'RATE_LIMIT', message: 'limited' } },
+  })
+
+  it('names the provider of the last request header before the failure', () => {
+    const value = assembler([
+      header(1, 'openai'),
+      at(2, 'turn/start', { turn: 1 }),
+      at(3, 'step/start', { turn: 1, step: 1 }),
+      header(4, 'anthropic'),
+      at(5, 'step/end', { turn: 1, step: 1 }),
+      failedEnd(6, 1),
+      at(7, 'turn/start', { turn: 2 }),
+      at(8, 'step/start', { turn: 2, step: 1 }),
+      at(9, 'step/end', { turn: 2, step: 1 }),
+      failedEnd(10, 2),
+    ])
+    const errors = [...snapshot(value).nodes.values()].filter(candidate => candidate.kind === 'turn-error')
+      .map(candidate => candidate.data)
+    // The second turn logged no header of its own, so its route is the one still in force.
+    expect(errors).toEqual([
+      expect.objectContaining({ turn: 1, step: 1, provider: 'anthropic' }),
+      expect.objectContaining({ turn: 2, step: 1, provider: 'anthropic' }),
+    ])
+  })
+
+  it('leaves the provider out when the window holds no request header', () => {
+    const data = node(snapshot(assembler([failedEnd(5, 1)], true)), 'turn-error')?.data
+    expect(data).toMatchObject({ turn: 1, code: 'RATE_LIMIT' })
+    expect(data).not.toHaveProperty('provider')
+  })
+
+  it('picks up a request header prepended after the failure loaded', () => {
+    const value = assembler([failedEnd(5, 1)], true)
+    value.prepend([header(1, 'moonshotai'), at(2, 'turn/start', { turn: 1 })], false)
+    value.flush()
+    expect(node(snapshot(value), 'turn-error')?.data).toMatchObject({ provider: 'moonshotai' })
+  })
+
+  it('refuses a start that is not its own event', () => {
+    const reader = { previous: () => undefined }
+    const context = { matches: [] } as never
+    const start = (event: SessionEventLikeEntry) => ({ event, role: 'start' as const, location: { kind: 'session' } } as never)
+    expect(() => turnErrorDefinition.start(context, start(at(1, 'turn/start', { turn: 1 })), reader))
+      .toThrow('turn-error start requires a failed turn/end')
+    expect(() => requestRouteDefinition.start(context, start(at(1, 'turn/start', { turn: 1 })), reader))
+      .toThrow('request-route start requires request/header')
   })
 })

@@ -29,6 +29,7 @@
     "client": {
       "inject": [
         "@anotherharness/ah-client-ui-settings",
+        "@anotherharness/ah-client-ui-chat",
         "@anotherharness/ah-client-locale",
         "@anotherharness/ah-api-remotes"
       ],
@@ -59,7 +60,10 @@
     "@anotherharness/ah-client-ui-renderer": "workspace:*",
     "@anotherharness/ah-util-values": "workspace:*",
     "@anotherharness/ah-remote-mock": "workspace:*",
-    "@anotherharness/ah-client-product-analytics": "workspace:*"
+    "@anotherharness/ah-client-product-analytics": "workspace:*",
+    "@anotherharness/ah-client-ui-chat": "workspace:*",
+    "@anotherharness/ah-client-ui-conversation": "workspace:*",
+    "@anotherharness/ah-llm-health": "workspace:*"
   },
   "dependencies": {
     "@anotherharness/schemastery": "workspace:~"

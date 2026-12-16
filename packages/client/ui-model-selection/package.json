@@ -54,6 +54,7 @@
     "@anotherharness/ah-client-ui-conversation": "workspace:*",
     "@anotherharness/ah-client-ui-input-trigger": "workspace:*",
     "@anotherharness/ah-client-ui-primitives": "workspace:*",
+    "@anotherharness/ah-client-ui-settings": "workspace:*",
     "@anotherharness/ah-client-ui-slots": "workspace:*",
     "@anotherharness/ah-typert-protocol": "workspace:*",
     "@types/react": "~18.3.1",

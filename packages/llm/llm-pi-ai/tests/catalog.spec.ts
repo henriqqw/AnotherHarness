@@ -133,7 +133,7 @@ describe('hand-declared providers', () => {
     const ctx = await harness(gateway(`${server.url}/v1`))
     const directory = ctx.llm.listConfigurableProviders()
 
-    expect(directory).toContainEqual({
+    expect(directory).toContainEqual(expect.objectContaining({
       provider: 'acme-gateway',
       displayName: 'Acme Gateway',
       settingsNs: 'llm-pi-ai',
@@ -141,7 +141,7 @@ describe('hand-declared providers', () => {
       // Nothing in the installed catalog answers for this route, which is what
       // configuration surfaces mark as a route this deployment declared.
       declared: true,
-    })
+    }))
     // Membership of the catalog, not of the settings document: a shipped
     // provider carries a stored profile the moment anyone corrects it.
     expect(directory.filter(entry => entry.declared).map(entry => entry.provider))
@@ -1259,12 +1259,12 @@ describe('configurable-provider directory', () => {
     // route pi-ai ships is not mislabelled as one this deployment invented.
     const ctx = await harness({ providers: { 'openai-codex': { apiKeyEnv: KEY_ENV } } })
 
-    expect(ctx.llm.listConfigurableProviders()).toContainEqual({
+    expect(ctx.llm.listConfigurableProviders()).toContainEqual(expect.objectContaining({
       provider: 'openai-codex',
-      displayName: 'openai-codex',
+      displayName: 'OpenAI Codex (legacy)',
       settingsNs: 'llm-pi-ai',
       settingsPath: ['providers', 'openai-codex'],
       declared: false,
-    })
+    }))
   })
 })

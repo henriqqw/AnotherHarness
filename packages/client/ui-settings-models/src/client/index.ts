@@ -16,6 +16,8 @@ import type {} from '@anotherharness/ah-client-ui-renderer/client'
 // Type-only: pulls the ctx.remote merge and the forwarded-event key face
 // (settings/credentials invalidations ride the allowlist) into this program.
 import type {} from '@anotherharness/ah-api-remotes/client'
+// Type-only: pulls the turn-error-actions slot.
+import type {} from '@anotherharness/ah-client-ui-chat/client'
 import { ModelsSection } from './ModelsSection.tsx'
 import type { ModelsSectionInjected } from './ModelsSection.tsx'
 import { DeepSeekOnboardingDialog } from './DeepSeekOnboardingDialog.tsx'
@@ -24,6 +26,8 @@ import { WelcomeNotice } from './WelcomeNotice.tsx'
 import type { WelcomeNoticeInjected } from './WelcomeNotice.tsx'
 import { WelcomeNoticeStore } from './welcome-store.ts'
 import { ModelsSettingsStore } from './store.ts'
+import { ProviderHealthStore } from './health.ts'
+import { OpenProviderAction } from './OpenProviderAction.tsx'
 import { createModelsOperations } from './operations.ts'
 import { createSettingsSchemaOperations } from './schema-operations.ts'
 import { en, zh, type ModelsKey } from './locales.ts'
@@ -31,7 +35,9 @@ import { WELCOME_NOTICE_SETTINGS_NAMESPACE } from '../onboarding-copy.ts'
 import { Config, ONBOARDING_CONFIG_GLOBAL } from '../onboarding-config.ts'
 
 export type { ModelsSectionInjected, ModelsSectionProps } from './ModelsSection.tsx'
-export type { ModelsFooterOwnerProps, ProviderCardExtrasOwnerProps } from './slot-contract.ts'
+export type { ModelsFooterOwnerProps, ProviderCardExtrasOwnerProps, ProviderHealthView } from './slot-contract.ts'
+export type { HealthEntry, HealthOperations, HealthState, SiteIconOutcome } from './health.ts'
+export type { OpenProviderActionProps } from './OpenProviderAction.tsx'
 export type { ModelsKey } from './locales.ts'
 
 declare module '@anotherharness/ah-client-ui-slots' {
@@ -90,9 +96,19 @@ export function apply(ctx: ClientContext): void {
   // Registration-time text (the nav label thunk) and the inject faces share
   // one bound translate; copy freshness rides the locale revision.
   const t = ctx.locale.bind(NS) as ModelsSectionInjected['t']
+  // Results live in this page's memory only; checks run on Test and Check all.
+  const health = new ProviderHealthStore()
+  ctx.inject(['remote.providerHealth'], (child) => {
+    child.effect(() => health.attach({
+      check: provider => child.remote.providerHealth.check({ provider }),
+      checkAll: () => child.remote.providerHealth.checkAll({}),
+      siteIcon: provider => child.remote.providerHealth.siteIcon({ provider }),
+    }), 'ui-settings-models: provider health')
+  })
   const injected = (): ModelsSectionInjected => ({
     controller,
-    hooks: { snapshot: controller.store },
+    health,
+    hooks: { snapshot: controller.store, health: health.store },
     operations,
     schema,
     t,
@@ -141,12 +157,34 @@ export function apply(ctx: ClientContext): void {
     id: 'models',
     order: 10,
     label: () => t('nav'),
+    attention: health.attention,
+    // Rows come from the last loaded snapshot, so an unopened page adds none
+    // and searching never loads it.
+    search: () => controller.store.getSnapshot().rows
+      .filter(row => row.configured)
+      .map(row => ({
+        anchor: `provider:${row.entry.provider}`,
+        label: row.entry.provider === 'deepseek-account' ? t('deepSeekAccount') : row.entry.displayName,
+        keywords: [row.entry.provider, t('searchKeywords')],
+      })),
     inject: injected,
     children: {
       'settings.models.provider-card': { kind: 'keyed', scope: 'root' },
+      'settings.models.top': { kind: 'list', scope: 'root' },
       'settings.models.footer': { kind: 'list', scope: 'root' },
     },
   }, ModelsSection))
+  const openProvider = (provider: string): void => {
+    // Read at click time: the Settings shell provides the service, and
+    // without it mounted the action does nothing.
+    ctx.get('settingsNavigation')?.open({ section: 'models', anchor: `provider:${provider}` })
+  }
+  ctx.slots.inject('conversation.chat.turn-error-actions', () => ctx.slots.register({
+    name: 'conversation.chat.turn-error-actions',
+    id: 'settings-models',
+    order: 20,
+    inject: () => ({ openProvider, t }),
+  }, OpenProviderAction))
   if (!('ahDesktop' in globalThis)) ctx.slots.inject('settings.onboarding', () => ctx.slots.register({
     name: 'settings.onboarding',
     id: 'welcome-notice',

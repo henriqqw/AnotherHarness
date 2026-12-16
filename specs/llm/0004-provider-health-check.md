@@ -261,7 +261,7 @@ The feature has no flag. It does nothing until the user clicks, and no upgrade-g
 | AC-11 | `packages/llm/llm-health/tests/explicit-only.spec.ts` | ☑ |
 | AC-12 | `packages/llm/llm-health/tests/check.spec.ts` (unknown route, abort) | ☑ |
 | AC-13 | `packages/llm/llm-health/tests/config.spec.ts` | ☑ |
-| AC-14 | `packages/client/ui-settings-models/tests/provider-health.client.spec.tsx` | ☐ |
+| AC-14 | `packages/client/ui-settings-models/tests/provider-health.client.spec.ts`, `packages/client/ui-settings-models/tests/components.client.spec.tsx`, `packages/client/ui-llm-limits/tests/combo-editor.client.spec.tsx` | ☑ |
 | AC-15 | `packages/llm/llm-health/tests/check.spec.ts` (serialized results), `packages/llm/llm/tests/health-request.spec.ts` | ☑ |
 
 Each test name contains its criterion ID. The tests stub `fetch` and send nothing off the machine. Additional checks:

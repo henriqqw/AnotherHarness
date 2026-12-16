@@ -683,6 +683,7 @@ export class LlmRuntime extends TypertRemoteService {
         {
           settingsNs,
           ...request.baseURL === undefined ? {} : { baseURL: request.baseURL },
+          ...error instanceof LlmError && error.failure.status !== undefined ? { status: error.failure.status } : {},
         },
         { cause: error },
       )

@@ -1,93 +1,13 @@
-- dialog "设置":
-  - navigation:
-    - text: 设置
-    - searchbox "搜索设置"
-    - group "通用":
-      - text: 通用
-      - button "通用设置"
-    - group "AI":
-      - text: AI
-      - button "模型"
-      - button "Agent 预设"
-      - button "技能"
-    - group "扩展":
-      - text: 扩展
-      - button "内置插件"
-    - group "数据":
-      - text: 数据
-      - button "用量"
-  - button "打开配置文件"
+- dialog "MiniMax CN":
+  - heading "MiniMax CN" [level=2]
   - button "关闭"
-  - heading "模型" [level=2]
-  - paragraph: 填入各提供商的 API 密钥即可使用其模型。
-  - list
-  - tablist "添加方式":
-    - tab "第三方模型提供商" [selected]
-    - tab "自定义模型 API"
-  - paragraph: 从内置目录中选择 OpenAI、Anthropic、Kimi 等提供商，填入其 API 密钥即可使用。
-  - tabpanel "第三方模型提供商":
-    - text: 提供商
-    - combobox "提供商":
-      - option "amazon-bedrock"
-      - option "ant-ling"
-      - option "anthropic"
-      - option "azure-openai-responses"
-      - option "baseten"
-      - option "cerebras"
-      - option "cloudflare-ai-gateway"
-      - option "cloudflare-workers-ai"
-      - option "deepseek"
-      - option "fireworks"
-      - option "github-copilot"
-      - option "google"
-      - option "google-vertex"
-      - option "groq"
-      - option "huggingface"
-      - option "kimi-coding"
-      - option "meta"
-      - option "minimax"
-      - option "minimax-cn" [selected]
-      - option "mistral"
-      - option "moonshotai"
-      - option "moonshotai-cn"
-      - option "nvidia"
-      - option "openai"
-      - option "openai-codex"
-      - option "opencode"
-      - option "opencode-go"
-      - option "openrouter"
-      - option "qwen-token-plan"
-      - option "qwen-token-plan-cn"
-      - option "qwen-token-plan-individual"
-      - option "radius"
-      - option "together"
-      - option "vercel-ai-gateway"
-      - option "xai"
-      - option "xiaomi"
-      - option "xiaomi-token-plan-ams"
-      - option "xiaomi-token-plan-cn"
-      - option "xiaomi-token-plan-sgp"
-      - option "zai"
-      - option "zai-coding-cn"
-    - text: API 密钥
-    - textbox "API 密钥":
-      - /placeholder: 输入 API 密钥，或留空使用环境认证
-    - group: 自定义设置
-    - button "取消"
-    - button "保存"
-  - region "提供方限额后继续":
-    - text: 提供方限额后继续 当提供方报告速率限制或配额的重置时间时，在该时间继续对话。
-    - tablist "继续方式":
-      - tab "关闭"
-      - tab "询问" [selected]
-      - tab "自动"
-    - tabpanel "询问": 在失败的轮次上提供继续按钮。
-  - region "备用模型":
-    - text: 备用模型 当前模型触发速率或配额限制时，对话会在此列表中第一个可用的模型上继续，并在原模型限制重置后切回。 没有备用模型。受限的请求会像以前一样失败。 提供方
-    - combobox "提供方":
-      - option "DeepSeek" [selected]
-    - text: 模型
-    - combobox "模型":
-      - option "DeepSeek-V4-Flash" [selected]
-      - option "DeepSeek-V4-Flash-Vision-Exp"
-    - button "添加"
+  - term: API 地址
+  - definition: https://api.minimaxi.com/anthropic
+  - term: API 协议
+  - definition: Anthropic Messages
+  - text: API 密钥
+  - textbox "API 密钥":
+    - /placeholder: 输入 API 密钥，或留空使用环境认证
+  - group: 自定义设置
+  - button "返回"
+  - button "连接"

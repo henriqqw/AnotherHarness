@@ -107,3 +107,31 @@ describe('request image policy bounds', () => {
     }).toThrow(message)
   })
 })
+
+describe('profile icon', () => {
+  const withIcon = (icon: string): (() => unknown) => () => resolveProfiles({
+    'acme-gateway': { api: 'openai-completions', baseURL: 'https://acme.test', models: [{ id: 'm' }], icon },
+  })
+  const png = `data:image/png;base64,${Buffer.from([0x89, 0x50, 0x4e, 0x47]).toString('base64')}`
+
+  it('AC-17: accepts a PNG, ICO, or SVG base64 data URI and keeps it on the resolved profile', () => {
+    for (const icon of [png, 'data:image/x-icon;base64,AAABAA==', `data:image/svg+xml;base64,${btoa('<svg/>')}`]) {
+      const resolved = withIcon(icon)() as ReturnType<typeof resolveProfiles>
+      expect(resolved.get('acme-gateway')?.icon).toBe(icon)
+    }
+    expect(routeWith({ icon: png })).not.toThrow()
+  })
+
+  it('AC-17: refuses any other value, naming the provider and the field', () => {
+    for (const icon of ['https://acme.test/favicon.ico', 'data:image/gif;base64,R0lG', 'data:image/png,raw', 'data:image/png;base64,abc', '']) {
+      expect(withIcon(icon)).toThrow(/provider "acme-gateway" icon must be/)
+    }
+  })
+
+  it('AC-17: refuses an icon larger than 64 KB decoded', () => {
+    const exact = `data:image/png;base64,${Buffer.alloc(64 * 1024).toString('base64')}`
+    expect(withIcon(exact)).not.toThrow()
+    const large = `data:image/png;base64,${Buffer.alloc(64 * 1024 + 1).toString('base64')}`
+    expect(withIcon(large)).toThrow(/provider "acme-gateway" icon is larger than 64 KB/)
+  })
+})
