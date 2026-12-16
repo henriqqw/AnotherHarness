@@ -6757,6 +6757,9 @@ importers:
       '@squidharness/squid-client-ui-conversation':
         specifier: workspace:*
         version: link:../ui-conversation
+      '@squidharness/squid-client-ui-dockkit':
+        specifier: workspace:*
+        version: link:../ui-dockkit
       '@squidharness/squid-client-ui-layout':
         specifier: workspace:*
         version: link:../ui-layout
@@ -6769,6 +6772,9 @@ importers:
       '@squidharness/squid-client-ui-session':
         specifier: workspace:*
         version: link:../ui-session
+      '@squidharness/squid-client-ui-settings':
+        specifier: workspace:*
+        version: link:../ui-settings
       '@squidharness/squid-client-ui-sidebar':
         specifier: workspace:*
         version: link:../ui-sidebar

@@ -35,6 +35,10 @@ kind: "package-reference"
 
 行显示 mode、活动状态与由日志支撑的可选 title；running 使用共享 ongoing loading，最近一个已结束轮次正常完成的 inactive child 使用共享 success 绿点，其他 inactive child 使用共享 idle 灰点。每行都为状态图标预留相同的 14px 列宽，并将较小的圆点居中，使 title 与 loading 状态对齐。紧凑的页头触发器会垂直居中活动图标与数量，并保留 4px 水平间距。尾随列在上行显示提供方的持久化 token 用量总计，在下行显示活跃轮次耗时。键盘导航：ArrowRight/ArrowLeft 展开和折叠分支；ArrowUp/ArrowDown、Home、End 与 Escape 用于导航或关闭树。没有 label 的 one-shot 行回退到其会话 id。只有一行自身的目录加载为空后，它才是已知叶子。
 
+### 运行中子智能体胶囊
+
+当前会话有直接子智能体运行时，页眉操作区在后代计数之后显示 `[⠋ N agents]`，使用共享的盲文 spinner（[规格](../../../specs/client/0012-subagent-activity-pill.md)）。胶囊是以运行数量命名的按钮；悬停或点击会打开带标签的列表，列出每个运行中子会话的名称、模型和推理强度，取自子会话的 `modelSelection` 投影（投影加载前显示“模型未知”）。选择一行会通过与目录相同的 `openChild` 动作打开子会话。窗口窄于 768px 时只保留 spinner 和数量；没有子会话运行时不渲染任何内容。
+
 ### 续接对话
 
 确切 parent 存活时，可继续 child 保留普通输入 chrome：child 运行期间输入和 Send 保持可用，因为每条后续消息都会进入 child 的 FIFO inbox，而独立的 Stop 经由 `subagents/interruptByParent` 路由。确切 parent 不可用且 child 未在运行的可继续 child 会选用说明恢复路径的只读编辑器；此类 child 仍在运行期间，selector 会让位给普通编辑器——输入区与 Send 被禁用，但独立的 Stop 保持可用。

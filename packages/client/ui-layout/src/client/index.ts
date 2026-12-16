@@ -13,7 +13,7 @@ import type {} from '@squidharness/squid-client-ui-renderer/client'
 import type {} from '@squidharness/squid-client-ui-session/client'
 import type {} from '@squidharness/squid-client-ui-theme/client'
 import type { HostObservable, SnapshotSelectorHook } from '@squidharness/squid-client-ui-slots'
-import type { PanelInfo } from './service.ts'
+import type { MainSplitInfo, PanelInfo } from './service.ts'
 import { AppFrame } from './AppFrame.tsx'
 import { createLayoutStore } from './stores.ts'
 import { LayoutController } from './service.ts'
@@ -27,7 +27,7 @@ import { ThemePresenter } from './theme-presenter.ts'
 // OwnerShare contracts below are the render-side halves registrants compose
 // against; the frame components and the store factory are package-internal.
 export { LayoutController } from './service.ts'
-export type { ILayout, MainPanelId, PanelInfo } from './service.ts'
+export type { ILayout, MainPanelId, MainSplitInfo, MainSplitSide, PanelInfo } from './service.ts'
 
 /** Selector hook over root-scoped panel selection. */
 export type UsePanelInfo = SnapshotSelectorHook<PanelInfo>
@@ -125,6 +125,15 @@ declare module '@squidharness/squid-client-ui-slots' {
      * is mounted, the occupant pads its start by --squid-frame-leading-clearance.
      */
     'shell.tabs': { kind: 'single'; scope: 'root' }
+    /**
+     * Second main seat beside the Conversation (specs/client/0011). OCCUPIED by
+     * ui-workspace's split view, which retains the second Session, binds it
+     * with an explicit SessionProvider, renders its own divider, and reports
+     * the split through `ctx.layout.openMainSplit` / `closeMainSplit`. The
+     * frame mounts the seat only while a split is reported and no global panel
+     * is selected; on a narrow frame only the focused side is shown.
+     */
+    'main.secondary': { kind: 'single'; scope: 'root'; owner: MainSecondaryOwnerProps }
   }
 }
 
@@ -154,6 +163,19 @@ export interface RightbarOwnerProps {
   canShow: boolean
 }
 
+/** Second main seat owner share: the split geometry the occupant's divider drives. */
+export interface MainSecondaryOwnerProps {
+  /** Primary share of the centre column. */
+  ratio: number
+  /** Narrow frame: the seat is the only visible side and draws no divider. */
+  solo: boolean
+  /**
+   * Resize the split.
+   * @param ratio - requested primary share; the frame clamps it.
+   */
+  setRatio: (ratio: number) => void
+}
+
 /** Required services (cordis fiber inject — the loader passes all module exports as an object plugin). */
 export const inject = ['slots', 'theme', 'locale', 'shortcuts']
 
@@ -179,8 +201,12 @@ export function apply(ctx: ClientContext): void {
       getSnapshot: () => instance.getSnapshot().panelInfo,
       subscribe: listener => instance.subscribe(listener),
     }
+    const mainSplit: HostObservable<MainSplitInfo> = {
+      getSnapshot: () => instance.getSnapshot().mainSplit,
+      subscribe: listener => instance.subscribe(listener),
+    }
     const layout = new LayoutController(instance.actions, id =>
-      ctx.slots.entries('main').some(entry => entry.options.key === id), panelInfo)
+      ctx.slots.entries('main').some(entry => entry.options.key === id), panelInfo, mainSplit)
     const disposePanelInfo = ctx.slots.provideRoot({ hooks: { panelInfo: layout.panelInfo } })
     const disposeService = ctx.reflect.provide('layout', layout)
     const disposeRegistration = ctx.slots.register({
@@ -194,6 +220,7 @@ export function apply(ctx: ClientContext): void {
         'shell.overlay': { kind: 'list', scope: 'root' },
         'shell.leading': { kind: 'single', scope: 'root' },
         'shell.tabs': { kind: 'single', scope: 'root' },
+        'main.secondary': { kind: 'single', scope: 'root' },
       },
       store,
     }, AppFrame)

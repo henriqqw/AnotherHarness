@@ -624,6 +624,7 @@ describe('RowActionToast', () => {
     const undoArchive = vi.fn()
     const showArchived = vi.fn()
     const openForkSource = vi.fn()
+    const enableNotifications = vi.fn()
     render(
       <RowActionToast
         {...overlay}
@@ -635,13 +636,14 @@ describe('RowActionToast', () => {
         undoArchive={undoArchive}
         showArchived={showArchived}
         openForkSource={openForkSource}
+        enableNotifications={enableNotifications}
       />,
     )
     let seq = 0
     const notify = (notice: RowToast): void => {
       act(() => { toast.set({ ...notice, seq: ++seq }) })
     }
-    return { dismissToast, undoArchive, showArchived, openForkSource, notify }
+    return { dismissToast, undoArchive, showArchived, openForkSource, enableNotifications, notify }
   }
 
   it('renders nothing without a notice', () => {
@@ -674,6 +676,16 @@ describe('RowActionToast', () => {
     expect(callOrder(dismissToast)).toBeLessThan(callOrder(openForkSource))
     expect(forkSession).toHaveBeenCalledOnce()
     expect(screen.queryByRole('alert')).toBeNull()
+  })
+
+  it('client/0009 the notifications hint turns notifications on from its action', () => {
+    const { dismissToast, enableNotifications, notify } = toastSurface()
+    notify({ kind: 'notificationsHint' })
+    expect(screen.getByRole('alert').textContent).toContain('会话已完成')
+    fireEvent.click(screen.getByRole('button', { name: '开启通知' }))
+    expect(dismissToast).toHaveBeenCalledOnce()
+    expect(enableNotifications).toHaveBeenCalledOnce()
+    expect(callOrder(dismissToast)).toBeLessThan(callOrder(enableNotifications))
   })
 
   it('the stopped-and-archived notice offers the same undo and filter actions under its own wording', () => {

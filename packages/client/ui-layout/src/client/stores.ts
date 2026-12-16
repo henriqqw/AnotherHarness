@@ -3,9 +3,9 @@
  * The registration supplies a fresh store and binds its actions to ctx.layout.
  */
 import { defineStore, type EngineStoreHandle } from '@squidharness/squid-client-store'
-import type { MainPanelId } from './service.ts'
+import type { MainPanelId, MainSplitInfo, MainSplitSide } from './service.ts'
 import {
-  clampWidth, RIGHTBAR_DEFAULT_RATIO, RIGHTBAR_MAX_RATIO, RIGHTBAR_MIN,
+  clampSplitRatio, clampWidth, MAIN_SPLIT_MIN, RIGHTBAR_DEFAULT_RATIO, RIGHTBAR_MAX_RATIO, RIGHTBAR_MIN,
   SIDEBAR_AUTO_COLLAPSE, SIDEBAR_DEFAULT, SIDEBAR_MAX, SIDEBAR_MIN,
 } from './columns.ts'
 
@@ -19,6 +19,8 @@ type LayoutState = {
     activePanelId: MainPanelId | null
   }
   layoutInfo: LayoutInfo
+  /** Second main seat presentation, reported by its occupant (specs/client/0011). */
+  mainSplit: { -readonly [K in keyof MainSplitInfo]: MainSplitInfo[K] }
 }
 
 type LayoutInfo = {
@@ -64,6 +66,10 @@ type LayoutActions = {
   setRightbar: (draft: LayoutState, px: number) => void
   openRightbar: (draft: LayoutState, track: boolean, fullscreen: boolean) => void
   closeRightbar: (draft: LayoutState) => void
+  openMainSplit: (draft: LayoutState, ratio: number, focused: MainSplitSide) => void
+  closeMainSplit: (draft: LayoutState) => void
+  setMainSplitRatio: (draft: LayoutState, ratio: number) => void
+  focusMainSplit: (draft: LayoutState, side: MainSplitSide) => void
 }
 
 /**
@@ -89,6 +95,7 @@ export function createLayoutStore(): EngineStoreHandle<LayoutState, LayoutAction
         rightbarFullscreen: false,
         rightbarInstant: false,
       },
+      mainSplit: { shown: false, ratio: 0.5, focused: 'primary', available: window.innerWidth >= MAIN_SPLIT_MIN },
     }),
     actions: {
       selectPanel: (d, panelId: MainPanelId | null) => {
@@ -119,6 +126,7 @@ export function createLayoutStore(): EngineStoreHandle<LayoutState, LayoutAction
           d.layoutInfo.narrowExpanded = false
         }
         d.layoutInfo.viewportWidth = width
+        d.mainSplit.available = width >= MAIN_SPLIT_MIN
       },
       setRightbar: (d, px: number) => {
         d.layoutInfo.rightbarInstant = false
@@ -139,6 +147,23 @@ export function createLayoutStore(): EngineStoreHandle<LayoutState, LayoutAction
         d.layoutInfo.rightbarShown = false
         d.layoutInfo.rightbarTrack = false
         d.layoutInfo.rightbarFullscreen = false
+      },
+      // The split's occupant reports it; the frame only lays it out. A side
+      // gaining focus is a frame fact (focus or pointer inside it).
+      openMainSplit: (d, ratio: number, focused: MainSplitSide) => {
+        d.mainSplit.shown = true
+        d.mainSplit.ratio = clampSplitRatio(ratio)
+        d.mainSplit.focused = focused
+      },
+      closeMainSplit: (d) => {
+        d.mainSplit.shown = false
+        d.mainSplit.focused = 'primary'
+      },
+      setMainSplitRatio: (d, ratio: number) => {
+        d.mainSplit.ratio = clampSplitRatio(ratio)
+      },
+      focusMainSplit: (d, side: MainSplitSide) => {
+        if (d.mainSplit.shown) d.mainSplit.focused = side
       },
     },
   })

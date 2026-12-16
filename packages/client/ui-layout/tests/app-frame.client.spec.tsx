@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, render } from '@testing-library/react'
 import { AppFrame } from '../src/client/AppFrame.tsx'
 import type { AppFrameProps } from '../src/client/AppFrame.tsx'
-import type { MainPanelId, RightbarOwnerProps, SidebarOwnerProps } from '../src/client/index.ts'
+import type { MainPanelId, MainSecondaryOwnerProps, RightbarOwnerProps, SidebarOwnerProps } from '../src/client/index.ts'
 import { createLayoutStore } from '../src/client/stores.ts'
 import type { WorkspaceSnapshot } from '@squidharness/squid-api-workspace-controller/client'
 import type { SessionId } from '@squidharness/squid-session/types'
@@ -676,5 +676,68 @@ describe('AppFrame frame measurement lifecycle', () => {
     act(() => { observer.fire(); flushFrames() })
     expect(instance.getSnapshot().layoutInfo.viewportWidth).toBe(1920)
     expect(animationFrames.size).toBe(0)
+  })
+})
+
+describe('AppFrame main split (client/0011)', () => {
+  const pane = (frame: HTMLElement, side: 'primary' | 'secondary') =>
+    frame.querySelector<HTMLElement>(`[data-main-side="${side}"]`)
+
+  it('AC-1 lays the second seat beside the Conversation at the reported ratio without remounting it', () => {
+    const { instance, frame, slotCalls } = mountFrame()
+    const primary = pane(frame, 'primary')!
+    expect(pane(frame, 'secondary')).toBeNull()
+    expect(slotCalls.some(call => call.key === 'main.secondary')).toBe(false)
+    act(() => { instance.actions.openMainSplit(0.6, 'secondary') })
+    expect(pane(frame, 'primary')).toBe(primary)
+    expect(primary.style.flexGrow).toBe('0.6')
+    expect(pane(frame, 'secondary')!.style.flexGrow).toBe('0.4')
+    expect(frame.querySelector('[data-main-split]')?.getAttribute('data-main-split')).toBe('split')
+    const owner = slotCalls.findLast(call => call.key === 'main.secondary')!.props as MainSecondaryOwnerProps
+    expect(owner).toMatchObject({ ratio: 0.6, solo: false })
+    act(() => { owner.setRatio(0.3) })
+    expect(instance.getSnapshot().mainSplit.ratio).toBe(0.3)
+    act(() => { instance.actions.selectPanel('panel-a' as MainPanelId) })
+    expect(pane(frame, 'secondary')).toBeNull()
+    expect(pane(frame, 'primary')!.style.flexGrow).toBe('')
+    act(() => { instance.actions.selectPanel(null) })
+    act(() => { instance.actions.closeMainSplit() })
+    expect(pane(frame, 'secondary')).toBeNull()
+    expect(frame.querySelector('[data-main-split]')).toBeNull()
+  })
+
+  it('AC-2 focus inside a side makes it the focused side, and a side focused from elsewhere takes keyboard focus', () => {
+    const { instance, frame } = mountFrame()
+    act(() => { instance.actions.openMainSplit(0.5, 'secondary') })
+    const secondary = pane(frame, 'secondary')!
+    expect(document.activeElement).toBe(secondary)
+    expect(secondary.hasAttribute('data-focused')).toBe(true)
+    const primary = pane(frame, 'primary')!
+    const input = document.createElement('textarea')
+    primary.appendChild(input)
+    act(() => { primary.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })) })
+    expect(instance.getSnapshot().mainSplit.focused).toBe('primary')
+    expect(document.activeElement).toBe(input)
+    act(() => { secondary.focus() })
+    expect(instance.getSnapshot().mainSplit.focused).toBe('secondary')
+    act(() => { input.focus() })
+    expect(instance.getSnapshot().mainSplit.focused).toBe('primary')
+    input.remove()
+  })
+
+  it('AC-3 a narrow frame shows only the focused side and keeps the hidden Conversation mounted', () => {
+    const { instance, frame, slotCalls } = mountFrame()
+    act(() => { instance.actions.openMainSplit(0.5, 'primary') })
+    resize(900)
+    expect(frame.querySelector('[data-main-split]')?.getAttribute('data-main-split')).toBe('solo')
+    expect(pane(frame, 'secondary')).toBeNull()
+    expect(pane(frame, 'primary')!.hidden).toBe(false)
+    act(() => { instance.actions.focusMainSplit('secondary') })
+    expect(pane(frame, 'primary')!.hidden).toBe(true)
+    expect(pane(frame, 'secondary')!.style.flexGrow).toBe('')
+    expect(slotCalls.findLast(call => call.key === 'main.secondary')!.props).toMatchObject({ solo: true })
+    resize(1400)
+    expect(pane(frame, 'primary')!.hidden).toBe(false)
+    expect(pane(frame, 'secondary')).not.toBeNull()
   })
 })

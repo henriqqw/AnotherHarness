@@ -99,10 +99,12 @@ function bar(options: {
   const hook = <T,>(value: T) => (selector: (state: T) => unknown) => selector(value)
   const actions = {
     activate: vi.fn(), close: vi.fn(), closeMany: vi.fn(), move: vi.fn(), setPinned: vi.fn(), startSession: vi.fn(), copyId: vi.fn(),
+    canOpenToSide: vi.fn(() => true), openToSide: vi.fn(),
   }
   const props = {
     ...actions,
     useTabs: hook(options.state),
+    useSplit: hook({ reference: undefined, focused: 'primary' }),
     useSessions: hook(list),
     useSessionStatus: hook(statuses),
     useWorkspaces: hook(workspaces),

@@ -46,6 +46,10 @@ Windows 在整个运行期间常驻托盘图标。悬停提示为产品名，单
 
 托盘渲染器以底板中心为基准将水母放大 20%，保留背景和宽高比；应用和安装器图标保持原有比例。
 
+## 完成通知与角标
+
+产品窗口可以在 Session 完成或等待操作时显示原生通知（specs/client/0009）。preload 暴露 `squidDesktop.notifications`，包含 `show`、`setBadge` 和 `onActivate`；主进程只接受产品窗口主框架发起的调用，显示内容仅为会话标题与状态的 Electron `Notification`，点击时先恢复并聚焦窗口，再告诉渲染进程要打开哪个 Session。`setBadge` 对应 `app.setBadgeCount`，macOS 和 Linux 会显示，Windows 忽略。所有内容都不会离开本机。
+
 ## 关键技术决策
 
 `pnpm run render:brand-assets` 根据所有者提供的吉祥物渲染图 `resources/brand/mascot-on-black.webp` 和 Pixelify Sans Bold 字体生成全部品牌资源：透明吉祥物 `resources/brand/mascot.png`、主图标 `resources/icon.*`、平台图标 `resources/icon-windows.*` 和 `resources/icon-macos.*`（Obsidian 底板上带青柠光晕的水母，提供 SVG 和 1024×1024 PNG）、托盘图标、安装器图案、欢迎页字标、Web favicon 与 manifest 图标，以及 `packages/client/ui-primitives/src/brand-artwork.ts`。修改渲染图或调色板后重新运行。electron-builder 为 Windows 应用、安装程序和卸载程序生成多尺寸 ICO（[Windows 图标要求](https://learn.microsoft.com/en-us/windows/apps/design/iconography/app-icon-construction)）。安装页面在两种主题下使用匹配的图案；卸载程序的欢迎和完成页共用 `installer/assets/uninstaller-sidebar.png`，准备阶段将其转换为 164×314 BMP。

@@ -83,6 +83,8 @@ Session 行渲染运行时的实时 `pendingInteraction` 分类：审批显示**
 
 打开的会话标签页（[规格 0013](../../../specs/client/0013-session-tab-bar.md)）占据 root 作用域的 `shell.tabs` 插槽。`ctx.uiWorkspace.tabs` 是持久化列表（`squid.sessions.tabs.v1`：打开、固定和最近关闭的会话 id）。每次替换主视图都会把目标放在当前标签页之后；归档和删除会移除其标签页，导航对账在两份列表都加载后丢弃会话已不存在的标签页。`closeTab` 选中右侧邻居，否则左侧邻居，否则新建会话；`closeTabs`、`reopenClosedTab`、`moveTab` 和 `setTabPinned` 构成其余操作。只有当前标签页保留其会话。标签页状态读取统一的会话状态，因此已完成且未查看的会话即 `completionUnread`。快捷键 `tab.next`、`tab.previous`、`tab.goto.1…9`、`tab.close` 和 `tab.reopen` 在 Web 上加 `Alt`；`tab.close` 为 Mod+Shift+W，因为 Mod+W 仍用于关闭窗格与窗口。中间列窄于 560px 时，标签条改为一个切换器，显示当前标签页及其位置（`[2/5]`），并在菜单中列出所有标签页。
 
+标签页右键菜单中的 **在侧边打开** 会把该 Session 显示在主会话旁边（[规格 0011](../../../specs/client/0011-session-split-view.md)）。第二个 Session 以 `splitView` 来源保留一次；主视图保留自己的 `mainView` 引用。`main.secondary` 中的座先显示带标题和关闭按钮的紧凑标题行，再显示带独立输入框的共享 Conversation 内容；其分隔条通过 `ui-dockkit` 的分隔条计算调整分屏宽度，可用指针或方向键操作。活动标签页、标签页与会话快捷键以及 `openSession` 跟随聚焦侧：第二侧聚焦时打开其他标签页会替换第二个 Session。关闭任一侧的标签页会回到单列并显示另一侧；归档或删除任一侧同样如此。分屏、聚焦侧与比例保存在 `squid.sessions.split.v1` 中，重新加载并恢复主 Session 后随之恢复。低于 1024px 时无法打开分屏，已有分屏只显示聚焦侧。
+
 命令面板（[规格 0008](../../../specs/client/0008-command-palette.md)）是由 `palette.open` 打开的 `shell.overlay` 条目（Mod+Shift+P；Web 上加 `Alt`；Mod+P 仍是文件面板）。它用同一个模糊评分器对打开的标签页、会话、工作区和所有已注册的快捷命令排序；`>` 将查询限定为命令，`@` 限定为文件，粘贴的会话 id 排在最前。查询达到两个字符后，文件通过 Host 文件引用查询来自当前会话的工作区，并在右侧边栏中打开；仅当两个服务都存在时才有该分组。命令通过 `ctx.shortcuts.resolve` 针对面板打开前获得焦点的元素解析：被阻止的命令保持面板打开并显示其所有者给出的原因，已处理的命令在面板关闭并归还焦点后执行。
 
 导航和启动恢复通过所选 Session 的 `follow` 获取投影，不会另行刷新该 Session 或其父会话的投影。
@@ -92,6 +94,10 @@ Session 行渲染运行时的实时 `pendingInteraction` 分类：审批显示**
 Workspace 和 Session 的启动基线均就绪后，空安装环境调用 `workspaces.initializeDefault`，创建或复用其空白 Session。选中该 Session 后输入框才可编辑，不会自动提交消息。后续导航或所属上下文销毁会阻止启动流程选中其结果。不符合首次使用条件时仍可选择文件夹，不显示错误。默认工作区创建失败时显示短暂提示，引导用户通过“选择工作区”选择文件夹，直到下次启动才重试。Session 创建失败沿用普通的恢复错误处理。登记成功的工作区在 Session 创建或后续提交失败时仍然保留。
 
 首次使用的目录名与其存储标题都是固定的，都不跟随读者语言：`workspaces.initializeDefault` 不携带任何名称，同一安装环境在切换语言后仍只有一个磁盘路径和一个存储标题。仍保留该自动标题的工作区，在本包展示它的所有位置——侧栏行及其悬浮卡片、搜索结果元信息、hero 选择器菜单、重命名与删除对话框——都通过控制器的 `workspaceDisplayTitle` 显示为本地化的默认名称。重命名对话框以屏幕上的标签作为初值，而判断确认是否需要保存用的是存储标题，因此对这类工作区直接确认未改动的初值即可固定该名称，该行不再跟随语言；重名检查按工作区身份而非标题排除目标自身。
+
+### 完成通知
+
+设置 → 通用 → 会话中有 **会话完成时通知** 和 **播放提示音** 两项；默认均关闭，保存在浏览器存储（`squid.notifications.v1`）中。窗口不在前台时，Session 从运行转为空闲或等待操作，会弹出一条系统通知，内容为会话标题和 **已完成** 或 **等待你的操作**；两秒内的多次转换合并为一条通知，例如“3 个会话已完成”。点击通知会聚焦应用并打开该 Session。Desktop 通过 preload 桥显示原生通知，并把应用图标角标设为已完成未查看的会话数；Web 使用浏览器 Notification API，在开启设置时请求权限，被拒绝时设置保持关闭。工作区菜单中的 **静音此工作区的通知** 可静音单个工作区（浏览器本地的 `mutedWorkspaces`），subagent 子会话从不通知。设置关闭时，第一次完成的回合会显示一次性提示，提供开启入口。所有内容都不会离开本机。
 
 <a id="understand-the-implementation"></a>
 ## 理解实现

@@ -276,6 +276,10 @@ type SessionTreeProps = Pick<
   setWorkspaceColor?: ((workspaceId: WorkspaceId, color: WorkspaceColor | null) => void) | undefined
   /** Pin or unpin a Workspace. */
   setWorkspacePinned?: ((workspaceId: WorkspaceId, pinned: boolean) => void) | undefined
+  /** Browser-local Workspace ids muted for completion notifications (specs/client/0009). */
+  mutedWorkspaces?: readonly string[] | undefined
+  /** Mute or unmute a Workspace's completion notifications. */
+  setWorkspaceMuted?: ((workspaceId: WorkspaceId, muted: boolean) => void) | undefined
   /** One Session chosen from search that must be exposed and scrolled into view. */
   revealSessionId?: SessionId | undefined
   /** Acknowledge that the chosen Session row has been revealed. */
@@ -301,7 +305,7 @@ function EmptySessions({ rowState, onLeaveArchivedOnly, t }: Pick<SessionTreePro
 
 /** The scrolling session tree; unmounting drops the sessions subscription and local row limits. */
 function SessionTree({
-  workspaceColors, pinnedWorkspaces, setWorkspaceColor, setWorkspacePinned,
+  workspaceColors, pinnedWorkspaces, setWorkspaceColor, setWorkspacePinned, mutedWorkspaces, setWorkspaceMuted,
   list, useSessionStatus, startSession, open, workspaces, ungroupedSessionIds,
   rowState, onLeaveArchivedOnly,
   workspaceReady, animationResetKey, usePanelInfo,
@@ -540,6 +544,7 @@ function SessionTree({
           checkPullRequest={workspaceId === undefined
             ? undefined
             : signal => lookupPullRequest(workspaceId, signal)}
+          muted={group.workspaceId !== undefined && (mutedWorkspaces?.includes(group.workspaceId) ?? false)}
           actions={group.workspaceId === undefined
             ? undefined
             : {
@@ -549,6 +554,9 @@ function SessionTree({
               setPinned: setWorkspacePinned === undefined
                 ? undefined
                 : (pinned) => { if (group.workspaceId !== undefined) setWorkspacePinned(group.workspaceId, pinned) },
+              setMuted: setWorkspaceMuted === undefined
+                ? undefined
+                : (muted) => { if (group.workspaceId !== undefined) setWorkspaceMuted(group.workspaceId, muted) },
               rename: () => {
               /* v8 ignore next -- narrowing guard: the actions object exists only for real-workspace groups. */
                 if (group.workspaceId !== undefined) onRenameRequest(group.workspaceId, group.label)
@@ -1073,6 +1081,7 @@ export function WorkspaceBrowser({
   const groupExpansion = useStore(s => s.groupExpansion)
   const workspaceColors = useStore(s => s.workspaceColors)
   const pinnedWorkspaces = useStore(s => s.pinnedWorkspaces)
+  const mutedWorkspaces = useStore(s => s.mutedWorkspaces)
   const sessionOrderByAccount = useStore(s => s.sessionOrderByAccount)
   // Archived sessions are not openable: the row stays visible under the
   // filter but a click explains instead of navigating.
@@ -1582,6 +1591,8 @@ export function WorkspaceBrowser({
                   pinnedWorkspaces={pinnedWorkspaces}
                   setWorkspaceColor={actions.setWorkspaceColor}
                   setWorkspacePinned={actions.setWorkspacePinned}
+                  mutedWorkspaces={mutedWorkspaces}
+                  setWorkspaceMuted={actions.setWorkspaceMuted}
                   ungroupedSessionIds={orderedUngroupedSessionIds}
                   workspaceReady={workspaceReady}
                   nestWorkspaces={groupBy === 'workspace-tree'}

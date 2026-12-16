@@ -1,7 +1,7 @@
 /** The design-platform sheet maps the retro terminal palette (specs/client/0005) onto the aliases with readable contrast. */
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { contrast, dark, designPlatformSheet as sheet, hex, light, resolve } from './palette.ts'
+import { contrast, dark, hex, light, resolve } from './palette.ts'
 
 const boot = readFileSync(new URL('../src/boot-theme.ts', import.meta.url), 'utf8')
 const sheet = readFileSync(new URL('../src/styles/design-platform.css', import.meta.url), 'utf8')

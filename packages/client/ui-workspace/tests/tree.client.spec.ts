@@ -841,12 +841,15 @@ describe('createWorkspaceViewStore', () => {
     store.actions.setGroupExpanded('deleted', true)
     store.actions.setSessionOrder('alpha', ['alpha-session'], {})
     store.actions.setSessionOrder('deleted', ['deleted-session'], {})
+    store.actions.setWorkspaceMuted('alpha', true)
+    store.actions.setWorkspaceMuted('deleted', true)
 
     store.actions.retainAccountKeys(['', 'alpha'])
 
     const snapshot = store.getSnapshot()
     expect(snapshot.groupExpansion).toEqual({ '': true, alpha: true })
     expect(snapshot.sessionOrderByAccount).toEqual({ alpha: ['alpha-session'] })
+    expect(snapshot.mutedWorkspaces).toEqual(['alpha'])
   })
 })
 

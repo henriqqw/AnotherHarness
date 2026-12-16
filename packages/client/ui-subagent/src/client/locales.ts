@@ -46,6 +46,13 @@ export const zh = {
   'readonly.title': '此子智能体暂时只读',
   'readonly.oneShot.body': '一次性任务不支持后续消息，可在这里查看完整执行记录。',
   'readonly.body': '父会话当前不在线，重新打开父会话后即可继续发送消息。',
+  'pill.aria.one': '{count} 个子智能体正在运行',
+  'pill.aria.other': '{count} 个子智能体正在运行',
+  'pill.noun.one': '个智能体',
+  'pill.noun.other': '个智能体',
+  'pill.list.aria': '正在运行的子智能体',
+  'pill.model.unknown': '模型未知',
+  'pill.open.aria': '打开 {name}（{route}）',
 } as const
 
 /** English dictionary, key-identical to the Chinese source of truth. */
@@ -91,6 +98,13 @@ export const en: Record<SubagentKey, string> = {
   'readonly.title': 'This subagent is read-only for now',
   'readonly.oneShot.body': 'One-shot tasks do not accept follow-ups; review the full execution record here.',
   'readonly.body': 'The parent session is offline; reopen it to continue sending messages.',
+  'pill.aria.one': '{count} subagent running',
+  'pill.aria.other': '{count} subagents running',
+  'pill.noun.one': 'agent',
+  'pill.noun.other': 'agents',
+  'pill.list.aria': 'Running subagents',
+  'pill.model.unknown': 'model unknown',
+  'pill.open.aria': 'Open {name} ({route})',
 }
 
 /** Key domain of the `subagent` namespace (zh is the source of truth). */

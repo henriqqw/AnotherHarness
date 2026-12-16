@@ -40,6 +40,8 @@ root 作用域的单一 `shell.bottom` slot 横跨三列下方的整行。占用
 
 root 作用域的单一 `shell.tabs` 座位于中间列顶部、所有主面板之上；ui-workspace 以打开的会话标签页占据它（[规格 0013](../../../specs/client/0013-session-tab-bar.md)）。主面板在其下方独立的 flex 行中渲染，空座不占空间。该座不是拖动行，因此 app-region 清单不变。
 
+root 作用域的单一 `main.secondary` 座是分屏视图的第二列（[规格 0011](../../../specs/client/0011-session-split-view.md)），由 ui-workspace 占用。占用方通过 `ctx.layout.openMainSplit(ratio, focused)` 与 `closeMainSplit()` 报告分屏，并读取 `ctx.layout.mainSplit`（是否显示、比例、聚焦侧，以及 frame 是否至少 1024px 宽）。frame 按报告的比例（限制在 20–80%）并排放置 Conversation 与该座，并向占用方传入 `{ ratio, solo, setRatio }`，由占用方绘制自己的分隔条。焦点或指针进入某一侧即成为聚焦侧；从别处聚焦的一侧会获得键盘焦点。低于 1024px 时只显示聚焦侧，被隐藏的 Conversation 保持挂载。选中全局面板时隐藏该座。
+
 Windows Electron 的 `data-windows-titlebar` 标记在所有列上方预留顶栏高度，并移除收起后的侧栏轨道。内容区仅左上角保留 16px 圆角，其余角和内部交界处保持直角。框架发布 `--squid-windows-content-radius` 和 `--squid-windows-sidebar-width`，供 ui-sidebar-right 的全屏圆角及侧栏避让使用。普通 Web 文档不会获得该标记；macOS 保留其独立布局。
 
 根元素通过 `--squid-frame-top-clearance` 发布顶栏占用量（macOS 为 48px，Windows 为标题栏高度），通过 `--squid-frame-overlay-top` 为弹窗和菜单再留出 20px。原生全屏时浮层起点降为 20px；弹窗仍保留自身 24px 的最小边距。`--squid-frame-chrome-top` 让模态遮罩不绘制 Windows 顶栏区域，全屏时归零。覆盖整个视口的模态层仍阻挡背景点击。普通浏览器文档不发布这些值。

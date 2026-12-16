@@ -7,6 +7,7 @@ import { SubagentCatalogAction, SubagentHeaderLineage, type SubagentCatalogInjec
 import {
   SubagentReadOnlyComposer, type SubagentReadOnlyMatch,
 } from './SubagentReadOnlyComposer.tsx'
+import { SubagentActivityPill } from './SubagentActivityPill.tsx'
 import { registerSidebarChat, subagentChatAddress } from './sidebar-chat/index.tsx'
 import type {} from '@squidharness/squid-client-locale/client'
 import type {} from '@squidharness/squid-client-ui-chat/client'
@@ -26,6 +27,7 @@ declare module '@squidharness/squid-client-ui-slots' {
 export type {
   SubagentCatalogActionProps, SubagentCatalogInjected, SubagentHeaderLineageProps,
 } from './SubagentHeaderLineage.tsx'
+export type { SubagentActivityPillProps } from './SubagentActivityPill.tsx'
 export type {
   SubagentReadOnlyComposerProps, SubagentReadOnlyMatch,
 } from './SubagentReadOnlyComposer.tsx'
@@ -91,6 +93,17 @@ export function apply(ctx: ClientContext): void {
       locale: NS,
       inject: catalogActions,
     }, SubagentCatalogAction),
+  )
+  // Running-subagent pill (specs/client/0012), right after the catalog count.
+  ctx.slots.inject(
+    'conversation.session.header.actions',
+    () => ctx.slots.register({
+      name: 'conversation.session.header.actions',
+      id: 'subagent-activity',
+      order: -25,
+      locale: NS,
+      inject: catalogActions,
+    }, SubagentActivityPill),
   )
   ctx.slots.inject(
     'conversation.composer',

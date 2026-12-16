@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | draft |
+| Status | approved (owner, 2026-12-16) |
 | Area | client |
 | Owner | henriqqw |
 | Created | 2026-12-15 |
@@ -67,8 +67,10 @@ Off by default; the first finished turn shows an inline hint offering to turn it
 
 | Criterion | Test | Verified |
 | --- | --- | --- |
-| AC-1 | `packages/client/ui-session/tests/completion-notifications.client.spec.ts` | ☐ |
-| AC-2 | `packages/client/ui-session/tests/completion-notifications.client.spec.ts` | ☐ |
-| AC-3 | `packages/client/ui-session/tests/completion-notifications.client.spec.ts` | ☐ |
-| AC-4 | `apps/desktop/tests/badge.spec.ts` | ☐ |
-| AC-5 | `packages/client/ui-session/tests/completion-notifications.client.spec.ts` | ☐ |
+| AC-1 | `packages/client/ui-session/tests/completion-notifications.client.spec.ts`, `packages/client/ui-workspace/tests/notifications.client.spec.tsx` | ☑ |
+| AC-2 | `packages/client/ui-session/tests/completion-notifications.client.spec.ts`, `packages/client/ui-workspace/tests/notifications.client.spec.tsx`, `packages/client/ui-workspace/tests/workspace-browser.client.spec.tsx` | ☑ |
+| AC-3 | `packages/client/ui-session/tests/completion-notifications.client.spec.ts`, `packages/client/ui-workspace/tests/notifications.client.spec.tsx`, `apps/desktop/tests/badge.spec.ts` | ☑ |
+| AC-4 | `apps/desktop/tests/badge.spec.ts`, `packages/client/ui-session/tests/completion-notifications.client.spec.ts`, `packages/client/ui-workspace/tests/notifications.client.spec.tsx` | ☑ |
+| AC-5 | `packages/client/ui-session/tests/completion-notifications.client.spec.ts` | ☑ |
+
+Implementation notes: the watcher lives in `ui-session` (`ctx.uiSession.watchCompletions`) and reads the live `sessionStatus` source that backs `useSessionStatus`. The two preferences and the one-time hint flag are kept in browser storage (`squid.notifications.v1`, owned by `ui-workspace`) because the General settings rows apply them locally; nothing is written to the Host. The Workspace mute list is `mutedWorkspaces` in the Workspace view store. Subagent child Sessions never notify; their parent reports the work. On Windows `app.setBadgeCount` has no visible effect, so the badge shows on macOS and Linux only.

@@ -38,6 +38,7 @@
         "@squidharness/squid-client-ui-layout",
         "@squidharness/squid-client-ui-renderer",
         "@squidharness/squid-client-ui-session",
+        "@squidharness/squid-client-ui-settings",
         "@squidharness/squid-client-ui-sidebar"
       ],
       "platform": "web"
@@ -63,10 +64,12 @@
     "@squidharness/squid-client-store": "workspace:*",
     "@squidharness/squid-client-test-runtime": "workspace:*",
     "@squidharness/squid-client-ui-conversation": "workspace:*",
+    "@squidharness/squid-client-ui-dockkit": "workspace:*",
     "@squidharness/squid-client-ui-layout": "workspace:*",
     "@squidharness/squid-client-ui-primitives": "workspace:*",
     "@squidharness/squid-client-ui-renderer": "workspace:*",
     "@squidharness/squid-client-ui-session": "workspace:*",
+    "@squidharness/squid-client-ui-settings": "workspace:*",
     "@squidharness/squid-client-ui-sidebar": "workspace:*",
     "@squidharness/squid-client-ui-slots": "workspace:*",
     "@squidharness/squid-jobs": "workspace:*",

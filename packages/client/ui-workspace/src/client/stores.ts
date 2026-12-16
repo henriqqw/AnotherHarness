@@ -38,6 +38,8 @@ type WorkspaceViewState = {
   pinnedWorkspaces?: string[]
   /** The "Only drafts" filter (specs/client/0010); omitted in earlier snapshots and read as off. */
   draftsOnly?: boolean
+  /** Browser-local Workspace ids whose Sessions never raise a completion notification (specs/client/0009). */
+  mutedWorkspaces?: string[]
 }
 
 type SessionOrderSource = {
@@ -79,6 +81,7 @@ type WorkspaceViewActions = {
   setWorkspaceColor: (draft: WorkspaceViewState, workspaceKey: string, color: WorkspaceColor | null) => void
   setWorkspacePinned: (draft: WorkspaceViewState, workspaceKey: string, pinned: boolean) => void
   setDraftsOnly: (draft: WorkspaceViewState, draftsOnly: boolean) => void
+  setWorkspaceMuted: (draft: WorkspaceViewState, workspaceKey: string, muted: boolean) => void
 }
 
 /** Copy read-only projections into the persisted mutable store representation. */
@@ -124,6 +127,7 @@ export function createWorkspaceViewStore(): EngineStoreHandle<WorkspaceViewState
           )
         }
         if (d.pinnedWorkspaces !== undefined) d.pinnedWorkspaces = d.pinnedWorkspaces.filter(key => retained.has(key))
+        if (d.mutedWorkspaces !== undefined) d.mutedWorkspaces = d.mutedWorkspaces.filter(key => retained.has(key))
         delete (d as WorkspaceViewState & { sessionUpdatedAtByAccount?: unknown }).sessionUpdatedAtByAccount
       },
       syncSessionOrders: (d, orders) => {
@@ -155,6 +159,10 @@ export function createWorkspaceViewStore(): EngineStoreHandle<WorkspaceViewState
         d.pinnedWorkspaces = pinned ? [...rest, workspaceKey] : rest
       },
       setDraftsOnly: (d, draftsOnly: boolean) => { d.draftsOnly = draftsOnly },
+      setWorkspaceMuted: (d, workspaceKey: string, muted: boolean) => {
+        const rest = (d.mutedWorkspaces ?? []).filter(key => key !== workspaceKey)
+        d.mutedWorkspaces = muted ? [...rest, workspaceKey] : rest
+      },
     },
   })
 }

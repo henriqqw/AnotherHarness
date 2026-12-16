@@ -17,7 +17,9 @@ const LONG_TOAST_HOLD_MS = 6000
  * @param props - notice and viewing sources, dismissal and recovery callbacks, and localized copy.
  * @returns the notice on display, or null.
  */
-export function RowActionToast({ useToast, useStore, dismissToast, undoArchive, showArchived, openForkSource, t }: RowToastProps) {
+export function RowActionToast({
+  useToast, useStore, dismissToast, undoArchive, showArchived, openForkSource, enableNotifications, t,
+}: RowToastProps) {
   const toast = useToast(current => current)
   const archivedRowsVisible = useStore(state => (state.archivedFilter ?? 'default') !== 'default')
   if (toast === null) return null
@@ -54,6 +56,17 @@ export function RowActionToast({ useToast, useStore, dismissToast, undoArchive, 
       />
     )
   }
+  if (toast.kind === 'notificationsHint') {
+    return (
+      <Toast
+        key={`toast-${String(toast.seq)}`}
+        text={t('toast.notificationsHint')}
+        holdMs={LONG_TOAST_HOLD_MS}
+        actions={[{ label: t('toast.notificationsEnable'), onClick: () => { dismissToast(); enableNotifications() } }]}
+        onDone={dismissToast}
+      />
+    )
+  }
   if (toast.kind === 'createFailed') {
     return (
       <Toast
@@ -77,7 +90,7 @@ export function RowActionToast({ useToast, useStore, dismissToast, undoArchive, 
 
 /** The copy of one plain warning, keyed by the notice kind the union closes over. */
 function plainNoticeText(
-  toast: Exclude<RowToastState, { kind: 'archived' | 'stoppedAndArchived' | 'createFailed' | 'forkRequiresOpen' }>,
+  toast: Exclude<RowToastState, { kind: 'archived' | 'stoppedAndArchived' | 'createFailed' | 'forkRequiresOpen' | 'notificationsHint' }>,
   t: RowToastProps['t'],
 ): string {
   switch (toast.kind) {

@@ -154,6 +154,8 @@ const ACCENT_MARKERS: Record<string, string[]> = {
   'client/ui-settings-account/src/client/DesktopOnboarding.module.css': ['.card::after'],
   // The pending-update and unread markers on a tab or the sidebar toggle.
   'client/ui-settings-general/src/client/DesktopUpdateIndicator.module.css': ['.badge'],
+  // The focused side of a split view (specs/client/0011): its top rule marks the active seat.
+  'client/ui-layout/src/client/AppFrame.module.css': [".mainRow[data-main-split='split'] > .mainPane[data-focused]"],
   // The active tab's top rule (scaled to zero until the tab is active) and the unread marker.
   'client/ui-workspace/src/client/tabs/SessionTabBar.module.css': ['.tab::before', '.unread'],
 }

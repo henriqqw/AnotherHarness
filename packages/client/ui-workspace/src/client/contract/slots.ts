@@ -54,7 +54,7 @@ import type {
 import type { SessionId } from '@squidharness/squid-session/types'
 import type { ShortcutCatalogEntry, ShortcutResolution } from '@squidharness/squid-client-shortcuts/client'
 import type { WorkspaceShortcutState } from '../shortcuts.ts'
-import type { StartSessionOptions } from '../navigation.ts'
+import type { SessionSplitView, StartSessionOptions } from '../navigation.ts'
 import type { createWorkspaceViewStore } from '../stores.ts'
 import type { SessionTabsState } from '../tabs.ts'
 
@@ -117,6 +117,8 @@ export interface SessionRowScheduleOwnerProps {
 
 declare module '@squidharness/squid-client-ui-slots' {
   interface SlotMap {
+    /** The second Session's Conversation inside the split seat (specs/client/0011; declared by the seat entry). */
+    'main.secondary.conversation': { kind: 'single'; scope: 'session' }
     /** Directory-flow hole under the conversation empty-state picker (declared by the WorkspacePicker entry). */
     'conversation.hero.workspace.directoryFlow': { kind: 'single'; scope: 'root'; owner: DirectoryFlowOwnerProps }
     /** Directory-flow hole under the sidebar browsing region (declared by the WorkspaceBrowser entry). */
@@ -336,6 +338,8 @@ export type RowToast =
    * a report can be searched by it — and any other failure's own message.
    */
   | { kind: 'createFailed'; message: string }
+  /** One-time offer to turn on completion notifications after a first finished turn (specs/client/0009). */
+  | { kind: 'notificationsHint' }
 
 /** The notice on display; `seq` keys remounts so a repeated notice restarts its hold. */
 export type RowToastState = RowToast & { seq: number }
@@ -491,6 +495,8 @@ export interface RowToastInjected {
   showArchived: () => void
   /** Open the fork source without retrying the fork. */
   openForkSource: (sessionId: SessionId) => void
+  /** Turn completion notifications on from their one-time hint. */
+  enableNotifications: () => void
 }
 
 /** Props of the rename dialog entry in `shell.overlay`. */
@@ -579,11 +585,17 @@ export interface SessionTabBarInjected {
   startSession: () => void
   /** Copy a Session id to the clipboard. */
   copyId: (sessionId: SessionId) => void
+  /** Whether a tab's Session can open beside the main one now (specs/client/0011). */
+  canOpenToSide: (sessionId: SessionId) => boolean
+  /** Show a tab's Session beside the main one. */
+  openToSide: (sessionId: SessionId) => void
   hooks: {
     /** Open tabs, pinned first. */
     tabs: HostObservable<SessionTabsState>
     /** Sessions holding an unsent composer draft (specs/client/0010). */
     drafts: HostObservable<SessionDrafts>
+    /** Live split view; the active tab follows its focused side. */
+    split: HostObservable<SessionSplitView>
   }
 }
 

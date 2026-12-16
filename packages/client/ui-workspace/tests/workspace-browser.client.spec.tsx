@@ -2663,4 +2663,17 @@ describe('Workspace sidebar refresh (specs/workspace/0003)', () => {
     act(() => { b.store.actions.setWorkspaceColor('alpha', 'green') })
     expect(document.querySelector('[data-row-key="workspace:alpha"] [data-initial]')?.getAttribute('data-color')).toBe('green')
   })
+
+  it('client/0009 AC-2 mutes a Workspace from its menu into the browser-local view state', () => {
+    const b = mount({
+      useSessions: hook(sessionState([summary('one', 2), summary('two', 1)])),
+      useWorkspaces: hook(workspaceState([workspace('alpha', ['one']), workspace('beta', ['two'])])),
+    })
+    fireEvent.click(screen.getByRole('button', { name: '工作区“beta”的操作' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: '静音此工作区的通知' }))
+    expect(b.store.getSnapshot().mutedWorkspaces).toEqual(['beta'])
+    fireEvent.click(screen.getByRole('button', { name: '工作区“beta”的操作' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: '取消静音此工作区的通知' }))
+    expect(b.store.getSnapshot().mutedWorkspaces).toEqual([])
+  })
 })

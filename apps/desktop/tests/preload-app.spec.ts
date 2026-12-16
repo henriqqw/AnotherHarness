@@ -57,6 +57,25 @@ it('limits product documents to update status and a native confirmation action',
   expect(electron.ipcRenderer.off).toHaveBeenCalledWith(DESKTOP_IPC.updatesPresentation, handler)
 })
 
+it('forwards completion notifications, the badge and notification clicks (specs/client/0009)', async () => {
+  vi.stubGlobal('location', new URL('squid-app://app/index.html'))
+  await import('../src/preload-app.ts')
+  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'squidDesktop')?.[1] as SquidDesktopProductApi
+  const notification = { title: 'Refactor parser', body: 'Finished', sessionId: 's-1', sound: false }
+  await api.notifications.show(notification)
+  await api.notifications.setBadge(2)
+  expect(electron.ipcRenderer.invoke.mock.calls).toEqual([[DESKTOP_IPC.notificationShow, notification], [DESKTOP_IPC.badgeSet, 2]])
+  const listener = vi.fn()
+  const dispose = api.notifications.onActivate(listener)
+  const handler = electron.ipcRenderer.on.mock.calls.find(([channel]) => channel === DESKTOP_IPC.notificationActivate)?.[1] as
+    (event: unknown, sessionId: unknown) => void
+  handler({}, 's-1')
+  handler({}, 42)
+  expect(listener.mock.calls).toEqual([['s-1']])
+  dispose()
+  expect(electron.ipcRenderer.off).toHaveBeenCalledWith(DESKTOP_IPC.notificationActivate, handler)
+})
+
 it.each(['squid-app://shell/plugin-manager.html', 'squid-app://other/index.html', 'https://shell/startup.html', 'http://example.com/'])('exposes only the carrier marker to %s', async (url) => {
   vi.stubGlobal('location', new URL(url))
   await import('../src/preload-app.ts')

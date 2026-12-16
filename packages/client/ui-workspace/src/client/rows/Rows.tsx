@@ -224,7 +224,7 @@ function rowHalf(e: { clientY: number; currentTarget: HTMLElement }): 'before' |
  * @returns the row element.
  */
 export function ProjectRowItem({
-  group, containsCurrentDescendant = false, onToggle, onCreate, actions, drag, home, newShortcut, color, pinned = false,
+  group, containsCurrentDescendant = false, onToggle, onCreate, actions, drag, home, newShortcut, color, pinned = false, muted = false,
   checkPullRequest, t,
 }: {
   group: GroupNode
@@ -232,6 +232,8 @@ export function ProjectRowItem({
   color?: WorkspaceColor | undefined
   /** Browser-local pin: the Workspace leads the list. */
   pinned?: boolean
+  /** Browser-local completion-notification mute (specs/client/0009). */
+  muted?: boolean
   newShortcut?: ShortcutCatalogEntry | undefined
   containsCurrentDescendant?: boolean
   onToggle: () => void
@@ -244,6 +246,7 @@ export function ProjectRowItem({
     setPinned?: ((pinned: boolean) => void) | undefined
     /** Open the "New session from issue…" dialog (specs/workspace/0004). */
     newFromIssue?: (() => void) | undefined
+    setMuted?: ((muted: boolean) => void) | undefined
   } | undefined
   /** Hover-card pull request lookup for a branch Workspace; runs only on its button press. */
   checkPullRequest?: ((signal: AbortSignal) => Promise<GitHubResult<WorkspacePullRequestValue>>) | undefined
@@ -263,6 +266,9 @@ export function ProjectRowItem({
     ...actions?.setPinned === undefined ? [] : [{
       id: 'pin', label: pinned ? t('workspace.unpin') : t('workspace.pin'),
       icon: pinned ? <IconPinFillRegular /> : <IconPinOutlineRegular />,
+    }],
+    ...actions?.setMuted === undefined ? [] : [{
+      id: 'mute', label: muted ? t('workspace.unmute') : t('workspace.mute'),
     }],
     ...actions?.setColor === undefined ? [] : [{
       id: 'color',
@@ -337,6 +343,7 @@ export function ProjectRowItem({
               // not inherit the destructive branch as an else fallback.
               if (id === 'pin') { actions.setPinned?.(!pinned); return }
               if (id === 'issue') { actions.newFromIssue?.(); return }
+              if (id === 'mute') { actions.setMuted?.(!muted); return }
               if (id.startsWith('color:')) {
                 const option = id.slice('color:'.length)
                 actions.setColor?.(WORKSPACE_COLORS.find(candidate => candidate === option) ?? null)

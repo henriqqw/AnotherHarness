@@ -57,6 +57,9 @@ function tabBar(drafts: Record<string, string>) {
     useWorkspaces: hook(workspaces),
     usePanelInfo: hook({ activePanelId: null }),
     useDrafts: hook(drafts),
+    useSplit: hook({ reference: undefined, focused: 'primary' }),
+    canOpenToSide: () => false,
+    openToSide: vi.fn(),
     t,
   } as Parameters<typeof SessionTabBar>[0]
   return render(<SessionTabBar {...props} />)
