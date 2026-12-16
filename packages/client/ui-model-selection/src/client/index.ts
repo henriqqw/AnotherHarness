@@ -21,6 +21,8 @@ import type {} from '@anotherharness/ah-client-ui-conversation/client'
 import type {} from '@anotherharness/ah-client-locale/client'
 import type {} from '@anotherharness/ah-client-ui-renderer/client'
 import type {} from '@anotherharness/ah-client-ui-session/client'
+// Type-only: pulls the optional `settingsNavigation` service merge.
+import type {} from '@anotherharness/ah-client-ui-settings/client'
 import type { TranslateNS } from '@anotherharness/ah-client-ui-slots'
 import { IconDataOutlineRegular } from '@anotherharness/ah-client-ui-primitives'
 import type { ModelDirectoryState } from './directory.ts'
@@ -186,6 +188,9 @@ export function apply(ctx: ClientContext): void {
           select: (selection: ModelSelection) => available
             ? directory.select(selection)
             : Promise.resolve(undefined),
+          // Read at click time: the Settings shell provides the service, and
+          // without it mounted the item does nothing.
+          manageModels: () => { scope.get('settingsNavigation')?.open({ section: 'models' }) },
         }
       },
     }, ModelSelect))

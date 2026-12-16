@@ -511,6 +511,13 @@ interface LlmConfigurableProvider {
   declared?: boolean
   /** Configuration diagnostic for repair; unaffected models may remain serviceable. */
   error?: string
+  /**
+   * Base URL the route's requests go to, when the adapter knows it from
+   * configuration or its installed catalog without a network call.
+   */
+  baseURL?: string
+  /** Wire protocol the route speaks, when the adapter knows one for the whole route. */
+  api?: string
 }
 ```
 

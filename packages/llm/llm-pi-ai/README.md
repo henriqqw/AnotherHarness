@@ -75,7 +75,8 @@ Each profile may set a `retryPolicy`; omission uses normal mode with five retrie
 | Field | Default | Meaning |
 |---|---|---|
 | `apiKeyEnv` | absent | Credential reference resolved per request; omission defers to pi-ai ambient discovery |
-| `displayName` | provider name | Label shown by selector surfaces |
+| `displayName` | catalog provider name, else the route key | Label shown by selector and configuration surfaces, for example "Moonshot AI" for `moonshotai` |
+| `icon` | absent | Provider icon for configuration surfaces: a base64 `data:image/png`, `data:image/x-icon`, or `data:image/svg+xml` URI of at most 64 KB decoded; any other value is refused, and the icon never reaches a request |
 | `api` | catalog protocol | Wire protocol; only needed for routes the catalog does not supply |
 | `baseURL` | catalog endpoint | Endpoint of every model on the route |
 | `models` | installed catalog | Replaces the route's catalog wholesale; each entry defaults from the installed model |
@@ -164,7 +165,7 @@ Initial prompt text and active tools use pi-ai's `Context.systemPrompt` and `Con
 
 ### Registration and directory
 
-The plugin declares every installed catalog provider it can authenticate in the configurable-provider directory, joined with every route the current profiles declare, so configuration surfaces can offer the full catalog before any route exists. A catalog provider whose catalog lists models but no chat model, such as one of classifier models alone, is left out and gets no sign-in flow, because this adapter dispatches chat requests only. Each entry carries `declared` — whether pi-ai ships nothing under that key — because only the adapter can distinguish a hand-declared route from a narrowed catalog route. Route registration is atomic: a candidate set that collides with another adapter leaves the previous routes serving. A bare mount with zero routes is the dormant posture: nothing registers until the Config supplies profiles, and routes drop when it empties.
+The plugin declares every installed catalog provider it can authenticate in the configurable-provider directory, joined with every route the current profiles declare, so configuration surfaces can offer the full catalog before any route exists. A catalog provider whose catalog lists models but no chat model, such as one of classifier models alone, is left out and gets no sign-in flow, because this adapter dispatches chat requests only. Each entry carries `declared` — whether pi-ai ships nothing under that key — because only the adapter can distinguish a hand-declared route from a narrowed catalog route. Each entry also carries the route's `baseURL` and `api` — the profile's own, else the catalog's — so Add provider can show them before any route exists. Route registration is atomic: a candidate set that collides with another adapter leaves the previous routes serving. A bare mount with zero routes is the dormant posture: nothing registers until the Config supplies profiles, and routes drop when it empties.
 
 ### Replay and vocabulary
 

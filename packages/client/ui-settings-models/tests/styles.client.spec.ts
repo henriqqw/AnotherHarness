@@ -52,10 +52,13 @@ describe('ModelsSection theme styles', () => {
     expect((bare.match(/\}/g) ?? []).length).toBe((bare.match(/\{/g) ?? []).length)
   })
 
-  it('frames provider rows as one hairline table around the nested editor', () => {
+  it('stacks provider cards as a bare list and frames the add choices with hairlines', () => {
+    // Each provider is its own SettingsCard, so the list carries no frame of
+    // its own; the nested editor keeps the inset module fill.
     expect(block('.editor')).toContain('background: var(--dsw-alias-bg-module-platform)')
-    expect(block('.rows')).toContain('border: 0.5px solid var(--dsw-alias-border-hair)')
-    expect(block('.rowCard')).toContain('background: transparent')
+    expect(block('.rows')).toContain('list-style: none')
+    expect(block('.rows')).not.toContain('border:')
+    expect(block('.providerChoice')).toContain('border: 0.5px solid var(--dsw-alias-border-hair)')
   })
 
   it('gives every dropdown the shared chevron instead of the OS arrow', () => {

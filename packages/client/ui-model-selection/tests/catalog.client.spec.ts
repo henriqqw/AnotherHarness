@@ -93,3 +93,11 @@ describe('ModelCatalogDirectory', () => {
     })
   })
 })
+
+describe('catalog display names', () => {
+  it('AC-15: the picker labels a catalog route by the name the Host reports, such as "Moonshot AI"', async () => {
+    const { providerLabel } = await import('../src/client/provider-order.ts')
+    const t = ((key: string) => key) as Parameters<typeof providerLabel>[1]
+    expect(providerLabel({ id: 'moonshotai', name: 'Moonshot AI' }, t)).toBe('Moonshot AI')
+  })
+})

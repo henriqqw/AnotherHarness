@@ -36,6 +36,9 @@
       "path": "../ui-renderer"
     },
     {
+      "path": "../ui-settings/tsconfig.client.json"
+    },
+    {
       "path": "../ui-session"
     },
     {

@@ -9,16 +9,22 @@ import type { SettingsNamespaceView } from '@anotherharness/ah-api-remotes/clien
 import type { JsonValue } from '@anotherharness/ah-util-values'
 import { ModelsSection, providerCopy } from '../src/client/ModelsSection.tsx'
 import type { ModelsSectionInjected, ModelsSectionProps } from '../src/client/ModelsSection.tsx'
-import { CustomProviderCard } from '../src/client/CustomProviderCard.tsx'
 import { formatCapacity, parseCapacity } from '../src/client/DeepSeekModelsEditor.tsx'
 import { SettingsDescribeMirror } from '@anotherharness/ah-client-ui-settings/src/client/settings-mirror.ts'
-import { ModelsSettingsStore, deriveKeyRef, protocolChoices } from '../src/client/store.ts'
+import { ModelsSettingsStore, protocolChoices } from '../src/client/store.ts'
 import { createModelsOperations } from '../src/client/operations.ts'
+import { ProviderHealthStore } from '../src/client/health.ts'
 import type { ModelsOperations } from '../src/client/operations.ts'
 import { en } from '../src/client/locales.ts'
 import { settingsSchema } from './settings-schema.client.ts'
 
 afterEach(cleanup)
+
+/** The health store and its hook, as the plugin body injects them. */
+function healthProps(): Pick<ModelsSectionProps, 'health' | 'useHealth'> {
+  const health = new ProviderHealthStore()
+  return { health, useHealth: bindSnapshotSelector(health.store) }
+}
 
 const t: ModelsSectionInjected['t'] = key => en[key]
 
@@ -60,20 +66,6 @@ function fail(message: string, code: keyof typeof DISCOVERY_FAILURES) {
 function remoteOk<T>(value: T) {
   return { ok: true as const, value }
 }
-/** The codes this page's scripted Host answers refuse with. */
-type RefusalCode = 'credential/rejected' | 'settings/conflict' | 'settings/rejected'
-
-/** One refusal per code, each carrying the details its own code declares. */
-const REFUSALS: { [Code in RefusalCode]: (message: string) => RemoteError<Code> } = {
-  'credential/rejected': message => new RemoteError('credential/rejected', message, { ref: 'OPENAI_API_KEY' }),
-  'settings/conflict': message =>
-    new RemoteError('settings/conflict', message, { ns: 'llm-pi-ai', expected: 7, actual: 8 }),
-  'settings/rejected': message => new RemoteError('settings/rejected', message, { ns: 'llm-pi-ai' }),
-}
-function remoteFail(message: string, code: RefusalCode = 'credential/rejected') {
-  return { ok: false as const, error: REFUSALS[code](message) }
-}
-
 function piAiNamespace(
   providers: Record<string, JsonValue>,
   userProviders: Record<string, JsonValue> = providers,
@@ -155,7 +147,10 @@ function ctxWith(face: object): PageContext {
   const existing = contexts.get(face)
   if (existing !== undefined) return existing
   const ctx = Object.assign(new Context(), { remote: { ...face,
-    session: { initializeDefaultModel: async () => ({ ok: true, value: undefined }) },
+    session: {
+      initializeDefaultModel: async () => ({ ok: true, value: undefined }),
+      modelCatalog: async () => ({ ok: true, value: { groups: [] } }),
+    },
   } })
   contexts.set(face, ctx)
   return ctx
@@ -206,9 +201,12 @@ async function mountSection(options: Parameters<typeof scriptedFace>[0] = {}) {
   const controller = new ModelsSettingsStore(
     ctxWith(scripted.face), settingsSchema, new SettingsDescribeMirror(ctxWith(scripted.face)))
   await controller.load()
+  const health = new ProviderHealthStore()
   const injected: ModelsSectionProps = {
     controller,
     useSnapshot: bindSnapshotSelector(controller.store),
+    useHealth: bindSnapshotSelector(health.store),
+    health,
     operations: operationsWith(scripted.face),
     schema: settingsSchema,
     t,
@@ -226,12 +224,6 @@ function openEditor(provider: string): void {
   const summary = document.querySelector('summary')
   if (summary === null) throw new Error('no customized fold')
   fireEvent.click(summary)
-}
-
-/** Open the add card from the section and switch it to the custom-API mode. */
-function openCustomMode(): void {
-  fireEvent.click(screen.getByRole('button', { name: en.add }))
-  fireEvent.click(screen.getByRole('tab', { name: en.addCustom }))
 }
 
 /** Open one model row's advanced fold, where the capacities live. */
@@ -409,6 +401,27 @@ describe('model list editing', () => {
     expect(screen.queryByText(en.resetModels)).toBeNull()
   })
 
+
+  it('keeps each half-typed capacity with its own row across a removal', async () => {
+    await mountSection()
+    openEditor('openai')
+    for (const [at, id] of [[1, 'first'], [2, 'second'], [3, 'third']] as const) {
+      fireEvent.click(screen.getByRole('button', { name: en.addModel }))
+      fireEvent.change(screen.getByLabelText(`${en.modelId} ${String(at)}`), { target: { value: id } })
+      expandModel(at)
+      // Deliberately mid-word: the buffer exists so text like this survives.
+      fireEvent.change(screen.getByLabelText(`${en.contextWindow} ${String(at)}`),
+        { target: { value: `${String(at)}.` } })
+    }
+
+    // Removing the middle row: the one before keeps its position and text, the
+    // one after moves down carrying its own, and the removed row's text goes.
+    fireEvent.click(screen.getByLabelText(`${en.removeModel} 2`))
+    expect(screen.getByLabelText<HTMLInputElement>(`${en.modelId} 1`).value).toBe('first')
+    expect(screen.getByLabelText<HTMLInputElement>(`${en.contextWindow} 1`).value).toBe('1.')
+    expect(screen.getByLabelText<HTMLInputElement>(`${en.modelId} 2`).value).toBe('third')
+    expect(screen.getByLabelText<HTMLInputElement>(`${en.contextWindow} 2`).value).toBe('3.')
+  })
 
   it('keeps expansion on the row it belongs to after an earlier one is removed', async () => {
     await mountSection({
@@ -669,31 +682,6 @@ describe('endpoint interrogation', () => {
     expect(lastProbe(discover)).toEqual({ settingsNs: 'llm-pi-ai', provider: 'openai' })
   })
 
-  it('keeps the create card asking only once it has an endpoint', () => {
-    // A provider being declared has no route yet, so the endpoint is the only
-    // thing an interrogation could go on.
-    const scripted = scriptedFace()
-    render(
-      <CustomProviderCard
-        taken={[]} protocols={PROTOCOLS} revision={7} operations={operationsWith(scripted.face)}
-        t={t} readOnly={false} onClose={vi.fn()}
-      />,
-    )
-    expect(buttonNamed(en.fetchModels).disabled).toBe(true)
-    expect(buttonNamed(en.fetchModels).title).toBe(en.fetchNeedsBaseUrl)
-
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://acme.test/v1' } })
-    expect(buttonNamed(en.fetchModels).disabled).toBe(false)
-    fireEvent.click(screen.getByText(en.fetchModels))
-
-    // A provider being declared names no route, so only the endpoint travels.
-    expect(lastProbe(scripted.discover)).toEqual({
-      settingsNs: 'llm-pi-ai',
-      baseURL: 'https://acme.test/v1',
-      api: 'openai-completions',
-    })
-  })
-
   it('folds a row\u2019s capacities away until they are asked for', async () => {
     await mountSection({
       providers: { openai: { baseURL: 'https://proxy.example/v1', models: [{ id: 'only' }] } },
@@ -827,6 +815,7 @@ describe('provider rows', () => {
     render(<ModelsSection
       controller={controller}
       useSnapshot={bindSnapshotSelector(controller.store)}
+      {...healthProps()}
       operations={operationsWith(scripted.face)}
       schema={settingsSchema}
       t={t}
@@ -839,77 +828,7 @@ describe('provider rows', () => {
   })
 })
 
-describe('hand-declared providers', () => {
-  function mountCard(
-    overrides: Partial<Parameters<typeof CustomProviderCard>[0]> = {},
-    wire: Parameters<typeof scriptedFace>[0] = {},
-  ) {
-    const scripted = scriptedFace(wire)
-    const onClose = vi.fn()
-    render(
-      <CustomProviderCard
-        taken={['openai']}
-        protocols={PROTOCOLS}
-        revision={7}
-        operations={operationsWith(scripted.face)}
-        t={t}
-        readOnly={false}
-        onClose={onClose}
-        {...overrides}
-      />,
-    )
-    return { ...scripted, onClose }
-  }
-
-  it('creates a custom provider without changing the default model', async () => {
-    const { face, mutate, set, onClose } = mountCard()
-    const initialize = vi.spyOn(ctxWith(face).remote.session, 'initializeDefaultModel')
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme-gateway' } })
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://gateway.example/v1' } })
-    fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: 'test-key' } })
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'model' } })
-    fireEvent.click(screen.getByText(en.create))
-    await waitFor(() => { expect(onClose).toHaveBeenCalledWith(true) })
-    expect(mutate).toHaveBeenCalledOnce()
-    expect(set).toHaveBeenCalledOnce()
-    expect(initialize).not.toHaveBeenCalled()
-  })
-
-  it('writes the whole profile and the key under the derived reference', async () => {
-    const { mutate, set, onClose } = mountCard()
-
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme-gateway' } })
-    fireEvent.change(screen.getByLabelText(en.customDisplayName), { target: { value: 'Acme Gateway' } })
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://gateway.acme.example/v1' } })
-    fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: 'gw-key' } })
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'acme-large' } })
-    expandModel(1)
-    fireEvent.change(screen.getByLabelText(`${en.contextWindow} 1`), { target: { value: '65536' } })
-    fireEvent.click(screen.getByText(en.create))
-
-    await waitFor(() => { expect(onClose).toHaveBeenCalledWith(true) })
-    expect(firstMutate(mutate)).toEqual({
-      ns: 'llm-pi-ai',
-      ops: [{
-        op: 'set',
-        path: ['providers', 'acme-gateway'],
-        value: {
-          displayName: 'Acme Gateway',
-          apiKeyEnv: 'ACME_GATEWAY_API_KEY',
-          api: 'openai-completions',
-          baseURL: 'https://gateway.acme.example/v1',
-          models: [{ id: 'acme-large', contextWindow: 65_536 }],
-        },
-      }],
-      // The section this card was drafted over: a route another tab declared
-      // meanwhile makes this a conflict rather than an overwrite.
-      expectedRevision: 7,
-    })
-    expect(set).toHaveBeenCalledWith('ACME_GATEWAY_API_KEY', 'gw-key')
-  })
-
+describe('declared providers', () => {
   it('scopes each card to fields a provider can actually own', async () => {
     // Reasoning effort is a per-MODEL capability and the
     // models under one provider disagree about it, so a provider-scoped
@@ -918,11 +837,6 @@ describe('hand-declared providers', () => {
     // owns the choice, and a switch there records provider+model+effort together.
     const fields = () => [...document.querySelectorAll('input,select')]
       .map(el => el.getAttribute('aria-label')).filter(Boolean)
-
-    mountCard()
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme' } })
-    expect(fields()).toEqual([en.customRoute, en.customDisplayName, en.baseUrl, en.customApi, en.keyInput])
-    cleanup()
 
     // A shipped route's models each carry their own protocol, so its editor
     // offers no route-level protocol to override them with.
@@ -1068,485 +982,6 @@ describe('hand-declared providers', () => {
 
     expect(screen.getByLabelText<HTMLSelectElement>(en.customApi).value).toBe('')
   })
-
-  it('retries only the key after the profile landed, and reports the provider on cancel', async () => {
-    const set = vi.fn()
-      .mockResolvedValueOnce(remoteFail('credential store is read-only'))
-      .mockResolvedValueOnce(remoteOk(undefined))
-    const { mutate, onClose } = mountCard({}, { set })
-
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme' } })
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://acme.test/v1' } })
-    fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: '  gw-key  ' } })
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'm' } })
-    fireEvent.click(screen.getByText(en.create))
-
-    // The profile landed; only the key failed. The card says so and stays open.
-    await waitFor(() => { expect(screen.getByText('credential store is read-only')).toBeTruthy() })
-    expect(onClose).not.toHaveBeenCalled()
-    expect(mutate).toHaveBeenCalledTimes(1)
-    // The key is stored trimmed, matching the editor.
-    expect(set).toHaveBeenNthCalledWith(1, 'ACME_API_KEY', 'gw-key')
-
-    // The provider exists now, so the fields describing it are settled and
-    // only the key can still be corrected.
-    expect(screen.getByLabelText<HTMLInputElement>(en.customRoute).disabled).toBe(true)
-    expect(screen.getByLabelText<HTMLInputElement>(en.baseUrl).disabled).toBe(true)
-    expect(screen.getByLabelText<HTMLInputElement>(en.keyInput).disabled).toBe(false)
-
-    fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: 'gw-key-2' } })
-    fireEvent.click(screen.getByText(en.create))
-    await waitFor(() => { expect(onClose).toHaveBeenCalledWith(true) })
-    // Re-running the profile write would carry the revision this card's own
-    // first write superseded, so the Host would answer settings-conflict and
-    // the key could never be stored from here at all.
-    expect(mutate).toHaveBeenCalledTimes(1)
-    expect(set).toHaveBeenNthCalledWith(2, 'ACME_API_KEY', 'gw-key-2')
-  })
-
-  it('reports the created provider when cancelled after its profile landed', async () => {
-    const set = vi.fn().mockResolvedValue(remoteFail('nope'))
-    const { onClose } = mountCard({}, { set })
-
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme' } })
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://acme.test/v1' } })
-    fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: 'gw-key' } })
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'm' } })
-    fireEvent.click(screen.getByText(en.create))
-    await waitFor(() => { expect(screen.getByText('nope')).toBeTruthy() })
-
-    // Walking away leaves a real provider behind; reporting no change would
-    // leave the page without the row it now has.
-    fireEvent.click(screen.getByText(en.cancel))
-    expect(onClose).toHaveBeenCalledWith(true)
-  })
-
-  it('never contradicts a filled-in field with the next gate\u2019s copy', () => {
-    mountCard()
-    const routeField = screen.getByLabelText(en.customRoute)
-    fireEvent.change(routeField, { target: { value: '2' } })
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://acme.test/v1' } })
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'm' } })
-
-    // The route field explains itself right under the input; the shared line
-    // must stay silent rather than falling through to "no models yet" while
-    // the list above plainly has one.
-    expect(screen.getByText(en.customRouteInvalid)).toBeTruthy()
-    expect(screen.queryByText(en.customNeedsModels)).toBeNull()
-
-    // Fixing the route hands the line back to the gate that is actually unmet.
-    fireEvent.change(routeField, { target: { value: 'acme' } })
-    expect(screen.queryByText(en.customNeedsModels)).toBeNull()
-    expect(buttonNamed(en.create).disabled).toBe(false)
-  })
-
-  it('refuses a route id whose derived credential reference would be illegal', () => {
-    mountCard()
-    const routeField = screen.getByLabelText(en.customRoute)
-    fireEvent.change(routeField, { target: { value: 'https://acme.test/v1' } })
-
-    // Without this check a digit-leading id passes the card and fails at the
-    // credential seam with a raw regular expression: the
-    // reference derives as `123_API_KEY`, and a credential reference is a
-    // POSIX shell identifier, which cannot start with a digit.
-    fireEvent.change(routeField, { target: { value: '123' } })
-    expect(screen.getByText(en.customRouteInvalid)).toBeTruthy()
-    expect(buttonNamed(en.create).disabled).toBe(true)
-
-    fireEvent.change(routeField, { target: { value: 'a1' } })
-    expect(screen.queryByText(en.customRouteInvalid)).toBeNull()
-  })
-
-  it('styles a rejected route id as a fault and its guidance as a hint', () => {
-    mountCard()
-    const routeField = screen.getByLabelText(en.customRoute)
-    // Same split the key field makes: what the user got wrong reads as a
-    // fault, what they have yet to do reads as guidance.
-    expect(screen.getByText(en.customRouteHint).className).toMatch(/advancedHint/)
-
-    fireEvent.change(routeField, { target: { value: '2' } })
-    expect(screen.getByText(en.customRouteInvalid).className).toMatch(/error/)
-
-    fireEvent.change(routeField, { target: { value: 'openai' } })
-    expect(screen.getByText(en.customRouteTaken).className).toMatch(/error/)
-  })
-
-  it.each(['not-a-url', 'localhost:11434', 'ftp://gateway.acme.example/v1'])(
-    'rejects the non-HTTP base URL %j before discovery or creation', (baseURL) => {
-      const { discover, mutate } = mountCard()
-      fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme' } })
-      fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-      fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'm' } })
-      fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: baseURL } })
-
-      expect(screen.getByText(en.customBaseUrlInvalid)).toBeTruthy()
-      expect(screen.getByLabelText(en.baseUrl).getAttribute('aria-invalid')).toBe('true')
-      expect(buttonNamed(en.fetchModels).disabled).toBe(true)
-      expect(buttonNamed(en.fetchModels).title).toBe(en.customBaseUrlInvalid)
-      expect(buttonNamed(en.create).disabled).toBe(true)
-      expect(discover).not.toHaveBeenCalled()
-      expect(mutate).not.toHaveBeenCalled()
-    },
-  )
-
-  it.each([
-    'http://localhost:11434/v1',
-    'http://127.0.0.1:8080/v1',
-    'http://[::1]:8080/v1',
-    'https://gateway.acme.example:8443/v1',
-  ])('allows the HTTP base URL %j to be interrogated', (baseURL) => {
-    const { discover } = mountCard()
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme' } })
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'm' } })
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: baseURL } })
-
-    expect(screen.queryByText(en.customBaseUrlInvalid)).toBeNull()
-    expect(buttonNamed(en.fetchModels).disabled).toBe(false)
-    expect(buttonNamed(en.create).disabled).toBe(false)
-    fireEvent.click(screen.getByText(en.fetchModels))
-    expect(lastProbe(discover)).toMatchObject({ baseURL })
-  })
-
-  it('normalizes surrounding whitespace before interrogating and storing a base URL', async () => {
-    const discover = vi.fn(() => Promise.resolve(ok([{ id: 'm' }])))
-    const { mutate, onClose } = mountCard({}, { discover })
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme' } })
-    fireEvent.change(screen.getByLabelText(en.baseUrl), {
-      target: { value: '  https://gateway.acme.example/v1  ' },
-    })
-
-    expect(screen.queryByText(en.customBaseUrlInvalid)).toBeNull()
-    fireEvent.click(screen.getByText(en.fetchModels))
-    await waitFor(() => { expect(discover).toHaveBeenCalledTimes(1) })
-    expect(lastProbe(discover)).toMatchObject({ baseURL: 'https://gateway.acme.example/v1' })
-
-    fireEvent.click(await screen.findByText(en.fetchAdopt))
-    await waitFor(() => { expect(buttonNamed(en.create).disabled).toBe(false) })
-    fireEvent.click(screen.getByText(en.create))
-    await waitFor(() => { expect(onClose).toHaveBeenCalledWith(true) })
-    expect(firstMutate(mutate).ops[0]?.value).toMatchObject({ baseURL: 'https://gateway.acme.example/v1' })
-  })
-
-  it('keeps a network failure distinct from base URL syntax', async () => {
-    const discover = vi.fn(() => Promise.resolve(fail('connection refused', 'gateway/internal')))
-    mountCard({}, { discover })
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'http://localhost:11434/v1' } })
-    fireEvent.click(screen.getByText(en.fetchModels))
-
-    await screen.findByText('connection refused')
-    expect(screen.queryByText(en.customBaseUrlInvalid)).toBeNull()
-  })
-
-  it('derives a reference the credential seam accepts for every id it admits', () => {
-    // The two rules have to stay in step; this is the relation, checked
-    // directly rather than through the DOM.
-    const CREDENTIAL_REF = /^[A-Za-z_][A-Za-z0-9_]*$/
-    for (const id of ['a', 'ds', 'a1', 'acme-gateway', 'x-1-y', 'zz9']) {
-      expect(CREDENTIAL_REF.test(deriveKeyRef(id))).toBe(true)
-    }
-  })
-
-  it('names the blocked gate under the form, and nothing once it is satisfied', () => {
-    mountCard()
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme' } })
-
-    // Endpoint first: the gate names the one thing standing in the way.
-    expect(screen.getByText(en.customNeedsBaseUrl)).toBeTruthy()
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://acme.test/v1' } })
-    expect(screen.getByText(en.customNeedsModels)).toBeTruthy()
-
-    // Satisfied: the shared line disappears rather than rendering empty.
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'acme-large' } })
-    expect(screen.queryByText(en.customNeedsBaseUrl)).toBeNull()
-    expect(screen.queryByText(en.customNeedsModels)).toBeNull()
-    expect(buttonNamed(en.create).disabled).toBe(false)
-  })
-
-  it('refuses to create while a capacity is unreadable', () => {
-    mountCard()
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme' } })
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://acme.test/v1' } })
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'acme-large' } })
-    expandModel(1)
-    fireEvent.change(screen.getByLabelText(`${en.contextWindow} 1`), { target: { value: '64 KiB' } })
-
-    expect(screen.getByText(`${en.model} 1: ${en.modelContextInvalid}`)).toBeTruthy()
-    expect(buttonNamed(en.create).disabled).toBe(true)
-  })
-
-  it('keeps each half-typed capacity with its own row across a removal', () => {
-    mountCard()
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme' } })
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://acme.test/v1' } })
-    for (const [at, id] of [[1, 'first'], [2, 'second'], [3, 'third']] as const) {
-      fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-      fireEvent.change(screen.getByLabelText(`${en.modelId} ${String(at)}`), { target: { value: id } })
-      expandModel(at)
-      // Deliberately mid-word: the buffer exists so text like this survives.
-      fireEvent.change(screen.getByLabelText(`${en.contextWindow} ${String(at)}`),
-        { target: { value: `${String(at)}.` } })
-    }
-
-    // Removing the middle row: the one before keeps its position and text, the
-    // one after moves down carrying its own, and the removed row's text goes.
-    fireEvent.click(screen.getByLabelText(`${en.removeModel} 2`))
-    expect(screen.getByLabelText<HTMLInputElement>(`${en.modelId} 1`).value).toBe('first')
-    expect(screen.getByLabelText<HTMLInputElement>(`${en.contextWindow} 1`).value).toBe('1.')
-    expect(screen.getByLabelText<HTMLInputElement>(`${en.modelId} 2`).value).toBe('third')
-    expect(screen.getByLabelText<HTMLInputElement>(`${en.contextWindow} 2`).value).toBe('3.')
-  })
-
-  it('refuses two models sharing one id', () => {
-    mountCard()
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme' } })
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://acme.test/v1' } })
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'same' } })
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 2`), { target: { value: 'same' } })
-
-    // The adapter refuses a duplicate outright, so the form must not offer to
-    // write one.
-    expect(screen.getByText(`${en.model} 2: ${en.modelIdDuplicate}`)).toBeTruthy()
-    expect(buttonNamed(en.create).disabled).toBe(true)
-
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 2`), { target: { value: 'other' } })
-    expect(buttonNamed(en.create).disabled).toBe(false)
-  })
-
-  it('creates a model with no capacities, which the route\u2019s fallbacks size', async () => {
-    const { mutate, onClose } = mountCard()
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme' } })
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://acme.test/v1' } })
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'bare' } })
-
-    // A listing that discloses nothing but ids is enough to create a working
-    // provider; the adapter sizes what configuration leaves out.
-    expect(buttonNamed(en.create).disabled).toBe(false)
-    fireEvent.click(screen.getByText(en.create))
-
-    await waitFor(() => { expect(onClose).toHaveBeenCalledWith(true) })
-    expect(firstMutate(mutate).ops[0]?.value).toMatchObject({ models: [{ id: 'bare' }] })
-  })
-
-  it('refuses to create until the route, endpoint, and a model are usable', () => {
-    mountCard()
-    expect(buttonNamed(en.create).disabled).toBe(true)
-
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'Acme Gateway' } })
-    expect(screen.getByText(en.customRouteInvalid)).toBeTruthy()
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'openai' } })
-    expect(screen.getByText(en.customRouteTaken)).toBeTruthy()
-
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme' } })
-    expect(screen.getByText(en.customNeedsBaseUrl)).toBeTruthy()
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://acme.test/v1' } })
-    expect(screen.getByText(en.customNeedsModels)).toBeTruthy()
-    expect(buttonNamed(en.create).disabled).toBe(true)
-
-    // A model row with no id is not a model.
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    expect(buttonNamed(en.create).disabled).toBe(true)
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'm' } })
-    expect(buttonNamed(en.create).disabled).toBe(false)
-  })
-
-  it('surfaces a refused write without closing', async () => {
-    const refused = vi.fn(() => Promise.resolve(remoteFail('read-only settings', 'settings/rejected')))
-    const { onClose } = mountCard({ operations: operationsWith(scriptedFace({ mutate: refused }).face) })
-
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme' } })
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://acme.test/v1' } })
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'm' } })
-    fireEvent.click(screen.getByText(en.create))
-
-    await screen.findByText('read-only settings')
-    expect(onClose).not.toHaveBeenCalled()
-  })
-
-  it('translates a create refused by a newer namespace revision', async () => {
-    const conflicting = vi.fn(() => Promise.resolve(remoteFail('changed since it was read', 'settings/conflict')))
-    const { onClose } = mountCard({ operations: operationsWith(scriptedFace({ mutate: conflicting }).face) })
-
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme' } })
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://acme.test/v1' } })
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'm' } })
-    fireEvent.click(screen.getByText(en.create))
-
-    await screen.findByText(en.conflict)
-    expect(onClose).not.toHaveBeenCalled()
-  })
-
-  it('reports a stored profile whose key write was refused', async () => {
-    const set = vi.fn(() => Promise.resolve(remoteFail('credential is read-only')))
-    const { onClose } = mountCard({ operations: operationsWith(scriptedFace({ set }).face) })
-
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme' } })
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://acme.test/v1' } })
-    fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: 'k' } })
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'm' } })
-    fireEvent.click(screen.getByText(en.create))
-
-    await screen.findByText('credential is read-only')
-    expect(onClose).not.toHaveBeenCalled()
-  })
-
-  it('creates with the chosen protocol and no display name', async () => {
-    const { mutate, onClose } = mountCard()
-    const baseUrl = screen.getByLabelText<HTMLInputElement>(en.baseUrl)
-    const protocol = screen.getByLabelText(en.customApi)
-
-    expect(baseUrl.placeholder).toBe('https://gateway.example/v1')
-    fireEvent.change(protocol, { target: { value: 'openai-responses' } })
-    expect(baseUrl.placeholder).toBe('https://gateway.example/v1')
-
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme' } })
-    fireEvent.change(baseUrl, { target: { value: 'https://acme.test/anthropic' } })
-    fireEvent.change(protocol, { target: { value: 'anthropic-messages' } })
-    expect(baseUrl.placeholder).toBe('https://gateway.example')
-    expect(baseUrl.value).toBe('https://acme.test/anthropic')
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'm' } })
-    fireEvent.click(screen.getByText(en.create))
-
-    await waitFor(() => { expect(onClose).toHaveBeenCalledWith(true) })
-    // No display name configured means none stored; the route id is the name.
-    // No key typed means no reference either, matching the editor: the route
-    // keeps its provider-native auth path instead of resolving a reference
-    // nothing ever sets. The with-key case is covered above.
-    expect(firstMutate(mutate).ops[0]?.value).toEqual({
-      api: 'anthropic-messages',
-      baseURL: 'https://acme.test/anthropic',
-      models: [{ id: 'm' }],
-    })
-  })
-
-  it('offers no protocol when the namespace declares none', () => {
-    mountCard({ protocols: [] })
-    expect(screen.getByLabelText<HTMLSelectElement>(en.customApi).value).toBe('')
-  })
-
-  it('closes without writing on cancel, and honors a read-only deployment', () => {
-    const { onClose, mutate } = mountCard()
-    fireEvent.click(screen.getByText(en.cancel))
-    expect(onClose).toHaveBeenCalledWith(false)
-    expect(mutate).not.toHaveBeenCalled()
-    cleanup()
-
-    mountCard({ readOnly: true })
-    expect(screen.getByLabelText<HTMLInputElement>(en.customRoute).disabled).toBe(true)
-    expect(buttonNamed(en.create).disabled).toBe(true)
-  })
-
-  it('closes the add card when an existing row is opened for editing', async () => {
-    await mountSection({ providers: { openai: { baseURL: 'https://proxy.example/v1' } } })
-
-    openCustomMode()
-    expect(screen.getByRole('textbox', { name: en.customRoute })).toBeTruthy()
-
-    // Two cards at once would each be closable by the other: whichever one is
-    // dismissed clears the shared state and discards the other's draft.
-    openEditor('openai')
-    expect(screen.queryByRole('tablist')).toBeNull()
-    expect(screen.queryByRole('textbox', { name: en.customRoute })).toBeNull()
-  })
-
-  it('reaches the custom form from the section and returns to the button on cancel', async () => {
-    await mountSection()
-
-    openCustomMode()
-    expect(screen.getByRole('textbox', { name: en.customRoute })).toBeTruthy()
-
-    fireEvent.click(screen.getByText(en.cancel))
-    await waitFor(() => { expect(screen.queryByRole('textbox', { name: en.customRoute })).toBeNull() })
-    expect(screen.getByRole('button', { name: en.add })).toBeTruthy()
-  })
-
-  it('names each protocol by its product name and falls back to the identifier of an unknown one', () => {
-    mountCard({ protocols: [...PROTOCOLS, 'google-generative-ai'] })
-    const protocol = screen.getByLabelText<HTMLSelectElement>(en.customApi)
-    const labels = [...protocol.options].map(option => [option.value, option.textContent])
-    expect(labels).toEqual([
-      ['openai-completions', en.protocolOpenAiCompletions],
-      ['openai-responses', en.protocolOpenAiResponses],
-      ['anthropic-messages', en.protocolAnthropicMessages],
-      ['google-generative-ai', 'google-generative-ai'],
-    ])
-  })
-
-  it('refuses an unusable key on the field and blocks creation', () => {
-    const { mutate, set } = mountCard()
-
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme-gateway' } })
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://gateway.acme.example/v1' } })
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'acme-large' } })
-    fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: 'sk-\u{1F600}' } })
-
-    // A hand-declared route reaches the same judgement as an edited one, so a
-    // key that no header can carry never becomes a profile plus a bad secret.
-    expect(screen.getByText(en.keyIllegalCharacters)).toBeTruthy()
-    expect(buttonNamed(en.create).disabled).toBe(true)
-    expect(mutate).not.toHaveBeenCalled()
-    expect(set).not.toHaveBeenCalled()
-  })
-
-  it('stays silent about the other gates when only the key is refused', () => {
-    mountCard()
-
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme-gateway' } })
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://gateway.acme.example/v1' } })
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'acme-large' } })
-    fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: 'sk-\u{1F600}' } })
-
-    // Route, endpoint, and models are all satisfied, so answering with the
-    // next unmet gate would print a second, false fault beside the real one.
-    expect(screen.getByText(en.keyIllegalCharacters)).toBeTruthy()
-    expect(screen.queryByText(en.customNeedsModels)).toBeNull()
-    expect(screen.queryByText(en.customNeedsBaseUrl)).toBeNull()
-  })
-
-  it('tells a whitespace-only key what a blank field means on a create card', () => {
-    const { mutate } = mountCard()
-
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme-gateway' } })
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://gateway.acme.example/v1' } })
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'acme-large' } })
-    fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: '   ' } })
-
-    // There is no stored key to keep here, so the blank case says the thing
-    // that is true of a route being declared: it may authenticate elsewhere.
-    expect(screen.getByText(en.keyBlankNew)).toBeTruthy()
-    expect(screen.queryByText(en.keyBlank)).toBeNull()
-    expect(buttonNamed(en.fetchModels).title).toBe(en.keyBlankNew)
-    expect(buttonNamed(en.create).disabled).toBe(true)
-    expect(mutate).not.toHaveBeenCalled()
-  })
-
-  it('creates without a key when the route authenticates some other way', async () => {
-    const { set, onClose } = mountCard()
-
-    fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'ambient-gateway' } })
-    fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://gateway.acme.example/v1' } })
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'acme-large' } })
-    fireEvent.click(screen.getByText(en.create))
-
-    await waitFor(() => { expect(onClose).toHaveBeenCalledWith(true) })
-    expect(set).not.toHaveBeenCalled()
-  })
 })
 
 describe('API key field', () => {
@@ -1646,21 +1081,5 @@ describe('API key field', () => {
 
     await waitFor(() => { expect(discover).toHaveBeenCalled() })
     expect(lastProbe(discover)).toMatchObject({ apiKey: 'sk-abc' })
-  })
-
-  it('reloads the section after creating a hand-declared provider', async () => {
-    const { controller, mutate } = await mountSection()
-    const load = vi.spyOn(controller, 'load')
-
-    openCustomMode()
-    fireEvent.change(screen.getByRole('textbox', { name: en.customRoute }), { target: { value: 'acme' } })
-    fireEvent.change(screen.getByRole('textbox', { name: en.baseUrl }), { target: { value: 'https://acme.test/v1' } })
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'm' } })
-    fireEvent.click(screen.getByText(en.create))
-
-    await waitFor(() => { expect(mutate).toHaveBeenCalledOnce() })
-    await waitFor(() => { expect(load).toHaveBeenCalledOnce() })
-    expect(screen.queryByRole('textbox', { name: en.customRoute })).toBeNull()
   })
 })

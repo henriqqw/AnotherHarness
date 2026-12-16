@@ -18,6 +18,7 @@
  */
 
 import type {} from '@anotherharness/ah-client-ui-slots'
+import type { StateDotState } from '@anotherharness/ah-client-ui-primitives'
 import type { ProviderDirectoryEntry } from './store.ts'
 
 declare module '@anotherharness/ah-client-ui-slots' {
@@ -33,6 +34,12 @@ declare module '@anotherharness/ah-client-ui-slots' {
     'settings.models.provider-card': { kind: 'keyed'; scope: 'root'; owner: ProviderCardExtrasOwnerProps }
     /** Optional account login choice before the credential editor. */
     'settings.models.sign-in': { kind: 'single'; scope: 'root'; owner: { complete: () => void; useApiKey: () => void } }
+    /**
+     * Ordered extension area above the provider rows, such as the Combos
+     * section. It receives the footer's owner props. Without a registrant the
+     * area renders nothing.
+     */
+    'settings.models.top': { kind: 'list'; scope: 'root'; owner: ModelsFooterOwnerProps }
     /**
      * Ordered extension area after the provider rows and the add controls.
      * Without a registrant the area renders nothing.
@@ -51,8 +58,20 @@ export interface ProviderCardExtrasOwnerProps {
   keyConfigured: boolean
 }
 
-/** Owner share of the footer area (the section supplies nothing). */
+/** The latest health check of one provider route, as the page shows it. */
+export interface ProviderHealthView {
+  /** Dot state: `done` for `ok`, `ongoing` while a check runs, `warning` for `rate-limited` and `unverifiable`, `error` otherwise. */
+  readonly state: StateDotState
+  /** Localized status line, such as "Connected · 214 ms · 63 models". */
+  readonly label: string
+}
+
+/** Owner share of the top and footer areas. */
 export interface ModelsFooterOwnerProps {
-  /** Marker field: footer owner props are intentionally empty. */
-  children?: never
+  /**
+   * The latest health check of each provider route checked since the page
+   * loaded, keyed by route id. A route never checked has no entry. Checks run
+   * only on the user's Test or Check all, and nothing is persisted.
+   */
+  readonly health: ReadonlyMap<string, ProviderHealthView>
 }

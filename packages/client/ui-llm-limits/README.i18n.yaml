@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-llm-limits/README.md
 /:
-  en: 4260395815e9eeaf
-  zh: bbafb8351b1f712d
+  en: 89e378141b16d166
+  zh: 1bcff7013431cda2
 /anotherharness-ah-client-ui-llm-limits:
   en: c08c4665d58eb4fa
   zh: 41efbf51250fc225
 /anotherharness-ah-client-ui-llm-limits/summary:
-  en: f901dd3b065d940c
-  zh: dfb01fd6658b2101
+  en: a8391c384b4459ae
+  zh: 2690a5cbbb3b5b07
 /anotherharness-ah-client-ui-llm-limits/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -26,21 +26,24 @@
 /anotherharness-ah-client-ui-llm-limits/use-this-package/the-resume-action:
   en: c50c6dab5f81a036
   zh: 90fa92a57ee7904d
+/anotherharness-ah-client-ui-llm-limits/use-this-package/combos:
+  en: bbc35466f7b391a2
+  zh: 5f4b1b248a79f29e
 /anotherharness-ah-client-ui-llm-limits/use-this-package/fallback-models:
-  en: c9b1fac5ab86db35
-  zh: b92138b5c6f5f60d
+  en: e100df1eb8f86000
+  zh: 8686dcc89e6ba966
 /anotherharness-ah-client-ui-llm-limits/understand-the-implementation:
   en: 42b15ac6321706aa
   zh: 4ed0861911abaf5d
 /anotherharness-ah-client-ui-llm-limits/understand-the-implementation/design-concept:
-  en: 4d74d3b9d7a75a16
-  zh: 2dd9fcae45d45ab0
+  en: b546770d3a04eef0
+  zh: d474d2508d55997c
 /anotherharness-ah-client-ui-llm-limits/understand-the-implementation/source-map:
-  en: 6c52daec23315a1c
-  zh: 58fc16a9116aa48e
+  en: 8f363e99addc4cab
+  zh: a7729a0a786c0dc6
 /anotherharness-ah-client-ui-llm-limits/further-exploration:
-  en: 0380e5f803166a08
-  zh: 7c794118c1fdfaad
+  en: 25c31437fc4ccbb0
+  zh: b7a395313753d10e
 /anotherharness-ah-client-ui-llm-limits/model-experience:
   en: 19a5d497d7bb0ea4
   zh: 4275c0b1e4143a5b

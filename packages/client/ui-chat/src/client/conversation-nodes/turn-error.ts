@@ -14,13 +14,37 @@ declare module '../contract/chat-nodes.ts' {
 
 interface TurnErrorState {
   readonly turn: number
-  readonly failure?: {
+  readonly failure: {
     readonly seq: number
     readonly time: number
     readonly message: string
     readonly code?: string
     readonly resetAt?: number
   }
+  /** Provider route of the last request header logged before the failure. */
+  readonly provider?: string
+}
+
+/** The route one `request/header` names. */
+interface RequestRouteState {
+  readonly provider: string
+}
+
+/** Kind of the state-only Definition that remembers each request header's route. */
+const REQUEST_ROUTE = 'request-route'
+
+/**
+ * State-only request-route Definition: one Context per `request/header`, so a
+ * later failure reads the route its turn last requested through the reader.
+ */
+export const requestRouteDefinition: ConversationNodeDefinition<RequestRouteState> = {
+  kind: REQUEST_ROUTE,
+  match: event => event.type === 'request/header' ? { id: String(event.seq), role: 'start' } : null,
+  start: (_context, match) => {
+    if (match.event.type !== 'request/header') throw new Error('request-route start requires request/header')
+    return { provider: match.event.data.header.config.provider }
+  },
+  update: context => context.state,
 }
 
 function lastStep(context: ConversationNodeContext<TurnErrorState>): number {
@@ -48,13 +72,6 @@ function failureFrom(match: ConversationMatch): TurnErrorState['failure'] | unde
   }
 }
 
-function fallbackState(context: ConversationNodeContext<TurnErrorState>): TurnErrorState | undefined {
-  const end = context.matches.find(match => failureFrom(match) !== undefined)
-  if (end?.event.type !== 'turn/end') return undefined
-  const failure = failureFrom(end)
-  if (failure === undefined) return undefined
-  return { turn: end.event.data.turn, failure }
-}
 
 /**
  * Terminal turn failure Definition. Retries run inside the failing turn, so the
@@ -64,26 +81,32 @@ function fallbackState(context: ConversationNodeContext<TurnErrorState>): TurnEr
 export const turnErrorDefinition: ConversationNodeDefinition<TurnErrorState> = {
   kind: 'turn-error',
   target: 'chat',
+  // The failing turn/end starts the Context, so its reader sees the request
+  // headers logged before it.
   match: (event) => {
-    if (event.type === 'turn/start') return { id: String(event.data.turn), role: 'start' }
     if (event.type === 'turn/end' && (event.data.reason.kind === 'error'
       || (event.data.reason.kind === 'aborted' && event.data.reason.reason.kind === 'hook'
         && event.data.reason.reason.reason === 'deepseek-account/signed-out'))) {
-      return { id: String(event.data.turn), role: 'update' }
+      return { id: String(event.data.turn), role: 'start' }
     }
     return null
   },
-  start: (_context, match) => {
-    if (match.event.type !== 'turn/start') throw new Error('turn-error start requires turn/start')
-    return { turn: match.event.data.turn }
-  },
-  update: (context, match) => {
+  start: (_context, match, reader) => {
     const failure = failureFrom(match)
-    return failure === undefined ? context.state : { ...context.state, failure }
+    if (match.event.type !== 'turn/end' || failure === undefined) {
+      throw new Error('turn-error start requires a failed turn/end')
+    }
+    const provider = reader.previous<RequestRouteState>(REQUEST_ROUTE)?.state.provider
+    return {
+      turn: match.event.data.turn,
+      failure,
+      ...provider === undefined ? {} : { provider },
+    }
   },
+  update: context => context.state,
   buildViewNode: (context) => {
-    const state = context.state ?? fallbackState(context)
-    if (state?.failure === undefined) return null
+    const state = context.state
+    if (state === undefined) return null
     const failure = state.failure
     const node: TurnErrorNode = {
       kind: 'turn-error',
@@ -94,6 +117,7 @@ export const turnErrorDefinition: ConversationNodeDefinition<TurnErrorState> = {
       message: failure.message,
       ...failure.code === undefined ? {} : { code: failure.code },
       ...failure.resetAt === undefined ? {} : { resetAt: failure.resetAt },
+      ...state.provider === undefined ? {} : { provider: state.provider },
     }
     return chatNode(context, 'turn-error', node.seq, node)
   },
@@ -104,5 +128,6 @@ export const turnErrorDefinition: ConversationNodeDefinition<TurnErrorState> = {
  * @param ctx - owning UI Conversation context.
  */
 export function registerTurnErrorConversationNode(ctx: Context): void {
+  ctx.uiConversation.events.register(requestRouteDefinition)
   ctx.uiConversation.events.register(turnErrorDefinition)
 }

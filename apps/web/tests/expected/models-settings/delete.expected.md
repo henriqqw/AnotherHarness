@@ -1,6 +1,6 @@
-- dialog "删除 minimax-cn？":
-  - heading "删除 minimax-cn？" [level=2]
+- dialog "移除 MiniMax CN (minimax-cn)？":
+  - heading "移除 MiniMax CN (minimax-cn)？" [level=2]
   - button "关闭"
-  - paragraph: 删除 minimax-cn 会移除其配置和存储的 API 密钥。
+  - paragraph: 撤销提示结束后将移除 MiniMax CN (minimax-cn) 及其存储的 API 密钥。
   - button "取消"
-  - button "删除 minimax-cn"
+  - button "移除"

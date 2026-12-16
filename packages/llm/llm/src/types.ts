@@ -270,6 +270,13 @@ export interface LlmConfigurableProvider {
   declared?: boolean
   /** Configuration diagnostic for repair; unaffected models may remain serviceable. */
   error?: string
+  /**
+   * Base URL the route's requests go to, when the adapter knows it from
+   * configuration or its installed catalog without a network call.
+   */
+  baseURL?: string
+  /** Wire protocol the route speaks, when the adapter knows one for the whole route. */
+  api?: string
 }
 
 /**
@@ -309,6 +316,8 @@ declare module '@anotherharness/ah-typert-protocol' {
     'llm/model-discovery-rejected': {
       readonly settingsNs: string
       readonly baseURL?: string
+      /** HTTP status the endpoint answered, when it answered with a failure status. */
+      readonly status?: number
     }
   }
 }

@@ -145,6 +145,11 @@ export interface TurnErrorNode {
    * `QUOTA`, and `ACCOUNT_QUOTA` failures whose delay is a positive finite number.
    */
   resetAt?: number
+  /**
+   * Provider route of the last `request/header` logged before the failure,
+   * when the loaded window holds one; the route the failed request went to.
+   */
+  provider?: string
 }
 
 /** Durable notice for a turn ended by the per-request output-token cap. */

@@ -8,6 +8,7 @@
     - tab "轨迹"
 - text: 只回复 MESSAGES_WEB_READY，不调用工具。 {{clock}}
 - button "复制"
+- button "编辑消息"
 - status: 已完成
 - button "已完成，用时 {{duration}}" [disabled]
 - paragraph: MESSAGES_WEB_READY
@@ -15,6 +16,7 @@
 - button "好的回答"
 - button "有问题的回答"
 - button "在新对话中分支"
+- button "回退到此处"
 - button "用量 8.2K tok"
 - text: {{clock}}
 - textbox "发消息或创建任务, / 调用指令, @ 文件或对话"

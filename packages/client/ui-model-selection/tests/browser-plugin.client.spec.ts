@@ -259,6 +259,18 @@ describe('ui-model-selection dual entry', () => {
     }
   })
 
+  it('AC-5: the seat\'s Manage models opens the Models page through settingsNavigation when the shell provides it', async () => {
+    const b = await bench()
+    b.mint('s1')
+    const seatFace = b.seat().inject!(sid('s1'))
+    // Without the Settings shell the item does nothing.
+    expect(() => { seatFace.manageModels?.() }).not.toThrow()
+    const open = vi.fn()
+    b.ctx.provide('settingsNavigation', { open } as never)
+    seatFace.manageModels?.()
+    expect(open).toHaveBeenCalledWith({ section: 'models' })
+  })
+
   it('a seat selection is the current the popup marks active next — one shared state', async () => {
     const b = await bench()
     b.mint('s1')

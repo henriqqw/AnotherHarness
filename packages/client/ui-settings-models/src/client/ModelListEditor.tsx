@@ -48,11 +48,10 @@ export interface ProbeTarget {
   /** Settings namespace whose adapter family answers. */
   settingsNs: string
   /**
-   * Route being edited, when the card edits one. An adapter that already
-   * describes it answers from its own registry, so such a card can ask without
-   * an endpoint at all.
+   * Route being edited. An adapter that already describes it answers from
+   * its own registry, so the card can ask without an endpoint at all.
    */
-  provider?: string
+  provider: string
   /** Endpoint as the form currently shows it. */
   baseURL?: string
   /** Wire protocol the form names, when it names one. */
@@ -90,13 +89,6 @@ export interface ModelListEditorProps {
   t: (key: keyof typeof en) => string
   /** Disable every control (read-only deployment or a pending write). */
   disabled: boolean
-  /**
-   * Called once per change with whether an endpoint interrogation is in
-   * flight. The owning card folds it into its own busy state so the surface
-   * around the card — a mode switch, say — can refuse to move while the
-   * answer, and the picker it opens, is still bound for this list.
-   */
-  onBusyChange: (busy: boolean) => void
 }
 
 /** The two token counts edited as K/M-suffixed text behind a row's disclosure. */
@@ -129,8 +121,12 @@ function capacitySpelling(value: number | undefined): string {
   return value === undefined ? '' : formatCapacity(value)
 }
 
-/** Adopt a candidate, preserving disclosed capacities and input types. */
-function adopt(candidate: LlmDiscoveredModel): ModelDraft {
+/**
+ * Adopt a candidate, preserving disclosed capacities and input types.
+ * @param candidate - one model an endpoint listed.
+ * @returns the profile model row.
+ */
+export function adopt(candidate: LlmDiscoveredModel): ModelDraft {
   return {
     id: candidate.id,
     ...candidate.name === undefined ? {} : { name: candidate.name },
@@ -146,10 +142,9 @@ function adopt(candidate: LlmDiscoveredModel): ModelDraft {
  * @returns the model-list editor.
  */
 export function ModelListEditor(props: ModelListEditorProps): ReactNode {
-  const { models, onChange, probe, operations, t, disabled, onBusyChange } = props
+  const { models, onChange, probe, operations, t, disabled } = props
   const { catalogProvider } = props
   const [busy, setBusy] = useState(false)
-  useEffect(() => { onBusyChange(busy) }, [busy, onBusyChange])
   const [failure, setFailure] = useState<string | undefined>(undefined)
   const [inheritedCatalog, setInheritedCatalog] = useState<{
     provider: string
@@ -236,8 +231,8 @@ export function ModelListEditor(props: ModelListEditorProps): ReactNode {
     setFailure(undefined)
     try {
       const answer = await operations.discoverModels(probe.settingsNs, {
-        ...probe.provider === undefined ? {} : { provider: probe.provider },
-        ...probe.baseURL === undefined || probe.baseURL.length === 0 ? {} : { baseURL: probe.baseURL },
+        provider: probe.provider,
+        ...probe.baseURL === undefined ? {} : { baseURL: probe.baseURL },
         ...probe.api === undefined ? {} : { api: probe.api },
         ...probe.apiKey === undefined ? {} : { apiKey: probe.apiKey },
       })
@@ -312,9 +307,6 @@ export function ModelListEditor(props: ModelListEditorProps): ReactNode {
     })
   }
 
-  // A route the adapter already describes answers without an endpoint; only a
-  // draft with neither has nothing to ask about.
-  const askable = probe.provider !== undefined || (probe.baseURL !== undefined && probe.baseURL.length > 0)
   return (
     <section className={styles['modelCatalog']} aria-label={t('models')}>
       <div className={styles['modelListHead']}>
@@ -343,10 +335,8 @@ export function ModelListEditor(props: ModelListEditorProps): ReactNode {
         <button
           type="button"
           className={styles['linkButton']}
-          disabled={disabled || busy || !askable || props.probeBlocked !== undefined}
-          title={props.probeBlocked !== undefined
-            ? t(props.probeBlocked)
-            : askable ? undefined : t('fetchNeedsBaseUrl')}
+          disabled={disabled || busy || props.probeBlocked !== undefined}
+          title={props.probeBlocked === undefined ? undefined : t(props.probeBlocked)}
           onClick={() => { void fetchModels() }}
         >
           {busy ? t('fetching') : t('fetchModels')}

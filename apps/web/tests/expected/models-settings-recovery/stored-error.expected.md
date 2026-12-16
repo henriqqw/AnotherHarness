@@ -18,43 +18,48 @@
       - button "用量"
   - button "打开配置文件"
   - button "关闭"
-  - heading "模型" [level=2]
-  - paragraph: 填入各提供商的 API 密钥即可使用其模型。
-  - list:
-    - listitem:
-      - text: openrouter
-      - button "编辑 openrouter": 编辑
-      - button "删除 openrouter": 删除
-      - alert: "llm-pi-ai: provider \"openrouter\" model \"111\" needs an api; the installed catalog does not describe it, so set the route's api to the wire protocol its endpoint speaks"
-    - listitem:
-      - text: zai
-      - button "编辑 zai": 编辑
-      - button "删除 zai": 删除
-    - listitem:
-      - text: acme-gateway 自定义
-      - button "编辑 acme-gateway": 编辑
-      - button "删除 acme-gateway": 删除
-      - alert: "llm-pi-ai: provider \"acme-gateway\" model \"custom-model\" needs an api; the installed catalog does not describe it, so set the route's api to the wire protocol its endpoint speaks"
-  - button "添加模型提供商"
-  - region "提供方限额后继续":
-    - text: 提供方限额后继续 当提供方报告速率限制或配额的重置时间时，在该时间继续对话。
-    - tablist "继续方式":
-      - tab "关闭"
-      - tab "询问" [selected]
-      - tab "自动"
-    - tabpanel "询问": 在失败的轮次上提供继续按钮。
-  - region "备用模型":
-    - text: 备用模型 当前模型触发速率或配额限制时，对话会在此列表中第一个可用的模型上继续，并在原模型限制重置后切回。 没有备用模型。受限的请求会像以前一样失败。 提供方
-    - combobox "提供方":
-      - option "zai" [selected]
-      - option "DeepSeek"
-    - text: 模型
-    - combobox "模型":
-      - option "GLM-4.7" [selected]
-      - option "GLM-5-Turbo"
-      - option "GLM-5.2"
-      - option "GLM-5.2 Highspeed"
-      - option "GLM-5.3"
-      - option "GLM-5.3-Flash"
-      - option "GLM-5.3 Highspeed"
-    - button "添加"
+  - region "模型":
+    - heading "模型" [level=2]
+    - paragraph: 管理提供商、其 API 密钥，以及可选用的模型组合。
+    - button "全部检查"
+    - button "添加提供商"
+    - region "组合":
+      - heading "组合" [level=3]
+      - paragraph: 命名的模型列表，按顺序尝试，可像单个模型一样在输入框中选择。
+      - button "新建组合"
+      - paragraph: 还没有组合
+      - paragraph: 组合会按你设定的顺序尝试模型，并在某个模型触发限制时切换到下一个。
+    - region "提供商":
+      - heading "提供商" [level=3]
+      - paragraph: “测试”会向该提供商发送一个不消耗 token 的请求；在你点击之前不会检查任何内容。
+      - list:
+        - listitem:
+          - text: OpenRouter
+          - paragraph: openrouter.ai
+          - button "测试 OpenRouter (openrouter)": 测试
+          - button "编辑 OpenRouter (openrouter)": 编辑
+          - button "OpenRouter (openrouter) 的更多操作"
+          - alert: "llm-pi-ai: provider \"openrouter\" model \"111\" needs an api; the installed catalog does not describe it, so set the route's api to the wire protocol its endpoint speaks"
+        - listitem:
+          - text: Z.AI
+          - paragraph: api.z.ai · 7 个模型
+          - button "测试 Z.AI (zai)": 测试
+          - button "编辑 Z.AI (zai)": 编辑
+          - button "Z.AI (zai) 的更多操作"
+        - listitem:
+          - text: acme-gateway 自定义
+          - paragraph: gateway.example
+          - button "测试 acme-gateway": 测试
+          - button "编辑 acme-gateway": 编辑
+          - button "acme-gateway 的更多操作"
+          - alert: "llm-pi-ai: provider \"acme-gateway\" model \"custom-model\" needs an api; the installed catalog does not describe it, so set the route's api to the wire protocol its endpoint speaks"
+    - region "提供方限额后继续":
+      - text: 提供方限额后继续 当提供方报告速率限制或配额的重置时间时，在该时间继续对话。
+      - tablist "继续方式":
+        - tab "关闭"
+        - tab "询问" [selected]
+        - tab "自动"
+      - tabpanel "询问": 在失败的轮次上提供继续按钮。
+    - text: 其他模型的备用模型
+    - paragraph: 非组合模型触发速率或配额限制时，对话会在此列表中第一个可用的模型上继续，并在原模型限制重置后切回。
+    - button "展开"

@@ -59,7 +59,7 @@ import type {
 } from '@anotherharness/ah-llm'
 import type { AttachmentStore, ImageAttachmentRef } from '@anotherharness/ah-attachment'
 import { idleWatchdog, timeoutOf } from '@anotherharness/ah-timeout'
-import { catalogProvider } from './catalog.ts'
+import { catalogDisplayName, catalogProvider } from './catalog.ts'
 import type { ResolvedPiAiProviderProfile } from './config.ts'
 import { toPiContext } from './context.ts'
 import { routeEndpoint, routeHealthRequest } from './health.ts'
@@ -281,7 +281,7 @@ export class PiAiAdapter extends LlmAdapter {
     // The configured name, not the route key: `displayName` exists so a
     // deployment can label a route, and a label only the configuration surface
     // reads would leave every selector showing the raw key.
-    return { id: provider, name: this.current().profiles.get(provider)?.displayName ?? provider }
+    return { id: provider, name: this.current().profiles.get(provider)?.displayName ?? catalogDisplayName(provider) }
   }
 
   override providerRetryPolicy(provider: string): ResolvedRetryPolicy | undefined {

@@ -75,6 +75,8 @@ export type { UnsavedChangesFooterProps } from './settings-page/UnsavedChangesFo
 export { OverflowMenu } from './settings-page/OverflowMenu.tsx'
 export type { OverflowMenuConfirm, OverflowMenuItem, OverflowMenuProps } from './settings-page/OverflowMenu.tsx'
 export { UNDO_HOLD_MS, UndoToast, useDeferredRemoval } from './settings-page/deferred-removal.tsx'
+export { ProviderGlyph, providerMonogram, providerSwatch } from './settings-page/ProviderGlyph.tsx'
+export type { ProviderGlyphProps } from './settings-page/ProviderGlyph.tsx'
 export type { DeferredRemoval } from './settings-page/deferred-removal.tsx'
 export { fileSizeText } from './file-size.ts'
 export { writeClipboard } from './clipboard.ts'

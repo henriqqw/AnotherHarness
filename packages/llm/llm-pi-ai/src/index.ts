@@ -66,7 +66,7 @@ import type {} from '@anotherharness/ah-fs'
 import { deepEqualJson } from '@anotherharness/ah-util-values'
 import { PiAiAdapter } from './adapter.ts'
 import { authContextFrom, credentialStoreFrom } from './auth.ts'
-import { catalogProviderIds } from './catalog.ts'
+import { catalogDisplayName, catalogModels, catalogProvider, catalogProviderIds } from './catalog.ts'
 import { assertServiceable, Config, resolveProfiles } from './config.ts'
 import type { ResolvedPiAiProviderProfile } from './config.ts'
 import { discoverModels } from './discovery.ts'
@@ -114,6 +114,29 @@ function registrationFacts(profiles: ReadonlyMap<string, ResolvedPiAiProviderPro
 }
 
 /**
+ * The endpoint a directory entry reports: the profile's `baseURL` and `api`,
+ * else the installed catalog provider's base URL and its first model's base
+ * URL and protocol. Read from configuration and the installed catalog only.
+ * @param provider - provider route key.
+ * @param profile - the route's resolved profile, when one is configured.
+ * @returns the known `baseURL` and `api` fields.
+ */
+function directoryEndpoint(
+  provider: string,
+  profile: ResolvedPiAiProviderProfile | undefined,
+): Pick<LlmConfigurableProvider, 'baseURL' | 'api'> {
+  const first = catalogModels(provider).values().next().value
+  // Some catalog entries leave the endpoint empty for the profile to supply.
+  const baseURL = [profile?.baseURL, catalogProvider(provider)?.baseUrl, first?.baseUrl]
+    .find(candidate => candidate !== undefined && candidate.length > 0)
+  const api = profile?.api ?? first?.api
+  return {
+    ...baseURL === undefined ? {} : { baseURL },
+    ...api === undefined ? {} : { api },
+  }
+}
+
+/**
  * The configurable-provider directory: every installed catalog route, plus
  * every route the current profiles declare. A hand-declared route has no
  * catalog entry, so without this union it would have no settings address and
@@ -127,7 +150,8 @@ function directoryEntries(
 ): LlmConfigurableProvider[] {
   const catalog = new Set(catalogProviderIds())
   const entries = new Map<string, LlmConfigurableProvider>()
-  const declare = (provider: string, displayName: string, error?: string): void => {
+  const declare = (provider: string, displayName: string, profile?: ResolvedPiAiProviderProfile): void => {
+    const endpoint = directoryEndpoint(provider, profile)
     entries.set(provider, {
       provider,
       displayName,
@@ -137,11 +161,12 @@ function directoryEntries(
       // narrowing a shipped provider's models stores a profile too, and that
       // route is still one pi-ai knows.
       declared: !catalog.has(provider),
-      ...error === undefined ? {} : { error },
+      ...endpoint,
+      ...profile?.catalogError === undefined ? {} : { error: profile.catalogError },
     })
   }
-  for (const provider of catalog) declare(provider, provider)
-  for (const [provider, profile] of profiles) declare(provider, profile.displayName, profile.catalogError)
+  for (const provider of catalog) declare(provider, catalogDisplayName(provider))
+  for (const [provider, profile] of profiles) declare(provider, profile.displayName, profile)
   return [...entries.values()]
 }
 
