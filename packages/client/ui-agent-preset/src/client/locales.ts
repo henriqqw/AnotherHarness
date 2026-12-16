@@ -11,7 +11,15 @@ export type AgentPresetSettingsKey =
   | 'headerHint'
   | 'nav'
   | 'sectionIntro'
-  | 'setDefault'
+  | 'use'
+  | 'moreActions'
+  | 'duplicate'
+  | 'edit'
+  | 'duplicateRequest'
+  | 'editRequest'
+  | 'customEmpty'
+  | 'customEmptyDescription'
+  | 'customEmptyNoCreator'
   | 'view'
   | 'presetStandardName'
   | 'presetStandardDescription'
@@ -27,7 +35,7 @@ export type AgentPresetSettingsKey =
   | 'switchRefused'
   | 'standardUnavailable'
   | 'close'
-  | 'creatorDraft'
+  | 'newPreset'
   | 'createPlugin'
   | 'createPluginDescription'
   | 'createPluginChecking'
@@ -44,8 +52,16 @@ export const en: Record<AgentPresetSettingsKey, string> = {
   headerHint: 'The agent preset chosen when this task started',
   nav: 'Agent presets',
 
-  setDefault: 'Set as new task default',
+  use: 'Use',
   view: 'View configuration',
+  moreActions: 'More actions',
+  duplicate: 'Duplicate',
+  edit: 'Edit',
+  duplicateRequest: 'Create a new custom agent preset that copies the “{name}” preset (id: {id}). Name the copy:',
+  editRequest: 'Edit my custom agent preset “{name}” (id: {id}). The change I want:',
+  customEmpty: 'No custom presets yet',
+  customEmptyDescription: 'Choose New preset, or duplicate a preset, and the agent helps you build one.',
+  customEmptyNoCreator: 'Presets you add to this deployment appear here.',
 
   presetStandardName: 'Standard mode',
   presetStandardDescription:
@@ -70,7 +86,7 @@ export const en: Record<AgentPresetSettingsKey, string> = {
 
   close: 'Close',
 
-  creatorDraft: 'Let the agent help me create a preset',
+  newPreset: 'New preset',
   createPlugin: 'Let the agent create a plugin',
   createPluginDescription: 'Enter Creator mode and make your own SQUID plugin',
   createPluginChecking: 'Checking whether Creator mode is available',
@@ -89,8 +105,16 @@ export const zh: Record<AgentPresetSettingsKey, string> = {
   headerHint: '本任务的 Agent 预设，在任务开始时确定',
   nav: 'Agent 预设',
 
-  setDefault: '设为新任务默认',
+  use: '使用',
   view: '查看配置',
+  moreActions: '更多操作',
+  duplicate: '创建副本',
+  edit: '编辑',
+  duplicateRequest: '复制「{name}」预设（id：{id}），创建一个新的自定义 Agent 预设。副本名称：',
+  editRequest: '编辑我的自定义 Agent 预设「{name}」（id：{id}）。我想做的修改：',
+  customEmpty: '还没有自定义预设',
+  customEmptyDescription: '选择「新建预设」或为已有预设创建副本，Agent 会帮你完成。',
+  customEmptyNoCreator: '添加到当前部署的预设会显示在这里。',
 
   presetStandardName: '标准模式',
   presetStandardDescription: '处理代码、文件和资料，适合大多数任务。Agent 会按需使用检索、编辑和终端等工具。',
@@ -111,7 +135,7 @@ export const zh: Record<AgentPresetSettingsKey, string> = {
 
   close: '关闭',
 
-  creatorDraft: '让 Agent 帮我创建预设模式',
+  newPreset: '新建预设',
   createPlugin: '让 Agent 创建插件',
   createPluginDescription: '进入创造模式，制作属于你的 SQUID 插件',
   createPluginChecking: '正在确认创造模式是否可用',

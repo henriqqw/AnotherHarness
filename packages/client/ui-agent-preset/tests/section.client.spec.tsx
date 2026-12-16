@@ -25,7 +25,8 @@ function view(partial: Partial<AgentPresetSectionState> = {}, startCreatorDraft?
     useWorkspaces: unusedHook, useResource: unusedHook,
     useAgentPresetSection: bindSnapshotSelector(store),
     useDeveloperTools: bindSnapshotSelector(developerTools),
-    t: key => translations.get(key) ?? key }
+    t: (key, params?: Record<string, unknown>) => Object.entries(params ?? {})
+      .reduce((text, [name, value]) => text.replace(`{${name}}`, String(value)), translations.get(key) ?? key) }
   render(outerClose === undefined ? <AgentPresetSection {...props} />
     : <Modal open onClose={outerClose} title="Settings" closeLabel="Close"><AgentPresetSection {...props} /></Modal>)
   return { ...actions, store, developerTools }
@@ -41,15 +42,15 @@ it.each([false, true])('offers Standard, Creator and custom defaults with Coding
     { id: 'minimal', isDefault: true }, { id: 'cordis', isDefault: false },
     { id: 'mine', name: 'Mine', isDefault: false },
   ] }, vi.fn(), undefined, enabled)
-  expect(screen.queryByRole('button', { name: `${en.setDefault}: ${en.presetPtcName}` }) !== null).toBe(enabled)
+  expect(screen.queryByRole('button', { name: `${en.use}: ${en.presetPtcName}` }) !== null).toBe(enabled)
   expect(screen.queryByRole('button', { name: `${en.inUse}: ${en.presetMinimalName}` }) !== null).toBe(enabled)
   for (const [id, name] of [['standard', en.presetStandardName], ['cordis', en.presetCordisName], ['mine', 'Mine']]) {
-    const button = screen.getByRole<HTMLButtonElement>('button', { name: `${en.setDefault}: ${name}` })
+    const button = screen.getByRole<HTMLButtonElement>('button', { name: `${en.use}: ${name}` })
     expect(button.disabled).toBe(false)
     fireEvent.click(button)
     expect(actions.makeDefault).toHaveBeenLastCalledWith(id)
   }
-  expect(screen.getByRole<HTMLButtonElement>('button', { name: en.creatorDraft }).disabled).toBe(false)
+  expect(screen.getByRole<HTMLButtonElement>('button', { name: en.newPreset }).disabled).toBe(false)
 })
 it('updates visible settings choices without writing defaults from the renderer', () => {
   const actions = view({ rows: [
@@ -70,65 +71,116 @@ it('updates visible settings choices without writing defaults from the renderer'
 })
 it.each(['ptc', 'minimal'])('keeps a named custom %s override selectable with Coding Tools off', (id) => {
   const actions = view({ rows: [{ id, name: 'My mode', isDefault: false }] }, undefined, undefined, false)
-  fireEvent.click(screen.getByRole('button', { name: `${en.setDefault}: My mode` }))
+  fireEvent.click(screen.getByRole('button', { name: `${en.use}: My mode` }))
   expect(actions.makeDefault).toHaveBeenCalledWith(id)
 })
 it('reads the roster once and sets a default from the card body', async () => {
   const actions = view()
   expect(screen.queryByRole('switch')).toBeNull()
-  fireEvent.click(screen.getByRole('button', { name: `${en.setDefault}: Mine` }))
+  fireEvent.click(screen.getByRole('button', { name: `${en.use}: Mine` }))
   expect(actions.makeDefault).toHaveBeenCalledWith('mine')
   await waitFor(() =>{  expect(actions.load).toHaveBeenCalledOnce() })
   expect(screen.queryByRole('button', { name: /^Edit plugins/ })).toBeNull()
 })
-it('replaces the default preset group tag with its new-task default status', () => {
+it('AC-20 marks the new-task default on its Use control and shows no badge on a healthy card', () => {
   view()
   const standard = rowFor('standard')
+  const inUse = within(standard).getByRole<HTMLButtonElement>('button', { name: `${en.inUse}: ${en.presetStandardName}` })
+  expect(inUse.getAttribute('aria-pressed')).toBe('true')
+  expect(inUse.disabled).toBe(true)
   expect(within(standard).queryByText(en.builtInGroup)).toBeNull()
-  expect(within(standard).getByText(en.inUse)).toBeTruthy()
-  expect(within(standard).queryByText(en.setDefault)).toBeNull()
-  expect(within(rowFor('mine')).getByText(en.customGroup)).toBeTruthy()
+  expect(within(rowFor('mine')).queryByText(en.customGroup)).toBeNull()
+  expect(document.querySelectorAll('[data-settings-row="preset:standard"], [data-settings-row="preset:mine"]')).toHaveLength(2)
 })
-it('omits an empty group instead of leaving a heading behind', () => {
-  view({ rows: [{ id: 'standard', isDefault: true }] })
-  expect(screen.getByRole('heading', { name: en.builtInGroup })).toBeTruthy()
-  expect(screen.queryByRole('heading', { name: en.customGroup })).toBeNull()
+it('AC-20 shows each title in full, wrapped rather than truncated, with at most one badge', () => {
+  const long = 'A very long custom preset title that keeps going well past the width of one settings card'
+  view({ rows: [{ id: 'broken', name: long, isDefault: false, broken: 'Missing plugin' }] })
+  const card = rowFor('broken')
+  expect(within(card).getByText(long).getAttribute('title')).toBeNull()
+  expect(card.querySelectorAll('[class*="badge"]')).toHaveLength(1)
+  expect(within(card).getByText(en.brokenBadge)).toBeTruthy()
 })
-it('keeps the custom group and its Creator entry while the roster has none', () => {
+it('omits an empty built-in group instead of leaving a heading behind', () => {
+  view({ rows: [{ id: 'mine', name: 'Mine', isDefault: true }] })
+  expect(screen.queryByRole('heading', { name: en.builtInGroup })).toBeNull()
+  expect(screen.getByRole('heading', { name: en.customGroup })).toBeTruthy()
+})
+it.each([[true, en.customEmptyDescription], [false, en.customEmptyNoCreator]] as const)(
+  'AC-7 keeps the custom section with an empty state while the roster has none (Creator: %s)', (creator, description) => {
+    view({ rows: [{ id: 'cordis', isDefault: true }] }, creator ? vi.fn() : undefined)
+    const group = screen.getByRole('heading', { name: en.customGroup }).closest('section')!
+    expect(within(group).queryByRole('list')).toBeNull()
+    const empty = group.querySelector('[data-empty-state]')!
+    expect(within(empty as HTMLElement).getByText(en.customEmpty)).toBeTruthy()
+    expect(within(empty as HTMLElement).getByText(description)).toBeTruthy()
+  })
+it('AC-7 renders the page anatomy: title, description, and the primary action at the top', () => {
   view({ rows: [{ id: 'cordis', isDefault: true }] }, vi.fn())
-  const group = screen.getByRole('heading', { name: en.customGroup }).closest('section')
-  expect(group).not.toBeNull()
-  expect(within(group!).queryByRole('list')).toBeNull()
-  expect(within(group!).getByRole('button', { name: en.creatorDraft })).toBeTruthy()
+  const page = document.querySelector('[data-settings-page]')!
+  const header = page.querySelector('header')!
+  expect(within(header).getByRole('heading', { name: en.nav })).toBeTruthy()
+  expect(within(header).getByText(en.sectionIntro)).toBeTruthy()
+  expect(within(header).getByRole('button', { name: en.newPreset })).toBeTruthy()
 })
-it('launches a Creator-mode task from the entry and closes the settings dialog', () => {
+it('AC-20 starts a Creator-mode task from "+ New preset" and closes the settings dialog', () => {
   const launch = vi.fn()
   const actions = view({ rows: [{ id: 'cordis', isDefault: true }] }, launch)
-  fireEvent.click(screen.getByRole('button', { name: en.creatorDraft }))
-  expect(launch).toHaveBeenCalledOnce()
+  fireEvent.click(screen.getByRole('button', { name: en.newPreset }))
+  expect(launch).toHaveBeenCalledExactlyOnceWith(undefined)
   expect(actions.close).toHaveBeenCalledOnce()
 })
 it('offers no Creator entry without the conversation flow or the cordis preset', () => {
   view({ rows: [{ id: 'cordis', isDefault: true }] })
-  expect(screen.queryByRole('button', { name: en.creatorDraft })).toBeNull()
+  expect(screen.queryByRole('button', { name: en.newPreset })).toBeNull()
   cleanup()
   view({}, vi.fn())
-  expect(screen.queryByRole('button', { name: en.creatorDraft })).toBeNull()
+  expect(screen.queryByRole('button', { name: en.newPreset })).toBeNull()
 })
 it('disables the Creator entry while a default is being saved', () => {
   const launch = vi.fn()
   view({ saving: true, rows: [{ id: 'cordis', isDefault: true }] }, launch)
-  const button = screen.getByRole<HTMLButtonElement>('button', { name: en.creatorDraft })
+  const button = screen.getByRole<HTMLButtonElement>('button', { name: en.newPreset })
   expect(button.disabled).toBe(true)
   fireEvent.click(button)
   expect(launch).not.toHaveBeenCalled()
 })
+function menuItems(id: string, name: string): string[] {
+  fireEvent.click(within(rowFor(id)).getByRole('button', { name: `${en.moreActions}: ${name}` }))
+  const items = screen.getAllByRole('menuitem').map(item => item.textContent ?? '')
+  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Escape' })
+  return items
+}
+function choose(id: string, name: string, label: string): void {
+  fireEvent.click(within(rowFor(id)).getByRole('button', { name: `${en.moreActions}: ${name}` }))
+  fireEvent.click(screen.getByRole('menuitem', { name: label }))
+}
+it('AC-20 offers Duplicate and View configuration for a built-in preset, and Duplicate and Edit for a custom one', () => {
+  view({ rows: [{ id: 'cordis', isDefault: true }, { id: 'mine', name: 'Mine', isDefault: false }] }, vi.fn())
+  expect(menuItems('cordis', en.presetCordisName)).toEqual([en.duplicate, en.view])
+  expect(menuItems('mine', 'Mine')).toEqual([en.duplicate, en.edit, en.view])
+})
+it('AC-20 offers only View configuration while the Creator flow is unavailable', () => {
+  view({ rows: [{ id: 'standard', isDefault: true }, { id: 'mine', name: 'Mine', isDefault: false }] })
+  expect(menuItems('standard', en.presetStandardName)).toEqual([en.view])
+  expect(menuItems('mine', 'Mine')).toEqual([en.view])
+})
+it.each([
+  ['duplicate', 'cordis', en.presetCordisName, en.duplicate, en.duplicateRequest],
+  ['edit', 'mine', 'Mine', en.edit, en.editRequest],
+] as const)('AC-20 %s opens a Creator draft holding a localized request that names the preset', (_action, id, name, label, template) => {
+  const launch = vi.fn()
+  const actions = view({ rows: [{ id: 'cordis', isDefault: true }, { id: 'mine', name: 'Mine', isDefault: false }] }, launch)
+  choose(id, name, label)
+  expect(launch).toHaveBeenCalledExactlyOnceWith(template.replace('{name}', name).replace('{id}', id))
+  expect(actions.close).toHaveBeenCalledOnce()
+  expect(actions.makeDefault).not.toHaveBeenCalled()
+})
 it('reads a declared composition read-only from every card, broken ones included', () => {
   const actions = view({ rows: [{ id: 'standard', isDefault: true }, { id: 'broken', isDefault: false, broken: 'Missing plugin' }] })
   expect(screen.queryByRole('dialog')).toBeNull()
-  fireEvent.click(within(rowFor('standard')).getByRole('button', { name: `${en.view}: ${en.presetStandardName}` }))
+  choose('standard', en.presetStandardName, en.view)
   expect(actions.view).toHaveBeenCalledWith('standard')
-  fireEvent.click(within(rowFor('broken')).getByRole('button', { name: `${en.view}: broken` }))
+  choose('broken', 'broken', en.view)
   expect(actions.view).toHaveBeenLastCalledWith('broken')
   expect(actions.makeDefault).not.toHaveBeenCalled()
 })
@@ -147,9 +199,8 @@ it('shows the open composition under the preset display name, without copy, and 
 it('keeps Escape inside the composition viewer when Settings is also open', () => {
   const closeSettings = vi.fn()
   const actions = view({}, undefined, closeSettings)
-  const trigger = within(rowFor('standard')).getByRole('button', { name: `${en.view}: ${en.presetStandardName}` })
-  trigger.focus()
-  fireEvent.click(trigger)
+  const trigger = within(rowFor('standard')).getByRole('button', { name: `${en.moreActions}: ${en.presetStandardName}` })
+  choose('standard', en.presetStandardName, en.view)
   act(() => { actions.store.set({ ...actions.store.getSnapshot(), view: { id: 'standard', title: 'standard', content: '[]\n' } }) })
   const dialog = screen.getByRole('dialog', { name: `${en.view} · ${en.presetStandardName}` })
   const [header, footer] = within(dialog).getAllByRole('button', { name: en.close })
@@ -175,15 +226,13 @@ it('shows roster errors without hiding the roster', () => {
     { id: 'mine', name: 'Mine', isDefault: false },
   ] })
   expect(screen.getAllByRole('alert').map(node => node.textContent)).toEqual(['Roster stale', 'Missing plugin'])
-  fireEvent.click(screen.getByRole('button', { name: `${en.setDefault}: Mine` }))
+  fireEvent.click(screen.getByRole('button', { name: `${en.use}: Mine` }))
   expect(actions.makeDefault).toHaveBeenCalledWith('mine')
 })
-it('keeps a broken card focusable for diagnostics and refuses to select it', () => {
+it('offers no Use control on a broken card and states its reason', () => {
   const actions = view({ rows: [{ id: 'broken', isDefault: false, broken: 'Missing plugin' }] })
-  const card = screen.getByRole<HTMLButtonElement>('button', { name: 'Failed to load: broken' })
-  expect(card.disabled).toBe(false)
-  expect(card.getAttribute('aria-disabled')).toBe('true')
-  fireEvent.click(card)
+  expect(within(rowFor('broken')).queryByRole('button', { name: `${en.use}: broken` })).toBeNull()
+  expect(within(rowFor('broken')).getByRole('alert').textContent).toBe('Missing plugin')
   expect(actions.makeDefault).not.toHaveBeenCalled()
 })
 it.each([
@@ -280,22 +329,9 @@ it('closes help even when the browser reports no previously focused element', ()
     activeElement.mockRestore()
   }
 })
-it.each([false, true])('only offers a description tooltip when the card clips it: %s', (overflow) => {
-  vi.spyOn(Element.prototype, 'scrollHeight', 'get').mockReturnValue(overflow ? 400 : 80)
-  vi.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(80)
-  const disconnect = vi.spyOn(ResizeObserver.prototype, 'disconnect')
-  vi.useFakeTimers()
-  view({ rows: [{ id: 'mine', isDefault: false, description: 'Preset description' }] })
-  fireEvent.mouseEnter(screen.getByText('Preset description'))
-  act(() => { vi.advanceTimersByTime(400) })
-  expect(screen.queryByRole('tooltip')?.textContent ?? null).toBe(overflow ? 'Preset description' : null)
-  cleanup()
-  expect(disconnect).toHaveBeenCalledTimes(overflow ? 2 : 1)
-})
-it('renders descriptions and allows selection without resize observation', () => {
-  vi.stubGlobal('ResizeObserver', undefined)
+it('AC-20 shows the whole description and sets the new-task default with Use', () => {
   const actions = view({ rows: [{ id: 'mine', name: 'Mine', isDefault: false, description: 'Preset description' }] })
   expect(screen.getByText('Preset description')).toBeTruthy()
-  fireEvent.click(screen.getByRole('button', { name: `${en.setDefault}: Mine` }))
+  fireEvent.click(screen.getByRole('button', { name: `${en.use}: Mine` }))
   expect(actions.makeDefault).toHaveBeenCalledWith('mine')
 })
