@@ -1,24 +1,4 @@
-/* Plugins section: compact tabs plus the configurable plugin card list. */
-
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 760px;
-  color: var(--dsw-alias-label-primary);
-}
-
-.heading {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.intro {
-  margin: 0;
-  font-size: 13px;
-  color: var(--dsw-alias-label-tertiary);
-}
+/* Built-in plugins page: compact tabs above the feature-owned views. */
 
 .tabs {
   display: flex;
@@ -67,42 +47,4 @@
 .panel {
   min-width: 0;
   padding-top: 2px;
-}
-
-.cards {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.empty {
-  margin: 0;
-  font-size: 13px;
-  color: var(--dsw-alias-label-tertiary);
-}
-
-/* Configurable tab: the card list. */
-
-.configurable {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-/* Preset detail page: the settings section over the same cards. */
-
-.presetSettings {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.presetSettingsTitle {
-  margin: 0;
-  font-size: 15px;
-  line-height: 22px;
-  font-weight: 600;
 }

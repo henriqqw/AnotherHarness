@@ -38,7 +38,8 @@
         "@anotherharness/ah-client-ui-workspace"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",

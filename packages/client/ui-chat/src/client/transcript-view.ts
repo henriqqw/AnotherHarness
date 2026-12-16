@@ -2,7 +2,7 @@
 
 import { createSnapshotStore, type SnapshotStore } from '@anotherharness/ah-client-store'
 import type { ConfigForm } from '@anotherharness/ah-client-ui-settings/client'
-import type { CollapseTiming } from './presentation-policy.ts'
+import { DEFAULT_COLLAPSE_TIMING, type CollapseTiming } from './presentation-policy.ts'
 import {
   DEFAULT_TRANSCRIPT_VIEW_MODE, LEGACY_TRANSCRIPT_VIEW_MODE, LEGACY_EXPANDED_TRANSCRIPT_VIEW_MODE, TRANSCRIPT_VIEW_FIELD,
   type ChatSettings, type TranscriptViewMode,
@@ -14,7 +14,7 @@ export class TranscriptViewPolicy {
   /** Reactive current mode, including the client default before Host settings arrive. */
   readonly mode: SnapshotStore<TranscriptViewMode>
   /** Independent Client-lifetime choice; each new instance starts with completion-time folding. */
-  readonly collapseTiming: SnapshotStore<CollapseTiming> = createSnapshotStore<CollapseTiming>('completion')
+  readonly collapseTiming: SnapshotStore<CollapseTiming> = createSnapshotStore<CollapseTiming>(DEFAULT_COLLAPSE_TIMING)
 
   /**
    * @param host - durable Chat settings scope.
@@ -22,7 +22,8 @@ export class TranscriptViewPolicy {
    */
   constructor(
     private readonly host: ConfigForm<ChatSettings>,
-    private readonly defaultMode: TranscriptViewMode = DEFAULT_TRANSCRIPT_VIEW_MODE,
+    /** Presentation used without an explicit saved mode. */
+    readonly defaultMode: TranscriptViewMode = DEFAULT_TRANSCRIPT_VIEW_MODE,
   ) {
     this.mode = createSnapshotStore(defaultMode)
     this.unsubscribe = host.subscribe(() => { this.adopt() })

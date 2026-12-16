@@ -13,7 +13,7 @@ import { ConfigForms } from './config-form.ts'
 import { SettingsDescribeMirror } from './settings-mirror.ts'
 
 export type {
-  SettingsLauncherOwnerProps, SettingsGeneralItemOptions, SettingsGeneralItemOwnerProps, SettingsHeaderOwnerProps,
+  SettingsLauncherOwnerProps, SettingsGeneralItemOptions, SettingsGeneralItemOwnerProps, SettingsGeneralSection, SettingsHeaderOwnerProps,
   SettingsNavGroup, SettingsOnboardingOwnerProps, SettingsPluginsTabOwnerProps, SettingsSearchRow, SettingsSearchRows,
   SettingsSectionOptions, SettingsSectionOwnerProps, SettingsTriggerOwnerProps,
 } from './contract/slots.ts'

@@ -50,7 +50,8 @@
         "@anotherharness/ah-client-ui-sidebar-documentpreview"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "peerDependencies": {
     "@anotherharness/cordis": "workspace:~"

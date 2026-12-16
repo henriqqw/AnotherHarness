@@ -3,13 +3,13 @@
     "radius": "20px",
     "border": "1px",
     "stroke": "rgba(0, 0, 0, 0.16)",
-    "fill": "rgb(255, 255, 255)"
+    "fill": "rgb(250, 249, 243)"
   },
   "selector": {
     "radius": "12px",
     "border": "0px",
-    "stroke": "rgb(15, 17, 21)",
-    "fill": "rgb(245, 246, 247)",
+    "stroke": "rgb(21, 32, 26)",
+    "fill": "rgb(246, 245, 238)",
     "height": 36
   },
   "usage": {
@@ -23,14 +23,14 @@
     "radius": "12px",
     "border": "1px",
     "stroke": "rgba(0, 0, 0, 0)",
-    "fill": "rgb(15, 17, 21)",
+    "fill": "rgb(24, 61, 43)",
     "height": 36
   },
   "save": {
     "radius": "12px",
     "border": "0px",
-    "stroke": "rgb(255, 255, 255)",
-    "fill": "rgb(15, 17, 21)",
+    "stroke": "rgb(241, 240, 232)",
+    "fill": "rgb(24, 61, 43)",
     "height": 36
   }
 }

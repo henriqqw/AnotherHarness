@@ -33,7 +33,8 @@
         "@anotherharness/ah-client-ui-plugin-manager"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",

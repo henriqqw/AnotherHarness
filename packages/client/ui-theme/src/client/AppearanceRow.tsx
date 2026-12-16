@@ -7,10 +7,10 @@
  */
 import clsx from 'clsx'
 import {
-  IconDarkOutlineMedium, IconFollowsystemOutlineMedium, IconLightOutlineMedium,
+  IconDarkOutlineMedium, IconFollowsystemOutlineMedium, IconLightOutlineMedium, ResetButton,
 } from '@anotherharness/ah-client-ui-primitives'
 import type { PropsLocale, PropsRuntime, PropsStore } from '@anotherharness/ah-client-ui-slots'
-import type { ThemePreference } from '../theme-settings.ts'
+import { DEFAULT_PREFERENCE, type ThemePreference } from '../theme-settings.ts'
 import type { ThemeKey } from './locales.ts'
 import type {} from '@anotherharness/ah-client-ui-settings/client'
 import type { createAppearanceRowStore } from './settings-store.ts'
@@ -35,15 +35,28 @@ const CUBES: readonly { id: ThemePreference; labelKey: ThemeKey; Icon: typeof Ic
 ]
 
 /**
- * Render the Appearance row.
+ * Render the Appearance row. Choosing another preference writes it once and
+ * confirms with the shell's Saved toast; Reset shows while the preference is
+ * not the default and writes the default back.
  * @param props - composed slot props.
  * @returns the row element tree.
  */
-export function AppearanceRow({ t, setTheme, useStore }: AppearanceRowComponentProps) {
+export function AppearanceRow({ t, setTheme, useStore, saved }: AppearanceRowComponentProps) {
   const preference = useStore(s => s.preference)
+  const title = t('appearance.title')
+  const choose = (id: ThemePreference): void => {
+    if (id === preference) return
+    setTheme(id)
+    saved?.()
+  }
   return (
     <div className={css.group}>
-      <div className={css.title}>{t('appearance.title')}</div>
+      <div className={css.header}>
+        <div className={css.title}>{title}</div>
+        {preference !== DEFAULT_PREFERENCE && (
+          <ResetButton label={t('reset')} ariaLabel={t('reset.label', { row: title })} onReset={() => { choose(DEFAULT_PREFERENCE) }} />
+        )}
+      </div>
       <div className={css.cubeRow}>
         {CUBES.map(({ id, labelKey, Icon }) => (
           <button
@@ -51,7 +64,7 @@ export function AppearanceRow({ t, setTheme, useStore }: AppearanceRowComponentP
             type="button"
             className={clsx(css.themeCube, preference === id && css.selected)}
             aria-pressed={preference === id}
-            onClick={() => { setTheme(id) }}
+            onClick={() => { choose(id) }}
           >
             <Icon />
             {t(labelKey)}

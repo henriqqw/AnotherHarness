@@ -513,6 +513,7 @@ export function apply(ctx: ClientContext): void {
     name: 'settings.general.item',
     id: 'appearance',
     order: 10,
+    section: 'appearance',
     store,
     locale: SETTINGS_NS,
     inject: injected,
@@ -522,6 +523,7 @@ export function apply(ctx: ClientContext): void {
     name: 'settings.general.item',
     id: 'font-size',
     order: 11,
+    section: 'appearance',
     store: fontStore,
     locale: SETTINGS_NS,
     inject: (actions: BoundActions<typeof fontStore>): FontSettingsInjected => {

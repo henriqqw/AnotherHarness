@@ -33,6 +33,9 @@
       "default": "./lib/types/surface.js"
     }
   },
+  "ah": {
+    "category": "sessions"
+  },
   "files": [
     "lib/index.js",
     "lib/types/**/*.js",

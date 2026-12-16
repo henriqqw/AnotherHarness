@@ -1,11 +1,20 @@
-/** Preset selection settings: the roster, its default, mode help, a read-only view of each composition, and the Creator-mode entry. */
-import type { ReactNode } from 'react'
+/**
+ * The Agent presets Settings page: the roster grouped into built-in and
+ * custom presets, the new-task default, mode help, a read-only view of each
+ * composition, and the Creator-mode entries. "+ New preset", Duplicate, and
+ * Edit open a Creator-mode task; Duplicate and Edit seed its composer with a
+ * localized request naming the preset, and nothing is sent until the user
+ * sends it. The page offers no destructive action: the preset registry is
+ * read-only from the client.
+ */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
-  Button, IconBrowseOutlineRegular, IconPlusOutlineRegular, Modal, Tag, Tooltip,
+  Button, EmptyState, IconPlusOutlineRegular, Modal, OverflowMenu, SettingsCard, SettingsPage, SettingsSection, Tag,
+  type OverflowMenuItem,
 } from '@anotherharness/ah-client-ui-primitives'
 import type { ObservableSnapshot, SnapshotStore } from '@anotherharness/ah-client-store'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
+import type { AgentPresetRow } from '@anotherharness/ah-agent-preset-registry/types'
 import type { AgentPresetSectionState } from './section-store.ts'
 import { isBuiltInPreset, presetDisplayText } from './locales.ts'
 import { requiresCodingTools } from './settings-store.ts'
@@ -19,8 +28,11 @@ export interface AgentPresetSectionInjected {
     /** Shared Coding Tools preference; off hides the built-in PTC and Minimal cards. */
     developerTools: ObservableSnapshot<boolean>
   }
-  /** Stage the `cordis` preset and start a Creator-mode task; absent without a conversation flow. */
-  startCreatorDraft?: () => void
+  /**
+   * Stage the `cordis` preset and start a Creator-mode task; absent without a conversation flow.
+   * @param prompt - request to seed the new task's composer with; nothing is sent.
+   */
+  startCreatorDraft?: (prompt?: string) => void
   load: () => Promise<void>
   /** Open one preset's declared composition in the read-only viewer. */
   view: (id: string) => Promise<void>
@@ -31,35 +43,12 @@ export interface AgentPresetSectionInjected {
 /** Props assembled by the settings renderer. */
 export type AgentPresetSectionProps = PropsRuntime<'settings.section'> & PropsLocale<'settings.agentPreset'> & InjectFace<AgentPresetSectionInjected>
 
-function CardDescription({ text }: { text: string }): ReactNode {
-  const ref = useRef<HTMLSpanElement | null>(null)
-  const [truncated, setTruncated] = useState(false)
-  useLayoutEffect(() => {
-    const el = ref.current
-    /* v8 ignore next -- the ref is attached before layout effects run. */
-    if (el === null) return
-    const measure = () => { setTruncated(el.scrollHeight > el.clientHeight) }
-    measure()
-    // Card width follows the settings pane, which resizes with the window.
-    if (typeof ResizeObserver === 'undefined') return
-    const observer = new ResizeObserver(measure)
-    observer.observe(el)
-    return () => { observer.disconnect() }
-  }, [text])
-  return (
-    // Capped near the card's own width: the default half-viewport bubble would
-    // spill a description out of the settings dialog and across the app behind it.
-    <Tooltip label={text} side="bottom" delayMs={400} disabled={!truncated} maxWidth={360}>
-      {/* The empty title stops the card body's native tooltip from climbing to
-        this span: a cut-off description answers with one bubble, not two. */}
-      <span ref={ref} className={css.cardDesc} title="">{text}</span>
-    </Tooltip>
-  )
-}
+/** The ⋯ menu actions of one preset. */
+type PresetAction = 'duplicate' | 'edit' | 'view'
 
-/** Render the roster with its default, mode help, composition viewer, and the guidance to Creator mode.
+/** Render the roster with its default, mode help, composition viewer, and the Creator-mode entries.
  * @param props Settings actions, snapshot hooks and localized text.
- * @returns The preset settings section.
+ * @returns The preset settings page.
  */
 export function AgentPresetSection({
   useAgentPresetSection, load, view, closeView, makeDefault, startCreatorDraft,
@@ -71,106 +60,141 @@ export function AgentPresetSection({
     content: NonNullable<ReturnType<typeof presetGuide>>
     page: PresetGuidePage
   } | null>(null)
-  const viewTrigger = useRef<HTMLButtonElement | null>(null)
+  const viewedFrom = useRef<string | null>(null)
   const closeViewOnUnmount = useRef(closeView)
   useEffect(() => { void load() }, [load])
   useLayoutEffect(() => { closeViewOnUnmount.current = closeView }, [closeView])
   useEffect(() => () => { closeViewOnUnmount.current() }, [])
-  const closeViewer = () => { closeView(); viewTrigger.current?.focus() }
+  // Focus returns to the ⋯ trigger of the card the viewer was opened from.
+  const closeViewer = () => {
+    closeView()
+    const id = viewedFrom.current
+    if (id === null) return
+    const card = [...document.querySelectorAll<HTMLElement>('[data-agent-preset-id]')]
+      .find(item => item.dataset['agentPresetId'] === id)
+    card?.querySelector<HTMLElement>('[aria-haspopup="menu"]')?.focus()
+  }
   const viewed = state.view
   const viewedRow = viewed === null ? undefined : state.rows.find(row => row.id === viewed.id)
   const viewedTitle = viewed === null ? '' : viewedRow === undefined ? viewed.title : presetDisplayText(viewedRow, t).name
   // Creator mode authors presets in conversation; it needs the flow to land a
   // session in and the self-referential preset on the roster.
   const creator = startCreatorDraft !== undefined && state.rows.some(row => row.id === 'cordis') ? startCreatorDraft : undefined
-  /* The custom group is where a preset of one's own appears, so its entry
-     stays on screen even while the group is empty. */
-  const creatorButton = creator === undefined
-    ? null
+  const startDraft = (prompt?: string): void => {
+    /* v8 ignore next -- every caller renders only while the Creator flow exists. */
+    if (creator === undefined) return
+    creator(prompt)
+    closeSettings()
+  }
+  const act = (row: AgentPresetRow, name: string, action: PresetAction): void => {
+    switch (action) {
+      case 'duplicate':
+        startDraft(t('duplicateRequest', { name, id: row.id }))
+        return
+      case 'edit':
+        startDraft(t('editRequest', { name, id: row.id }))
+        return
+      case 'view':
+        viewedFrom.current = row.id
+        void view(row.id)
+    }
+  }
+  const newPreset = creator === undefined
+    ? undefined
     : (
-      <button
-        type="button"
-        className={css.creatorButton}
-        disabled={state.saving}
-        onClick={() => { creator(); closeSettings() }}
-      >
-        <IconPlusOutlineRegular size={14} />
-        {t('creatorDraft')}
-      </button>
+      <Button variant="primary" icon={<IconPlusOutlineRegular size={14} />} disabled={state.saving} onClick={() => { startDraft() }}>
+        {t('newPreset')}
+      </Button>
     )
-  return <section className={css.section}>
-    <h2 className={css.title}>{t('nav')}</h2>
-    <p className={css.intro}>{t('sectionIntro')}</p>
-    {state.error === null ? null : <p className={css.error} role="alert">{state.error}</p>}
-    {([true, false] as const).map((builtIn) => {
-      const rows = state.rows.filter(row => isBuiltInPreset(row) === builtIn
-        && (developerTools || !requiresCodingTools(row)))
-      const entry = builtIn ? null : creatorButton
-      if (rows.length === 0 && entry === null) return null
-      return <section key={String(builtIn)} className={css.group}>
-        <h3 className={css.groupHead}>{t(builtIn ? 'builtInGroup' : 'customGroup')}</h3>
-        {rows.length === 0 ? null : <ul className={css.cards}>
-          {rows.map((row) => {
-            const display = presetDisplayText(row, t)
-            const help = presetGuide(row.id, builtIn ? 'system' : 'user')
-            const selectionAction = row.broken !== undefined ? t('brokenBadge')
-              : t(row.isDefault ? 'inUse' : 'setDefault')
-            return <li key={row.id} data-agent-preset-id={row.id} className={[
-              css.card, row.broken === undefined ? undefined : css.cardBroken,
-              row.isDefault ? css.cardActive : undefined,
-            ].filter(Boolean).join(' ')}>
-              <button type="button" className={css.cardMain} aria-pressed={row.isDefault}
-                disabled={row.isDefault || (row.broken === undefined && state.saving)}
-                aria-disabled={row.broken !== undefined} aria-label={`${selectionAction}: ${display.name}`} title={selectionAction}
-                onClick={() => { if (row.broken === undefined) void makeDefault(row.id) }}>
-                <span className={css.cardHead}>
-                  <span className={css.cardIdentity}>
-                    <span className={css.cardName} title={display.name}>{display.name}</span>
-                    {row.broken === undefined ? null : <span className={css.brokenBadge}>
-                      {t('brokenBadge')}<span className={css.brokenTip} aria-hidden="true">{row.broken}</span>
-                    </span>}
-                    <Tag tone={row.isDefault ? 'solid' : 'outline'}>
-                      {row.isDefault ? t('inUse') : t(builtIn ? 'builtInGroup' : 'customGroup')}
-                    </Tag>
-                  </span>
-                  <code className={css.cardId} title={row.id}>{row.id}</code>
-                </span>
-                <CardDescription text={display.description ?? t('noDescription')} />
-                {row.broken === undefined ? null : <span className={css.cardBrokenReason} role="alert">{row.broken}</span>}
-              </button>
-              <div className={css.cardFoot}>
-                {help === undefined ? null : <div className={css.cardHelp}>
-                  <Button variant="ghost" className={css.helpButton} aria-label={`${t('modeExplanation')}: ${display.name}`}
-                    onClick={() => { setGuide({ content: help, page: 'explanation' }) }}>{t('modeExplanation')}</Button>
-                  <Button variant="ghost" className={css.helpButton} aria-label={`${t('howToUse')}: ${display.name}`}
-                    onClick={() => { setGuide({ content: help, page: 'usage' }) }}>{t('howToUse')}</Button>
-                </div>}
-                {/* Reading the declaration is the one thing this page offers
-                  beyond choosing: a broken preset's YAML is also where its
-                  diagnostic points, so the viewer stays available for it. */}
-                <button type="button" className={css.iconButton} data-tip={t('view')} aria-label={`${t('view')}: ${display.name}`}
-                  onClick={(event) => { viewTrigger.current = event.currentTarget; void view(row.id) }}>
-                  <IconBrowseOutlineRegular />
-                </button>
-              </div>
-            </li>
-          })}
-        </ul>}
-        {entry}
-      </section>
-    })}
-    {guide === null ? null : <PresetGuideDialog guide={guide.content} initialPage={guide.page} t={t} onClose={() => { setGuide(null) }} />}
-    <Modal open={viewed !== null} onClose={closeViewer} closeLabel={t('close')}
-      onKeyDownCapture={(event) => {
-        if (event.key === 'Escape') {
-          event.preventDefault()
-          event.stopPropagation()
-          closeViewer()
-        } else trapPresetReaderTab(event)
-      }}
-      title={viewed === null ? '' : `${t('view')} · ${viewedTitle}`} className={css.dialog as string}
-      footer={<Button variant="outline" autoFocus onClick={closeViewer}>{t('close')}</Button>}>
-      {viewed === null ? null : <pre className={css.viewerCode}>{viewed.content}</pre>}
-    </Modal>
-  </section>
+  const card = (row: AgentPresetRow, builtIn: boolean) => {
+    const display = presetDisplayText(row, t)
+    const help = presetGuide(row.id, builtIn ? 'system' : 'user')
+    const broken = row.broken !== undefined
+    const items: OverflowMenuItem[] = [
+      ...creator === undefined ? [] : [{ id: 'duplicate', label: t('duplicate') }],
+      // A built-in preset is read, never edited; a custom one is edited in
+      // Creator mode. Every preset keeps the read-only viewer, because a
+      // broken preset's declaration is where its diagnostic points.
+      ...creator === undefined || builtIn ? [] : [{ id: 'edit', label: t('edit') }],
+      { id: 'view', label: t('view') },
+    ]
+    const selection = row.isDefault ? t('inUse') : t('use')
+    return (
+      <li key={row.id} data-agent-preset-id={row.id} className={css.item}>
+        <SettingsCard
+          anchor={`preset:${row.id}`}
+          title={display.name}
+          description={display.description ?? t('noDescription')}
+          className={[row.isDefault ? css.cardActive : undefined, broken ? css.cardBroken : undefined].filter(Boolean).join(' ')}
+          badge={broken ? <Tag tone="solid" className={css.brokenBadge}>{t('brokenBadge')}</Tag> : undefined}
+          actions={(
+            <>
+              {broken ? null : (
+                <Button
+                  size="sm"
+                  variant={row.isDefault ? 'ghost' : 'outline'}
+                  aria-pressed={row.isDefault}
+                  aria-label={`${selection}: ${display.name}`}
+                  disabled={row.isDefault || state.saving}
+                  onClick={() => { void makeDefault(row.id) }}
+                >
+                  {selection}
+                </Button>
+              )}
+              <OverflowMenu
+                label={`${t('moreActions')}: ${display.name}`}
+                items={items}
+                onSelect={(id) => { act(row, display.name, id as PresetAction) }}
+              />
+            </>
+          )}
+        >
+          <code className={css.cardId}>{row.id}</code>
+          {broken ? <p className={css.brokenReason} role="alert">{row.broken}</p> : null}
+          {help === undefined ? null : (
+            <div className={css.cardHelp}>
+              <Button variant="ghost" size="sm" className={css.helpButton} aria-label={`${t('modeExplanation')}: ${display.name}`}
+                onClick={() => { setGuide({ content: help, page: 'explanation' }) }}>{t('modeExplanation')}</Button>
+              <Button variant="ghost" size="sm" className={css.helpButton} aria-label={`${t('howToUse')}: ${display.name}`}
+                onClick={() => { setGuide({ content: help, page: 'usage' }) }}>{t('howToUse')}</Button>
+            </div>
+          )}
+        </SettingsCard>
+      </li>
+    )
+  }
+  return (
+    <SettingsPage title={t('nav')} description={t('sectionIntro')} action={newPreset}>
+      {state.error === null ? null : <p className={css.error} role="alert">{state.error}</p>}
+      {([true, false] as const).map((builtIn) => {
+        const rows = state.rows.filter(row => isBuiltInPreset(row) === builtIn
+          && (developerTools || !requiresCodingTools(row)))
+        // The custom section is where a preset of one's own appears, so it
+        // stays with an empty state while the roster has none.
+        if (rows.length === 0 && builtIn) return null
+        return (
+          <SettingsSection key={String(builtIn)} title={t(builtIn ? 'builtInGroup' : 'customGroup')}>
+            {rows.length === 0
+              ? <EmptyState title={t('customEmpty')} description={t(creator === undefined ? 'customEmptyNoCreator' : 'customEmptyDescription')} />
+              : <ul className={css.cards}>{rows.map(row => card(row, builtIn))}</ul>}
+          </SettingsSection>
+        )
+      })}
+      {guide === null
+        ? null
+        : <PresetGuideDialog guide={guide.content} initialPage={guide.page} t={t} onClose={() => { setGuide(null) }} />}
+      <Modal open={viewed !== null} onClose={closeViewer} closeLabel={t('close')}
+        onKeyDownCapture={(event) => {
+          if (event.key === 'Escape') {
+            event.preventDefault()
+            event.stopPropagation()
+            closeViewer()
+          } else trapPresetReaderTab(event)
+        }}
+        title={viewed === null ? '' : `${t('view')} · ${viewedTitle}`} className={css.dialog as string}
+        footer={<Button variant="outline" autoFocus onClick={closeViewer}>{t('close')}</Button>}>
+        {viewed === null ? null : <pre className={css.viewerCode}>{viewed.content}</pre>}
+      </Modal>
+    </SettingsPage>
+  )
 }

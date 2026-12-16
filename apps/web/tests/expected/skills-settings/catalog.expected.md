@@ -1,9 +1,9 @@
 - listitem:
   - text: team-skills
+  - button "Refresh"
+  - button "More actions for team-skills"
   - code: {{cwd}}/team-skills
   - text: Refreshed {{time}}
-  - button "Refresh"
-  - button "Remove source"
   - list:
     - listitem:
       - text: pdf-tools Fill PDF forms from structured data. 2 files · 198B

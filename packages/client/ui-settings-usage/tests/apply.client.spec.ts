@@ -3,7 +3,8 @@
 import type {} from '@anotherharness/ah-client-connection/client'
 import { Context } from '@anotherharness/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import { resolveSlotLabel } from '@anotherharness/ah-client-ui-slots'
+import { resolveSlotLabel, slotOptionsOf } from '@anotherharness/ah-client-ui-slots'
+import type { SettingsSearchRow } from '@anotherharness/ah-client-ui-settings/client'
 import { SlotRegistry } from '@anotherharness/ah-client-ui-renderer/client'
 import { TestRemote } from '@anotherharness/ah-client-test-runtime'
 import { LocaleRuntime } from '@anotherharness/ah-client-locale/client'
@@ -20,10 +21,29 @@ async function bench(served: boolean) {
   locale.setLocale('zh')
   ctx.provide('locale', locale)
   const usage = { summary: vi.fn((_request: UsageSummaryRequest) => Promise.resolve({ ok: true, value: summary() })) }
-  const remote = new TestRemote(ctx, served ? { usage } : {})
+  const llm = { listProviders: vi.fn(() => Promise.resolve({ ok: true, value: [{ id: 'acme', name: 'Acme' }] })) }
+  const remote = new TestRemote(ctx, served ? { usage, llm } : { llm })
   const slots = ctx.get('slots') as SlotRegistry
   slots.register({ name: 'root', children: { 'settings.section': { kind: 'list', scope: 'root' } } } as never, () => null)
-  return { ctx, slots, usage, remote }
+  return { ctx, slots, usage, llm, remote }
+}
+
+/** Resolve registered search rows, which may be a locale-following thunk. */
+function resolveSearchRows(
+  rows: readonly SettingsSearchRow[] | (() => readonly SettingsSearchRow[]) | undefined,
+): readonly SettingsSearchRow[] {
+  return typeof rows === 'function' ? rows() : rows ?? []
+}
+
+/** The registered section's injected face. */
+function faceOf(slots: SlotRegistry): UsageSectionFace {
+  const raw = slots.entries('settings.section')[0]!.inject?.()
+  return {
+    hooks: raw?.hooks as UsageSectionFace['hooks'],
+    load: raw?.load as UsageSectionFace['load'],
+    setPeriod: raw?.setPeriod as UsageSectionFace['setPeriod'],
+    openProvider: raw?.openProvider as UsageSectionFace['openProvider'],
+  }
 }
 
 describe('ui-settings-usage apply', () => {
@@ -32,7 +52,7 @@ describe('ui-settings-usage apply', () => {
   })
 
   it('declares the services it uses', () => {
-    expect(inject).toEqual(['slots', 'locale', 'remote', 'remote.usage'])
+    expect(inject).toEqual(['slots', 'locale', 'remote', 'remote.usage', 'remote.llm'])
   })
 
   it('registers the section after Agent presets, titled in the active locale, without fetching', async () => {
@@ -45,6 +65,22 @@ describe('ui-settings-usage apply', () => {
     expect(resolveSlotLabel(entries[0]!.options.label)).toBe('用量')
     expect(entries[0]!.locale).toBe(NS)
     expect(usage.summary).not.toHaveBeenCalled()
+    expect(resolveSearchRows(slotOptionsOf('settings.section', entries[0]!).search)).toEqual([
+      { anchor: 'activity', label: '活动' },
+      { anchor: 'models', label: '模型' },
+    ])
+  })
+
+  it('AC-21: opens the Models page at a provider card through settingsNavigation, and does nothing without a shell', async () => {
+    const { ctx, slots } = await bench(true)
+    await ctx.plugin({ inject: [...inject], apply }).await()
+    const face = faceOf(slots)
+    face.openProvider('acme')
+    const open = vi.fn()
+    ctx.provide('settingsNavigation', { open })
+    face.openProvider('acme')
+    expect(open).toHaveBeenCalledWith({ section: 'models', anchor: 'provider:acme' })
+    expect(open).toHaveBeenCalledOnce()
   })
 
   it('stays inactive while the Host does not serve the usage namespace', async () => {
@@ -58,8 +94,7 @@ describe('ui-settings-usage apply', () => {
     const { ctx, slots, usage, remote } = await bench(true)
     const fiber = ctx.plugin({ inject: [...inject], apply })
     await fiber.await()
-    const raw = slots.entries('settings.section')[0]!.inject?.()
-    const face = { hooks: raw?.hooks as UsageSectionFace['hooks'], load: raw?.load as UsageSectionFace['load'] }
+    const face = faceOf(slots)
 
     remote.emit('usage/updated', [])
     expect(usage.summary).not.toHaveBeenCalled()
@@ -76,10 +111,13 @@ describe('ui-settings-usage apply', () => {
     await new Promise(resolve => setTimeout(resolve, 0))
     ctx.emit('connection/reset')
     expect(usage.summary).toHaveBeenCalledTimes(3)
+    await new Promise(resolve => setTimeout(resolve, 0))
+    remote.emit('llm/adapters-updated', [])
+    expect(usage.summary).toHaveBeenCalledTimes(4)
 
     await fiber.dispose()
     expect(slots.entries('settings.section')).toHaveLength(0)
     remote.emit('usage/updated', [])
-    expect(usage.summary).toHaveBeenCalledTimes(3)
+    expect(usage.summary).toHaveBeenCalledTimes(4)
   })
 })

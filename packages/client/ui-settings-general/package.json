@@ -39,7 +39,8 @@
         "@anotherharness/ah-client-shortcuts"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",

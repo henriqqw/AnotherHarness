@@ -163,6 +163,21 @@ describe('plugin locale display metadata', () => {
     expect(readPluginMeta('localized', parentURL)).toBeUndefined()
   })
 
+  it('AC-19 reads a package root\'s ah.category beside its title and leaves untagged or subpath plugins without one', () => {
+    manifest({ '.': './index.js', './package.json': './package.json', './search/locale/*.json': './locale/*.json' },
+      { description: 'Package introduction', ah: { category: 'tools' } })
+    expect(readPluginMeta('localized', parentURL)).toEqual({ title: 'localized', description: 'Package introduction', category: 'tools' })
+    dictionary('en', { meta: { title: 'Search' } })
+    expect(readPluginMeta('localized/search', parentURL)).toEqual({ title: { en: 'Search' } })
+    manifest({ './package.json': './package.json' }, { ah: { client: { platform: 'web' } } })
+    expect(readPluginMeta('localized', parentURL)).toEqual({ title: 'localized' })
+  })
+
+  it.each([{ category: 'storage' }, { category: 3 }, 'tools'])('AC-19 reports an invalid ah.category %j', (ah) => {
+    manifest({ './package.json': './package.json' }, { ah })
+    expect(readPluginMeta('localized', parentURL)?.error).toMatch(/ah(\.category)? must be/u)
+  })
+
   it('reports malformed package manifests', () => {
     manifest({ './package.json': './feature.json' })
     file(join(dir, 'feature.json'), '{')

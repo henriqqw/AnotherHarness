@@ -2,17 +2,20 @@ import { useEffect, useId, useMemo, useState, type ReactNode } from 'react'
 import type { ClientEntryState } from '@anotherharness/ah-client-modules/client'
 import type { ObservableSnapshot } from '@anotherharness/ah-client-store'
 import type { PluginInventorySnapshot } from '@anotherharness/ah-api-remotes/client'
-import type { LocalizedText } from '@anotherharness/ah-package-manifest'
+import type { LocalizedText, PluginCategory } from '@anotherharness/ah-package-manifest'
 import {
+  EmptyState,
   IconChevronDownOutlineRegular,
   IconSearchOutlineRegular,
   Menu,
+  Pill,
+  SettingsCard,
   StateDot,
   Tag,
 } from '@anotherharness/ah-client-ui-primitives'
 import type { StateDotState, TagTone } from '@anotherharness/ah-client-ui-primitives'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@anotherharness/ah-client-ui-slots'
-import type { PluginInventoryLocaleKey } from './locales.ts'
+import { CATEGORY_KEYS, type CategoryGroup, type PluginInventoryLocaleKey } from './locales.ts'
 import css from './PluginInventorySettingsTab.module.css'
 
 type PluginInventoryEntry = PluginInventorySnapshot['entries'][number]
@@ -120,9 +123,43 @@ function presetLabel(preset: AgentPresetGroup, t: Translate, presetName: (preset
   return name
 }
 
-/** One expandable plugin card; the caller owns the trailing status content. */
+/** Why a row that is not plainly enabled is off, or failed, as the card states it. */
+type RowReason =
+  | { readonly kind: 'failed'; readonly error: string | undefined }
+  | { readonly kind: 'condition'; readonly condition: string | undefined }
+  | { readonly kind: 'preset' }
+  | { readonly kind: 'profile' }
+
+/** The reason line of a card that is not plainly enabled. */
+function ReasonLine({ reason, t }: { readonly reason: RowReason; readonly t: Translate }): ReactNode {
+  switch (reason.kind) {
+    case 'failed':
+      return (
+        <p className={css.reason} data-plugin-reason="failed" data-failed="true">
+          {reason.error === undefined ? t('reasonFailedUnknown') : t('reasonFailed', { error: reason.error })}
+        </p>
+      )
+    case 'condition':
+      return (
+        <p className={css.reason} data-plugin-reason="condition">
+          {reason.condition === undefined ? t('reasonConditionGroup') : (
+            <>{t('reasonCondition')} <code className={css.code}>{reason.condition}</code></>
+          )}
+        </p>
+      )
+    case 'preset':
+      return <p className={css.reason} data-plugin-reason="preset">{t('presetProvidedDetail')}</p>
+    case 'profile':
+      return <p className={css.reason} data-plugin-reason="profile">{t('reasonProfile')}</p>
+  }
+}
+
+/**
+ * One expandable plugin card: the localized title with the module name
+ * beneath, one state badge, the reason a row is off, and its details on demand.
+ */
 function PluginCard({
-  rowKey, moduleName, title, description, metadataError, entryId, trailing, ariaLabel, failed, expanded, onToggle, children,
+  rowKey, moduleName, title, description, metadataError, entryId, badge, dot, reason, ariaLabel, failed, expanded, onToggle, t, children,
 }: {
   readonly rowKey: string
   readonly moduleName: string
@@ -130,11 +167,14 @@ function PluginCard({
   readonly description: string | undefined
   readonly metadataError: string | undefined
   readonly entryId: string | null
-  readonly trailing: ReactNode
+  readonly badge: ReactNode
+  readonly dot: ReactNode
+  readonly reason: RowReason | undefined
   readonly ariaLabel: string
   readonly failed: boolean
   readonly expanded: string | null
   readonly onToggle: (key: string) => void
+  readonly t: Translate
   readonly children: ReactNode
 }): ReactNode {
   const open = expanded === rowKey
@@ -142,37 +182,44 @@ function PluginCard({
   const descriptionId = useId()
   return (
     <li
-      className={css.card}
+      className={css.item}
       data-plugin-entry={entryId ?? undefined}
       data-plugin-module={moduleName}
       data-failed={failed ? 'true' : undefined}
       data-open={open ? 'true' : undefined}
     >
-      <button
-        className={css.cardContent}
-        type="button"
-        aria-expanded={open}
-        aria-controls={detailId}
-        aria-label={ariaLabel}
-        aria-describedby={description === undefined ? undefined : descriptionId}
-        onClick={() => { onToggle(rowKey) }}
+      <SettingsCard
+        anchor={`plugin:${rowKey}`}
+        className={[css.card, open && css.open, failed && css.failedCard].filter(Boolean).join(' ')}
+        title={title}
+        description={moduleName}
+        badge={badge}
+        actions={(
+          <>
+            {dot}
+            <button
+              className={css.cardToggle}
+              type="button"
+              aria-expanded={open}
+              aria-controls={detailId}
+              aria-label={ariaLabel}
+              aria-describedby={description === undefined ? undefined : descriptionId}
+              onClick={() => { onToggle(rowKey) }}
+            >
+              <IconChevronDownOutlineRegular className={css.chevron} size={12} aria-hidden="true" />
+            </button>
+          </>
+        )}
       >
-        <span className={css.cardMainRow}>
-          <strong className={css.cardTitle} title={moduleName}>{title}</strong>
-          <span className={css.cardTrailing}>
-            {trailing}
-            <IconChevronDownOutlineRegular className={css.chevron} size={12} aria-hidden="true" />
-          </span>
-        </span>
-        {description === undefined ? null : <span className={css.cardDescription} id={descriptionId}>{description}</span>}
-        {idAddsToTitle(entryId, title) ? (
-          <span className={css.cardMeta}>
-            <code className={css.cardIdentity} title={entryId}>{entrySubtitle(entryId)}</code>
-          </span>
-        ) : null}
-      </button>
-      {metadataError === undefined ? null : <p className={css.brokenNote} role="status" data-package-meta-error>{metadataError}</p>}
-      {open ? <div className={css.cardDetails} id={detailId}>{children}</div> : null}
+        {description === undefined && reason === undefined && metadataError === undefined && !open ? undefined : (
+          <>
+            {description === undefined ? null : <p className={css.cardDescription} id={descriptionId}>{description}</p>}
+            {reason === undefined ? null : <ReasonLine reason={reason} t={t} />}
+            {metadataError === undefined ? null : <p className={css.brokenNote} role="status" data-package-meta-error>{metadataError}</p>}
+            {open ? <div className={css.cardDetails} id={detailId}>{children}</div> : null}
+          </>
+        )}
+      </SettingsCard>
     </li>
   )
 }
@@ -243,12 +290,95 @@ const TAG_TONES = {
   failed: 'danger',
 } as const satisfies Record<Exclude<EnablementKind, 'enabled'>, TagTone>
 
+const STATE_TAG_KEYS = {
+  enabled: 'enabledTag',
+  disabled: 'disabledTag',
+  conditional: 'conditionalTag',
+  preset: 'presetEnabledTag',
+  failed: 'failedTag',
+} as const satisfies Record<EnablementKind, PluginInventoryLocaleKey>
+
 /** Enablement tag for the states that depart from the default; a plainly enabled row carries none. */
 function StateTag({ kind, label }: { readonly kind: EnablementKind; readonly label: string }): ReactNode {
   return kind === 'enabled' ? null : <Tag tone={TAG_TONES[kind]}>{label}</Tag>
 }
 
-/** Render the read-only plugin inventory: agent presets first, then the global plane. */
+/** Plugin categories in display order; Other, last, collects untagged and unknown ones. */
+const CATEGORIES = [
+  'models', 'tools', 'context', 'sessions', 'agents', 'interface', 'integrations',
+] as const satisfies readonly PluginCategory[]
+
+
+/** The category group one row lists under; a missing or unknown category is Other. */
+function categoryOf(row: PluginInventoryEntry | AgentPresetRow): CategoryGroup {
+  return CATEGORIES.find(category => category === row.meta?.category) ?? 'other'
+}
+
+/**
+ * Split rows into category groups in display order, keeping each group's rows
+ * in their incoming order.
+ */
+function byCategory<Row extends { readonly row: PluginInventoryEntry | AgentPresetRow }>(
+  rows: readonly Row[],
+): [CategoryGroup, Row[]][] {
+  const found = new Map<CategoryGroup, Row[]>()
+  for (const item of rows) {
+    const category = categoryOf(item.row)
+    const list = found.get(category)
+    if (list === undefined) found.set(category, [item])
+    else list.push(item)
+  }
+  return [...CATEGORIES, 'other' as const].flatMap((category): [CategoryGroup, Row[]][] => {
+    const list = found.get(category)
+    return list === undefined ? [] : [[category, list]]
+  })
+}
+
+/** State chips, in display order. */
+const STATE_FILTERS = ['all', 'enabled', 'disabled', 'failed'] as const
+
+/** A state chip: every row, or one of the three states a row reports. */
+type StateFilter = typeof STATE_FILTERS[number]
+
+const STATE_FILTER_KEYS = {
+  all: 'filterAll',
+  enabled: 'filterEnabled',
+  disabled: 'filterDisabled',
+  failed: 'filterFailed',
+} as const satisfies Record<StateFilter, PluginInventoryLocaleKey>
+
+/** The state chip a row answers to: a conditional or preset-provided row is off here. */
+function stateOf(kind: EnablementKind): Exclude<StateFilter, 'all'> {
+  return kind === 'enabled' || kind === 'failed' ? kind : 'disabled'
+}
+
+/** Enablement of one row of the inspected preset. */
+function presetRowKind(row: AgentPresetRow): EnablementKind {
+  if (row.fiberPhase === 'failed') return 'failed'
+  return row.enabled === true ? 'enabled' : row.enabled === false ? 'disabled' : 'conditional'
+}
+
+/** Enablement of one global row; a row presets enable is preset-provided. */
+function globalRowKind(entry: PluginInventoryEntry, providers: readonly AgentPresetGroup[] | undefined): EnablementKind {
+  if (entry.fiberPhase === 'failed') return 'failed'
+  if (providers !== undefined) return 'preset'
+  return entry.enabled ? 'enabled' : 'disabled'
+}
+
+/** Why a row that is not plainly enabled is off, from its kind, condition, and load error. */
+function reasonOf(
+  kind: EnablementKind, row: { readonly condition?: string; readonly loadError?: string },
+): RowReason | undefined {
+  switch (kind) {
+    case 'enabled': return undefined
+    case 'failed': return { kind: 'failed', error: row.loadError }
+    case 'preset': return { kind: 'preset' }
+    case 'conditional': return { kind: 'condition', condition: row.condition }
+    case 'disabled': return row.condition === undefined ? { kind: 'profile' } : { kind: 'condition', condition: row.condition }
+  }
+}
+
+/** Render the read-only plugin inventory: agent presets first, then the global plane, each grouped by category. */
 export function PluginInventorySettingsTab(
   { list, presetName, resolveText, t, useClientSync, retryClient }: PluginInventorySettingsTabProps,
 ): ReactNode {
@@ -256,6 +386,8 @@ export function PluginInventorySettingsTab(
   const sectionId = useId()
   const [request, setRequest] = useState(0)
   const [query, setQuery] = useState('')
+  const [stateFilter, setStateFilter] = useState<StateFilter>('all')
+  const [categoryFilter, setCategoryFilter] = useState<CategoryGroup | 'all'>('all')
   const [expanded, setExpanded] = useState<string | null>(null)
   const [chosenPreset, setChosenPreset] = useState<string | null>(null)
   const [switcherOpen, setSwitcherOpen] = useState(false)
@@ -273,7 +405,7 @@ export function PluginInventorySettingsTab(
   }, [list, request])
 
   const normalizedQuery = query.trim().toLocaleLowerCase()
-  const searching = normalizedQuery.length > 0
+  const narrowing = normalizedQuery.length > 0 || stateFilter !== 'all' || categoryFilter !== 'all'
   const snapshot = state.status === 'ready' ? state.snapshot : undefined
   const presets = snapshot?.agentPresets ?? []
   const selected = presets.find(preset => preset.id === chosenPreset) ?? fallbackPreset(presets)
@@ -293,29 +425,39 @@ export function PluginInventorySettingsTab(
   }, [presets])
 
   const entries = snapshot?.entries ?? []
-  const failedEntries: PluginInventoryEntry[] = []
-  const regularEntries: PluginInventoryEntry[] = []
-  for (const entry of entries) {
-    if (entry.fiberPhase === 'failed') failedEntries.push(entry)
-    else regularEntries.push(entry)
-  }
+  /** Presets that provide a globally disabled entry. */
+  const providersOf = (entry: PluginInventoryEntry) => entry.enabled ? undefined : enabledIn.get(entry.moduleName)
+  /** Categories the inventory holds, in display order, for the category chips. */
+  const categories = byCategory([
+    ...entries.map(row => ({ row })),
+    ...presets.flatMap(preset => preset.rows.map(row => ({ row }))),
+  ]).map(([category]) => category)
 
-  const entryMatch = (entry: PluginInventoryEntry): boolean => matches(entry, normalizedQuery, resolveText)
-  const rowMatch = (row: AgentPresetRow): boolean => matches(row, normalizedQuery, resolveText)
-  const filteredFailed = failedEntries.filter(entryMatch)
-  const filteredRegular = regularEntries.filter(entryMatch)
-  const globalCount = filteredFailed.length + filteredRegular.length
-  const selectedRows = selected === undefined ? [] : selected.rows.filter(rowMatch)
-  const otherPresetMatches = searching
+  const visible = (row: PluginInventoryEntry | AgentPresetRow, kind: EnablementKind): boolean =>
+    (stateFilter === 'all' || stateOf(kind) === stateFilter)
+    && (categoryFilter === 'all' || categoryOf(row) === categoryFilter)
+    && matches(row, normalizedQuery, resolveText)
+  const rowMatch = (row: AgentPresetRow): boolean => visible(row, presetRowKind(row))
+  // Failures lead each category of the global plane.
+  const globalRows = [
+    ...entries.filter(entry => entry.fiberPhase === 'failed'),
+    ...entries.filter(entry => entry.fiberPhase !== 'failed'),
+  ].filter(entry => visible(entry, globalRowKind(entry, providersOf(entry)))).map(row => ({ row }))
+  const globalCount = globalRows.length
+  const failedCount = globalRows.filter(({ row }) => row.fiberPhase === 'failed').length
+  const selectedRows = selected === undefined
+    ? []
+    : selected.rows.map((row, index) => ({ row, index })).filter(({ row }) => rowMatch(row))
+  const otherPresetMatches = narrowing
     ? presets.filter(preset => preset !== selected && preset.rows.some(rowMatch))
     : []
   const otherMatchCount = otherPresetMatches
     .reduce((total, preset) => total + preset.rows.filter(rowMatch).length, 0)
 
-  // The preset group starts open and the larger global plane folded; a search opens both for as long as it lasts.
-  const presetEffectiveOpen = searching || (presetOpen ?? true)
-  const globalEffectiveOpen = searching || (globalOpen ?? false)
-  const nothingMatches = searching && globalCount === 0 && selectedRows.length === 0
+  // The preset group starts open and the larger global plane folded; a search or filter opens both for as long as it lasts.
+  const presetEffectiveOpen = narrowing || (presetOpen ?? true)
+  const globalEffectiveOpen = narrowing || (globalOpen ?? false)
+  const nothingMatches = narrowing && globalCount === 0 && selectedRows.length === 0
     && otherPresetMatches.length === 0
 
   const retry = (): void => {
@@ -326,15 +468,20 @@ export function PluginInventorySettingsTab(
     setExpanded(current => current === key ? null : key)
   }
 
-  /** Trailing status and detail facts for one row of the selected preset. */
+  /** One category heading and its cards. */
+  const categoryBlock = (category: CategoryGroup, cards: ReactNode): ReactNode => (
+    <div key={category} className={css.category} data-plugin-category={category}>
+      <h4 className={css.categoryTitle}>{t(CATEGORY_KEYS[category])}</h4>
+      <ul className={css.cards}>{cards}</ul>
+    </div>
+  )
+
+  /** One row of the selected preset, with its state badge, reason, and detail facts. */
   const presetRowCard = (preset: AgentPresetGroup, row: AgentPresetRow, index: number): ReactNode => {
     const key = `preset:${preset.id}:${String(index)}`
     const { title, description } = pluginText(row, resolveText)
-    const failed = row.fiberPhase === 'failed'
-    const stateText = failed
-      ? t('failedTag')
-      : row.enabled === true ? t('enabledTag') : row.enabled === false ? t('disabledTag') : t('conditionalTag')
-    const kind = failed ? 'failed' : row.enabled === true ? 'enabled' : row.enabled === false ? 'disabled' : 'conditional'
+    const kind = presetRowKind(row)
+    const stateText = t(STATE_TAG_KEYS[kind])
     return (
       <PluginCard
         key={key}
@@ -344,18 +491,14 @@ export function PluginInventorySettingsTab(
         description={description}
         metadataError={row.meta?.error === undefined ? undefined : t('metadataError', { error: row.meta.error })}
         entryId={row.entryId}
-        failed={failed}
+        failed={kind === 'failed'}
         expanded={expanded}
         onToggle={toggleRow}
+        t={t}
         ariaLabel={cardLabel(title, row.entryId, stateText)}
-        trailing={(
-          <>
-            {row.enabled === true && showsPhaseDot(row.fiberPhase)
-              ? <PhaseDot phase={row.fiberPhase} t={t} />
-              : null}
-            <StateTag kind={kind} label={stateText} />
-          </>
-        )}
+        reason={reasonOf(kind, row)}
+        badge={<StateTag kind={kind} label={stateText} />}
+        dot={row.enabled === true && showsPhaseDot(row.fiberPhase) ? <PhaseDot phase={row.fiberPhase} t={t} /> : null}
       >
         <CardFacts
           moduleName={row.moduleName}
@@ -373,17 +516,12 @@ export function PluginInventorySettingsTab(
   }
 
   /** One global-plane row; a preset-provided row carries the presets that enable it. */
-  const globalRowCard = (
-    entry: PluginInventoryEntry,
-    providers?: readonly [AgentPresetGroup, ...AgentPresetGroup[]],
-  ): ReactNode => {
+  const globalRowCard = (entry: PluginInventoryEntry): ReactNode => {
     const key = `global:${entry.entryId}`
+    const providers = providersOf(entry)
     const { title, description } = pluginText(entry, resolveText)
-    const failed = entry.fiberPhase === 'failed'
-    const stateText = failed
-      ? t('failedTag')
-      : providers !== undefined ? t('presetEnabledTag') : t(entry.enabled ? 'enabledTag' : 'disabledTag')
-    const kind = failed ? 'failed' : providers !== undefined ? 'preset' : entry.enabled ? 'enabled' : 'disabled'
+    const kind = globalRowKind(entry, providers)
+    const stateText = t(STATE_TAG_KEYS[kind])
     return (
       <PluginCard
         key={key}
@@ -393,18 +531,14 @@ export function PluginInventorySettingsTab(
         description={description}
         metadataError={entry.meta?.error === undefined ? undefined : t('metadataError', { error: entry.meta.error })}
         entryId={entry.entryId}
-        failed={failed}
+        failed={kind === 'failed'}
         expanded={expanded}
         onToggle={toggleRow}
+        t={t}
         ariaLabel={cardLabel(title, entry.entryId, stateText)}
-        trailing={(
-          <>
-            {entry.enabled && showsPhaseDot(entry.fiberPhase)
-              ? <PhaseDot phase={entry.fiberPhase} t={t} />
-              : null}
-            <StateTag kind={kind} label={stateText} />
-          </>
-        )}
+        reason={reasonOf(kind, entry)}
+        badge={<StateTag kind={kind} label={stateText} />}
+        dot={entry.enabled && showsPhaseDot(entry.fiberPhase) ? <PhaseDot phase={entry.fiberPhase} t={t} /> : null}
       >
         <CardFacts
           moduleName={entry.moduleName}
@@ -429,6 +563,7 @@ export function PluginInventorySettingsTab(
             : [
               [t('configuration'), t(entry.enabled ? 'enabledTag' : 'disabledTag')],
               ...entry.enabled ? [[t('runtime'), phaseLabel(entry.fiberPhase, t)] as const] : [],
+              ...entry.condition === undefined ? [] : [[t('condition'), <code key="condition">{entry.condition}</code>] as const],
             ]}
         />
       </PluginCard>
@@ -472,19 +607,48 @@ export function PluginInventorySettingsTab(
       ) : null}
       {snapshot !== undefined ? (
         <div className={css.catalog}>
-          <label className={css.search}>
-            <IconSearchOutlineRegular aria-hidden="true" />
-            <span className={css.visuallyHidden}>{t('search')}</span>
-            <input
-              type="search"
-              value={query}
-              placeholder={t('search')}
-              aria-label={t('search')}
-              onChange={(event) => { setQuery(event.currentTarget.value) }}
-            />
-          </label>
-          {entries.length === 0 && presets.length === 0 ? <p className={css.status}>{t('empty')}</p> : null}
-          {nothingMatches ? <p className={css.status}>{t('emptySearch')}</p> : null}
+          {entries.length === 0 && presets.length === 0 ? <EmptyState title={t('empty')} /> : (
+            <>
+              <label className={css.search}>
+                <IconSearchOutlineRegular aria-hidden="true" />
+                <span className={css.visuallyHidden}>{t('search')}</span>
+                <input
+                  type="search"
+                  value={query}
+                  placeholder={t('search')}
+                  aria-label={t('search')}
+                  onChange={(event) => { setQuery(event.currentTarget.value) }}
+                />
+              </label>
+              <div className={css.filters}>
+                <div className={css.chips} role="group" aria-label={t('stateFilter')}>
+                  {STATE_FILTERS.map(filter => (
+                    <Pill
+                      key={filter}
+                      active={stateFilter === filter}
+                      aria-pressed={stateFilter === filter}
+                      onClick={() => { setStateFilter(filter) }}
+                    >
+                      {t(STATE_FILTER_KEYS[filter])}
+                    </Pill>
+                  ))}
+                </div>
+                <div className={css.chips} role="group" aria-label={t('categoryFilter')}>
+                  {(['all', ...categories] as const).map(category => (
+                    <Pill
+                      key={category}
+                      active={categoryFilter === category}
+                      aria-pressed={categoryFilter === category}
+                      onClick={() => { setCategoryFilter(category) }}
+                    >
+                      {t(category === 'all' ? 'filterAllCategories' : CATEGORY_KEYS[category])}
+                    </Pill>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
+          {nothingMatches ? <EmptyState title={t('emptySearch')} /> : null}
 
           {selected !== undefined ? (
             <section className={css.group} data-plugin-scope="preset" data-preset-id={selected.id}>
@@ -538,11 +702,10 @@ export function PluginInventorySettingsTab(
                   {selected.broken !== undefined ? (
                     <p className={css.brokenNote} role="alert">{selected.broken}</p>
                   ) : null}
-                  {selectedRows.length > 0 ? (
-                    <ul className={css.cards}>
-                      {selectedRows.map((row, index) => presetRowCard(selected, row, index))}
-                    </ul>
-                  ) : null}
+                  {byCategory(selectedRows).map(([category, rows]) => categoryBlock(
+                    category,
+                    rows.map(({ row, index }) => presetRowCard(selected, row, index)),
+                  ))}
                   {otherMatchCount > 0 ? (
                     <p className={css.hint}>
                       {t('matchesInOtherPresets', { count: String(otherMatchCount) })}
@@ -580,18 +743,17 @@ export function PluginInventorySettingsTab(
               <p className={css.groupSub}>
                 <span>{t('globalSubtitle')}</span>
                 <span data-plugin-count={globalCount}>{`${String(globalCount)} ${t('countUnit')}`}</span>
-                {filteredFailed.length > 0 ? (
-                  <span className={css.failedCount}>{filteredFailed.length} {t('failedCountLabel')}</span>
+                {failedCount > 0 ? (
+                  <span className={css.failedCount}>{failedCount} {t('failedCountLabel')}</span>
                 ) : null}
               </p>
               {globalEffectiveOpen && globalCount > 0 ? (
-                <ul className={css.cards} id={`${sectionId}-global`}>
-                  {filteredFailed.map(entry => globalRowCard(entry))}
-                  {filteredRegular.map(entry => globalRowCard(
-                    entry,
-                    entry.enabled ? undefined : enabledIn.get(entry.moduleName),
+                <div className={css.groupBody} id={`${sectionId}-global`}>
+                  {byCategory(globalRows).map(([category, rows]) => categoryBlock(
+                    category,
+                    rows.map(({ row }) => globalRowCard(row)),
                   ))}
-                </ul>
+                </div>
               ) : null}
             </section>
           ) : null}

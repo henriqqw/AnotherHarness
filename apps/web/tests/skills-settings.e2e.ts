@@ -2,7 +2,8 @@
  * The Skills settings section over the shipped Web profile: a folder source is
  * added and refreshed, the search narrows the catalog, the review lists every
  * file before the install, and the installed skill is disabled, viewed, and
- * removed behind a confirmation (AC-10, with AC-4, AC-6, and AC-7).
+ * removed from its ⋯ menu behind a confirmation and an undo toast (AC-10, with
+ * AC-4, AC-6, and AC-7; spec client/0004 AC-10).
  */
 import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
@@ -106,7 +107,7 @@ describe.skipIf(webSnapshotMode() === 'record')('web e2e: Skills settings', () =
     expect(tripwire.pageErrors).toEqual([])
   }, 90_000)
 
-  it('AC-10: views, disables, and removes the installed skill behind a confirmation', async () => {
+  it('AC-10: views, disables, and removes the installed skill behind a confirmation and an undo toast', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-skills-settings-installed'))
     const settings = page.getByRole('dialog', { name: 'Settings', exact: true })
     await settings.getByRole('tab', { name: 'Installed', exact: true }).click()
@@ -129,15 +130,27 @@ describe.skipIf(webSnapshotMode() === 'record')('web e2e: Skills settings', () =
     await expect.poll(async () => (await scaffold.ctx.skills.list()).map(skill => skill.name)).toContain('pdf-tools')
 
     // AC-7: cancel keeps the skill; confirm removes only the managed copy.
-    await row.getByRole('button', { name: 'Remove', exact: true }).click()
+    // client/0004 AC-10: Remove sits in the ⋯ menu, and Undo writes nothing.
+    const chooseRemove = async (): Promise<void> => {
+      await row.getByRole('button', { name: 'More actions for pdf-tools', exact: true }).click()
+      await page.getByRole('menuitem', { name: 'Remove', exact: true }).click()
+    }
+    await chooseRemove()
     const confirm = page.getByRole('dialog', { name: 'Remove pdf-tools?', exact: true })
     await confirm.getByRole('button', { name: 'Cancel', exact: true }).click()
     await confirm.waitFor({ state: 'detached' })
     expect((await scaffold.ctx.skillCatalog.installed()).map(skill => skill.name)).toEqual(['pdf-tools'])
-    await row.getByRole('button', { name: 'Remove', exact: true }).click()
+    await chooseRemove()
+    await confirm.getByRole('button', { name: 'Remove', exact: true }).click()
+    await row.waitFor({ state: 'detached' })
+    await page.getByRole('button', { name: 'Undo', exact: true }).click()
+    await row.waitFor()
+    expect((await scaffold.ctx.skillCatalog.installed()).map(skill => skill.name)).toEqual(['pdf-tools'])
+    await chooseRemove()
     await confirm.getByRole('button', { name: 'Remove', exact: true }).click()
     await settings.getByText('No skills are installed yet. Add a source in Catalog to find some.', { exact: true }).waitFor()
-    expect(await scaffold.ctx.skillCatalog.installed()).toEqual([])
+    // The write waits for the eight-second undo window.
+    await expect.poll(async () => scaffold.ctx.skillCatalog.installed(), { timeout: 20_000 }).toEqual([])
     expect((await scaffold.ctx.skillCatalog.sources()).map(view => view.source.id)).toEqual(['team-skills'])
     expect(tripwire.pageErrors).toEqual([])
   }, 90_000)

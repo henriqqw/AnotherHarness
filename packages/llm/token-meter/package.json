@@ -29,6 +29,9 @@
       "default": "./lib/types/estimate.js"
     }
   },
+  "ah": {
+    "category": "models"
+  },
   "files": [
     "lib/index.js",
     "lib/types/**/*.js",

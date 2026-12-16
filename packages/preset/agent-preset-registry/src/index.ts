@@ -387,7 +387,7 @@ export class AgentPresetRegistry extends TypertRemoteService {
       return { id, ...(name === undefined ? {} : { name }), ...(description === undefined ? {} : { description }),
         isDefault: id === this.defaultId,
         ...(broken === undefined ? {} : { broken }),
-        rows: record.generation === undefined ? ('rows' in read ? read.rows : []) : mountedCompositionRows(record.generation.mount.tree) }
+        rows: record.generation === undefined ? ('rows' in read ? read.rows : []) : await mountedCompositionRows(record.generation.mount.tree) }
     }))
   }
 }

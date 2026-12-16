@@ -7,7 +7,7 @@
  * click echo.
  */
 import {
-  IconChevronDownOutlineRegular, IconChevronUpOutlineRegular,
+  IconChevronDownOutlineRegular, IconChevronUpOutlineRegular, ResetButton,
 } from '@anotherharness/ah-client-ui-primitives'
 import type { PropsLocale, PropsRuntime, PropsStore } from '@anotherharness/ah-client-ui-slots'
 import { FONT_SIZE_SPECS, type FontRole } from '../theme-settings.ts'
@@ -42,20 +42,33 @@ export interface FontSizeRowExpander {
 }
 
 /**
- * Render the font-size row.
+ * Render the font-size row. Each step writes once and confirms with the
+ * shell's Saved toast; Reset shows while the size is not the role's default.
+ * The text row previews conversation text at the persisted size.
  * @param props - composed slot props.
  * @returns the row element tree.
  */
-export function FontSizeRow({ t, role, setFontSize, useStore, expander }: FontSizeRowComponentProps) {
+export function FontSizeRow({ t, role, setFontSize, useStore, expander, saved }: FontSizeRowComponentProps) {
   const fontSize = useStore(s => s.fontSizes[role])
-  const { min, max } = FONT_SIZE_SPECS[role]
+  const { min, max, default: initial } = FONT_SIZE_SPECS[role]
+  const title = t(`fontSize.${role}.title`)
+  const write = (px: number): void => {
+    setFontSize(px)
+    saved?.()
+  }
   return (
     <div className={css.row}>
       <div className={css.rowText}>
-        <div className={css.title}>{t(`fontSize.${role}.title`)}</div>
+        <div className={css.title}>{title}</div>
         <div className={css.desc}>{t(`fontSize.${role}.description`)}</div>
+        {role === 'text' && (
+          <div className={css.preview} style={{ fontSize }} data-font-size-preview="">{t('fontSize.preview')}</div>
+        )}
       </div>
       <div className={css.control}>
+        {fontSize !== initial && (
+          <ResetButton label={t('reset')} ariaLabel={t('reset.label', { row: title })} onReset={() => { write(initial) }} />
+        )}
         <div className={css.stepper}>
           <span className={css.value}>{fontSize}</span>
           <span className={css.arrows}>
@@ -64,7 +77,7 @@ export function FontSizeRow({ t, role, setFontSize, useStore, expander }: FontSi
               className={css.arrow}
               aria-label={t(`fontSize.${role}.increase`)}
               disabled={fontSize >= max}
-              onClick={() => { setFontSize(fontSize + 1) }}
+              onClick={() => { write(fontSize + 1) }}
             >
               <IconChevronUpOutlineRegular size={9} />
             </button>
@@ -73,7 +86,7 @@ export function FontSizeRow({ t, role, setFontSize, useStore, expander }: FontSi
               className={css.arrow}
               aria-label={t(`fontSize.${role}.decrease`)}
               disabled={fontSize <= min}
-              onClick={() => { setFontSize(fontSize - 1) }}
+              onClick={() => { write(fontSize - 1) }}
             >
               <IconChevronDownOutlineRegular size={9} />
             </button>

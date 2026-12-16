@@ -1,4 +1,5 @@
 - listitem:
-  - button "tool-subagent, 已启用":
-    - strong: tool-subagent
-    - text: Model-facing subagent delegation tool over the ctx.subagents seam
+  - text: tool-subagent
+  - paragraph: "@anotherharness/ah-tool-subagent"
+  - button "tool-subagent, 已启用"
+  - paragraph: Model-facing subagent delegation tool over the ctx.subagents seam

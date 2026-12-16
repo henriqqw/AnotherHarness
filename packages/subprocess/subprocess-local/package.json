@@ -29,6 +29,9 @@
       "default": "./lib/output.js"
     }
   },
+  "ah": {
+    "category": "tools"
+  },
   "files": [
     "lib/index.js",
     "lib/runner.js",

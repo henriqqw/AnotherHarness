@@ -32,7 +32,8 @@
         "@anotherharness/ah-client-ui-settings"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",
@@ -46,6 +47,7 @@
     "@anotherharness/cordis": "workspace:~",
     "@anotherharness/ah-client-locale": "workspace:*",
     "@anotherharness/ah-client-test-runtime": "workspace:*",
+    "@anotherharness/ah-client-ui-primitives": "workspace:*",
     "@anotherharness/ah-client-ui-renderer": "workspace:*",
     "@anotherharness/ah-client-ui-settings": "workspace:*",
     "@anotherharness/ah-client-ui-slots": "workspace:*",

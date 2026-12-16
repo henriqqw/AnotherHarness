@@ -51,7 +51,8 @@
         "@anotherharness/ah-client-ui-sidebar-right"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "peerDependencies": {
     "@anotherharness/cordis": "workspace:~"

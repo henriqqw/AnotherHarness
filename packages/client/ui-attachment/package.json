@@ -35,7 +35,8 @@
         "@anotherharness/ah-client-ui-tool"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",

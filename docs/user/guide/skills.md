@@ -22,7 +22,7 @@ The shipped Web profile includes the Skills section. Open **Settings → Skills*
 
 A Git URL may use `https` or `ssh`, including the `git@host:owner/repo.git` form. A URL that holds a user name or password is refused: private repositories work through your existing Git credential helper or SSH agent, and the app never asks for credentials. The new source shows **Not refreshed**; choose **Refresh** to list its skills. Refresh on a Git source makes a shallow copy of one branch, which needs Git installed; on a folder it reads the folder again.
 
-The source card then lists each skill it found, with its file count and size, and the commit for a Git source. A skill that cannot be installed is listed with its path and the reason, for example a symbolic link inside it or a `SKILL.md` without frontmatter. **Remove source** deletes the source and its copy and keeps the skills you installed from it.
+The source card then lists each skill it found, with its file count and size, and the commit for a Git source. A skill that cannot be installed is listed with its path and the reason, for example a symbolic link inside it or a `SKILL.md` without frontmatter. **Remove source**, in the card's ⋯ menu, asks for confirmation, hides the source, and offers **Undo** for a few seconds; after that it deletes the source and its copy and keeps the skills you installed from it.
 
 <a id="review-and-install"></a>
 ## Review and install a skill
@@ -36,7 +36,7 @@ If the skill's files change while the review is open, the install is refused and
 <a id="manage-installed"></a>
 ## Manage installed skills
 
-The **Installed** tab lists each installed skill with its source, commit, and install time. Turn the **Enable** switch off to hide a skill from agents and from the `/` list while keeping its files; turn it on to bring it back. **View** shows the installed files as plain text with their sizes and hashes. **Remove** asks for confirmation and then deletes only the installed copy. The search field filters the open tab by name and description.
+The **Installed** tab lists each installed skill with its source, commit, and install time. Turn the **Enable** switch off to hide a skill from agents and from the `/` list while keeping its files; turn it on to bring it back. **View** shows the installed files as plain text with their sizes and hashes. **Remove**, in the skill's ⋯ menu, asks for confirmation, hides the skill, and offers **Undo** for a few seconds; after that it deletes only the installed copy. The search field filters the open tab by name and description.
 
 Installed skills are copies managed by the app. To change one, copy it into `~/.ah/skills`, your own skills folder, and edit it there.
 

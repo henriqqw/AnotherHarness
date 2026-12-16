@@ -1,11 +1,12 @@
 /**
  * Font-family preference row rendered inside the font settings group, once
  * per font role: title + role description + a text field holding the
- * comma-separated family list. Blur or Enter normalizes and commits the list;
- * an empty field restores the built-in stack. The field shows the persisted
- * list and resets whenever that list changes.
+ * comma-separated family list. Blur or Enter normalizes the list and commits
+ * it when it changed, confirming with the shell's Saved toast; an empty field
+ * or Reset restores the built-in stack. The field shows the persisted list and
+ * resets whenever that list changes.
  */
-import { Input } from '@anotherharness/ah-client-ui-primitives'
+import { Input, ResetButton } from '@anotherharness/ah-client-ui-primitives'
 import type { PropsLocale, PropsRuntime, PropsStore } from '@anotherharness/ah-client-ui-slots'
 import { normalizeFontFamily, type FontRole } from '../theme-settings.ts'
 import type {} from '@anotherharness/ah-client-ui-settings/client'
@@ -31,12 +32,17 @@ export type FontFamilyRowComponentProps =
  * @param props - composed slot props.
  * @returns the row element tree.
  */
-export function FontFamilyRow({ t, role, setFontFamily, useStore }: FontFamilyRowComponentProps) {
+export function FontFamilyRow({ t, role, setFontFamily, useStore, saved }: FontFamilyRowComponentProps) {
   const value = useStore(s => s.fontFamilies[role])
   const title = t(`fontFamily.${role}.title`)
+  const write = (next: string): void => {
+    if (next === value) return
+    setFontFamily(next)
+    saved?.()
+  }
   const commit = (input: HTMLInputElement): void => {
     input.value = normalizeFontFamily(input.value)
-    setFontFamily(input.value)
+    write(input.value)
   }
   return (
     <div className={rowCss.row}>
@@ -44,9 +50,12 @@ export function FontFamilyRow({ t, role, setFontFamily, useStore }: FontFamilyRo
         <div className={rowCss.title}>{title}</div>
         <div className={rowCss.desc}>{t(`fontFamily.${role}.description`)}</div>
       </div>
+      {value !== '' && (
+        <ResetButton label={t('reset')} ariaLabel={t('reset.label', { row: title })} onReset={() => { write('') }} />
+      )}
       <Input
         key={value}
-        className={css.field as string}
+        className={css.field}
         defaultValue={value}
         placeholder={t('fontFamily.placeholder')}
         aria-label={title}

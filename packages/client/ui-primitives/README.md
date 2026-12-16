@@ -65,6 +65,7 @@ Check this table before writing a control in a feature package. A plugin cannot 
 | `SettingsPage`, `SettingsSection` | The layout of one Settings page: a sticky header with the title, a one-line description, and a top-right action, then content and an optional footer. The page never scrolls itself, so the Settings dialog keeps one scroll area. `SettingsSection` adds a section header. |
 | `SettingsCard`, `SettingsRow` | A card on a Settings page, with icon, title, description, one badge seat, and actions, and a labeled row with a control and an optional Reset. Titles wrap instead of truncating. `anchor` marks the element as `data-settings-row` for search and deep links. |
 | `EmptyState` | The centered message a page or list shows when it has nothing yet, with an optional action. |
+| `ResetButton` | A row's Reset control, shown while the value differs from its default. Its accessible name names the row. |
 | `UnsavedChangesFooter` | The sticky Discard and Save footer of a multi-field or credential form. It appears only while there are unsaved changes and reports them through `onUnsavedChange`, which the Settings shell uses for its leave confirmation. |
 | `OverflowMenu` | The ⋯ menu of a card. An item with `confirm` opens a dialog before it is selected. |
 | `useDeferredRemoval`, `UndoToast`, `UNDO_HOLD_MS` | A removal held behind an undo toast. The item hides at once; Undo restores it without a write, and the write runs once when the eight-second window (a seven-second hold plus the fade) ends, the next removal starts, or the page unmounts. |

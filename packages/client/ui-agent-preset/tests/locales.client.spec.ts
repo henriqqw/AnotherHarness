@@ -31,3 +31,25 @@ describe('preset display copy', () => {
       .toEqual({ name: 'bare' })
   })
 })
+
+describe('Agent presets page copy', () => {
+  it.each([
+    'nav', 'sectionIntro', 'newPreset', 'use', 'inUse', 'moreActions', 'duplicate', 'edit', 'view',
+    'duplicateRequest', 'editRequest', 'customEmpty', 'customEmptyDescription', 'customEmptyNoCreator',
+  ] as const)('AC-23 localizes %s in English and Chinese with the same placeholders', (key) => {
+    const placeholders = (text: string): string[] => [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]!).sort()
+    expect(en[key]).not.toBe('')
+    expect(zh[key]).not.toBe('')
+    expect(zh[key]).not.toBe(en[key])
+    expect(placeholders(zh[key])).toEqual(placeholders(en[key]))
+  })
+
+  it('AC-23 names the preset by display name and id in both draft requests', () => {
+    for (const bundle of [en, zh]) {
+      for (const key of ['duplicateRequest', 'editRequest'] as const) {
+        expect(bundle[key]).toContain('{name}')
+        expect(bundle[key]).toContain('{id}')
+      }
+    }
+  })
+})

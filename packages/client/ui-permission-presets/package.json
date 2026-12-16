@@ -37,7 +37,8 @@
         "@anotherharness/ah-client-ui-settings"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",

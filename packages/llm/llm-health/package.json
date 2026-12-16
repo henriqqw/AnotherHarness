@@ -38,6 +38,9 @@
       "default": "./lib/typert.remote-client.js"
     }
   },
+  "ah": {
+    "category": "models"
+  },
   "files": [
     "locale/*.json",
     "lib/index.js",

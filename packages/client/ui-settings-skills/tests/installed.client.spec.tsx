@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-/** AC-7, AC-8, AC-9: the Installed tab's rows, their switch, their warnings, and Remove behind a confirmation. */
+/** AC-7, AC-8, AC-9: the Installed tab's rows, their switch, their warnings, and Remove in the ⋯ menu behind a confirmation. */
 import { cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { en } from '../src/client/locales.ts'
@@ -11,6 +11,12 @@ function row(name: string): HTMLElement {
   const element = document.querySelector<HTMLElement>(`[data-installed-skill="${name}"]`)
   if (element === null) throw new Error(`no row for ${name}`)
   return element
+}
+
+/** Choose Remove in a row's ⋯ menu, which opens its confirmation. */
+function chooseRemove(name: string): void {
+  fireEvent.click(within(row(name)).getByRole('button', { name: `More actions for ${name}` }))
+  fireEvent.click(screen.getByRole('menuitem', { name: en.remove }))
 }
 
 describe('installed skills', () => {
@@ -37,7 +43,7 @@ describe('installed skills', () => {
   it('AC-7: Remove asks for a confirmation naming the skill, and cancel changes nothing', () => {
     const { actions } = renderSection({ installed: [installedSkill('pdf-tools'), installedSkill('notes')] })
 
-    fireEvent.click(within(row('pdf-tools')).getByRole('button', { name: en.remove }))
+    chooseRemove('pdf-tools')
     const confirm = screen.getByRole('dialog', { name: 'Remove pdf-tools?' })
     expect(within(confirm).getByText(en.confirmRemoveDescription)).toBeTruthy()
     fireEvent.click(within(confirm).getByRole('button', { name: en.cancel }))
@@ -47,12 +53,14 @@ describe('installed skills', () => {
   })
 
   it('AC-7: confirming the removal removes that skill only', () => {
-    const { actions } = renderSection({ installed: [installedSkill('pdf-tools'), installedSkill('notes')] })
+    const { actions, view } = renderSection({ installed: [installedSkill('pdf-tools'), installedSkill('notes')] })
 
-    fireEvent.click(within(row('notes')).getByRole('button', { name: en.remove }))
+    chooseRemove('notes')
     fireEvent.click(within(screen.getByRole('dialog', { name: 'Remove notes?' })).getByRole('button', { name: en.remove }))
 
     expect(screen.queryByRole('dialog')).toBeNull()
+    expect(document.querySelector('[data-installed-skill="notes"]')).toBeNull()
+    view.unmount()
     expect(actions.remove.mock.calls).toEqual([['notes']])
   })
 
@@ -60,7 +68,7 @@ describe('installed skills', () => {
     const { actions } = renderSection({ installed: [installedSkill('pdf-tools')], pending: ['skill:pdf-tools'] })
 
     expect(within(row('pdf-tools')).getByRole<HTMLButtonElement>('switch').disabled).toBe(true)
-    expect(within(row('pdf-tools')).getByRole<HTMLButtonElement>('button', { name: en.remove }).disabled).toBe(true)
+    expect(within(row('pdf-tools')).getByRole<HTMLButtonElement>('button', { name: 'More actions for pdf-tools' }).disabled).toBe(true)
     fireEvent.click(within(row('pdf-tools')).getByRole('button', { name: en.view }))
     expect(actions.openViewer).toHaveBeenCalledWith('pdf-tools')
   })

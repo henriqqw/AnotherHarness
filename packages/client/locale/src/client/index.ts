@@ -616,6 +616,7 @@ export async function apply(ctx: ClientContext): Promise<void> {
     name: 'settings.general.item',
     id: 'language',
     order: 0,
+    section: 'language',
     store,
     locale: SETTINGS_NS,
     inject: injected,

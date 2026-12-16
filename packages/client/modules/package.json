@@ -30,7 +30,8 @@
       "platform": "web",
       "inject": [],
       "immediately": true
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",

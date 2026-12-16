@@ -38,7 +38,8 @@
         "@anotherharness/ah-api-session-controller"
       ],
       "platform": "web"
-    }
+    },
+    "category": "interface"
   },
   "scripts": {
     "bundle": "tsdown",

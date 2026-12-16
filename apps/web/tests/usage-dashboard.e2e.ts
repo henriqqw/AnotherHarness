@@ -24,6 +24,8 @@ const MODE = webSnapshotMode()
 const PARENT_ID = 'usage-dashboard-parent-web-e2e'
 const OTHER_ID = 'usage-dashboard-other-web-e2e'
 const HOUR = 3_600_000
+/** The Usage page: the Settings page whose title is "Usage". */
+const USAGE_PAGE = '[data-settings-page]:has(h2:text-is("Usage"))'
 
 type Line = Record<string, unknown>
 
@@ -194,18 +196,24 @@ describe('web e2e: Settings → Usage aggregates local Sessions', () => {
     const usageNav = page.getByRole('button', { name: 'Usage', exact: true })
     await usageNav.waitFor({ timeout: 15_000 })
     await usageNav.click()
-    const section = page.locator('section:has(> h2:text-is("Usage"))')
+    const section = page.locator(USAGE_PAGE)
     await expect.poll(() => section.getByText('Indexing', { exact: false }).count(), { timeout: 20_000 }).toBe(0)
     await expect.poll(() => section.locator('dt:text-is("Today") + dd').textContent(), { timeout: 20_000 }).toBe('615')
     expect(await section.locator('dt:text-is("This week") + dd').textContent()).toBe('692')
     expect(await section.locator('dt:text-is("Current streak") + dd').textContent()).toBe('2 days')
     const rows = await section.locator('tbody tr').evaluateAll(trs => trs.map(tr => tr.querySelector('th')?.textContent))
     expect(rows).toEqual(['snapshot / usage-summarizer Compaction', 'snapshot / usage-large', 'other / usage-small'])
+    expect(await section.locator('dt:text-is("Last 84 days") + dd').textContent()).toBe('692')
+    // client/0004 AC-21: the period control refetches the period totals and model rows.
+    await section.getByRole('tab', { name: '7 days', exact: true }).click()
+    await expect.poll(() => section.locator('dt:text-is("Last 7 days") + dd').textContent(), { timeout: 20_000 }).toBe('692')
+    await section.getByRole('tab', { name: '84 days', exact: true }).click()
+    await expect.poll(() => section.locator('dt:text-is("Last 84 days") + dd').count(), { timeout: 20_000 }).toBe(1)
   }, 60_000)
 
   it('matches the usage aria golden', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-usage-dashboard-aria'))
-    const snapshot = await captureStableAria(page, 'section:has(> h2:text-is("Usage"))', scaffold.workspaceCwd)
+    const snapshot = await captureStableAria(page, USAGE_PAGE, scaffold.workspaceCwd)
     await compareOrRefreshGolden(UI_EXPECTED, snapshot, MODE)
   })
 

@@ -20,6 +20,7 @@
 }
 
 .title {
+  overflow-wrap: anywhere;
   font-size: 14px;
   font-weight: 400;
   line-height: 22px;
@@ -27,10 +28,18 @@
 }
 
 .desc {
-  font-size: 12px;
+  font-size: var(--dsw-settings-description-size);
   font-weight: 400;
-  line-height: 18px;
-  color: var(--dsw-alias-label-tertiary);
+  line-height: 20px;
+  color: var(--dsw-alias-settings-label-secondary);
+}
+
+/* Live sample of conversation text at the persisted size. */
+.preview {
+  margin-top: 4px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  color: var(--dsw-alias-label-primary);
 }
 
 /* Standard-size stepper with an always-visible arrow column and an external unit label. */

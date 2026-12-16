@@ -23,7 +23,7 @@ import { applyUsageLedger, usageLedgerProjectionDefinition } from './ledger.ts'
 import type { UsageLedgerRow, UsageLedgerState } from './ledger.ts'
 import { aggregateUsage, LocalDays } from './summary.ts'
 import type { UsageAggregate } from './summary.ts'
-import type { UsageSummary, UsageSummaryRequest } from './types.ts'
+import type { UsagePeriod, UsageSummary, UsageSummaryRequest } from './types.ts'
 
 export type * from './types.ts'
 
@@ -109,14 +109,15 @@ export class UsageService extends TypertRemoteService {
    * Aggregate usage across every local Session for one time zone and instant.
    * Returns without waiting for Sessions that have no usage index yet; they
    * are counted as pending and indexed in the background.
-   * @param request - IANA time zone and the client's current epoch milliseconds.
+   * @param request - IANA time zone, the client's current epoch milliseconds, and the optional period.
    * @param signal - cancellation for the Session listing.
-   * @returns totals, model rows, heatmap, streaks, and index coverage.
-   * @throws RemoteError `gateway/bad-request` for an invalid zone or instant, `gateway/cancelled` on abort.
+   * @returns totals, period totals and model rows, heatmap, streaks, and index coverage.
+   * @throws RemoteError `gateway/bad-request` for an invalid zone, instant, or period, `gateway/cancelled` on abort.
    */
   @Remote('summary')
   async summary(request: UsageSummaryRequest, signal: AbortSignal): Promise<UsageSummary> {
     const days = localDaysOf(request)
+    const period = periodOf(request)
     const records = await this.listSessions(signal)
     const sources: Readonly<Record<string, UsageLedgerRow>>[] = []
     let pending = 0
@@ -137,7 +138,7 @@ export class UsageService extends TypertRemoteService {
     for (const id of this.indexed.keys()) if (!listed.has(id)) this.indexed.delete(id)
     this.drain()
     return {
-      ...this.aggregate(sources, days, request),
+      ...this.aggregate(sources, days, request, period),
       index: { sessions: records.length, pending, failed },
     }
   }
@@ -175,13 +176,14 @@ export class UsageService extends TypertRemoteService {
     sources: readonly Readonly<Record<string, UsageLedgerRow>>[],
     days: LocalDays,
     request: UsageSummaryRequest,
+    period: UsagePeriod,
   ): UsageAggregate {
-    const key = `${request.timeZone}\0${days.dateOf(request.asOf)}`
+    const key = `${request.timeZone}\0${days.dateOf(request.asOf)}\0${period}`
     const memo = this.memo
     if (memo?.key === key && memo.sources.length === sources.length && memo.sources.every((source, index) => source === sources[index])) {
       return memo.aggregate
     }
-    const aggregate = aggregateUsage(sources, days, request.asOf, this.config.heatmapDays)
+    const aggregate = aggregateUsage(sources, days, request.asOf, this.config.heatmapDays, period)
     this.memo = { key, sources, aggregate }
     return aggregate
   }
@@ -261,6 +263,23 @@ function localDaysOf(request: UsageSummaryRequest): LocalDays {
     // Intl rejects an unknown zone with a RangeError; the request is the cause.
     throw new RemoteError('gateway/bad-request', `usage.summary: unknown time zone ${JSON.stringify(request.timeZone)}`, {})
   }
+}
+
+/** Periods a summary request may name. */
+const PERIODS: ReadonlySet<unknown> = new Set<UsagePeriod>(['7d', '30d', '84d', 'all'])
+
+/**
+ * Validate a summary request's period at the Remote boundary.
+ * @param request - the wire request.
+ * @returns the requested period, `'84d'` when absent.
+ * @throws RemoteError `gateway/bad-request` for an unknown period.
+ */
+function periodOf(request: UsageSummaryRequest): UsagePeriod {
+  if (request.period === undefined) return '84d'
+  if (!PERIODS.has(request.period)) {
+    throw new RemoteError('gateway/bad-request', `usage.summary: unknown period ${JSON.stringify(request.period)}`, {})
+  }
+  return request.period
 }
 
 export default UsageService

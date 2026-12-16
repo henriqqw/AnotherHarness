@@ -1,24 +1,3 @@
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 720px;
-  color: var(--dsw-alias-label-primary);
-}
-
-.title {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-}
-
-.intro {
-  margin: 0;
-  font-size: 13px;
-  color: var(--dsw-alias-label-tertiary);
-}
-
 /* One search field filters whichever tab is open, so it sits beside the tabs
    rather than inside either panel. */
 .toolbar {
@@ -33,6 +12,12 @@
   min-width: 180px;
 }
 
+/* A modified copy is withheld from agents, so its card says so at a glance.
+   Two classes outrank the shared card's own border. */
+.cards .modified {
+  border-color: var(--dsw-alias-state-warn-primary);
+}
+
 .panel {
   display: flex;
   flex-direction: column;
@@ -42,13 +27,7 @@
 .status {
   margin: 0;
   font-size: 13px;
-  color: var(--dsw-alias-label-tertiary);
-}
-
-.catalog {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  color: var(--dsw-alias-settings-label-secondary);
 }
 
 /* One card per source or installed skill: unlike agent presets these carry
@@ -62,40 +41,12 @@
   gap: 10px;
 }
 
-.card {
-  border: 0.5px solid var(--dsw-alias-border-hair-strong);
-  border-radius: var(--dsw-radius-md);
-  background: var(--dsw-alias-settings-card-fill);
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-/* A modified copy is withheld from agents, so its card says so at a glance. */
-.card[data-status='modified'] {
-  border-color: var(--dsw-alias-state-warn-primary);
-}
-
-.cardHead {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
 .cardMain {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 3px;
-}
-
-.cardTitle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
 }
 
 .name {
@@ -111,7 +62,7 @@
 
 .meta {
   font-size: 12px;
-  color: var(--dsw-alias-label-tertiary);
+  color: var(--dsw-alias-settings-label-secondary);
   overflow-wrap: anywhere;
 }
 
@@ -119,15 +70,8 @@
 .location {
   font-family: var(--ds-font-family-code);
   font-size: 12px;
-  color: var(--dsw-alias-label-tertiary);
+  color: var(--dsw-alias-settings-label-secondary);
   overflow-wrap: anywhere;
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
 }
 
 .bundles {
@@ -189,12 +133,6 @@
   min-width: 140px;
 }
 
-/* Destructive confirmation, like the plugin manager's uninstall. */
-.dangerButton {
-  --dsw-alias-button-primary-fill: var(--dsw-alias-state-error-primary);
-  --dsw-alias-button-primary-hover: var(--dsw-alias-state-error-primary);
-}
-
 .dialog {
   width: min(760px, calc(100vw - 48px));
 }
@@ -213,7 +151,7 @@
   font-weight: 500;
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: var(--dsw-alias-label-tertiary);
+  color: var(--dsw-alias-settings-label-secondary);
 }
 
 .fileList {
@@ -265,7 +203,7 @@
 
 .fileSize {
   font-size: 12px;
-  color: var(--dsw-alias-label-tertiary);
+  color: var(--dsw-alias-settings-label-secondary);
 }
 
 /* The hash is what the review promises, so it stays visible, just quiet. */
@@ -273,7 +211,7 @@
   padding: 0 6px;
   font-family: var(--ds-font-family-code);
   font-size: 10.5px;
-  color: var(--dsw-alias-label-tertiary);
+  color: var(--dsw-alias-settings-label-secondary);
   overflow-wrap: anywhere;
 }
 
