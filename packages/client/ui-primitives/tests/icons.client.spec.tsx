@@ -136,13 +136,15 @@ describe('BrandMark', () => {
 })
 
 describe('BrandWordmark', () => {
-  it('AC-9 renders the SQUID name with or without its leading mark', () => {
+  it('AC-9 renders the SQUID pixel logotype with or without its leading mark', () => {
     const view = render(<primitives.BrandWordmark />)
     const svg = view.container.querySelector('svg')!
     expect(svg.getAttribute('height')).toBe('24')
     expect(svg.querySelector('image')).not.toBeNull()
     const paths = [...svg.querySelectorAll('path')]
-    expect(paths.map(path => path.getAttribute('fill'))).toEqual(['currentColor'])
+    // Shadows under faces, each tone colored by the theme through its class.
+    expect(paths.map(path => /^_?([a-zA-Z]+)/.exec(path.getAttribute('class') ?? '')?.[1])).toEqual(['inkShadow', 'accentShadow', 'ink', 'accent'])
+    expect(paths.every(path => /^(M\d+ \d+h\d+v1h-\d+z)+$/.test(path.getAttribute('d') ?? ''))).toBe(true)
     const withMark = Number(svg.getAttribute('width'))
 
     view.rerender(<primitives.BrandWordmark includeMark={false} size={12} />)

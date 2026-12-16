@@ -122,16 +122,17 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
             >
               <svg
                 aria-hidden="true"
-                data-content="f52275b5"
+                data-content="7600ff2d"
                 fill="none"
                 height="24"
-                viewBox="0 0 106 128"
-                width="19.875"
+                viewBox="0 0 119 128"
+                width="22.3125"
               />
             </div>
           </span>
           <span
             class="brandName"
+            title="SQUID Local Build"
           >
             <div
               data-slot="sidebar.brand.name"
@@ -140,11 +141,15 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
               <span
                 class="localBuildBrand"
               >
-                <span
-                  class="localBuildTitle"
-                >
-                  SQUID Local Build
-                </span>
+                <svg
+                  aria-hidden="true"
+                  class="logotype localBuildLogotype"
+                  data-content="c5d97dee"
+                  fill="none"
+                  height="12"
+                  viewBox="0 0 40.00 9"
+                  width="53.333333333333336"
+                />
                 <span
                   class="buildVersion"
                 >
@@ -262,11 +267,11 @@ exports[`sidebar shell snapshots > renders the collapsed rail after the crossfad
           >
             <svg
               aria-hidden="true"
-              data-content="f52275b5"
+              data-content="7600ff2d"
               fill="none"
               height="24"
-              viewBox="0 0 106 128"
-              width="19.875"
+              viewBox="0 0 119 128"
+              width="22.3125"
             />
           </div>
         </span>
@@ -374,16 +379,17 @@ exports[`sidebar shell snapshots > renders the expanded column (wordmark, capsul
             >
               <svg
                 aria-hidden="true"
-                data-content="f52275b5"
+                data-content="7600ff2d"
                 fill="none"
                 height="24"
-                viewBox="0 0 106 128"
-                width="19.875"
+                viewBox="0 0 119 128"
+                width="22.3125"
               />
             </div>
           </span>
           <span
             class="brandName"
+            title="SQUID Local Build"
           >
             <div
               data-slot="sidebar.brand.name"
@@ -392,11 +398,15 @@ exports[`sidebar shell snapshots > renders the expanded column (wordmark, capsul
               <span
                 class="localBuildBrand"
               >
-                <span
-                  class="localBuildTitle"
-                >
-                  SQUID Local Build
-                </span>
+                <svg
+                  aria-hidden="true"
+                  class="logotype localBuildLogotype"
+                  data-content="c5d97dee"
+                  fill="none"
+                  height="12"
+                  viewBox="0 0 40.00 9"
+                  width="53.333333333333336"
+                />
                 <span
                   class="buildVersion"
                 >
@@ -517,16 +527,17 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
             >
               <svg
                 aria-hidden="true"
-                data-content="f52275b5"
+                data-content="7600ff2d"
                 fill="none"
                 height="24"
-                viewBox="0 0 106 128"
-                width="19.875"
+                viewBox="0 0 119 128"
+                width="22.3125"
               />
             </div>
           </span>
           <span
             class="brandName"
+            title="SQUID 本地构建"
           >
             <div
               data-slot="sidebar.brand.name"
@@ -535,11 +546,15 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
               <span
                 class="localBuildBrand"
               >
-                <span
-                  class="localBuildTitle"
-                >
-                  SQUID 本地构建
-                </span>
+                <svg
+                  aria-hidden="true"
+                  class="logotype localBuildLogotype"
+                  data-content="c5d97dee"
+                  fill="none"
+                  height="12"
+                  viewBox="0 0 40.00 9"
+                  width="53.333333333333336"
+                />
                 <span
                   class="buildVersion"
                 >

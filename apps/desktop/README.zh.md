@@ -52,7 +52,7 @@ Windows 在整个运行期间常驻托盘图标。悬停提示为产品名，单
 
 ## 关键技术决策
 
-`pnpm run render:brand-assets` 根据所有者提供的像素风吉祥物 `resources/brand/mascot-source.png`（透明背景） 和 Pixelify Sans Bold 字体生成全部品牌资源：透明吉祥物 `resources/brand/mascot.png`、主图标 `resources/icon.*`、平台图标 `resources/icon-windows.*` 和 `resources/icon-macos.*`（Obsidian 底板上带淡红光晕的鱿鱼，提供 SVG 和 1024×1024 PNG）、托盘图标、安装器图案、欢迎页字标、Web favicon 与 manifest 图标，以及 `packages/client/ui-primitives/src/brand-artwork.ts`。修改图稿或调色板后重新运行。electron-builder 为 Windows 应用、安装程序和卸载程序生成多尺寸 ICO（[Windows 图标要求](https://learn.microsoft.com/en-us/windows/apps/design/iconography/app-icon-construction)）。安装页面在两种主题下使用匹配的图案；卸载程序的欢迎和完成页共用 `installer/assets/uninstaller-sidebar.png`，准备阶段将其转换为 164×314 BMP。
+`pnpm run render:brand-assets` 根据所有者提供的像素风吉祥物 `resources/brand/mascot-source.png`（透明背景）和 `packages/client/ui-primitives/src/pixel-logotype.ts` 中的像素标志字位图生成全部品牌资源：透明吉祥物 `resources/brand/mascot.png`、主图标 `resources/icon.*`、平台图标 `resources/icon-windows.*` 和 `resources/icon-macos.*`（Obsidian 底板上带淡红光晕的鱿鱼，提供 SVG 和 1024×1024 PNG）、托盘图标、安装器图案、欢迎页字标、Web favicon 与 manifest 图标，以及 `packages/client/ui-primitives/src/brand-artwork.ts`。修改图稿或调色板后重新运行。electron-builder 为 Windows 应用、安装程序和卸载程序生成多尺寸 ICO（[Windows 图标要求](https://learn.microsoft.com/en-us/windows/apps/design/iconography/app-icon-construction)）。安装页面在两种主题下使用匹配的图案；卸载程序的欢迎和完成页共用 `installer/assets/uninstaller-sidebar.png`，准备阶段将其转换为 164×314 BMP。
 
 快捷键覆盖保存在 `app.getPath('userData')/keybindings.json`，与 `SQUID_HOME` 分离。主进程校验并串行保存修改后才发布已接受键位。读取失败保留上次接受的键位并阻止编辑，包括全部恢复；不可读和未来版本的文件保持不变。开发时可通过 `SQUID_DESKTOP_USER_DATA_DIR` 隔离这些偏好，启动器会输出解析后的路径。格式和冲突语义见[快捷键服务](../../packages/client/shortcuts/README.zh.md)。
 

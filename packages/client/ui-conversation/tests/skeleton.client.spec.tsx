@@ -383,7 +383,7 @@ function mount(
 }
 
 describe('Hero chrome', () => {
-  it('AC-3 AC-6 renders the jellyfish mark slot, editorial headline and preview tag through the hero locale seat', () => {
+  it('AC-3 AC-6 renders the squid mark slot, pixel logotype, editorial headline and preview tag through the hero locale seat', () => {
     const renderSlot = vi.fn<HeroShellProps['renderSlot']>(() => null)
     const view = render(<HeroShell t={makeTranslate(en, commonEn)} renderSlot={renderSlot} />)
     expect(view.getByText('Modular intelligence')).toBeTruthy()
@@ -397,7 +397,8 @@ describe('Hero chrome', () => {
     if (brandMarkOwner === undefined || !('size' in brandMarkOwner) || !('className' in brandMarkOwner)) {
       throw new Error('hero brand-mark owner must provide size and className')
     }
-    expect(brandMarkOwner.size).toBe(92)
+    expect(brandMarkOwner.size).toBe(112)
+    expect(view.container.querySelectorAll('svg[aria-hidden="true"] path')).toHaveLength(4)
     expect(brandMarkOwner.className).toBeTypeOf('string')
     expect(renderSlot.mock.calls[0]?.[2]?.fallback).toBeTruthy()
   })

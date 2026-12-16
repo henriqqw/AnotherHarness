@@ -28,9 +28,9 @@
 .headline {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 22px;
+  column-gap: 28px;
   row-gap: 14px;
-  align-items: flex-end;
+  align-items: center;
   justify-content: flex-start;
   color: var(--dsw-alias-label-primary);
 }
@@ -65,25 +65,68 @@
   background: var(--dsw-alias-label-primary);
 }
 
-.title,
-.titleAccent {
-  font-size: 40px;
-  line-height: 42px;
-  font-weight: 800;
-  letter-spacing: -0.035em;
+/* The pixel logotype is the headline; the tagline under it speaks in the
+   display face, so the hero reads as one piece of brand typography. */
+.logotype {
+  margin: 2px 0 14px;
+}
+
+.heroTagline {
+  font-family: var(--dsw-font-family-brand);
+  font-size: 21px;
+  line-height: 26px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.title {
+  color: var(--dsw-alias-label-primary);
 }
 
 .titleAccent {
   color: var(--dsw-alias-label-tertiary);
 }
 
+/* A terminal prompt: `>` gutter, the capability list, a block cursor. */
 .capabilities {
-  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
   color: var(--dsw-alias-label-tertiary);
   font-family: var(--ds-font-family-code);
   font-size: 11px;
   line-height: 16px;
+  letter-spacing: 0.04em;
 }
+
+.capabilities::before {
+  content: '>';
+  color: var(--dsw-alias-label-secondary);
+  font-weight: 700;
+}
+
+.capabilities::after {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 13px;
+  background: var(--dsw-alias-label-secondary);
+}
+
+/* Stepped blink on the frame clock's beat (specs/client/0006). */
+@keyframes hero-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
 
 .previewBadge {
   padding: 0 6px;
@@ -110,7 +153,7 @@
   transform-origin: 50% 40%;
 }
 
-/* Hover bob: the jellyfish rises while its bell contracts, then sinks back. */
+/* Hover bob: the squid rises while its mantle squashes, then sinks back. */
 @keyframes hero-mark-bob {
   0%,
   100% {
@@ -130,6 +173,12 @@
   .fishHitbox:hover .fish {
     /* Stepped poses, not a smooth tween (specs/client/0006). */
     animation: hero-mark-bob 1.6s steps(1, end) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .capabilities::after {
+    animation: hero-cursor-blink 1.1s steps(1, end) infinite;
   }
 }
 

@@ -148,6 +148,8 @@ const ACCENT_MARKERS: Record<string, string[]> = {
   'client/ui-chat/src/client/chat/MessageItem.module.css': ['.bubble::before'],
   // The full context gauge turns signal red at 95% (0006 AC-12).
   'client/ui-conversation/src/client/skeleton/ContextMeter.module.css': [".gauge[data-level='full']"],
+  // The signal half of the pixel logotype and its shadow: brand art (0005).
+  'client/ui-primitives/src/BrandWordmark.module.css': ['.accent', '.accentShadow'],
   // The toast's one action on the always-dark toast surface.
   'client/ui-primitives/src/Toast.module.css': ['.action'],
   // The onboarding card's signal-red frame (0005 implementation step 5).

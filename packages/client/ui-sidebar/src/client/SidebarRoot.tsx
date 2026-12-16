@@ -19,7 +19,8 @@
 import { useEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
 import {
-  BrandMark, IconNewChatOutlineMedium, IconNewChatOutlineRegular, IconPanelLeftOutlineRegular, isDarwinDesktop, ShortcutKeys, Tooltip,
+  BrandMark, BrandWordmark, IconNewChatOutlineMedium, IconNewChatOutlineRegular, IconPanelLeftOutlineRegular,
+  isDarwinDesktop, ShortcutKeys, Tooltip,
 } from '@squidharness/squid-client-ui-primitives'
 import type { InjectFace, PropsRenderSlots, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import type {
@@ -224,13 +225,13 @@ export function SidebarRoot({
               <span className={css.brandMark}>
                 {renderSlot('sidebar.brand.mark', { size: 24 }, { fallback: <BrandMark size={24} /> })}
               </span>
-              <span className={css.brandName}>
+              <span className={css.brandName} title={t('brand.localBuild')}>
                 {renderSlot('sidebar.brand.name', {}, {
                   fallback: buildVersion === undefined
-                    ? <span className={css.fallbackBrandName}>{t('brand.localBuild')}</span>
+                    ? <BrandWordmark includeMark={false} size={15} className={css.localBuildLogotype} />
                     : (
                       <span className={css.localBuildBrand}>
-                        <span className={css.localBuildTitle}>{t('brand.localBuild')}</span>
+                        <BrandWordmark includeMark={false} size={12} className={css.localBuildLogotype} />
                         <span className={css.buildVersion}>{buildVersion}</span>
                       </span>
                     ),

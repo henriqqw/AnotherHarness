@@ -82,8 +82,6 @@
     "@squidharness/squid-client-ui-theme": "workspace:*",
     "@squidharness/squid-client-shortcuts": "workspace:*",
     "@squidharness/squid-atomic-write": "workspace:*",
-    "@squidharness/squid-client-product-analytics": "workspace:*",
-    "@types/fontkit": "^2.0.9",
-    "fontkit": "2.0.4"
+    "@squidharness/squid-client-product-analytics": "workspace:*"
   }
 }

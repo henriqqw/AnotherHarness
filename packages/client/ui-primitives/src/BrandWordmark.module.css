@@ -1,0 +1,36 @@
+/* The SQUID pixel logotype (specs/client/0005): "SQ" in ink, "UID" in the
+   signal tone, each over a hard shadow one cell down and right. The signal
+   tone is brand art, the one place the logotype spends the accent. */
+
+.logotype {
+  display: block;
+  flex: none;
+}
+
+.ink {
+  fill: var(--dsw-alias-label-secondary);
+}
+
+.inkShadow {
+  fill: var(--dsw-alias-label-dimmed);
+}
+
+.accent {
+  fill: var(--dsw-alias-brand-accent-text);
+}
+
+.accentShadow {
+  fill: var(--dsw-static-brand-signal-shadow);
+}
+
+@media (forced-colors: active) {
+  .ink,
+  .accent {
+    fill: CanvasText;
+  }
+
+  .inkShadow,
+  .accentShadow {
+    fill: none;
+  }
+}

@@ -1,10 +1,10 @@
 /**
- * Render every committed SQUID brand asset from one mascot artwork and the brand font.
+ * Render every committed SQUID brand asset from the mascot artwork and the pixel logotype.
  *
  * The owner-supplied source is the pixel-art squid mascot on a transparent
  * background (`resources/brand/mascot-source.png`); {@link prepareMascot} trims
- * it to its visible pixels. The wordmark is outlined from Pixelify Sans Bold, so
- * no output depends on an installed font.
+ * it to its visible pixels. The logotype is the bitmap in
+ * `packages/client/ui-primitives/src/pixel-logotype.ts`, the same cells the client draws.
  *
  * Outputs: Desktop application, macOS and tray icons with their SVG sources,
  * NSIS installer art, the Desktop welcome wordmark, Web favicons and manifest
@@ -16,8 +16,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import * as fontkit from 'fontkit'
 import sharp from 'sharp'
+import { LOGOTYPE_HEIGHT, LOGOTYPE_WIDTH, logotypePaths } from '../../../packages/client/ui-primitives/src/pixel-logotype.ts'
 import { packIco, renderTrayIconEntries } from './render-tray-icon.ts'
 
 /** Brand palette from the SQUID retro identity (specs/client/0005). */
@@ -32,10 +32,9 @@ export const BRAND_COLORS = {
 const repo = (relative: string): string => fileURLToPath(new URL(`../../../${relative}`, import.meta.url))
 const desktop = (relative: string): string => fileURLToPath(new URL(`../${relative}`, import.meta.url))
 
-/** Owner-supplied mascot artwork and brand font consumed by the generator. */
+/** Owner-supplied mascot artwork consumed by the generator. */
 export const BRAND_SOURCES = {
   mascot: desktop('resources/brand/mascot-source.png'),
-  font: repo('packages/client/ui-theme/src/styles/pixelify-sans-700.woff2'),
 } as const
 
 /**
@@ -49,55 +48,34 @@ export async function prepareMascot(source: Buffer): Promise<Buffer> {
   return sharp(source).trim({ threshold: 0 }).png({ compressionLevel: 9 }).toBuffer()
 }
 
-/** Outlined text: SVG path data in a coordinate space whose origin is the top-left of the em box. */
-export interface OutlinedText {
-  readonly d: string
-  readonly width: number
-}
+/** Logotype tones per surface, matching the client theme tokens BrandWordmark uses. */
+export const LOGOTYPE_COLORS = {
+  light: { ink: '#45454A', inkShadow: '#D6D5CE', accent: '#C8102E', accentShadow: '#5A0E18' },
+  dark: { ink: '#A6A5A0', inkShadow: '#34353A', accent: '#EF3347', accentShadow: '#5A0E18' },
+} as const
+
+/** Layer order of the logotype: shadows first, faces on top. */
+const LOGOTYPE_LAYERS = ['inkShadow', 'accentShadow', 'ink', 'accent'] as const
+
+/** One fill per logotype layer. */
+type LogotypeFill = Record<(typeof LOGOTYPE_LAYERS)[number], string>
 
 /**
- * Outline one string of a font as SVG path data.
- * @param font - Font that supplies the glyphs.
- * @param text - Text to outline.
- * @param size - Font size in output units.
- * @param x - Left edge of the first glyph's advance.
- * @param baseline - Baseline position in output units.
- * @param tracking - Extra advance after each glyph, in em.
- * @returns the path data and the advance width including tracking.
+ * Draw the pixel logotype as an SVG group.
+ * @param cell - Output units per logotype cell.
+ * @param x - Left edge.
+ * @param y - Top edge.
+ * @param fill - Per-layer fill: a color, or a class name when `asClass` is set.
+ * @param asClass - Emit `class` attributes instead of fills.
+ * @returns the group markup.
  */
-export function outlineText(font: fontkit.Font, text: string, size: number, x: number, baseline: number, tracking = 0): OutlinedText {
-  const scale = size / font.unitsPerEm
-  const run = font.layout(text)
-  const parts: string[] = []
-  let pen = x
-  run.glyphs.forEach((glyph, index) => {
-    const position = run.positions[index]!
-    const path = glyph.path.transform(scale, 0, 0, -scale, pen + position.xOffset * scale, baseline - position.yOffset * scale)
-    parts.push(path.toSVG())
-    pen += position.xAdvance * scale + tracking * size
-  })
-  return { d: parts.join(''), width: pen - x }
-}
-
-/** The "SQUID" wordmark outlined at one size. */
-export interface Wordmark {
-  readonly word: OutlinedText
-  readonly width: number
-  readonly height: number
-}
-
-/** Tracking of the wordmark, in em. */
-const WORDMARK_TRACKING = -0.02
-
-/**
- * Outline the wordmark with its em box starting at the origin.
- * @param font - Pixelify Sans Bold.
- * @param size - Font size in output units; the result is `size` tall.
- * @returns the wordmark outline and its advance width.
- */
-export function outlineWordmark(font: fontkit.Font, size: number): Wordmark {
-  const word = outlineText(font, 'SQUID', size, 0, size * 0.8, WORDMARK_TRACKING)
-  return { word, width: Math.ceil(word.width), height: size }
+function logotypeGroup(cell: number, x: number, y: number, fill: LogotypeFill, asClass = false): string {
+  const paths = logotypePaths()
+  return [
+    `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${String(cell)})" shape-rendering="crispEdges">`,
+    ...LOGOTYPE_LAYERS.map(layer => `<path ${asClass ? 'class' : 'fill'}="${fill[layer]}" d="${paths[layer]}"/>`),
+    '</g>',
+  ].join('\n')
 }
 
 /**
@@ -163,59 +141,47 @@ export function appIconSvg(mascot: { png: Buffer; width: number; height: number 
   ].join('\n')
 }
 
-/** Wordmark ink per surface; the mascot carries the brand color. */
-export const WORDMARK_COLORS = {
-  light: BRAND_COLORS.obsidian,
-  dark: BRAND_COLORS.warmIvory,
-} as const
-
 /**
- * Compose the Desktop welcome brand line: mascot plus wordmark, recolored by `prefers-color-scheme`.
+ * Compose the Desktop welcome brand line: mascot plus logotype, recolored by `prefers-color-scheme`.
  * @param mascot - Mascot bitmap and its pixel size.
- * @param wordmark - Wordmark outlined at 26 units.
  * @returns the 472 × 40 SVG document.
  */
-export function welcomeBrandSvg(mascot: { png: Buffer; width: number; height: number }, wordmark: Wordmark): string {
+export function welcomeBrandSvg(mascot: { png: Buffer; width: number; height: number }): string {
   const markHeight = 40
   const markWidth = markHeight * mascot.width / mascot.height
+  const cell = 4
   const gap = 12
-  const total = markWidth + gap + wordmark.width
-  const left = (472 - total) / 2
-  const top = (40 - wordmark.height) / 2
+  const total = markWidth + gap + LOGOTYPE_WIDTH * cell
+  const left = Math.round((472 - total) / 2)
+  const top = (40 - LOGOTYPE_HEIGHT * cell) / 2
+  const rules = (colors: LogotypeFill) => LOGOTYPE_LAYERS.map(layer => `.${layer} { fill: ${colors[layer]}; }`).join(' ')
   return [
     '<svg width="472" height="40" viewBox="0 0 472 40" fill="none" xmlns="http://www.w3.org/2000/svg">',
     '<style>',
-    `  .word { fill: ${WORDMARK_COLORS.light}; }`,
-    '  @media (prefers-color-scheme: dark) {',
-    `    .word { fill: ${WORDMARK_COLORS.dark}; }`,
-    '  }',
+    `  ${rules(LOGOTYPE_COLORS.light)}`,
+    `  @media (prefers-color-scheme: dark) { ${rules(LOGOTYPE_COLORS.dark)} }`,
     '</style>',
     `<image x="${left.toFixed(2)}" y="0" width="${markWidth.toFixed(2)}" height="${String(markHeight)}" href="${pngDataUri(mascot.png)}"/>`,
-    `<g transform="translate(${(left + markWidth + gap).toFixed(2)} ${top.toFixed(2)})">`,
-    `<path class="word" d="${wordmark.word.d}"/>`,
-    '</g>',
+    logotypeGroup(cell, Math.round(left + markWidth + gap), top, { inkShadow: 'inkShadow', accentShadow: 'accentShadow', ink: 'ink', accent: 'accent' }, true),
     '</svg>',
     '',
   ].join('\n')
 }
 
 /**
- * Compose installer brand art: the application tile above the wordmark.
+ * Compose installer brand art: the application tile above the logotype.
  * @param iconPng - Rendered Windows application icon.
- * @param wordmark - Wordmark outlined at 30 units.
  * @param theme - Installer page theme.
  * @returns the 600 × 196 SVG document.
  */
-export function installerBrandSvg(iconPng: Buffer, wordmark: Wordmark, theme: 'light' | 'dark'): string {
-  const ink = WORDMARK_COLORS[theme]
+export function installerBrandSvg(iconPng: Buffer, theme: 'light' | 'dark'): string {
   const icon = 132
-  const left = (600 - wordmark.width) / 2
+  const cell = 4
+  const left = Math.round((600 - LOGOTYPE_WIDTH * cell) / 2)
   return [
     '<svg width="600" height="196" viewBox="0 0 600 196" fill="none" xmlns="http://www.w3.org/2000/svg">',
     `<image x="${String((600 - icon) / 2)}" y="4" width="${String(icon)}" height="${String(icon)}" href="${pngDataUri(iconPng)}"/>`,
-    `<g transform="translate(${left.toFixed(2)} 148)">`,
-    `<path fill="${ink}" d="${wordmark.word.d}"/>`,
-    '</g>',
+    logotypeGroup(cell, left, 148, LOGOTYPE_COLORS[theme]),
     '</svg>',
     '',
   ].join('\n')
@@ -238,12 +204,11 @@ export function faviconSvg(mascot: { png: Buffer; width: number; height: number 
 }
 
 /**
- * Generate the TypeScript module that `ui-primitives` renders the brand mark and wordmark from.
+ * Generate the TypeScript module that `ui-primitives` renders the brand mark from.
  * @param mascot - Mascot bitmap and its pixel size.
- * @param wordmark - Wordmark outlined at 24 units.
  * @returns module source.
  */
-export function brandArtworkModule(mascot: { png: Buffer; width: number; height: number }, wordmark: Wordmark): string {
+export function brandArtworkModule(mascot: { png: Buffer; width: number; height: number }): string {
   return [
     '/**',
     ' * SQUID brand artwork rendered by `BrandMark` and `BrandWordmark`.',
@@ -260,12 +225,6 @@ export function brandArtworkModule(mascot: { png: Buffer; width: number; height:
     '',
     '/** Pixel height of {@link BRAND_MARK_IMAGE}. */',
     `export const BRAND_MARK_HEIGHT = ${String(mascot.height)}`,
-    '',
-    '/** SVG viewBox of the outlined wordmark. */',
-    `export const WORDMARK_VIEWBOX = '0 0 ${String(wordmark.width)} ${String(wordmark.height)}'`,
-    '',
-    '/** Path data of the "SQUID" wordmark. */',
-    `export const WORDMARK_PATH = '${wordmark.word.d}'`,
     '',
   ].join('\n')
 }
@@ -307,9 +266,6 @@ async function svgToPng(svg: string, width: number, height = width): Promise<Buf
 
 async function main(): Promise<void> {
   const mascot = await prepareMascot(await readFile(BRAND_SOURCES.mascot))
-  const opened = fontkit.create(await readFile(BRAND_SOURCES.font))
-  if (!('layout' in opened)) throw new Error('brand assets: the brand font is a collection, expected one face')
-  const font = opened
   await write(BRAND_OUTPUTS.mascot, mascot)
 
   const iconMascot = await mascotAtHeight(mascot, 640)
@@ -327,12 +283,11 @@ async function main(): Promise<void> {
   await write(BRAND_OUTPUTS.iconMacosPng, await svgToPng(iconSvgs.macos, 1024))
   await write(BRAND_OUTPUTS.tray, packIco(await renderTrayIconEntries(Buffer.from(iconSvgs.windows))))
 
-  const installerWordmark = outlineWordmark(font, 30)
   for (const [theme, single, double] of [
     ['light', BRAND_OUTPUTS.installerLight, BRAND_OUTPUTS.installerLight2x],
     ['dark', BRAND_OUTPUTS.installerDark, BRAND_OUTPUTS.installerDark2x],
   ] as const) {
-    const svg = installerBrandSvg(windowsPng, installerWordmark, theme)
+    const svg = installerBrandSvg(windowsPng, theme)
     await write(single, await svgToPng(svg, 600, 196))
     await write(double, await svgToPng(svg, 1200, 392))
   }
@@ -342,7 +297,7 @@ async function main(): Promise<void> {
     .png({ compressionLevel: 9 })
     .toBuffer())
 
-  await write(BRAND_OUTPUTS.welcomeBrand, welcomeBrandSvg(await mascotAtHeight(mascot, 120), outlineWordmark(font, 26)))
+  await write(BRAND_OUTPUTS.welcomeBrand, welcomeBrandSvg(await mascotAtHeight(mascot, 120)))
 
   const faviconMascot = await mascotAtHeight(mascot, 128)
   const favicon = faviconSvg(faviconMascot)
@@ -355,7 +310,7 @@ async function main(): Promise<void> {
   await write(BRAND_OUTPUTS.manifestIcon192, await svgToPng(iconSvgs.windows, 192))
   await write(BRAND_OUTPUTS.manifestIcon512, await svgToPng(iconSvgs.windows, 512))
 
-  await write(BRAND_OUTPUTS.artworkModule, brandArtworkModule(await mascotAtHeight(mascot, 128), outlineWordmark(font, 24)))
+  await write(BRAND_OUTPUTS.artworkModule, brandArtworkModule(await mascotAtHeight(mascot, 128)))
   console.info(`brand assets: wrote ${String(Object.keys(BRAND_OUTPUTS).length)} files`)
 }
 

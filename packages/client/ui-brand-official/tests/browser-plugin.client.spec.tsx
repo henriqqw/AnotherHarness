@@ -83,7 +83,7 @@ describe('official browser-brand plugin', () => {
     const wordmark = name.container.querySelector('svg')!
     expect(wordmark.getAttribute('height')).toBe('18')
     expect(wordmark.querySelector('image')).toBeNull()
-    expect(wordmark.querySelectorAll('path')).toHaveLength(1)
+    expect(wordmark.querySelectorAll('path')).toHaveLength(4)
     name.unmount()
 
     const mark = render(<OfficialBrandMark size={34} />)

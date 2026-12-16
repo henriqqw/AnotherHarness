@@ -3,7 +3,7 @@
 
 import type { ReactNode, RefObject } from 'react'
 import {
-  BrandMark, IconChevronDownOutlineRegular, IconFolderCloseRegular, IconFolderOpenRegular,
+  BrandMark, BrandWordmark, IconChevronDownOutlineRegular, IconFolderCloseRegular, IconFolderOpenRegular,
 } from '@squidharness/squid-client-ui-primitives'
 import { workspaceTitleOf } from '@squidharness/squid-util-workspace-path'
 import type { ConversationContentProps } from '../contract/slots.ts'
@@ -71,7 +71,9 @@ export interface HeroShellProps {
 }
 
 /** Height, in px, of the hero brand mark leading the headline. */
-const HERO_MARK_SIZE = 92
+const HERO_MARK_SIZE = 112
+/** Height, in px, of the hero pixel logotype (nine cells of six px). */
+const HERO_LOGOTYPE_SIZE = 54
 
 /**
  * Render the hero chrome (headline only; no composer, no workspace row).
@@ -83,7 +85,7 @@ export function HeroShell({ t, renderSlot, children }: HeroShellProps) {
     <div className={css.root}>
       <div className={css.stack}>
         <div className={css.headline}>
-          {/* Editorial block: the mascot beside an eyebrow, a two-line headline and the capability line. */}
+          {/* Editorial block: the mascot beside an eyebrow, the pixel logotype, a tagline and a prompt line. */}
           <span className={css.fishHitbox}>
             {renderSlot('conversation.hero.brand.mark', { size: HERO_MARK_SIZE, className: css.fish }, {
               fallback: <BrandMark size={HERO_MARK_SIZE} className={css.fish} />,
@@ -94,8 +96,12 @@ export function HeroShell({ t, renderSlot, children }: HeroShellProps) {
               <span>{t('hero.eyebrow')}</span>
               <span className={css.previewBadge}>{t('hero.preview')}</span>
             </span>
-            <span className={css.title}>{t('hero.headline')}</span>
-            <span className={css.titleAccent}>{t('hero.headlineAccent')}</span>
+            <BrandWordmark includeMark={false} size={HERO_LOGOTYPE_SIZE} className={css.logotype} />
+            <span className={css.heroTagline}>
+              <span className={css.title}>{t('hero.headline')}</span>
+              {' '}
+              <span className={css.titleAccent}>{t('hero.headlineAccent')}</span>
+            </span>
             <span className={css.capabilities}>{t('hero.capabilities')}</span>
           </span>
         </div>

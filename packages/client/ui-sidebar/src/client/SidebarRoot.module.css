@@ -291,11 +291,6 @@
   letter-spacing: 0.04em;
 }
 
-.fallbackBrandName {
-  font-size: 17px;
-  letter-spacing: 0px;
-  white-space: nowrap;
-}
 
 .localBuildBrand {
   flex: none;
@@ -303,15 +298,14 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 1px;
+  gap: 2px;
   height: 24px;
   white-space: nowrap;
 }
 
-.localBuildTitle {
-  font-size: 12px;
-  line-height: 13px;
-  letter-spacing: 0;
+/* The pixel logotype stands in for the product name. */
+.localBuildLogotype {
+  display: block;
 }
 
 .iconButton {
