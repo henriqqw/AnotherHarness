@@ -31,6 +31,10 @@ export interface ProviderDirectoryEntry {
   readonly active: boolean
   readonly declared?: boolean
   readonly error?: string
+  /** Endpoint the route sends requests to, when its adapter names one. */
+  readonly baseURL?: string
+  /** Wire protocol the route speaks by default, when its adapter names one. */
+  readonly api?: string
 }
 
 /**
@@ -53,6 +57,8 @@ export function joinProviderDirectory(
     active: active.has(entry.provider),
     ...entry.declared === undefined ? {} : { declared: entry.declared },
     ...entry.error === undefined ? {} : { error: entry.error },
+    ...entry.baseURL === undefined ? {} : { baseURL: entry.baseURL },
+    ...entry.api === undefined ? {} : { api: entry.api },
   }))
   for (const provider of registered) {
     if (declared.has(provider.id)) continue

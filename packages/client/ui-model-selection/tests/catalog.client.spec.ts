@@ -2,6 +2,7 @@ import type { ModelCatalog } from '@squidharness/squid-api-remotes/client'
 import { RemoteError } from '@squidharness/squid-client-test-runtime'
 import { describe, expect, it, vi } from 'vitest'
 import { ModelCatalogDirectory } from '../src/client/catalog.ts'
+import { providerLabel } from '../src/client/provider-order.ts'
 
 const catalog = (model: string): ModelCatalog => ({
   default: { provider: 'fixture', model },
@@ -91,5 +92,25 @@ describe('ModelCatalogDirectory', () => {
         value: null, status: 'error', error: 'reset failed',
       })
     })
+  })
+})
+
+describe('provider display names (spec client/0004 AC-15)', () => {
+  it('AC-15 labels a provider group with the name the Host catalog gives it, not its route id', async () => {
+    const named: ModelCatalog = {
+      default: { provider: 'moonshotai', model: 'kimi' },
+      routableProviders: ['moonshotai', 'deepseek-account', 'combo'],
+      groups: [
+        { id: 'moonshotai', name: 'Moonshot AI', models: [{ id: 'kimi', name: 'Kimi' }] },
+        { id: 'deepseek-account', name: 'deepseek-account', models: [] },
+        { id: 'combo', name: 'combo', models: [] },
+      ],
+      failures: [],
+    }
+    const subject = directory(vi.fn().mockResolvedValue({ ok: true, value: named }))
+    const loaded = await subject.load()
+    const t = (key: string): string => `t:${key}`
+    expect(loaded.groups.map(group => providerLabel(group, t as never)))
+      .toEqual(['Moonshot AI', 't:provider.account', 't:provider.combo'])
   })
 })

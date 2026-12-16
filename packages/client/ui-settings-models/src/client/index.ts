@@ -15,7 +15,14 @@ import type {} from '@squidharness/squid-client-locale/client'
 import type {} from '@squidharness/squid-client-ui-renderer/client'
 // Type-only: pulls the ctx.remote merge and the forwarded-event key face
 // (settings/credentials invalidations ride the allowlist) into this program.
-import type {} from '@squidharness/squid-api-remotes/client'
+import type { ModelCatalog } from '@squidharness/squid-api-remotes/client'
+// Type-only: pulls the turn-error-actions slot.
+import type {} from '@squidharness/squid-client-ui-chat/client'
+import type { SettingsSearchRow } from '@squidharness/squid-client-ui-settings/client'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import { ProviderHealthStore } from './health-store.ts'
+import { OpenProviderAction } from './OpenProviderAction.tsx'
+import type { OpenProviderActionInjected } from './OpenProviderAction.tsx'
 import { ModelsSection } from './ModelsSection.tsx'
 import type { ModelsSectionInjected } from './ModelsSection.tsx'
 import { DeepSeekOnboardingDialog } from './DeepSeekOnboardingDialog.tsx'
@@ -32,6 +39,7 @@ import { Config, ONBOARDING_CONFIG_GLOBAL } from '../onboarding-config.ts'
 
 export type { ModelsSectionInjected, ModelsSectionProps } from './ModelsSection.tsx'
 export type { ModelsFooterOwnerProps, ProviderCardExtrasOwnerProps } from './slot-contract.ts'
+export type { ProviderHealthDot } from './health-store.ts'
 export type { ModelsKey } from './locales.ts'
 
 declare module '@squidharness/squid-client-ui-slots' {
@@ -66,8 +74,25 @@ export function refreshIfLoaded(controller: ModelsSettingsStore): void {
  */
 export const inject = [
   'slots', 'locale', 'remote', 'remote.credentials', 'remote.llm', 'remote.settings', 'remote.session',
-  'configForms', 'settingsSchema',
+  'remote.providerHealth', 'configForms', 'settingsSchema',
 ]
+
+/**
+ * The Settings search rows of the Models page: one per configured provider
+ * card, anchored `provider:<route>`, from the last loaded snapshot.
+ * @param controller - the page store.
+ * @param keywords - localized extra terms every provider row answers to.
+ * @returns the rows.
+ */
+export function providerSearchRows(controller: ModelsSettingsStore, keywords: readonly string[]): SettingsSearchRow[] {
+  return controller.store.getSnapshot().rows
+    .filter(row => row.configured)
+    .map(row => ({
+      anchor: `provider:${row.entry.provider}`,
+      label: row.entry.displayName,
+      keywords: [row.entry.provider, ...keywords],
+    }))
+}
 
 /**
  * Register the Models section once the `settings.section` declaration is on
@@ -90,13 +115,28 @@ export function apply(ctx: ClientContext): void {
   // Registration-time text (the nav label thunk) and the inject faces share
   // one bound translate; copy freshness rides the locale revision.
   const t = ctx.locale.bind(NS) as ModelsSectionInjected['t']
-  const injected = (): ModelsSectionInjected => ({
-    controller,
-    hooks: { snapshot: controller.store },
-    operations,
-    schema,
-    t,
-  })
+  const health = new ProviderHealthStore(operations)
+  // The model counts on the cards; read once the page is shown and again on
+  // every provider-topology change. The catalog is local registry data.
+  const catalog = createSnapshotStore<ModelCatalog | null>(null)
+  let catalogWanted = false
+  const loadCatalog = (): void => {
+    catalogWanted = true
+    ctx.remote.session.modelCatalog().then((response) => {
+      if (response.ok) catalog.set(response.value)
+    }, () => { /* the cards show no model count; nothing else depends on it */ })
+  }
+  const injected = (): ModelsSectionInjected => {
+    loadCatalog()
+    return {
+      controller,
+      health,
+      hooks: { snapshot: controller.store, health: health.store, catalog },
+      operations,
+      schema,
+      t,
+    }
+  }
   const deepSeekOnboardingInjected = (): DeepSeekOnboardingInjected => ({
     automatic: credentialOnboarding,
     track: (name, attributes) => ctx.get('productAnalytics')?.track(name, attributes),
@@ -126,7 +166,10 @@ export function apply(ctx: ClientContext): void {
       ctx.remote.$on('settings/document-updated', () => { refreshModels() }),
       ctx.remote.$on('credentials/record-updated', refreshModels),
       ctx.remote.$on('credentials/reference-updated', refreshModels),
-      ctx.remote.$on('llm/adapters-updated', refreshModels),
+      ctx.remote.$on('llm/adapters-updated', () => {
+        refreshModels()
+        if (catalogWanted) loadCatalog()
+      }),
       ctx.on('connection/reset', refreshModels),
     ]
     return () => {
@@ -141,12 +184,28 @@ export function apply(ctx: ClientContext): void {
     id: 'models',
     order: 10,
     label: () => t('nav'),
+    attention: health.attention,
+    search: () => providerSearchRows(controller, t('searchKeywords').split(',').map(word => word.trim())),
     inject: injected,
     children: {
       'settings.models.provider-card': { kind: 'keyed', scope: 'root' },
+      'settings.models.top': { kind: 'list', scope: 'root' },
       'settings.models.footer': { kind: 'list', scope: 'root' },
     },
   }, ModelsSection))
+  // Optional: without the Settings shell there is nowhere to open.
+  ctx.inject(['settingsNavigation'], (scoped) => {
+    const action = (): OpenProviderActionInjected => ({
+      openProvider: (provider) => { scoped.settingsNavigation.open({ section: 'models', anchor: `provider:${provider}` }) },
+      t,
+    })
+    scoped.slots.inject('conversation.chat.turn-error-actions', () => scoped.slots.register({
+      name: 'conversation.chat.turn-error-actions',
+      id: 'open-provider-settings',
+      order: 20,
+      inject: action,
+    }, OpenProviderAction))
+  })
   if (!('squidDesktop' in globalThis)) ctx.slots.inject('settings.onboarding', () => ctx.slots.register({
     name: 'settings.onboarding',
     id: 'welcome-notice',

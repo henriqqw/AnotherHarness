@@ -3,8 +3,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import Schema from '@squidharness/schemastery'
-import { Context } from '@squidharness/cordis'
-import { bindSnapshotSelector, RemoteError } from '@squidharness/squid-client-test-runtime'
+import { bindSnapshotSelector } from '@squidharness/squid-client-test-runtime'
 import type {
   CredentialInfo, RemoteResult, SettingsNamespaceView,
 } from '@squidharness/squid-api-remotes/client'
@@ -12,7 +11,7 @@ import type { JsonValue } from '@squidharness/squid-util-values'
 import {
   ModelsSection, needsSetup, providerCopy, providerTargetLabel, removeProviderProfile,
 } from '../src/client/ModelsSection.tsx'
-import type { ModelsSectionInjected, ModelsSectionProps } from '../src/client/ModelsSection.tsx'
+import type { ModelsSectionProps } from '../src/client/ModelsSection.tsx'
 import { ProviderEditor, pathOps } from '../src/client/ProviderEditor.tsx'
 import {
   DeepSeekModelsEditor, formatCapacity, modelDrafts, parseCapacity, validateDeepSeekModels,
@@ -20,315 +19,22 @@ import {
 import { apiKeyFailure } from '../src/client/apiKey.ts'
 import { SettingsDescribeMirror } from '@squidharness/squid-client-ui-settings/src/client/settings-mirror.ts'
 import { deriveKeyRef, ModelsSettingsStore } from '../src/client/store.ts'
-import { createModelsOperations } from '../src/client/operations.ts'
-import type { ModelsOperations } from '../src/client/operations.ts'
 import type { ProviderRow } from '../src/client/store.ts'
 import { en, zh } from '../src/client/locales.ts'
 import { settingsSchema } from './settings-schema.client.ts'
+import { pageHooks } from './page-hooks.client.ts'
+import { ProviderHealthStore } from '../src/client/health-store.ts'
+import type { ModelsOperations } from '../src/client/operations.ts'
+import { providerSearchRows } from '../src/client/index.ts'
+import type { ModelCatalog } from '@squidharness/squid-api-remotes/client'
+import {
+  t, OPENAI_TARGET, openaiCopy, deepSeekCopy, menuOf, askRemove, removeThroughMenu, openKnown, expandRow,
+  capacityInputs, DeepSeekConfig, DEFAULT_DEEPSEEK_MODELS, wireNamespaces, accountNamespace, remoteOk,
+  remoteFail, scriptedFace, ctxWith, operationsWith, cardSeatCalls, mountFace, mountSection, mountFirstRun,
+  mountDeepSeekCard,
+} from './models-page.client.tsx'
 
 afterEach(cleanup)
-
-const t: ModelsSectionInjected['t'] = key => en[key]
-const OPENAI_TARGET = { provider: 'openai', displayName: 'openai' }
-const openaiCopy = (template: string): string => providerCopy(template, OPENAI_TARGET)
-const DEEPSEEK_TARGET = { provider: 'deepseek-official', displayName: 'DeepSeek' }
-const deepSeekCopy = (template: string): string => providerCopy(template, DEEPSEEK_TARGET)
-
-/** Open one row's capacity disclosure (1-based, as the labels read). */
-function expandRow(position: number): void {
-  fireEvent.click(screen.getByLabelText(`${en.modelAdvanced} ${String(position)}`))
-}
-
-/** The capacity inputs of every open row, in row order. */
-function capacityInputs(label: string): HTMLInputElement[] {
-  return screen.getAllByLabelText<HTMLInputElement>(new RegExp(label))
-}
-
-const PiAiConfig = Schema.object({
-  providers: Schema.dict(Schema.object({
-    apiKeyEnv: Schema.string().role('credential-ref'),
-    api: Schema.union(['openai-completions', 'openai-responses', 'anthropic-messages']),
-    baseURL: Schema.string(),
-    reasoning: Schema.union(['off', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max']),
-    headers: Schema.dict(Schema.string()),
-  })),
-})
-
-const DeepSeekConfig = Schema.object({
-  apiKeyEnv: Schema.string().role('credential-ref'),
-  baseURL: Schema.string().pattern(/^https:\/\//),
-  reasoningEffort: Schema.union(['off', 'low', 'high', 'max']),
-  defaultContextWindow: Schema.number().step(1).min(1),
-  models: Schema.array(Schema.object({
-    id: Schema.string().required(),
-    name: Schema.string(),
-    description: Schema.string(),
-    contextWindow: Schema.number().step(1).min(1),
-  // The adapter declares its catalog as a schema default rather than a
-  // composition entry, which is what the restore-defaults path has to read.
-  })).default([
-    {
-      id: 'deepseek-v4-flash',
-      name: 'DeepSeek-V4-Flash',
-      description: '',
-      contextWindow: 1_000_000,
-    },
-    {
-      id: 'deepseek-v4-pro',
-      name: 'DeepSeek-V4-Pro',
-      description: '',
-      contextWindow: 1_000_000,
-    },
-  ]),
-})
-
-const DEFAULT_DEEPSEEK_MODELS = [
-  {
-    id: 'deepseek-v4-flash',
-    name: 'DeepSeek-V4-Flash',
-    description: 'Preserved hidden detail',
-    contextWindow: 1_000_000,
-  },
-  { id: 'deepseek-v4-pro', name: 'DeepSeek-V4-Pro', contextWindow: 1_000_000 },
-]
-
-function wireNamespaces(): SettingsNamespaceView[] {
-  return [
-    {
-      ns: 'llm-deepseek',
-      schema: JSON.parse(JSON.stringify(DeepSeekConfig.toJSON())) as JsonValue,
-      value: {
-        apiKeyEnv: 'DEEPSEEK_API_KEY',
-        baseURL: 'https://base',
-        defaultContextWindow: 1_000_000,
-        maxTokens: 256_000,
-        models: DEFAULT_DEEPSEEK_MODELS,
-      },
-      base: { defaultContextWindow: 1_000_000, maxTokens: 256_000, models: DEFAULT_DEEPSEEK_MODELS },
-      user: { baseURL: 'https://base' },
-      autoGenerate: true, applies: 'live',
-      secrets: [],
-      revision: 0,
-    },
-    {
-      ns: 'llm-plain',
-      schema: JSON.parse(JSON.stringify(Schema.object({
-        profiles: Schema.dict(Schema.object({ note: Schema.string() })),
-      }).toJSON())) as JsonValue,
-      value: {},
-      autoGenerate: true, applies: 'live',
-      secrets: [],
-      revision: 0,
-    },
-    {
-      ns: 'llm-pi-ai',
-      schema: JSON.parse(JSON.stringify(PiAiConfig.toJSON())) as JsonValue,
-      value: { providers: { openai: { apiKeyEnv: 'OPENAI_API_KEY', baseURL: 'https://proxy', headers: { 'X-Team': 'a' } }, zombie: {} } },
-      user: { providers: { openai: { apiKeyEnv: 'OPENAI_API_KEY', baseURL: 'https://proxy', headers: { 'X-Team': 'a' } }, zombie: {} } },
-      autoGenerate: true, applies: 'live',
-      secrets: [],
-      revision: 0,
-    },
-    {
-      ns: 'subagent-model-selection',
-      schema: JSON.parse(JSON.stringify(Schema.object({ enabled: Schema.boolean().default(false) }).toJSON())) as JsonValue,
-      value: { enabled: false },
-      autoGenerate: true, applies: 'live',
-      secrets: [],
-      revision: 4,
-    },
-    {
-      ns: 'llm-deepseek-account',
-      schema: JSON.parse(JSON.stringify(DeepSeekConfig.toJSON())) as JsonValue,
-      value: {
-        baseURL: 'https://base',
-        defaultContextWindow: 1_000_000,
-        maxTokens: 256_000,
-        models: DEFAULT_DEEPSEEK_MODELS,
-      },
-      base: { defaultContextWindow: 1_000_000, maxTokens: 256_000, models: DEFAULT_DEEPSEEK_MODELS },
-      user: {},
-      autoGenerate: true, applies: 'live',
-      secrets: [],
-      revision: 0,
-    },
-  ]
-}
-
-/** The account provider's settings namespace, under a composition's entry id. */
-function accountNamespace(ns = 'llm-deepseek-account'): SettingsNamespaceView {
-  return { ...wireNamespaces().find(view => view.ns === 'llm-deepseek-account')!, ns }
-}
-
-/** Credentials answers over the Remote carrier, which has no envelope. */
-function remoteOk<T>(value: T) {
-  return { ok: true as const, value }
-}
-/** The codes this page's scripted Host answers refuse with. */
-type RefusalCode = 'credential/rejected' | 'gateway/internal' | 'settings/conflict' | 'settings/rejected'
-
-/** One refusal per code, each carrying the details its own code declares. */
-const REFUSALS: { [Code in RefusalCode]: (message: string) => RemoteError<Code> } = {
-  'credential/rejected': message => new RemoteError('credential/rejected', message, { ref: 'DEEPSEEK_API_KEY' }),
-  'gateway/internal': message => new RemoteError('gateway/internal', message, {}),
-  'settings/conflict': message =>
-    new RemoteError('settings/conflict', message, { ns: 'llm-pi-ai', expected: 4, actual: 5 }),
-  'settings/rejected': message => new RemoteError('settings/rejected', message, { ns: 'llm-pi-ai' }),
-}
-function remoteFail(message: string, code: RefusalCode = 'credential/rejected') {
-  return { ok: false as const, error: REFUSALS[code](message) }
-}
-
-function scriptedFace(overrides: {
-  update?: ReturnType<typeof vi.fn>
-  mutate?: ReturnType<typeof vi.fn>
-  set?: ReturnType<typeof vi.fn>
-  unset?: ReturnType<typeof vi.fn>
-} = {}) {
-  const providerNamespace = wireNamespaces().find(view => view.ns === 'llm-pi-ai')!
-  const update = overrides.update ?? vi.fn(() => Promise.resolve(remoteOk(providerNamespace)))
-  const mutate = overrides.mutate ?? vi.fn(() => Promise.resolve(remoteOk(providerNamespace)))
-  const set = overrides.set ?? vi.fn(() => Promise.resolve(remoteOk(undefined)))
-  const unset = overrides.unset ?? vi.fn(() => Promise.resolve(remoteOk(undefined)))
-  const face = {
-    llm: {
-      listProviders: vi.fn((): ReturnType<PageContext['remote']['llm']['listProviders']> => Promise.resolve(remoteOk([
-        { id: 'deepseek-official', name: 'DeepSeek' },
-        { id: 'openai', name: 'openai' },
-      ]))),
-      listConfigurableProviders: vi.fn(() => Promise.resolve(remoteOk([
-        { provider: 'deepseek-official', displayName: 'DeepSeek', settingsNs: 'llm-deepseek', settingsPath: [], active: true },
-        { provider: 'openai', displayName: 'openai', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'openai'], active: true },
-        { provider: 'anthropic', displayName: 'anthropic', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'anthropic'], active: false },
-        { provider: 'zombie', displayName: 'zombie', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'zombie'], active: false },
-        { provider: 'broken', displayName: 'broken', settingsNs: 'llm-pi-ai', settingsPath: ['nope', 'x'], active: false },
-        { provider: 'plain', displayName: 'plain', settingsNs: 'llm-plain', settingsPath: ['profiles', 'plain'], active: false },
-      ].map(({ active: _active, ...entry }) => entry)))),
-      discoverModels: vi.fn(() => Promise.resolve(remoteOk([]))),
-    },
-    settings: {
-      describe: vi.fn(() => Promise.resolve(remoteOk({ writable: true, hasDocument: false, namespaces: wireNamespaces() }))),
-      update,
-      mutate,
-    },
-    credentials: {
-      // Typed as the Remote answer rather than the success branch alone: a
-      // case that scripts a refusal replaces this mock.
-      describe: vi.fn((refs: string[]): Promise<RemoteResult<Record<string, CredentialInfo>>> =>
-        Promise.resolve(remoteOk(
-          Object.fromEntries(refs.map(ref => [ref, {
-            configured: ref === 'OPENAI_API_KEY',
-            ...ref === 'OPENAI_API_KEY' ? { source: 'file' } : {},
-            writable: true,
-          }])),
-        ))),
-      set,
-      unset,
-    },
-  }
-  return { face, update, mutate, set, unset }
-}
-
-type PageContext = ConstructorParameters<typeof ModelsSettingsStore>[0]
-
-/**
- * The page plugin's context, scripted down to the namespaces the page reaches.
- * One context per face, as in production: an editor effect keyed by the context
- * would otherwise re-probe on every render.
- */
-const contexts = new WeakMap<object, PageContext>()
-function ctxWith(face: object): PageContext {
-  const existing = contexts.get(face)
-  if (existing !== undefined) return existing
-  const ctx = Object.assign(new Context(), { remote: { ...face,
-    session: { initializeDefaultModel: async () => ({ ok: true, value: undefined }) },
-  } })
-  contexts.set(face, ctx)
-  return ctx
-}
-
-/**
- * The cards' injected Host operations over the same script, bound once per face
- * as the plugin body binds them: an editor effect keyed by this face would
- * otherwise re-probe on every render.
- */
-const operations = new WeakMap<object, ModelsOperations>()
-function operationsWith(face: object): ModelsOperations {
-  const existing = operations.get(face)
-  if (existing !== undefined) return existing
-  const bound = createModelsOperations(ctxWith(face))
-  operations.set(face, bound)
-  return bound
-}
-
-/** One recorded child-slot dispatch: seat name, owner share, kind options. */
-type RenderSlotCall = [name: string, owner: Record<string, unknown>, opts?: { entryKey?: string }]
-
-/** Child-slot dispatch stub: records every seat occurrence, renders nothing. */
-function stubRenderSlot() {
-  return vi.fn((..._call: RenderSlotCall) => null)
-}
-
-/** The provider-card seat dispatches a stub recorded, as (route id, configured, keyConfigured, entryKey). */
-function cardSeatCalls(
-  renderSlot: ReturnType<typeof stubRenderSlot>,
-): Array<[string, boolean, boolean, string | undefined]> {
-  return renderSlot.mock.calls
-    .filter(call => call[0] === 'settings.models.provider-card')
-    .map(call => [
-      (call[1] as { provider: { provider: string } }).provider.provider,
-      (call[1] as { configured: boolean }).configured,
-      (call[1] as { keyConfigured: boolean }).keyConfigured,
-      call[2]?.entryKey,
-    ])
-}
-
-async function mountFace(scripted: ReturnType<typeof scriptedFace>) {
-  const { face, update, mutate, set, unset } = scripted
-  const ctx = ctxWith(face)
-  const mirror = new SettingsDescribeMirror(ctx)
-  const controller = new ModelsSettingsStore(ctx, settingsSchema, mirror)
-  await controller.load()
-  const renderSlot = stubRenderSlot()
-  const injected: ModelsSectionProps = {
-    controller,
-    useSnapshot: bindSnapshotSelector(controller.store),
-    operations: operationsWith(face),
-    schema: settingsSchema,
-    t,
-    renderSlot: renderSlot as unknown as ModelsSectionProps['renderSlot'],
-  }
-  const view = render(<ModelsSection {...injected} />)
-  return { view, ctx, face, update, mutate, set, unset, controller, mirror, renderSlot }
-}
-
-async function mountSection(overrides: Parameters<typeof scriptedFace>[0] = {}) {
-  return mountFace(scriptedFace(overrides))
-}
-
-/**
- * Mount for a user who cannot reach any provider yet: no credential is stored
- * anywhere, so the whole-section DeepSeek route owns the first-run setup card.
- */
-async function mountFirstRun(overrides: Parameters<typeof scriptedFace>[0] = {}) {
-  const scripted = scriptedFace(overrides)
-  scripted.face.credentials.describe.mockImplementation((refs: string[]) =>
-    Promise.resolve(remoteOk(
-      Object.fromEntries(refs.map(ref => [ref, { configured: false, writable: true }])),
-    )))
-  return mountFace(scripted)
-}
-
-/**
- * Mount and open the DeepSeek editor. The shared fixture already has a usable
- * openai route, so DeepSeek is an ordinary row whose card opens through Edit
- * rather than by itself.
- */
-async function mountDeepSeekCard(overrides: Parameters<typeof scriptedFace>[0] = {}) {
-  const mounted = await mountSection(overrides)
-  fireEvent.click(screen.getByRole('button', { name: deepSeekCopy(en.editProvider) }))
-  return mounted
-}
 
 describe('ModelsSection', () => {
   it('waits for the current snapshot when a setup surface remounts during refresh', async () => {
@@ -351,6 +57,7 @@ describe('ModelsSection', () => {
       render(<ModelsSection
         controller={controller}
         useSnapshot={bindSnapshotSelector(controller.store)}
+        {...pageHooks()}
         operations={operationsWith(face)}
         schema={settingsSchema}
         t={t}
@@ -466,27 +173,27 @@ describe('ModelsSection', () => {
   it('checks current readiness before adding or starting removal from rendered rows', async () => {
     const { controller, mutate, unset } = await mountSection()
     const add = screen.getByRole('button', { name: en.add })
-    const remove = screen.getByRole('button', { name: openaiCopy(en.removeProvider) })
     const ready = controller.store.getSnapshot()
     const snapshot = vi.spyOn(controller.store, 'getSnapshot').mockReturnValue({ ...ready, status: 'loading' })
     try {
       fireEvent.click(add)
-      fireEvent.click(remove)
-      expect(screen.queryByLabelText(en.provider)).toBeNull()
-      expect(screen.queryByRole('dialog', { name: openaiCopy(en.deleteTitle) })).toBeNull()
+      removeThroughMenu(OPENAI_TARGET)
+      expect(screen.queryByRole('list', { name: en.addTitle })).toBeNull()
+      expect(screen.getByText('openai')).toBeTruthy()
+      expect(screen.queryByText(openaiCopy(en.removedProvider))).toBeNull()
       expect(mutate).not.toHaveBeenCalled()
       expect(unset).not.toHaveBeenCalled()
     } finally {
       snapshot.mockRestore()
     }
     fireEvent.click(add)
-    expect(screen.getByLabelText(en.provider)).toBeTruthy()
+    expect(screen.getByRole('list', { name: en.addTitle })).toBeTruthy()
   })
 
   it('blocks new Add and Remove actions while a joined refresh retains an open add draft', async () => {
     const { controller, face } = await mountSection()
     const add = screen.getByRole<HTMLButtonElement>('button', { name: en.add })
-    const remove = screen.getByRole<HTMLButtonElement>('button', { name: openaiCopy(en.removeProvider) })
+    const remove = menuOf(OPENAI_TARGET)
     const read = Promise.withResolvers<RemoteResult<Record<string, CredentialInfo>>>()
     face.credentials.describe.mockImplementationOnce(() => read.promise)
     let refreshing: Promise<void> | undefined
@@ -497,8 +204,8 @@ describe('ModelsSection', () => {
       expect(screen.getByText('openai')).toBeTruthy()
       fireEvent.click(add)
       fireEvent.click(remove)
-      expect(screen.queryByLabelText(en.provider)).toBeNull()
-      expect(screen.queryByRole('dialog', { name: openaiCopy(en.deleteTitle) })).toBeNull()
+      expect(screen.queryByRole('list', { name: en.addTitle })).toBeNull()
+      expect(screen.queryByRole('menu')).toBeNull()
     } finally {
       await act(async () => {
         read.resolve(remoteOk({ OPENAI_API_KEY: { configured: true, writable: true } }))
@@ -506,6 +213,7 @@ describe('ModelsSection', () => {
       })
     }
     fireEvent.click(add)
+    fireEvent.click(screen.getByRole('button', { name: 'anthropic' }))
     const key = await screen.findByLabelText<HTMLInputElement>(en.keyInput)
     fireEvent.change(key, { target: { value: 'sk-unsaved-add-draft' } })
     act(() => { controller.store.update((state) => { state.status = 'loading' }) })
@@ -529,7 +237,7 @@ describe('ModelsSection', () => {
       if (holdJoin && refs.length > 1) { started.resolve(undefined); return read.promise }
       return Promise.resolve(answer(refs))
     })
-    const { controller, unset, mutate } = await mountFace(scripted)
+    const { controller, unset, mutate, view } = await mountFace(scripted)
     fireEvent.click(screen.getByRole('button', { name: openaiCopy(en.editProvider) }))
     const key = await screen.findByLabelText<HTMLInputElement>(en.keyInput)
     fireEvent.change(key, { target: { value: 'sk-new-managed-key' } })
@@ -539,20 +247,18 @@ describe('ModelsSection', () => {
       await act(async () => { await started.promise })
       expect(configured.has('OPENAI_API_KEY')).toBe(true)
       expect(controller.store.getSnapshot().rows.find(row => row.entry.provider === 'openai')?.credential?.configured).toBe(false)
-      const remove = screen.getByRole<HTMLButtonElement>('button', { name: openaiCopy(en.removeProvider) })
-      expect(remove.disabled).toBe(true)
-      fireEvent.click(remove)
-      expect(screen.queryByRole('dialog', { name: openaiCopy(en.deleteTitle) })).toBeNull()
+      expect(menuOf(OPENAI_TARGET).disabled).toBe(true)
       holdJoin = false
       await act(async () => { read.resolve(answer(['DEEPSEEK_API_KEY', 'OPENAI_API_KEY'])) })
       await screen.findByText(openaiCopy(en.savedProvider))
-      fireEvent.click(remove)
-      const dialog = screen.getByRole('dialog', { name: openaiCopy(en.deleteTitle) })
+      const dialog = askRemove(OPENAI_TARGET)
       expect(dialog.textContent).toContain(openaiCopy(en.deleteDescriptionWithCredential))
-      fireEvent.click(within(dialog).getByRole('button', { name: openaiCopy(en.deleteConfirm) }))
+      fireEvent.click(within(dialog).getByRole('button', { name: en.deleteConfirm }))
+      expect(unset).not.toHaveBeenCalled()
+      // Leaving the page ends the undo window, which is when the removal writes.
+      view.unmount()
       await waitFor(() => { expect(unset).toHaveBeenCalledWith('OPENAI_API_KEY') })
       await waitFor(() => { expect(mutate).toHaveBeenCalledTimes(1) })
-      await waitFor(() => { expect(screen.queryByRole('dialog', { name: openaiCopy(en.deleteTitle) })).toBeNull() })
     } finally {
       holdJoin = false
       await act(async () => { read.resolve(answer(['DEEPSEEK_API_KEY', 'OPENAI_API_KEY'])) })
@@ -574,12 +280,12 @@ describe('ModelsSection', () => {
     }))
     await mountFace(scripted)
     fireEvent.click(screen.getByRole('button', { name: en.add }))
-    // Without the pi-ai namespace nothing can be hand-declared, so the card
-    // is the catalog form alone: no mode switch, no custom panel.
-    expect(screen.queryByRole('tablist')).toBeNull()
-    expect(screen.queryByRole('textbox', { name: en.customRoute })).toBeNull()
-    expect(screen.queryByRole('option', { name: 'anthropic' })).toBeNull()
-    expect(screen.getByRole('option', { name: 'plain' })).toBeTruthy()
+    // Without the pi-ai namespace nothing can be hand-declared, so the grid
+    // offers the known providers alone: no Other tile.
+    const grid = screen.getByRole('list', { name: en.addTitle })
+    expect(within(grid).queryByRole('button', { name: en.addOther })).toBeNull()
+    expect(within(grid).queryByRole('button', { name: 'anthropic' })).toBeNull()
+    expect(within(grid).getByRole('button', { name: 'plain' })).toBeTruthy()
   })
 
   it('shows a catalog diagnostic while keeping the provider editable', async () => {
@@ -615,7 +321,7 @@ describe('ModelsSection', () => {
     }))
     await mountFace(scripted)
 
-    const card = screen.getByRole('listitem')
+    const card = document.querySelector<HTMLElement>('[data-settings-row="provider:deepseek-official"]')!
     expect(within(card).getByRole('alert').textContent).toBe(failure)
     expect(within(card).getByLabelText(en.keyInput)).toBeTruthy()
     expect(within(card).queryByRole('button', { name: deepSeekCopy(en.editProvider) })).toBeNull()
@@ -626,10 +332,12 @@ describe('ModelsSection', () => {
     const cards = cardSeatCalls(renderSlot)
     expect(cards).toContainEqual(['openai', true, true, 'llm-pi-ai'])
     expect(cards).toContainEqual(['deepseek-official', true, false, 'llm-deepseek'])
-    // The footer seat renders once below the rows and the add controls.
-    expect(renderSlot.mock.calls.filter(call => call[0] === 'settings.models.footer')).toEqual([
-      ['settings.models.footer', {}],
-    ])
+    // The top and footer seats render once each, above and below the cards,
+    // with the page's health facts and its unsaved-state reporter.
+    const areas = renderSlot.mock.calls.filter(call => call[0] === 'settings.models.top' || call[0] === 'settings.models.footer')
+    expect(areas.map(call => call[0])).toEqual(['settings.models.top', 'settings.models.footer'])
+    expect(areas[0]![1]).toMatchObject({ health: {} })
+    expect(typeof areas[1]![1]['setUnsaved']).toBe('function')
   })
 
   it('dispatches the provider-card seat inside the first-run setup card', async () => {
@@ -641,6 +349,7 @@ describe('ModelsSection', () => {
     const { renderSlot } = await mountSection()
     renderSlot.mockClear()
     fireEvent.click(screen.getByRole('button', { name: en.add }))
+    fireEvent.click(screen.getByRole('button', { name: 'anthropic' }))
     expect(cardSeatCalls(renderSlot)).toContainEqual(['anthropic', false, false, 'llm-pi-ai'])
   })
 
@@ -655,6 +364,7 @@ describe('ModelsSection', () => {
     const { renderSlot } = await mountFace(scripted)
     renderSlot.mockClear()
     fireEvent.click(screen.getByRole('button', { name: en.add }))
+    fireEvent.click(screen.getByRole('button', { name: 'anthropic' }))
     // The dormant row names no reference yet; the seat still reports the
     // derived ANTHROPIC_API_KEY the editor itself displays as configured.
     expect(cardSeatCalls(renderSlot)).toContainEqual(['anthropic', false, true, 'llm-pi-ai'])
@@ -663,6 +373,7 @@ describe('ModelsSection', () => {
   it('skips the draft seat when a refresh drops the dormant row', async () => {
     const { renderSlot, face, controller } = await mountSection()
     fireEvent.click(screen.getByRole('button', { name: en.add }))
+    fireEvent.click(screen.getByRole('button', { name: 'anthropic' }))
     const directory = [
       { provider: 'deepseek-official', displayName: 'DeepSeek', settingsNs: 'llm-deepseek', settingsPath: [], active: true },
       { provider: 'openai', displayName: 'openai', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'openai'], active: true },
@@ -670,8 +381,8 @@ describe('ModelsSection', () => {
     face.llm.listConfigurableProviders.mockImplementation(() => Promise.resolve(remoteOk(directory)))
     renderSlot.mockClear()
     await act(async () => { await controller.load() })
-    // The draft card is still open while its row is gone from the directory.
-    expect(screen.getByLabelText(en.keyInput)).toBeTruthy()
+    // The draft's row is gone from the directory, so the card falls back to the grid and no seat renders for it.
+    expect(screen.getByRole('list', { name: en.addTitle })).toBeTruthy()
     expect(cardSeatCalls(renderSlot).some(([provider]) => provider === 'anthropic')).toBe(false)
   })
   it('renders the unkeyed whole-section provider as an open setup card in the first-run posture', async () => {
@@ -693,10 +404,10 @@ describe('ModelsSection', () => {
     expect(screen.queryByLabelText(en.keyInput)).toBeNull()
     const configured = screen.getByRole('img', { name: en.credentialConfigured })
     expect(configured.getAttribute('title')).toBe(en.credentialConfigured)
-    expect(configured.className).toContain('credentialDotConfigured')
-    expect(configured.closest('li')?.textContent).toContain('openai')
+    expect(configured.getAttribute('data-tone')).toBe('configured')
+    expect(configured.closest('[data-settings-row]')?.textContent).toContain('openai')
     const missing = screen.getByRole('img', { name: en.credentialMissing })
-    expect(missing.closest('li')?.textContent).toContain('DeepSeek')
+    expect(missing.closest('[data-settings-row]')?.textContent).toContain('DeepSeek')
     // The card is still one click away.
     fireEvent.click(screen.getByRole('button', { name: deepSeekCopy(en.editProvider) }))
     expect(screen.getByLabelText(en.keyInput)).toBeTruthy()
@@ -712,6 +423,7 @@ describe('ModelsSection', () => {
     render(<ModelsSection
       controller={controller}
       useSnapshot={bindSnapshotSelector(controller.store)}
+      {...pageHooks()}
       operations={operationsWith(face)}
       schema={settingsSchema}
       t={t}
@@ -720,10 +432,10 @@ describe('ModelsSection', () => {
 
     const missing = screen.getByRole('img', { name: en.credentialMissing })
     expect(missing.getAttribute('title')).toBe(en.credentialMissing)
-    expect(missing.className).toContain('credentialDotMissing')
-    expect(missing.closest('li')?.textContent).toContain('openai')
+    expect(missing.getAttribute('data-tone')).toBe('missing')
+    expect(missing.closest('[data-settings-row]')?.textContent).toContain('openai')
     expect(screen.queryByRole('img', { name: en.credentialConfigured })).toBeNull()
-    expect(screen.getByText('zombie').closest('li')?.querySelector('[role="img"]')).toBeNull()
+    expect(screen.getByText('zombie').closest('[data-settings-row]')?.querySelector('[role="img"]')).toBeNull()
   })
 
   it('turns the setup card into a row once the credential reports configured', async () => {
@@ -737,6 +449,7 @@ describe('ModelsSection', () => {
     render(<ModelsSection
       controller={controller}
       useSnapshot={bindSnapshotSelector(controller.store)}
+      {...pageHooks()}
       operations={operationsWith(face)}
       schema={settingsSchema}
       t={t}
@@ -773,7 +486,7 @@ describe('ModelsSection', () => {
   it('uses one stable provider identity in action copy', () => {
     const target = { provider: 'deepseek-official', displayName: 'DeepSeek' }
     expect(providerTargetLabel(target)).toBe('DeepSeek (deepseek-official)')
-    expect(providerCopy(en.deleteTitle, target)).toBe('Delete DeepSeek (deepseek-official)?')
+    expect(providerCopy(en.deleteTitle, target)).toBe('Remove DeepSeek (deepseek-official)?')
     expect(providerTargetLabel(OPENAI_TARGET)).toBe('openai')
   })
 
@@ -1406,10 +1119,11 @@ describe('ModelsSection', () => {
 
   it('adds a dormant provider with a derived reference and stores its key', async () => {
     const { mutate, set } = await mountSection()
-    fireEvent.click(screen.getByText(en.add))
-    const pick = await screen.findByLabelText<HTMLSelectElement>(en.provider)
-    expect([...pick.options].map(option => option.value)).toEqual(['anthropic', 'broken', 'plain'])
-    expect(pick.value).toBe('anthropic')
+    fireEvent.click(screen.getByRole('button', { name: en.add }))
+    const grid = screen.getByRole('list', { name: en.addTitle })
+    expect(within(grid).getAllByRole('button').map(tile => tile.lastElementChild?.textContent))
+      .toEqual(['anthropic', 'broken', 'plain', en.addOther])
+    fireEvent.click(within(grid).getByRole('button', { name: 'anthropic' }))
     // A dormant profile has no endpoint anywhere: the pi-ai placeholder
     // falls back to the provider-default wording.
     fireEvent.click(screen.getByText(en.customized))
@@ -1417,7 +1131,7 @@ describe('ModelsSection', () => {
     const addKey = screen.getByLabelText<HTMLInputElement>(en.keyInput)
     expect(addKey.placeholder).toBe(en.keyPlaceholderNative)
     fireEvent.change(addKey, { target: { value: 'sk-ant' } })
-    fireEvent.click(screen.getByText(en.apply))
+    fireEvent.click(screen.getByText(en.connect))
     await waitFor(() => { expect(mutate).toHaveBeenCalledTimes(1) })
     expect(mutate.mock.calls[0]).toEqual([
       'llm-pi-ai',
@@ -1429,9 +1143,8 @@ describe('ModelsSection', () => {
 
   it('keeps pi-ai provider-native authentication when no key is entered', async () => {
     const { mutate, set } = await mountSection()
-    fireEvent.click(screen.getByText(en.add))
-    await screen.findByLabelText(en.provider)
-    fireEvent.click(screen.getByText(en.apply))
+    openKnown('anthropic')
+    fireEvent.click(screen.getByText(en.connect))
     await waitFor(() => { expect(mutate).toHaveBeenCalledOnce() })
     expect(mutate.mock.calls[0]).toEqual([
       'llm-pi-ai',
@@ -1460,10 +1173,9 @@ describe('ModelsSection', () => {
       .mockResolvedValueOnce(remoteFail('credential store unavailable'))
       .mockResolvedValueOnce(remoteOk(undefined))
     const { face, controller, mirror } = await mountSection({ mutate, set })
-    fireEvent.click(screen.getByText(en.add))
-    await screen.findByLabelText(en.provider)
+    openKnown('anthropic')
     fireEvent.change(screen.getByLabelText<HTMLInputElement>(en.keyInput), { target: { value: 'sk-ant' } })
-    fireEvent.click(screen.getByText(en.apply))
+    fireEvent.click(screen.getByText(en.connect))
     await screen.findByText('credential store unavailable')
     expect(mutate).toHaveBeenCalledOnce()
     face.settings.describe.mockResolvedValue(remoteOk({
@@ -1478,7 +1190,7 @@ describe('ModelsSection', () => {
       await controller.load()
     })
     expect(controller.store.getSnapshot().namespaces.get('llm-pi-ai')?.revision).toBe(1)
-    fireEvent.click(screen.getByText(en.apply))
+    fireEvent.click(screen.getByText(en.connect))
     await waitFor(() => { expect(set).toHaveBeenCalledTimes(2) })
     expect(mutate).toHaveBeenCalledOnce()
     expect(set).toHaveBeenLastCalledWith('ANTHROPIC_API_KEY', 'sk-ant')
@@ -1486,16 +1198,15 @@ describe('ModelsSection', () => {
 
   it('switches the add card target and degrades unknown or broken targets loudly', async () => {
     await mountSection()
-    fireEvent.click(screen.getByText(en.add))
-    const pick = await screen.findByLabelText<HTMLSelectElement>(en.provider)
-    fireEvent.change(pick, { target: { value: 'broken' } })
+    openKnown('broken')
     await screen.findByText(/unresolvable settings path/)
-    fireEvent.change(pick, { target: { value: 'plain' } })
+    fireEvent.click(screen.getByRole('button', { name: en.back }))
+    fireEvent.click(within(screen.getByRole('list', { name: en.addTitle })).getByRole('button', { name: 'plain' }))
     await waitFor(() => {
       expect(screen.getAllByText(content => content.includes(en.advancedHint)).length).toBeGreaterThan(0)
     })
     // The hint-only card cannot apply anything, and offers no key field.
-    expect(screen.getByText<HTMLButtonElement>(en.apply).disabled).toBe(true)
+    expect(screen.getByText<HTMLButtonElement>(en.connect).disabled).toBe(true)
     expect(screen.queryAllByLabelText(en.keyInput)).toHaveLength(0)
   })
 
@@ -1503,10 +1214,9 @@ describe('ModelsSection', () => {
     const { set } = await mountSection({
       mutate: vi.fn(() => Promise.resolve(remoteFail('llm-pi-ai: unknown pi-ai provider "bogus"', 'settings/rejected'))),
     })
-    fireEvent.click(screen.getByText(en.add))
-    await screen.findByLabelText(en.provider)
+    openKnown('anthropic')
     fireEvent.change(screen.getByLabelText<HTMLInputElement>(en.keyInput), { target: { value: 'sk-x' } })
-    fireEvent.click(screen.getByText(en.apply))
+    fireEvent.click(screen.getByText(en.connect))
     await screen.findByText(/unknown pi-ai provider/)
     expect(set).not.toHaveBeenCalled()
   })
@@ -1519,6 +1229,7 @@ describe('ModelsSection', () => {
     render(<ModelsSection
       controller={controller}
       useSnapshot={bindSnapshotSelector(controller.store)}
+      {...pageHooks()}
       operations={operationsWith(face)}
       schema={settingsSchema}
       t={t}
@@ -1589,59 +1300,32 @@ describe('ModelsSection', () => {
   })
 
   it('requires confirmation before removing a user-added provider', async () => {
-    const { mutate, unset } = await mountSection()
-    fireEvent.click(screen.getByRole('button', { name: openaiCopy(en.removeProvider) }))
-    const dialog = screen.getByRole('dialog', { name: openaiCopy(en.deleteTitle) })
+    const { mutate, unset, view } = await mountSection()
+    let dialog = askRemove(OPENAI_TARGET)
     expect(dialog.textContent).toContain(openaiCopy(en.deleteDescriptionWithCredential))
     expect(document.activeElement).toBe(within(dialog).getByRole('button', { name: en.cancel }))
-    expect(unset).not.toHaveBeenCalled()
-    expect(mutate).not.toHaveBeenCalled()
     fireEvent.click(within(dialog).getByRole('button', { name: en.cancel }))
     expect(screen.queryByRole('dialog', { name: openaiCopy(en.deleteTitle) })).toBeNull()
-    expect(mutate).not.toHaveBeenCalled()
 
-    fireEvent.click(screen.getByRole('button', { name: openaiCopy(en.removeProvider) }))
-    fireEvent.click(within(screen.getByRole('dialog', { name: openaiCopy(en.deleteTitle) }))
-      .getByRole('button', { name: en.close }))
+    dialog = askRemove(OPENAI_TARGET)
+    fireEvent.click(within(dialog).getByRole('button', { name: en.close }))
     expect(screen.queryByRole('dialog', { name: openaiCopy(en.deleteTitle) })).toBeNull()
     expect(mutate).not.toHaveBeenCalled()
+    expect(unset).not.toHaveBeenCalled()
 
-    fireEvent.click(screen.getByRole('button', { name: openaiCopy(en.removeProvider) }))
-    fireEvent.click(within(screen.getByRole('dialog', { name: openaiCopy(en.deleteTitle) }))
-      .getByRole('button', { name: openaiCopy(en.deleteConfirm) }))
-    await waitFor(() => { expect(unset).toHaveBeenCalledWith('OPENAI_API_KEY') })
+    removeThroughMenu(OPENAI_TARGET)
+    expect(screen.queryByRole('dialog', { name: openaiCopy(en.deleteTitle) })).toBeNull()
+    expect(document.querySelector('[data-settings-row="provider:openai"]')).toBeNull()
+    expect(unset).not.toHaveBeenCalled()
+    view.unmount()
     await waitFor(() => { expect(mutate).toHaveBeenCalledTimes(1) })
+    expect(unset).toHaveBeenCalledWith('OPENAI_API_KEY')
     expect(unset.mock.invocationCallOrder[0]).toBeLessThan(mutate.mock.invocationCallOrder[0] as number)
-    expect(screen.queryByRole('dialog', { name: openaiCopy(en.deleteTitle) })).toBeNull()
     expect(mutate.mock.calls[0]).toEqual([
       'llm-pi-ai',
       [{ op: 'unset', path: ['providers', 'openai'] }],
       undefined,
     ])
-  })
-
-  it('blocks duplicate deletion while the confirmed removal is pending', async () => {
-    let resolveRemoval!: (response: { ok: true; value: SettingsNamespaceView }) => void
-    const mutate = vi.fn(() => new Promise<{ ok: true; value: SettingsNamespaceView }>((resolve) => {
-      resolveRemoval = resolve
-    }))
-    await mountSection({ mutate })
-    fireEvent.click(screen.getByRole('button', { name: openaiCopy(en.removeProvider) }))
-    const dialog = screen.getByRole('dialog', { name: openaiCopy(en.deleteTitle) })
-    const confirm = within(dialog).getByRole<HTMLButtonElement>('button', { name: openaiCopy(en.deleteConfirm) })
-    fireEvent.click(confirm)
-    fireEvent.click(confirm)
-    await waitFor(() => { expect(mutate).toHaveBeenCalledOnce() })
-    expect(confirm.disabled).toBe(true)
-    expect(within(dialog).getByRole<HTMLButtonElement>('button', { name: en.cancel }).disabled).toBe(true)
-    expect(within(dialog).getByRole('button', { name: openaiCopy(en.deleting) })).toBe(confirm)
-    fireEvent.click(within(dialog).getByRole('button', { name: en.close }))
-    expect(screen.getByRole('dialog', { name: openaiCopy(en.deleteTitle) })).toBe(dialog)
-    expect(mutate).toHaveBeenCalledOnce()
-    await act(async () => { resolveRemoval(remoteOk(wireNamespaces()[2]!)) })
-    await waitFor(() => {
-      expect(screen.queryByRole('dialog', { name: openaiCopy(en.deleteTitle) })).toBeNull()
-    })
   })
 
   it('renders the load failure with a retry control', async () => {
@@ -1653,6 +1337,7 @@ describe('ModelsSection', () => {
     render(<ModelsSection
       controller={controller}
       useSnapshot={bindSnapshotSelector(controller.store)}
+      {...pageHooks()}
       operations={operationsWith(face.face)}
       schema={settingsSchema}
       t={t}
@@ -1676,13 +1361,14 @@ describe('ModelsSection', () => {
     render(<ModelsSection
       controller={controller}
       useSnapshot={bindSnapshotSelector(controller.store)}
+      {...pageHooks()}
       operations={operationsWith(face)}
       schema={settingsSchema}
       t={t}
       renderSlot={() => null}
     />)
     expect(screen.getByText(en.readOnly)).toBeTruthy()
-    expect(screen.getAllByText<HTMLButtonElement>(en.remove).every(button => button.disabled)).toBe(true)
+    expect(menuOf(OPENAI_TARGET).disabled).toBe(true)
     expect(screen.getByText<HTMLButtonElement>(en.add).disabled).toBe(true)
   })
 
@@ -1700,39 +1386,16 @@ describe('ModelsSection', () => {
     expect(mutate).not.toHaveBeenCalled()
   })
 
-  it('opens the add card on the catalog mode with both modes offered', async () => {
+  it('opens the add card on the provider grid with Other offered', async () => {
     await mountSection()
     fireEvent.click(screen.getByRole('button', { name: en.add }))
-    const modes = screen.getByRole('tablist', { name: en.addMode })
-    expect(within(modes).getByRole('tab', { name: en.addCatalog }).getAttribute('aria-selected')).toBe('true')
-    expect(within(modes).getByRole('tab', { name: en.addCustom }).getAttribute('aria-selected')).toBe('false')
-    expect(screen.getByText(en.addCatalogHint)).toBeTruthy()
-    expect(screen.queryByText(en.addCustomHint)).toBeNull()
-    expect(screen.getByRole('combobox', { name: en.provider })).toBeTruthy()
-    // The custom panel is mounted but hidden, so its fields are not reachable.
-    expect(screen.queryByRole('textbox', { name: en.customRoute })).toBeNull()
+    expect(screen.getByText(en.addPickDescription)).toBeTruthy()
+    const grid = screen.getByRole('list', { name: en.addTitle })
+    expect(within(grid).getAllByRole('button').map(tile => tile.lastElementChild?.textContent)).toEqual(['anthropic', 'broken', 'plain', en.addOther])
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: en.add }).disabled).toBe(true)
   })
 
-  it('switches between the modes without losing either draft', async () => {
-    await mountSection()
-    fireEvent.click(screen.getByRole('button', { name: en.add }))
-    fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: 'sk-catalog' } })
-
-    fireEvent.click(screen.getByRole('tab', { name: en.addCustom }))
-    expect(screen.getByText(en.addCustomHint)).toBeTruthy()
-    expect(screen.queryByText(en.addCatalogHint)).toBeNull()
-    expect(screen.queryByRole('combobox', { name: en.provider })).toBeNull()
-    fireEvent.change(screen.getByRole('textbox', { name: en.customRoute }), { target: { value: 'acme' } })
-
-    // Both panels stay mounted from here on, so the shown one is queried by name.
-    fireEvent.click(screen.getByRole('tab', { name: en.addCatalog }))
-    const catalog = screen.getByRole('tabpanel', { name: en.addCatalog })
-    expect(within(catalog).getByLabelText<HTMLInputElement>(en.keyInput).value).toBe('sk-catalog')
-    fireEvent.click(screen.getByRole('tab', { name: en.addCustom }))
-    expect(screen.getByRole<HTMLInputElement>('textbox', { name: en.customRoute }).value).toBe('acme')
-  })
-
-  it('opens on the custom mode when every catalog provider is already configured', async () => {
+  it('offers Other alone when every known provider is already configured', async () => {
     const scripted = scriptedFace()
     scripted.face.llm.listConfigurableProviders.mockResolvedValue(remoteOk([
       { provider: 'deepseek-official', displayName: 'DeepSeek', settingsNs: 'llm-deepseek', settingsPath: [] },
@@ -1740,23 +1403,11 @@ describe('ModelsSection', () => {
     ]))
     await mountFace(scripted)
     fireEvent.click(screen.getByRole('button', { name: en.add }))
-    const catalog = screen.getByRole<HTMLButtonElement>('tab', { name: en.addCatalog })
-    expect(catalog.disabled).toBe(true)
-    expect(screen.getByRole('tab', { name: en.addCustom }).getAttribute('aria-selected')).toBe('true')
-    expect(screen.getByRole('textbox', { name: en.customRoute })).toBeTruthy()
+    expect(within(screen.getByRole('list', { name: en.addTitle })).getAllByRole('button').map(tile => tile.lastElementChild?.textContent))
+      .toEqual([en.addOther])
   })
 
-  it('shows the custom form alone when no directory row can be adopted', async () => {
-    const scripted = scriptedFace()
-    scripted.face.llm.listConfigurableProviders.mockResolvedValue(remoteOk([]))
-    await mountFace(scripted)
-    fireEvent.click(screen.getByRole('button', { name: en.add }))
-    expect(screen.queryByRole('tablist')).toBeNull()
-    expect(screen.queryByRole('combobox', { name: en.provider })).toBeNull()
-    expect(screen.getByRole('textbox', { name: en.customRoute })).toBeTruthy()
-  })
-
-  it('disables the add action when neither mode can proceed', async () => {
+  it('hides the add action when neither a known provider nor Other can be added', async () => {
     const scripted = scriptedFace()
     scripted.face.llm.listConfigurableProviders.mockResolvedValue(remoteOk([
       { provider: 'openai', displayName: 'openai', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'openai'] },
@@ -1770,48 +1421,13 @@ describe('ModelsSection', () => {
       namespaces: wireNamespaces().map(view => view.ns === 'llm-pi-ai' ? { ...view, schema: protocolless } : view),
     }))
     await mountFace(scripted)
-    expect(screen.getByRole<HTMLButtonElement>('button', { name: en.add }).disabled).toBe(true)
+    expect(screen.queryByRole('button', { name: en.add })).toBeNull()
   })
 
-  it('shows the custom panel when a refresh drops every configurable row mid-card', async () => {
-    const { face, controller } = await mountSection()
-    fireEvent.click(screen.getByRole('button', { name: en.add }))
-    expect(screen.getByRole('combobox', { name: en.provider })).toBeTruthy()
-    // The directory empties while the card is open: the only mode left is the
-    // custom one, whose panel was never visited.
-    face.llm.listConfigurableProviders.mockResolvedValue(remoteOk([]))
-    await act(async () => { await controller.load() })
-    expect(screen.queryByRole('tablist')).toBeNull()
-    expect(screen.getByRole('textbox', { name: en.customRoute })).toBeTruthy()
-  })
-
-  it('picks a catalog target when the catalog becomes addable after the card opened', async () => {
-    const scripted = scriptedFace()
-    const exhausted = [
-      { provider: 'deepseek-official', displayName: 'DeepSeek', settingsNs: 'llm-deepseek', settingsPath: [] },
-      { provider: 'openai', displayName: 'openai', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'openai'] },
-    ]
-    scripted.face.llm.listConfigurableProviders.mockResolvedValue(remoteOk(exhausted))
-    const { controller } = await mountFace(scripted)
-    fireEvent.click(screen.getByRole('button', { name: en.add }))
-    expect(screen.getByRole<HTMLButtonElement>('tab', { name: en.addCatalog }).disabled).toBe(true)
-    // A dormant route appears (another client deleted its profile, say).
-    scripted.face.llm.listConfigurableProviders.mockResolvedValue(remoteOk([
-      ...exhausted,
-      { provider: 'anthropic', displayName: 'anthropic', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'anthropic'] },
-    ]))
-    await act(async () => { await controller.load() })
-    const catalog = screen.getByRole<HTMLButtonElement>('tab', { name: en.addCatalog })
-    expect(catalog.disabled).toBe(false)
-    fireEvent.click(catalog)
-    expect(screen.getByRole<HTMLSelectElement>('combobox', { name: en.provider }).value).toBe('anthropic')
-    expect(within(screen.getByRole('tabpanel', { name: en.addCatalog })).getByLabelText(en.keyInput)).toBeTruthy()
-  })
-
-  it('drops the custom panel when the pi-ai namespace disappears mid-card', async () => {
+  it('drops Other when the pi-ai namespace disappears mid-card', async () => {
     const { face, controller, mirror } = await mountSection()
     fireEvent.click(screen.getByRole('button', { name: en.add }))
-    fireEvent.click(screen.getByRole('tab', { name: en.addCustom }))
+    fireEvent.click(screen.getByRole('button', { name: en.addOther }))
     expect(screen.getByRole('textbox', { name: en.customRoute })).toBeTruthy()
     face.settings.describe.mockResolvedValue(remoteOk({
       writable: true, hasDocument: false,
@@ -1823,137 +1439,41 @@ describe('ModelsSection', () => {
       await controller.load()
     })
     // Nothing can be declared any more, so the form is gone rather than left
-    // to create a route the Host would refuse; the catalog form stands alone.
+    // to create a route the Host would refuse; the grid stands alone.
     expect(screen.queryByRole('textbox', { name: en.customRoute })).toBeNull()
-    expect(screen.queryByRole('tablist')).toBeNull()
-    expect(screen.getByRole('combobox', { name: en.provider })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: en.addOther })).toBeNull()
+    expect(screen.getByRole('list', { name: en.addTitle })).toBeTruthy()
   })
 
-  it('forgets the catalog target when the custom form closes, so a later refresh opens no row editor', async () => {
-    const { face, controller, mirror } = await mountSection()
-    fireEvent.click(screen.getByRole('button', { name: en.add }))
-    expect(screen.getByRole<HTMLSelectElement>('combobox', { name: en.provider }).value).toBe('anthropic')
-    fireEvent.click(screen.getByRole('tab', { name: en.addCustom }))
-    fireEvent.click(within(screen.getByRole('tabpanel', { name: en.addCustom })).getByText(en.cancel))
-    expect(screen.queryByRole('tablist')).toBeNull()
-    // The draft's provider gets configured elsewhere: its row must arrive closed.
-    const withAnthropic = (layer: unknown): JsonValue => ({
-      providers: { ...(layer as { providers: object }).providers, anthropic: { apiKeyEnv: 'ANTHROPIC_API_KEY' } },
-    })
-    face.settings.describe.mockResolvedValue(remoteOk({
-      writable: true, hasDocument: false,
-      namespaces: wireNamespaces().map(view => view.ns === 'llm-pi-ai'
-        ? { ...view, value: withAnthropic(view.value), user: withAnthropic(view.user) }
-        : view),
-    }))
-    await act(async () => {
-      await mirror.load()
-      await controller.load()
-    })
-    expect(screen.getByRole('button', { name: providerCopy(en.editProvider, { provider: 'anthropic', displayName: 'anthropic' }) })).toBeTruthy()
-    expect(screen.queryAllByLabelText(en.keyInput)).toHaveLength(0)
+  it('returns from a picked provider to the grid with Back', async () => {
+    await mountSection()
+    openKnown('anthropic')
+    expect(screen.getByText(en.addKnownDescription)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: en.back }))
+    expect(screen.getByRole('list', { name: en.addTitle })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: en.addOther }))
+    fireEvent.click(screen.getByRole('button', { name: en.back }))
+    expect(screen.getByRole('list', { name: en.addTitle })).toBeTruthy()
   })
 
-  it('locks the mode switch while the catalog form has a write in flight', async () => {
-    let settle: (() => void) | undefined
-    const pending = new Promise<void>((resolve) => { settle = resolve })
-    const providerNamespace = wireNamespaces().find(view => view.ns === 'llm-pi-ai')!
-    const mutate = vi.fn(() => pending.then(() => remoteOk(providerNamespace)))
-    await mountSection({ mutate })
-    fireEvent.click(screen.getByRole('button', { name: en.add }))
-    fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: 'sk-slow' } })
-    fireEvent.click(screen.getByText(en.apply))
-    await waitFor(() => { expect(screen.getByRole<HTMLButtonElement>('tab', { name: en.addCustom }).disabled).toBe(true) })
-    expect(screen.getByRole<HTMLButtonElement>('tab', { name: en.addCatalog }).disabled).toBe(true)
-    await act(async () => { settle!(); await pending })
-    // The apply closes the card once it lands; nothing was switched underneath it.
-    await waitFor(() => { expect(screen.queryByRole('tablist')).toBeNull() })
-    expect(mutate).toHaveBeenCalledOnce()
-  })
-
-  it('locks the mode switch while the custom form is asking the endpoint for models', async () => {
-    const scripted = scriptedFace()
-    let settle: (() => void) | undefined
-    const pending = new Promise<void>((resolve) => { settle = resolve })
-    scripted.face.llm.discoverModels.mockImplementation(() => pending.then(() => remoteOk([])))
-    await mountFace(scripted)
-    fireEvent.click(screen.getByRole('button', { name: en.add }))
-    fireEvent.click(screen.getByRole('tab', { name: en.addCustom }))
-    const custom = within(screen.getByRole('tabpanel', { name: en.addCustom }))
-    fireEvent.change(custom.getByRole('textbox', { name: en.baseUrl }), { target: { value: 'https://acme.test/v1' } })
-    fireEvent.click(custom.getByRole('button', { name: en.fetchModels }))
-    await waitFor(() => { expect(screen.getByRole<HTMLButtonElement>('tab', { name: en.addCatalog }).disabled).toBe(true) })
-    await act(async () => { settle!(); await pending })
-    await waitFor(() => { expect(screen.getByRole<HTMLButtonElement>('tab', { name: en.addCatalog }).disabled).toBe(false) })
-  })
-
-  it('pairs each tab with its panel through ids', async () => {
+  it('collapses the add card from Other on cancel', async () => {
     await mountSection()
     fireEvent.click(screen.getByRole('button', { name: en.add }))
-    const catalogTab = screen.getByRole('tab', { name: en.addCatalog })
-    const catalogPanel = screen.getByRole('tabpanel', { name: en.addCatalog })
-    expect(catalogTab.getAttribute('aria-controls')).toBe(catalogPanel.id)
-    expect(catalogPanel.getAttribute('aria-labelledby')).toBe(catalogTab.id)
-    fireEvent.click(screen.getByRole('tab', { name: en.addCustom }))
-    const customTab = screen.getByRole('tab', { name: en.addCustom })
-    const customPanel = screen.getByRole('tabpanel', { name: en.addCustom })
-    expect(customTab.getAttribute('aria-controls')).toBe(customPanel.id)
-    expect(customPanel.getAttribute('aria-labelledby')).toBe(customTab.id)
-  })
-
-  it('titles a single-mode card with its mode instead of leaving an orphan tabpanel', async () => {
-    const scripted = scriptedFace()
-    scripted.face.llm.listConfigurableProviders.mockResolvedValue(remoteOk([]))
-    await mountFace(scripted)
-    fireEvent.click(screen.getByRole('button', { name: en.add }))
-    expect(screen.queryByRole('tablist')).toBeNull()
-    expect(screen.queryByRole('tabpanel')).toBeNull()
-    expect(screen.getByText(en.addCustom)).toBeTruthy()
-    expect(screen.getByRole('textbox', { name: en.customRoute })).toBeTruthy()
-  })
-
-  it('explains a locked mode through its hover title', async () => {
-    const scripted = scriptedFace()
-    scripted.face.llm.listConfigurableProviders.mockResolvedValue(remoteOk([
-      { provider: 'openai', displayName: 'openai', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'openai'] },
-    ]))
-    await mountFace(scripted)
-    fireEvent.click(screen.getByRole('button', { name: en.add }))
-    expect(screen.getByRole('tab', { name: en.addCatalog }).getAttribute('title')).toBe(en.addCatalogExhausted)
-    expect(screen.getByRole('tab', { name: en.addCustom }).getAttribute('title')).toBeNull()
-  })
-
-  it('explains a mode with no protocol to declare through its hover title', async () => {
-    const scripted = scriptedFace()
-    const protocolless = JSON.parse(JSON.stringify(
-      Schema.object({ providers: Schema.dict(Schema.object({})) }).toJSON(),
-    )) as JsonValue
-    scripted.face.settings.describe.mockResolvedValue(remoteOk({
-      writable: true, hasDocument: false,
-      namespaces: wireNamespaces().map(view => view.ns === 'llm-pi-ai' ? { ...view, schema: protocolless } : view),
-    }))
-    await mountFace(scripted)
-    fireEvent.click(screen.getByRole('button', { name: en.add }))
-    expect(screen.getByRole('tab', { name: en.addCustom }).getAttribute('title')).toBe(en.addCustomUnavailable)
-    expect(screen.getByRole('tab', { name: en.addCatalog }).getAttribute('title')).toBeNull()
-  })
-
-  it('collapses the add card from the custom mode on cancel', async () => {
-    await mountSection()
-    fireEvent.click(screen.getByRole('button', { name: en.add }))
-    fireEvent.click(screen.getByRole('tab', { name: en.addCustom }))
-    fireEvent.click(within(screen.getByRole('tabpanel', { name: en.addCustom })).getByText(en.cancel))
-    expect(screen.queryByRole('tablist')).toBeNull()
-    expect(screen.getByRole('button', { name: en.add })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: en.addOther }))
+    fireEvent.click(screen.getByText(en.cancel))
+    expect(screen.queryByRole('textbox', { name: en.customRoute })).toBeNull()
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: en.add }).disabled).toBe(false)
   })
 
   it('cancels the add card back to the add button', async () => {
     await mountSection()
-    fireEvent.click(screen.getByText(en.add))
-    await screen.findByLabelText(en.provider)
+    fireEvent.click(screen.getByRole('button', { name: en.add }))
     fireEvent.click(screen.getByText(en.cancel))
-    await screen.findByText(en.add)
-    expect(screen.queryByLabelText(en.provider)).toBeNull()
+    expect(screen.queryByRole('list', { name: en.addTitle })).toBeNull()
+    openKnown('anthropic')
+    fireEvent.click(screen.getByText(en.cancel))
+    expect(screen.queryByRole('list', { name: en.addTitle })).toBeNull()
+    expect(screen.queryAllByLabelText(en.keyInput)).toHaveLength(0)
   })
 
   it('collapses the setup card on cancel without disturbing another open card', async () => {
@@ -1961,22 +1481,22 @@ describe('ModelsSection', () => {
     // so cancelling it discarded the add card's draft while staying open itself.
     await mountFirstRun()
     expect(screen.getAllByLabelText(en.keyInput)).toHaveLength(1)
-    fireEvent.click(screen.getByText(en.add))
-    await screen.findByLabelText(en.provider)
+    openKnown('anthropic')
     expect(screen.getAllByLabelText(en.keyInput)).toHaveLength(2)
 
-    // The setup card is the first one on the page, above the add block.
-    fireEvent.click(screen.getAllByText(en.cancel)[0] as HTMLElement)
+    // The setup card is the first one on the page, below the add card.
+    const setup = document.querySelector<HTMLElement>('[data-settings-row="provider:deepseek-official"]')!
+    fireEvent.click(within(setup).getByText(en.cancel))
     // The add card kept its draft…
-    expect(screen.getByLabelText(en.provider)).toBeTruthy()
-    // …and DeepSeek collapsed to an ordinary row carrying the missing-key dot.
+    expect(screen.getByRole('button', { name: en.back })).toBeTruthy()
+    // …and DeepSeek collapsed to an ordinary card carrying the missing-key dot.
     expect(screen.getAllByLabelText(en.keyInput)).toHaveLength(1)
     expect(screen.getAllByRole('img', { name: en.credentialMissing })
-      .some(dot => dot.closest('li')?.textContent?.includes('DeepSeek') === true)).toBe(true)
+      .some(dot => dot.closest('[data-settings-row]')?.textContent?.includes('DeepSeek') === true)).toBe(true)
     // Its card reopens through Edit, which closes the add card as any row does.
     fireEvent.click(screen.getByRole('button', { name: deepSeekCopy(en.editProvider) }))
     expect(screen.getAllByLabelText(en.keyInput)).toHaveLength(1)
-    expect(screen.queryByLabelText(en.provider)).toBeNull()
+    expect(screen.queryByRole('button', { name: en.back })).toBeNull()
   })
 
   it('loads on first render of an idle controller', async () => {
@@ -1985,6 +1505,7 @@ describe('ModelsSection', () => {
     render(<ModelsSection
       controller={controller}
       useSnapshot={bindSnapshotSelector(controller.store)}
+      {...pageHooks()}
       operations={operationsWith(face)}
       schema={settingsSchema}
       t={t}
@@ -2021,44 +1542,6 @@ describe('ModelsSection', () => {
     )
     expect(failure).toBe('read-only')
     expect(controller.store.getSnapshot().rows).toBe(before)
-  })
-
-  it('keeps a failed identified deletion recoverable in its confirmation dialog', async () => {
-    const mutate = vi.fn()
-      .mockResolvedValueOnce(remoteFail('the host refused', 'settings/rejected'))
-      .mockResolvedValueOnce(remoteOk(wireNamespaces()[2]!))
-    const { unset } = await mountSection({ mutate })
-    fireEvent.click(screen.getByRole('button', { name: openaiCopy(en.removeProvider) }))
-    const dialog = screen.getByRole('dialog', { name: openaiCopy(en.deleteTitle) })
-    const confirm = within(dialog).getByRole('button', { name: openaiCopy(en.deleteConfirm) })
-    fireEvent.click(confirm)
-    await within(dialog).findByText('the host refused')
-    expect(screen.getByRole('dialog', { name: openaiCopy(en.deleteTitle) })).toBe(dialog)
-    expect(unset).toHaveBeenCalledOnce()
-    expect(mutate).toHaveBeenCalledOnce()
-
-    fireEvent.click(confirm)
-    await waitFor(() => { expect(unset).toHaveBeenCalledTimes(2) })
-    await waitFor(() => { expect(mutate).toHaveBeenCalledTimes(2) })
-    await waitFor(() => {
-      expect(screen.queryByRole('dialog', { name: openaiCopy(en.deleteTitle) })).toBeNull()
-    })
-  })
-
-  it('retains credentials that are not identified as page-managed', async () => {
-    const { unset, mutate } = await mountSection()
-    const target = { provider: 'zombie', displayName: 'zombie' }
-    fireEvent.click(screen.getByRole('button', { name: providerCopy(en.removeProvider, target) }))
-    const dialog = screen.getByRole('dialog', { name: providerCopy(en.deleteTitle, target) })
-    expect(dialog.textContent).toContain(providerCopy(en.deleteDescription, target))
-    fireEvent.click(within(dialog).getByRole('button', { name: providerCopy(en.deleteConfirm, target) }))
-    await waitFor(() => { expect(mutate).toHaveBeenCalledOnce() })
-    expect(unset).not.toHaveBeenCalled()
-    expect(mutate.mock.calls[0]).toEqual([
-      'llm-pi-ai',
-      [{ op: 'unset', path: ['providers', 'zombie'] }],
-      undefined,
-    ])
   })
 
   it('does not remove provider settings when its managed credential removal is refused', async () => {
@@ -2245,4 +1728,237 @@ it('renders the localized account row and supports catalogs without capacity def
     namespace={{ ...namespace, value: { models: [] }, base: { models: [] } }} settingsPath={[]} schema={settingsSchema}
     operations={operationsWith(scripted.face)} t={t} readOnly={false} onClose={() => {}} />)
   expect(screen.queryByLabelText(en.keyInput)).toBeNull()
+})
+
+describe('Models page layout (spec client/0004 AC-12, AC-3, AC-24)', () => {
+  /** The face with an endpoint for openai, so its card can name the host. */
+  function faceWithEndpoint() {
+    const scripted = scriptedFace()
+    const directory = [
+      { provider: 'deepseek-official', displayName: 'DeepSeek', settingsNs: 'llm-deepseek', settingsPath: [] },
+      {
+        provider: 'openai', displayName: 'OpenAI', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'openai'],
+        baseURL: 'https://proxy.example/v1', api: 'openai-responses',
+      },
+      { provider: 'anthropic', displayName: 'anthropic', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'anthropic'] },
+    ]
+    scripted.face.llm.listConfigurableProviders.mockResolvedValue(remoteOk(directory))
+    scripted.face.llm.listProviders.mockResolvedValue(remoteOk([
+      { id: 'deepseek-official', name: 'DeepSeek' },
+      { id: 'openai', name: 'OpenAI' },
+    ]))
+    return scripted
+  }
+
+  const OPENAI = { provider: 'openai', displayName: 'OpenAI' }
+
+  /** A catalog listing these groups. */
+  function catalogOf(groups: ModelCatalog['groups']): ModelCatalog {
+    return {
+      default: { provider: groups[0]!.id, model: groups[0]!.models[0]!.id },
+      routableProviders: groups.map(group => group.id),
+      groups,
+      failures: [],
+    }
+  }
+
+  it('AC-12 orders Combos, Providers, then the fallback footer, under a header with Check all and Add provider', async () => {
+    const scripted = faceWithEndpoint()
+    const { face } = scripted
+    const controller = new ModelsSettingsStore(ctxWith(face), settingsSchema, new SettingsDescribeMirror(ctxWith(face)))
+    await controller.load()
+    render(<ModelsSection
+      controller={controller}
+      useSnapshot={bindSnapshotSelector(controller.store)}
+      {...pageHooks()}
+      operations={operationsWith(face)}
+      schema={settingsSchema}
+      t={t}
+      renderSlot={(name: string) => <div data-testid={name} />}
+    />)
+    const top = screen.getByTestId('settings.models.top')
+    const providers = screen.getByRole('heading', { name: en.providersTitle })
+    const footer = screen.getByTestId('settings.models.footer')
+    expect(top.compareDocumentPosition(providers) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(providers.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.getByRole('button', { name: en.checkAll })).toBeTruthy()
+    expect(screen.getByRole('button', { name: en.add })).toBeTruthy()
+  })
+
+  it('AC-12 shows each card\'s glyph, name, endpoint host, model count, badge, and actions', async () => {
+    await mountFace(faceWithEndpoint(), catalogOf([{ id: 'openai', name: 'OpenAI', models: [{ id: 'a', name: 'A' }, { id: 'b', name: 'B' }] }]))
+    const card = document.querySelector<HTMLElement>('[data-settings-row="provider:openai"]')!
+    expect(card.querySelector('[data-provider-glyph]')).not.toBeNull()
+    expect(within(card).getByText('OpenAI')).toBeTruthy()
+    expect(within(card).getByText(`proxy.example · ${en.modelCount.replace('{count}', '2')}`)).toBeTruthy()
+    expect(within(card).getByRole('img', { name: en.credentialConfigured })).toBeTruthy()
+    expect(within(card).getByRole('button', { name: providerCopy(en.testProvider, OPENAI) })).toBeTruthy()
+    expect(within(card).getByRole('button', { name: providerCopy(en.editProvider, OPENAI) })).toBeTruthy()
+    fireEvent.click(menuOf(OPENAI))
+    expect(screen.getAllByRole('menuitem').map(item => item.textContent)).toEqual([en.duplicate, en.remove])
+  })
+
+  it('AC-12 counts one model in the singular and names no host without an endpoint', async () => {
+    await mountFace(faceWithEndpoint(), catalogOf([{ id: 'deepseek-official', name: 'DeepSeek', models: [{ id: 'a', name: 'A' }] }]))
+    const card = document.querySelector<HTMLElement>('[data-settings-row="provider:deepseek-official"]')!
+    expect(within(card).getByText(en.modelCountOne)).toBeTruthy()
+  })
+
+  it('AC-24 sends no health or icon request when the page opens', async () => {
+    const { face } = await mountFace(faceWithEndpoint())
+    expect(face.providerHealth.check).not.toHaveBeenCalled()
+    expect(face.providerHealth.checkAll).not.toHaveBeenCalled()
+    expect(face.providerHealth.siteIcon).not.toHaveBeenCalled()
+  })
+
+  it('AC-12 Test checks one provider and its dot shows the result', async () => {
+    const { face } = await mountFace(faceWithEndpoint())
+    fireEvent.click(screen.getByRole('button', { name: providerCopy(en.testProvider, OPENAI) }))
+    expect(face.providerHealth.check).toHaveBeenCalledExactlyOnceWith({ provider: 'openai' })
+    expect(await screen.findByRole('img', { name: en.healthOk.replace('{latency}', '42') })).toBeTruthy()
+  })
+
+  it('AC-12 and AC-3 Check all checks every live route, and a rejected key raises the attention source', async () => {
+    const { face, health } = await mountFace(faceWithEndpoint())
+    face.providerHealth.checkAll.mockResolvedValueOnce(remoteOk([
+      { provider: 'openai', checkedAt: 0, result: { kind: 'auth', status: 401 } },
+      { provider: 'deepseek-official', checkedAt: 0, result: { kind: 'rate-limited' } },
+    ]))
+    fireEvent.click(screen.getByRole('button', { name: en.checkAll }))
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: en.checkingAll }).disabled).toBe(true)
+    expect(await screen.findByRole('img', { name: en.healthAuth })).toBeTruthy()
+    expect(screen.getByRole('img', { name: en.healthRateLimited })).toBeTruthy()
+    expect(face.providerHealth.checkAll).toHaveBeenCalledOnce()
+    expect(health.attention.getSnapshot()).toBe(true)
+  })
+
+  it('AC-12 names every health result in the card dot', async () => {
+    const { face } = await mountFace(faceWithEndpoint())
+    const results = [
+      [{ kind: 'ok', latencyMs: 10, keyVerified: false }, en.healthOkUnverified],
+      [{ kind: 'auth' }, en.healthAuthMissing],
+      [{ kind: 'unreachable', timedOut: true }, en.healthTimedOut],
+      [{ kind: 'unreachable', timedOut: false }, en.healthUnreachable],
+      [{ kind: 'unverifiable' }, en.healthUnverifiable],
+      [{ kind: 'error', status: 503 }, en.healthError.replace('{status}', '503')],
+    ] as const
+    for (const [result, label] of results) {
+      face.providerHealth.check.mockResolvedValueOnce(remoteOk({ provider: 'openai', checkedAt: 0, result }))
+      fireEvent.click(screen.getByRole('button', { name: providerCopy(en.testProvider, OPENAI) }))
+      expect(await screen.findByRole('img', { name: label })).toBeTruthy()
+    }
+    face.providerHealth.check.mockResolvedValueOnce(remoteFail('down', 'gateway/internal'))
+    fireEvent.click(screen.getByRole('button', { name: providerCopy(en.testProvider, OPENAI) }))
+    expect(await screen.findByRole('img', { name: en.healthFailed })).toBeTruthy()
+  })
+
+  it('AC-4 lists each configured provider as a search row', async () => {
+    const { controller } = await mountFace(faceWithEndpoint())
+    expect(providerSearchRows(controller, ['key'])).toEqual([
+      { anchor: 'provider:deepseek-official', label: 'DeepSeek', keywords: ['deepseek-official', 'key'] },
+      { anchor: 'provider:openai', label: 'OpenAI', keywords: ['openai', 'key'] },
+    ])
+  })
+
+  it('AC-9 reports the page unsaved while any of its forms is, and saved only once all are', async () => {
+    const { face } = faceWithEndpoint()
+    const controller = new ModelsSettingsStore(ctxWith(face), settingsSchema, new SettingsDescribeMirror(ctxWith(face)))
+    await controller.load()
+    const reporters: Record<string, (unsaved: boolean) => void> = {}
+    const setUnsaved = vi.fn()
+    const view = render(<ModelsSection
+      controller={controller}
+      useSnapshot={bindSnapshotSelector(controller.store)}
+      {...pageHooks()}
+      operations={operationsWith(face)}
+      schema={settingsSchema}
+      t={t}
+      setUnsaved={setUnsaved}
+      renderSlot={(name: string, owner: { setUnsaved?: (unsaved: boolean) => void }) => {
+        if (owner.setUnsaved !== undefined) reporters[name] = owner.setUnsaved
+        return null
+      }}
+    />)
+    act(() => { reporters['settings.models.top']!(true) })
+    act(() => { reporters['settings.models.footer']!(true) })
+    expect(setUnsaved.mock.calls).toEqual([[true]])
+    act(() => { reporters['settings.models.top']!(false) })
+    expect(setUnsaved.mock.calls).toEqual([[true]])
+    act(() => { reporters['settings.models.footer']!(false) })
+    expect(setUnsaved.mock.calls).toEqual([[true], [false]])
+    act(() => { reporters['settings.models.footer']!(true) })
+    view.unmount()
+    expect(setUnsaved).toHaveBeenLastCalledWith(false)
+  })
+
+  it('AC-10 closes the open editor of the provider being removed', async () => {
+    await mountFace(faceWithEndpoint())
+    fireEvent.click(screen.getByRole('button', { name: providerCopy(en.editProvider, OPENAI) }))
+    expect(await screen.findByLabelText(en.keyInput)).toBeTruthy()
+    removeThroughMenu(OPENAI)
+    expect(screen.queryByLabelText(en.keyInput)).toBeNull()
+  })
+
+  it('AC-12 shows a stored site icon and duplicates an endpoint without a route protocol', async () => {
+    const scripted = faceWithEndpoint()
+    const icon = 'data:image/png;base64,iVBORw0KGgo='
+    scripted.face.settings.describe.mockResolvedValue(remoteOk({
+      writable: true, hasDocument: false,
+      namespaces: wireNamespaces().map(view => view.ns === 'llm-pi-ai'
+        ? { ...view, value: { providers: { openai: { apiKeyEnv: 'OPENAI_API_KEY', icon } } } }
+        : view),
+    }))
+    scripted.face.llm.listConfigurableProviders.mockResolvedValue(remoteOk([
+      {
+        provider: 'openai', displayName: 'OpenAI', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'openai'],
+        baseURL: 'https://proxy.example/v1',
+      },
+    ]))
+    await mountFace(scripted)
+    const card = document.querySelector<HTMLElement>('[data-settings-row="provider:openai"]')!
+    expect(card.querySelector('img')?.getAttribute('src')).toBe(icon)
+    fireEvent.click(menuOf(OPENAI))
+    fireEvent.click(screen.getByRole('menuitem', { name: en.duplicate }))
+    expect(screen.getByLabelText<HTMLInputElement>(en.baseUrl).value).toBe('https://proxy.example/v1')
+  })
+
+  it('AC-12 offers no add action in an empty read-only page', async () => {
+    const scripted = scriptedFace()
+    scripted.face.llm.listConfigurableProviders.mockResolvedValue(remoteOk([
+      { provider: 'anthropic', displayName: 'anthropic', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'anthropic'] },
+    ]))
+    scripted.face.llm.listProviders.mockResolvedValue(remoteOk([]))
+    scripted.face.settings.describe.mockResolvedValue(remoteOk({ writable: false, hasDocument: false, namespaces: wireNamespaces() }))
+    await mountFace(scripted)
+    expect(screen.getByText(en.providersEmpty)).toBeTruthy()
+    expect(screen.getAllByRole('button', { name: en.add })).toHaveLength(1)
+  })
+
+  it('AC-12 runs one Check all at a time, forgets routes the Host did not check, and reports a refusal', async () => {
+    const pending = Promise.withResolvers<{ kind: 'checked'; checks: [] }>()
+    const checkAllProviders = vi.fn(() => pending.promise)
+    const health = new ProviderHealthStore({ checkProvider: vi.fn<ModelsOperations['checkProvider']>(), checkAllProviders })
+    const first = health.checkAll(['openai', 'gone'])
+    await health.checkAll(['openai'])
+    expect(checkAllProviders).toHaveBeenCalledOnce()
+    pending.resolve({ kind: 'checked', checks: [] })
+    await first
+    expect(health.store.getSnapshot()).toEqual({ checkingAll: false, results: {} })
+    const { face } = await mountFace(faceWithEndpoint())
+    face.providerHealth.checkAll.mockResolvedValueOnce(remoteFail('health down', 'gateway/internal'))
+    fireEvent.click(screen.getByRole('button', { name: en.checkAll }))
+    expect((await screen.findAllByRole('img', { name: en.healthFailed })).length).toBeGreaterThan(0)
+  })
+
+  it('AC-12 shows an empty state while no provider is configured', async () => {
+    const scripted = scriptedFace()
+    scripted.face.llm.listConfigurableProviders.mockResolvedValue(remoteOk([
+      { provider: 'anthropic', displayName: 'anthropic', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'anthropic'] },
+    ]))
+    scripted.face.llm.listProviders.mockResolvedValue(remoteOk([]))
+    await mountFace(scripted)
+    expect(screen.getByText(en.providersEmpty)).toBeTruthy()
+    fireEvent.click(screen.getAllByRole('button', { name: en.add })[1]!)
+    expect(screen.getByRole('list', { name: en.addTitle })).toBeTruthy()
+  })
 })

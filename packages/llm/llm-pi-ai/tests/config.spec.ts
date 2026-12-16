@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { assertServiceable, Config, resolveProfiles, type Options } from '../src/config.ts'
+import { assertServiceable, Config, MAX_ICON_BYTES, resolveProfiles, type Options } from '../src/config.ts'
 
 /** Validate one hand-declared route, with the caller's fields layered onto it. */
 const routeWith = (profile: Record<string, unknown>): (() => unknown) =>
@@ -105,5 +105,35 @@ describe('request image policy bounds', () => {
     expect(() => {
       assertServiceable(programmatic)
     }).toThrow(message)
+  })
+})
+
+describe('profile icon (AC-17)', () => {
+  const declared = (icon: string): Record<string, unknown> => ({
+    'acme-gateway': { api: 'openai-completions', baseURL: 'https://acme.test', models: [{ id: 'm' }], icon },
+  })
+  const base64 = (bytes: number): string => Buffer.alloc(bytes, 1).toString('base64')
+
+  it('AC-17 accepts a PNG, ICO, or SVG base64 data URI up to 64 KB', () => {
+    // 15, 16, and 17 bytes: no padding, two, and one.
+    for (const [type, bytes] of [['image/png', 15], ['image/x-icon', 16], ['image/svg+xml', 17]] as const) {
+      const icon = `data:${type};base64,${base64(bytes)}`
+      expect(resolveProfiles(declared(icon) as Options['providers']).get('acme-gateway')?.icon).toBe(icon)
+    }
+    expect(() => resolveProfiles(declared(`data:image/png;base64,${base64(MAX_ICON_BYTES)}`) as Options['providers']))
+      .not.toThrow()
+  })
+
+  it('AC-17 refuses any other format, a non-base64 payload, and a larger icon', () => {
+    for (const icon of [
+      `data:image/gif;base64,${base64(16)}`,
+      'data:image/svg+xml,<svg/>',
+      'https://acme.test/favicon.ico',
+      'data:image/png;base64,abc',
+    ]) {
+      expect(() => resolveProfiles(declared(icon) as Options['providers'])).toThrow(/icon must be a base64/)
+    }
+    expect(() => resolveProfiles(declared(`data:image/png;base64,${base64(MAX_ICON_BYTES + 1)}`) as Options['providers']))
+      .toThrow(/icon is larger than 65536 bytes/)
   })
 })

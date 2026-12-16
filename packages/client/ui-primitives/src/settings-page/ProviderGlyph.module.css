@@ -1,0 +1,36 @@
+/* Provider glyph: a bundled mark in currentColor, a stored icon, or a
+   monogram on one of eight fixed fills under light letters. */
+
+.glyph,
+.monogram,
+.image {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--dsw-radius-sm);
+}
+
+.glyph {
+  color: var(--dsw-alias-label-primary);
+}
+
+.image {
+  object-fit: contain;
+}
+
+.monogram {
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--dsw-static-neutral-00);
+  background: var(--dsw-static-blue-600);
+}
+
+.monogram[data-tone='1'] { background: var(--dsw-static-azure-800); }
+.monogram[data-tone='2'] { background: var(--dsw-static-red-600); }
+.monogram[data-tone='3'] { background: var(--dsw-static-green-900); }
+.monogram[data-tone='4'] { background: var(--dsw-static-amber-900); }
+.monogram[data-tone='5'] { background: var(--dsw-static-neutral-700); }
+.monogram[data-tone='6'] { background: var(--dsw-static-blue-800); }
+.monogram[data-tone='7'] { background: var(--dsw-static-azure-600); }

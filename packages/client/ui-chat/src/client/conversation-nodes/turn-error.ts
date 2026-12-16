@@ -1,6 +1,6 @@
 import type { Context } from '@squidharness/cordis'
 import type {
-  ConversationMatch, ConversationNodeContext, ConversationNodeDefinition, TurnErrorNode,
+  ConversationContextReader, ConversationMatch, ConversationNodeContext, ConversationNodeDefinition, TurnErrorNode,
 } from '@squidharness/squid-client-ui-conversation/client'
 import { chatNode } from './common.ts'
 import { displayFailure, limitResetAt } from './event-projection.ts'
@@ -14,6 +14,8 @@ declare module '../contract/chat-nodes.ts' {
 
 interface TurnErrorState {
   readonly turn: number
+  /** Provider route of the request header in force when the turn ended. */
+  readonly provider?: string
   readonly failure?: {
     readonly seq: number
     readonly time: number
@@ -48,41 +50,46 @@ function failureFrom(match: ConversationMatch): TurnErrorState['failure'] | unde
   }
 }
 
-function fallbackState(context: ConversationNodeContext<TurnErrorState>): TurnErrorState | undefined {
-  const end = context.matches.find(match => failureFrom(match) !== undefined)
-  if (end?.event.type !== 'turn/end') return undefined
-  const failure = failureFrom(end)
-  if (failure === undefined) return undefined
-  return { turn: end.event.data.turn, failure }
+/** The provider route of the latest request header before the turn ended, as the request-prompt Context recorded it. */
+function headerProvider(reader: ConversationContextReader): string | undefined {
+  const event = reader.previous('request-prompt')?.matches[0]?.event
+  if (event?.type !== 'request/header') return undefined
+  const provider = event.data.header.config.provider
+  return provider.length > 0 ? provider : undefined
 }
 
 /**
- * Terminal turn failure Definition. Retries run inside the failing turn, so the
- * turn's `llm/retry` history never suppresses this terminal row; the model-retry
+ * Terminal turn failure Definition. The Context starts at the failing
+ * `turn/end`, so its start reads the request header then in force: the
+ * nearest `request-prompt` Context before it names the provider the turn's
+ * last request went to. Retries run inside the failing turn, so the turn's
+ * `llm/retry` history never suppresses this terminal row; the model-retry
  * node renders that history separately.
  */
 export const turnErrorDefinition: ConversationNodeDefinition<TurnErrorState> = {
   kind: 'turn-error',
   target: 'chat',
   match: (event) => {
-    if (event.type === 'turn/start') return { id: String(event.data.turn), role: 'start' }
     if (event.type === 'turn/end' && (event.data.reason.kind === 'error'
       || (event.data.reason.kind === 'aborted' && event.data.reason.reason.kind === 'hook'
         && event.data.reason.reason.reason === 'deepseek-account/signed-out'))) {
-      return { id: String(event.data.turn), role: 'update' }
+      return { id: String(event.data.turn), role: 'start' }
     }
     return null
   },
-  start: (_context, match) => {
-    if (match.event.type !== 'turn/start') throw new Error('turn-error start requires turn/start')
-    return { turn: match.event.data.turn }
-  },
-  update: (context, match) => {
+  start: (_context, match, reader) => {
+    if (match.event.type !== 'turn/end') throw new Error('turn-error start requires turn/end')
+    const provider = headerProvider(reader)
     const failure = failureFrom(match)
-    return failure === undefined ? context.state : { ...context.state, failure }
+    return {
+      turn: match.event.data.turn,
+      ...provider === undefined ? {} : { provider },
+      ...failure === undefined ? {} : { failure },
+    }
   },
+  update: context => context.state,
   buildViewNode: (context) => {
-    const state = context.state ?? fallbackState(context)
+    const state = context.state
     if (state?.failure === undefined) return null
     const failure = state.failure
     const node: TurnErrorNode = {
@@ -94,6 +101,7 @@ export const turnErrorDefinition: ConversationNodeDefinition<TurnErrorState> = {
       message: failure.message,
       ...failure.code === undefined ? {} : { code: failure.code },
       ...failure.resetAt === undefined ? {} : { resetAt: failure.resetAt },
+      ...state.provider === undefined ? {} : { provider: state.provider },
     }
     return chatNode(context, 'turn-error', node.seq, node)
   },

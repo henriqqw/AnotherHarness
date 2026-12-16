@@ -14,9 +14,14 @@ import { formatCapacity, parseCapacity } from '../src/client/DeepSeekModelsEdito
 import { SettingsDescribeMirror } from '@squidharness/squid-client-ui-settings/src/client/settings-mirror.ts'
 import { ModelsSettingsStore, deriveKeyRef, protocolChoices } from '../src/client/store.ts'
 import { createModelsOperations } from '../src/client/operations.ts'
+import { ProviderHealthStore } from '../src/client/health-store.ts'
+import { createSnapshotStore } from '@squidharness/squid-client-store'
+import type { ModelCatalog } from '@squidharness/squid-api-remotes/client'
 import type { ModelsOperations } from '../src/client/operations.ts'
 import { en } from '../src/client/locales.ts'
 import { settingsSchema } from './settings-schema.client.ts'
+import { pageHooks } from './page-hooks.client.ts'
+import { mountSection as mountPage, openaiCopy as pageCopy } from './models-page.client.tsx'
 
 afterEach(cleanup)
 
@@ -206,10 +211,15 @@ async function mountSection(options: Parameters<typeof scriptedFace>[0] = {}) {
   const controller = new ModelsSettingsStore(
     ctxWith(scripted.face), settingsSchema, new SettingsDescribeMirror(ctxWith(scripted.face)))
   await controller.load()
+  const operations = operationsWith(scripted.face)
+  const health = new ProviderHealthStore(operations)
   const injected: ModelsSectionProps = {
     controller,
+    health,
     useSnapshot: bindSnapshotSelector(controller.store),
-    operations: operationsWith(scripted.face),
+    useHealth: bindSnapshotSelector(health.store),
+    useCatalog: bindSnapshotSelector(createSnapshotStore<ModelCatalog | null>(null)),
+    operations,
     schema: settingsSchema,
     t,
     renderSlot: () => null,
@@ -220,7 +230,7 @@ async function mountSection(options: Parameters<typeof scriptedFace>[0] = {}) {
 
 /** Open the editor of one configured row and expand its customized fold. */
 function openEditor(provider: string): void {
-  const row = screen.getByText(provider).closest('li')
+  const row = screen.getByText(provider).closest<HTMLElement>('[data-settings-row]')
   if (row === null) throw new Error(`no row for ${provider}`)
   fireEvent.click(within_(row, en.edit))
   const summary = document.querySelector('summary')
@@ -231,7 +241,7 @@ function openEditor(provider: string): void {
 /** Open the add card from the section and switch it to the custom-API mode. */
 function openCustomMode(): void {
   fireEvent.click(screen.getByRole('button', { name: en.add }))
-  fireEvent.click(screen.getByRole('tab', { name: en.addCustom }))
+  fireEvent.click(screen.getByRole('button', { name: en.addOther }))
 }
 
 /** Open one model row's advanced fold, where the capacities live. */
@@ -803,7 +813,7 @@ describe('provider rows', () => {
     })
 
     const rowOf = (provider: string): HTMLElement => {
-      const row = screen.getByText(provider).closest('li')
+      const row = screen.getByText(provider).closest<HTMLElement>('[data-settings-row]')
       if (row === null) throw new Error(`no row for ${provider}`)
       return row
     }
@@ -827,6 +837,7 @@ describe('provider rows', () => {
     render(<ModelsSection
       controller={controller}
       useSnapshot={bindSnapshotSelector(controller.store)}
+      {...pageHooks()}
       operations={operationsWith(scripted.face)}
       schema={settingsSchema}
       t={t}
@@ -869,7 +880,7 @@ describe('hand-declared providers', () => {
     fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: 'test-key' } })
     fireEvent.click(screen.getByRole('button', { name: en.addModel }))
     fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'model' } })
-    fireEvent.click(screen.getByText(en.create))
+    fireEvent.click(screen.getByText(en.connect))
     await waitFor(() => { expect(onClose).toHaveBeenCalledWith(true) })
     expect(mutate).toHaveBeenCalledOnce()
     expect(set).toHaveBeenCalledOnce()
@@ -887,7 +898,7 @@ describe('hand-declared providers', () => {
     fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'acme-large' } })
     expandModel(1)
     fireEvent.change(screen.getByLabelText(`${en.contextWindow} 1`), { target: { value: '65536' } })
-    fireEvent.click(screen.getByText(en.create))
+    fireEvent.click(screen.getByText(en.connect))
 
     await waitFor(() => { expect(onClose).toHaveBeenCalledWith(true) })
     expect(firstMutate(mutate)).toEqual({
@@ -921,7 +932,7 @@ describe('hand-declared providers', () => {
 
     mountCard()
     fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme' } })
-    expect(fields()).toEqual([en.customRoute, en.customDisplayName, en.baseUrl, en.customApi, en.keyInput])
+    expect(fields()).toEqual([en.customDisplayName, en.customRoute, en.baseUrl, en.customApi, en.keyInput])
     cleanup()
 
     // A shipped route's models each carry their own protocol, so its editor
@@ -1080,7 +1091,7 @@ describe('hand-declared providers', () => {
     fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: '  gw-key  ' } })
     fireEvent.click(screen.getByRole('button', { name: en.addModel }))
     fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'm' } })
-    fireEvent.click(screen.getByText(en.create))
+    fireEvent.click(screen.getByText(en.connect))
 
     // The profile landed; only the key failed. The card says so and stays open.
     await waitFor(() => { expect(screen.getByText('credential store is read-only')).toBeTruthy() })
@@ -1096,7 +1107,7 @@ describe('hand-declared providers', () => {
     expect(screen.getByLabelText<HTMLInputElement>(en.keyInput).disabled).toBe(false)
 
     fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: 'gw-key-2' } })
-    fireEvent.click(screen.getByText(en.create))
+    fireEvent.click(screen.getByText(en.connect))
     await waitFor(() => { expect(onClose).toHaveBeenCalledWith(true) })
     // Re-running the profile write would carry the revision this card's own
     // first write superseded, so the Host would answer settings-conflict and
@@ -1114,7 +1125,7 @@ describe('hand-declared providers', () => {
     fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: 'gw-key' } })
     fireEvent.click(screen.getByRole('button', { name: en.addModel }))
     fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'm' } })
-    fireEvent.click(screen.getByText(en.create))
+    fireEvent.click(screen.getByText(en.connect))
     await waitFor(() => { expect(screen.getByText('nope')).toBeTruthy() })
 
     // Walking away leaves a real provider behind; reporting no change would
@@ -1140,7 +1151,7 @@ describe('hand-declared providers', () => {
     // Fixing the route hands the line back to the gate that is actually unmet.
     fireEvent.change(routeField, { target: { value: 'acme' } })
     expect(screen.queryByText(en.customNeedsModels)).toBeNull()
-    expect(buttonNamed(en.create).disabled).toBe(false)
+    expect(buttonNamed(en.connect).disabled).toBe(false)
   })
 
   it('refuses a route id whose derived credential reference would be illegal', () => {
@@ -1154,7 +1165,7 @@ describe('hand-declared providers', () => {
     // POSIX shell identifier, which cannot start with a digit.
     fireEvent.change(routeField, { target: { value: '123' } })
     expect(screen.getByText(en.customRouteInvalid)).toBeTruthy()
-    expect(buttonNamed(en.create).disabled).toBe(true)
+    expect(buttonNamed(en.connect).disabled).toBe(true)
 
     fireEvent.change(routeField, { target: { value: 'a1' } })
     expect(screen.queryByText(en.customRouteInvalid)).toBeNull()
@@ -1186,7 +1197,7 @@ describe('hand-declared providers', () => {
       expect(screen.getByLabelText(en.baseUrl).getAttribute('aria-invalid')).toBe('true')
       expect(buttonNamed(en.fetchModels).disabled).toBe(true)
       expect(buttonNamed(en.fetchModels).title).toBe(en.customBaseUrlInvalid)
-      expect(buttonNamed(en.create).disabled).toBe(true)
+      expect(buttonNamed(en.connect).disabled).toBe(true)
       expect(discover).not.toHaveBeenCalled()
       expect(mutate).not.toHaveBeenCalled()
     },
@@ -1206,7 +1217,7 @@ describe('hand-declared providers', () => {
 
     expect(screen.queryByText(en.customBaseUrlInvalid)).toBeNull()
     expect(buttonNamed(en.fetchModels).disabled).toBe(false)
-    expect(buttonNamed(en.create).disabled).toBe(false)
+    expect(buttonNamed(en.connect).disabled).toBe(false)
     fireEvent.click(screen.getByText(en.fetchModels))
     expect(lastProbe(discover)).toMatchObject({ baseURL })
   })
@@ -1225,8 +1236,8 @@ describe('hand-declared providers', () => {
     expect(lastProbe(discover)).toMatchObject({ baseURL: 'https://gateway.acme.example/v1' })
 
     fireEvent.click(await screen.findByText(en.fetchAdopt))
-    await waitFor(() => { expect(buttonNamed(en.create).disabled).toBe(false) })
-    fireEvent.click(screen.getByText(en.create))
+    await waitFor(() => { expect(buttonNamed(en.connect).disabled).toBe(false) })
+    fireEvent.click(screen.getByText(en.connect))
     await waitFor(() => { expect(onClose).toHaveBeenCalledWith(true) })
     expect(firstMutate(mutate).ops[0]?.value).toMatchObject({ baseURL: 'https://gateway.acme.example/v1' })
   })
@@ -1257,14 +1268,16 @@ describe('hand-declared providers', () => {
     // Endpoint first: the gate names the one thing standing in the way.
     expect(screen.getByText(en.customNeedsBaseUrl)).toBeTruthy()
     fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://acme.test/v1' } })
-    expect(screen.getByText(en.customNeedsModels)).toBeTruthy()
-
-    // Satisfied: the shared line disappears rather than rendering empty.
-    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'acme-large' } })
+    // Satisfied: Connect fetches the models, so none need listing by hand.
     expect(screen.queryByText(en.customNeedsBaseUrl)).toBeNull()
-    expect(screen.queryByText(en.customNeedsModels)).toBeNull()
-    expect(buttonNamed(en.create).disabled).toBe(false)
+    expect(buttonNamed(en.connect).disabled).toBe(false)
+
+    // A hand-listed row without an id is named by its position.
+    fireEvent.click(screen.getByRole('button', { name: en.addModel }))
+    expect(buttonNamed(en.connect).disabled).toBe(true)
+    expect(screen.getByText(`${en.model} 1: ${en.modelIdRequired}`)).toBeTruthy()
+    fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'acme-large' } })
+    expect(buttonNamed(en.connect).disabled).toBe(false)
   })
 
   it('refuses to create while a capacity is unreadable', () => {
@@ -1277,7 +1290,7 @@ describe('hand-declared providers', () => {
     fireEvent.change(screen.getByLabelText(`${en.contextWindow} 1`), { target: { value: '64 KiB' } })
 
     expect(screen.getByText(`${en.model} 1: ${en.modelContextInvalid}`)).toBeTruthy()
-    expect(buttonNamed(en.create).disabled).toBe(true)
+    expect(buttonNamed(en.connect).disabled).toBe(true)
   })
 
   it('keeps each half-typed capacity with its own row across a removal', () => {
@@ -1314,10 +1327,10 @@ describe('hand-declared providers', () => {
     // The adapter refuses a duplicate outright, so the form must not offer to
     // write one.
     expect(screen.getByText(`${en.model} 2: ${en.modelIdDuplicate}`)).toBeTruthy()
-    expect(buttonNamed(en.create).disabled).toBe(true)
+    expect(buttonNamed(en.connect).disabled).toBe(true)
 
     fireEvent.change(screen.getByLabelText(`${en.modelId} 2`), { target: { value: 'other' } })
-    expect(buttonNamed(en.create).disabled).toBe(false)
+    expect(buttonNamed(en.connect).disabled).toBe(false)
   })
 
   it('creates a model with no capacities, which the route\u2019s fallbacks size', async () => {
@@ -1329,8 +1342,8 @@ describe('hand-declared providers', () => {
 
     // A listing that discloses nothing but ids is enough to create a working
     // provider; the adapter sizes what configuration leaves out.
-    expect(buttonNamed(en.create).disabled).toBe(false)
-    fireEvent.click(screen.getByText(en.create))
+    expect(buttonNamed(en.connect).disabled).toBe(false)
+    fireEvent.click(screen.getByText(en.connect))
 
     await waitFor(() => { expect(onClose).toHaveBeenCalledWith(true) })
     expect(firstMutate(mutate).ops[0]?.value).toMatchObject({ models: [{ id: 'bare' }] })
@@ -1338,7 +1351,7 @@ describe('hand-declared providers', () => {
 
   it('refuses to create until the route, endpoint, and a model are usable', () => {
     mountCard()
-    expect(buttonNamed(en.create).disabled).toBe(true)
+    expect(buttonNamed(en.connect).disabled).toBe(true)
 
     fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'Acme Gateway' } })
     expect(screen.getByText(en.customRouteInvalid)).toBeTruthy()
@@ -1348,14 +1361,14 @@ describe('hand-declared providers', () => {
     fireEvent.change(screen.getByLabelText(en.customRoute), { target: { value: 'acme' } })
     expect(screen.getByText(en.customNeedsBaseUrl)).toBeTruthy()
     fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://acme.test/v1' } })
-    expect(screen.getByText(en.customNeedsModels)).toBeTruthy()
-    expect(buttonNamed(en.create).disabled).toBe(true)
+    // spec client/0004 AC-14: Connect fetches the models, so none need listing first.
+    expect(buttonNamed(en.connect).disabled).toBe(false)
 
     // A model row with no id is not a model.
     fireEvent.click(screen.getByRole('button', { name: en.addModel }))
-    expect(buttonNamed(en.create).disabled).toBe(true)
+    expect(buttonNamed(en.connect).disabled).toBe(true)
     fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'm' } })
-    expect(buttonNamed(en.create).disabled).toBe(false)
+    expect(buttonNamed(en.connect).disabled).toBe(false)
   })
 
   it('surfaces a refused write without closing', async () => {
@@ -1366,7 +1379,7 @@ describe('hand-declared providers', () => {
     fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://acme.test/v1' } })
     fireEvent.click(screen.getByRole('button', { name: en.addModel }))
     fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'm' } })
-    fireEvent.click(screen.getByText(en.create))
+    fireEvent.click(screen.getByText(en.connect))
 
     await screen.findByText('read-only settings')
     expect(onClose).not.toHaveBeenCalled()
@@ -1380,7 +1393,7 @@ describe('hand-declared providers', () => {
     fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://acme.test/v1' } })
     fireEvent.click(screen.getByRole('button', { name: en.addModel }))
     fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'm' } })
-    fireEvent.click(screen.getByText(en.create))
+    fireEvent.click(screen.getByText(en.connect))
 
     await screen.findByText(en.conflict)
     expect(onClose).not.toHaveBeenCalled()
@@ -1395,7 +1408,7 @@ describe('hand-declared providers', () => {
     fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: 'k' } })
     fireEvent.click(screen.getByRole('button', { name: en.addModel }))
     fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'm' } })
-    fireEvent.click(screen.getByText(en.create))
+    fireEvent.click(screen.getByText(en.connect))
 
     await screen.findByText('credential is read-only')
     expect(onClose).not.toHaveBeenCalled()
@@ -1417,7 +1430,7 @@ describe('hand-declared providers', () => {
     expect(baseUrl.value).toBe('https://acme.test/anthropic')
     fireEvent.click(screen.getByRole('button', { name: en.addModel }))
     fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'm' } })
-    fireEvent.click(screen.getByText(en.create))
+    fireEvent.click(screen.getByText(en.connect))
 
     await waitFor(() => { expect(onClose).toHaveBeenCalledWith(true) })
     // No display name configured means none stored; the route id is the name.
@@ -1445,7 +1458,7 @@ describe('hand-declared providers', () => {
 
     mountCard({ readOnly: true })
     expect(screen.getByLabelText<HTMLInputElement>(en.customRoute).disabled).toBe(true)
-    expect(buttonNamed(en.create).disabled).toBe(true)
+    expect(buttonNamed(en.connect).disabled).toBe(true)
   })
 
   it('closes the add card when an existing row is opened for editing', async () => {
@@ -1496,7 +1509,7 @@ describe('hand-declared providers', () => {
     // A hand-declared route reaches the same judgement as an edited one, so a
     // key that no header can carry never becomes a profile plus a bad secret.
     expect(screen.getByText(en.keyIllegalCharacters)).toBeTruthy()
-    expect(buttonNamed(en.create).disabled).toBe(true)
+    expect(buttonNamed(en.connect).disabled).toBe(true)
     expect(mutate).not.toHaveBeenCalled()
     expect(set).not.toHaveBeenCalled()
   })
@@ -1531,7 +1544,7 @@ describe('hand-declared providers', () => {
     expect(screen.getByText(en.keyBlankNew)).toBeTruthy()
     expect(screen.queryByText(en.keyBlank)).toBeNull()
     expect(buttonNamed(en.fetchModels).title).toBe(en.keyBlankNew)
-    expect(buttonNamed(en.create).disabled).toBe(true)
+    expect(buttonNamed(en.connect).disabled).toBe(true)
     expect(mutate).not.toHaveBeenCalled()
   })
 
@@ -1542,7 +1555,7 @@ describe('hand-declared providers', () => {
     fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'https://gateway.acme.example/v1' } })
     fireEvent.click(screen.getByRole('button', { name: en.addModel }))
     fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'acme-large' } })
-    fireEvent.click(screen.getByText(en.create))
+    fireEvent.click(screen.getByText(en.connect))
 
     await waitFor(() => { expect(onClose).toHaveBeenCalledWith(true) })
     expect(set).not.toHaveBeenCalled()
@@ -1657,10 +1670,38 @@ describe('API key field', () => {
     fireEvent.change(screen.getByRole('textbox', { name: en.baseUrl }), { target: { value: 'https://acme.test/v1' } })
     fireEvent.click(screen.getByRole('button', { name: en.addModel }))
     fireEvent.change(screen.getByLabelText(`${en.modelId} 1`), { target: { value: 'm' } })
-    fireEvent.click(screen.getByText(en.create))
+    fireEvent.click(screen.getByText(en.connect))
 
     await waitFor(() => { expect(mutate).toHaveBeenCalledOnce() })
     await waitFor(() => { expect(load).toHaveBeenCalledOnce() })
     expect(screen.queryByRole('textbox', { name: en.customRoute })).toBeNull()
+  })
+})
+
+describe('provider form footer (spec client/0004 AC-9)', () => {
+  it('AC-9 shows the unsaved footer while the open card differs, and Discard restores it', async () => {
+    const page = await mountPage()
+    fireEvent.click(screen.getByRole('button', { name: pageCopy(en.editProvider) }))
+    expect(screen.queryByText(pageCopy(en.unsavedProvider))).toBeNull()
+    fireEvent.click(screen.getByText(en.customized))
+    const url = screen.getByLabelText<HTMLInputElement>(en.baseUrl)
+    fireEvent.change(url, { target: { value: 'https://proxy/v9' } })
+    expect(screen.getByText(pageCopy(en.unsavedProvider))).toBeTruthy()
+    expect(page.setUnsaved).toHaveBeenLastCalledWith(true)
+    fireEvent.click(screen.getByRole('button', { name: en.discard }))
+    expect(url.value).toBe('https://proxy')
+    expect(screen.queryByText(pageCopy(en.unsavedProvider))).toBeNull()
+    expect(page.setUnsaved).toHaveBeenLastCalledWith(false)
+  })
+
+  it('AC-9 saves from the footer once and announces the save to the shell', async () => {
+    const page = await mountPage()
+    fireEvent.click(screen.getByRole('button', { name: pageCopy(en.editProvider) }))
+    fireEvent.change(await screen.findByLabelText(en.keyInput), { target: { value: 'sk-footer' } })
+    expect(page.setUnsaved).toHaveBeenLastCalledWith(true)
+    fireEvent.click(screen.getByRole('button', { name: en.save }))
+    await waitFor(() => { expect(page.set).toHaveBeenCalledExactlyOnceWith('OPENAI_API_KEY', 'sk-footer') })
+    await waitFor(() => { expect(page.saved).toHaveBeenCalledOnce() })
+    expect(page.setUnsaved).toHaveBeenLastCalledWith(false)
   })
 })

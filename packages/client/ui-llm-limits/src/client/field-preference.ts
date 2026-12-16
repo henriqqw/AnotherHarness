@@ -22,10 +22,10 @@ export class FieldPreference<Config> {
    * Persist one field; a refusal or a transport failure leaves the accepted value visible.
    * @param field - field inside the namespace section.
    * @param value - the requested value.
-   * @returns completion after the write settles.
+   * @returns whether the Host accepted the write, after it settles; false when another write was in flight.
    */
-  protected async write(field: keyof Config & string, value: unknown): Promise<void> {
-    if (this.state.getSnapshot().busy) return
+  protected async write(field: keyof Config & string, value: unknown): Promise<boolean> {
+    if (this.state.getSnapshot().busy) return false
     this.state.update((state) => { state.busy = true; state.failed = false })
     let accepted = false
     try {
@@ -34,5 +34,6 @@ export class FieldPreference<Config> {
       // The control reports the failed write while the form retains the accepted value.
     }
     this.state.update((state) => { state.busy = false; state.failed = !accepted })
+    return accepted
   }
 }

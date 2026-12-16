@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-llm-limits/README.md
 /:
-  en: 4260395815e9eeaf
-  zh: bbafb8351b1f712d
+  en: f8f9af64c0b943d9
+  zh: c4924562751b6c59
 /squidharness-squid-client-ui-llm-limits:
   en: d83ed4cd9b664f43
   zh: d61bb3ffd7de9e19
 /squidharness-squid-client-ui-llm-limits/summary:
-  en: f901dd3b065d940c
-  zh: dfb01fd6658b2101
+  en: 70da5f594f8d6147
+  zh: 9f43c0d1893c5d30
 /squidharness-squid-client-ui-llm-limits/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -26,21 +26,21 @@
 /squidharness-squid-client-ui-llm-limits/use-this-package/the-resume-action:
   en: c50c6dab5f81a036
   zh: 90fa92a57ee7904d
-/squidharness-squid-client-ui-llm-limits/use-this-package/fallback-models:
-  en: c9b1fac5ab86db35
-  zh: b92138b5c6f5f60d
+/squidharness-squid-client-ui-llm-limits/use-this-package/combos-and-fallback-models:
+  en: e2714aac11d6ea14
+  zh: b8d1ccaab82c3e3c
 /squidharness-squid-client-ui-llm-limits/understand-the-implementation:
   en: 42b15ac6321706aa
   zh: 4ed0861911abaf5d
 /squidharness-squid-client-ui-llm-limits/understand-the-implementation/design-concept:
-  en: 3380d1ca421a39bc
-  zh: a9cd9b05f6b8195a
+  en: ece300070b692d6c
+  zh: 756b803ee5a60702
 /squidharness-squid-client-ui-llm-limits/understand-the-implementation/source-map:
-  en: 6c52daec23315a1c
-  zh: 58fc16a9116aa48e
+  en: d6c2b068a9901ab3
+  zh: 57b12157461817b7
 /squidharness-squid-client-ui-llm-limits/further-exploration:
-  en: 0380e5f803166a08
-  zh: 7c794118c1fdfaad
+  en: a6206590acb89686
+  zh: 409ddf9258bdca45
 /squidharness-squid-client-ui-llm-limits/model-experience:
   en: 19a5d497d7bb0ea4
   zh: 4275c0b1e4143a5b

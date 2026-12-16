@@ -10,6 +10,7 @@ import type {
   CredentialInfo, LlmDiscoveredModel, LlmModelDiscoveryRequest,
   SettingsNamespaceView, SettingsPathOpView,
 } from '@squidharness/squid-api-remotes/client'
+import type { ProviderCheck } from '@squidharness/squid-llm-health/client'
 
 /** What one namespace write answered. */
 export type SettingsWriteOutcome =
@@ -27,8 +28,35 @@ export type SettingsWriteOutcome =
 export type ModelDiscoveryOutcome =
   /** The candidates the provider disclosed, in its own order. */
   | { readonly kind: 'found'; readonly models: readonly LlmDiscoveredModel[] }
-  /** The interrogation was refused, with the Host's own diagnostic. */
+  /**
+   * The interrogation was refused, with the Host's own diagnostic and the
+   * HTTP status the endpoint answered with, when it answered.
+   */
+  | { readonly kind: 'refused'; readonly message: string; readonly status?: number }
+
+/** What one provider check answered. */
+export type HealthCheckOutcome =
+  /** The checks the Host settled, one per route. */
+  | { readonly kind: 'checked'; readonly checks: readonly ProviderCheck[] }
+  /** The Host refused the check, with its own diagnostic. */
   | { readonly kind: 'refused'; readonly message: string }
+
+/** Why a site icon could not be fetched; each names its own localized message. */
+export type SiteIconFailure = 'not-found' | 'unsupported' | 'too-large' | 'unreachable' | 'other'
+
+/** What one site-icon fetch answered. */
+export type SiteIconOutcome =
+  /** The icon as a data URI, which the page stores through the provider's form. */
+  | { readonly kind: 'icon'; readonly icon: string }
+  /** The fetch failed; nothing was stored. */
+  | { readonly kind: 'failed'; readonly reason: SiteIconFailure }
+
+const SITE_ICON_FAILURES: Readonly<Record<string, SiteIconFailure>> = {
+  'provider-icon/not-found': 'not-found',
+  'provider-icon/unsupported': 'unsupported',
+  'provider-icon/too-large': 'too-large',
+  'provider-icon/unreachable': 'unreachable',
+}
 
 /** The Host operations the Models page and its cards invoke. */
 export interface ModelsOperations {
@@ -71,6 +99,24 @@ export interface ModelsOperations {
    * @returns the candidates, or the refusal.
    */
   discoverModels(settingsNs: string, request: LlmModelDiscoveryRequest): Promise<ModelDiscoveryOutcome>
+  /**
+   * Check one provider route with its stored credential (spec llm/0004); sent
+   * only on the user's Test or Connect.
+   * @param provider - registered provider route.
+   * @returns the route's check, or the refusal.
+   */
+  checkProvider(provider: string): Promise<HealthCheckOutcome>
+  /**
+   * Check every registered provider route; sent only on the user's Check all.
+   * @returns one check per route, or the refusal.
+   */
+  checkAllProviders(): Promise<HealthCheckOutcome>
+  /**
+   * Fetch the site icon of one route's own origin; sent only on the user's click.
+   * @param provider - registered provider route.
+   * @returns the icon, or why none could be fetched.
+   */
+  siteIcon(provider: string): Promise<SiteIconOutcome>
 }
 
 /**
@@ -101,9 +147,27 @@ export function createModelsOperations(ctx: ClientContext): ModelsOperations {
     },
     discoverModels: async (settingsNs, request) => {
       const response = await ctx.remote.llm.discoverModels(settingsNs, request)
+      if (response.ok) return { kind: 'found', models: response.value }
+      const { error } = response
+      const status = error.code === 'llm/model-discovery-rejected' ? error.details.status : undefined
+      return { kind: 'refused', message: error.message, ...status === undefined ? {} : { status } }
+    },
+    checkProvider: async (provider) => {
+      const response = await ctx.remote.providerHealth.check({ provider })
       return response.ok
-        ? { kind: 'found', models: response.value }
+        ? { kind: 'checked', checks: [response.value] }
         : { kind: 'refused', message: response.error.message }
+    },
+    checkAllProviders: async () => {
+      const response = await ctx.remote.providerHealth.checkAll({})
+      return response.ok
+        ? { kind: 'checked', checks: response.value }
+        : { kind: 'refused', message: response.error.message }
+    },
+    siteIcon: async (provider) => {
+      const response = await ctx.remote.providerHealth.siteIcon({ provider })
+      if (response.ok) return { kind: 'icon', icon: response.value.icon }
+      return { kind: 'failed', reason: SITE_ICON_FAILURES[response.error.code] ?? 'other' }
     },
   }
 }

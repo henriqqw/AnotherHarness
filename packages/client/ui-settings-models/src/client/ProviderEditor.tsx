@@ -27,6 +27,7 @@ import type {
   CredentialInfo, SettingsNamespaceView, SettingsPathOpView,
 } from '@squidharness/squid-api-remotes/client'
 import type { JsonValue } from '@squidharness/squid-util-values'
+import { Button, ProviderGlyph, UnsavedChangesFooter } from '@squidharness/squid-client-ui-primitives'
 import {
   DeepSeekModelsEditor, modelDrafts, validateDeepSeekModels,
 } from './DeepSeekModelsEditor.tsx'
@@ -35,7 +36,8 @@ import { EditorFooter } from './EditorFooter.tsx'
 import { ModelListEditor } from './ModelListEditor.tsx'
 import { deriveKeyRef, protocolChoices } from './store.ts'
 import { protocolLabel } from './protocol-label.ts'
-import type { ModelsOperations } from './operations.ts'
+import { providerCopy } from './provider-copy.ts'
+import type { ModelsOperations, SiteIconFailure, SiteIconOutcome } from './operations.ts'
 import type { SettingsSchemaOperations } from './schema-operations.ts'
 import type { en } from './locales.ts'
 import styles from './ModelsSection.module.css'
@@ -95,6 +97,27 @@ export interface ProviderEditorProps {
    * still.
    */
   onBusyChange?: (busy: boolean) => void
+  /**
+   * Receives whether the form differs from the stored values. When given,
+   * the card also shows the sticky Discard and Save footer while it does.
+   */
+  onUnsavedChange?: ((unsaved: boolean) => void) | undefined
+  /** The endpoint the route uses when its profile names none, shown as the base URL placeholder. */
+  defaultBaseURL?: string | undefined
+  /**
+   * Fetch the route's own site icon. When given, a pi-ai card offers "Use
+   * site icon", which stores the answer in the draft's `icon` field.
+   */
+  siteIcon?: ((provider: string) => Promise<SiteIconOutcome>) | undefined
+}
+
+/** The localized message of each site-icon failure. */
+const SITE_ICON_FAILURE_KEYS: Readonly<Record<SiteIconFailure, keyof typeof en>> = {
+  'not-found': 'siteIconNotFound',
+  unsupported: 'siteIconUnsupported',
+  'too-large': 'siteIconTooLarge',
+  unreachable: 'siteIconUnreachable',
+  other: 'siteIconFailed',
 }
 
 /** A user-section subtree as a plain draft object (absent → empty). */
@@ -180,6 +203,22 @@ export function ProviderEditor(props: ProviderEditorProps): ReactNode {
     () => schema.getPath(namespace.user, settingsPath),
   )
   const [expectedRevision, setExpectedRevision] = useState(() => namespace.revision)
+  const [iconBusy, setIconBusy] = useState(false)
+  const [iconFailure, setIconFailure] = useState<SiteIconFailure | undefined>(undefined)
+  /** The draft as stored, for the unsaved comparison and Discard. */
+  const storedDraft = (): Record<string, unknown> => {
+    const stored = committedOriginal
+    return typeof stored === 'object' && stored !== null && !Array.isArray(stored)
+      ? structuredClone(stored) as Record<string, unknown>
+      : {}
+  }
+  const unsaved = keyDraft.length > 0 || JSON.stringify(draft) !== JSON.stringify(storedDraft())
+  const discard = (): void => {
+    setDraft(storedDraft())
+    setKeyDraft('')
+    setFailure(undefined)
+    setIconFailure(undefined)
+  }
   const root = useMemo(() => schema.rehydrate(namespace.schema), [namespace.schema, schema])
   const node = useMemo(() => schema.nodeAtPath(root, settingsPath), [root, schema, settingsPath])
   const fallback = schema.getPath(namespace.value, settingsPath)
@@ -328,6 +367,10 @@ export function ProviderEditor(props: ProviderEditorProps): ReactNode {
   }
 
   const keyLocked = keyState?.writable === false
+  const submitDisabled = disabled || layout === 'unknown'
+    || (props.credentialOnly !== true && modelFailure !== undefined)
+    || shownKeyFailure !== undefined
+    || (props.credentialRequired === true && keyValue.length === 0)
 
   /**
    * The catalog beneath the user layer: what the composition entry pinned, or
@@ -339,6 +382,41 @@ export function ProviderEditor(props: ProviderEditorProps): ReactNode {
   const inheritedModels = (): unknown => {
     const pinned = schema.getPath(namespace.base, [...settingsPath, 'models'])
     return pinned ?? schema.nodeAtPath(root, [...settingsPath, 'models'])?.meta.default
+  }
+
+  /**
+   * The provider icon row: the glyph the card shows, "Use site icon", which
+   * asks the Host for the route's own `/favicon.ico` only on this click, and
+   * Remove icon, which restores the bundled mark or monogram. The icon lands
+   * in the draft and is written with the rest of the form.
+   */
+  const iconField = (fetchIcon: (provider: string) => Promise<SiteIconOutcome>): ReactNode => {
+    const icon = stringAt(draft, 'icon')
+    const useSiteIcon = (): void => {
+      setIconBusy(true)
+      setIconFailure(undefined)
+      void fetchIcon(props.provider).then((outcome) => {
+        if (outcome.kind === 'icon') setField('icon', outcome.icon)
+        else setIconFailure(outcome.reason)
+      }).finally(() => { setIconBusy(false) })
+    }
+    return (
+      <div className={styles['field']}>
+        <span className={styles['fieldLabel']}>{t('icon')}</span>
+        <div className={styles['iconRow']}>
+          <ProviderGlyph provider={props.provider} icon={icon} baseURL={stringAt(fallback, 'baseURL') ?? props.defaultBaseURL} />
+          <Button size="sm" disabled={disabled || iconBusy} onClick={useSiteIcon}>
+            {iconBusy ? t('siteIconFetching') : t('useSiteIcon')}
+          </Button>
+          {icon === undefined
+            ? null
+            : <Button size="sm" disabled={disabled} onClick={() => { setField('icon', undefined) }}>{t('removeIcon')}</Button>}
+        </div>
+        {iconFailure === undefined
+          ? <p className={styles['advancedHint']}>{t('siteIconHint')}</p>
+          : <p className={styles['error']} role="alert">{t(SITE_ICON_FAILURE_KEYS[iconFailure])}</p>}
+      </div>
+    )
   }
 
   /**
@@ -425,6 +503,7 @@ export function ProviderEditor(props: ProviderEditorProps): ReactNode {
                 </div>
               )
               : null}
+            {family === 'pi-ai' && props.siteIcon !== undefined ? iconField(props.siteIcon) : null}
             <div className={styles['field']}>
               <span className={styles['fieldLabel']}>{t('baseUrl')}</span>
               <input
@@ -433,7 +512,7 @@ export function ProviderEditor(props: ProviderEditorProps): ReactNode {
                 value={stringAt(draft, 'baseURL') ?? ''}
                 placeholder={family === 'deepseek'
                   ? t('deepSeekBaseUrl')
-                  : stringAt(fallback, 'baseURL') ?? t('baseUrlDefault')}
+                  : stringAt(fallback, 'baseURL') ?? props.defaultBaseURL ?? t('baseUrlDefault')}
                 aria-describedby={family === 'deepseek' ? `${props.provider}-endpoint-hint` : undefined}
                 aria-label={t('baseUrl')}
                 disabled={disabled}
@@ -524,16 +603,28 @@ export function ProviderEditor(props: ProviderEditorProps): ReactNode {
       <EditorFooter
         t={t}
         busy={busy}
-        submitDisabled={disabled || layout === 'unknown'
-          || (props.credentialOnly !== true && modelFailure !== undefined)
-          || shownKeyFailure !== undefined
-          || (props.credentialRequired === true && keyValue.length === 0)}
+        submitDisabled={submitDisabled}
         submitLabelKey={props.submitLabelKey ?? 'apply'}
         submitBusyLabelKey={props.submitBusyLabelKey ?? 'applying'}
         {...props.cancelLabelKey === undefined ? {} : { cancelLabelKey: props.cancelLabelKey }}
         onCancel={() => { props.onClose(false) }}
         onSubmit={() => { props.onSubmitCredential?.(); void apply() }}
       />
+      {props.onUnsavedChange === undefined
+        ? null
+        : (
+          <UnsavedChangesFooter
+            unsaved={unsaved}
+            message={providerCopy(t('unsavedProvider'), props)}
+            discardLabel={t('discard')}
+            saveLabel={t('save')}
+            saving={busy}
+            saveDisabled={submitDisabled}
+            onDiscard={discard}
+            onSave={() => { void apply() }}
+            onUnsavedChange={props.onUnsavedChange}
+          />
+        )}
     </div>
   )
 }
