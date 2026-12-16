@@ -51,6 +51,7 @@ After 0005 the colors and type are retro, but movement and loading still belong 
 - **AC-11** — Given a turn error, subcalls and the composer trigger menus, then the error is a toned panel with a painted bracketed code, each subcall draws its own branch so the last closes the rail, and the highlighted menu row carries the signal rule with bracketed group titles.
 - **AC-12** — Given context occupancy, then the composer meter is an eight-cell block gauge that lights from the left, warns at 80% and turns signal red at 95%.
 - **AC-13** — Given a Session in a Workspace, then the header breadcrumb leads with the Workspace name as plain text.
+- **AC-14** — Given any client loading state (image previews, attachments, sign-in, the account overlay, Usage, update checks, translation, the boot page), then its spinner is a braille glyph with no SVG ring or rotating keyframe, determinate progress is a block meter, and no stylesheet loops a smooth animation.
 
 ## Contracts
 
@@ -82,6 +83,7 @@ Ships as the default. Visual only: no upgrade guide is needed.
 2. Frame clock and primitives with tests.
 3. `StateDot`, running status, user prompt line, code panel, composer caret, history skeleton.
 4. Follow-ups in this language (AC-9..AC-13): turn timeline tree, tool headers with exit chips, error panels, approval key buttons, TUI trigger menu, block context gauge and the Workspace crumb.
+5. Client-wide loading audit (AC-14): the remaining SVG and ring spinners, the Usage loading line and the boot spinner move to the pixel primitives.
 
 ## Verification
 
@@ -100,3 +102,4 @@ Ships as the default. Visual only: no upgrade guide is needed.
 | AC-11 | `packages/client/ui-theme/tests/retro-follow-ups.client.spec.ts` | ☑ |
 | AC-12 | `packages/client/ui-conversation/tests/context-meter.client.spec.tsx` | ☑ |
 | AC-13 | `packages/client/ui-conversation/tests/skeleton.client.spec.tsx` | ☑ |
+| AC-14 | `packages/client/ui-theme/tests/client-style-scan.client.spec.ts`, `packages/client/ui-primitives/tests/image-preview.client.spec.tsx`, `packages/client/ui-attachment/tests/message-image.client.spec.tsx`, `packages/client/web/tests/boot-page.client.spec.ts`, `packages/client/ui-settings-usage/tests/card.client.spec.tsx` | ☑ |

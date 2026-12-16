@@ -40,8 +40,14 @@ The "Field Notes" identity (olive-warm neutrals, lime accent, Plus Jakarta Sans)
 - **AC-3** — Given the theme sheet, then no lime or forest brand token remains and every brand token is a shade of the signal red.
 - **AC-4** — Given the theme defaults, then the default text and code stacks start with `'JetBrains Mono'`, keep the CJK system families, and a user font set in Settings still leads the resolved stack.
 - **AC-5** — Given the brand font sheet, then it declares local WOFF2 faces for JetBrains Mono (400, 500, 700) and Pixelify Sans (400, 500, 700), the brand family resolves to Pixelify Sans, and both SIL Open Font License texts ship next to the faces in the theme package, the Web build and the Desktop welcome build.
-- **AC-6** — Given the radius tokens, then every `--dsw-radius-*` value is at most 8px.
+- **AC-6** — Given the radius tokens, then every `--dsw-radius-*` value is at most 8px, and no client or experimental component stylesheet uses a radius above 4px or a full-round shape (`50%`, `999px`) outside the named drawing details.
 - **AC-7** — Given the theme's palette, base and brand font sheets, when they are scanned, then they contain no `gradient(`, `blur(`, `backdrop-filter` or `box-shadow` (carried over from 0003 AC-8). Feature sheets keep the 0003 AC-8 gate; the onboarding gradients are retired with the component language (implementation step 5).
+- **AC-8** — Given every component stylesheet under `packages/client/*/src`, `packages/experimental/*/src/client` and the Web shell, then it paints no literal color (fallbacks inside `var()` included; alpha masks and the pre-theme boot palette excepted) and reads only `--dsw-*` and `--ds-*` tokens that something defines.
+- **AC-9** — Given the same stylesheets, then they paint no gradient (alpha masks excepted), use blur only through the shared menu material or `--dsw-mask-blur`, and draw shadows only from the theme elevation tokens or as blurless hairlines and rings.
+- **AC-10** — Given the same stylesheets, then the signal red paints only primary actions, the active or selected marker, links, carets, critical states and the named markers (highlighted menu rows, the prompt gutter, the full context gauge, the toast action, the onboarding frame, the update badge, the active tab rule and the unread marker).
+- **AC-11** — Given the same stylesheets, then every font family comes from the theme stacks, and the pixel display face sits only on titles, hero, wordmarks and big numbers.
+- **AC-12** — Given the same stylesheets, then every looping animation is stepped, no keyframe rotates a spinner, and reduced motion turns the loops off.
+- **AC-13** — Given the shared components, then state dots paint status glyphs (`•` done, `!` warning, `×` error, `◷` idle, braille while ongoing) outside the text, segmented controls, tabs and filter pills bracket only the active item (`[active]`) in the signal red outside the accessible name, Settings cards and Usage tiles are btop panels with the title embedded in the top border, upload and boot progress are block meters, and loading states use `PixelSpinner` and `PixelSkeleton`.
 
 ## Contracts
 
@@ -72,7 +78,7 @@ Ships as the default theme for both modes. The change is visual only, so no upgr
 2. Font faces, licenses and build wiring (this change).
 3. Tests replacing the 0001/0003 palette and font assertions (this change).
 4. Mascot, app icons, loader and hero art from the owner's pixel art (later).
-5. Component language: bracket labels, btop panels, status glyphs (with specs 0013 and 0006); the onboarding cards drop their gradient sweep, blur and large radii for a solid card with a signal-red frame.
+5. Component language: bracket labels, btop panels, status glyphs (with specs 0013 and 0006); the onboarding cards drop their gradient sweep, blur and large radii for a solid card with a signal-red frame. Client-wide token, effect, accent, type and motion scans cover every client surface (done).
 
 ## Verification
 
@@ -85,3 +91,9 @@ Ships as the default theme for both modes. The change is visual only, so no upgr
 | AC-5 | `packages/client/ui-theme/tests/brand-font.client.spec.ts` | ☑ |
 | AC-6 | `packages/client/ui-theme/tests/radius-styles.client.spec.ts` | ☑ |
 | AC-7 | `packages/client/ui-theme/tests/brand-palette.client.spec.ts` | ☑ |
+| AC-8 | `packages/client/ui-theme/tests/client-style-scan.client.spec.ts` | ☑ |
+| AC-9 | `packages/client/ui-theme/tests/client-style-scan.client.spec.ts` | ☑ |
+| AC-10 | `packages/client/ui-theme/tests/client-style-scan.client.spec.ts` | ☑ |
+| AC-11 | `packages/client/ui-theme/tests/client-style-scan.client.spec.ts` | ☑ |
+| AC-12 | `packages/client/ui-theme/tests/client-style-scan.client.spec.ts` | ☑ |
+| AC-13 | `packages/client/ui-theme/tests/client-style-scan.client.spec.ts`, `packages/client/ui-primitives/tests/state-dot.client.spec.tsx`, `packages/client/ui-primitives/tests/segmented-control.client.spec.tsx`, `packages/client/ui-primitives/tests/settings-page.client.spec.tsx`, `packages/client/ui-settings-usage/tests/card.client.spec.tsx`, `packages/client/ui-attachment/tests/composer-attachments.client.spec.tsx` | ☑ |
