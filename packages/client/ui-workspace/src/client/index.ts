@@ -476,6 +476,7 @@ export function apply(ctx: Context): void {
         closePane: (pane) => { uiWorkspace.closePane(pane) },
         focusPane: (pane) => { uiWorkspace.focusPane(pane) },
         setSplitSizes: (sizes) => { uiWorkspace.setSplitSizes(sizes) },
+        minRatio: ctx.layout.mainSplitLimits.minRatio,
       }),
     }, SplitSessionSeat)
     yield ctx.slots.register({ name: 'main.secondary.conversation' }, SplitConversation)

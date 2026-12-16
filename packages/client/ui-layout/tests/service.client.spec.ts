@@ -115,6 +115,7 @@ describe('LayoutController', () => {
     const info = createSnapshotStore({ shown: true, ratio: 0.4, focused: 'secondary' as const, available: true, capacity: 2 })
     const service = new LayoutController(panels, () => true, createSnapshotStore({ activePanelId: null }), info)
     expect(service.mainSplit).toBe(info)
+    expect(service.mainSplitLimits).toEqual({ maxPanes: 4, minRatio: 0.2 })
     service.openMainSplit(0.4, 'secondary')
     service.focusMainSplit('primary')
     service.closeMainSplit()

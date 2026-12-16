@@ -38,7 +38,7 @@ beforeEach(() => { localStorage.clear() })
 async function createRuntime(): Promise<SlotTestRuntime> {
   const runtime = await SlotTestRuntime.create()
   runtime.ctx.provide('shortcuts', { register: () => () => {}, catalog: createSnapshotStore([]) })
-  runtime.ctx.provide('layout', { selectPanel: vi.fn(), beginNavigation: () => new AbortController().signal , mainSplit: { getSnapshot: () => ({ shown: false, ratio: 0.5, focused: 'primary' as const, available: true, capacity: 2 }), subscribe: () => () => {} } })
+  runtime.ctx.provide('layout', { selectPanel: vi.fn(), beginNavigation: () => new AbortController().signal, mainSplitLimits: { maxPanes: 4, minRatio: 0.2 }, mainSplit: { getSnapshot: () => ({ shown: false, ratio: 0.5, focused: 'primary' as const, available: true, capacity: 2 }), subscribe: () => () => {} } })
   runtime.releaseWorkspaceSource()
   // The rename flow never picks a directory; the namespace only has to be there
   // for ui-workspace's inject to settle.

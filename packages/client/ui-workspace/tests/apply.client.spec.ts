@@ -70,7 +70,7 @@ async function bench() {
   }))
   const rename = vi.fn(async () => ({}))
   const selectPanel = vi.fn()
-  ctx.provide('layout', { selectPanel, beginNavigation: () => new AbortController().signal , mainSplit: { getSnapshot: () => ({ shown: false, ratio: 0.5, focused: 'primary' as const, available: true, capacity: 2 }), subscribe: () => () => {} } })
+  ctx.provide('layout', { selectPanel, beginNavigation: () => new AbortController().signal, mainSplitLimits: { maxPanes: 4, minRatio: 0.2 }, mainSplit: { getSnapshot: () => ({ shown: false, ratio: 0.5, focused: 'primary' as const, available: true, capacity: 2 }), subscribe: () => () => {} } })
   const search = vi.fn(async () => ({
     ok: true as const,
     value: { items: [{ sessionId: 'session' as never, snippet: 'match' }], hasMore: false },

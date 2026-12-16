@@ -4,7 +4,7 @@
  * two-pane predecessor (specs/client/0011).
  */
 import { clampSizes, dividerSizes } from '@squidharness/squid-client-ui-dockkit'
-import { MAIN_SPLIT_MAX_PANES, MAIN_SPLIT_MIN_RATIO } from '@squidharness/squid-client-ui-layout/client'
+import type { MainSplitLimits } from '@squidharness/squid-client-ui-layout/client'
 import type { SessionId } from '@squidharness/squid-session/types'
 
 /**
@@ -53,12 +53,13 @@ export function paneShares(ratio: number, sizes: readonly number[]): number[] {
  * @param sizes - shares of the other panes within the second seat.
  * @param index - pane before the divider: 0 is the main pane.
  * @param delta - share of the main area the divider travels; positive moves it right.
+ * @param minRatio - smallest share of the main area any pane keeps.
  * @returns the new primary share and second-seat shares.
  */
 export function resizePanes(
-  ratio: number, sizes: readonly number[], index: number, delta: number,
+  ratio: number, sizes: readonly number[], index: number, delta: number, minRatio: number,
 ): { ratio: number; sizes: number[] } {
-  const [primary = ratio, ...rest] = clampSizes(dividerSizes(paneShares(ratio, sizes), index, delta), MAIN_SPLIT_MIN_RATIO)
+  const [primary = ratio, ...rest] = clampSizes(dividerSizes(paneShares(ratio, sizes), index, delta), minRatio)
   const total = rest.reduce((sum, size) => sum + size, 0)
   return { ratio: primary, sizes: rest.map(size => size / total) }
 }
@@ -69,16 +70,17 @@ export function resizePanes(
  * unreadable falls back to one column; unknown or repeated Sessions and extra
  * panes are dropped, and sizes that do not match the Sessions become equal.
  * @param value - parsed JSON from browser storage.
+ * @param limits - the frame's pane limit; Sessions beyond it are dropped.
  * @returns a well-formed stored split.
  */
-export function parseSavedSplit(value: unknown): SavedSplit {
+export function parseSavedSplit(value: unknown, limits: Pick<MainSplitLimits, 'maxPanes'>): SavedSplit {
   if (typeof value !== 'object' || value === null) return NO_SAVED_SPLIT
   const record = value as Record<string, unknown>
   const ratio = typeof record['ratio'] === 'number' && Number.isFinite(record['ratio']) ? record['ratio'] : NO_SAVED_SPLIT.ratio
   const legacy = !('sessions' in record)
   const candidates = legacy ? [record['secondary']] : Array.isArray(record['sessions']) ? record['sessions'] : []
   const sessions = [...new Set(candidates.filter((id): id is SessionId => typeof id === 'string' && id !== ''))]
-    .slice(0, MAIN_SPLIT_MAX_PANES - 1)
+    .slice(0, limits.maxPanes - 1)
   const focusedValue = legacy ? (record['focused'] === 'secondary' ? 1 : 0) : record['focused']
   const focused = typeof focusedValue === 'number' && Number.isInteger(focusedValue)
     && focusedValue >= 0 && focusedValue <= sessions.length ? focusedValue : 0

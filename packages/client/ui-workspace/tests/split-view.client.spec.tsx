@@ -36,6 +36,8 @@ import { SessionTabBar } from '../src/client/tabs/SessionTabBar.tsx'
 import { createWorkspaceViewStore } from '../src/client/stores.ts'
 import { en, zh } from '../src/client/locales.ts'
 
+const LIMITS = { maxPanes: 4, minRatio: 0.2 }
+
 const sid = (id: string) => id as SessionId
 const ref = (id: string) => ({ sessionId: sid(id) }) as SessionReference
 const summary = (id: string, extra: Partial<SessionSummary> = {}): SessionSummary => ({
@@ -466,29 +468,29 @@ describe('split model', () => {
   it('derives pane shares and moves dividers, keeping every pane at the split minimum', () => {
     expect(equalSizes(3)).toEqual([1 / 3, 1 / 3, 1 / 3])
     expect(paneShares(0.5, [0.5, 0.5])).toEqual([0.5, 0.25, 0.25])
-    expect(resizePanes(0.5, [1], 0, 0.05)).toEqual({ ratio: 0.55, sizes: [1] })
-    const moved = paneShares(...Object.values(resizePanes(0.25, equalSizes(3), 1, 0.1)) as [number, number[]])
+    expect(resizePanes(0.5, [1], 0, 0.05, 0.2)).toEqual({ ratio: 0.55, sizes: [1] })
+    const moved = paneShares(...Object.values(resizePanes(0.25, equalSizes(3), 1, 0.1, 0.2)) as [number, number[]])
     expect(Math.min(...moved)).toBeCloseTo(0.2)
     expect(moved.reduce((sum, share) => sum + share, 0)).toBeCloseTo(1)
     expect(moved[1]).toBeGreaterThan(moved[0]!)
-    const clamped = resizePanes(0.5, [1], 0, -1)
+    const clamped = resizePanes(0.5, [1], 0, -1, 0.2)
     expect(clamped.ratio).toBeCloseTo(0.2)
   })
 
   it('parses the current and the two-pane stored split, dropping what does not fit', () => {
-    expect(parseSavedSplit(null)).toEqual(NO_SAVED_SPLIT)
-    expect(parseSavedSplit('x')).toEqual(NO_SAVED_SPLIT)
-    expect(parseSavedSplit({ secondary: 'b', focused: 'secondary', ratio: 0.3 }))
+    expect(parseSavedSplit(null, LIMITS)).toEqual(NO_SAVED_SPLIT)
+    expect(parseSavedSplit('x', LIMITS)).toEqual(NO_SAVED_SPLIT)
+    expect(parseSavedSplit({ secondary: 'b', focused: 'secondary', ratio: 0.3 }, LIMITS))
       .toEqual({ sessions: ['b'], focused: 1, ratio: 0.3, sizes: [1] })
-    expect(parseSavedSplit({ focused: 'primary', ratio: Number.NaN }))
+    expect(parseSavedSplit({ focused: 'primary', ratio: Number.NaN }, LIMITS))
       .toEqual({ sessions: [], focused: 0, ratio: 0.5, sizes: [] })
-    expect(parseSavedSplit({ sessions: ['b', 'b', 7, '', 'c', 'd', 'e'], focused: 2, ratio: 0.25, sizes: [2, 1, 1] }))
+    expect(parseSavedSplit({ sessions: ['b', 'b', 7, '', 'c', 'd', 'e'], focused: 2, ratio: 0.25, sizes: [2, 1, 1] }, LIMITS))
       .toEqual({ sessions: ['b', 'c', 'd'], focused: 2, ratio: 0.25, sizes: [0.5, 0.25, 0.25] })
-    expect(parseSavedSplit({ sessions: ['b'], focused: 4, sizes: [0] }))
+    expect(parseSavedSplit({ sessions: ['b'], focused: 4, sizes: [0] }, LIMITS))
       .toEqual({ sessions: ['b'], focused: 0, ratio: 0.5, sizes: [1] })
-    expect(parseSavedSplit({ sessions: 'b', focused: 1.5, sizes: 'x' }))
+    expect(parseSavedSplit({ sessions: 'b', focused: 1.5, sizes: 'x' }, LIMITS))
       .toEqual({ sessions: [], focused: 0, ratio: 0.5, sizes: [] })
-    expect(parseSavedSplit({ sessions: ['b', 'c'], focused: 1, sizes: [1] }).sizes).toEqual([0.5, 0.5])
+    expect(parseSavedSplit({ sessions: ['b', 'c'], focused: 1, sizes: [1] }, LIMITS).sizes).toEqual([0.5, 0.5])
   })
 })
 
@@ -509,7 +511,7 @@ describe('split panes', () => {
     )
     const props = {
       ratio: 0.5, solo: false, setRatio, useSplit: bindSnapshotSelector(split), useSessions: bindSnapshotSelector(list),
-      closePane, focusPane, setSplitSizes, renderSlot, SessionProvider, t, ...overrides,
+      closePane, focusPane, setSplitSizes, minRatio: 0.2, renderSlot, SessionProvider, t, ...overrides,
     }
     const element = <SplitSessionSeat {...props as SplitSessionSeatProps} />
     const view = render(wrapped ? <div data-main-split="split">{element}</div> : element)

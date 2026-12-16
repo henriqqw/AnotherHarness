@@ -11,6 +11,7 @@
 import type { BoundActions, HostObservable } from '@squidharness/squid-client-ui-slots'
 import type { Branded } from '@squidharness/squid-brand'
 import type { createLayoutStore } from './stores.ts'
+import { MAIN_SPLIT_MAX_PANES, MAIN_SPLIT_MIN_RATIO } from './columns.ts'
 
 /** Identity shared by a sidebar panel entry and its main-slot occupant. */
 export type MainPanelId = Branded<'MainPanelId'>
@@ -40,6 +41,14 @@ export interface MainSplitInfo {
    * another pane only below it; panes already shown stay when the frame narrows.
    */
   readonly capacity: number
+}
+
+/** Fixed limits of the main split, for occupants that lay panes inside the second seat. */
+export interface MainSplitLimits {
+  /** Most panes side by side, the main Session included (specs/client/0014). */
+  readonly maxPanes: number
+  /** Smallest share of the centre any pane keeps. */
+  readonly minRatio: number
 }
 
 /** Split presentation before any occupant reports one. */
@@ -77,6 +86,8 @@ export interface ILayout {
   closeRightbar(): void
   /** Second main seat presentation, including the focused side and narrow-frame availability. */
   readonly mainSplit: HostObservable<MainSplitInfo>
+  /** Pane count and minimum share every occupant of the second seat respects. */
+  readonly mainSplitLimits: MainSplitLimits
   /**
    * Report the second main seat as shown.
    * @param ratio - primary share of the centre column; clamped.
@@ -95,6 +106,7 @@ export interface ILayout {
 /** Cross-plugin panel-action face (ctx.layout). */
 export class LayoutController implements ILayout {
   private navigation = new AbortController()
+  readonly mainSplitLimits: MainSplitLimits = { maxPanes: MAIN_SPLIT_MAX_PANES, minRatio: MAIN_SPLIT_MIN_RATIO }
 
   /**
    * @param panels - actions of the instance shared with the root entry.

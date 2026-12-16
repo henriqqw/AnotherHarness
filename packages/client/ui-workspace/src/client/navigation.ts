@@ -280,7 +280,7 @@ class UiWorkspaceService extends Service implements UiWorkspace {
   ) {
     super(ctx, 'uiWorkspace')
     this.tabStore.set(restoreTabs(this.tabStore.getSnapshot()))
-    this.savedSplit.set(parseSavedSplit(storedSplit(this.savedSplit.getSnapshot())))
+    this.savedSplit.set(parseSavedSplit(storedSplit(this.savedSplit.getSnapshot()), this.ctx.layout.mainSplitLimits))
     ctx.effect(() => {
       const stop = this.watchNavigation()
       return () => {

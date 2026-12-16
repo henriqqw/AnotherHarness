@@ -41,6 +41,8 @@ export interface SplitSessionSeatInjected {
    * @param sizes - shares within the seat, one per pane.
    */
   setSplitSizes: (sizes: readonly number[]) => void
+  /** Smallest share of the main area any pane keeps while a divider moves. */
+  minRatio: number
 }
 
 /** Full props of the second main seat. */
@@ -59,7 +61,7 @@ export type SplitSessionSeatProps =
  * @returns the seat, or nothing while no pane is shown beside the main one.
  */
 export function SplitSessionSeat({
-  ratio, solo, setRatio, useSplit, useSessions, closePane, focusPane, setSplitSizes, renderSlot, SessionProvider, t,
+  ratio, solo, setRatio, useSplit, useSessions, closePane, focusPane, setSplitSizes, minRatio, renderSlot, SessionProvider, t,
 }: SplitSessionSeatProps) {
   const references = useSplit(state => state.references)
   const focused = useSplit(state => state.focused)
@@ -74,7 +76,7 @@ export function SplitSessionSeat({
   if (references.length === 0) return null
   const shares = paneShares(ratio, sizes)
   const resize = (from: { ratio: number; sizes: readonly number[] }, index: number, delta: number) => {
-    const next = resizePanes(from.ratio, from.sizes, index, delta)
+    const next = resizePanes(from.ratio, from.sizes, index, delta, minRatio)
     setRatio(next.ratio)
     setSplitSizes(next.sizes)
   }
