@@ -12,9 +12,11 @@ import type {
   WorkspaceCreateValue,
   WorkspaceDeleteValue,
   WorkspaceInsertSessionBeforeRequest,
+  WorkspaceIssueValue,
   WorkspaceOrderValue,
   WorkspacePinSessionRequest,
   WorkspacePinValue,
+  WorkspacePullRequestValue,
   WorkspaceUnarchiveSessionRequest,
   WorkspaceUnpinSessionRequest,
   WorkspaceValue,
@@ -158,6 +160,27 @@ export class ClientWorkspaceModel implements WorkspaceFollowSink {
       this.installOrder(result.ok ? result.value.workspaceIds : this.committedOrder, result.ok)
     }
     return result
+  }
+
+  /**
+   * Fetch a GitHub issue through the Host's `gh`; the result changes no state.
+   * @param workspaceId - Workspace whose directory runs `gh`.
+   * @param url - pasted issue URL.
+   * @param signal - caller lifetime.
+   * @returns generated Remote result.
+   */
+  fetchIssue(workspaceId: WorkspaceId, url: string, signal?: AbortSignal): Promise<RemoteResult<WorkspaceIssueValue>> {
+    return this.remote.issueFetch({ workspaceId, url }, signal)
+  }
+
+  /**
+   * Look up the open pull request for a Workspace's branch; the result changes no state.
+   * @param workspaceId - target Workspace.
+   * @param signal - caller lifetime.
+   * @returns generated Remote result.
+   */
+  lookupPullRequest(workspaceId: WorkspaceId, signal?: AbortSignal): Promise<RemoteResult<WorkspacePullRequestValue>> {
+    return this.remote.pullRequestLookup({ workspaceId }, signal)
   }
 
   /**

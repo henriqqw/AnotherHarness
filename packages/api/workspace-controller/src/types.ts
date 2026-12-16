@@ -19,6 +19,15 @@ export type {
   DirectoryPlaceStatus, DirectoryUnreachableReason,
 } from '@squidharness/squid-host-directory-picker/types'
 
+/**
+ * Branch or detached commit a Workspace folder's git `HEAD` names, read from
+ * files only. It never carries the git directory path.
+ */
+export type WorkspaceGitState =
+  | { readonly kind: 'branch'; readonly name: string }
+  /** `commit` holds the first 7 characters of the commit id. */
+  | { readonly kind: 'detached'; readonly commit: string }
+
 /** One durable Workspace projected for browser consumers. */
 export interface WorkspaceView {
   readonly workspaceId: WorkspaceId
@@ -32,6 +41,11 @@ export interface WorkspaceView {
   readonly createdAt: string
   /** ISO-8601 last-mutation instant. */
   readonly updatedAt: string
+  /**
+   * Current branch of the folder when it is a git repository or worktree;
+   * absent otherwise, and from Hosts that predate the field.
+   */
+  readonly git?: WorkspaceGitState
 }
 
 declare module '@squidharness/squid-typert-protocol' {
@@ -55,6 +69,15 @@ declare module '@squidharness/squid-typert-protocol' {
       readonly sessionId: SessionId
       readonly beforeSessionId?: SessionId
     }
+    /** The text is not a `https://github.com/<owner>/<repo>/issues/<number>` URL. */
+    'workspace/issue-url-invalid': { readonly url: string }
+    /**
+     * The GitHub CLI cannot act for the user: `missing` when `gh` is not
+     * installed, `signed-out` when it has no login. No request left the machine.
+     */
+    'workspace/github-unavailable': { readonly reason: WorkspaceGitHubUnavailableReason }
+    /** `gh` ran and failed, or answered with output the Host cannot read. */
+    'workspace/github-failed': {}
     /** The verb needs an interaction the composed backend does not serve. */
     'directory-picker/unavailable': { readonly capability: string }
     /** The target is not fully qualified, or the backend cannot list it. */
@@ -66,6 +89,56 @@ declare module '@squidharness/squid-typert-protocol' {
     /** The parent is not fully qualified, the name is not one segment, or creation failed. */
     'directory-picker/create-failed': { readonly path: string }
   }
+}
+
+/** Why the GitHub CLI cannot serve a request. */
+export type WorkspaceGitHubUnavailableReason = 'missing' | 'signed-out'
+
+/** GitHub issue the user asked to start a Session from (specs/workspace/0004). */
+export interface WorkspaceIssueFetchRequest {
+  /** Workspace whose directory runs `gh`. */
+  readonly workspaceId: WorkspaceId
+  /** Pasted `https://github.com/<owner>/<repo>/issues/<number>` URL. */
+  readonly url: string
+}
+
+/** One GitHub issue as `gh` reported it; not cached beyond the open view. */
+export interface WorkspaceIssue {
+  /** Canonical issue URL. */
+  readonly url: string
+  readonly number: number
+  readonly title: string
+  /** Markdown body; empty when the issue has none. */
+  readonly body: string
+  /** GitHub state, for example `OPEN` or `CLOSED`. */
+  readonly state: string
+}
+
+/** Issue fetch result. */
+export interface WorkspaceIssueValue {
+  readonly issue: WorkspaceIssue
+}
+
+/** Open pull request lookup for a Workspace's current branch. */
+export interface WorkspacePullRequestLookupRequest {
+  readonly workspaceId: WorkspaceId
+}
+
+/** One open pull request whose head is the looked-up branch. */
+export interface WorkspacePullRequest {
+  readonly number: number
+  readonly url: string
+  readonly title: string
+}
+
+/**
+ * Pull request lookup result. `branch` is absent when the Workspace folder is
+ * not on a branch, in which case no request was made; `pullRequest` is absent
+ * when the branch has no open pull request.
+ */
+export interface WorkspacePullRequestValue {
+  readonly branch?: string
+  readonly pullRequest?: WorkspacePullRequest
 }
 
 /** Existing directory requested for Workspace adoption. */

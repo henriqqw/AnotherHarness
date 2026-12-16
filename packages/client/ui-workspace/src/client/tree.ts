@@ -6,7 +6,7 @@
 import {
   type SessionListState, type SessionSearchResultItem, type SessionSummary,
 } from '@squidharness/squid-api-session-controller/client'
-import type { WorkspaceId, WorkspaceView } from '@squidharness/squid-api-workspace-controller/client'
+import type { WorkspaceGitState, WorkspaceId, WorkspaceView } from '@squidharness/squid-api-workspace-controller/client'
 import type {
   SessionStatusSnapshot,
 } from '@squidharness/squid-client-ui-session/client'
@@ -59,6 +59,8 @@ export interface SessionNode {
   /** In the registry-global archive set: shown grayed in place and not openable. */
   archived: boolean
   updatedAt: number
+  /** First line of the unsent composer draft; absent without one (specs/client/0010). */
+  draft?: string
 }
 
 /** Session order selected by the Workspace browser. */
@@ -74,6 +76,8 @@ export interface GroupNode {
   /** Workspace creation time (epoch ms); absent only for the ungrouped bucket. */
   createdAt: number | undefined
   label: string
+  /** Host-read branch of the Workspace folder (specs/workspace/0005); absent outside git. */
+  git?: WorkspaceGitState
   /** Total visible sessions in the group. */
   sessionCount: number
   expanded: boolean
@@ -119,6 +123,7 @@ interface Group {
   cwd: string | undefined
   createdAt: number | undefined
   label: string
+  git?: WorkspaceGitState
   sessions: SessionSummary[]
 }
 
@@ -240,9 +245,11 @@ function sessionVisible(
   current: SessionId | undefined,
   archived: ReadonlySet<SessionId>,
   archivedFilter: ArchivedFilter,
+  drafts?: ReadonlySet<SessionId>,
 ): boolean {
   if (session.origin === 'subagent') return false
   if (session.blank && session.id !== current) return false
+  if (drafts !== undefined && !drafts.has(session.id)) return false
   switch (archivedFilter) {
     case 'default':
       return !archived.has(session.id)
@@ -256,6 +263,12 @@ function sessionVisible(
   }
 }
 
+/** The Session ids the "Only drafts" filter keeps, or undefined while it is off. */
+function draftFilter(rowState: SessionRowState): ReadonlySet<SessionId> | undefined {
+  if (rowState.draftsOnly !== true) return undefined
+  return new Set(Object.keys(rowState.drafts ?? {}) as SessionId[])
+}
+
 /** Registry-global row state consumed by every tree derivation. */
 export interface SessionRowState {
   /** Registry-global pin ids; pinned rows lead their section in the local order. */
@@ -264,6 +277,10 @@ export interface SessionRowState {
   archivedSessionIds: readonly SessionId[]
   /** Archived-row visibility choice applied to lists and search alike. */
   archivedFilter: ArchivedFilter
+  /** First line of each Session's unsent draft, by Session id (specs/client/0010). */
+  drafts?: Readonly<Record<string, string>>
+  /** The "Only drafts" filter: lists keep only Sessions in {@link drafts}. Search ignores it. */
+  draftsOnly?: boolean
 }
 
 /**
@@ -337,6 +354,7 @@ function groupByWorkspace(
   archived: ReadonlySet<SessionId>,
   archivedFilter: ArchivedFilter,
   ungroupedOrder: readonly string[] | undefined,
+  drafts: ReadonlySet<SessionId> | undefined,
 ): Group[] {
   const current = mainSessionId(list)
   const groups: Group[] = []
@@ -347,21 +365,22 @@ function groupByWorkspace(
       const summary = list.byId[id]
       if (summary === undefined) continue // account may lead the list pull; the row appears when the summary lands
       accounted.add(id)
-      if (!sessionVisible(summary, current, archived, archivedFilter)) continue
+      if (!sessionVisible(summary, current, archived, archivedFilter, drafts)) continue
       members.push(summary)
     }
-    // The archived-only view lists archives, not the Workspace inventory, so
-    // a Workspace without archived Sessions contributes no group.
-    if (archivedFilter === 'only' && members.length === 0) continue
-    groups.push(buildGroup(
+    // The archived-only and drafts-only views list Sessions, not the Workspace
+    // inventory, so a Workspace without a matching Session contributes no group.
+    if ((archivedFilter === 'only' || drafts !== undefined) && members.length === 0) continue
+    const group = buildGroup(
       workspace.workspaceId, workspace.workspaceId, workspace.path,
       Date.parse(workspace.createdAt), workspace.title, members,
-    ))
+    )
+    groups.push(workspace.git === undefined ? group : { ...group, git: workspace.git })
   }
   const stray = list.ids
     .map(id => list.byId[id])
     .filter((s): s is SessionSummary =>
-      s !== undefined && !accounted.has(s.id) && sessionVisible(s, current, archived, archivedFilter))
+      s !== undefined && !accounted.has(s.id) && sessionVisible(s, current, archived, archivedFilter, drafts))
   if (stray.length > 0) {
     groups.push(buildGroup(
       UNGROUPED_KEY,
@@ -400,9 +419,11 @@ function sessionNode(
   statuses: SessionStatuses,
   pinned: ReadonlySet<SessionId>,
   archived: ReadonlySet<SessionId>,
+  drafts: SessionRowState['drafts'],
 ): SessionNode {
   const status = statuses.get(s.id)
   const pendingInteraction = visiblePendingKind(status?.pendingInteraction?.kind)
+  const draft = drafts?.[s.id]
   return {
     id: s.id,
     title: sessionTitle(s),
@@ -414,6 +435,7 @@ function sessionNode(
     archived: archived.has(s.id),
     updatedAt: s.updatedAt,
     ...(pendingInteraction === undefined ? {} : { pendingInteraction }),
+    ...(draft === undefined ? {} : { draft }),
   }
 }
 
@@ -448,7 +470,8 @@ export function deriveGroups(
     ? undefined
     : owningGroupKey(workspaces, current)
   const groups: GroupNode[] = []
-  for (const g of groupByWorkspace(list, workspaces, archived, rowState.archivedFilter, view.ungroupedOrder)) {
+  const drafts = draftFilter(rowState)
+  for (const g of groupByWorkspace(list, workspaces, archived, rowState.archivedFilter, view.ungroupedOrder, drafts)) {
     const expanded = expandedGroups.has(g.key)
     groups.push({
       key: g.key,
@@ -456,12 +479,13 @@ export function deriveGroups(
       cwd: g.cwd,
       createdAt: g.createdAt,
       label: g.label,
+      ...(g.git === undefined ? {} : { git: g.git }),
       sessionCount: g.sessions.length,
       expanded,
       containsCurrent: g.key === currentGroup,
       sessions: expanded
         ? sectionMembers(g.sessions, pinned, archived)
-          .map(session => sessionNode(session, list, statuses, pinned, archived))
+          .map(session => sessionNode(session, list, statuses, pinned, archived, rowState.drafts))
         : [],
     })
   }
@@ -515,14 +539,15 @@ export function deriveFlat(
   const archived = new Set(rowState.archivedSessionIds)
   const pinned = new Set(rowState.pinnedSessionIds)
   const current = mainSessionId(list)
+  const drafts = draftFilter(rowState)
   const members = sessionIds.flatMap((id) => {
     const session = list.byId[id]
-    return session !== undefined && sessionVisible(session, current, archived, rowState.archivedFilter)
+    return session !== undefined && sessionVisible(session, current, archived, rowState.archivedFilter, drafts)
       ? [session]
       : []
   })
   return sectionMembers(members, pinned, archived)
-    .map(session => sessionNode(session, list, statuses, pinned, archived))
+    .map(session => sessionNode(session, list, statuses, pinned, archived, rowState.drafts))
 }
 
 /**

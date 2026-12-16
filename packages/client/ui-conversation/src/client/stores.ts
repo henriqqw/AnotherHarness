@@ -5,7 +5,8 @@ import type { ConversationStoreState } from './contract/views.ts'
 import type { DraftInput, DraftSnapshot } from './contract/draft-editor.ts'
 import { parseStoredDraft } from './draft.ts'
 
-const CONVERSATION_STORE_KEY = 'squid.conversation'
+/** Persistence key prefix of the per-Session Conversation store; one entry per Session id. */
+export const CONVERSATION_STORE_KEY = 'squid.conversation'
 
 /** Declared write set for the Conversation shell. */
 type ConversationActions = {

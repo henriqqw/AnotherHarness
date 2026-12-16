@@ -18,6 +18,7 @@ import { type CSSProperties, type ReactNode, useCallback, useEffect, useMemo, us
 import clsx from 'clsx'
 import {
   Button, IconArchiveCheckOutlineRegular, IconArchiveOffOutlineRegular, IconArchiveOutlineRegular,
+  IconEditOutlineRegular,
   IconChevronsUpDownOutlineRegular, IconClockOutlineRegular, IconCloseFillRegular,
   IconFlatListOutlineRegular, IconFolderCloseRegular, IconProjectAddOutlineRegular,
   IconQueueOutlineRegular, IconSearchOutlineRegular, IconSlidersTwoOutlineRegular,
@@ -41,6 +42,7 @@ import { AnimatedRows } from './AnimatedRows.tsx'
 import { isTypingTarget, nextSelection, SessionSelectionContext, type SessionSelection } from './selection.ts'
 import { FLAT_SESSION_ORDER_KEY, type SessionGroupBy, type WorkspaceColor } from '../stores.ts'
 import { WorkspacePickFlow } from '../WorkspacePicker.tsx'
+import { IssueSessionDialog } from '../github/IssueSessionDialog.tsx'
 import css from './WorkspaceBrowser.module.css'
 
 /**
@@ -104,13 +106,17 @@ function useNativeDragAcceptance(active: boolean): void {
 }
 
 /** Grouping, ordering, and archived-filter menu; own open state so it resets with the wide chrome. */
-function ViewOptionsMenu({ groupBy, orderBy, archivedFilter, onGroupPick, onOrderPick, onArchivedFilterPick, t }: {
+function ViewOptionsMenu({
+  groupBy, orderBy, archivedFilter, draftsOnly, onGroupPick, onOrderPick, onArchivedFilterPick, onDraftsOnlyPick, t,
+}: {
   groupBy: SessionGroupBy
   orderBy: SessionOrderBy
   archivedFilter: ArchivedFilter
+  draftsOnly: boolean
   onGroupPick: (mode: SessionGroupBy) => void
   onOrderPick: (mode: SessionOrderBy) => void
   onArchivedFilterPick: (filter: ArchivedFilter) => void
+  onDraftsOnlyPick: (draftsOnly: boolean) => void
   t: WorkspaceBrowserProps['t']
 }) {
   const [open, setOpen] = useState(false)
@@ -133,11 +139,13 @@ function ViewOptionsMenu({ groupBy, orderBy, archivedFilter, onGroupPick, onOrde
         { id: 'hide-archived', label: t('viewOptions.hideArchived'), icon: <IconArchiveOffOutlineRegular /> },
         { id: 'show-archived', label: t('viewOptions.showArchived'), icon: <IconQueueOutlineRegular /> },
         { id: 'only-archived', label: t('viewOptions.onlyArchived'), icon: <IconArchiveCheckOutlineRegular /> },
+        { id: 'only-drafts', label: t('filter.draftsOnly'), icon: <IconEditOutlineRegular /> },
       ]}
       selectedIds={[
         groupBy,
         orderBy,
         { default: 'hide-archived', show: 'show-archived', only: 'only-archived' }[archivedFilter],
+        ...draftsOnly ? ['only-drafts'] : [],
       ]}
       onSelect={(id) => {
         if (id === 'workspace' || id === 'workspace-tree' || id === 'flat' || id === 'date') onGroupPick(id)
@@ -145,6 +153,7 @@ function ViewOptionsMenu({ groupBy, orderBy, archivedFilter, onGroupPick, onOrde
         else if (id === 'hide-archived') onArchivedFilterPick('default')
         else if (id === 'show-archived') onArchivedFilterPick('show')
         else if (id === 'only-archived') onArchivedFilterPick('only')
+        else if (id === 'only-drafts') onDraftsOnlyPick(!draftsOnly)
         setOpen(false)
       }}
       align="end"
@@ -219,7 +228,7 @@ function workspaceGroupHalf(e: { clientY: number; currentTarget: HTMLElement }):
 type SessionTreeProps = Pick<
   WorkspaceBrowserProps,
   'useSessionStatus' | 'startSession' | 'open'
-  | 'insertWorkspaceBefore' | 't' | 'usePanelInfo'
+  | 'insertWorkspaceBefore' | 't' | 'usePanelInfo' | 'lookupPullRequest'
 > & PropsRenderSlots<
   | 'sidebar.workspaces.session.menu.item'
   | 'sidebar.workspaces.session.row.action'
@@ -255,6 +264,8 @@ type SessionTreeProps = Pick<
   onRenameRequest: (workspaceId: WorkspaceId, currentTitle: string) => void
   /** Open the browser-owned delete-confirmation dialog for a real Workspace group. */
   onDeleteRequest: (workspaceId: WorkspaceId, currentTitle: string) => void
+  /** Open the browser-owned "New session from issue…" dialog for a real Workspace group. */
+  onIssueRequest: (workspaceId: WorkspaceId) => void
   /** Open the rename dialog from a row title double-click. */
   onSessionRenameRequest: (sessionId: SessionNode['id'], currentTitle: string) => void
   /** Browser-local Workspace glyph accents (specs/workspace/0003). */
@@ -274,10 +285,11 @@ type SessionTreeProps = Pick<
 /** The list-empty placeholder — a glyph over the text; the archived-only view names its filter and offers the way back. */
 function EmptySessions({ rowState, onLeaveArchivedOnly, t }: Pick<SessionTreeProps, 'rowState' | 'onLeaveArchivedOnly' | 't'>) {
   const archivedOnly = rowState.archivedFilter === 'only'
+  const draftsOnly = rowState.draftsOnly === true
   return (
     <div className={css.emptyState} data-row-key="empty">
       {archivedOnly ? <IconArchiveOutlineRegular size={24} /> : <IconQueueOutlineRegular size={24} />}
-      <div>{archivedOnly ? t('empty.noneArchived') : t('empty.none')}</div>
+      <div>{draftsOnly ? t('empty.noneDrafts') : archivedOnly ? t('empty.noneArchived') : t('empty.none')}</div>
       {archivedOnly && (
         <button type="button" className={css.emptyAction} onClick={onLeaveArchivedOnly}>
           {t('empty.viewOthers')}
@@ -293,9 +305,9 @@ function SessionTree({
   list, useSessionStatus, startSession, open, workspaces, ungroupedSessionIds,
   rowState, onLeaveArchivedOnly,
   workspaceReady, animationResetKey, usePanelInfo,
-  onRenameRequest, onDeleteRequest, onSessionRenameRequest,
+  onRenameRequest, onDeleteRequest, onIssueRequest, onSessionRenameRequest,
   renderSlot,
-  insertWorkspaceBefore,
+  insertWorkspaceBefore, lookupPullRequest,
   nestWorkspaces, groupExpansion, setGroupExpanded,
   setSessionOrder, home, t,
   revealSessionId, onSessionRevealed, shortcuts,
@@ -525,6 +537,9 @@ function SessionTree({
           drag={workspaceDragProps}
           color={group.workspaceId === undefined ? undefined : workspaceColors?.[group.workspaceId]}
           pinned={group.workspaceId !== undefined && (pinnedWorkspaces?.includes(group.workspaceId) ?? false)}
+          checkPullRequest={workspaceId === undefined
+            ? undefined
+            : signal => lookupPullRequest(workspaceId, signal)}
           actions={group.workspaceId === undefined
             ? undefined
             : {
@@ -537,6 +552,10 @@ function SessionTree({
               rename: () => {
               /* v8 ignore next -- narrowing guard: the actions object exists only for real-workspace groups. */
                 if (group.workspaceId !== undefined) onRenameRequest(group.workspaceId, group.label)
+              },
+              newFromIssue: () => {
+              /* v8 ignore next -- narrowing guard: the actions object exists only for real-workspace groups. */
+                if (group.workspaceId !== undefined) onIssueRequest(group.workspaceId)
               },
               delete: () => {
               /* v8 ignore next -- narrowing guard: the actions object exists only for real-workspace groups. */
@@ -953,12 +972,15 @@ export function WorkspaceBrowser({
   insertWorkspaceBefore,
   unarchiveSession,
   createWorkspace,
+  fetchIssue,
+  lookupPullRequest,
   searchSessions,
   searchResultLimit,
   useDirectoryFlow,
   useHostInfo,
   useShortcuts,
   useWorkspaceShortcuts,
+  useDrafts,
   requestSearch,
   requestAddWorkspace,
   closeAddWorkspace,
@@ -1046,6 +1068,8 @@ export function WorkspaceBrowser({
   // Persisted view blobs written before the archived filter existed rehydrate
   // without the field; they read as the default hide-archived view.
   const archivedFilter = useStore(s => s.archivedFilter ?? 'default')
+  const draftsOnly = useStore(s => s.draftsOnly ?? false)
+  const drafts = useDrafts(value => value)
   const groupExpansion = useStore(s => s.groupExpansion)
   const workspaceColors = useStore(s => s.workspaceColors)
   const pinnedWorkspaces = useStore(s => s.pinnedWorkspaces)
@@ -1075,8 +1099,8 @@ export function WorkspaceBrowser({
     [archivedSessionIds, pinnedSessionIds],
   )
   const rowState = useMemo<SessionRowState>(
-    () => ({ ...orderState, archivedFilter }),
-    [orderState, archivedFilter],
+    () => ({ ...orderState, archivedFilter, drafts, draftsOnly }),
+    [orderState, archivedFilter, drafts, draftsOnly],
   )
   const flatMemberIds = useMemo(() => sessionMemberIds(list), [list])
   const orderedWorkspaces = useMemo(() => workspaces.map((workspace) => {
@@ -1320,6 +1344,10 @@ export function WorkspaceBrowser({
     })
   }
 
+  // "New session from issue…" (specs/workspace/0004): browser-owned like the
+  // rename dialog, so it outlives the row that opened it.
+  const [issueTarget, setIssueTarget] = useState<WorkspaceId | null>(null)
+
   // The search results' restore button; the row actions own the rest of the
   // Session verbs as slot entries.
   const onSessionUnarchive = (sessionId: SessionNode['id']) => {
@@ -1435,9 +1463,11 @@ export function WorkspaceBrowser({
                 groupBy={groupBy}
                 orderBy={orderBy}
                 archivedFilter={archivedFilter}
+                draftsOnly={draftsOnly}
                 onGroupPick={actions.setGroupBy}
                 onOrderPick={(mode) => { actions.setOrderBy(mode, activeSessionOrders) }}
                 onArchivedFilterPick={actions.setArchivedFilter}
+                onDraftsOnlyPick={actions.setDraftsOnly}
                 t={t}
               />
             )}
@@ -1580,6 +1610,8 @@ export function WorkspaceBrowser({
                     setDeleteTarget({ workspaceId, title })
                     setDeleteError(null)
                   }}
+                  onIssueRequest={setIssueTarget}
+                  lookupPullRequest={lookupPullRequest}
                 />
               ))}
         </div>
@@ -1644,6 +1676,18 @@ export function WorkspaceBrowser({
           {deleting && <div className={css.deleteStatus} role="status">{t('delete.pending')}</div>}
           {deleteError !== null && <div className={css.renameError} role="alert">{deleteError}</div>}
         </Modal>
+        {issueTarget !== null && (
+          <IssueSessionDialog
+            workspaceId={issueTarget}
+            fetchIssue={fetchIssue}
+            onClose={() => { setIssueTarget(null) }}
+            onStart={(prompt) => {
+              setIssueTarget(null)
+              startSession(issueTarget, { prompt, clearPreviousDraft: true })
+            }}
+            t={t}
+          />
+        )}
         {shortcutState.forkError !== null && <Toast key={shortcutState.forkError.seq}
           text={t(shortcutState.forkError.reason === 'unavailable' ? 'shortcut.noCompletedTurn' : 'shortcut.forkFailed')}
           onDone={dismissForkError} />}

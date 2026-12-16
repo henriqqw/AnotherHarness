@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | draft |
+| Status | approved (owner, 2026-12-16) |
 | Area | workspace |
 | Owner | henriqqw |
 | Created | 2026-12-15 |
@@ -69,10 +69,10 @@ No flag. Additive field.
 
 | Criterion | Test | Verified |
 | --- | --- | --- |
-| AC-1 | `packages/api/workspace-controller/tests/git-head.host.spec.ts` | ☐ |
-| AC-2 | `packages/api/workspace-controller/tests/git-head.host.spec.ts` | ☐ |
-| AC-3 | `packages/api/workspace-controller/tests/git-head.host.spec.ts` | ☐ |
-| AC-4 | `packages/api/workspace-controller/tests/git-head.host.spec.ts` | ☐ |
-| AC-5 | `packages/api/workspace-controller/tests/feed.host.spec.ts` | ☐ |
-| AC-6 | `packages/api/workspace-controller/tests/git-head.host.spec.ts` | ☐ |
-| AC-7 | `packages/client/ui-workspace/tests/sidebar-refresh.client.spec.tsx` | ☐ |
+| AC-1 | `packages/api/workspace-controller/tests/git-head.host.spec.ts` | ☑ |
+| AC-2 | `packages/api/workspace-controller/tests/git-head.host.spec.ts` | ☑ |
+| AC-3 | `packages/api/workspace-controller/tests/git-head.host.spec.ts` | ☑ |
+| AC-4 | `packages/api/workspace-controller/tests/git-head.host.spec.ts` | ☑ |
+| AC-5 | `packages/api/workspace-controller/tests/feed.host.spec.ts` | ☑ |
+| AC-6 | `packages/api/workspace-controller/tests/git-head.host.spec.ts` | ☑ |
+| AC-7 | `packages/client/ui-workspace/tests/sidebar-refresh.client.spec.tsx` | ☑ |

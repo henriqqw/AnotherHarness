@@ -245,8 +245,32 @@
   flex: 1;
   min-width: 0;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: baseline;
+  gap: 6px;
+}
+
+/* The name keeps its width; the branch chip gives way first. */
+.projectText .title {
+  flex: 0 1 auto;
+}
+
+/* Git branch chip (specs/workspace/0005): `⎇ main` in the code font and the
+   tertiary tone. The mark is painted, so it never enters the row text. */
+.gitChip {
+  flex: 0 1000 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--ds-font-family-code);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.gitChip::before {
+  content: '⎇ ';
 }
 
 .title {
@@ -312,6 +336,46 @@
   font-size: 10px;
   line-height: 16px;
   color: var(--dsw-alias-label-tertiary);
+}
+
+/* Unsent draft mark (specs/client/0010): a painted `✎` in the tertiary tone. */
+.draftMark {
+  flex: none;
+  margin-inline-end: 4px;
+  font-family: var(--ds-font-family-code);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.draftMark::before {
+  content: '✎';
+}
+
+.hoverDraft {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.hoverDraftLabel {
+  flex: none;
+  font-family: var(--ds-font-family-code);
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.hoverDraftLabel::before {
+  content: '✎ ';
+}
+
+.hoverDraftLine {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dsw-alias-label-secondary);
 }
 
 .pinIndicator {

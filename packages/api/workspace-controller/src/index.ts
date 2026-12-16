@@ -7,6 +7,7 @@ import { WorkspaceCommands } from './commands.ts'
 import { DirectoryPickerController } from './directory-picker.ts'
 import { WorkspaceFeed, workspaceView } from './feed.ts'
 import { defaultWorkspaceDirectory, validateDocumentsDirectory } from './default-directory.ts'
+import { WorkspaceGitHub } from './github.ts'
 import type {
   WorkspaceArchiveSessionRequest,
   WorkspaceArchiveValue,
@@ -17,9 +18,13 @@ import type {
   WorkspaceFollowFrame,
   WorkspaceInsertBeforeRequest,
   WorkspaceInsertSessionBeforeRequest,
+  WorkspaceIssueFetchRequest,
+  WorkspaceIssueValue,
   WorkspaceOrderValue,
   WorkspacePinSessionRequest,
   WorkspacePinValue,
+  WorkspacePullRequestLookupRequest,
+  WorkspacePullRequestValue,
   WorkspaceRenameRequest,
   WorkspaceUnarchiveSessionRequest,
   WorkspaceUnpinSessionRequest,
@@ -59,6 +64,7 @@ export class WorkspaceController extends TypertRemoteService {
   private readonly config: ResolvedConfig
   private readonly commands: WorkspaceCommands
   private readonly feed: WorkspaceFeed
+  private readonly github: WorkspaceGitHub
 
   /**
    * @param ctx - Host context containing the Workspace registry.
@@ -68,8 +74,9 @@ export class WorkspaceController extends TypertRemoteService {
     super(ctx, 'workspaceController', { namespace: 'workspace' })
     this.config = WorkspaceController.Config(config)
     if (this.config.documentsDirectory !== undefined) validateDocumentsDirectory(this.config.documentsDirectory)
-    this.commands = new WorkspaceCommands(ctx)
     this.feed = new WorkspaceFeed(ctx)
+    this.commands = new WorkspaceCommands(ctx, workspaceId => this.feed.gitState(workspaceId))
+    this.github = new WorkspaceGitHub(ctx)
     // This package is the Loader entry for both Remote owners it hosts: the
     // directory-picking seam is abstract and never an entry itself. The child
     // stays pending until a picking backend is composed, so a host without one
@@ -103,7 +110,7 @@ export class WorkspaceController extends TypertRemoteService {
         this.config.documentsDirectory, AbortSignal.any([signal, timeout]),
       )
     })
-    return workspace === undefined ? undefined : { workspace: workspaceView(workspace) }
+    return workspace === undefined ? undefined : { workspace: workspaceView(workspace, this.feed.gitState(workspace.id)) }
   }
 
   /**
@@ -184,6 +191,33 @@ export class WorkspaceController extends TypertRemoteService {
   @Remote('unpinSession')
   unpinSession(request: WorkspaceUnpinSessionRequest): Promise<WorkspacePinValue> {
     return this.commands.unpinSession(request)
+  }
+
+  /**
+   * Fetch one GitHub issue with the user's own `gh` login. Runs only on this
+   * explicit call (specs/workspace/0004).
+   * @param request - Workspace and pasted issue URL.
+   * @param signal - caller lifetime.
+   * @returns the issue title, body, state, and canonical URL.
+   */
+  @Remote('issueFetch')
+  issueFetch(request: WorkspaceIssueFetchRequest, signal: AbortSignal): Promise<WorkspaceIssueValue> {
+    return this.github.fetchIssue(request, signal)
+  }
+
+  /**
+   * Look up the open pull request for the Workspace's current branch with the
+   * user's own `gh` login. Runs only on this explicit call (specs/workspace/0004).
+   * @param request - Workspace identity.
+   * @param signal - caller lifetime.
+   * @returns the branch and its open pull request, if any.
+   */
+  @Remote('pullRequestLookup')
+  pullRequestLookup(
+    request: WorkspacePullRequestLookupRequest,
+    signal: AbortSignal,
+  ): Promise<WorkspacePullRequestValue> {
+    return this.github.lookupPullRequest(request, signal)
   }
 
   /**

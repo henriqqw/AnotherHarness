@@ -12,6 +12,9 @@
     "src/default-workspace.ts",
     "src/directory-picker.ts",
     "src/feed.ts",
+    "src/git-head.ts",
+    "src/git-states.ts",
+    "src/github.ts",
     "src/default-directory.ts"
   ],
   "references": [

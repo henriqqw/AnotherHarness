@@ -25,11 +25,13 @@ export interface TabView {
   readonly pinned: boolean
   readonly active: boolean
   readonly status: TabStatus
+  /** The Session holds an unsent composer draft (specs/client/0010). */
+  readonly draft: boolean
 }
 
 /** The open Session tab strip. */
 export const SessionTabBar = memo(function SessionTabBar({
-  useTabs, useSessions, useSessionStatus, useWorkspaces, usePanelInfo,
+  useTabs, useSessions, useSessionStatus, useWorkspaces, usePanelInfo, useDrafts,
   activate, close, closeMany, move, setPinned, startSession, copyId, t,
 }: SessionTabBarProps) {
   const tabs = useTabs(state => state)
@@ -37,6 +39,7 @@ export const SessionTabBar = memo(function SessionTabBar({
   const statuses = useSessionStatus(state => state)
   const workspaces = useWorkspaces(state => state.items)
   const panelActive = usePanelInfo(info => info.activePanelId !== null)
+  const drafts = useDrafts(value => value)
   const activeId = panelActive
     ? undefined
     : Object.values(list.byId).find(session => (session.retainedBy.mainView ?? 0) > 0)?.id
@@ -59,8 +62,9 @@ export const SessionTabBar = memo(function SessionTabBar({
       pinned: tabs.pinned.includes(id),
       active: id === activeId,
       status: tabStatus,
+      draft: drafts[id] !== undefined,
     }]
-  }), [tabs, list.byId, workspaces, statuses, activeId, t])
+  }), [tabs, list.byId, workspaces, statuses, activeId, drafts, t])
 
   const [menu, setMenu] = useState<{ id: SessionId; x: number; y: number } | null>(null)
   const [dragging, setDragging] = useState<SessionId | null>(null)
@@ -194,14 +198,16 @@ export const SessionTabBar = memo(function SessionTabBar({
                 className={css.select}
                 aria-selected={view.active}
                 tabIndex={view.active || (activeId === undefined && index === 0) ? 0 : -1}
-                title={[view.title, view.workspaceTitle, label].filter(Boolean).join(' · ')}
+                title={[view.title, view.workspaceTitle, label, view.draft ? t('draft.mark') : undefined].filter(Boolean).join(' · ')}
                 onClick={() => { activate(view.id) }}
                 onKeyDown={(event) => { onKeyDown(event, index, view.id) }}
               >
                 <span className={css.glyph} data-initial={view.initial} aria-hidden="true" />
                 <span className={css.title}>{view.title}</span>
+                {view.draft && <span className={css.draftMark} aria-hidden="true" data-draft-mark />}
                 <TabStatusGlyph status={view.status} />
                 {label !== undefined && <span className={css.visuallyHidden}>, {label}</span>}
+                {view.draft && <span className={css.visuallyHidden}>, {t('draft.mark')}</span>}
                 {view.pinned && <span className={css.visuallyHidden}>, {t('tabs.pinned')}</span>}
               </button>
               {!view.pinned && (

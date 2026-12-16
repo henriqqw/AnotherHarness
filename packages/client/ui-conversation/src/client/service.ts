@@ -20,7 +20,7 @@ import type {} from '@squidharness/squid-client-file-upload/client'
 import type { SessionId } from '@squidharness/squid-session/types'
 import type { ImageMediaType } from '@squidharness/squid-attachment'
 import { createSnapshotStore } from '@squidharness/squid-client-store'
-import type { SnapshotStore } from '@squidharness/squid-client-store'
+import type { ObservableSnapshot, SnapshotStore } from '@squidharness/squid-client-store'
 import type {
   ComposerAttachment, ComposerFileAttachment, ComposerImageAttachment, DraftFileUpload,
 } from './contract/slots.ts'
@@ -31,6 +31,7 @@ import type {
   DraftAttachmentId, DraftAttachmentSerializationResult, SessionInputResolver, SubmitAttachment, SubmitOutcome,
 } from './contract/input.ts'
 import type { InputSubmitMode } from './contract/composer-submission.ts'
+import type { SessionDraftLines } from './draft-index.ts'
 
 /**
  * The outward conversation face (`ctx.conversation`): the scope-addressed
@@ -45,6 +46,12 @@ export interface IConversation {
    * cannot import makes a session's input inert with its own reason.
    */
   readonly blocks: ComposerBlocks
+  /**
+   * Read-only observable of the Sessions holding an unsent draft
+   * (specs/client/0010): Session id to the draft's first line. Whitespace-only
+   * drafts do not count; no other draft text leaves this package.
+   */
+  readonly drafts: ObservableSnapshot<SessionDraftLines>
   /**
    * Send a prompt into the caller scope's session (queued turn).
    * @param text - prompt text, sent verbatim as one text block.
@@ -155,6 +162,8 @@ export class ConversationController extends Service implements IConversation {
   readonly input: SessionInputResolver
   /** The per-session composer-block registry. */
   readonly blocks: ComposerBlocks
+  /** Sessions holding an unsent draft, with each draft's first line. */
+  readonly drafts: ObservableSnapshot<SessionDraftLines>
   /** Live upload state per file-kind draft; images never appear here. */
   readonly fileUploads: SnapshotStore<Record<string, DraftFileUpload>> = createSnapshotStore<Record<string, DraftFileUpload>>({})
   private readonly draftAttachments = new Map<DraftAttachmentId, ComposerAttachment>()
@@ -180,11 +189,13 @@ export class ConversationController extends Service implements IConversation {
   constructor(ctx: Context, config: {
     input: SessionInputResolver
     blocks: ComposerBlocks
+    drafts: ObservableSnapshot<SessionDraftLines>
     maxConcurrentFileUploads: number
   }) {
     super(ctx, 'conversation')
     this.input = config.input
     this.blocks = config.blocks
+    this.drafts = config.drafts
     this.maxConcurrentFileUploads = config.maxConcurrentFileUploads
     ctx.effect(() => async () => {
       const operations = [...this.fileUploadOperations.values()]

@@ -403,6 +403,13 @@ describe('WorkspaceController', () => {
     )))
     await expect(controller.insertSessionBefore(wid('missing'), sid('session')))
       .rejects.toThrow('workspace move failed: workspace/move-invalid: invalid move')
+    // specs/workspace/0004: GitHub refusals keep their code so the sidebar can explain them.
+    mock.remote.workspace.issueFetch.mockResolvedValueOnce(err(new RemoteError('workspace/github-unavailable', 'gh missing', { reason: 'missing' })))
+    await expect(controller.fetchIssue(wid('one'), 'https://github.com/o/r/issues/1')).rejects.toMatchObject({
+      name: 'WorkspaceGitHubError', rpcError: { code: 'workspace/github-unavailable', details: { reason: 'missing' } },
+    })
+    mock.remote.workspace.pullRequestLookup.mockResolvedValueOnce(err(new RemoteError('workspace/github-failed', 'boom', {})))
+    await expect(controller.lookupPullRequest(wid('one'))).rejects.toThrow('workspace GitHub call failed: workspace/github-failed: boom')
   })
 
   it('receives a carrier throw as the client\'s gateway/internal fold, never as a rejection', async ({ mock, start }) => {

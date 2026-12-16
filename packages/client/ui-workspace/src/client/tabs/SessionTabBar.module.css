@@ -266,3 +266,15 @@
     display: flex;
   }
 }
+
+/* Unsent draft mark (specs/client/0010): a painted `✎`; the tab's name carries the text label. */
+.draftMark {
+  flex: none;
+  font-family: var(--ds-font-family-code);
+  font-size: 10px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.draftMark::before {
+  content: '✎';
+}

@@ -1,3 +1,5 @@
+import { realpathSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { describe, expect, it } from 'vitest'
 import { runNativeCommand } from '@squidharness/squid-native-command'
 
@@ -11,6 +13,19 @@ describe('runNativeCommand', () => {
       new AbortController().signal, 'hidden',
     )
     expect(result).toEqual({ stdout: 'out✓', stderr: 'err' })
+  })
+
+  it('runs in the requested working directory with the requested environment', async () => {
+    const cwd = tmpdir()
+    const result = await runNativeCommand(
+      node,
+      ['-e', 'process.stdout.write(process.cwd() + "|" + process.env.SQUID_RUNNER_PROBE)'],
+      new AbortController().signal, 'hidden',
+      { cwd, env: { ...process.env, SQUID_RUNNER_PROBE: 'set' } },
+    )
+    const [reported, probe] = result.stdout.split('|')
+    expect(realpathSync.native(reported!)).toBe(realpathSync.native(cwd))
+    expect(probe).toBe('set')
   })
 
   it('rejects a non-zero exit with code, stdout, and stderr attached', async () => {

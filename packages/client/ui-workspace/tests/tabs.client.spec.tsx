@@ -84,6 +84,7 @@ function bar(options: {
   state: SessionTabsState
   sessions: SessionSummary[]
   statuses?: [string, Partial<SessionStatus>][]
+  drafts?: Record<string, string>
 }) {
   const list: SessionListState = {
     ids: options.sessions.map(item => item.id),
@@ -106,6 +107,7 @@ function bar(options: {
     useSessionStatus: hook(statuses),
     useWorkspaces: hook(workspaces),
     usePanelInfo: hook({ activePanelId: null }),
+    useDrafts: hook(options.drafts ?? {}),
     t: makeTranslate(en),
   } as unknown as Parameters<typeof SessionTabBar>[0]
   return { view: render(<SessionTabBar {...props} />), actions }
