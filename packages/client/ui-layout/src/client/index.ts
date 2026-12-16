@@ -27,6 +27,7 @@ import { ThemePresenter } from './theme-presenter.ts'
 // OwnerShare contracts below are the render-side halves registrants compose
 // against; the frame components and the store factory are package-internal.
 export { LayoutController } from './service.ts'
+export { MAIN_SPLIT_MAX_PANES, MAIN_SPLIT_MIN_RATIO } from './columns.ts'
 export type { ILayout, MainPanelId, MainSplitInfo, MainSplitSide, PanelInfo } from './service.ts'
 
 /** Selector hook over root-scoped panel selection. */
@@ -131,7 +132,9 @@ declare module '@squidharness/squid-client-ui-slots' {
      * with an explicit SessionProvider, renders its own divider, and reports
      * the split through `ctx.layout.openMainSplit` / `closeMainSplit`. The
      * frame mounts the seat only while a split is reported and no global panel
-     * is selected; on a narrow frame only the focused side is shown.
+     * is selected; on a narrow frame only the focused side is shown. The
+     * occupant may lay up to `MAIN_SPLIT_MAX_PANES - 1` panes inside the seat
+     * (specs/client/0014) and draws their dividers and focus rule itself.
      */
     'main.secondary': { kind: 'single'; scope: 'root'; owner: MainSecondaryOwnerProps }
   }

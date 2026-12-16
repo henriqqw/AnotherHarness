@@ -24,7 +24,7 @@ export interface PanelInfo {
 /** One side of the main split: the main view or the second seat. */
 export type MainSplitSide = 'primary' | 'secondary'
 
-/** Presentation of the second main seat (specs/client/0011). */
+/** Presentation of the second main seat (specs/client/0011, specs/client/0014). */
 export interface MainSplitInfo {
   /** Whether the occupant shows a second Session beside the main one. */
   readonly shown: boolean
@@ -34,10 +34,16 @@ export interface MainSplitInfo {
   readonly focused: MainSplitSide
   /** Whether the frame is wide enough to show both sides; narrow frames show the focused side only. */
   readonly available: boolean
+  /**
+   * Most main panes the frame fits side by side (specs/client/0014): 1 while
+   * `available` is false, else 2 to 4 by frame width. The occupant offers
+   * another pane only below it; panes already shown stay when the frame narrows.
+   */
+  readonly capacity: number
 }
 
 /** Split presentation before any occupant reports one. */
-const NO_SPLIT: MainSplitInfo = { shown: false, ratio: 0.5, focused: 'primary', available: false }
+const NO_SPLIT: MainSplitInfo = { shown: false, ratio: 0.5, focused: 'primary', available: false, capacity: 1 }
 
 /** The layout store's bound action set (framework-baked, draft params peeled). */
 export type PanelActions = BoundActions<ReturnType<typeof createLayoutStore>>

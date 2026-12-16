@@ -62,6 +62,7 @@ export function createWorkspaceShortcutControls(): WorkspaceShortcutControls {
  * @param navigation - session creation and forking from the pointer controls' navigation service.
  * @param controls - browser-owned opening requests.
  * @param archiveSession - shared archive action, including running-work confirmation and notices.
+ * @param togglePalette - opens or closes the command palette; without it `palette.open` is not registered.
  */
 export function installWorkspaceShortcuts(
   ctx: Context,
@@ -71,11 +72,12 @@ export function installWorkspaceShortcuts(
   togglePalette?: () => void,
 ): void {
   const t = ctx.locale.bind('workspace')
-  // With a split (specs/client/0011) the focused side's Session is the target.
+  // With a split (specs/client/0011, specs/client/0014) the focused pane's Session is the target.
   const current = () => {
     const { byId } = ctx.sessions.list.getSnapshot()
     const split = navigation.split.getSnapshot()
-    if (split.focused === 'secondary' && split.reference !== undefined) return byId[split.reference.sessionId]
+    const focused = split.focused > 0 ? split.references[split.focused - 1] : undefined
+    if (focused !== undefined) return byId[focused.sessionId]
     return Object.values(byId).find(row => (row.retainedBy.mainView ?? 0) > 0)
   }
   const addReason = () => ctx.slots.entries('sidebar.workspaces.directoryFlow').length === 0

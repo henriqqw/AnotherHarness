@@ -156,8 +156,11 @@ const ACCENT_MARKERS: Record<string, string[]> = {
   'client/ui-settings-account/src/client/DesktopOnboarding.module.css': ['.card::after'],
   // The pending-update and unread markers on a tab or the sidebar toggle.
   'client/ui-settings-general/src/client/DesktopUpdateIndicator.module.css': ['.badge'],
-  // The focused side of a split view (specs/client/0011): its top rule marks the active seat.
-  'client/ui-layout/src/client/AppFrame.module.css': [".mainRow[data-main-split='split'] > .mainPane[data-focused]"],
+  // The focused pane of a split view (specs/client/0014): its top rule marks the focused pane.
+  'client/ui-layout/src/client/AppFrame.module.css': [".mainRow[data-main-split='split'] > .mainPane[data-main-side='primary'][data-focused]::after"],
+  'client/ui-workspace/src/client/split/SplitSessionSeat.module.css': ['.column[data-focused]::after'],
+  // The Session drop zone under the pointer during a drag (specs/client/0014).
+  'client/ui-workspace/src/client/split/SplitDropOverlay.module.css': ['.zone[data-hot]'],
   // The active tab's top rule (scaled to zero until the tab is active) and the unread marker.
   'client/ui-workspace/src/client/tabs/SessionTabBar.module.css': ['.tab::before', '.unread'],
 }

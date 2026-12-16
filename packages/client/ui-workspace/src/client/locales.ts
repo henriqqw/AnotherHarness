@@ -225,9 +225,11 @@ export const zh = {
   'toast.notificationsHint': '会话已完成。希望在窗口不在前台时收到通知吗？',
   'toast.notificationsEnable': '开启通知',
   'split.openToSide': '在侧边打开',
-  'split.close': '关闭侧边会话',
-  'split.divider': '调整分屏宽度',
-  'split.pane': '侧边会话',
+  'split.close': '关闭窗格',
+  'split.divider': '调整窗格宽度',
+  'split.pane': '窗格 {n}',
+  'split.drop.insert': '分屏',
+  'split.drop.replace': '替换',
 } satisfies Record<string, string>
 
 /** The workspace namespace key union. */
@@ -454,7 +456,9 @@ export const en = {
   'toast.notificationsHint': 'A Session finished. Get a notification next time the window is in the background?',
   'toast.notificationsEnable': 'Turn on notifications',
   'split.openToSide': 'Open to the side',
-  'split.close': 'Close side Session',
-  'split.divider': 'Resize split',
-  'split.pane': 'Side Session',
+  'split.close': 'Close pane',
+  'split.divider': 'Resize panes',
+  'split.pane': 'Pane {n}',
+  'split.drop.insert': 'split',
+  'split.drop.replace': 'replace',
 } satisfies Record<WorkspaceKey, string>

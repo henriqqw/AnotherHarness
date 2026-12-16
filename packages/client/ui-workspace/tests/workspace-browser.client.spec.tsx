@@ -2016,6 +2016,38 @@ describe('WorkspaceBrowser', () => {
     expect(b.store.getSnapshot().sessionOrderByAccount.alpha).toEqual(['three', 'two', 'one', 'four'])
   })
 
+  it.each(['tree', 'flat'] as const)('a %s row released over a split drop zone does not reorder (specs/client/0014 AC-7)', (mode) => {
+    const sessions = sessionState([summary('one', 3), summary('two', 2), summary('three', 1)])
+    const b = mount({
+      useSessions: hook(sessions),
+      useWorkspaces: hook(workspaceState([workspace('alpha', ['one', 'two', 'three'])])),
+    })
+    if (mode === 'flat') {
+      fireEvent.click(screen.getByRole('button', { name: '视图选项' }))
+      fireEvent.click(screen.getByRole('menuitem', { name: '单列表' }))
+    } else {
+      fireEvent.click(screen.getByText('alpha'))
+    }
+    const key = mode === 'flat' ? FLAT_SESSION_ORDER_KEY : 'alpha'
+    const before = b.store.getSnapshot().sessionOrderByAccount[key]
+    const one = screen.getByText('one').closest('[role="treeitem"]') as HTMLElement
+    const three = screen.getByText('three').closest('[role="treeitem"]') as HTMLElement
+    three.getBoundingClientRect = () => ({
+      top: 150, bottom: 184, left: 0, right: 200, width: 200, height: 34, x: 0, y: 150, toJSON: () => ({}),
+    })
+    const zone = document.createElement('div')
+    zone.setAttribute('data-split-drop', 'insert:0')
+    document.body.appendChild(zone)
+    fireEvent.dragStart(one, { dataTransfer: dragData() })
+    fireDrag(three, 'dragOver', 180)
+    // Passing over a split drop zone drops the insertion marker; a second pass keeps the drag.
+    act(() => { fireDrag(zone, 'dragOver', 0) })
+    act(() => { fireDrag(zone, 'dragOver', 0) })
+    fireEvent.dragEnd(one)
+    expect(b.store.getSnapshot().sessionOrderByAccount[key]).toEqual(before)
+    zone.remove()
+  })
+
   it('keeps pinned and unpinned rows in separate drag domains', () => {
     const sessions = sessionState([summary('one', 2), summary('two', 1)])
     const b = mount({
@@ -2632,7 +2664,7 @@ describe('WorkspaceBrowser multi-selection', () => {
 })
 
 describe('Workspace sidebar refresh (specs/workspace/0003)', () => {
-  it('AC-1 shows the By date view with bracketed bucket headers and no row dragging', () => {
+  it('AC-1 shows the By date view with bracketed bucket headers and no row reordering', () => {
     const now = Date.now()
     const b = mount({
       useSessions: hook(sessionState([summary('fresh', now), summary('ancient', now - 60 * 24 * 60 * 60 * 1000)])),
@@ -2644,7 +2676,16 @@ describe('Workspace sidebar refresh (specs/workspace/0003)', () => {
     const headers = [...document.querySelectorAll('[data-row-key^="bucket:"]')].map(row => row.textContent)
     expect(headers).toEqual(['[ 今天 ]', '[ 更早 ]'])
     const fresh = screen.getByText('fresh').closest('[role="treeitem"]') as HTMLElement
-    expect(fresh.getAttribute('draggable')).not.toBe('true')
+    const ancient = screen.getByText('ancient').closest('[role="treeitem"]') as HTMLElement
+    const order = () => [...document.querySelectorAll('[role="treeitem"]')].map(row => row.textContent)
+    const before = order()
+    // Rows drag only into the main area's split panes (specs/client/0014): no row reorders here.
+    const data = dragData()
+    fireEvent.dragStart(fresh, { dataTransfer: data })
+    expect(data.setData).toHaveBeenCalledWith('application/x-squid-session', 'fresh')
+    fireDrag(ancient, 'drop', 0)
+    fireEvent.dragEnd(fresh)
+    expect(order()).toEqual(before)
   })
 
   it('AC-2 AC-3 AC-4 marks Workspaces with their initial, pins them first and colors their glyph', () => {

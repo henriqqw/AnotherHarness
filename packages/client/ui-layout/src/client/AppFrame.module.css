@@ -106,9 +106,20 @@
   display: none;
 }
 
-/* The focused side of a split carries a 1px accent rule along its top edge. */
-.mainRow[data-main-split='split'] > .mainPane[data-focused] {
-  box-shadow: inset 0 1px 0 var(--dsw-alias-brand-primary);
+/* The focused primary pane of a split carries a 2px signal rule along its top
+   edge (specs/client/0014); the second seat's occupant marks its own panes. */
+.mainRow[data-main-split='split'] > .mainPane[data-main-side='primary'] {
+  position: relative;
+}
+
+.mainRow[data-main-split='split'] > .mainPane[data-main-side='primary'][data-focused]::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--dsw-alias-brand-marker);
 }
 
 /* macOS desktop: the frame goes transparent so window vibrancy reaches the

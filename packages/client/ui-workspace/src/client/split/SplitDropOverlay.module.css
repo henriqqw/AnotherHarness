@@ -1,0 +1,48 @@
+/* Drop zones over the main area during a Session drag (specs/client/0014):
+   square zones with a dashed hairline frame; the zone under the pointer
+   takes a 1px signal outline and a faint fill. Labels are mono and bracketed. */
+.zone {
+  position: fixed;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--dsw-alias-border-hair-strong);
+  background: transparent;
+  pointer-events: auto;
+}
+
+.strip {
+  border-left-style: solid;
+}
+
+.zone[data-hot] {
+  border: 1px solid var(--dsw-alias-brand-marker);
+  background: var(--dsw-alias-bg-mask-2);
+}
+
+.label {
+  padding: 2px 6px;
+  background: var(--dsw-alias-bg-base);
+  font-family: var(--ds-font-family-code);
+  font-size: 12px;
+  color: var(--dsw-alias-label-secondary);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.label::before {
+  content: '[ ' / '';
+}
+
+.label::after {
+  content: ' ]' / '';
+}
+
+.strip .label::after {
+  content: ' \2192  ]' / '';
+}
+
+.zone[data-hot] .label {
+  color: var(--dsw-alias-label-primary);
+}

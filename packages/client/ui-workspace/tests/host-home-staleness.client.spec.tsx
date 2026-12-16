@@ -31,7 +31,7 @@ async function bench() {
   const runtime = await SlotTestRuntime.create()
   runtime.ctx.provide('shortcuts', { register: () => () => {}, catalog: createSnapshotStore([]) })
   runtime.ctx.provide('uiConversation', {})
-  runtime.ctx.provide('layout', { selectPanel: vi.fn(), beginNavigation: () => new AbortController().signal })
+  runtime.ctx.provide('layout', { selectPanel: vi.fn(), beginNavigation: () => new AbortController().signal , mainSplit: { getSnapshot: () => ({ shown: false, ratio: 0.5, focused: 'primary' as const, available: true, capacity: 2 }), subscribe: () => () => {} } })
   runtime.releaseWorkspaceSource()
   const directoryPicker = {}
   const { remote } = runtime

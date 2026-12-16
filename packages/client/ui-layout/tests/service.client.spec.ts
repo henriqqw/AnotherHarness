@@ -110,9 +110,9 @@ describe('LayoutController', () => {
   it('client/0011 forwards the second main seat reports and exposes its presentation', () => {
     const panels = fakePanels()
     const closed = new LayoutController(panels, () => true, createSnapshotStore({ activePanelId: null }))
-    expect(closed.mainSplit.getSnapshot()).toEqual({ shown: false, ratio: 0.5, focused: 'primary', available: false })
+    expect(closed.mainSplit.getSnapshot()).toEqual({ shown: false, ratio: 0.5, focused: 'primary', available: false, capacity: 1 })
     expect(() => { closed.mainSplit.subscribe(() => {})() }).not.toThrow()
-    const info = createSnapshotStore({ shown: true, ratio: 0.4, focused: 'secondary' as const, available: true })
+    const info = createSnapshotStore({ shown: true, ratio: 0.4, focused: 'secondary' as const, available: true, capacity: 2 })
     const service = new LayoutController(panels, () => true, createSnapshotStore({ activePanelId: null }), info)
     expect(service.mainSplit).toBe(info)
     service.openMainSplit(0.4, 'secondary')

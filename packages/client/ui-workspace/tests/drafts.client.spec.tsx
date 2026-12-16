@@ -57,7 +57,7 @@ function tabBar(drafts: Record<string, string>) {
     useWorkspaces: hook(workspaces),
     usePanelInfo: hook({ activePanelId: null }),
     useDrafts: hook(drafts),
-    useSplit: hook({ reference: undefined, focused: 'primary' }),
+    useSplit: hook({ references: [], focused: 0, sizes: [] }),
     canOpenToSide: () => false,
     openToSide: vi.fn(),
     t,

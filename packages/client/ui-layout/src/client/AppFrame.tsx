@@ -45,7 +45,10 @@ const FOCUS_TARGET = '[contenteditable="true"], textarea, input, button, [tabind
  * subscribing the column frame to either. The primary pane wrapper is always
  * present so opening or closing the split never remounts the main panel; on a
  * narrow frame the unfocused primary stays mounted but hidden and the
- * unfocused second seat is not rendered.
+ * unfocused second seat is not rendered. The row carries `data-main-row` so
+ * occupants can measure the main area; the second seat's occupant may lay
+ * several panes inside it (specs/client/0014) and marks its own focused pane,
+ * so the frame draws the focus rule on the primary pane only.
  */
 function MainArea({ usePanelInfo, useStore, actions, renderSlot }:
   Pick<PropsRuntime<'root'>, 'usePanelInfo'> & PropsRenderSlots<'main' | 'main.secondary'>
@@ -77,7 +80,7 @@ function MainArea({ usePanelInfo, useStore, actions, renderSlot }:
     [showSecondary, renderSlot, split.ratio, solo, setRatio],
   )
   return (
-    <div className={css.mainRow} data-main-split={active ? (solo ? 'solo' : 'split') : undefined}>
+    <div className={css.mainRow} data-main-row="" data-main-split={active ? (solo ? 'solo' : 'split') : undefined}>
       <div
         ref={primaryRef}
         className={css.mainPane}

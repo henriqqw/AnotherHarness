@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clampWidth, computeColumns } from '../src/client/columns.ts'
+import { clampWidth, computeColumns, MAIN_SPLIT_MAX_PANES, mainSplitCapacity } from '../src/client/columns.ts'
 
 describe('clampWidth', () => {
   it('clamps into the range and rounds', () => {
@@ -49,5 +49,17 @@ describe('computeColumns', () => {
   it('leaves a closed right track closed when the frame widens', () => {
     expect(computeColumns(755, 0, 0).rightbar).toBe(0)
     expect(computeColumns(1920, 0, 0).rightbar).toBe(0)
+  })
+})
+
+describe('mainSplitCapacity (client/0014)', () => {
+  it('fits one pane below the split minimum, then one per 440px from two up to four', () => {
+    expect(mainSplitCapacity(1023)).toBe(1)
+    expect(mainSplitCapacity(Number.NaN)).toBe(1)
+    expect(mainSplitCapacity(1024)).toBe(2)
+    expect(mainSplitCapacity(1319)).toBe(2)
+    expect(mainSplitCapacity(1320)).toBe(3)
+    expect(mainSplitCapacity(1760)).toBe(4)
+    expect(mainSplitCapacity(4000)).toBe(MAIN_SPLIT_MAX_PANES)
   })
 })

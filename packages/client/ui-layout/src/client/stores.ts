@@ -5,7 +5,7 @@
 import { defineStore, type EngineStoreHandle } from '@squidharness/squid-client-store'
 import type { MainPanelId, MainSplitInfo, MainSplitSide } from './service.ts'
 import {
-  clampSplitRatio, clampWidth, MAIN_SPLIT_MIN, RIGHTBAR_DEFAULT_RATIO, RIGHTBAR_MAX_RATIO, RIGHTBAR_MIN,
+  clampSplitRatio, clampWidth, MAIN_SPLIT_MIN, mainSplitCapacity, RIGHTBAR_DEFAULT_RATIO, RIGHTBAR_MAX_RATIO, RIGHTBAR_MIN,
   SIDEBAR_AUTO_COLLAPSE, SIDEBAR_DEFAULT, SIDEBAR_MAX, SIDEBAR_MIN,
 } from './columns.ts'
 
@@ -95,7 +95,10 @@ export function createLayoutStore(): EngineStoreHandle<LayoutState, LayoutAction
         rightbarFullscreen: false,
         rightbarInstant: false,
       },
-      mainSplit: { shown: false, ratio: 0.5, focused: 'primary', available: window.innerWidth >= MAIN_SPLIT_MIN },
+      mainSplit: {
+        shown: false, ratio: 0.5, focused: 'primary',
+        available: window.innerWidth >= MAIN_SPLIT_MIN, capacity: mainSplitCapacity(window.innerWidth),
+      },
     }),
     actions: {
       selectPanel: (d, panelId: MainPanelId | null) => {
@@ -127,6 +130,7 @@ export function createLayoutStore(): EngineStoreHandle<LayoutState, LayoutAction
         }
         d.layoutInfo.viewportWidth = width
         d.mainSplit.available = width >= MAIN_SPLIT_MIN
+        d.mainSplit.capacity = mainSplitCapacity(width)
       },
       setRightbar: (d, px: number) => {
         d.layoutInfo.rightbarInstant = false

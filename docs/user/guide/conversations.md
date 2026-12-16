@@ -24,6 +24,12 @@ Click the edit icon under one of your messages, change the text, and press **Ent
 
 Messages with attachments cannot be edited yet; send a new message instead.
 
+## View conversations side by side
+
+Drag a conversation from the sidebar or from the tab bar into the conversation area. Drop it on the **split** strip at the right edge of a pane to open it in a new pane beside that one, or on **replace** to show it in that pane instead. You can also choose **Open to the side** in a conversation's sidebar menu or a tab's right-click menu. Each pane has its own message box.
+
+A wide window fits up to four panes; a window narrower than 1024 pixels shows one pane at a time. Drag the line between two panes to resize them. The pane you are working in has a colored line on top, and choosing a conversation in the sidebar or a tab opens it in that pane. Close an added pane with the **×** in its header, or close any pane by closing its tab. The panes come back when you reopen the app.
+
 ## Delete a conversation
 
 Open the conversation's menu in the sidebar and choose **Delete session**. The dialog names the conversation; confirming removes its history from this machine and cannot be undone. A conversation that is still running, or that has background work, must be stopped first. To hide a conversation without losing it, archive it instead.

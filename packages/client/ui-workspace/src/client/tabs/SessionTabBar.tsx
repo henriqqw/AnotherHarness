@@ -11,6 +11,7 @@ import { Menu, StateDot, type MenuEntry } from '@squidharness/squid-client-ui-pr
 import type { SessionId } from '@squidharness/squid-session/types'
 import type { SessionTabBarProps } from '../contract/slots.ts'
 import { workspaceInitial } from '../tree.ts'
+import { SESSION_DRAG_TYPE } from '../split/model.ts'
 import css from './SessionTabBar.module.css'
 
 /** Visible status of one tab, most urgent first. */
@@ -24,7 +25,7 @@ export interface TabView {
   readonly workspaceTitle: string | undefined
   readonly pinned: boolean
   readonly active: boolean
-  /** Shown in one side of a split (specs/client/0011). */
+  /** Shown in one pane of a split (specs/client/0011, specs/client/0014). */
   readonly visible: boolean
   readonly status: TabStatus
   /** The Session holds an unsent composer draft (specs/client/0010). */
@@ -42,14 +43,15 @@ export const SessionTabBar = memo(function SessionTabBar({
   const workspaces = useWorkspaces(state => state.items)
   const panelActive = usePanelInfo(info => info.activePanelId !== null)
   const drafts = useDrafts(value => value)
-  // With a split (specs/client/0011) the active tab is the focused side's.
-  const secondaryId = useSplit(state => state.reference?.sessionId)
-  const secondaryFocused = useSplit(state => state.focused === 'secondary')
+  // With a split (specs/client/0011, specs/client/0014) the active tab is the
+  // focused pane's, and every other pane's tab is marked visible.
+  const references = useSplit(state => state.references)
+  const focusedPane = useSplit(state => state.focused)
   const mainId = Object.values(list.byId).find(session => (session.retainedBy.mainView ?? 0) > 0)?.id
-  const activeId = panelActive ? undefined : secondaryFocused && secondaryId !== undefined ? secondaryId : mainId
+  const activeId = panelActive ? undefined : focusedPane > 0 ? references[focusedPane - 1]?.sessionId : mainId
   const splitIds = useMemo(
-    () => panelActive || secondaryId === undefined ? [] : [mainId, secondaryId],
-    [panelActive, secondaryId, mainId],
+    () => panelActive || references.length === 0 ? [] : [mainId, ...references.map(reference => reference.sessionId)],
+    [panelActive, references, mainId],
   )
 
   const views = useMemo((): TabView[] => tabs.ids.flatMap((id) => {
@@ -82,6 +84,7 @@ export const SessionTabBar = memo(function SessionTabBar({
 
   const focusTab = (index: number) => {
     const buttons = stripRef.current?.querySelectorAll<HTMLElement>('[role="tab"]')
+    /* v8 ignore next -- keyboard events come from a rendered tab, so the strip holds at least that tab */
     if (buttons === undefined || buttons.length === 0) return
     buttons[(index + buttons.length) % buttons.length]?.focus()
   }
@@ -104,6 +107,8 @@ export const SessionTabBar = memo(function SessionTabBar({
   const onDragStart = (event: DragEvent, id: SessionId) => {
     event.dataTransfer.effectAllowed = 'move'
     event.dataTransfer.setData('text/plain', id)
+    // The main area's drop zones open the Session in a pane (specs/client/0014).
+    event.dataTransfer.setData(SESSION_DRAG_TYPE, id)
     setDragging(id)
   }
   const onDrop = (event: DragEvent, index: number) => {
@@ -123,6 +128,7 @@ export const SessionTabBar = memo(function SessionTabBar({
     { id: 'copyId', label: t('tabs.copyId') },
   ], [menuView, views, canOpenToSide, t])
   const onMenuSelect = useCallback((action: string) => {
+    /* v8 ignore next -- the menu is open only while its tab is listed */
     if (menuView === undefined) return
     const id = menuView.id
     if (action === 'close') close(id)
@@ -130,7 +136,8 @@ export const SessionTabBar = memo(function SessionTabBar({
     else if (action === 'closeRight') closeMany(id, 'right')
     else if (action === 'pin') setPinned(id, !menuView.pinned)
     else if (action === 'copyId') copyId(id)
-    else if (action === 'openToSide') openToSide(id)
+    // 'openToSide' is the only menu entry left.
+    else openToSide(id)
     setMenu(null)
   }, [menuView, close, closeMany, setPinned, copyId, openToSide])
 
@@ -245,6 +252,7 @@ export const SessionTabBar = memo(function SessionTabBar({
         portal
         dense
         autoFocus
+        /* v8 ignore next -- the menu measures its anchor only while open, which requires a menu position */
         getAnchorRect={() => menu === null ? null : new DOMRect(menu.x, menu.y, 0, 0)}
       />
     </div>

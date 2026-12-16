@@ -25,6 +25,19 @@ export const SIDEBAR_AUTO_COLLAPSE = 1024
 export const MAIN_SPLIT_MIN = 1024
 /** Smallest share of the centre either split side keeps. */
 export const MAIN_SPLIT_MIN_RATIO = 0.2
+/** Most panes the main area shows side by side: the main Session and three more (specs/client/0014). */
+export const MAIN_SPLIT_MAX_PANES = 4
+/** Frame width each main pane needs before one more pane is offered (specs/client/0014). */
+export const MAIN_PANE_MIN = 440
+/**
+ * How many main panes fit a frame side by side.
+ * @param width - frame width in px.
+ * @returns 1 below `MAIN_SPLIT_MIN`, else one pane per `MAIN_PANE_MIN`, from 2 up to `MAIN_SPLIT_MAX_PANES`.
+ */
+export function mainSplitCapacity(width: number): number {
+  if (!(width >= MAIN_SPLIT_MIN)) return 1
+  return Math.min(MAIN_SPLIT_MAX_PANES, Math.max(2, Math.floor(width / MAIN_PANE_MIN)))
+}
 /**
  * Clamp a primary-side split share so both sides keep their minimum.
  * @param ratio - requested primary share of the centre column.

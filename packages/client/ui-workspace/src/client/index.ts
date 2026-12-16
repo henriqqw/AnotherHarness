@@ -58,6 +58,8 @@ import { WorkspacePicker } from './WorkspacePicker.tsx'
 import { githubResult } from './github/github-text.ts'
 import { SessionTabBar } from './tabs/SessionTabBar.tsx'
 import { SplitConversation, SplitSessionSeat, type SplitSessionSeatInjected } from './split/SplitSessionSeat.tsx'
+import { SplitDropOverlay, type SplitDropOverlayInjected } from './split/SplitDropOverlay.tsx'
+import { OpenToSideMenuItem, type OpenToSideInjected } from './split/OpenToSideMenuItem.tsx'
 import { CommandPalette } from './palette/CommandPalette.tsx'
 import { NotificationSettingsRow, type NotificationSettingsRowInjected } from './NotificationSettingsRow.tsx'
 import {
@@ -194,6 +196,11 @@ export function apply(ctx: Context): void {
     )
     if (!result.ok) throw new Error(result.error.message)
   }
+  const openToSideInjected = (): OpenToSideInjected => ({
+    hooks: { split: uiWorkspace.split, archived: archivedSet },
+    canOpenToSide: sessionId => uiWorkspace.canOpenToSide(sessionId),
+    openToSide: (sessionId) => { uiWorkspace.openToSide(sessionId) },
+  })
   const pinInjected = (): PinSessionInjected => ({
     hooks: { pinned: pinnedSet, archived: archivedSet },
     // Pin failures surface as a notice: nothing else on the surface moves, so
@@ -412,6 +419,9 @@ export function apply(ctx: Context): void {
     yield ctx.slots.register({ name: 'sidebar.workspaces.session.menu.item', id: 'pin', order: 100, locale: NS, inject: pinInjected }, PinSessionMenuItem)
     yield ctx.slots.register({ name: 'sidebar.workspaces.session.menu.item', id: 'rename', order: 200, locale: NS, inject: renameInjected }, RenameSessionMenuItem)
     yield ctx.slots.register({ name: 'sidebar.workspaces.session.menu.item', id: 'fork', order: 300, locale: NS, inject: forkInjected }, ForkSessionMenuItem)
+    yield ctx.slots.register({
+      name: 'sidebar.workspaces.session.menu.item', id: 'openToSide', order: 350, locale: NS, inject: openToSideInjected,
+    }, OpenToSideMenuItem)
     yield ctx.slots.register({ name: 'sidebar.workspaces.session.menu.item', id: 'archive', order: 400, locale: NS, inject: archiveInjected }, ArchiveSessionMenuItem)
     yield ctx.slots.register({ name: 'sidebar.workspaces.session.menu.item', id: 'delete', order: 500, locale: NS, inject: deleteInjected }, DeleteSessionMenuItem)
   })
@@ -454,7 +464,8 @@ export function apply(ctx: Context): void {
     { name: 'shell.tabs', locale: NS, inject: tabsInjected },
     SessionTabBar,
   ))
-  // Split view (specs/client/0011): the second main seat and its Conversation.
+  // Split view (specs/client/0011, specs/client/0014): the panes beside the
+  // main one, their Conversation, and the drop zones a Session drag shows.
   ctx.slots.inject('main.secondary', function* () {
     yield ctx.slots.register({
       name: 'main.secondary',
@@ -462,11 +473,23 @@ export function apply(ctx: Context): void {
       children: { 'main.secondary.conversation': { kind: 'single', scope: 'session' } },
       inject: (): SplitSessionSeatInjected => ({
         hooks: { split: uiWorkspace.split },
-        closeSplit: () => { uiWorkspace.closeSplit() },
+        closePane: (pane) => { uiWorkspace.closePane(pane) },
+        focusPane: (pane) => { uiWorkspace.focusPane(pane) },
+        setSplitSizes: (sizes) => { uiWorkspace.setSplitSizes(sizes) },
       }),
     }, SplitSessionSeat)
     yield ctx.slots.register({ name: 'main.secondary.conversation' }, SplitConversation)
   })
+  ctx.slots.inject('shell.overlay', () => ctx.slots.register({
+    name: 'shell.overlay',
+    id: 'workspace.split-drop',
+    locale: NS,
+    inject: (): SplitDropOverlayInjected => ({
+      hooks: { split: uiWorkspace.split, frame: ctx.layout.mainSplit },
+      openToSide: (sessionId, pane) => { uiWorkspace.openToSide(sessionId, pane) },
+      showInPane: (sessionId, pane) => { uiWorkspace.showInPane(sessionId, pane) },
+    }),
+  }, SplitDropOverlay))
   ctx.slots.inject('conversation.hero.workspace', () => ctx.slots.register(
     {
       name: 'conversation.hero.workspace',

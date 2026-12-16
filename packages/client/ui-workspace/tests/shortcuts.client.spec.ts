@@ -54,7 +54,7 @@ async function bench(runtime: 'web' | 'desktop' = 'desktop', platform: ShortcutP
   locale.setLocale('en')
   ctx.provide('locale', locale)
   const tabs = createSnapshotStore<SessionTabsState>({ ids: [sid('a'), sid('b')], pinned: [], closed: [] })
-  const split = createSnapshotStore<SessionSplitView>({ reference: undefined, focused: 'primary' })
+  const split = createSnapshotStore<SessionSplitView>({ references: [], focused: 0, sizes: [] })
   const navigation = {
     startSession: vi.fn(), forkSession: vi.fn(async () => 'fork-child' as SessionId), archiveSession: vi.fn(async (_sessionId: SessionId) => {}),
     tabs, openSession: vi.fn(), closeTab: vi.fn(), reopenClosedTab: vi.fn(), split,
@@ -259,14 +259,26 @@ describe('tab shortcuts (specs/client/0013)', () => {
     run('tab.reopen')
     expect(b.navigation.reopenClosedTab).toHaveBeenCalledTimes(1)
   })
+
+  it('AC-9 cycles from the first tab when the current Session has none, and blocks with fewer than two tabs', async () => {
+    const b = await bench()
+    b.select('a')
+    b.tabs.set({ ...b.tabs.getSnapshot(), ids: [sid('b'), sid('c')] })
+    const run = runner(b)
+    run('tab.next')
+    expect(b.navigation.openSession).toHaveBeenLastCalledWith(sid('c'))
+    expect(b.commands.get('tab.close')!.resolve(context).status).toBe('blocked')
+    b.tabs.set({ ...b.tabs.getSnapshot(), ids: [sid('a')] })
+    expect(b.commands.get('tab.next')!.resolve(context).status).toBe('blocked')
+  })
 })
 
-describe('split view shortcuts (specs/client/0011)', () => {
-  it('AC-2 targets the focused side: tab cycling, closing and Session commands follow it', async () => {
+describe('split view shortcuts (specs/client/0011, specs/client/0014)', () => {
+  it('AC-2 targets the focused pane: tab cycling, closing and Session commands follow it', async () => {
     const b = await bench()
     b.select('a')
     const secondary = { sessionId: sid('b') } as SessionReference
-    b.split.set({ reference: secondary, focused: 'secondary' })
+    b.split.set({ references: [secondary], focused: 1, sizes: [1] })
     const run = runner(b)
     run('tab.close')
     expect(b.navigation.closeTab).toHaveBeenLastCalledWith(sid('b'))
@@ -274,7 +286,7 @@ describe('split view shortcuts (specs/client/0011)', () => {
     expect(b.navigation.openSession).toHaveBeenLastCalledWith(sid('a'))
     run('session.archive')
     expect(b.navigation.archiveSession).toHaveBeenLastCalledWith('b')
-    b.split.set({ reference: secondary, focused: 'primary' })
+    b.split.set({ references: [secondary], focused: 0, sizes: [1] })
     run('tab.close')
     expect(b.navigation.closeTab).toHaveBeenLastCalledWith(sid('a'))
   })

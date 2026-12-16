@@ -29,6 +29,7 @@ import type { GitHubResult, MenuOpenState, WorkspaceBrowserProps } from '../cont
 import { PullRequestCheck } from '../github/PullRequestCheck.tsx'
 import { workspaceInitial, type GroupNode, type SearchResultNode, type SessionNode } from '../tree.ts'
 import { WORKSPACE_COLORS, type WorkspaceColor } from '../stores.ts'
+import { SESSION_DRAG_TYPE } from '../split/model.ts'
 import css from './Rows.module.css'
 import { SessionSelectionContext } from './selection.ts'
 
@@ -666,8 +667,9 @@ export function SessionNodeItem({
   const showStatus = primaryStatus.state !== 'idle'
   // Archived rows hold their in-place grayed slot, so manual reorder cannot
   // move them. Pinned rows drag within the pinned block: the browser gates
-  // their drop targets to fellow pinned rows.
-  const draggable = drag !== undefined && !row.blank && !row.archived
+  // their drop targets to fellow pinned rows. Every other row drags into the
+  // main area to open in a split pane (specs/client/0014), reorderable or not.
+  const draggable = !row.blank && !row.archived
   const [menuOpen, setMenuOpen] = useState(false)
   // The menu's open state, bound into the row entries' `useMenuOpenState` hook.
   const menuOpenState = useMemo((): MenuOpenState => [menuOpen, setMenuOpen], [menuOpen])
@@ -706,9 +708,10 @@ export function SessionNodeItem({
         : (e) => {
           e.dataTransfer.effectAllowed = 'move'
           e.dataTransfer.setData('text/plain', node.id)
-          drag.start()
+          e.dataTransfer.setData(SESSION_DRAG_TYPE, node.id)
+          drag?.start()
         }}
-      onDragEnd={!draggable ? undefined : drag.end}
+      onDragEnd={!draggable ? undefined : drag?.end}
       onDragOver={drag === undefined
         ? undefined
         : (e) => {

@@ -14,7 +14,7 @@
  * are slot entries with their own behavior, so this component threads no
  * action callbacks and hosts no action surface.
  */
-import { type CSSProperties, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { type CSSProperties, type Dispatch, type ReactNode, type SetStateAction, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import clsx from 'clsx'
 import {
   Button, IconArchiveCheckOutlineRegular, IconArchiveOffOutlineRegular, IconArchiveOutlineRegular,
@@ -87,13 +87,18 @@ function sanitizeSearchQuery(value: string): string {
  * Accept the native drag at document level while a row drag is active: row
  * hover still owns the insertion marker, and releasing outside the list must
  * not be rendered as a rejected drop before dragend commits that last marker.
+ * A drag over the main area's split drop zones (specs/client/0014) clears the
+ * marker instead, so a drop there opens the Session without reordering rows.
+ * @param active - a row drag is in flight.
+ * @param clearMarker - drop the current insertion marker; stable across renders.
  */
-function useNativeDragAcceptance(active: boolean): void {
+function useNativeDragAcceptance(active: boolean, clearMarker: () => void): void {
   useEffect(() => {
     if (!active) return
     const acceptDrag = (event: DragEvent): void => {
       event.preventDefault()
       if (event.dataTransfer !== null) event.dataTransfer.dropEffect = 'move'
+      if (event.target instanceof Element && event.target.closest('[data-split-drop]') !== null) clearMarker()
     }
     const acceptDrop = (event: DragEvent): void => { event.preventDefault() }
     document.addEventListener('dragover', acceptDrag)
@@ -102,7 +107,18 @@ function useNativeDragAcceptance(active: boolean): void {
       document.removeEventListener('dragover', acceptDrag)
       document.removeEventListener('drop', acceptDrop)
     }
-  }, [active])
+  }, [active, clearMarker])
+}
+
+/**
+ * Drop a session drag's insertion marker, keeping the drag itself.
+ * @param setDrag - the drag state's setter.
+ * @returns a stable callback for `useNativeDragAcceptance`.
+ */
+function useClearSessionMarker(setDrag: Dispatch<SetStateAction<DragState | null>>): () => void {
+  return useCallback(() => {
+    setDrag(current => current === null || current.over === null ? current : { ...current, over: null })
+  }, [setDrag])
 }
 
 /** Grouping, ordering, and archived-filter menu; own open state so it resets with the wide chrome. */
@@ -331,7 +347,7 @@ function SessionTree({
   const [workspaceDrag, setWorkspaceDrag] = useState<WorkspaceDragState | null>(null)
   const workspaceDropCommitted = useRef(false)
   const nativeDragActive = drag !== null || workspaceDrag !== null
-  useNativeDragAcceptance(nativeDragActive)
+  useNativeDragAcceptance(nativeDragActive, useClearSessionMarker(setDrag))
   const currentGroup = current === undefined || !workspaceReady
     ? undefined
     : owningGroupKey(workspaces, current)
@@ -765,7 +781,7 @@ function FlatList({
   )
   const [drag, setDrag] = useState<DragState | null>(null)
   const dropCommitted = useRef(false)
-  useNativeDragAcceptance(drag !== null)
+  useNativeDragAcceptance(drag !== null, useClearSessionMarker(setDrag))
   const currentId = panelActive
     ? undefined
     : Object.values(list.byId).find(session => (session.retainedBy.mainView ?? 0) > 0)?.id

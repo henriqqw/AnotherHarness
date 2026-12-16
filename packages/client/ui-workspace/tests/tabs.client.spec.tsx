@@ -85,6 +85,7 @@ function bar(options: {
   sessions: SessionSummary[]
   statuses?: [string, Partial<SessionStatus>][]
   drafts?: Record<string, string>
+  untitled?: boolean
 }) {
   const list: SessionListState = {
     ids: options.sessions.map(item => item.id),
@@ -95,7 +96,9 @@ function bar(options: {
   const statuses = new Map(options.statuses?.map(([id, status]) => [sid(id), {
     running: undefined, pendingInteraction: undefined, completionUnread: false, ...status,
   }]))
-  const workspaces = { items: [{ workspaceId: 'w', path: '/w/dotfiles', title: 'dotfiles', sessionIds: options.sessions.map(item => item.id) }] } as unknown as WorkspaceSnapshot
+  const workspaces = { items: [{
+    workspaceId: 'w', path: '/w/dotfiles', title: options.untitled === true ? undefined : 'dotfiles', sessionIds: options.sessions.map(item => item.id),
+  }] } as unknown as WorkspaceSnapshot
   const hook = <T,>(value: T) => (selector: (state: T) => unknown) => selector(value)
   const actions = {
     activate: vi.fn(), close: vi.fn(), closeMany: vi.fn(), move: vi.fn(), setPinned: vi.fn(), startSession: vi.fn(), copyId: vi.fn(),
@@ -104,7 +107,7 @@ function bar(options: {
   const props = {
     ...actions,
     useTabs: hook(options.state),
-    useSplit: hook({ reference: undefined, focused: 'primary' }),
+    useSplit: hook({ references: [], focused: 0, sizes: [] }),
     useSessions: hook(list),
     useSessionStatus: hook(statuses),
     useWorkspaces: hook(workspaces),
@@ -113,6 +116,11 @@ function bar(options: {
     t: makeTranslate(en),
   } as unknown as Parameters<typeof SessionTabBar>[0]
   return { view: render(<SessionTabBar {...props} />), actions }
+}
+
+/** Drag data a tab writes; jsdom has no DataTransfer. */
+function tabDrag() {
+  return { effectAllowed: '', dropEffect: '', setData: vi.fn() }
 }
 
 describe('SessionTabBar', () => {
@@ -177,6 +185,79 @@ describe('SessionTabBar', () => {
     expect(document.activeElement).toBe(first)
     fireEvent.keyDown(first!, { key: 'Delete' })
     expect(actions.close).toHaveBeenCalledWith('a')
+  })
+
+  it('AC-10 walks to the ends with Home and End, ignores other keys and other mouse buttons, and skips unknown tabs', () => {
+    const { view, actions } = bar({
+      state: tabs(['a', 'gone', 'b', 'c']),
+      sessions: [summary('a'), summary('b', { running: true }), summary('c')],
+      statuses: [['b', {}]],
+      untitled: true,
+    })
+    const [first, second, third] = view.getAllByRole('tab')
+    expect(view.getAllByRole('tab')).toHaveLength(3)
+    expect(view.container.querySelector('[data-tab-id="b"]')!.getAttribute('data-tab-status')).toBe('running')
+    // An untitled Workspace names the tab by its path.
+    expect(first!.getAttribute('title')).toContain('/w/dotfiles')
+    first!.focus()
+    fireEvent.keyDown(first!, { key: 'End' })
+    expect(document.activeElement).toBe(third)
+    fireEvent.keyDown(third!, { key: 'ArrowLeft' })
+    expect(document.activeElement).toBe(second)
+    fireEvent.keyDown(second!, { key: 'Home' })
+    expect(document.activeElement).toBe(first)
+    fireEvent.keyDown(first!, { key: 'x' })
+    expect(document.activeElement).toBe(first)
+    fireEvent(view.container.querySelector('[data-tab-id="a"]')!, new MouseEvent('auxclick', { bubbles: true, button: 0 }))
+    expect(actions.close).not.toHaveBeenCalled()
+  })
+
+  it('AC-5 reorders a dragged tab where it drops and ignores drags from elsewhere', () => {
+    const { view, actions } = bar({ state: tabs(['a', 'b']), sessions: [summary('a'), summary('b')] })
+    const tabA = view.container.querySelector<HTMLElement>('[data-tab-id="a"]')!
+    const tabB = view.container.querySelector<HTMLElement>('[data-tab-id="b"]')!
+    expect(fireEvent.dragOver(tabA, { dataTransfer: tabDrag() })).toBe(true)
+    fireEvent.dragStart(tabB, { dataTransfer: tabDrag() })
+    expect(tabB.className).toMatch(/dragging/)
+    expect(fireEvent.dragOver(tabA, { dataTransfer: tabDrag() })).toBe(false)
+    fireEvent.drop(tabA, { dataTransfer: tabDrag() })
+    expect(actions.move).toHaveBeenCalledWith('b', 0)
+    fireEvent.drop(tabA, { dataTransfer: tabDrag() })
+    expect(actions.move).toHaveBeenCalledOnce()
+    fireEvent.dragStart(tabB, { dataTransfer: tabDrag() })
+    fireEvent.dragEnd(tabB)
+    expect(tabB.className).not.toMatch(/dragging/)
+  })
+
+  it('AC-6 runs every tab context menu action and closes the menus with Escape', async () => {
+    const { view, actions } = bar({ state: tabs(['a', 'b', 'c'], ['a']), sessions: [summary('a'), summary('b'), summary('c')] })
+    const open = (id: string) => { fireEvent.contextMenu(view.container.querySelector(`[data-tab-id="${id}"]`)!) }
+    const pick = (name: string) => { fireEvent.click(screen.getByRole('menuitem', { name })) }
+    open('a')
+    pick(en['tabs.unpin'])
+    expect(actions.setPinned).toHaveBeenCalledWith('a', false)
+    open('b')
+    pick(en['tabs.pin'])
+    expect(actions.setPinned).toHaveBeenCalledWith('b', true)
+    open('b')
+    pick(en['tabs.close'])
+    expect(actions.close).toHaveBeenCalledWith('b')
+    open('b')
+    pick(en['tabs.closeOthers'])
+    expect(actions.closeMany).toHaveBeenCalledWith('b', 'others')
+    open('b')
+    pick(en['tabs.closeRight'])
+    expect(actions.closeMany).toHaveBeenCalledWith('b', 'right')
+    open('c')
+    pick(en['tabs.copyId'])
+    expect(actions.copyId).toHaveBeenCalledWith('c')
+    open('c')
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Escape' })
+    expect(screen.queryByRole('menuitem', { name: en['tabs.copyId'] })).toBeNull()
+    fireEvent.click(view.getByRole('button', { name: en['tabs.switch'] }))
+    expect(await screen.findAllByRole('menuitem')).toHaveLength(3)
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Escape' })
+    expect(screen.queryByRole('menuitem')).toBeNull()
   })
 
   it('hides the close button on pinned tabs', () => {

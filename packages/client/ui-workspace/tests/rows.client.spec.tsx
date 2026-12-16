@@ -477,6 +477,26 @@ describe('workspace browser rows', () => {
     expect(setMuted).toHaveBeenLastCalledWith(false)
   })
 
+  it('workspace row menu sets and clears the Workspace color', () => {
+    const setColor = vi.fn()
+    const group: GroupNode = {
+      key: 'project', workspaceId: wid('project'), cwd: '/projects/project', createdAt: 0, label: 'Project',
+      sessionCount: 0, expanded: false, containsCurrent: false, sessions: [],
+    }
+    render(<ProjectRowItem
+      group={group} onToggle={vi.fn()} onCreate={vi.fn()} actions={{ rename: vi.fn(), delete: vi.fn(), setColor }} t={t}
+    />)
+    const choose = (name: string) => {
+      fireEvent.click(screen.getByRole('button', { name: '工作区“Project”的操作' }))
+      fireEvent.click(screen.getByRole('menuitem', { name: '颜色' }))
+      fireEvent.click(screen.getByRole('menuitem', { name }))
+    }
+    choose('红色')
+    expect(setColor).toHaveBeenLastCalledWith('red')
+    choose('默认')
+    expect(setColor).toHaveBeenLastCalledWith(null)
+  })
+
   it('workspace hover card shows its details and copies the full directory path', async () => {
     vi.useFakeTimers()
     const writeText = vi.fn(async () => {})
@@ -883,6 +903,22 @@ describe('workspace browser rows', () => {
     } finally {
       vi.useRealTimers()
     }
+  })
+
+  it('drags a row without reorder props into the split drop zones only (specs/client/0014 AC-7)', () => {
+    const node: SessionNode = {
+      id: sid('s2'), title: 'Split me', blank: false, running: false,
+      runningSubagentCount: 0, completed: false, updatedAt: 0, pinned: false, archived: false,
+    }
+    render(<SessionNodeItem node={node} currentId={undefined} now={0} onOpen={vi.fn()} t={t} />)
+    const row = screen.getByRole('treeitem')
+    expect(row.getAttribute('draggable')).toBe('true')
+    const data = { effectAllowed: '', dropEffect: '', setData: vi.fn() }
+    fireEvent.dragStart(row, { dataTransfer: data })
+    expect(data.setData).toHaveBeenCalledWith('application/x-squid-session', 's2')
+    expect(data.setData).toHaveBeenCalledWith('text/plain', 's2')
+    expect(data.effectAllowed).toBe('move')
+    fireEvent.dragEnd(row)
   })
 
   it('draggable row wires start/end and gates hover/drop on an active same-group drag', () => {

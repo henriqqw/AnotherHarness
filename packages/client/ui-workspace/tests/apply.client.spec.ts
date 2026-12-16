@@ -27,6 +27,8 @@ import { PinSessionMenuItem, PinSessionRowButton } from '../src/client/session-a
 import { RenameSessionMenuItem, SessionRenameDialog } from '../src/client/session-actions/RenameSession.tsx'
 import { RowActionToast } from '../src/client/session-actions/RowActionToast.tsx'
 import { CommandPalette } from '../src/client/palette/CommandPalette.tsx'
+import { OpenToSideMenuItem } from '../src/client/split/OpenToSideMenuItem.tsx'
+import { SplitDropOverlay } from '../src/client/split/SplitDropOverlay.tsx'
 import { WorkspacePicker } from '../src/client/WorkspacePicker.tsx'
 import { NotificationSettingsRow, type NotificationSettingsRowInjected } from '../src/client/NotificationSettingsRow.tsx'
 import type { CompletionWatchOptions } from '@squidharness/squid-client-ui-session/client'
@@ -68,7 +70,7 @@ async function bench() {
   }))
   const rename = vi.fn(async () => ({}))
   const selectPanel = vi.fn()
-  ctx.provide('layout', { selectPanel, beginNavigation: () => new AbortController().signal })
+  ctx.provide('layout', { selectPanel, beginNavigation: () => new AbortController().signal , mainSplit: { getSnapshot: () => ({ shown: false, ratio: 0.5, focused: 'primary' as const, available: true, capacity: 2 }), subscribe: () => () => {} } })
   const search = vi.fn(async () => ({
     ok: true as const,
     value: { items: [{ sessionId: 'session' as never, snippet: 'match' }], hasMore: false },
@@ -275,9 +277,9 @@ describe('ui-workspace apply', () => {
     await Promise.resolve()
     expect(after.slots.entries('conversation.hero.workspace')[0]!.component).toBe(WorkspacePicker)
     // The row actions follow the browser's own declaration, whenever it lands.
-    expect(after.slots.entries(MENU_ITEM)).toHaveLength(5)
+    expect(after.slots.entries(MENU_ITEM)).toHaveLength(6)
     expect(after.slots.entries(ROW_ACTION)).toHaveLength(2)
-    expect(after.slots.entries('shell.overlay')).toHaveLength(5)
+    expect(after.slots.entries('shell.overlay')).toHaveLength(6)
   })
 
   it('declares the two Session row lists and registers the shipped actions and overlay surfaces into them', async () => {
@@ -297,6 +299,7 @@ describe('ui-workspace apply', () => {
       ['pin', 100, PinSessionMenuItem, 'workspace'],
       ['rename', 200, RenameSessionMenuItem, 'workspace'],
       ['fork', 300, ForkSessionMenuItem, 'workspace'],
+      ['openToSide', 350, OpenToSideMenuItem, 'workspace'],
       ['archive', 400, ArchiveSessionMenuItem, 'workspace'],
       ['delete', 500, DeleteSessionMenuItem, 'workspace'],
     ])
@@ -310,6 +313,7 @@ describe('ui-workspace apply', () => {
       ['workspace.session-archive', undefined, SessionArchiveConfirmDialog, 'workspace'],
       ['workspace.session-delete', undefined, SessionDeleteConfirmDialog, 'workspace'],
       ['workspace.row-toast', undefined, RowActionToast, 'workspace'],
+      ['workspace.split-drop', undefined, SplitDropOverlay, 'workspace'],
     ])
     // The browser and the row toast declare the same viewing-store handle,
     // which hands out one instance: the browser's injected callbacks write
@@ -829,9 +833,9 @@ describe('ui-workspace apply', () => {
     declare(b.slots, 'sidebar.workspaces', 'conversation.hero.workspace', 'conversation.empty.workspace', 'shell.overlay')
     const fiber = b.ctx.plugin({ inject: [...inject], apply })
     await fiber.await()
-    expect(b.slots.entries(MENU_ITEM)).toHaveLength(5)
+    expect(b.slots.entries(MENU_ITEM)).toHaveLength(6)
     expect(b.slots.entries(ROW_ACTION)).toHaveLength(2)
-    expect(b.slots.entries('shell.overlay')).toHaveLength(5)
+    expect(b.slots.entries('shell.overlay')).toHaveLength(6)
     await fiber.dispose()
     expect(b.slots.entries('sidebar.workspaces')).toHaveLength(0)
     expect(b.slots.entries('conversation.hero.workspace')).toHaveLength(0)

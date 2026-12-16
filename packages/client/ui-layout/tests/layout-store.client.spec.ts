@@ -22,7 +22,7 @@ describe('createLayoutStore', () => {
         rightbarFullscreen: false,
         rightbarInstant: false,
       },
-      mainSplit: { shown: false, ratio: 0.5, focused: 'primary', available: true },
+      mainSplit: { shown: false, ratio: 0.5, focused: 'primary', available: true, capacity: 4 },
     })
   })
 
@@ -31,7 +31,7 @@ describe('createLayoutStore', () => {
     actions.focusMainSplit('secondary')
     expect(store.getSnapshot().mainSplit.focused).toBe('primary')
     actions.openMainSplit(0.05, 'secondary')
-    expect(store.getSnapshot().mainSplit).toEqual({ shown: true, ratio: 0.2, focused: 'secondary', available: true })
+    expect(store.getSnapshot().mainSplit).toEqual({ shown: true, ratio: 0.2, focused: 'secondary', available: true, capacity: 4 })
     actions.setMainSplitRatio(0.97)
     expect(store.getSnapshot().mainSplit.ratio).toBe(0.8)
     actions.setMainSplitRatio(Number.NaN)
@@ -39,12 +39,15 @@ describe('createLayoutStore', () => {
     actions.focusMainSplit('primary')
     expect(store.getSnapshot().mainSplit.focused).toBe('primary')
     actions.setViewportWidth(900)
-    expect(store.getSnapshot().mainSplit.available).toBe(false)
+    expect(store.getSnapshot().mainSplit).toMatchObject({ available: false, capacity: 1 })
     actions.setViewportWidth(1024)
-    expect(store.getSnapshot().mainSplit.available).toBe(true)
+    expect(store.getSnapshot().mainSplit).toMatchObject({ available: true, capacity: 2 })
+    // client/0014: one more pane per 440px of frame, up to four.
+    actions.setViewportWidth(1320)
+    expect(store.getSnapshot().mainSplit.capacity).toBe(3)
     actions.focusMainSplit('secondary')
     actions.closeMainSplit()
-    expect(store.getSnapshot().mainSplit).toEqual({ shown: false, ratio: 0.5, focused: 'primary', available: true })
+    expect(store.getSnapshot().mainSplit).toEqual({ shown: false, ratio: 0.5, focused: 'primary', available: true, capacity: 3 })
   })
 
   it('creates independent instances without browser persistence', () => {

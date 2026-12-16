@@ -6,7 +6,7 @@
 | Area | client |
 | Owner | henriqqw |
 | Created | 2026-12-15 |
-| Related | [client/0013 Session tab bar](0013-session-tab-bar.md), `ui-dockkit` |
+| Related | [client/0013 Session tab bar](0013-session-tab-bar.md), [client/0014 Multi-pane split view](0014-multi-pane-split-view.md), `ui-dockkit` |
 
 ## Problem
 
@@ -18,7 +18,7 @@ Comparing two Sessions, or watching one run while working in another, means swit
 
 ## Non-goals
 
-- More than two panes.
+- More than two panes. [client/0014](0014-multi-pane-split-view.md) lifts this limit to four panes and adds drag and drop.
 - Splitting side panels.
 
 ## User-visible behavior

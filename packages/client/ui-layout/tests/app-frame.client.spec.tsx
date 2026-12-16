@@ -679,7 +679,7 @@ describe('AppFrame frame measurement lifecycle', () => {
   })
 })
 
-describe('AppFrame main split (client/0011)', () => {
+describe('AppFrame main split (client/0011, client/0014)', () => {
   const pane = (frame: HTMLElement, side: 'primary' | 'secondary') =>
     frame.querySelector<HTMLElement>(`[data-main-side="${side}"]`)
 
@@ -693,6 +693,8 @@ describe('AppFrame main split (client/0011)', () => {
     expect(primary.style.flexGrow).toBe('0.6')
     expect(pane(frame, 'secondary')!.style.flexGrow).toBe('0.4')
     expect(frame.querySelector('[data-main-split]')?.getAttribute('data-main-split')).toBe('split')
+    // client/0014: occupants measure the main area through the row marker.
+    expect(frame.querySelector('[data-main-row]')?.contains(primary)).toBe(true)
     const owner = slotCalls.findLast(call => call.key === 'main.secondary')!.props as MainSecondaryOwnerProps
     expect(owner).toMatchObject({ ratio: 0.6, solo: false })
     act(() => { owner.setRatio(0.3) })
