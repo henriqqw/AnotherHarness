@@ -9,6 +9,7 @@
     "src/client",
     "src/changes.ts",
     "src/presented.ts",
+    "src/review-message.ts",
     "src/css-modules.d.ts"
   ],
   "references": [
@@ -20,6 +21,9 @@
     },
     {
       "path": "../../api/remotes/tsconfig.client.json"
+    },
+    {
+      "path": "../../api/session-controller/tsconfig.client.json"
     },
     {
       "path": "../connection/tsconfig.client.json"

@@ -29,6 +29,7 @@
     "client": {
       "inject": [
         "@squidharness/squid-api-remotes",
+        "@squidharness/squid-api-session-controller",
         "@squidharness/squid-client-connection",
         "@squidharness/squid-client-locale",
         "@squidharness/squid-client-ui-chat",
@@ -81,7 +82,10 @@
     "@squidharness/squid-fs-local": "workspace:*",
     "@squidharness/squid-agent": "workspace:*",
     "@squidharness/squid-sandbox-policy": "workspace:*",
-    "@squidharness/squid-client-ui-settings": "workspace:*"
+    "@squidharness/squid-client-ui-settings": "workspace:*",
+    "@squidharness/squid-agent-loop": "workspace:*",
+    "@squidharness/squid-session-projection": "workspace:*",
+    "@squidharness/squid-tools": "workspace:*"
   },
   "files": [
     "lib/index.js",
