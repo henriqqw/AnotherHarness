@@ -19,18 +19,27 @@
         gap: 10px;
         background: Canvas;
         color: CanvasText;
-        font: 14px/22px system-ui, -apple-system, "Segoe UI", sans-serif;
+        font: 14px/22px 'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', Menlo, monospace;
       }
-      .spinner {
-        width: 16px;
-        height: 16px;
-        border: 2px solid color-mix(in srgb, CanvasText 25%, transparent);
-        border-top-color: CanvasText;
-        border-radius: 50%;
-        animation: spin 1s linear infinite;
+      /* A braille spinner in the retro terminal language (specs/client/0006):
+         stepped frames, still under reduced motion. */
+      .spinner::before {
+        content: '⠋';
+        animation: spin 833ms steps(1, end) infinite;
       }
-      @keyframes spin { to { transform: rotate(360deg); } }
-      @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+      @keyframes spin {
+        0% { content: '⠋'; }
+        10% { content: '⠙'; }
+        20% { content: '⠹'; }
+        30% { content: '⠸'; }
+        40% { content: '⠼'; }
+        50% { content: '⠴'; }
+        60% { content: '⠦'; }
+        70% { content: '⠧'; }
+        80% { content: '⠇'; }
+        90% { content: '⠏'; }
+      }
+      @media (prefers-reduced-motion: reduce) { .spinner::before { animation: none; } }
     </style>
   </head>
   <body>
