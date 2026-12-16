@@ -27,14 +27,13 @@ describe('web e2e: preset roster guidance', () => {
   }, 120_000)
   afterAll(async () => { await browser?.close(); await scaffold?.close() })
 
-  it('shows the shipped roster with mode help and a read-only view, and no editing actions', async () => {
+  it('shows the shipped roster with mode help, preset actions in a ⋯ menu, and no destructive action', async () => {
     onTestFailed(() => saveFailureShot(page, 'preset-roster-section'))
     await expect.poll(() => page.locator('[data-agent-preset-id]').count()).toBe(4)
     const snapshot = await captureStableAria(page, '[role="dialog"]', scaffold.workspaceCwd)
     await compareOrRefreshGolden(join(EXPECTED, 'section.expected.md'), snapshot, mode)
-    expect(snapshot).toContain('让 Agent 帮我创建预设模式')
-    expect(snapshot).toContain('查看配置: 标准模式')
-    expect(snapshot).not.toContain('复制预设')
+    expect(snapshot).toContain('新建预设')
+    expect(snapshot).toContain('更多操作: 标准模式')
     expect(snapshot).not.toContain('编辑插件')
     expect(snapshot).not.toContain('打开目录')
     expect(snapshot).not.toContain('删除')
@@ -58,7 +57,11 @@ describe('web e2e: preset roster guidance', () => {
   it('views a shipped composition read-only', async () => {
     onTestFailed(() => saveFailureShot(page, 'preset-roster-view'))
     const settings = page.getByRole('dialog', { name: '设置' })
-    await settings.getByRole('button', { name: '查看配置: PTC 模式', exact: true }).click()
+    const more = settings.getByRole('button', { name: '更多操作: PTC 模式', exact: true })
+    await more.click()
+    // A built-in preset is duplicated or read, never edited.
+    expect(await page.getByRole('menuitem').allTextContents()).toEqual(['创建副本', '查看配置'])
+    await page.getByRole('menuitem', { name: '查看配置', exact: true }).click()
     const viewer = page.getByRole('dialog', { name: '查看配置 · PTC 模式', exact: true })
     await viewer.waitFor({ timeout: 10_000 })
     // The real shipped declaration, not a golden: the viewer shows whatever
@@ -73,6 +76,7 @@ describe('web e2e: preset roster guidance', () => {
     // The header X and the footer button share the 关闭 name; the footer one is last.
     await viewer.getByRole('button', { name: '关闭', exact: true }).last().click()
     await viewer.waitFor({ state: 'detached', timeout: 10_000 })
+    expect(await more.evaluate(element => document.activeElement === element)).toBe(true)
     expect(await settings.getByRole('button', { name: '新任务默认: 标准模式', exact: true }).getAttribute('aria-pressed')).toBe('true')
   })
 
@@ -85,7 +89,7 @@ describe('web e2e: preset roster guidance', () => {
     await openSettings(page, 'zh')
     const settings = page.getByRole('dialog', { name: '设置' })
     await settings.getByRole('button', { name: 'Agent 预设' }).click()
-    await settings.getByRole('button', { name: '让 Agent 帮我创建预设模式', exact: true }).click()
+    await settings.getByRole('button', { name: '新建预设', exact: true }).click()
     await settings.waitFor({ state: 'detached', timeout: 10_000 })
     await expect.poll(async () => {
       const response = await scaffold.hostFetch('/api/session/list', {
