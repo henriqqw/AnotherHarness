@@ -76,7 +76,7 @@ describe('WorkspaceBrowser.module.css list', () => {
     expect(declarations('.groupSection + .groupSection')?.get('margin-top')).toBe('4px')
   })
 
-  it('draws drag targets as a leading chevron joined to the insertion line', () => {
+  it('draws drag targets as a leading square cap joined to the insertion line, without gradients', () => {
     const listTopMarker = declarations('.listTopDropIndicator')
     const workspaceMarker = declarations('.workspaceDropBefore::before')
     const sessionMarker = rowDeclarations('.sessionRow.dropBefore::before')
@@ -86,13 +86,10 @@ describe('WorkspaceBrowser.module.css list', () => {
     expect(sessionMarker?.get('left')).toBe('0')
     for (const marker of [listTopMarker, workspaceMarker, sessionMarker]) {
       expect(marker?.get('height')).toBe('12px')
-      expect(marker?.get('background')).not.toContain('radial-gradient')
-      expect(marker?.get('background')).toContain('55deg')
-      expect(marker?.get('background')).toContain('125deg')
-      expect(marker?.get('background')).toContain('calc(50% - 1px) calc(50% + 1px)')
-      expect(marker?.get('background')).toContain('0 0 / 5px 7px')
-      expect(marker?.get('background')).toContain('0 5px / 5px 7px')
-      expect(marker?.get('background')).toContain('4px 5px / calc(100% - 4px) 2px')
+      expect(marker?.get('background')).not.toContain('gradient(')
+      expect(marker?.get('background')).toBe('var(--dsw-alias-state-business-primary) content-box')
+      expect(marker?.get('padding-block')).toBe('5px')
+      expect(marker?.get('border-left')).toBe('4px solid var(--dsw-alias-state-business-primary)')
     }
   })
 

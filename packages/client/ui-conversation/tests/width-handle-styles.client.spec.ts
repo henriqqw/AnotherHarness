@@ -25,8 +25,9 @@ describe('conversation width handle styles', () => {
     expect(indicator).toMatch(/width:\s*2px/)
     expect(indicator).toContain('var(--dsw-alias-scrollbar-bg-l1)')
     expect(indicator).not.toContain('var(--dsw-alias-scrollbar-hover-l1)')
-    expect(indicator).toContain('var(--squid-width-handle-pointer-y, 50%) - 36px')
-    expect(indicator).toContain('var(--squid-width-handle-pointer-y, 50%) + 36px')
+    expect(indicator).toContain('top: calc(var(--squid-width-handle-pointer-y, 50%) - 36px)')
+    expect(indicator).toContain('height: 72px')
+    expect(indicator).not.toContain('gradient(')
   })
 
   it('keeps the indicator above the composer after drag capture begins', () => {

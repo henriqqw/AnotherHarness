@@ -328,15 +328,17 @@
   position: relative;
 }
 
-/* Bottom fade: compact overlay pinned to the visible bottom,
-   transparent -> sidebar fill so it tracks the theme. */
+/* Bottom fade: compact overlay pinned to the visible bottom. The sidebar
+   fill under an alpha mask draws the fade, so it tracks the theme without a
+   painted gradient. */
 .fade {
   position: absolute;
   left: 0;
   right: var(--squid-session-list-edge-inset);
   bottom: 0;
   height: 24px;
-  background: linear-gradient(to bottom, transparent, var(--dsw-specific-sidebar-fill));
+  background: var(--dsw-specific-sidebar-fill);
+  mask-image: linear-gradient(to bottom, transparent, #000);
   pointer-events: none;
 }
 
@@ -408,7 +410,7 @@
   flex: none;
   width: 16px;
   height: 16px;
-  border-radius: 50%;
+  border-radius: var(--dsw-radius-xs);
   corner-shape: round;
 }
 
@@ -423,7 +425,7 @@
 .skeletonDot,
 .skeletonBar {
   background: var(--dsw-alias-bg-skeleton);
-  animation: search-skeleton 2s cubic-bezier(0.36, 0, 0.64, 1) infinite;
+  animation: search-skeleton 2s var(--squid-motion-steps) infinite;
 }
 
 .skeletonBar {
@@ -461,22 +463,13 @@
   left: 0;
   right: 0;
   height: 12px;
-  background:
-    linear-gradient(
-      55deg,
-      transparent calc(50% - 1px),
-      var(--dsw-alias-state-business-primary) calc(50% - 1px) calc(50% + 1px),
-      transparent calc(50% + 1px)
-    ) 0 0 / 5px 7px no-repeat,
-    linear-gradient(
-      125deg,
-      transparent calc(50% - 1px),
-      var(--dsw-alias-state-business-primary) calc(50% - 1px) calc(50% + 1px),
-      transparent calc(50% + 1px)
-    ) 0 5px / 5px 7px no-repeat,
-    linear-gradient(
-      var(--dsw-alias-state-business-primary) 0 0
-    ) 4px 5px / calc(100% - 4px) 2px no-repeat;
+  /* A square 4px cap the marker's full height, joined to a 2px insertion
+     rule at its middle: the fill is clipped to the content box between 5px of
+     block padding (specs/client/0005: square pixels, no gradients). */
+  box-sizing: border-box;
+  padding-block: 5px;
+  border-left: 4px solid var(--dsw-alias-state-business-primary);
+  background: var(--dsw-alias-state-business-primary) content-box;
   pointer-events: none;
 }
 

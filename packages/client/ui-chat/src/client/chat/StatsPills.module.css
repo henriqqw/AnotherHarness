@@ -19,7 +19,7 @@
   max-width: 100%;
   padding: 1px 8px;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--dsw-radius-xs);
   corner-shape: round;
   background: transparent;
   color: var(--dsw-alias-label-tertiary);
@@ -54,6 +54,6 @@ button.pill[aria-expanded='true'] {
 }
 
 .sep {
-  color: var(--dsw-alias-separator-primary);
+  color: var(--dsw-alias-border-l2);
   margin: 0 6px;
 }

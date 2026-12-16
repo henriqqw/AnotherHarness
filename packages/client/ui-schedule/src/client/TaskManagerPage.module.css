@@ -90,7 +90,7 @@
   font-size: 13px;
   line-height: 20px;
   padding: 0 12px;
-  border-radius: 16px;
+  border-radius: var(--dsw-radius-xl);
 }
 
 /* The mock's `.list-tools`: the one row of filter tabs, 8px between chips and
@@ -120,7 +120,7 @@
   height: 28px;
   padding: 0 10px;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--dsw-radius-xl);
   background: transparent;
   color: var(--dsw-alias-label-tertiary);
   font: inherit;
@@ -150,7 +150,7 @@
   margin: 0 0 16px;
   padding: 0 10px;
   border: 0.5px solid var(--dsw-alias-border-l3);
-  border-radius: 12px;
+  border-radius: var(--dsw-radius-xl);
   color: var(--dsw-alias-label-tertiary);
   transition: border-color 0.15s;
 }
@@ -239,7 +239,7 @@
   width: 100%;
   height: auto;
   padding: 8px;
-  border-radius: 12px;
+  border-radius: var(--dsw-radius-xl);
   text-align: left;
   white-space: normal;
 }
@@ -333,7 +333,7 @@
   gap: 9px;
   margin: 0 0 20px;
   padding: 12px 14px;
-  border-radius: 10px;
+  border-radius: var(--dsw-radius-md);
   background: var(--dsw-specific-sidebar-fill);
   color: var(--dsw-alias-label-secondary);
   font-size: 12px;
@@ -701,7 +701,7 @@
 .retentionRule {
   margin-top: 12px;
   padding: 12px 14px;
-  border-radius: 8px;
+  border-radius: var(--dsw-radius-md);
   background: var(--dsw-alias-bg-layer-1);
 }
 
@@ -735,7 +735,7 @@
   flex-direction: column;
   padding: 0 12px;
   border: 0.5px solid var(--dsw-alias-border-l3);
-  border-radius: 16px;
+  border-radius: var(--dsw-radius-xl);
 }
 
 /* Escape-key guard around a dropdown: the wrapper takes no box of its own, so
@@ -819,8 +819,8 @@
   cursor: pointer;
 }
 
-/* Every value control shares the interval stepper's capsule radius: 18px caps
-   at half of this 32px face, so hover fills read as one pill family. */
+/* Every value control shares the interval stepper's panel radius, so hover
+   fills read as one control family. */
 .ruleValueFace {
   display: flex;
   flex: 0 1 auto;
@@ -829,7 +829,7 @@
   min-width: 0;
   min-height: 32px;
   padding: 0 8px;
-  border-radius: 18px;
+  border-radius: var(--dsw-radius-panel);
   transition: background 0.15s;
 }
 
@@ -873,7 +873,7 @@
   width: 100%;
   padding: 6px 8px;
   border: 0.5px solid var(--dsw-alias-border-l2);
-  border-radius: 7px;
+  border-radius: var(--dsw-radius-md);
   outline: none;
   background: var(--dsw-alias-bg-base);
   color: var(--dsw-alias-label-primary);
@@ -917,7 +917,7 @@
   padding: 5px 8px;
   margin-right: 0;
   border: none;
-  border-radius: 18px;
+  border-radius: var(--dsw-radius-panel);
   background: transparent;
   color: var(--dsw-alias-label-primary);
   font: inherit;
@@ -955,7 +955,7 @@
   justify-content: center;
   min-width: 72px;
   height: 36px;
-  border-radius: 18px;
+  border-radius: var(--dsw-radius-panel);
   background: var(--dsw-alias-bg-module-platform);
 }
 
@@ -1088,7 +1088,7 @@
   margin: 0;
   padding: 12px;
   border: 0.5px solid var(--dsw-alias-border-l3);
-  border-radius: 16px;
+  border-radius: var(--dsw-radius-xl);
   outline: 0;
   background: var(--dsw-alias-bg-base);
   color: var(--dsw-alias-label-primary);
@@ -1134,7 +1134,7 @@
   gap: 12px;
   margin: 0 -8px;
   padding: 14px 8px;
-  border-radius: 8px;
+  border-radius: var(--dsw-radius-md);
   font-size: 14px;
   line-height: 22px;
 }
@@ -1343,7 +1343,7 @@
   border: 0;
   /* The strip's icon buttons are 28px `sm` capsules (14px), so this pill keeps
      the same corner. */
-  border-radius: 14px;
+  border-radius: var(--dsw-radius-xl);
   text-align: left;
 }
 

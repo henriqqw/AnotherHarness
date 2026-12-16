@@ -394,7 +394,7 @@
   background: var(--dsw-alias-interactive-bg-hover);
 }
 
-/* Session drag insert marker: a leading chevron and 2px rule between rows,
+/* Session drag insert marker: a leading square cap and 2px rule between rows,
    absolutely positioned so it neither resembles a row border nor changes layout. */
 .sessionRow.dropBefore,
 .sessionRow.dropAfter {
@@ -409,22 +409,13 @@
   left: 0;
   right: 4px;
   height: 12px;
-  background:
-    linear-gradient(
-      55deg,
-      transparent calc(50% - 1px),
-      var(--dsw-alias-state-business-primary) calc(50% - 1px) calc(50% + 1px),
-      transparent calc(50% + 1px)
-    ) 0 0 / 5px 7px no-repeat,
-    linear-gradient(
-      125deg,
-      transparent calc(50% - 1px),
-      var(--dsw-alias-state-business-primary) calc(50% - 1px) calc(50% + 1px),
-      transparent calc(50% + 1px)
-    ) 0 5px / 5px 7px no-repeat,
-    linear-gradient(
-      var(--dsw-alias-state-business-primary) 0 0
-    ) 4px 5px / calc(100% - 4px) 2px no-repeat;
+  /* A square 4px cap the marker's full height, joined to a 2px insertion
+     rule at its middle: the fill is clipped to the content box between 5px of
+     block padding (specs/client/0005: square pixels, no gradients). */
+  box-sizing: border-box;
+  padding-block: 5px;
+  border-left: 4px solid var(--dsw-alias-state-business-primary);
+  background: var(--dsw-alias-state-business-primary) content-box;
   pointer-events: none;
 }
 
@@ -446,21 +437,21 @@
 .hoverTitle {
   font-size: 14px;
   line-height: 20px;
-  color: #FFFFFF;
+  color: var(--dsw-static-neutral-bluish-00);
   overflow-wrap: break-word;
 }
 
 .hoverPath {
   font-size: 12px;
   line-height: 16px;
-  color: #CFD3D6;
+  color: var(--dsw-static-neutral-bluish-200);
   word-break: break-all;
 }
 
 .hoverTime {
   font-size: 12px;
   line-height: 16px;
-  color: #CFD3D6;
+  color: var(--dsw-static-neutral-bluish-200);
 }
 
 .hoverStatus {
@@ -469,7 +460,7 @@
   gap: 8px;
   font-size: 12px;
   line-height: 20px;
-  color: #ADB2B8;
+  color: var(--dsw-static-neutral-bluish-300);
 }
 
 /* Archive glyph rides the status row's text color; slight inset aligns it with the 6px status dots. */

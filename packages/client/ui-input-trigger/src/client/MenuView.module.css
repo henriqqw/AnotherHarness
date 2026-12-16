@@ -37,7 +37,10 @@
   bottom: 4px;
   left: 4px;
   height: 16px;
-  background: linear-gradient(to bottom, transparent, var(--dsw-specific-menu));
+  /* The menu fill under an alpha mask draws the fade; nothing is painted as a gradient. */
+  background: var(--dsw-specific-menu);
+  backdrop-filter: var(--dsw-menu-backdrop-filter);
+  mask-image: linear-gradient(to bottom, transparent, #000);
   pointer-events: none;
 }
 
@@ -215,7 +218,7 @@
   height: 18px;
   border-radius: var(--dsw-radius-xs);
   background: var(--dsw-alias-bg-skeleton);
-  animation: squid-menu-skeleton 2s cubic-bezier(0.36, 0, 0.64, 1) infinite;
+  animation: squid-menu-skeleton 2s var(--squid-motion-steps) infinite;
 }
 
 @keyframes squid-menu-skeleton {
@@ -309,4 +312,9 @@
 .sectionTitle::after,
 .groupTitle::after {
   content: ' ]';
+}
+
+/* The skeleton pulse is ornament: it stops under reduced motion (specs/client/0006). */
+@media (prefers-reduced-motion: reduce) {
+  .skeletonBar { animation: none; }
 }

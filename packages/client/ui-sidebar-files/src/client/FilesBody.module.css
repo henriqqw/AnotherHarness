@@ -299,8 +299,9 @@
   min-width: 14px;
   padding: 0 3px;
   border-radius: var(--dsw-radius-sm);
-  background: var(--dsw-alias-brand-primary);
-  color: var(--dsw-alias-label-primary-foreground, #fff);
+  /* An ink count chip: a count is information, not a primary action (specs/client/0005). */
+  background: var(--dsw-alias-label-primary);
+  color: var(--dsw-alias-bg-base);
   font-size: 9px;
   line-height: 14px;
   text-align: center;

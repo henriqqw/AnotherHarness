@@ -55,13 +55,14 @@
   text-transform: uppercase;
 }
 
-/* The square brand marker leads the eyebrow. */
+/* A square ink marker leads the eyebrow; the signal red stays on primary
+   actions and the active selection (specs/client/0005). */
 .eyebrow::before {
   content: '';
   flex: none;
   width: 7px;
   height: 7px;
-  background: var(--dsw-alias-brand-marker);
+  background: var(--dsw-alias-label-primary);
 }
 
 .title,
@@ -127,7 +128,8 @@
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .fishHitbox:hover .fish {
-    animation: hero-mark-bob 1.6s ease-in-out infinite;
+    /* Stepped poses, not a smooth tween (specs/client/0006). */
+    animation: hero-mark-bob 1.6s steps(1, end) infinite;
   }
 }
 

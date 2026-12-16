@@ -137,7 +137,7 @@
   flex: none;
   width: 2px;
   height: 2px;
-  border-radius: 50%;
+  border-radius: var(--dsw-radius-xs);
   corner-shape: round;
   background: var(--dsw-alias-label-tertiary);
 }
