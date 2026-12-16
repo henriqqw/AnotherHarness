@@ -25,7 +25,7 @@ Open **Settings → Usage**, after Skills, to see the tokens every conversation 
 <a id="use-this-package"></a>
 ## Use this package
 
-The page asks for a fresh summary each time it opens, in the browser's time zone. The period control at the top right asks for 7 days, 30 days, 84 days (the default), or All; the period total, **Efficiency**, and **Models** follow it, and it writes no setting. **Today** and **This week** show total tokens and requests. The heatmap spans the page in 12 week columns of 84 local days, with month labels, a five-level legend, and a tooltip per cell that is also the cell's accessible name. **Efficiency** shows cache hit as cache read ÷ (input + cache read), output speed in tokens per second, and the average time to first token, each with its formula on hover or focus and "—" when nothing was measured. The **Models** table lists requests and input, output, reasoning, cache-read, cache-write, and total tokens per provider and model, with compaction as its own row; each routed row leads with its provider's monogram, and while `llm.listProviders` lists the provider, its name opens that provider's card on the Models page. While the Host indexes older conversations the section says how many remain and refreshes as each one lands. The [usage guide](../../../docs/user/guide/usage.md) explains how tokens are counted.
+The page asks for a fresh summary each time it opens, in the browser's time zone. The period control at the top right asks for 7 days, 30 days, 84 days (the default), or All; the period total, **Efficiency**, and **Models** follow it, and it writes no setting. **Today** and **This week** show total tokens and requests. The heatmap spans the page in 12 week columns of 84 local days, with month labels, a five-level legend, and a tooltip per cell that is also the cell's accessible name. **Efficiency** shows cache hit as cache read ÷ (input + cache read), output speed in tokens per second, and the average time to first token, each with its formula on hover or focus and "—" when nothing was measured. The **Models** table lists requests and input, output, reasoning, cache-read, cache-write, and total tokens per provider and model, with compaction as its own row; each routed row leads with its provider's glyph (`ProviderGlyph`: the bundled mark of a known provider, otherwise a colored monogram), and while `llm.listProviders` lists the provider, its name opens that provider's card on the Models page. While the Host indexes older conversations the section says how many remain and refreshes as each one lands. The [usage guide](../../../docs/user/guide/usage.md) explains how tokens are counted.
 
 -----
 
@@ -64,7 +64,7 @@ None; this package neither assembles nor sends a provider request.
 <a id="known-limitations-and-deferred-work"></a>
 
 - **No cost, export, or filters** — the section shows tokens only; prices, exports, and workspace filters are out of scope for spec session/0002, and the period control offers fixed windows only.
-- **Monogram glyphs** — a model row shows its provider's first letter; bundled provider marks arrive with `ProviderGlyph` (spec client/0004 AC-16).
+- **No site icons** — a model row shows the bundled mark or monogram only; a site icon stored with "Use site icon" shows on the Models page, since `llm.listProviders` does not carry it.
 - **Week columns do not align to weekdays** — the heatmap groups the 84 days ending today into consecutive sevens, so a column starts on today's weekday plus one.
 
 <a id="dev-note"></a>
