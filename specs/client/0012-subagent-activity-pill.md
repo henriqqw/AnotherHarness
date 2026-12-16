@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | draft |
+| Status | approved (owner, 2026-12-16) |
 | Area | client |
 | Owner | henriqqw |
 | Created | 2026-12-15 |
@@ -56,6 +56,6 @@ Ships as the default after approval.
 
 | Criterion | Test | Verified |
 | --- | --- | --- |
-| AC-1 | `packages/client/ui-subagent/tests/activity-pill.client.spec.tsx` | ☐ |
-| AC-2 | `packages/client/ui-subagent/tests/activity-pill.client.spec.tsx` | ☐ |
-| AC-3 | `packages/client/ui-subagent/tests/activity-pill.client.spec.tsx` | ☐ |
+| AC-1 | `packages/client/ui-subagent/tests/activity-pill.client.spec.tsx` | ☑ |
+| AC-2 | `packages/client/ui-subagent/tests/activity-pill.client.spec.tsx` | ☑ |
+| AC-3 | `packages/client/ui-subagent/tests/activity-pill.client.spec.tsx` | ☑ |

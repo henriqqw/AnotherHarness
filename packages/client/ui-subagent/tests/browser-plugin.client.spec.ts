@@ -139,6 +139,11 @@ describe('apply', () => {
       .find(entry => entry.options.id === 'subagent-catalog')!
     expect(actionEntry.options.order).toBe(-30)
     expect(actionEntry.inject).toBe(catalogEntry.inject)
+    // The running-subagent pill (specs/client/0012) follows the catalog count.
+    const pillEntry = ctx.slots.entries('conversation.session.header.actions')
+      .find(entry => entry.options.id === 'subagent-activity')!
+    expect(pillEntry.options.order).toBe(-25)
+    expect(pillEntry.inject).toBe(catalogEntry.inject)
 
     const composerEntry = ctx.slots.entries('conversation.composer')
       .find(entry => entry.component === SubagentReadOnlyComposer)!
