@@ -33,6 +33,6 @@ describe('FileTypeIcon.module.css', () => {
 
   it('keeps one caller override and the supplied violet in named variables', () => {
     expect(css).toContain('color: var(--squid-file-type-icon-color, var(--squid-file-type-default-color))')
-    expect(css).toContain('--squid-file-type-violet: rgb(139, 118, 246)')
+    expect(css).toContain('--squid-file-type-violet: var(--dsw-static-violet-500)')
   })
 })

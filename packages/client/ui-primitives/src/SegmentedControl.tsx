@@ -1,5 +1,6 @@
-// SegmentedControl: a tablist of two or more equal-width segments with one
-// sliding indicator, for switching a card or panel between a few modes. The
+// SegmentedControl: a tablist of two or more equal-width segments whose
+// selected label reads `[label]` (specs/client/0005 AC-13), for switching a
+// card or panel between a few modes. The
 // owner holds the selection; `label` is required so the tablist never ships
 // without an accessible name, and every segment label is owner-localized.
 // Each tab is `<id>-<value>` and controls the panel `<id>-<value>-panel`, the
@@ -7,7 +8,7 @@
 // `aria-labelledby`.
 
 import { useEffect, useRef } from 'react'
-import type { CSSProperties, KeyboardEvent } from 'react'
+import type { KeyboardEvent } from 'react'
 import clsx from 'clsx'
 import css from './SegmentedControl.module.css'
 
@@ -100,20 +101,13 @@ export function SegmentedControl<Value extends string>({
     if (target !== undefined && target.value !== value) onChange(target.value)
   }
 
-  const indicator = {
-    '--squid-segment-count': String(options.length),
-    '--squid-segment-index': String(selected),
-  } as CSSProperties
-
   return (
     <div
       ref={list}
       role="tablist"
       aria-label={label}
       className={clsx(css.control, className)}
-      style={indicator}
     >
-      <span aria-hidden="true" className={css.indicator} />
       {options.map((option) => {
         const active = option.value === value
         return (

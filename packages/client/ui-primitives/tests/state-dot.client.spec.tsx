@@ -14,6 +14,13 @@ describe('StateDot', () => {
     expect(dot.getAttribute('aria-hidden')).toBe('true')
   })
 
+  it.each([['done', '•'], ['warning', '!'], ['error', '×'], ['idle', '◷']] as const)('AC-13 paints solid state %s as the %s glyph outside its text', (state, glyph) => {
+    const { container } = render(<StateDot state={state} />)
+    const dot = container.firstElementChild as HTMLElement
+    expect(dot.dataset['glyph']).toBe(glyph)
+    expect(dot.textContent).toBe('')
+  })
+
   it('solid states are spans; ongoing is a braille spinner glyph', () => {
     const { container, rerender } = render(<StateDot state="done" />)
     expect(container.firstElementChild?.tagName).toBe('SPAN')
@@ -61,6 +68,7 @@ it('renders completed steps with a check and pending steps without one', () => {
   rerender(<StateDot state="idle" appearance="step" size={16} />)
   expect(container.querySelector('[data-state="idle"] svg')).toBeNull()
   expect(container.firstElementChild?.className).toContain('step')
+  expect((container.firstElementChild as HTMLElement).dataset['glyph']).toBeUndefined()
 })
 
 describe('StateDot ongoing phase', () => {

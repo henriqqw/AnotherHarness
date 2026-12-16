@@ -31,25 +31,29 @@ export interface SettingsCardProps {
 }
 
 /**
- * Render one Settings card.
+ * Render one Settings card as a btop-style panel (specs/client/0005 AC-13):
+ * the title and badge sit in the top border, the icon, description and
+ * actions in the header row below it.
  * @param props - the card's anchor, header parts, and body.
  * @returns the card.
  */
 export function SettingsCard({ anchor, icon, title, description, badge, actions, children, className }: SettingsCardProps) {
-  const header = icon != null || title !== undefined || description !== undefined || badge != null || actions != null
+  const legend = title !== undefined || badge != null
+  const hasDescription = description !== undefined && description !== ''
+  const header = icon != null || hasDescription || actions != null
   return (
-    <div className={clsx(css.card, className)} data-settings-row={anchor}>
+    <div className={clsx(css.card, legend && css.titled, className)} data-settings-row={anchor}>
+      {legend && (
+        <div className={css.legend} data-panel-title="">
+          {title !== undefined && <span className={css.title}>{title}</span>}
+          {badge != null && <span className={css.badge}>{badge}</span>}
+        </div>
+      )}
       {header && (
         <div className={css.header}>
           {icon != null && <span className={css.icon}>{icon}</span>}
           <div className={css.text}>
-            {(title !== undefined || badge != null) && (
-              <div className={css.titleLine}>
-                {title !== undefined && <span className={css.title}>{title}</span>}
-                {badge != null && <span className={css.badge}>{badge}</span>}
-              </div>
-            )}
-            {description !== undefined && description !== '' && <p className={css.description}>{description}</p>}
+            {hasDescription && <p className={css.description}>{description}</p>}
           </div>
           {actions != null && <div className={css.actions}>{actions}</div>}
         </div>

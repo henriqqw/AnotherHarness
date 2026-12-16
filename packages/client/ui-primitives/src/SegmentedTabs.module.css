@@ -1,43 +1,58 @@
+/* Equal-width tabs on a hairline track; the selected tab reads `[label]`
+ * (specs/client/0005 AC-13). The brackets carry empty alternative text and
+ * every tab reserves their width, so selection never shifts the labels. */
 .tabs {
   position: relative;
   display: grid;
-  padding: 4px;
-  border-radius: var(--dsw-radius-lg);
-  background: var(--dsw-alias-bg-module-platform);
-}
-
-.indicator {
-  position: absolute;
-  inset: 4px auto 4px 4px;
-  box-sizing: border-box;
-  border: 0.5px solid var(--dsw-alias-border-l3);
-  border-radius: var(--dsw-radius-md);
-  background: var(--dsw-alias-bg-layer-3);
-  transition: transform 180ms ease;
-  pointer-events: none;
+  gap: 2px;
+  padding: 3px;
+  border: 0.5px solid var(--dsw-alias-border-hair-strong);
+  border-radius: var(--dsw-radius-sm);
+  background: transparent;
 }
 
 .tab {
   position: relative;
   justify-content: center;
-  height: 34px;
-  padding: 0 12px;
-  border-radius: var(--dsw-radius-md);
-  font-size: 14px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--dsw-radius-xs);
+  font-family: var(--ds-font-family-code);
+  font-size: 13px;
   line-height: 20px;
   background: transparent;
+  box-shadow: none;
   color: var(--dsw-alias-label-secondary);
-  transition: color 180ms ease;
+  transition: color var(--squid-motion-fast) var(--squid-ease-out), background-color var(--squid-motion-fast) var(--squid-ease-out);
 }
 
-.tab:hover,
-.tab[aria-selected='true'] {
-  background: transparent;
+.tab::before {
+  content: '[';
+  content: '[' / '';
+  visibility: hidden;
+}
+
+.tab::after {
+  content: ']';
+  content: ']' / '';
+  visibility: hidden;
+}
+
+.tab:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
   color: var(--dsw-alias-label-primary);
 }
 
 .tab[aria-selected='true'] {
+  background: var(--dsw-alias-interactive-bg-active);
+  color: var(--dsw-alias-label-primary);
   font-weight: 600;
+}
+
+.tab[aria-selected='true']::before,
+.tab[aria-selected='true']::after {
+  visibility: visible;
+  color: var(--dsw-alias-brand-marker);
 }
 
 .tab:focus-visible {
@@ -45,11 +60,4 @@
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .indicator,
-  .tab {
-    transition: none;
-  }
 }

@@ -73,8 +73,9 @@ describe('Workspace glyphs, colors and pins', () => {
 
   it('AC-5 paints attention and failure as glyphs and keeps the glyph initial out of text', () => {
     const dot = readFileSync(resolve(import.meta.dirname, '../../ui-primitives/src/StateDot.module.css'), 'utf8')
-    expect(dot).toMatch(/\.dot\[data-state='warning'\]::after \{\s*content: '!';/)
-    expect(dot).toMatch(/\.dot\[data-state='error'\]::after \{\s*content: '×';/)
+    expect(dot).toMatch(/\.dot::before \{\s*content: attr\(data-glyph\);/)
+    const glyphs = readFileSync(resolve(import.meta.dirname, '../../ui-primitives/src/StateDot.tsx'), 'utf8')
+    expect(glyphs).toContain("warning: '!', error: '×'")
     const rows = readFileSync(resolve(import.meta.dirname, '../src/client/rows/Rows.module.css'), 'utf8')
     expect(rows).toMatch(/\.marker::before \{\s*content: attr\(data-initial\);/)
   })

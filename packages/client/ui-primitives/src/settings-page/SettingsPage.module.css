@@ -28,12 +28,15 @@
   min-width: 0;
 }
 
+/* The page title is display type (specs/client/0005): Pixelify Sans at its
+   24px floor; scripts it lacks fall through to the mono stack. */
 .title {
   margin: 0;
   color: var(--dsw-alias-label-primary);
-  font-size: 20px;
-  line-height: 28px;
-  font-weight: 600;
+  font-family: var(--dsw-font-family-brand);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
   overflow-wrap: anywhere;
 }
 
@@ -70,12 +73,16 @@
   gap: 16px;
 }
 
+/* Section labels read like the sidebar's: mono capitals with wide tracking. */
 .sectionTitle {
   margin: 0;
   color: var(--dsw-alias-label-primary);
-  font-size: 15px;
-  line-height: 22px;
+  font-family: var(--ds-font-family-code);
+  font-size: 12px;
+  line-height: 20px;
   font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .sectionBody {

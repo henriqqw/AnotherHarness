@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { contrast, dark, hex, light, resolve } from './palette.ts'
 
 const boot = readFileSync(new URL('../src/boot-theme.ts', import.meta.url), 'utf8')
+const sheet = readFileSync(new URL('../src/styles/design-platform.css', import.meta.url), 'utf8')
 
 describe('retro materials', () => {
   it('AC-2 paints the near-black dark materials with the signal red accent that the boot paint matches', () => {

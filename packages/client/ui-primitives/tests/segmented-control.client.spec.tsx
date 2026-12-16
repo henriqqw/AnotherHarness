@@ -136,11 +136,12 @@ describe('SegmentedControl', () => {
     expect(onChange).not.toHaveBeenCalled()
   })
 
-  it('places the sliding indicator by selected index and option count', () => {
+  it('AC-13 marks the selection with painted brackets, so the tabs hold only their labels', () => {
     mount('import')
     const list = screen.getByRole('tablist')
-    expect(list.style.getPropertyValue('--squid-segment-count')).toBe('3')
-    expect(list.style.getPropertyValue('--squid-segment-index')).toBe('2')
+    expect(list.querySelector('[aria-hidden="true"]')).toBeNull()
+    expect([...list.children].map(child => child.textContent)).toEqual(['Catalog', 'Custom', 'Import'])
+    expect(tab('Import').getAttribute('aria-selected')).toBe('true')
   })
 
   it('keeps a caller class alongside its own so a render site can place it', () => {

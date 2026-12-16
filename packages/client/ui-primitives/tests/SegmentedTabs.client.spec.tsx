@@ -31,6 +31,12 @@ describe('SegmentedTabs', () => {
     expect(screen.getByRole('tablist', { name: 'Help' })).toBeTruthy()
   })
 
+  it('AC-13 leaves the bracket marker to paint, so the tab list holds only the tabs', () => {
+    render(<SegmentedTabs items={items} value="examples" onChange={() => {}} label="Help" />)
+    const list = screen.getByRole('tablist', { name: 'Help' })
+    expect([...list.children].map(child => child.getAttribute('role'))).toEqual(['tab', 'tab', 'tab'])
+  })
+
   it('moves focus and selection with arrows, Home, and End, and leaves Tab alone', () => {
     const onKeyDown = vi.fn()
     function Harness() {

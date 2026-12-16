@@ -10,7 +10,14 @@ import { SPINNER_FRAMES, useAsciiFrame } from './ascii-frame.ts'
 export type StateDotState = 'done' | 'warning' | 'ongoing' | 'error' | 'idle'
 
 /**
- * Render a state dot.
+ * Terminal status glyph of each solid state (specs/client/0005 AC-13): `•`
+ * done, `!` waits for the user, `×` failed, `◷` idle or queued. The ongoing
+ * state is the braille spinner instead.
+ */
+export const STATE_GLYPHS = { done: '•', warning: '!', error: '×', idle: '◷' } as const satisfies Record<Exclude<StateDotState, 'ongoing'>, string>
+
+/**
+ * Render a state glyph; the glyph is painted from `data-glyph`, so it never enters text or copy.
  * @param props.state - which of `done`, `warning`, `ongoing`, `error`, or `idle` to show.
  * @param props.size - outer diameter in px; defaults to 14 for ongoing and 10 for solid states.
  * @param props.className - extra class for layout placement.
@@ -29,6 +36,7 @@ export function StateDot({ state, size, className, appearance = 'dot' }: {
     <span
       className={clsx(appearance === 'step' ? css.step : css.dot, className)}
       data-state={state}
+      data-glyph={appearance === 'step' ? undefined : STATE_GLYPHS[state]}
       style={{ width: edge, height: edge }}
       aria-hidden="true"
     >{appearance === 'step' && state === 'done' && <IconCheckOutlineRegular size={edge - 2} />}</span>

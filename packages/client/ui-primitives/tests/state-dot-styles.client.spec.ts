@@ -16,9 +16,10 @@ describe('StateDot.module.css', () => {
     expect(css).toContain(`.dot[data-state='${state}']`)
   })
 
-  it('renders solid states without a halo', () => {
-    expect(css).not.toContain('.dot::before')
-    expect(css).toContain('.dot::after')
+  it('AC-13 paints solid states as their glyph, without a halo or a colored core', () => {
+    expect(css).toMatch(/\.dot::before \{\s*content: attr\(data-glyph\);\s*\}/)
+    expect(css).not.toContain('.dot::after')
+    expect(css).not.toMatch(/\.dot[^{]*\{[^}]*background:/)
   })
 
   it('uses success green for done', () => {
@@ -35,7 +36,7 @@ describe('StateDot.module.css', () => {
     expect(css).not.toMatch(/\.spinner\s*\{[^}]*animation:/su)
   })
 
-  it('paints square solid cores without rounding', () => {
-    expect(css).toMatch(/\.dot::after\s*\{(?:(?!border-radius)[^}])*\}/su)
+  it('keeps every state shape square', () => {
+    expect(css).not.toMatch(/border-radius: (?:50%|9{3}px)/)
   })
 })

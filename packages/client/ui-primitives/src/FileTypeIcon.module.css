@@ -1,6 +1,6 @@
 .icon {
-  /* The design platform has no violet token matching the supplied image/video artwork. */
-  --squid-file-type-violet: rgb(139, 118, 246);
+  /* The image/video artwork's violet is a theme static step. */
+  --squid-file-type-violet: var(--dsw-static-violet-500);
 
   color: var(--squid-file-type-icon-color, var(--squid-file-type-default-color));
 }
