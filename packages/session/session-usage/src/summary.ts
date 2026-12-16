@@ -8,13 +8,26 @@
 import { addTotals, emptyTotals } from './ledger.ts'
 import type { UsageLedgerRow } from './ledger.ts'
 import type {
-  UsageHeatmapDay, UsageHeatmapLevel, UsageModelRow, UsageStreak, UsageSummary,
+  UsageHeatmapDay, UsageHeatmapLevel, UsageModelRow, UsagePeriod, UsageStreak, UsageSummary,
 } from './types.ts'
 
 const HOUR_MS = 3_600_000
 const DAY_MS = 86_400_000
 
-/** Summary fields that depend only on ledger rows, the zone, and the local date. */
+/** Local days each bounded period covers, ending today. */
+const PERIOD_DAYS: Readonly<Record<Exclude<UsagePeriod, 'all'>, number>> = { '7d': 7, '30d': 30, '84d': 84 }
+
+/**
+ * First local date of a period ending today.
+ * @param period - the requested period.
+ * @param today - the period's last date.
+ * @returns the first date, or undefined for `'all'`, which has no lower bound.
+ */
+export function periodStart(period: UsagePeriod, today: string): string | undefined {
+  return period === 'all' ? undefined : addDays(today, 1 - PERIOD_DAYS[period])
+}
+
+/** Summary fields that depend only on ledger rows, the zone, the local date, and the period. */
 export type UsageAggregate = Omit<UsageSummary, 'index'>
 
 /**
@@ -145,6 +158,7 @@ function compareModels([leftKey, left]: [string, UsageModelRow], [rightKey, righ
  * @param days - the zone's local-date reader.
  * @param asOf - the client's current epoch milliseconds.
  * @param heatmapDays - heatmap window length in local days.
+ * @param period - window of the period totals and model rows; `'all'` counts every row.
  * @returns totals, model rows, heatmap, and streak.
  */
 export function aggregateUsage(
@@ -152,10 +166,12 @@ export function aggregateUsage(
   days: LocalDays,
   asOf: number,
   heatmapDays: number,
+  period: UsagePeriod,
 ): UsageAggregate {
   const today = days.dateOf(asOf)
   const monday = mondayOf(today)
-  const totals = { today: emptyTotals(), week: emptyTotals(), allTime: emptyTotals() }
+  const start = periodStart(period, today)
+  const totals = { today: emptyTotals(), week: emptyTotals(), allTime: emptyTotals(), periodTotals: emptyTotals() }
   const models = new Map<string, UsageModelRow>()
   const daily = new Map<string, number>()
   for (const rows of ledgers) {
@@ -165,6 +181,8 @@ export function aggregateUsage(
       if (date >= monday && date <= today) addTotals(totals.week, row)
       if (date === today) addTotals(totals.today, row)
       daily.set(date, (daily.get(date) ?? 0) + row.totalTokens)
+      if (start !== undefined && (date < start || date > today)) continue
+      addTotals(totals.periodTotals, row)
       const key = modelKey(row)
       let model = models.get(key)
       if (model === undefined) {

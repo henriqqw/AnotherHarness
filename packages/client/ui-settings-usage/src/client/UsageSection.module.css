@@ -1,52 +1,25 @@
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  max-width: 760px;
-  color: var(--dsw-alias-label-primary);
-}
+/* Settings secondary text uses the settings alias, which meets 4.5:1 on the
+   panel and card fills in both themes (client/0004 AC-11). */
 
-.title {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-}
-
-.intro,
 .notice {
   margin: 0;
-  font-size: 13px;
-  color: var(--dsw-alias-label-tertiary);
+  font-size: var(--dsw-settings-description-size);
+  color: var(--dsw-alias-settings-label-secondary);
 }
 
 .error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0;
-  font-size: 13px;
+  font-size: var(--dsw-settings-description-size);
   color: var(--dsw-alias-state-error-primary);
 }
 
-.retry {
-  border: 0;
-  padding: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.block {
+.periodPanel {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.blockHead {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--dsw-alias-label-secondary);
+  gap: 24px;
 }
 
 .tiles {
@@ -61,13 +34,14 @@
   flex-direction: column;
   gap: 2px;
   padding: 10px 12px;
-  border: 0.5px solid var(--dsw-alias-border-hair-strong);
+  border: 0.5px solid var(--dsw-alias-settings-card-stroke);
   border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-settings-card-fill);
 }
 
 .tileLabel {
   font-size: 12px;
-  color: var(--dsw-alias-label-tertiary);
+  color: var(--dsw-alias-settings-label-secondary);
 }
 
 .tileValue {
@@ -80,7 +54,7 @@
 .tileDetail {
   margin: 0;
   font-size: 12px;
-  color: var(--dsw-alias-label-secondary);
+  color: var(--dsw-alias-settings-label-secondary);
 }
 
 .formula {
@@ -88,39 +62,84 @@
   cursor: help;
 }
 
-/* Twelve week columns of seven local days each, oldest first. */
-.heatmap {
+/* The heatmap spans the card: one equal column per week, square cells. */
+.heatmapFrame {
   display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.months,
+.heatmap {
+  display: grid;
+  grid-template-columns: repeat(var(--usage-weeks), minmax(0, 1fr));
   gap: 3px;
+}
+
+.month {
+  overflow: visible;
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+  color: var(--dsw-alias-settings-label-secondary);
+}
+
+.heatmap {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .week {
-  display: contents;
+  display: flex;
+  min-width: 0;
 }
 
 .weekDays {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 3px;
+  min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.day {
-  width: 12px;
-  height: 12px;
+.day,
+.swatch {
   border-radius: 3px;
   background: var(--dsw-alias-fill-tsp-secondary);
 }
 
-.day[data-level='1'] { background: color-mix(in srgb, var(--dsw-alias-brand-primary) 25%, transparent); }
-.day[data-level='2'] { background: color-mix(in srgb, var(--dsw-alias-brand-primary) 50%, transparent); }
-.day[data-level='3'] { background: color-mix(in srgb, var(--dsw-alias-brand-primary) 75%, transparent); }
-.day[data-level='4'] { background: var(--dsw-alias-brand-primary); }
+.day {
+  aspect-ratio: 1;
+  max-height: 20px;
+}
+
+.day[data-level='1'],
+.swatch[data-level='1'] { background: color-mix(in srgb, var(--dsw-alias-brand-primary) 25%, transparent); }
+.day[data-level='2'],
+.swatch[data-level='2'] { background: color-mix(in srgb, var(--dsw-alias-brand-primary) 50%, transparent); }
+.day[data-level='3'],
+.swatch[data-level='3'] { background: color-mix(in srgb, var(--dsw-alias-brand-primary) 75%, transparent); }
+.day[data-level='4'],
+.swatch[data-level='4'] { background: var(--dsw-alias-brand-primary); }
+
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--dsw-alias-settings-label-secondary);
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+}
 
 .tableScroll {
   overflow-x: auto;
@@ -141,9 +160,14 @@
   white-space: nowrap;
 }
 
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
 .table thead th {
   font-weight: 500;
-  color: var(--dsw-alias-label-tertiary);
+  color: var(--dsw-alias-settings-label-secondary);
 }
 
 .table th:first-child {
@@ -154,6 +178,48 @@
   font-weight: 500;
 }
 
+.modelCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* A monogram drawn from the attribute, so the row's name carries no extra text. */
+.glyph {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--dsw-radius-xs);
+  background: var(--dsw-alias-fill-tsp-secondary);
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.glyph::before {
+  content: attr(data-monogram);
+}
+
+.modelLink {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--dsw-alias-border-hair-strong);
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.modelLink:hover {
+  text-decoration-color: currentcolor;
+}
+
 .kindTag {
   margin-left: 6px;
   padding: 1px 6px;
@@ -161,5 +227,5 @@
   background: var(--dsw-alias-fill-tsp-secondary);
   font-size: 11px;
   font-weight: 400;
-  color: var(--dsw-alias-label-secondary);
+  color: var(--dsw-alias-settings-label-secondary);
 }
