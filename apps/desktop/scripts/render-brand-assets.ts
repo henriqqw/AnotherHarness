@@ -1,12 +1,10 @@
 /**
- * Render every committed SQUID brand asset from one mascot render and the brand font.
+ * Render every committed SQUID brand asset from one mascot artwork and the brand font.
  *
- * The owner-supplied source is a raster render of the jellyfish mascot on black
- * (`resources/brand/mascot-on-black.webp`). {@link extractMascot} removes the
- * background that is connected to the image border, so the enclosed dark pupils
- * survive, and un-premultiplies the anti-aliased rim against black. The
- * wordmark is outlined from Pixelify Sans Bold, so no output depends on an
- * installed font.
+ * The owner-supplied source is the pixel-art squid mascot on a transparent
+ * background (`resources/brand/mascot-source.png`); {@link prepareMascot} trims
+ * it to its visible pixels. The wordmark is outlined from Pixelify Sans Bold, so
+ * no output depends on an installed font.
  *
  * Outputs: Desktop application, macOS and tray icons with their SVG sources,
  * NSIS installer art, the Desktop welcome wordmark, Web favicons and manifest
@@ -22,90 +20,33 @@ import * as fontkit from 'fontkit'
 import sharp from 'sharp'
 import { packIco, renderTrayIconEntries } from './render-tray-icon.ts'
 
-/** Brand palette from the SQUID brand kit. */
+/** Brand palette from the SQUID retro identity (specs/client/0005). */
 export const BRAND_COLORS = {
-  primaryLime: '#B8F34A',
-  electricLime: '#D4FF65',
-  deepForest: '#183D2B',
-  softMint: '#76DDB7',
+  /** Signal red of the mascot's eyes and outline; the accent on dark surfaces. */
+  signalRed: '#EF3347',
   warmIvory: '#F1F0E8',
   graphite: '#202124',
   obsidian: '#111214',
-  slate: '#777E83',
-  /** End stop of the brand kit's primary gradient. */
-  gradientGreen: '#3DBE3A',
-  /** Darkened gradient green for the wordmark on light surfaces, where lime lacks contrast. */
-  leafGreen: '#237A2A',
 } as const
 
 const repo = (relative: string): string => fileURLToPath(new URL(`../../../${relative}`, import.meta.url))
 const desktop = (relative: string): string => fileURLToPath(new URL(`../${relative}`, import.meta.url))
 
-/** Source render and brand font consumed by the generator. */
+/** Owner-supplied mascot artwork and brand font consumed by the generator. */
 export const BRAND_SOURCES = {
-  mascot: desktop('resources/brand/mascot-on-black.webp'),
+  mascot: desktop('resources/brand/mascot-source.png'),
   font: repo('packages/client/ui-theme/src/styles/pixelify-sans-700.woff2'),
 } as const
 
-/** Pixels whose brightest channel is at or below this value may belong to the black background. */
-const BACKGROUND_CEILING = 60
-/** Background pixels at or below this value become fully transparent. */
-const TRANSPARENT_CEILING = 25
-/** Brightest-channel value treated as fully opaque when un-premultiplying the rim against black. */
-const OPAQUE_FLOOR = 150
-/** Radius, in source pixels, of the foreground rim that is un-premultiplied. */
-const RIM_RADIUS = 3
-
 /**
- * Cut the mascot out of a render on black.
- * @param source - Encoded image (any format sharp reads) of the mascot on a black background.
- * @returns a PNG trimmed to the mascot with a transparent background.
+ * Trim the owner-supplied mascot to its visible pixels.
+ * @param source - Encoded image (any format sharp reads) of the mascot on a transparent background.
+ * @returns a PNG trimmed to the mascot.
  */
-export async function extractMascot(source: Buffer): Promise<Buffer> {
-  const { data, info } = await sharp(source).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
-  const { width, height } = info
-  const brightness = (index: number): number => Math.max(data[index * 4]!, data[index * 4 + 1]!, data[index * 4 + 2]!)
-  const background = new Uint8Array(width * height)
-  const pending: number[] = []
-  for (let x = 0; x < width; x++) pending.push(x, (height - 1) * width + x)
-  for (let y = 0; y < height; y++) pending.push(y * width, y * width + width - 1)
-  while (pending.length > 0) {
-    const index = pending.pop()!
-    if (background[index] === 1 || brightness(index) > BACKGROUND_CEILING) continue
-    background[index] = 1
-    const x = index % width
-    const y = Math.floor(index / width)
-    if (x > 0) pending.push(index - 1)
-    if (x < width - 1) pending.push(index + 1)
-    if (y > 0) pending.push(index - width)
-    if (y < height - 1) pending.push(index + width)
-  }
-  const nearBackground = (x: number, y: number): boolean => {
-    for (let dy = -RIM_RADIUS; dy <= RIM_RADIUS; dy++) {
-      for (let dx = -RIM_RADIUS; dx <= RIM_RADIUS; dx++) {
-        const nx = x + dx
-        const ny = y + dy
-        if (nx >= 0 && ny >= 0 && nx < width && ny < height && background[ny * width + nx] === 1) return true
-      }
-    }
-    return false
-  }
-  const output = Buffer.alloc(width * height * 4)
-  for (let index = 0; index < width * height; index++) {
-    const value = brightness(index)
-    let alpha = 255
-    if (background[index] === 1) {
-      alpha = value <= TRANSPARENT_CEILING ? 0 : Math.round(Math.min(1, value / OPAQUE_FLOOR) * 255)
-    } else if (nearBackground(index % width, Math.floor(index / width))) {
-      alpha = Math.round(Math.min(1, value / OPAQUE_FLOOR) * 255)
-    }
-    const gain = alpha > 0 ? 255 / alpha : 0
-    for (let channel = 0; channel < 3; channel++) {
-      output[index * 4 + channel] = Math.min(255, Math.round(data[index * 4 + channel]! * gain))
-    }
-    output[index * 4 + 3] = alpha
-  }
-  return sharp(output, { raw: { width, height, channels: 4 } }).trim({ threshold: 1 }).png().toBuffer()
+export async function prepareMascot(source: Buffer): Promise<Buffer> {
+  const meta = await sharp(source).metadata()
+  if (meta.hasAlpha !== true) throw new Error('brand assets: the mascot source needs a transparent background')
+  return sharp(source).trim({ threshold: 0 }).png({ compressionLevel: 9 }).toBuffer()
 }
 
 /** Outlined text: SVG path data in a coordinate space whose origin is the top-left of the em box. */
@@ -138,10 +79,9 @@ export function outlineText(font: fontkit.Font, text: string, size: number, x: n
   return { d: parts.join(''), width: pen - x }
 }
 
-/** The two-tone "SQUID" wordmark outlined at one size. */
+/** The "SQUID" wordmark outlined at one size. */
 export interface Wordmark {
-  readonly another: OutlinedText
-  readonly harness: OutlinedText
+  readonly word: OutlinedText
   readonly width: number
   readonly height: number
 }
@@ -153,13 +93,11 @@ const WORDMARK_TRACKING = -0.02
  * Outline the wordmark with its em box starting at the origin.
  * @param font - Pixelify Sans Bold.
  * @param size - Font size in output units; the result is `size` tall.
- * @returns both halves of the wordmark and the combined advance width.
+ * @returns the wordmark outline and its advance width.
  */
 export function outlineWordmark(font: fontkit.Font, size: number): Wordmark {
-  const baseline = size * 0.8
-  const another = outlineText(font, 'Another', size, 0, baseline, WORDMARK_TRACKING)
-  const harness = outlineText(font, 'Harness', size, another.width, baseline, WORDMARK_TRACKING)
-  return { another, harness, width: Math.ceil(another.width + harness.width), height: size }
+  const word = outlineText(font, 'SQUID', size, 0, size * 0.8, WORDMARK_TRACKING)
+  return { word, width: Math.ceil(word.width), height: size }
 }
 
 /**
@@ -196,7 +134,7 @@ const APP_ICON_FRAMES: Record<AppIconVariant, { canvas: number; transform: strin
 }
 
 /**
- * Compose the application icon SVG: an Obsidian tile with a lime glow and the mascot in the `tray-glyph` group.
+ * Compose the application icon SVG: an Obsidian tile with a faint red glow and the mascot in the `tray-glyph` group.
  * @param mascot - Mascot bitmap and its pixel size.
  * @param variant - Platform frame.
  * @returns the SVG document.
@@ -217,7 +155,7 @@ export function appIconSvg(mascot: { png: Buffer; width: number; height: number 
     `<svg width="${String(frame.canvas)}" height="${String(frame.canvas)}" viewBox="0 0 ${String(frame.canvas)} ${String(frame.canvas)}" fill="none" xmlns="http://www.w3.org/2000/svg">`,
     '<defs>',
     `<linearGradient id="tile" x1="552" y1="32" x2="552" y2="1056" gradientUnits="userSpaceOnUse"><stop stop-color="${BRAND_COLORS.graphite}"/><stop offset="1" stop-color="${BRAND_COLORS.obsidian}"/></linearGradient>`,
-    `<radialGradient id="glow" cx="552" cy="520" r="460" gradientUnits="userSpaceOnUse"><stop stop-color="${BRAND_COLORS.primaryLime}" stop-opacity="0.22"/><stop offset="1" stop-color="${BRAND_COLORS.primaryLime}" stop-opacity="0"/></radialGradient>`,
+    `<radialGradient id="glow" cx="552" cy="520" r="460" gradientUnits="userSpaceOnUse"><stop stop-color="${BRAND_COLORS.signalRed}" stop-opacity="0.16"/><stop offset="1" stop-color="${BRAND_COLORS.signalRed}" stop-opacity="0"/></radialGradient>`,
     '</defs>',
     frame.transform === '' ? body : `<g transform="${frame.transform}">\n${body}\n</g>`,
     '</svg>',
@@ -225,10 +163,10 @@ export function appIconSvg(mascot: { png: Buffer; width: number; height: number 
   ].join('\n')
 }
 
-/** Wordmark colors per surface. */
+/** Wordmark ink per surface; the mascot carries the brand color. */
 export const WORDMARK_COLORS = {
-  light: { another: BRAND_COLORS.obsidian, harness: BRAND_COLORS.leafGreen },
-  dark: { another: BRAND_COLORS.warmIvory, harness: BRAND_COLORS.primaryLime },
+  light: BRAND_COLORS.obsidian,
+  dark: BRAND_COLORS.warmIvory,
 } as const
 
 /**
@@ -247,17 +185,14 @@ export function welcomeBrandSvg(mascot: { png: Buffer; width: number; height: nu
   return [
     '<svg width="472" height="40" viewBox="0 0 472 40" fill="none" xmlns="http://www.w3.org/2000/svg">',
     '<style>',
-    `  .another { fill: ${WORDMARK_COLORS.light.another}; }`,
-    `  .harness { fill: ${WORDMARK_COLORS.light.harness}; }`,
+    `  .word { fill: ${WORDMARK_COLORS.light}; }`,
     '  @media (prefers-color-scheme: dark) {',
-    `    .another { fill: ${WORDMARK_COLORS.dark.another}; }`,
-    `    .harness { fill: ${WORDMARK_COLORS.dark.harness}; }`,
+    `    .word { fill: ${WORDMARK_COLORS.dark}; }`,
     '  }',
     '</style>',
     `<image x="${left.toFixed(2)}" y="0" width="${markWidth.toFixed(2)}" height="${String(markHeight)}" href="${pngDataUri(mascot.png)}"/>`,
     `<g transform="translate(${(left + markWidth + gap).toFixed(2)} ${top.toFixed(2)})">`,
-    `<path class="another" d="${wordmark.another.d}"/>`,
-    `<path class="harness" d="${wordmark.harness.d}"/>`,
+    `<path class="word" d="${wordmark.word.d}"/>`,
     '</g>',
     '</svg>',
     '',
@@ -272,15 +207,14 @@ export function welcomeBrandSvg(mascot: { png: Buffer; width: number; height: nu
  * @returns the 600 × 196 SVG document.
  */
 export function installerBrandSvg(iconPng: Buffer, wordmark: Wordmark, theme: 'light' | 'dark'): string {
-  const colors = WORDMARK_COLORS[theme]
+  const ink = WORDMARK_COLORS[theme]
   const icon = 132
   const left = (600 - wordmark.width) / 2
   return [
     '<svg width="600" height="196" viewBox="0 0 600 196" fill="none" xmlns="http://www.w3.org/2000/svg">',
     `<image x="${String((600 - icon) / 2)}" y="4" width="${String(icon)}" height="${String(icon)}" href="${pngDataUri(iconPng)}"/>`,
     `<g transform="translate(${left.toFixed(2)} 148)">`,
-    `<path fill="${colors.another}" d="${wordmark.another.d}"/>`,
-    `<path fill="${colors.harness}" d="${wordmark.harness.d}"/>`,
+    `<path fill="${ink}" d="${wordmark.word.d}"/>`,
     '</g>',
     '</svg>',
     '',
@@ -318,7 +252,7 @@ export function brandArtworkModule(mascot: { png: Buffer; width: number; height:
     ' * `pnpm run render:brand-assets` in `apps/desktop` instead of editing this file.',
     ' */',
     '',
-    '/** Transparent PNG of the jellyfish mascot as a data URI. */',
+    '/** Transparent PNG of the squid mascot as a data URI. */',
     `export const BRAND_MARK_IMAGE = '${pngDataUri(mascot.png)}'`,
     '',
     '/** Pixel width of {@link BRAND_MARK_IMAGE}. */',
@@ -330,11 +264,8 @@ export function brandArtworkModule(mascot: { png: Buffer; width: number; height:
     '/** SVG viewBox of the outlined wordmark. */',
     `export const WORDMARK_VIEWBOX = '0 0 ${String(wordmark.width)} ${String(wordmark.height)}'`,
     '',
-    '/** Path data of the "Another" half of the wordmark. */',
-    `export const WORDMARK_ANOTHER_PATH = '${wordmark.another.d}'`,
-    '',
-    '/** Path data of the "Harness" half of the wordmark. */',
-    `export const WORDMARK_HARNESS_PATH = '${wordmark.harness.d}'`,
+    '/** Path data of the "SQUID" wordmark. */',
+    `export const WORDMARK_PATH = '${wordmark.word.d}'`,
     '',
   ].join('\n')
 }
@@ -375,7 +306,7 @@ async function svgToPng(svg: string, width: number, height = width): Promise<Buf
 }
 
 async function main(): Promise<void> {
-  const mascot = await extractMascot(await readFile(BRAND_SOURCES.mascot))
+  const mascot = await prepareMascot(await readFile(BRAND_SOURCES.mascot))
   const opened = fontkit.create(await readFile(BRAND_SOURCES.font))
   if (!('layout' in opened)) throw new Error('brand assets: the brand font is a collection, expected one face')
   const font = opened

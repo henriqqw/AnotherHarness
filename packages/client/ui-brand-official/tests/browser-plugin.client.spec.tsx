@@ -78,12 +78,12 @@ describe('official browser-brand plugin', () => {
     expect(subject.slots.entries(HERO_HOLE)).toHaveLength(0)
   })
 
-  it('AC-2 renders the official wordmark independently from both requested jellyfish mark sizes', () => {
+  it('AC-2 renders the official wordmark independently from both requested squid mark sizes', () => {
     const name = render(<OfficialBrandName />)
     const wordmark = name.container.querySelector('svg')!
     expect(wordmark.getAttribute('height')).toBe('18')
     expect(wordmark.querySelector('image')).toBeNull()
-    expect(wordmark.querySelectorAll('path')).toHaveLength(2)
+    expect(wordmark.querySelectorAll('path')).toHaveLength(1)
     name.unmount()
 
     const mark = render(<OfficialBrandMark size={34} />)

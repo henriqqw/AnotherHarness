@@ -4,7 +4,7 @@ import type { SidebarBrandMarkOwnerProps } from '@squidharness/squid-client-ui-s
 /**
  * Render the official mark with the presentation requested by its host surface.
  * @param props - Host-supplied mark presentation.
- * @returns the official jellyfish mark.
+ * @returns the official squid mark.
  */
 export function OfficialBrandMark({ size }: SidebarBrandMarkOwnerProps) {
   return <BrandMark size={size} />

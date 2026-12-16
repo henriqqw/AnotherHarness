@@ -136,14 +136,13 @@ describe('BrandMark', () => {
 })
 
 describe('BrandWordmark', () => {
-  it('AC-9 renders the two-tone SQUID name with or without its leading mark', () => {
+  it('AC-9 renders the SQUID name with or without its leading mark', () => {
     const view = render(<primitives.BrandWordmark />)
     const svg = view.container.querySelector('svg')!
     expect(svg.getAttribute('height')).toBe('24')
     expect(svg.querySelector('image')).not.toBeNull()
-    const [another, harness] = [...svg.querySelectorAll('path')]
-    expect(another?.getAttribute('fill')).toBe('currentColor')
-    expect(harness?.getAttribute('fill')).toBe('var(--dsw-alias-brand-accent-text)')
+    const paths = [...svg.querySelectorAll('path')]
+    expect(paths.map(path => path.getAttribute('fill'))).toEqual(['currentColor'])
     const withMark = Number(svg.getAttribute('width'))
 
     view.rerender(<primitives.BrandWordmark includeMark={false} size={12} />)

@@ -2,15 +2,14 @@ import {
   BRAND_MARK_HEIGHT,
   BRAND_MARK_IMAGE,
   BRAND_MARK_WIDTH,
-  WORDMARK_ANOTHER_PATH,
-  WORDMARK_HARNESS_PATH,
+  WORDMARK_PATH,
   WORDMARK_VIEWBOX,
 } from './brand-artwork.ts'
 import type { IconProps } from './icons/props.ts'
 
 /** Display options for the SQUID wordmark. */
 export interface BrandWordmarkProps extends IconProps {
-  /** Whether to include the leading jellyfish mark; defaults to true. */
+  /** Whether to include the leading squid mark; defaults to true. */
   includeMark?: boolean | undefined
 }
 
@@ -22,13 +21,10 @@ const WORDMARK_WIDTH = Number(WORDMARK_VIEWBOX.split(' ')[2])
 const MARK_WIDTH = (WORDMARK_HEIGHT * BRAND_MARK_WIDTH) / BRAND_MARK_HEIGHT
 
 /**
- * Render the two-tone "SQUID" wordmark.
- *
- * "Another" uses `currentColor`; "Harness" uses `--dsw-alias-brand-accent-text`,
- * which the theme sets per light and dark mode.
+ * Render the "SQUID" wordmark in `currentColor`; the mark carries the brand color.
  * @param props.size - height in px (default 24; width follows the selected artwork).
  * @param props.className - extra class for layout placement.
- * @param props.includeMark - whether to include the leading jellyfish mark.
+ * @param props.includeMark - whether to include the leading squid mark.
  * @returns the wordmark svg (aria-hidden decorative brand art).
  */
 export function BrandWordmark({ size = 24, className, includeMark = true }: BrandWordmarkProps) {
@@ -45,8 +41,7 @@ export function BrandWordmark({ size = 24, className, includeMark = true }: Bran
     >
       {includeMark && <image href={BRAND_MARK_IMAGE} width={MARK_WIDTH} height={WORDMARK_HEIGHT} />}
       <g transform={`translate(${offset.toFixed(2)} 0)`}>
-        <path d={WORDMARK_ANOTHER_PATH} fill="currentColor" />
-        <path d={WORDMARK_HARNESS_PATH} fill="var(--dsw-alias-brand-accent-text)" />
+        <path d={WORDMARK_PATH} fill="currentColor" />
       </g>
     </svg>
   )

@@ -1,5 +1,5 @@
 /**
- * Render the Windows tray icon with an enlarged jellyfish from `resources/icon-windows.svg`.
+ * Render the Windows tray icon with an enlarged squid from `resources/icon-windows.svg`.
  *
  * The tray shows the icon at 16 logical pixels, so Windows picks one of the
  * bundled bitmaps by display scale. Each size is rasterized from the vector
