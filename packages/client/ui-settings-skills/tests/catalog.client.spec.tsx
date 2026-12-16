@@ -17,6 +17,12 @@ function card(id: string): HTMLElement {
   return element
 }
 
+/** Choose Remove source in a source's ⋯ menu, which opens its confirmation. */
+function chooseRemove(id: string): void {
+  fireEvent.click(within(card(id)).getByRole('button', { name: `More actions for ${id}` }))
+  fireEvent.click(screen.getByRole('menuitem', { name: en.removeSource }))
+}
+
 const form = (): HTMLElement => screen.getByRole('form', { name: en.addSource })
 
 describe('catalog sources', () => {
@@ -61,7 +67,7 @@ describe('catalog sources', () => {
   })
 
   it('AC-1: a new source shows "Not refreshed", and removing one asks first', () => {
-    const { actions } = renderSection({
+    const { actions, view } = renderSection({
       sources: [sourceView('team'), sourceView('dir', { source: { id: sid('dir'), kind: 'local', path: '/srv/skills' } })],
     })
     openCatalog()
@@ -70,23 +76,25 @@ describe('catalog sources', () => {
     expect(within(card('team')).getByText('https://example.com/team.git')).toBeTruthy()
     expect(within(card('dir')).getByText('/srv/skills')).toBeTruthy()
 
-    fireEvent.click(within(card('dir')).getByRole('button', { name: en.removeSource }))
+    chooseRemove('dir')
     const confirm = screen.getByRole('dialog', { name: 'Remove source dir?' })
     expect(within(confirm).getByText(en.confirmRemoveSourceDescription)).toBeTruthy()
     fireEvent.click(within(confirm).getByRole('button', { name: en.cancel }))
     expect(actions.removeSource).not.toHaveBeenCalled()
 
-    fireEvent.click(within(card('dir')).getByRole('button', { name: en.removeSource }))
+    chooseRemove('dir')
     fireEvent.click(within(screen.getByRole('dialog', { name: 'Remove source dir?' })).getByRole('button', { name: en.removeSource }))
-    expect(actions.removeSource.mock.calls).toEqual([[sid('dir')]])
     expect(screen.queryByRole('dialog')).toBeNull()
+    expect(document.querySelector('[data-skill-source="dir"]')).toBeNull()
+    view.unmount()
+    expect(actions.removeSource.mock.calls).toEqual([[sid('dir')]])
   })
 
   it('AC-1: a removal in flight locks that source\'s Remove', () => {
     renderSection({ sources: [sourceView('team')], pending: ['source:team'] })
     openCatalog()
 
-    expect(within(card('team')).getByRole<HTMLButtonElement>('button', { name: en.removeSource }).disabled).toBe(true)
+    expect(within(card('team')).getByRole<HTMLButtonElement>('button', { name: 'More actions for team' }).disabled).toBe(true)
   })
 
   it('AC-1: no sources yet invites adding one', () => {

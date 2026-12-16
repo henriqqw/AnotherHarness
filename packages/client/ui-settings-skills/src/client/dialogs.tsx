@@ -1,4 +1,4 @@
-/** The Skills section's dialogs: the install review, the installed-skill viewer, and the removal confirmation. */
+/** The Skills section's dialogs: the install review and the installed-skill viewer. */
 import type { ReactNode } from 'react'
 import type { InstalledSkillView, SkillFileView } from '@squidharness/squid-api-remotes/client'
 import { Button, fileSizeText, Modal, Tag } from '@squidharness/squid-client-ui-primitives'
@@ -119,35 +119,5 @@ export function ViewerDialog({ skill, file, error, t, onFile, onClose }: {
       {error === null ? null : <p className={css.error} role="alert">{failureText(error, t)}</p>}
       <FilePane files={skill.files} file={file} t={t} onFile={onFile} />
     </Modal>
-  )
-}
-
-/**
- * The confirmation a removal waits on, like the plugin manager's uninstall confirmation.
- * @param props - wording and the two outcomes.
- * @returns the confirmation dialog.
- */
-export function ConfirmDialog({ title, description, confirmLabel, t, onConfirm, onCancel }: {
-  readonly title: string
-  readonly description: string
-  readonly confirmLabel: string
-  readonly t: SkillsTranslate
-  readonly onConfirm: () => void
-  readonly onCancel: () => void
-}): ReactNode {
-  return (
-    <Modal
-      open
-      onClose={onCancel}
-      title={title}
-      closeLabel={t('close')}
-      description={description}
-      footer={(
-        <>
-          <Button variant="outline" onClick={onCancel}>{t('cancel')}</Button>
-          <Button variant="primary" className={css.dangerButton} onClick={onConfirm}>{confirmLabel}</Button>
-        </>
-      )}
-    />
   )
 }

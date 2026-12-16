@@ -19,6 +19,8 @@ export type SkillsLocaleKey =
   | 'oneFile' | 'files' | 'install' | 'installed' | 'update' | 'nameTaken' | 'notInstallable'
   | 'reviewTitle' | 'reviewFrom' | 'reviewFromCommit' | 'filesLabel' | 'script' | 'binary' | 'binaryFile'
   | 'installing'
+  | 'installedSection' | 'installedEmptyTitle' | 'sourcesSection' | 'sourcesEmptyTitle'
+  | 'moreActions' | 'removedSkill' | 'removedSource' | 'undo'
   | SkillsErrorKey
   | `bundle.${SkillBundleReason}`
   | `source.${SkillSourceRejection}`
@@ -78,6 +80,14 @@ export const en: Record<SkillsLocaleKey, string> = {
   binary: 'Binary',
   binaryFile: 'This file is binary, so it is not shown as text.',
   installing: 'Installing…',
+  installedSection: 'Installed skills',
+  installedEmptyTitle: 'No skills installed',
+  sourcesSection: 'Sources',
+  sourcesEmptyTitle: 'No sources',
+  moreActions: 'More actions for {name}',
+  removedSkill: 'Removed {name}',
+  removedSource: 'Removed source {name}',
+  undo: 'Undo',
   'error.git-unavailable': 'Git is not installed.',
   'error.git-timeout': 'Git took too long and was stopped.',
   'error.git-failed': 'Git reported an error: {message}',
@@ -159,6 +169,14 @@ export const zh: Record<SkillsLocaleKey, string> = {
   binary: '二进制',
   binaryFile: '这是二进制文件，不以文本显示。',
   installing: '安装中…',
+  installedSection: '已安装的技能',
+  installedEmptyTitle: '没有已安装的技能',
+  sourcesSection: '来源',
+  sourcesEmptyTitle: '没有来源',
+  moreActions: '{name} 的更多操作',
+  removedSkill: '已移除 {name}',
+  removedSource: '已移除来源 {name}',
+  undo: '撤销',
   'error.git-unavailable': '未安装 Git。',
   'error.git-timeout': 'Git 运行时间过长，已被停止。',
   'error.git-failed': 'Git 报告了错误：{message}',

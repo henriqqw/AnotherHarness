@@ -2,7 +2,7 @@
 import type {
   InstalledSkillOrigin, SkillBundleReason, SkillRefreshError, SkillSourceConfig, SkillSourceRejection, SkillSourceUnavailable,
 } from '@squidharness/squid-api-remotes/client'
-import { fileSizeText } from '@squidharness/squid-client-ui-primitives'
+import { fileSizeText, type OverflowMenuConfirm } from '@squidharness/squid-client-ui-primitives'
 import type { SkillsLocaleKey } from './locales.ts'
 import type { SkillsFailure } from './skills-store.ts'
 
@@ -93,4 +93,16 @@ export function sizeText(files: number, bytes: number, t: SkillsTranslate): stri
  */
 export function timeText(iso: string): string {
   return new Date(iso).toLocaleString()
+}
+
+/**
+ * The confirm step of a ⋯ menu removal.
+ * @param title - dialog title naming what goes.
+ * @param description - what the removal deletes and keeps.
+ * @param confirmLabel - the confirming action's label.
+ * @param t - section translate function.
+ * @returns the confirm copy with Cancel and Close.
+ */
+export function removalConfirm(title: string, description: string, confirmLabel: string, t: SkillsTranslate): OverflowMenuConfirm {
+  return { title, description, confirmLabel, cancelLabel: t('cancel'), closeLabel: t('close') }
 }
