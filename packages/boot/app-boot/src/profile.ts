@@ -27,6 +27,7 @@ import { basename, dirname, join, relative, resolve, sep } from 'node:path'
 import type { EntryOptions } from '@squidharness/cordis-plugin-loader'
 import { applyEntryPatches, type PatchOptions } from '@squidharness/cordis-plugin-include'
 import { resolveSquidHome } from '@squidharness/squid-home-paths'
+import { migrateLegacyProfile } from './legacy-profile.ts'
 import type { SquidBundleManifest, SquidPackageManifest } from '@squidharness/squid-package-manifest'
 import { evaluatePluginCompatibility, pluginCompatibilityWarning } from './plugin-compatibility.ts'
 import { readProfileVersionExemptions } from './profile-compatibility.ts'
@@ -742,6 +743,7 @@ export function loadProfileDirectory(
   installAnchor: string,
   options: { userLayer?: boolean } = {},
 ): Profile {
+  migrateLegacyProfile(binName, dir)
   const manifest = dropRetiredBundles(dir, readProfileManifest(binName, dir))
   const bundles = manifest.squid?.profile?.bundles ?? []
   const layers: ProfileLayer[] = []
@@ -800,6 +802,7 @@ export function loadProfile(
     initProfile(dir, template.bundles)
   }
   removeLinkProjections(dir)
+  migrateLegacyProfile(binName, dir)
   normalizeShippedProfile(name, dir, readProfileManifest(binName, dir))
   return loadProfileDirectory(binName, dir, installAnchor, options)
 }

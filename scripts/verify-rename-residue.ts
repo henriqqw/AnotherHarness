@@ -43,7 +43,7 @@ export const RESIDUE_ALLOWED_PATHS: readonly RegExp[] = [
   /^packages\/util\/home-paths\/(src\/index\.ts|tests\/legacy-home-migration\.spec\.ts)$/,
   /^apps\/desktop\/(src\/legacy-user-data\.ts|tests\/legacy-user-data-migration\.spec\.ts)$/,
   /^packages\/client\/web\/(src\/legacy-storage\.ts|tests\/legacy-storage-keys\.client\.spec\.ts)$/,
-  /^packages\/boot\/app-boot\/(src|tests)\/legacy-plugin-names(\.spec)?\.ts$/,
+  /^packages\/boot\/app-boot\/(src|tests)\/legacy-(plugin-names|profile)(\.spec)?\.ts$/,
   /^packages\/session\/session-format-v[0-9]-to-v[0-9]\/(src|tests)\//,
 ]
 

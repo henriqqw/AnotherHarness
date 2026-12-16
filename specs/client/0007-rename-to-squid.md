@@ -49,6 +49,7 @@ The previous rename (DeepSeek Harness to AnotherHarness) used one search-and-rep
 - **AC-7** — Given a `cordis.yml` that names `@anotherharness/ah-<x>`, when it loads, then loading fails and the error names `@squidharness/squid-<x>`.
 - **AC-8** — Given the repository, when `verify-rename-residue` runs, then it fails on any old-name token outside its allowlist, and it passes on the renamed tree.
 - **AC-9** — Given the built CLI package, when `squid --version` runs, then it prints the version, and the package declares no `ah` bin.
+- **AC-10** — Given a profile moved from `~/.ah` whose `package.json` declares `ah.profile.bundles` with `@anotherharness/*` packages, when the profile loads, then the manifest declares `squid.profile.bundles` with the SQUID package names, `cordis.patch.yml` names the SQUID packages, and a second load changes nothing.
 
 ## Contracts
 
@@ -126,3 +127,4 @@ One change, merged alone while other branches wait. The upgrade guide `docs/upgr
 | AC-7 | `packages/boot/app-boot/tests/legacy-plugin-names.spec.ts` | ☑ |
 | AC-8 | `scripts/verify-rename-residue.spec.ts` | ☑ |
 | AC-9 | `apps/cli/tests/package-bin.spec.ts`, `apps/cli/tests/built-bin.e2e.ts` | ☑ |
+| AC-10 | `packages/boot/app-boot/tests/legacy-profile.spec.ts` | ☑ |
