@@ -104,6 +104,7 @@ export function apply(ctx: Context): void {
       if (response.ok) catalog.set(response.value)
     }, () => { /* the editors still edit their lists; entries are only left unchecked */ })
   }
+  ctx.remote.$on('llm/adapters-updated', () => { loadCatalog() })
   const fallbackCard = (): FallbackCardInjected => {
     loadCatalog()
     return {
