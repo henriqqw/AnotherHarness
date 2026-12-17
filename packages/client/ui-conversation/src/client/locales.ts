@@ -10,7 +10,7 @@ const PLAN_NEXT_ACTION_EN = 'describe your task to generate plan'
 /** Simplified Chinese dictionary (the key-set source of truth). */
 export const zh = {
   'shortcut.newline': '换行',
-  'shortcut.complementary': '使用互补的 Queue／Steer 方式',
+  'shortcut.complementary': '排队等待当前任务完成后发送',
   'shortcut.slash': '打开命令菜单',
   'shortcut.mention': '打开引用菜单',
   'hint.plan': PLAN_NEXT_ACTION_ZH,
@@ -72,7 +72,7 @@ export const zh = {
   'context.tools': '工具定义',
   'context.messages': '对话消息',
   'settings.enter.title': '繁忙时的发送行为',
-  'settings.enter.description': '智能体运行时 Enter 键和发送按钮的行为；Cmd/Ctrl+Enter 使用另一行为',
+  'settings.enter.description': '智能体运行时 Enter 键和发送按钮的行为；Cmd/Ctrl+Enter 总是排队发送',
   'settings.enter.queue': '排队发送',
   'settings.enter.steer': '插话发送',
   'settings.enter.reset': '重置',
@@ -424,7 +424,7 @@ export type ConversationKey = keyof typeof zh
 /** English dictionary, checked complete against the zh key set. */
 export const en = {
   'shortcut.newline': 'New line',
-  'shortcut.complementary': 'Use the complementary Queue / Steer action',
+  'shortcut.complementary': 'Queue message for after the agent finishes',
   'shortcut.slash': 'Open command menu',
   'shortcut.mention': 'Open reference menu',
   'hint.plan': PLAN_NEXT_ACTION_EN,
@@ -486,7 +486,7 @@ export const en = {
   'context.tools': 'Tool definitions',
   'context.messages': 'Messages',
   'settings.enter.title': 'Send behavior while busy',
-  'settings.enter.description': 'What Enter and the Send button do while the agent is running; Cmd/Ctrl+Enter uses the other behavior',
+  'settings.enter.description': 'What Enter and the Send button do while the agent is running; Cmd/Ctrl+Enter always queues',
   'settings.enter.queue': 'Queue',
   'settings.enter.steer': 'Steer',
   'settings.enter.reset': 'Reset',

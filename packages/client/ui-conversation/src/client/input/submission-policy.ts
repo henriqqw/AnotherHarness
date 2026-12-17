@@ -35,7 +35,7 @@ export function resolveSubmitMode(
 ): InputSubmitMode {
   if (!running || !steeringAvailable) return 'queue'
   if (gesture === 'enter') return preferred
-  return preferred === 'queue' ? 'steer' : 'queue'
+  return 'queue'
 }
 
 /**
