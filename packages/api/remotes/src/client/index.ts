@@ -9,6 +9,7 @@ import commandsRemote from '@squidharness/squid-commands/remote'
 import accountRemote from '@squidharness/squid-api-account-controller/remote'
 import settingsControllerRemote from '@squidharness/squid-api-settings-controller/remote'
 import githubConnectorRemote from '@squidharness/squid-api-github-connector/remote'
+import sourceControlRemote from '@squidharness/squid-api-source-control/remote'
 import officeToPdfRemote from '@squidharness/squid-office-to-pdf/remote'
 import goalsRemote from '@squidharness/squid-goal/remote'
 import scheduleRemote from '@squidharness/squid-schedule/remote'
@@ -49,6 +50,7 @@ export type {} from '@squidharness/squid-user-questions/remote'
 export type {} from '@squidharness/squid-commands/remote'
 export type {} from '@squidharness/squid-api-settings-controller/remote'
 export type {} from '@squidharness/squid-api-github-connector/remote'
+export type {} from '@squidharness/squid-api-source-control/remote'
 export type {} from '@squidharness/squid-api-account-controller/remote'
 export type {} from '@squidharness/squid-goal/remote'
 export type {} from '@squidharness/squid-schedule/remote'
@@ -194,7 +196,7 @@ export async function apply(ctx: Context): Promise<() => Promise<void>> {
     for (const contribution of [
       productAnalyticsRemote, agentPresetsRemote, commandsRemote, settingsControllerRemote, accountRemote,
       goalsRemote, llmRemote, dynamicRemote, scheduleRemote, skillCatalogRemote, llmLimitResumeRemote, providerHealthRemote,
-      usageRemote, githubConnectorRemote,
+      usageRemote, githubConnectorRemote, sourceControlRemote,
       pluginInventoryRemote, pluginManagerRemote, pluginRegistryProbeRemote, messageFeedbackRemote, sessionFeedbackRemote,
       fileUploadsRemote, sessionReferencesRemote,
       permissionPresetsRemote, subagentsRemote, sessionRemote, jobRemote, workspaceRemote, workspaceFilesRemote, terminalRemote,

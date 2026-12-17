@@ -1,0 +1,34 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-sidebar-source-control/README.md
+/:
+  en: 022b3269dc7e76a5
+  zh: f59978776e01938c
+/squidharness-squid-client-ui-sidebar-source-control:
+  en: 8685d5ccbbfafb69
+  zh: 588ff81f83759f59
+/squidharness-squid-client-ui-sidebar-source-control/summary:
+  en: f7e40673611b3222
+  zh: 75fab0db43f209e7
+/squidharness-squid-client-ui-sidebar-source-control/table-of-contents:
+  en: 2fb8f2117ca60771
+  zh: d3ff95893a693805
+/squidharness-squid-client-ui-sidebar-source-control/what-it-registers:
+  en: 9f8793359c977b82
+  zh: 671a72c868f3dd0c
+/squidharness-squid-client-ui-sidebar-source-control/the-view:
+  en: a9b1144bd88a3715
+  zh: 217b4e01fb8aea32
+/squidharness-squid-client-ui-sidebar-source-control/model-experience:
+  en: f1c63346c5301943
+  zh: 758f91a46a538ad7
+/squidharness-squid-client-ui-sidebar-source-control/model-experience/kv-cache-effect:
+  en: 8c08abf4b12292c6
+  zh: 8053c46a7f7d3459
+/squidharness-squid-client-ui-sidebar-source-control/known-limitations-and-deferred-work:
+  en: 0cc68856d8079efd
+  zh: a16a472311576f56
+/squidharness-squid-client-ui-sidebar-source-control/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

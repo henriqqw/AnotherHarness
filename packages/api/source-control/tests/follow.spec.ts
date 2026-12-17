@@ -1,0 +1,162 @@
+/** specs/workspace/0006 AC-4: the `sourceControl` follow streams the repository and re-reads when it changes. */
+import { execFileSync } from 'node:child_process'
+import { mkdtemp, realpath, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { Context } from '@squidharness/cordis'
+import LocalFileSystem from '@squidharness/squid-fs-local'
+import type { SessionId } from '@squidharness/squid-session/types'
+import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
+import SourceControl, { type Config } from '../src/index.ts'
+import { followRepository, type FollowDeps, type SnapshotRead } from '../src/follow.ts'
+import type { ScmSnapshot } from '../src/types.ts'
+
+const cleanups: Array<() => Promise<unknown>> = []
+afterEach(async () => {
+  vi.restoreAllMocks()
+  for (const cleanup of cleanups.splice(0).reverse()) await cleanup()
+})
+
+function git(cwd: string, ...args: string[]): string {
+  return execFileSync('git', ['-c', 'user.email=t@example.com', '-c', 'user.name=t', '-c', 'commit.gpgsign=false', ...args], {
+    cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
+  })
+}
+
+async function scratch(): Promise<string> {
+  const dir = await realpath(await mkdtemp(join(tmpdir(), 'squid-api-scm-')))
+  cleanups.push(() => rm(dir, { recursive: true, force: true }))
+  return dir
+}
+
+async function boot(config: Partial<Config> = {}): Promise<Context> {
+  const ctx = new Context()
+  cleanups.push(() => ctx.fiber.dispose())
+  await ctx.plugin(LocalSubprocessRuntime)
+  await ctx.plugin(LocalFileSystem)
+  await ctx.plugin(SourceControl, { refreshDebounceMs: 10, ...config } as Config)
+  return ctx
+}
+
+const scope = (workspaceRoot: string) => ({ sessionId: 's' as SessionId, workspaceRoot })
+
+/** Pull snapshots until one satisfies the predicate. */
+async function until(stream: AsyncIterator<ScmSnapshot>, accept: (snapshot: ScmSnapshot) => boolean): Promise<ScmSnapshot> {
+  for (;;) {
+    const next = await stream.next()
+    if (next.done === true) throw new Error('follow ended')
+    if (accept(next.value)) return next.value
+  }
+}
+
+const paths = (snapshot: ScmSnapshot, group: 'index' | 'workingTree') =>
+  snapshot.kind === 'repository' ? snapshot.groups[group].map(entry => entry.path) : []
+
+describe('sourceControl.follow (AC-4)', () => {
+  it('sends the repository, then a new snapshot when the index changes and after refresh', async () => {
+    const repo = await scratch()
+    git(repo, 'init', '-q', '-b', 'main')
+    await writeFile(join(repo, 'a.txt'), 'a\n')
+    const ctx = await boot()
+    const controller = new AbortController()
+    cleanups.push(async () => { controller.abort() })
+    const stream = ctx.sourceControl.follow(scope(repo), controller.signal)[Symbol.asyncIterator]()
+
+    const first = await until(stream, () => true)
+    expect(first).toMatchObject({ kind: 'repository', head: { kind: 'unborn', name: 'main' }, stashCount: 0, truncated: false })
+    expect(paths(first, 'workingTree')).toEqual(['a.txt'])
+
+    // `git add` rewrites `.git/index`; the git-directory watch wakes the follow.
+    git(repo, 'add', 'a.txt')
+    const staging = performance.now()
+    const staged = await until(stream, snapshot => paths(snapshot, 'index').length > 0)
+    expect(performance.now() - staging).toBeLessThan(1_000)
+    expect(paths(staged, 'index')).toEqual(['a.txt'])
+    expect(paths(staged, 'workingTree')).toEqual([])
+
+    await writeFile(join(repo, 'b.txt'), 'b\n')
+    const refreshed = await ctx.sourceControl.refresh(scope(repo), controller.signal)
+    expect(paths(refreshed, 'workingTree')).toEqual(['b.txt'])
+    expect(paths(await until(stream, snapshot => paths(snapshot, 'workingTree').length > 0), 'workingTree')).toEqual(['b.txt'])
+    controller.abort()
+    expect((await stream.next()).done).toBe(true)
+  })
+
+  it('reports a directory outside any repository, and a Host without git', async () => {
+    const outside = await scratch()
+    const ctx = await boot()
+    expect(await ctx.sourceControl.refresh(scope(outside), AbortSignal.timeout(10_000))).toEqual({ kind: 'not-a-repository' })
+    const noGit = await boot()
+    vi.spyOn(noGit.subprocess, 'resolveExecutable').mockRejectedValue(new Error('git: not found'))
+    expect(await noGit.sourceControl.refresh(scope(outside), AbortSignal.timeout(10_000))).toEqual({ kind: 'git-missing' })
+  })
+})
+
+describe('followRepository', () => {
+  function bench(reads: SnapshotRead[]) {
+    const nudges = new Set<() => void>()
+    const watched: string[] = []
+    const closed: string[] = []
+    const deps: { -readonly [K in keyof FollowDeps]: FollowDeps[K] } = {
+      read: vi.fn((): Promise<SnapshotRead> => Promise.resolve(reads.shift() ?? { snapshot: { kind: 'not-a-repository' } })),
+      watch: (gitDir) => {
+        watched.push(gitDir)
+        return Promise.resolve(() => {
+          closed.push(gitDir)
+          return Promise.resolve()
+        })
+      },
+      subscribe: (nudge) => {
+        nudges.add(nudge)
+        return () => { nudges.delete(nudge) }
+      },
+      debounceMs: 0,
+      warn: vi.fn(),
+    }
+    return { deps, watched, closed, nudge: () => { for (const nudge of nudges) nudge() }, nudges }
+  }
+  const failed = (message: string): SnapshotRead => ({ snapshot: { kind: 'failed', message } })
+
+  it('skips an unchanged snapshot, follows the git directory, and releases everything on abort', async () => {
+    const { deps, watched, closed, nudge, nudges } = bench([
+      { snapshot: { kind: 'failed', message: 'one' }, gitDir: '/a/.git' },
+      { snapshot: { kind: 'failed', message: 'one' }, gitDir: '/a/.git' },
+      { snapshot: { kind: 'failed', message: 'two' }, gitDir: '/b/.git' },
+      failed('three'),
+    ])
+    const controller = new AbortController()
+    const stream = followRepository(deps, controller.signal)[Symbol.asyncIterator]()
+    expect((await stream.next()).value).toEqual({ kind: 'failed', message: 'one' })
+    // Two nudges before the next pull coalesce into one read, which repeats
+    // the snapshot and is not sent; the following nudge brings the change.
+    nudge()
+    nudge()
+    const next = stream.next()
+    await vi.waitFor(() => { expect(deps.read).toHaveBeenCalledTimes(2) })
+    nudge()
+    expect((await next).value).toEqual({ kind: 'failed', message: 'two' })
+    expect(deps.read).toHaveBeenCalledTimes(3)
+    expect(watched).toEqual(['/a/.git', '/b/.git'])
+    expect(closed).toEqual(['/a/.git'])
+    nudge()
+    expect((await stream.next()).value).toEqual({ kind: 'failed', message: 'three' })
+    expect(closed).toEqual(['/a/.git', '/b/.git'])
+    const pending = stream.next()
+    controller.abort()
+    expect((await pending).done).toBe(true)
+    expect(nudges.size).toBe(0)
+  })
+
+  it('keeps following when the git directory cannot be watched', async () => {
+    const { deps, nudge } = bench([{ snapshot: { kind: 'failed', message: 'one' }, gitDir: '/a/.git' }, failed('two')])
+    deps.watch = () => Promise.reject(new Error('watch unsupported'))
+    const controller = new AbortController()
+    const stream = followRepository(deps, controller.signal)[Symbol.asyncIterator]()
+    await stream.next()
+    expect(deps.warn).toHaveBeenCalledWith(expect.objectContaining({ message: 'watch unsupported' }))
+    nudge()
+    expect((await stream.next()).value).toEqual({ kind: 'failed', message: 'two' })
+    controller.abort()
+  })
+})

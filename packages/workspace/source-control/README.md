@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Reads a repository's git status for Source Control views without running any command the repository chose. A plain `git status` runs the repository's `core.fsmonitor` command, its configured clean filters, and the `post-index-change` hook; this package turns each off. It parses `git status --porcelain=v2` into the head (branch, upstream, ahead and behind), the stash count, and changes grouped as VS Code groups them: Merge Changes, Staged Changes, and Changes. The Files tab reads through it via `@squidharness/squid-workspace-changes`; the design is [spec 0006](../../../specs/workspace/0006-source-control-panel.md).
+Reads a repository's git status for Source Control views without running any command the repository chose. A plain `git status` runs the repository's `core.fsmonitor` command, its configured clean filters, and the `post-index-change` hook; this package turns each off. It parses `git status --porcelain=v2` into the head (branch, upstream, ahead and behind), the stash count, and changes grouped as VS Code groups them: Merge Changes, Staged Changes, and Changes. The Files tab reads through it via `@squidharness/squid-workspace-changes`, the Source Control view via `@squidharness/squid-api-source-control`; the design is [spec 0006](../../../specs/workspace/0006-source-control-panel.md).
 
 ## Table of Contents
 
@@ -25,11 +25,13 @@ Reads a repository's git status for Source Control views without running any com
 
 `readStatusRecords(git, cwd, options, signal)` and `readRepositoryStatus(git, cwd, options, signal)` take any runner that executes the git binary without a shell. Every command runs with `GIT_READ_ENV`: no terminal or credential prompt, no LFS download, no optional locks (so the index is never written and `post-index-change` never fires), command-line configuration cleared, and the C locale. A read runs three commands:
 
-1. `git rev-parse --show-toplevel` locates the repository. Git's "not a git repository" and "dubious ownership" refusals come back as `ScmUnavailable` values; other failures throw.
+1. `git rev-parse --show-toplevel --absolute-git-dir` locates the repository and its git directory, which a linked worktree keeps elsewhere. Git's "not a git repository" and "dubious ownership" refusals come back as `ScmUnavailable` values; other failures throw.
 2. `git config --show-scope -z --get-regexp ^filter\.` names every filter driver and the scope that defined it. `repositoryFilterDrivers` keeps the drivers defined in local or worktree configuration, including files that configuration includes. Drivers from system and global configuration, such as Git LFS, belong to the user and stay active. A driver name containing `=` cannot be overridden with `git -c`, so the read refuses with `UnsafeRepositoryConfigError`.
 3. `git status --porcelain=v2 -z --branch --show-stash` runs with `readHardeningArgs`: `core.fsmonitor=false`, `protocol.allow=never`, and, for each repository driver, empty `clean`, `smudge` and `process` commands with `required=false`.
 
 A status output larger than the runner's output cap throws `StatusOutputTooLargeError`, because the cap keeps only the tail and the branch headers are lost.
+
+`SubprocessGitRunner` runs git through the `subprocess` service without a shell, under a timeout and an output cap, and `resolveGitExecutable` finds git once, treating the macOS developer-tools stub as missing.
 
 -----
 
@@ -46,7 +48,7 @@ A status output larger than the runner's output cap throws `StatusOutputTooLarge
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- **Reads only** — this package does not stage, commit, switch branches or reach remotes; those operations and the `ctx.sourceControl` service are later phases of spec 0006.
+- **Reads only** — this package does not stage, commit, switch branches or reach remotes; those operations are later phases of spec 0006.
 - **The turn recorder is not hardened yet** — `@squidharness/squid-workspace-changes` still records turn snapshots with `git add` into a private index, which runs the repository's filters and monitor; moving it onto these settings is follow-up work.
 - **One repository per read** — nested repositories and submodule contents are not read; a submodule appears as one entry flagged `submodule`.
 

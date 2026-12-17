@@ -52,6 +52,8 @@ export interface StatusRecords extends ParsedStatus {
   readonly kind: 'repository'
   /** Absolute repository root. */
   readonly root: string
+  /** Absolute git directory: `.git` under the root, or elsewhere for a linked worktree. */
+  readonly gitDir: string
 }
 
 /**
@@ -69,14 +71,16 @@ export async function readStatusRecords(
   git: GitCommandRunner, cwd: string, options: StatusReadOptions, signal: AbortSignal,
 ): Promise<StatusRecords | ScmUnavailable> {
   const run = (args: readonly string[]) => git.run(args, { cwd, env: GIT_READ_ENV, signal })
-  const top = await run(['rev-parse', '--show-toplevel'])
+  const top = await run(['rev-parse', '--show-toplevel', '--absolute-git-dir'])
   if (top.exitCode !== 0) {
     const message = top.stderr.trim()
     if (/not a git repository/i.test(message)) return { kind: 'not-a-repository' }
     if (/dubious ownership/i.test(message)) return { kind: 'dubious-ownership', message }
     throw new Error(`git rev-parse failed: ${message}`)
   }
-  const root = resolve(cwd, top.stdout.trim())
+  const [topLevel = '', gitDirectory = ''] = top.stdout.split('\n')
+  const root = resolve(cwd, topLevel.trim())
+  const gitDir = gitDirectory.trim() === '' ? resolve(root, '.git') : resolve(cwd, gitDirectory.trim())
   const config = await run(FILTER_DRIVER_QUERY)
   // `git config --get-regexp` exits 1 when no key matches.
   if (config.exitCode !== 0 && config.exitCode !== 1) throw new Error(`git config failed: ${config.stderr.trim()}`)
@@ -88,7 +92,7 @@ export async function readStatusRecords(
   ])
   if (status.exitCode !== 0) throw new Error(`git status failed: ${status.stderr.trim()}`)
   if (status.truncated) throw new StatusOutputTooLargeError('git status output exceeded the output cap')
-  return { kind: 'repository', root, ...parseStatusV2(status.stdout, options.limit) }
+  return { kind: 'repository', root, gitDir, ...parseStatusV2(status.stdout, options.limit) }
 }
 
 /**

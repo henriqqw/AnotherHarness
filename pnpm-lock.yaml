@@ -1344,6 +1344,9 @@ importers:
       '@squidharness/squid-api-settings-controller':
         specifier: workspace:*
         version: link:../settings-controller
+      '@squidharness/squid-api-source-control':
+        specifier: workspace:*
+        version: link:../source-control
       '@squidharness/squid-api-terminal-controller':
         specifier: workspace:*
         version: link:../terminal-controller
@@ -1625,6 +1628,43 @@ importers:
       '@squidharness/squid-settings':
         specifier: workspace:*
         version: link:../../settings/settings
+      '@squidharness/squid-typert-protocol':
+        specifier: workspace:*
+        version: link:../../typert/protocol
+
+  packages/api/source-control:
+    dependencies:
+      '@squidharness/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+      '@squidharness/squid-source-control':
+        specifier: workspace:*
+        version: link:../../workspace/source-control
+    devDependencies:
+      '@squidharness/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@squidharness/squid-agent':
+        specifier: workspace:*
+        version: link:../../core/agent
+      '@squidharness/squid-api-workspace-files':
+        specifier: workspace:*
+        version: link:../workspace-files
+      '@squidharness/squid-fs':
+        specifier: workspace:*
+        version: link:../../fs/fs
+      '@squidharness/squid-fs-local':
+        specifier: workspace:*
+        version: link:../../fs/fs-local
+      '@squidharness/squid-session':
+        specifier: workspace:*
+        version: link:../../core/session
+      '@squidharness/squid-subprocess':
+        specifier: workspace:*
+        version: link:../../subprocess/subprocess
+      '@squidharness/squid-subprocess-local':
+        specifier: workspace:*
+        version: link:../../subprocess/subprocess-local
       '@squidharness/squid-typert-protocol':
         specifier: workspace:*
         version: link:../../typert/protocol
@@ -2589,6 +2629,9 @@ importers:
       '@squidharness/squid-api-settings-controller':
         specifier: workspace:*
         version: link:../../api/settings-controller
+      '@squidharness/squid-api-source-control':
+        specifier: workspace:*
+        version: link:../../api/source-control
       '@squidharness/squid-api-terminal-controller':
         specifier: workspace:*
         version: link:../../api/terminal-controller
@@ -2760,6 +2803,9 @@ importers:
       '@squidharness/squid-client-ui-sidebar-right':
         specifier: workspace:*
         version: link:../../client/ui-sidebar-right
+      '@squidharness/squid-client-ui-sidebar-source-control':
+        specifier: workspace:*
+        version: link:../../client/ui-sidebar-source-control
       '@squidharness/squid-client-ui-sidebar-terminal':
         specifier: workspace:*
         version: link:../../client/ui-sidebar-terminal
@@ -6205,6 +6251,69 @@ importers:
       zod:
         specifier: ^4.4.3
         version: 4.4.3
+
+  packages/client/ui-sidebar-source-control:
+    devDependencies:
+      '@squidharness/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@squidharness/squid-api-remotes':
+        specifier: workspace:*
+        version: link:../../api/remotes
+      '@squidharness/squid-api-session-controller':
+        specifier: workspace:*
+        version: link:../../api/session-controller
+      '@squidharness/squid-api-source-control':
+        specifier: workspace:*
+        version: link:../../api/source-control
+      '@squidharness/squid-client-locale':
+        specifier: workspace:*
+        version: link:../locale
+      '@squidharness/squid-client-shortcuts':
+        specifier: workspace:*
+        version: link:../shortcuts
+      '@squidharness/squid-client-test-runtime':
+        specifier: workspace:*
+        version: link:../../test-support/client-runtime
+      '@squidharness/squid-client-ui-primitives':
+        specifier: workspace:*
+        version: link:../ui-primitives
+      '@squidharness/squid-client-ui-renderer':
+        specifier: workspace:*
+        version: link:../ui-renderer
+      '@squidharness/squid-client-ui-session':
+        specifier: workspace:*
+        version: link:../ui-session
+      '@squidharness/squid-client-ui-sidebar-right':
+        specifier: workspace:*
+        version: link:../ui-sidebar-right
+      '@squidharness/squid-client-ui-slots':
+        specifier: workspace:*
+        version: link:../ui-slots
+      '@squidharness/squid-session':
+        specifier: workspace:*
+        version: link:../../core/session
+      '@squidharness/squid-util-workspace-path':
+        specifier: workspace:*
+        version: link:../../util/workspace-path
+      '@testing-library/react':
+        specifier: ^16.3.3
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@types/react':
+        specifier: ~18.3.1
+        version: 18.3.31
+      '@types/react-dom':
+        specifier: ~18.3.0
+        version: 18.3.7(@types/react@18.3.31)
+      clsx:
+        specifier: ^2.0.0
+        version: 2.1.1
+      react:
+        specifier: ^18.2.0
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.2.0
+        version: 18.3.1(react@18.3.1)
 
   packages/client/ui-sidebar-terminal:
     devDependencies:
@@ -15830,7 +15939,11 @@ importers:
         specifier: workspace:*
         version: link:../../session/working-directory
 
-  packages/workspace/source-control: {}
+  packages/workspace/source-control:
+    devDependencies:
+      '@squidharness/squid-subprocess':
+        specifier: workspace:*
+        version: link:../../subprocess/subprocess
 
   packages/workspace/workspace:
     dependencies:

@@ -1,0 +1,40 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/api/source-control/README.md
+/:
+  en: 06b4de7d14ea196a
+  zh: 1ee06012147eb326
+/squidharness-squid-api-source-control:
+  en: 0dc46369e998efcc
+  zh: 898d1300b191d429
+/squidharness-squid-api-source-control/summary:
+  en: 2ae6c5339bab61b3
+  zh: 5b47a68186c4edf0
+/squidharness-squid-api-source-control/table-of-contents:
+  en: dcb583a860af8206
+  zh: 214cfb13cb37bec5
+/squidharness-squid-api-source-control/use-this-package:
+  en: ffc21b64bd14e90b
+  zh: 57e153f69ac66743
+/squidharness-squid-api-source-control/configuration:
+  en: c564d6231a4b88a8
+  zh: 6f89b9c1e44d3f54
+/squidharness-squid-api-source-control/understand-the-implementation:
+  en: c22d31bf408af27f
+  zh: d832692e5103096a
+/squidharness-squid-api-source-control/further-exploration:
+  en: a542b7eadfe90fea
+  zh: dfbc212ea8d20551
+/squidharness-squid-api-source-control/model-experience:
+  en: 7b772fc8acc2ce3e
+  zh: d1ea7601571ee44b
+/squidharness-squid-api-source-control/model-experience/kv-cache-effect:
+  en: 8c08abf4b12292c6
+  zh: 8053c46a7f7d3459
+/squidharness-squid-api-source-control/known-limitations-and-deferred-work:
+  en: 8e728c684961a8b7
+  zh: 4a903db660a0647b
+/squidharness-squid-api-source-control/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

@@ -30,3 +30,21 @@ export function GuideArtworkFiles({ size = 36, className }: IconProps) {
     </svg>
   )
 }
+
+/**
+ * Render fixed-palette artwork for a sidebar guide entry.
+ * @param props - canvas size and layout class supplied by the guide.
+ * @returns an ornamental SVG hidden from assistive technology.
+ */
+export function GuideArtworkSourceControl({ size = 36, className }: IconProps) {
+  return (
+    <svg width={size} height={size} className={className} aria-hidden="true" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(6 6) scale(1.5)" stroke="#F58A4E" strokeWidth="1.32">
+        <path d="M1.01503 8.0001L5.6964 8.0001C6.41913 8.0001 6.78049 8.0001 7.12115 7.91951C7.4232 7.84804 7.71233 7.73014 7.97821 7.57C8.27809 7.38939 8.5364 7.13669 9.05303 6.63129L11.3281 4.40564" />
+        <path d="M1.01221 7.9999L5.6964 7.9999C6.41913 7.9999 6.78049 7.9999 7.12115 8.08049C7.4232 8.15196 7.71233 8.26986 7.97821 8.43C8.27809 8.61061 8.5364 8.86331 9.05303 9.36871L11.3281 11.5944" />
+        <circle cx="12.4502" cy="3.3079" r="1.56962" fill="#F58A4E" />
+        <circle cx="12.4502" cy="12.6921" r="1.56962" fill="#F58A4E" />
+      </g>
+    </svg>
+  )
+}

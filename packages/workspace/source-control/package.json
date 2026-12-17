@@ -30,5 +30,11 @@
     "lib/types/**/*.js",
     "lib/types/**/*.d.ts"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "peerDependencies": {
+    "@squidharness/squid-subprocess": "workspace:*"
+  },
+  "devDependencies": {
+    "@squidharness/squid-subprocess": "workspace:*"
+  }
 }

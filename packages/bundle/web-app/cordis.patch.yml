@@ -128,6 +128,11 @@
       name: '@squidharness/squid-api-terminal-controller'
     - id: workspace-files
       name: '@squidharness/squid-api-workspace-files'
+    # Source Control reads (specs/workspace/0006): the Session workspace's git
+    # repository, read without running repository-chosen commands and followed
+    # live. It resolves Sessions through workspace-files' scope lookup.
+    - id: source-control
+      name: '@squidharness/squid-api-source-control'
 
     # The Schedule service owns the task store and delivers each due occurrence
     # as a follow-up in its original Session. The clock reading and the four
@@ -344,6 +349,9 @@
     # The right Sidebar's workspace file tree tab type.
     - id: ui-sidebar-files
       name: '@squidharness/squid-client-ui-sidebar-files'
+    # The right Sidebar's Source Control tab type (Ctrl/Cmd+Shift+G).
+    - id: ui-sidebar-source-control
+      name: '@squidharness/squid-client-ui-sidebar-source-control'
 
     - id: ui-settings
       name: '@squidharness/squid-client-ui-settings'
