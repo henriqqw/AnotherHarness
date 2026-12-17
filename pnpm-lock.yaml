@@ -7721,6 +7721,19 @@ importers:
         specifier: workspace:*
         version: link:../../host/webserver
 
+  packages/credentials/zen-pool:
+    dependencies:
+      '@squidharness/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@squidharness/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@squidharness/cordis-plugin-loader':
+        specifier: workspace:~
+        version: link:../../../vendor/loader
+
   packages/deliverables/tool-present:
     dependencies:
       '@squidharness/schemastery':
@@ -11522,6 +11535,38 @@ importers:
         specifier: workspace:*
         version: link:../llm
 
+  packages/llm/llm-zen:
+    dependencies:
+      '@squidharness/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@squidharness/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@squidharness/cordis-plugin-loader':
+        specifier: workspace:~
+        version: link:../../../vendor/loader
+      '@squidharness/squid-llm':
+        specifier: workspace:*
+        version: link:../llm
+
+  packages/llm/llm-zen-retry:
+    dependencies:
+      '@squidharness/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@squidharness/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@squidharness/cordis-plugin-loader':
+        specifier: workspace:~
+        version: link:../../../vendor/loader
+      '@squidharness/squid-llm':
+        specifier: workspace:*
+        version: link:../llm
+
   packages/llm/plugin-package-inventory-deepseek:
     dependencies:
       '@squidharness/schemastery':
@@ -12133,6 +12178,19 @@ importers:
       '@squidharness/squid-subprocess-local':
         specifier: workspace:*
         version: link:../../subprocess/subprocess-local
+
+  packages/sandbox/zen-lane:
+    dependencies:
+      '@squidharness/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@squidharness/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@squidharness/cordis-plugin-loader':
+        specifier: workspace:~
+        version: link:../../../vendor/loader
 
   packages/schedule/schedule:
     dependencies:

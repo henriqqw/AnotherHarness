@@ -149,6 +149,34 @@
     # mode control and the failure-row buttons.
     - id: llm-limit-resume
       name: '@squidharness/squid-llm-limit-resume'
+    # Zen LLM adapter: Claude.ai web interface via the SQUID LLM seam.
+    - id: llm-zen
+      name: '@squidharness/squid-llm-zen'
+      config:
+        impersonateTLS: true
+        enableModelFallback: true
+
+    # Zen network routing: Warp or Tor IP rotation for Zen requests.
+    - id: zen-lane
+      name: '@squidharness/squid-zen-lane'
+      config:
+        strategy: 'warp'
+        fallbackStrategy: 'tor'
+        probeBeforeUse: true
+
+    # Zen account pool: multi-account rotation for Claude.ai web access.
+    - id: zen-pool
+      name: '@squidharness/squid-zen-pool'
+      config:
+        maxAccounts: 10
+        rotationStrategy: 'least-used'
+
+    # Zen retry orchestrator: IP and account rotation on rate-limit or quota.
+    - id: llm-zen-retry
+      name: '@squidharness/squid-llm-zen-retry'
+      config:
+        enableIpRotation: true
+        enableAccountRotation: true
 
     # Configuration-surface reads and writes over Typert Remote. Each method
     # reports an actionable error when its settings-domain provider is absent.
