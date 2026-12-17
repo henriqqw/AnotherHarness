@@ -1,6 +1,6 @@
 /** Working-tree git status for source-control decorations in file trees. */
 import { mkdir, realpath, rm, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@squidharness/cordis'
 import SessionStore from '@squidharness/squid-session'
@@ -8,7 +8,9 @@ import LocalSubprocessRuntime from '@squidharness/squid-subprocess-local'
 import LocalFileSystem from '@squidharness/squid-fs-local'
 import * as WorkspaceChanges from '../src/index.ts'
 import type { GitRunner, GitRunResult } from '../src/git.ts'
-import { parsePorcelain, readGitStatus, stateOf } from '../src/status.ts'
+import type { StatusRecord } from '@squidharness/squid-source-control'
+import { toPosix } from '../src/paths.ts'
+import { readGitStatus, stateOf, stateOfRecord } from '../src/status.ts'
 import { git, scratchDir } from './support.ts'
 
 const cleanups: Array<() => Promise<unknown>> = []
@@ -38,26 +40,34 @@ describe('git status parsing', () => {
     ])
   })
 
-  it('resolves paths against the repository root and caps the entries', () => {
-    expect(parsePorcelain(' M src/a.ts\0?? new.txt\0', '/repo', 10)).toEqual({
-      entries: [{ absolutePath: '/repo/src/a.ts', state: 'modified' }, { absolutePath: '/repo/new.txt', state: 'untracked' }],
-      truncated: false,
-    })
-    expect(parsePorcelain(' M a\0 M b\0', '/repo', 1)).toEqual({ entries: [{ absolutePath: '/repo/a', state: 'modified' }], truncated: true })
-    expect(parsePorcelain('', '/repo', 1)).toEqual({ entries: [], truncated: false })
+  it('letters hardened status records, keeping the legacy states', () => {
+    const record = (kind: StatusRecord['kind'], xy: string): StatusRecord => ({ kind, xy, path: 'p', submodule: false })
+    expect([
+      record('ordinary', '.M'), record('ordinary', 'A.'), record('ordinary', 'AM'), record('ordinary', '.D'),
+      record('ordinary', 'MD'), record('ordinary', '.T'), record('unmerged', 'UU'), record('untracked', '??'),
+    ].map(stateOfRecord)).toEqual(['modified', 'added', 'added', 'deleted', 'deleted', 'modified', 'conflicted', 'untracked'])
   })
 
-  it('throws git failures other than "not a repository" and marks a cut output as truncated', async () => {
+  it('reads through the hardened reader, throws other git failures, and reports a capped output as truncated', async () => {
     const result = (exitCode: number, stdout = '', stderr = '', truncated = false): GitRunResult => ({ exitCode, stdout, stderr, truncated })
-    const runner = (...results: GitRunResult[]): GitRunner => {
-      const fake: Pick<GitRunner, 'run'> = { run: vi.fn(() => Promise.resolve(results.shift()!)) }
-      return fake as GitRunner
+    const runner = (...results: GitRunResult[]) => {
+      const run = vi.fn((_args: readonly string[]) => Promise.resolve(results.shift()!))
+      const fake: Pick<GitRunner, 'run'> = { run }
+      return { git: fake as GitRunner, run }
     }
-    await expect(readGitStatus(runner(result(1, '', 'broken')), '/repo', 10, signal)).rejects.toThrow('git rev-parse failed: broken')
-    await expect(readGitStatus(runner(result(0, '/repo\n'), result(1, '', 'locked')), '/repo', 10, signal))
+    const head = '# branch.oid (initial)\0# branch.head main\0'
+    await expect(readGitStatus(runner(result(1, '', 'broken')).git, '/repo', 10, signal)).rejects.toThrow('git rev-parse failed: broken')
+    await expect(readGitStatus(runner(result(0, '/repo\n'), result(1), result(1, '', 'locked')).git, '/repo', 10, signal))
       .rejects.toThrow('git status failed: locked')
-    expect(await readGitStatus(runner(result(0, '/repo\n'), result(0, ' M a\0', '', true)), '/repo', 10, signal))
-      .toEqual({ repository: true, entries: [{ absolutePath: '/repo/a', state: 'modified' }], truncated: true })
+    expect(await readGitStatus(runner(result(128, '', 'fatal: detected dubious ownership in repository')).git, '/repo', 10, signal))
+      .toEqual({ repository: false, entries: [], truncated: false })
+    expect(await readGitStatus(runner(result(0, '/repo\n'), result(1), result(0, '? a\0', '', true)).git, '/repo', 10, signal))
+      .toEqual({ repository: true, entries: [], truncated: true })
+    const hardened = runner(result(0, '/repo\n'), result(0, 'local\0filter.x.clean\nevil\0'), result(0, `${head}1 .M N... 100644 100644 100644 ${'a'.repeat(40)} ${'a'.repeat(40)} src/a b.ts\0? n\0`))
+    expect(await readGitStatus(hardened.git, '/repo', 1, signal)).toEqual({
+      repository: true, entries: [{ absolutePath: toPosix(resolve('/repo', 'src/a b.ts')), state: 'modified' }], truncated: true,
+    })
+    expect(hardened.run.mock.calls[2]![0]).toEqual(expect.arrayContaining(['core.fsmonitor=false', 'filter.x.clean=', '--porcelain=v2', '--no-renames']))
   })
 })
 
@@ -79,13 +89,14 @@ describe('workspaceChanges.status', () => {
     await writeFile(join(cwd, 'debug.log'), 'ignored\n')
     const ctx = await boot()
     const status = await ctx.workspaceChanges.status(join(cwd, 'src'), signal)
+    const root = toPosix(cwd)
     expect(status.repository).toBe(true)
     expect(status.truncated).toBe(false)
     expect([...status.entries].sort((a, b) => a.absolutePath.localeCompare(b.absolutePath))).toEqual([
-      { absolutePath: `${cwd}/gone.txt`, state: 'deleted' },
-      { absolutePath: `${cwd}/new.txt`, state: 'untracked' },
-      { absolutePath: `${cwd}/src/a.ts`, state: 'modified' },
-      { absolutePath: `${cwd}/staged.txt`, state: 'added' },
+      { absolutePath: `${root}/gone.txt`, state: 'deleted' },
+      { absolutePath: `${root}/new.txt`, state: 'untracked' },
+      { absolutePath: `${root}/src/a.ts`, state: 'modified' },
+      { absolutePath: `${root}/staged.txt`, state: 'added' },
     ])
   })
 

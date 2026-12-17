@@ -25,6 +25,7 @@ The workspace family lets a host product keep an ordered list of named projects 
 | Package | Role | ctx key |
 |---|---|---|
 | [`workspace`](workspace/README.md) | Provides named, ordered projects with the sessions that ran in each directory | `ctx.workspaceRegistry` |
+| [`source-control`](source-control/README.md) | Reads a repository's git status without running the repository's own commands, grouped for Source Control views | none (library) |
 
 -----
 

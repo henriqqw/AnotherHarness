@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/workspace/source-control/README.md
+/:
+  en: 05d9856167d6f7bd
+  zh: ef9ce008d8a4aa77
+/squidharness-squid-source-control:
+  en: 710e576b45073f08
+  zh: 1e6fedb0d1219f52
+/squidharness-squid-source-control/summary:
+  en: f76a905ba957e149
+  zh: 8ba0306f6e0bd1c2
+/squidharness-squid-source-control/table-of-contents:
+  en: 0538ca51b449122b
+  zh: 53879abd31790fa8
+/squidharness-squid-source-control/hardened-reads:
+  en: c2507d73c2f1f637
+  zh: f851be008f0f0821
+/squidharness-squid-source-control/status-model:
+  en: 42e9503e75559457
+  zh: d599f089e9e02201
+/squidharness-squid-source-control/known-limitations-and-deferred-work:
+  en: 8d4b182451cf2069
+  zh: 8977f81d8d7ca643
+/squidharness-squid-source-control/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

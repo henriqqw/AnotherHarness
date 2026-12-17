@@ -429,6 +429,8 @@
       "@squidharness/squid-llm-replay": ["./packages/test-support/llm-replay/src"],
       "@squidharness/squid-llm-retry": ["./packages/llm/llm-retry/src"],
       "@squidharness/squid-llm-vision-bridge": ["./packages/llm/llm-vision-bridge/src"],
+      "@squidharness/squid-llm-zen": ["./packages/llm/llm-zen/src"],
+      "@squidharness/squid-llm-zen-retry": ["./packages/llm/llm-zen-retry/src"],
       "@squidharness/squid-loader-smoke": ["./packages/test-support/loader-smoke/src"],
       "@squidharness/squid-lsp": ["./packages/lsp/lsp/src"],
       "@squidharness/squid-lsp-stdio": ["./packages/lsp/lsp-stdio/src"],
@@ -491,6 +493,7 @@
       "@squidharness/squid-skill-catalog": ["./packages/skill/skill-catalog/src"],
       "@squidharness/squid-skill-filesystem": ["./packages/skill/skill-filesystem/src"],
       "@squidharness/squid-skill-office": ["./packages/skill/skill-office/src"],
+      "@squidharness/squid-source-control": ["./packages/workspace/source-control/src"],
       "@squidharness/squid-spill": ["./packages/spill/spill/src"],
       "@squidharness/squid-spill-local": ["./packages/spill/spill-local/src"],
       "@squidharness/squid-spill-policy": ["./packages/spill/spill-policy/src"],
@@ -558,7 +561,9 @@
       "@squidharness/squid-workflow-ptc": ["./packages/workflow/workflow-ptc/src"],
       "@squidharness/squid-working-directory": ["./packages/session/working-directory/src"],
       "@squidharness/squid-workspace": ["./packages/workspace/workspace/src"],
-      "@squidharness/squid-workspace-changes": ["./packages/deliverables/workspace-changes/src"]
+      "@squidharness/squid-workspace-changes": ["./packages/deliverables/workspace-changes/src"],
+      "@squidharness/squid-zen-lane": ["./packages/sandbox/zen-lane/src"],
+      "@squidharness/squid-zen-pool": ["./packages/credentials/zen-pool/src"]
       // END generated package aliases
     }
   }

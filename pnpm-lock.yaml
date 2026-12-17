@@ -7785,6 +7785,9 @@ importers:
       '@squidharness/schemastery':
         specifier: link:../../../vendor/schemastery
         version: link:../../../vendor/schemastery
+      '@squidharness/squid-source-control':
+        specifier: workspace:*
+        version: link:../../workspace/source-control
       diff:
         specifier: ^9.0.0
         version: 9.0.0
@@ -15826,6 +15829,8 @@ importers:
       '@squidharness/squid-working-directory':
         specifier: workspace:*
         version: link:../../session/working-directory
+
+  packages/workspace/source-control: {}
 
   packages/workspace/workspace:
     dependencies:

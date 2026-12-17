@@ -36,6 +36,7 @@
   ],
   "dependencies": {
     "@squidharness/schemastery": "workspace:~",
+    "@squidharness/squid-source-control": "workspace:*",
     "diff": "^9.0.0"
   },
   "peerDependencies": {
