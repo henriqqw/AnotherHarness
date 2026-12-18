@@ -15,7 +15,7 @@ import type {} from '@squidharness/squid-client-ui-session/client'
 import type {} from '@squidharness/squid-client-ui-sidebar-right/client'
 import { DELIVERABLES_NS } from '@squidharness/squid-client-ui-deliverables/client'
 import {
-  SCM_DIFF_ID, scmDiffDefinition, SOURCE_CONTROL_COMMAND, SOURCE_CONTROL_ID, SOURCE_CONTROL_KIND, sourceControlDefinition,
+  SCM_DIFF_ID, scmDiffDefinition, SOURCE_CONTROL_ID, sourceControlDefinition, sourceControlShortcut,
 } from './definition.tsx'
 import { DiffBody } from './DiffBody.tsx'
 import { en, zh } from './locales.ts'
@@ -28,8 +28,10 @@ export type { SourceControlInjected, SourceControlRemote } from './remote.ts'
 export type { SourceControlBodyProps } from './SourceControlBody.tsx'
 export type { DiffBodyInjected, DiffBodyProps } from './DiffBody.tsx'
 export { parseScmDiffAddress, scmDiffAddress } from './diff-address.ts'
+export type { SourceControlCommandSidebar } from './definition.tsx'
 export type { ScmDiffCoordinates } from './diff-address.ts'
-export type { ScmGroupId, ScmGroupView, ScmTone } from './model.ts'
+export type { ScmGroupId, ScmGroupView, ScmRow, ScmTone, ScmTreeNode, ScmViewMode } from './model.ts'
+export type { SourceControlTitleProps } from './SourceControlTitle.tsx'
 
 /** This package's copy namespace. */
 const NS = 'sidebarSourceControl'
@@ -44,22 +46,7 @@ export const inject = ['slots', 'locale', 'sidebarRightTabs', 'sidebarRight', 'r
 export function apply(ctx: ClientContext): void {
   const t = ctx.locale.bind(NS)
   ctx.inject(['shortcuts'], (ctx) => {
-    ctx.effect(() => ctx.shortcuts.register({
-      id: SOURCE_CONTROL_COMMAND, label: () => t('guide.title'), aliases: ['source control', 'git', 'scm'],
-      defaults: {
-        'desktop:macos': { code: 'KeyG', modifiers: ['primary', 'shift'] },
-        'desktop:windows': { code: 'KeyG', modifiers: ['primary', 'shift'] },
-        'desktop:linux': { code: 'KeyG', modifiers: ['primary', 'shift'] },
-        'web:macos': { code: 'KeyG', modifiers: ['primary', 'shift', 'alt'] },
-        'web:windows': { code: 'KeyG', modifiers: ['primary', 'shift', 'alt'] },
-      },
-      regions: ['page', 'editable', 'terminal'], modals: [],
-      resolve: ({ target: element }) => {
-        const target = ctx.sidebarRight.commandTarget(element)
-        if (target === undefined) return { status: 'blocked', reason: t('shortcut.noSession') }
-        return { status: 'handled', run: () => { ctx.sidebarRight.openTabFromTarget(SOURCE_CONTROL_KIND, target) } }
-      },
-    }), 'ui-sidebar-source-control: shortcut')
+    ctx.effect(() => ctx.shortcuts.register(sourceControlShortcut(t, ctx.sidebarRight)), 'ui-sidebar-source-control: shortcut')
   })
   ctx.effect(() => ctx.sidebarRightTabs.register(sourceControlDefinition(t)), 'ui-sidebar-source-control: type')
   ctx.effect(() => ctx.sidebarRightTabs.register(scmDiffDefinition(t)), 'ui-sidebar-source-control: diff type')
@@ -70,7 +57,7 @@ export function apply(ctx: ClientContext): void {
     SourceControlBody,
   )), 'ui-sidebar-source-control: body')
   ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab.title', () => ctx.slots.register(
-    { name: 'sidebar.right.pane.tab.title', key: SOURCE_CONTROL_ID },
+    { name: 'sidebar.right.pane.tab.title', key: SOURCE_CONTROL_ID, locale: NS },
     SourceControlTitle,
   )), 'ui-sidebar-source-control: title')
   // FileDiff speaks the review tab's copy, so the comparison body also receives that namespace.

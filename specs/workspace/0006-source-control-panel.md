@@ -216,7 +216,7 @@ Enabled in the `web-app` bundle (Web and Desktop) as three rows: `source-control
 2. **Read-only panel**, in two parts.
    - **2a** — BFF `follow` and `refresh` with the refresh triggers, client tab with groups, rows, header with branch and sync counts, empty and error states, Ctrl/Cmd+Shift+G, icons; a row opens the file (AC-4, part of AC-14).
    - **2b** — diff tabs through an `scm-diff` resource with the diff half of AC-1 (AC-1 diff, AC-11, AC-12). The BFF's `diff` reads repository sides with `git cat-file blob` and the working side through `ctx.fs` without following symbolic links; the tab draws `FileDiff`, which `ui-deliverables` now exports. A row opens its comparison, and an inline Open File button opens the file.
-   - **2c** — the list/tree toggle and the keyboard and accessibility pass (AC-14).
+   - **2c** — the list/tree toggle and the keyboard and accessibility pass (AC-14). The rows form one ARIA tree with a single tab stop; tree mode compacts single-child folder chains as VS Code does; the row context menu carries every row action; the chip shows the change count.
 3. **Local write operations** — trust store and prompt, stage/unstage/discard, commit box, commit and amend, primary button states, operation queue (AC-5 to AC-9, AC-13).
 4. **Branches and remotes** — branch picker, checkout and create, fetch, pull, push, publish, sync, stash and pop, abort (AC-10).
 5. **Follow-up specs** — commit graph with incoming/outgoing commits, hunk and line staging from the diff gutter, conflict resolution in the editor, commit message generation with the Session's model.
@@ -238,4 +238,4 @@ Enabled in the `web-app` bundle (Web and Desktop) as three rows: `source-control
 | AC-11 | `packages/client/ui-sidebar-source-control/tests/diff.client.spec.tsx`, `packages/workspace/source-control/tests/diff.spec.ts` | ☑ |
 | AC-12 | `packages/api/source-control/tests/follow.spec.ts` (reads only; phase 4 extends it to the network operations) | ☑ |
 | AC-13 | `packages/workspace/source-control/tests/queue.host.spec.ts` | ☐ |
-| AC-14 | `packages/client/ui-sidebar-source-control/tests/a11y.client.spec.tsx` | ☐ |
+| AC-14 | `packages/client/ui-sidebar-source-control/tests/a11y.client.spec.tsx` | ☑ |

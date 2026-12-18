@@ -4,8 +4,8 @@
  * entry. `scm-diff` is a viewer of the `squid-resource://scm-diff/…` addresses
  * a row mints, one comparison per tab, named as VS Code names them.
  */
-import type { ShortcutCommandId } from '@squidharness/squid-client-shortcuts/client'
-import type { SidebarRightTabDefinition } from '@squidharness/squid-client-ui-sidebar-right/client'
+import type { ShortcutCommand, ShortcutCommandId } from '@squidharness/squid-client-shortcuts/client'
+import type { SidebarRightTabDefinition, SidebarRightTarget } from '@squidharness/squid-client-ui-sidebar-right/client'
 import type { TranslateNS } from '@squidharness/squid-client-locale/client'
 import { GuideArtworkSourceControl } from '@squidharness/squid-client-ui-primitives'
 import { parseScmDiffAddress } from './diff-address.ts'
@@ -65,6 +65,40 @@ export function scmDiffDefinition(t: TranslateNS<'sidebarSourceControl'>): Sideb
       const coordinates = parseScmDiffAddress(address)
       if (coordinates === undefined) return address
       return t('diff.title', { file: splitPath(coordinates.path).name, side: t(`diff.side.${coordinates.side}`) })
+    },
+  }
+}
+
+/** The right Sidebar calls the command needs. */
+export interface SourceControlCommandSidebar {
+  /** @param element - the input element of the gesture. @returns the Session pane the command acts on. */
+  commandTarget(element: Element | null): SidebarRightTarget | undefined
+  /** @param kind - the tab type. @param target - the Session pane to open it in. */
+  openTabFromTarget(kind: string, target: SidebarRightTarget): void
+}
+
+/**
+ * The command that opens or focuses the tab: Ctrl/Cmd+Shift+G on Desktop, as
+ * in VS Code; the Web adds Alt because the browser owns Ctrl+Shift+G.
+ * @param t - namespace-bound translate.
+ * @param sidebar - the right Sidebar, which resolves the Session to open the tab in.
+ * @returns the shortcut command to register.
+ */
+export function sourceControlShortcut(t: TranslateNS<'sidebarSourceControl'>, sidebar: SourceControlCommandSidebar): ShortcutCommand {
+  return {
+    id: SOURCE_CONTROL_COMMAND, label: () => t('guide.title'), aliases: ['source control', 'git', 'scm'],
+    defaults: {
+      'desktop:macos': { code: 'KeyG', modifiers: ['primary', 'shift'] },
+      'desktop:windows': { code: 'KeyG', modifiers: ['primary', 'shift'] },
+      'desktop:linux': { code: 'KeyG', modifiers: ['primary', 'shift'] },
+      'web:macos': { code: 'KeyG', modifiers: ['primary', 'shift', 'alt'] },
+      'web:windows': { code: 'KeyG', modifiers: ['primary', 'shift', 'alt'] },
+    },
+    regions: ['page', 'editable', 'terminal'], modals: [],
+    resolve: ({ target: element }) => {
+      const target = sidebar.commandTarget(element)
+      if (target === undefined) return { status: 'blocked', reason: t('shortcut.noSession') }
+      return { status: 'handled', run: () => { sidebar.openTabFromTarget(SOURCE_CONTROL_KIND, target) } }
     },
   }
 }

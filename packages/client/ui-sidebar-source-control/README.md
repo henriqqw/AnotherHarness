@@ -30,14 +30,16 @@ See a Session workspace's git changes the way VS Code's Source Control view show
 - **The body and chip title** — the keyed `sidebar.right.pane.tab` and `sidebar.right.pane.tab.title` seats under that id.
 - **The comparison type** — kind `scm-diff`, id `@squidharness/squid-client-ui-sidebar-source-control/diff`, band `builtin`, claiming `squid-resource://scm-diff/session/<session>/<side>/<path>[/<source>]`. Its title is the file name and the side, as VS Code names a comparison: `a.ts (Working Tree)`, `a.ts (Index)`, `a.ts (Merge)`.
 
-Source files under `src/client/`: `definition.tsx` (both types), `remote.ts` (the follow, refresh and diff calls), `diff-address.ts` (comparison addresses), `DiffBody.tsx` (the comparison), `model.ts` (groups, letters and tones), `SourceControlBody.tsx` (what it draws), `SourceControlTitle.tsx` (the chip title), `locales.ts` (what it says), and `index.ts` (the wiring).
+Source files under `src/client/`: `definition.tsx` (both types), `remote.ts` (the follow, refresh and diff calls), `diff-address.ts` (comparison addresses), `DiffBody.tsx` (the comparison), `model.ts` (groups, letters, tones, the folder tree and keyboard moves), `ScmTree.tsx` (the rows as an ARIA tree), `view-state.ts` (the list/tree choice and the chip count), `SourceControlBody.tsx` (what it draws), `SourceControlTitle.tsx` (the chip title), `locales.ts` (what it says), and `index.ts` (the wiring).
 
 -----
 
 <a id="the-view"></a>
 ## The view
 
-A 38px header shows the branch (or the detached commit, or the unborn branch's name), `↓behind ↑ahead` when an upstream is tracked, the stash count when there are stashes, and Refresh, which also answers the page refresh shortcut. Below it, Merge Changes appears only when there are conflicts, Staged Changes only when something is staged, and Changes always; each group collapses from its header and shows its count. A row shows the file icon, the name in its status colour, the directory, and the letter VS Code uses: `M`, `A`, `D`, `R`, `C`, `T`, `U`, or `!` for a conflict. Its accessible name is "file, status, group". Clicking a row opens its comparison; the Open File button that appears on hover or keyboard focus opens the file itself. A submodule has no comparison to open.
+A 38px header shows the branch (or the detached commit, or the unborn branch's name), `↓behind ↑ahead` when an upstream is tracked, the stash count when there are stashes, the list/tree toggle, and Refresh, which also answers the page refresh shortcut. Below it, Merge Changes appears only when there are conflicts, Staged Changes only when something is staged, and Changes always; each group collapses from its header and shows its count. A row shows the file icon, the name in its status colour, the directory (list mode), a rename's source, and the letter VS Code uses: `M`, `A`, `D`, `R`, `C`, `T`, `U`, or `!` for a conflict, with the status spelled out in its tooltip. Its accessible name is "file, status, group". Clicking a row opens its comparison; the Open File button that appears on hover or keyboard focus opens the file itself, and the context menu adds Open Changes and Copy Path. A submodule has no comparison to open.
+
+Tree mode groups the rows under folders and merges a chain of single-child folders into one row, as VS Code compacts them; the choice is kept in browser storage for every Source Control tab. The rows form one ARIA `tree` with a single tab stop: Up and Down walk the visible rows, Left collapses a group or folder or climbs to it, Right expands, Home and End jump, Enter opens a comparison or toggles a container, and Shift+F10 or the context-menu key opens the row's menu. The chip reads `Source Control · 4` while there are changes.
 
 Each state without changes has its own line: no workspace, reading, git missing, not a repository, Git's dubious-ownership refusal, a failed read, and no changes. The view re-reads when the window regains focus.
 
@@ -65,7 +67,6 @@ None; snapshots travel over the Remote and assemble no model request.
 
 - **Read-only** — no stage, unstage, discard or commit yet; those come with the trust prompt in phase 3 of spec 0006.
 - **A comparison can lag an edit** — editing a file that is already modified leaves the status unchanged, so an open comparison shows the edit when the window regains focus or on refresh.
-- **List only** — the tree presentation and its toggle are not drawn yet.
 
 <a id="dev-note"></a>
 ### Dev Note

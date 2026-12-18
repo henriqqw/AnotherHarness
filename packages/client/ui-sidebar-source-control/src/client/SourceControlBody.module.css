@@ -85,28 +85,45 @@
   scrollbar-gutter: stable;
 }
 
-.group + .group {
-  margin-top: 4px;
-}
-
-.groupHeader {
+/* One tree: group headers at level 1, folders and files below. Indent follows --scm-level. */
+.tree {
   display: flex;
-  gap: 4px;
-  align-items: center;
-  width: 100%;
-  padding: 3px 10px 3px 4px;
-  border: none;
-  border-radius: var(--dsw-radius-md);
-  background: none;
-  color: var(--dsw-alias-label-secondary);
-  font: inherit;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
+  flex-direction: column;
 }
 
-.groupHeader:hover {
+.treeRow {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  min-height: 26px;
+  padding: 2px 10px 2px calc(4px + var(--scm-level, 0) * 12px);
+  border-radius: var(--dsw-radius-md);
+  cursor: pointer;
+  outline: none;
+}
+
+.treeRow:hover {
   background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.treeRow:focus-visible {
+  box-shadow: inset 0 0 0 var(--dsw-focus-ring-width, 1px) var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+}
+
+.groupRow {
+  margin-top: 4px;
+  color: var(--dsw-alias-label-secondary);
+  font-weight: 600;
+}
+
+.groupRow:first-child {
+  margin-top: 0;
+}
+
+/* A file in list mode sits under its group's chevron. */
+.tree[data-scm-tree='list'] .fileRow {
+  padding-left: 28px;
 }
 
 .chevron {
@@ -130,23 +147,25 @@
   text-align: center;
 }
 
-.list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* Inline actions show on hover and keyboard focus, as VS Code's do; they are also in the row menu. */
+.inlineActions {
+  display: none;
+  flex: 0 0 auto;
+  gap: 2px;
+  margin-left: auto;
 }
 
-.item {
-  position: relative;
-  margin: 0;
-  padding: 0;
+.treeRow:hover .inlineActions,
+.treeRow:focus-visible .inlineActions {
+  display: inline-flex;
 }
 
-/* Open File sits over the row's right edge and shows on hover or keyboard focus, as VS Code's inline actions do. */
+.inlineActions + .count,
+.inlineActions + .letter {
+  margin-left: 4px;
+}
+
 .rowAction {
-  position: absolute;
-  top: 50%;
-  right: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -155,11 +174,9 @@
   padding: 3px;
   border: 0;
   border-radius: var(--dsw-radius-sm);
-  background: var(--dsw-alias-interactive-bg-hover);
+  background: none;
   color: var(--dsw-alias-label-secondary);
   cursor: pointer;
-  opacity: 0;
-  transform: translateY(-50%);
 }
 
 .rowAction svg {
@@ -167,37 +184,69 @@
   height: 15px;
 }
 
-.item:hover .rowAction,
-.rowAction:focus-visible {
-  opacity: 1;
-}
-
 .rowAction:hover {
   color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-interactive-bg-hover);
 }
 
-.row {
+.rowAction:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.menu {
+  position: fixed;
+  z-index: 1000;
   display: flex;
-  gap: 6px;
+  flex-direction: column;
+  min-width: 180px;
+  padding: 4px;
+}
+
+.menuEntry {
+  display: flex;
+  flex-direction: column;
+}
+
+.menuItem,
+.menuDanger {
+  display: flex;
   align-items: center;
-  width: 100%;
-  min-width: 0;
-  padding: 4px 10px 4px 24px;
+  height: 28px;
+  padding: 0 8px;
   border: none;
-  border-radius: var(--dsw-radius-md);
-  background: none;
-  color: inherit;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
   font: inherit;
+  font-size: 13px;
   text-align: left;
   cursor: pointer;
 }
 
-.row:hover {
-  background: var(--dsw-alias-interactive-bg-hover);
+.menuDanger {
+  color: var(--dsw-alias-state-error-primary);
 }
 
-.row:disabled {
+.menuItem:disabled,
+.menuDanger:disabled {
   cursor: default;
+  opacity: 0.5;
+}
+
+.menuItem:hover:not(:disabled),
+.menuItem:focus-visible,
+.menuDanger:hover:not(:disabled),
+.menuDanger:focus-visible {
+  background: var(--dsw-alias-interactive-bg-hover);
+  outline: none;
+}
+
+.menuSeparator {
+  width: 100%;
+  margin: 4px 0;
+  border: none;
+  border-top: 0.5px solid var(--dsw-alias-border-l1);
 }
 
 .fileIcon {
@@ -227,7 +276,9 @@
 
 .letter {
   flex: 0 0 auto;
+  min-width: 12px;
   margin-left: auto;
+  text-align: center;
   font-weight: 600;
 }
 

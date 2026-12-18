@@ -74,3 +74,193 @@ export function changeCount(status: ScmRepositoryStatus): number {
   const { merge, index, workingTree } = status.groups
   return new Set([...merge, ...index, ...workingTree].map(entry => entry.path)).size
 }
+
+/** How the groups list their paths: flat with a directory hint, or under folder rows. */
+export type ScmViewMode = 'list' | 'tree'
+
+/** One node of a group's folder tree. */
+export type ScmTreeNode =
+  | {
+    readonly kind: 'folder'
+    /** Slash-separated folder path relative to the repository root. */
+    readonly path: string
+    /** The label: one folder name, or a chain of single-child folders joined by `/`, as VS Code compacts them. */
+    readonly name: string
+    readonly children: readonly ScmTreeNode[]
+  }
+  | { readonly kind: 'file'; readonly entry: ScmEntry }
+
+interface MutableFolder {
+  readonly folders: Map<string, MutableFolder>
+  readonly files: ScmEntry[]
+}
+
+/**
+ * Arrange a group's entries under folders. Folders come before files, each in
+ * natural case-insensitive order; a folder whose only child is one folder is
+ * merged with it into one row.
+ * @param entries - the group's entries.
+ * @returns the top-level nodes.
+ */
+export function treeOf(entries: readonly ScmEntry[]): ScmTreeNode[] {
+  const root: MutableFolder = { folders: new Map(), files: [] }
+  for (const entry of entries) {
+    const segments = entry.path.replace(/\/$/, '').split('/')
+    segments.pop()
+    let folder = root
+    for (const segment of segments) {
+      let next = folder.folders.get(segment)
+      if (next === undefined) {
+        next = { folders: new Map(), files: [] }
+        folder.folders.set(segment, next)
+      }
+      folder = next
+    }
+    folder.files.push(entry)
+  }
+  const order = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' })
+  const build = (folder: MutableFolder, prefix: string): ScmTreeNode[] => {
+    const folders = [...folder.folders].sort(([a], [b]) => order.compare(a, b)).map(([name, child]): ScmTreeNode => {
+      let label = name
+      let path = prefix === '' ? name : `${prefix}/${name}`
+      let node = child
+      for (;;) {
+        const [only] = node.folders
+        if (node.files.length > 0 || node.folders.size !== 1 || only === undefined) break
+        label = `${label}/${only[0]}`
+        path = `${path}/${only[0]}`
+        node = only[1]
+      }
+      return { kind: 'folder', path, name: label, children: build(node, path) }
+    })
+    const files = [...folder.files]
+      .sort((a, b) => order.compare(splitPath(a.path).name, splitPath(b.path).name))
+      .map((entry): ScmTreeNode => ({ kind: 'file', entry }))
+    return [...folders, ...files]
+  }
+  return build(root, '')
+}
+
+/** Fields every visible row carries. */
+interface ScmRowBase {
+  /** Stable across snapshots, so focus and collapsed state survive a refresh. */
+  readonly key: string
+  readonly group: ScmGroupId
+  /** The ARIA tree level: 1 for group headers. */
+  readonly level: number
+}
+
+/** A group header row. */
+export interface ScmGroupRow extends ScmRowBase {
+  readonly kind: 'group'
+  readonly expanded: boolean
+  readonly entries: readonly ScmEntry[]
+}
+
+/** A folder row (tree mode). */
+export interface ScmFolderRow extends ScmRowBase {
+  readonly kind: 'folder'
+  readonly expanded: boolean
+  readonly path: string
+  readonly name: string
+  /** Every entry below the folder. */
+  readonly entries: readonly ScmEntry[]
+  /** The key of the row it sits under. */
+  readonly parent: string
+}
+
+/** A changed path's row. */
+export interface ScmFileRow extends ScmRowBase {
+  readonly kind: 'file'
+  readonly entry: ScmEntry
+  /** The key of the row it sits under. */
+  readonly parent: string
+}
+
+/** One visible row of the view, in display order, as the keyboard walks them. */
+export type ScmRow = ScmGroupRow | ScmFolderRow | ScmFileRow
+
+/**
+ * Every entry under a node.
+ * @param node - a tree node.
+ * @returns the node's entry, or every entry below the folder.
+ */
+function entriesUnder(node: ScmTreeNode): ScmEntry[] {
+  return node.kind === 'file' ? [node.entry] : node.children.flatMap(entriesUnder)
+}
+
+/**
+ * The rows the view draws: each group header, then its folders and files when
+ * it is expanded. A row's key is stable across snapshots, so focus and
+ * collapsed state survive a refresh.
+ * @param status - the repository snapshot.
+ * @param mode - list or tree.
+ * @param collapsed - keys of collapsed groups and folders.
+ * @returns the visible rows, in order.
+ */
+export function rowsOf(status: ScmRepositoryStatus, mode: ScmViewMode, collapsed: ReadonlySet<string>): ScmRow[] {
+  const rows: ScmRow[] = []
+  for (const { id, entries } of groupsOf(status)) {
+    const groupKey = `group:${id}`
+    const expanded = !collapsed.has(groupKey)
+    rows.push({ kind: 'group', key: groupKey, group: id, level: 1, expanded, entries })
+    if (!expanded) continue
+    if (mode === 'list') {
+      for (const entry of entries) rows.push({ kind: 'file', key: `file:${id}:${entry.path}`, group: id, level: 2, entry, parent: groupKey })
+      continue
+    }
+    const walk = (nodes: readonly ScmTreeNode[], level: number, parent: string): void => {
+      for (const node of nodes) {
+        if (node.kind === 'file') {
+          rows.push({ kind: 'file', key: `file:${id}:${node.entry.path}`, group: id, level, entry: node.entry, parent })
+          continue
+        }
+        const key = `folder:${id}:${node.path}`
+        const open = !collapsed.has(key)
+        rows.push({ kind: 'folder', key, group: id, level, expanded: open, path: node.path, name: node.name, entries: entriesUnder(node), parent })
+        if (open) walk(node.children, level + 1, key)
+      }
+    }
+    walk(treeOf(entries), 2, groupKey)
+  }
+  return rows
+}
+
+/** A key the tree answers, as the WAI-ARIA tree view pattern assigns them. */
+export type ScmTreeKey = 'ArrowUp' | 'ArrowDown' | 'ArrowLeft' | 'ArrowRight' | 'Home' | 'End'
+
+/** What a key press asks of the tree. */
+export type ScmTreeMove =
+  | { readonly kind: 'focus'; readonly key: string }
+  | { readonly kind: 'toggle'; readonly key: string }
+  | { readonly kind: 'none' }
+
+/**
+ * Resolve a navigation key against the visible rows.
+ * @param rows - the visible rows.
+ * @param focused - the focused row's key.
+ * @param key - the pressed key.
+ * @returns the row to focus, the row to expand or collapse, or nothing.
+ */
+export function treeMove(rows: readonly ScmRow[], focused: string | undefined, key: ScmTreeKey): ScmTreeMove {
+  if (rows.length === 0) return { kind: 'none' }
+  const at = Math.max(0, rows.findIndex(row => row.key === focused))
+  const row = rows[at]
+  const focus = (index: number): ScmTreeMove => {
+    const target = rows[Math.min(rows.length - 1, Math.max(0, index))]
+    return target === undefined ? { kind: 'none' } : { kind: 'focus', key: target.key }
+  }
+  if (row === undefined) return { kind: 'none' }
+  switch (key) {
+    case 'ArrowUp': return focus(at - 1)
+    case 'ArrowDown': return focus(at + 1)
+    case 'Home': return focus(0)
+    case 'End': return focus(rows.length - 1)
+    case 'ArrowRight':
+      if (row.kind === 'file') return { kind: 'none' }
+      return row.expanded ? focus(at + 1) : { kind: 'toggle', key: row.key }
+    case 'ArrowLeft':
+      if (row.kind !== 'file' && row.expanded) return { kind: 'toggle', key: row.key }
+      return row.kind === 'group' ? { kind: 'none' } : { kind: 'focus', key: row.parent }
+  }
+}

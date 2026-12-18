@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /** specs/workspace/0006 AC-4 (view): the Source Control body draws each snapshot the follow sends. */
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { SessionListState } from '@squidharness/squid-api-session-controller/client'
 import type { ScmRepositoryStatus, ScmSnapshot } from '@squidharness/squid-api-source-control/types'
@@ -99,22 +99,24 @@ describe('Source Control body', () => {
     expect(groups).toEqual(['index', 'workingTree'])
     const rows = [...document.querySelectorAll('[data-scm-entry]')].map(node => node.getAttribute('data-scm-entry'))
     expect(rows).toEqual(['renamed', 'modified', 'deleted', 'untracked'])
-    expect(screen.getByRole('button', { name: 'gone.txt, Deleted, Changes' })).toHaveProperty('disabled', false)
+    expect(screen.getByRole('treeitem', { name: 'gone.txt, Deleted, Changes' })).toBeTruthy()
   })
 
   it('opens each group\'s comparison from a row, the file from Open File, and collapses a group (AC-11)', async () => {
     const { send, openResource } = mount()
     await send(REPOSITORY)
-    fireEvent.click(screen.getByRole('button', { name: 'notes.md, Untracked, Changes' }))
+    const notes = screen.getByRole('treeitem', { name: 'notes.md, Untracked, Changes' })
+    fireEvent.click(notes)
     expect(openResource).toHaveBeenLastCalledWith(scmDiffAddress({ sessionId: SESSION, side: 'working-tree', path: 'notes.md' }))
-    fireEvent.click(screen.getByRole('button', { name: 'src/new name.ts, Renamed, Staged Changes' }))
+    fireEvent.click(screen.getByRole('treeitem', { name: 'src/new name.ts, Renamed, Staged Changes' }))
     expect(openResource).toHaveBeenLastCalledWith(
       scmDiffAddress({ sessionId: SESSION, side: 'index', path: 'src/new name.ts', origPath: 'src/old.ts' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Open File: notes.md' }))
+    fireEvent.click(within(notes).getByRole('button', { name: en['row.openFile'] }))
     expect(openResource).toHaveBeenLastCalledWith(`squid-resource://file/session/${SESSION}/notes.md`)
-    expect(screen.queryByRole('button', { name: 'Open File: gone.txt' })).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: /^Changes/ }))
-    expect(screen.queryByRole('button', { name: 'notes.md, Untracked, Changes' })).toBeNull()
+    const gone = screen.getByRole('treeitem', { name: 'gone.txt, Deleted, Changes' })
+    expect(within(gone).queryByRole('button', { name: en['row.openFile'] })).toBeNull()
+    fireEvent.click(screen.getByRole('treeitem', { name: /^Changes, 3/ }))
+    expect(screen.queryByRole('treeitem', { name: 'notes.md, Untracked, Changes' })).toBeNull()
   })
 
   it('names each state that has no changes to list', async () => {
