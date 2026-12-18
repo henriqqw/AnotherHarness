@@ -9,13 +9,14 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Reads a repository's git status for Source Control views without running any command the repository chose. A plain `git status` runs the repository's `core.fsmonitor` command, its configured clean filters, and the `post-index-change` hook; this package turns each off. It parses `git status --porcelain=v2` into the head (branch, upstream, ahead and behind), the stash count, and changes grouped as VS Code groups them: Merge Changes, Staged Changes, and Changes. The Files tab reads through it via `@squidharness/squid-workspace-changes`, the Source Control view via `@squidharness/squid-api-source-control`; the design is [spec 0006](../../../specs/workspace/0006-source-control-panel.md).
+Reads a repository's git status for Source Control views without running any command the repository chose. A plain `git status` runs the repository's `core.fsmonitor` command, its configured clean filters, and the `post-index-change` hook; this package turns each off. It parses `git status --porcelain=v2` into the head (branch, upstream, ahead and behind), the stash count, and changes grouped as VS Code groups them: Merge Changes, Staged Changes, and Changes. It also builds the write commands a trusted workspace runs. The Files tab reads through it via `@squidharness/squid-workspace-changes`, the Source Control view via `@squidharness/squid-api-source-control`; the design is [spec 0006](../../../specs/workspace/0006-source-control-panel.md).
 
 ## Table of Contents
 
 - [Hardened reads](#hardened-reads)
 - [Status model](#status-model)
 - [Comparisons](#comparisons)
+- [Operations](#operations)
 - [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
 - [Dev Note](#dev-note)
 
@@ -52,11 +53,23 @@ A status output larger than the runner's output cap throws `StatusOutputTooLarge
 
 -----
 
+<a id="operations"></a>
+## Operations
+
+The write side is a set of argument builders and helpers that a Host service runs with the repository's own configuration, after the user trusts the workspace:
+
+- `stageArgs`, `unstageArgs` (`rm --cached` on an unborn head), `discardPlan` (`restore --worktree` for tracked paths, `clean -f -d` for untracked ones) and `commitCommand` (`commit -F -`, the message on standard input) put every path after `--`; `checkedPaths` refuses a path `isRepositoryPath` rejects.
+- `checkoutArgs` builds `switch` for a local branch, `switch --track` for a remote one, `switch -c` to create, and `switch --detach`; `isBranchName` and `isRefName` check names first. `pushArgs` never forces and adds `-u` to publish. `parseRefs` reads `REFS_QUERY`'s `for-each-ref` output.
+- `RepositoryQueue` runs one operation per repository at a time, in order. `runOperation` runs git with `GIT_WRITE_ENV` (no prompts, the C locale) and throws `ScmOperationError` with a `ScmFailureCode` that `classifyFailure` derives from Git's output, which `redactCredentials` and `failureText` clean first.
+- `TrustStore` records trusted workspaces by opaque key in a JSON file. `readInProgress` names a merge, rebase, cherry-pick or revert in progress from the git directory.
+
+-----
+
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- **Reads only** — this package does not stage, commit, switch branches or reach remotes; those operations are later phases of spec 0006.
+- **Whole files only** — the operations stage, unstage and discard whole paths; hunk and line staging are [spec 0007](../../../specs/workspace/0007-source-control-follow-ups.md).
 - **The turn recorder is not hardened yet** — `@squidharness/squid-workspace-changes` still records turn snapshots with `git add` into a private index, which runs the repository's filters and monitor; moving it onto these settings is follow-up work.
 - **One repository per read** — nested repositories and submodule contents are not read; a submodule appears as one entry flagged `submodule`.
 - **Stored content against disk content** — a comparison reads the repository side as stored and the working side as on disk, without running filters. With line-ending conversion or Git LFS, a file can show differences that `git diff` hides.

@@ -2,7 +2,7 @@
 import { resolve } from 'node:path'
 import { FILTER_DRIVER_QUERY, GIT_READ_ENV, readHardeningArgs, repositoryFilterDrivers } from './hardening.ts'
 import { groupRecords, parseStatusV2, type ParsedStatus } from './porcelain-v2.ts'
-import type { ScmRepositoryStatus, ScmUnavailable } from './types.ts'
+import type { ScmInProgress, ScmRepositoryStatus, ScmUnavailable } from './types.ts'
 
 /** Settled git command facts; a nonzero exit is a result, not an exception. */
 export interface GitCommandResult {
@@ -18,6 +18,10 @@ export interface GitCommandOptions {
   readonly cwd: string
   /** Variables layered over the runner's own environment. */
   readonly env?: Readonly<Record<string, string>>
+  /** Text written to the command's standard input, which is then closed; without it standard input is empty. */
+  readonly stdin?: string
+  /** Milliseconds this command may run, overriding the runner's default (network commands take longer). */
+  readonly timeoutMs?: number
   readonly signal: AbortSignal
 }
 
@@ -147,4 +151,23 @@ export async function readRepositoryStatus(
     groups: groupRecords(read.records),
     truncated: read.truncated,
   }
+}
+
+/** The marker each in-progress operation leaves in the git directory, checked in this order (a rebase can stop on a cherry-pick). */
+const IN_PROGRESS_MARKERS: readonly (readonly [string, ScmInProgress])[] = [
+  ['rebase-merge', 'rebase'], ['rebase-apply', 'rebase'], ['MERGE_HEAD', 'merge'], ['CHERRY_PICK_HEAD', 'cherry-pick'], ['REVERT_HEAD', 'revert'],
+]
+
+/**
+ * Which multi-step operation is in progress, from the files Git keeps in the
+ * git directory while it runs; reading them runs no command.
+ * @param gitDir - absolute git directory.
+ * @param exists - whether an entry exists in the git directory.
+ * @returns the operation, or undefined when none is in progress.
+ */
+export async function readInProgress(gitDir: string, exists: (path: string) => Promise<boolean>): Promise<ScmInProgress | undefined> {
+  for (const [marker, operation] of IN_PROGRESS_MARKERS) {
+    if (await exists(resolve(gitDir, marker))) return operation
+  }
+  return undefined
 }

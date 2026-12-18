@@ -154,6 +154,8 @@ Untracked files belong to `workingTree` with status `untracked`, as VS Code list
 
 Phase 2a note: the reads have one consumer, the Remote, so they live in `packages/api/source-control` over the library's `readStatusRecords` and `groupRecords`; no `ctx.sourceControl` service exists yet. Phase 3 decides whether the operations get a service of their own. The phase 2a wire snapshot is `ScmRepositoryStatus | ScmUnavailable | { kind: 'git-missing' } | { kind: 'failed'; message }`; `trusted`, `operation` and `busy` arrive with the phases that need them, and a failed read is a snapshot the follow recovers from, not a stream error.
 
+Phases 3–4 note: the operations also live in the BFF, over the library's argument builders, `RepositoryQueue`, `runOperation` and `TrustStore`; there is still no `ctx.sourceControl` service, since the Remote is the only caller. The snapshot gained `trusted` and `operation`. `busy` is not on the wire: the view knows which of its own actions is running, and the queue serializes actions from other views. Branch creation is a `checkout` input (`{ kind: 'create', name, from? }`) rather than its own method, `refs()` replaces `branches()`, and `continueOperation`, `undoLastCommit` and `sync` were added. The trust key is `workspace:<id>` when the workspace registry knows the root, otherwise a hash of the root. `fetch` needs trust like the other operations, because it runs the repository's credential helpers and URL rewrites. `trustFile` has no default in the entry; the `web-app` bundle sets it in the SQUID home, and without it decisions last for the process.
+
 ### Remote (BFF)
 
 New package `@squidharness/squid-api-source-control`, namespace `sourceControl`. Every method takes the wire `sessionId` and resolves the root on the Host the way `workspaceFileScope` does; the client never sends a path root. `follow` is `@Remote({ mode: 'stream' })`; the others are plain `@Remote`. Phase 2a ships `follow` and `refresh` (an immediate read that also wakes every follow of the same root); the BFF requires `workspace-files` for the `workspaceFileScope` lookup. Mounted in `squid-api-remotes`; no forwarded event is needed because state rides the stream.
@@ -174,7 +176,7 @@ Error codes (`RemoteErrorDetailsMap`): `scm/git-missing`, `scm/not-a-repository`
 
 ### Client
 
-New package `@squidharness/squid-client-ui-sidebar-source-control`: tab definition (kind `source-control`, `priority: 'builtin'`, `keepMounted: true`, guide order 15, command `workspace.sourceControl`), body and title slots, the `scm-diff` resource type, locale namespace `sidebarSourceControl`. `ui-primitives` gains `IconCommit`, `IconMinus`, `IconDiscard`, `IconArrowDown`, `IconArrowUp`, `IconSync`, `IconMerge`, `IconStash` (Regular and Medium, client/0002 style) and `GuideArtworkSourceControl`; `IconBranchOutline` exists.
+New package `@squidharness/squid-client-ui-sidebar-source-control`: tab definition (kind `source-control`, `priority: 'builtin'`, `keepMounted: true`, guide order 15, command `workspace.sourceControl`), body and title slots, the `scm-diff` resource type, locale namespace `sidebarSourceControl`. `ui-primitives` gains `IconCommit`, `IconMinus`, `IconDiscard`, `IconArrowDown`, `IconArrowUp`, `IconSync`, `IconMerge`, `IconStash` (Regular and Medium, client/0002 style) and `GuideArtworkSourceControl`; `IconBranchOutline` exists. As built, `IconMinus` and `IconDiscard` were added; the other actions are words in menus and buttons, as VS Code's overflow menu is, and the sync counts use arrows as text.
 
 ### Session log
 
@@ -217,9 +219,9 @@ Enabled in the `web-app` bundle (Web and Desktop) as three rows: `source-control
    - **2a** — BFF `follow` and `refresh` with the refresh triggers, client tab with groups, rows, header with branch and sync counts, empty and error states, Ctrl/Cmd+Shift+G, icons; a row opens the file (AC-4, part of AC-14).
    - **2b** — diff tabs through an `scm-diff` resource with the diff half of AC-1 (AC-1 diff, AC-11, AC-12). The BFF's `diff` reads repository sides with `git cat-file blob` and the working side through `ctx.fs` without following symbolic links; the tab draws `FileDiff`, which `ui-deliverables` now exports. A row opens its comparison, and an inline Open File button opens the file.
    - **2c** — the list/tree toggle and the keyboard and accessibility pass (AC-14). The rows form one ARIA tree with a single tab stop; tree mode compacts single-child folder chains as VS Code does; the row context menu carries every row action; the chip shows the change count.
-3. **Local write operations** — trust store and prompt, stage/unstage/discard, commit box, commit and amend, primary button states, operation queue (AC-5 to AC-9, AC-13).
-4. **Branches and remotes** — branch picker, checkout and create, fetch, pull, push, publish, sync, stash and pop, abort (AC-10).
-5. **Follow-up specs** — commit graph with incoming/outgoing commits, hunk and line staging from the diff gutter, conflict resolution in the editor, commit message generation with the Session's model.
+3. **Local write operations** — trust store and prompt, stage/unstage/discard, commit box, commit and amend, primary button states, operation queue (AC-5 to AC-9, AC-13). Done: the library's builders, queue and trust store, the BFF's write methods, and the view's commit box, row actions, Space and Delete, confirmations and trust prompt.
+4. **Branches and remotes** — branch picker, checkout and create, fetch, pull, push, publish, sync, stash and pop, abort (AC-10). Done, with the failure line's follow-ups (Pull, Open Connectors settings, Retry, Stash & Switch, Publish) and AC-12 extended to the network operations.
+5. **Follow-up specs** — commit graph with incoming/outgoing commits, hunk and line staging from the diff gutter, conflict resolution in the editor, commit message generation with the Session's model. Written as [workspace/0007](0007-source-control-follow-ups.md).
 
 ## Verification
 
@@ -229,13 +231,13 @@ Enabled in the `web-app` bundle (Web and Desktop) as three rows: `source-control
 | AC-2 | `packages/deliverables/workspace-changes/tests/status.spec.ts` | ☑ |
 | AC-3 | `packages/workspace/source-control/tests/porcelain-v2.spec.ts` | ☑ |
 | AC-4 | `packages/api/source-control/tests/follow.spec.ts` | ☑ |
-| AC-5 | `packages/api/source-control/tests/trust.host.spec.ts` | ☐ |
-| AC-6 | `packages/workspace/source-control/tests/operations.host.spec.ts` | ☐ |
-| AC-7 | `packages/client/ui-sidebar-source-control/tests/discard.client.spec.tsx` | ☐ |
-| AC-8 | `packages/client/ui-sidebar-source-control/tests/commit.client.spec.tsx` | ☐ |
-| AC-9 | `packages/client/ui-sidebar-source-control/tests/primary-action.client.spec.ts` | ☐ |
-| AC-10 | `packages/workspace/source-control/tests/remote-ops.host.spec.ts` | ☐ |
+| AC-5 | `packages/api/source-control/tests/trust.host.spec.ts`, `packages/client/ui-sidebar-source-control/tests/commit.client.spec.tsx` | ☑ |
+| AC-6 | `packages/workspace/source-control/tests/operations.host.spec.ts`, `packages/api/source-control/tests/trust.host.spec.ts` | ☑ |
+| AC-7 | `packages/client/ui-sidebar-source-control/tests/discard.client.spec.tsx` | ☑ |
+| AC-8 | `packages/client/ui-sidebar-source-control/tests/commit.client.spec.tsx`, `packages/api/source-control/tests/trust.host.spec.ts` | ☑ |
+| AC-9 | `packages/client/ui-sidebar-source-control/tests/primary-action.client.spec.ts` | ☑ |
+| AC-10 | `packages/workspace/source-control/tests/remote-ops.host.spec.ts`, `packages/client/ui-sidebar-source-control/tests/commit.client.spec.tsx` | ☑ |
 | AC-11 | `packages/client/ui-sidebar-source-control/tests/diff.client.spec.tsx`, `packages/workspace/source-control/tests/diff.spec.ts` | ☑ |
-| AC-12 | `packages/api/source-control/tests/follow.spec.ts` (reads only; phase 4 extends it to the network operations) | ☑ |
-| AC-13 | `packages/workspace/source-control/tests/queue.host.spec.ts` | ☐ |
+| AC-12 | `packages/api/source-control/tests/follow.spec.ts` | ☑ |
+| AC-13 | `packages/workspace/source-control/tests/queue.host.spec.ts` | ☑ |
 | AC-14 | `packages/client/ui-sidebar-source-control/tests/a11y.client.spec.tsx` | ☑ |

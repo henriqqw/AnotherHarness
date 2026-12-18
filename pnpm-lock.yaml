@@ -1668,6 +1668,9 @@ importers:
       '@squidharness/squid-typert-protocol':
         specifier: workspace:*
         version: link:../../typert/protocol
+      '@squidharness/squid-workspace':
+        specifier: workspace:*
+        version: link:../../workspace/workspace
 
   packages/api/terminal-controller:
     dependencies:
@@ -6287,6 +6290,9 @@ importers:
       '@squidharness/squid-client-ui-session':
         specifier: workspace:*
         version: link:../ui-session
+      '@squidharness/squid-client-ui-settings':
+        specifier: workspace:*
+        version: link:../ui-settings
       '@squidharness/squid-client-ui-sidebar-right':
         specifier: workspace:*
         version: link:../ui-sidebar-right

@@ -32,24 +32,29 @@ export class SubprocessGitRunner implements GitCommandRunner {
   /**
    * Run `git <args>` to completion.
    * @param args - git arguments; never shell-interpreted.
-   * @param options - working directory, environment, and cancellation.
+   * @param options - working directory, environment, standard input, timeout, and cancellation.
    * @returns exit facts and collected output.
    * @throws Error when the command times out, is aborted, or cannot spawn.
    */
   async run(args: readonly string[], options: GitCommandOptions): Promise<GitCommandResult> {
-    const timeout = AbortSignal.timeout(this.limits.timeoutMs)
+    const timeoutMs = options.timeoutMs ?? this.limits.timeoutMs
+    const timeout = AbortSignal.timeout(timeoutMs)
     const signal = AbortSignal.any([options.signal, timeout])
     const handle = this.subprocess.spawn({
       argv: [this.executable, ...args],
       cwd: options.cwd,
-      stdio: { stdin: 'ignore', stdout: { maxBytes: this.limits.outputMaxBytes }, stderr: { maxBytes: STDERR_TAIL_BYTES } },
+      stdio: {
+        stdin: options.stdin === undefined ? 'ignore' : { data: options.stdin },
+        stdout: { maxBytes: this.limits.outputMaxBytes },
+        stderr: { maxBytes: STDERR_TAIL_BYTES },
+      },
       graceMs: TERMINATE_GRACE_MS,
       signal,
       env: { ...options.env },
     })
     const outcome = await handle.done
     if (signal.aborted) {
-      throw new Error(`git ${args.join(' ')} ${timeout.aborted ? `timed out after ${this.limits.timeoutMs}ms` : 'was aborted'}`)
+      throw new Error(`git ${args.join(' ')} ${timeout.aborted ? `timed out after ${timeoutMs}ms` : 'was aborted'}`)
     }
     /* v8 ignore start -- collect-mode stdio always yields both readers. */
     const stdout = handle.collected.stdout?.readFrom(0) ?? { text: '', lossy: false }

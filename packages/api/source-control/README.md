@@ -1,5 +1,5 @@
 ---
-description: "Host Remote owner of Source Control reads: a Session workspace's git repository, read without running repository-chosen commands and followed live over the sourceControl namespace."
+description: "Host Remote owner of Source Control: a Session workspace's git repository, followed live with hardened reads, and the stage, commit, branch and remote operations a trusted workspace allows, over the sourceControl namespace."
 kind: "package-reference"
 ---
 
@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Serves a Session workspace's git repository to Source Control views. `follow` streams the branch, upstream counts, stash count and changed paths in Merge, Staged and Changes groups, and sends a new snapshot when the repository changes; `refresh` reads it at once; `diff` compares one changed path. Reads use the hardened settings of [`squid-source-control`](../../workspace/source-control/README.md), so no command the repository chose runs and nothing reaches the network. The design is [spec 0006](../../../specs/workspace/0006-source-control-panel.md).
+Serves a Session workspace's git repository to Source Control views and runs the actions they offer. `follow` streams the branch, upstream counts and changed paths in Merge, Staged and Changes groups; `refresh` reads at once; `diff` compares one path. Stage, discard, commit, checkout, stash, fetch, pull and push run in a per-repository queue, and only once the user trusts the workspace, since they run the repository's own hooks. Reads use the hardened settings of [`squid-source-control`](../../workspace/source-control/README.md), so they run no repository-chosen command and never reach the network. The design is [spec 0006](../../../specs/workspace/0006-source-control-panel.md).
 
 ## Table of Contents
 
@@ -28,13 +28,24 @@ Serves a Session workspace's git repository to Source Control views. `follow` st
 
 Mount the package as a Loader entry next to [`api-workspace-files`](../workspace-files/README.md), whose `workspaceFileScope` lookup turns the Session id on the wire into the workspace root; the `web-app` bundle does both, and [`ui-sidebar-source-control`](../../client/ui-sidebar-source-control/README.md) is the view. The entry injects `subprocess` and `fs`.
 
-The namespace has three methods, all keyed by the Session:
+The namespace's read methods, all keyed by the Session:
 
 - `follow()` is a stream of `ScmSnapshot` values. The first is the current state; each later one differs from the one before.
 - `refresh()` reads the repository now, wakes every follow of the same workspace, and returns the snapshot.
 - `diff({ path, side, origPath? })` returns one row's comparison in the review tab's `WorkspaceFileDiff` shape: `working-tree` compares the index with the working file, `index` compares `HEAD` with the index, and `merge` compares `HEAD` with the working file. A path that is absolute, leaves the repository or names the git directory fails with `gateway/bad-request`.
 
-A snapshot is one of: `repository` (root, head, stash count, groups, truncation), `not-a-repository`, `dubious-ownership` with Git's message, `git-missing`, or `failed` with the read's error. A follow keeps running after `failed` and recovers on the next change.
+A snapshot is one of: `repository` (root, head, stash count, groups, truncation, `trusted`, and `operation` when a merge, rebase, cherry-pick or revert is in progress), `not-a-repository`, `dubious-ownership` with Git's message, `git-missing`, or `failed` with the read's error. A follow keeps running after `failed` and recovers on the next change.
+
+The write methods, keyed by the Session as well, wake every follow when they end:
+
+- `trust()` and `revokeTrust()` record or drop the workspace in the trust file. `init()` runs `git init` and needs no trust.
+- `stage(paths)`, `unstage(paths)` and `discard(paths)` run one git command per call, paths after `--`. `discard` restores tracked paths and deletes untracked ones.
+- `commit({ message, amend? })` sends the message on standard input. `undoLastCommit()` is `reset --soft HEAD~1`.
+- `refs()` lists local branches, remote branches and tags, and the remotes. `checkout(input, stash)` switches to a branch, tracks a remote branch, creates one, or detaches; with `stash` it stashes local changes first.
+- `fetch()`, `pull()`, `push({ publish? })` and `sync()` are the only commands that reach a remote. `push` never forces; `publish` pushes with `-u`. `sync` pulls, then pushes.
+- `stash(includeUntracked)`, `stashPop()`, `abortOperation()` and `continueOperation()` round out the overflow menu.
+
+Every write except `init` and the trust pair fails with `scm/untrusted` until the workspace is trusted. Git failures map to `scm/index-locked`, `scm/nothing-to-commit`, `scm/checkout-would-overwrite`, `scm/conflict`, `scm/auth-failed`, `scm/push-rejected`, `scm/no-upstream`, `scm/timeout` or `scm/failed`, with Git's message and any credentials removed from it.
 
 -----
 
@@ -50,6 +61,8 @@ A snapshot is one of: `repository` (root, head, stash count, groups, truncation)
 | `untrackedFiles` | `all` | `all` lists each untracked file; `normal` lists an untracked directory once. |
 | `diffMaxFileBytes` | `2097152` | Largest file side a comparison reads; a larger side shows the oversized notice. |
 | `diffTimeoutMs` | `100` | Milliseconds a line comparison may run before it shows every line as replaced. |
+| `networkTimeoutMs` | `120000` | Milliseconds a fetch, pull or push may run. |
+| `trustFile` | unset | Absolute path of the JSON file that records trusted workspaces; unset keeps decisions for the process's lifetime only. The `web-app` bundle sets `~/.squid/source-control-trust.json`. |
 
 The generated [configuration catalog](../../../docs/config-catalog.md) is the exhaustive source for accepted fields and their JSDoc.
 
@@ -65,7 +78,9 @@ The generated [configuration catalog](../../../docs/config-catalog.md) is the ex
 
 A follow ([`src/follow.ts`](src/follow.ts)) reads, sends the snapshot, then waits. Four things nudge it: an `fs/observed` write under the workspace root, any `turn/end` Session event, a change among the git directory's direct entries (watched through `ctx.fs.watch`, so `index`, `HEAD`, `FETCH_HEAD` and friends), and `refresh`. Nudges inside `refreshDebounceMs` coalesce into one read; a snapshot equal to the last one is not sent. Nothing runs on a timer, and the reads take no optional locks, so they never touch the index they watch.
 
-`diff` uses the library's `readFileDiff`: repository sides through `git cat-file blob`, and the working side through `ctx.fs` with `lstat` first, so a symbolic link is never followed. Every command keeps `protocol.allow=never`, and none is a transport command (AC-12).
+Write operations ([`src/index.ts`](src/index.ts)) run with the repository's own configuration, which is why they need trust: hooks, filters and credential helpers apply as they would in a terminal. They keep `GIT_TERMINAL_PROMPT=0`, so a missing credential fails fast. A `RepositoryQueue` per root runs them one at a time; a foreign `index.lock` fails with `scm/index-locked` and is left in place. The trust file stores an opaque key per workspace (`workspace:<id>` from the workspace registry, otherwise a hash of the root), never the path.
+
+`diff` uses the library's `readFileDiff`: repository sides through `git cat-file blob`, and the working side through `ctx.fs` with `lstat` first, so a symbolic link is never followed. Every read keeps `protocol.allow=never`; only `fetch`, `pull`, `push` and `sync`, which the user starts, reach a remote (AC-12).
 
 </details>
 
@@ -93,7 +108,8 @@ None; snapshots travel over the Remote and assemble no model request.
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- **Reads only** — staging, commits, branches and remotes are later phases of spec 0006.
+- **No line staging** — stage, unstage and discard work on whole files; hunks and lines are [spec 0007](../../../specs/workspace/0007-source-control-follow-ups.md).
+- **Fetch needs trust** — a fetch runs the repository's configuration (credential helpers, `url.*.insteadOf`), so it waits for trust like the other writes.
 - **Edits outside the Host are seen late** — a file changed by another program is picked up at the next nudge: an agent turn's end, a git-directory change, or a `refresh` (the view refreshes when the window regains focus).
 - **Symbolic links show no lines** — the working side of a symbolic link is reported as binary instead of the link's target text, so the comparison cannot read a file outside the workspace.
 - **Remote-tracking refs are not watched** — a push or fetch from a terminal updates the upstream counts at the next nudge, since only the git directory's direct entries are watched.

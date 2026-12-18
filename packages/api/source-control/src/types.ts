@@ -2,13 +2,19 @@
 import type { ScmFileDiff, ScmRepositoryStatus, ScmUnavailable } from '@squidharness/squid-source-control/types'
 
 export type {
-  ScmConflict, ScmDiffHunk, ScmDiffRequest, ScmDiffSide, ScmEntry, ScmFileDiff, ScmGroups, ScmHead, ScmRepositoryStatus, ScmStatus,
-  ScmUnavailable,
+  ScmConflict, ScmDiffHunk, ScmDiffRequest, ScmDiffSide, ScmEntry, ScmFileDiff, ScmGroups, ScmHead, ScmInProgress, ScmRepositoryStatus,
+  ScmStatus, ScmUnavailable,
 } from '@squidharness/squid-source-control/types'
+
+/** A repository's status with the workspace's trust decision. */
+export interface ScmRepositorySnapshot extends ScmRepositoryStatus {
+  /** Whether the user trusted this workspace's repository to run its own commands (hooks, filters) during operations. */
+  readonly trusted: boolean
+}
 
 /** One state of a Session workspace's repository, as Source Control views show it. */
 export type ScmSnapshot =
-  | ScmRepositoryStatus
+  | ScmRepositorySnapshot
   | ScmUnavailable
   /** No usable git executable on the Host. */
   | { readonly kind: 'git-missing' }
@@ -23,3 +29,85 @@ export type ScmDiffResult =
   | { readonly kind: 'git-missing' }
   /** The read failed; `message` is the Host's explanation. */
   | { readonly kind: 'failed'; readonly message: string }
+
+/** A changed path an operation acts on. */
+export interface ScmPathTarget {
+  /** Repository-relative path. */
+  readonly path: string
+  /** The source path of a rename. */
+  readonly origPath?: string
+}
+
+/** A path to discard, with whether Git tracks it: an untracked path is deleted. */
+export interface ScmDiscardTarget extends ScmPathTarget {
+  readonly untracked: boolean
+}
+
+/** A commit the view asks for. */
+export interface ScmCommitInput {
+  readonly message: string
+  /** Replace the last commit instead of adding one; an empty message keeps the last one. */
+  readonly amend?: boolean
+}
+
+/** One ref the branch picker lists. */
+export interface ScmRefInfo {
+  readonly kind: 'local' | 'remote' | 'tag'
+  /** Short name: `main`, `origin/main`, `v1.0`. */
+  readonly name: string
+  /** Abbreviated commit. */
+  readonly commit: string
+  /** A local branch's upstream. */
+  readonly upstream?: string
+  /** True for the checked-out branch. */
+  readonly current?: true
+}
+
+/** What the branch picker lists. */
+export interface ScmRefList {
+  readonly refs: readonly ScmRefInfo[]
+  /** Remote names, for publishing a branch. */
+  readonly remotes: readonly string[]
+}
+
+/** A checkout the branch picker asks for. */
+export type ScmCheckoutInput =
+  | { readonly kind: 'local'; readonly name: string }
+  | { readonly kind: 'remote'; readonly name: string }
+  | { readonly kind: 'detached'; readonly ref: string }
+  | { readonly kind: 'create'; readonly name: string; readonly from?: string }
+
+/** Options of a push. */
+export interface ScmPushInput {
+  /** Publish the branch to this remote with `-u`, when it has no upstream. */
+  readonly publish?: { readonly remote: string; readonly branch: string }
+}
+
+declare module '@squidharness/squid-typert-protocol' {
+  interface RemoteErrorDetailsMap {
+    /** No usable git executable on the Host. */
+    'scm/git-missing': Record<string, never>
+    /** The workspace is not inside a git repository. */
+    'scm/not-a-repository': Record<string, never>
+    /** The operation can run repository commands and the workspace is not trusted. */
+    'scm/untrusted': Record<string, never>
+    /** Another git process holds the index lock; the lock file is left alone. */
+    'scm/index-locked': Record<string, never>
+    /** There is nothing to commit. */
+    'scm/nothing-to-commit': Record<string, never>
+    /** Local changes would be overwritten by the checkout. */
+    'scm/checkout-would-overwrite': Record<string, never>
+    /** The operation stopped at conflicts. */
+    'scm/conflict': Record<string, never>
+    /** The remote refused or lacked a credential. */
+    'scm/auth-failed': Record<string, never>
+    /** The remote has commits the branch lacks; pull first. */
+    'scm/push-rejected': Record<string, never>
+    /** The branch has no upstream to pull from or push to. */
+    'scm/no-upstream': Record<string, never>
+    /** The command ran out of time. */
+    'scm/timeout': Record<string, never>
+    /** Git failed; the message is Git's own, trimmed and with credential-shaped text removed. */
+    'scm/failed': Record<string, never>
+  }
+}

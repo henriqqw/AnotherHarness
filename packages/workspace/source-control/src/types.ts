@@ -49,11 +49,16 @@ export interface ScmGroups {
 }
 
 /** The status of one repository. */
+/** A multi-step operation Git has in progress, which stops at conflicts until it is continued or aborted. */
+export type ScmInProgress = 'merge' | 'rebase' | 'cherry-pick' | 'revert'
+
 export interface ScmRepositoryStatus {
   readonly kind: 'repository'
   /** Absolute repository root as Git reports it. */
   readonly root: string
   readonly head: ScmHead
+  /** The operation in progress, read from the marker files in the git directory. */
+  readonly operation?: ScmInProgress
   /** Number of stash entries. */
   readonly stashCount: number
   readonly groups: ScmGroups

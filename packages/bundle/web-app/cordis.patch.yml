@@ -128,11 +128,15 @@
       name: '@squidharness/squid-api-terminal-controller'
     - id: workspace-files
       name: '@squidharness/squid-api-workspace-files'
-    # Source Control reads (specs/workspace/0006): the Session workspace's git
+    # Source Control (specs/workspace/0006): the Session workspace's git
     # repository, read without running repository-chosen commands and followed
-    # live. It resolves Sessions through workspace-files' scope lookup.
+    # live, plus the operations a trusted workspace allows; trust decisions
+    # persist in the SQUID home. It resolves Sessions through workspace-files'
+    # scope lookup.
     - id: source-control
       name: '@squidharness/squid-api-source-control'
+      config:
+        trustFile: !!js squidHomePath('source-control-trust.json')
 
     # The Schedule service owns the task store and delivers each due occurrence
     # as a follow-up in its original Session. The clock reading and the four

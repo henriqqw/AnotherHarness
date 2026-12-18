@@ -33,6 +33,9 @@
       "path": "../../workspace/source-control"
     },
     {
+      "path": "../../workspace/workspace"
+    },
+    {
       "path": "../workspace-files/tsconfig.host.json"
     }
   ]

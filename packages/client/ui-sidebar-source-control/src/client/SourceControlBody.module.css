@@ -317,3 +317,239 @@
 .titleIcon {
   flex: 0 0 auto;
 }
+
+/* The branch chip opens the branch picker, as VS Code's status-bar branch does. */
+.branchChip {
+  display: inline-flex;
+  flex: 0 1 auto;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  padding: 2px 6px;
+  border: none;
+  border-radius: var(--dsw-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.branchChip:hover:not(:disabled) {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.branchChip:disabled {
+  cursor: default;
+}
+
+.spinner {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--dsw-alias-label-secondary);
+  animation: scm-spin 1s linear infinite;
+}
+
+@keyframes scm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+/* The commit box grows with its message up to six lines. */
+.commit {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 10px 8px 2px;
+}
+
+.commitInput {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 30px;
+  max-height: calc(6 * 1.5em + 12px);
+  padding: 5px 8px;
+  border: 0.5px solid var(--dsw-alias-border-l3);
+  border-radius: var(--dsw-radius-sm);
+  background: var(--dsw-alias-bg-base);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  line-height: 1.5;
+  resize: none;
+  field-sizing: content;
+}
+
+.commitInput:focus-visible {
+  border-color: var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline: none;
+}
+
+.commitInput:disabled {
+  opacity: 0.6;
+}
+
+.commitWarning {
+  margin: 0;
+  color: var(--dsw-alias-state-warn-primary);
+  font-size: 12px;
+}
+
+.primaryRow {
+  display: flex;
+  align-items: stretch;
+}
+
+.primaryButton,
+.primaryMenu {
+  border: none;
+  background: var(--dsw-alias-button-primary-bg, var(--dsw-alias-state-business-primary));
+  color: var(--dsw-alias-button-primary-label, #fff);
+  font: inherit;
+  cursor: pointer;
+}
+
+.primaryButton {
+  flex: 1 1 auto;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: var(--dsw-radius-sm) 0 0 var(--dsw-radius-sm);
+}
+
+.primaryMenu {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  min-height: 28px;
+  padding: 0 6px;
+  border-left: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 0 var(--dsw-radius-sm) var(--dsw-radius-sm) 0;
+}
+
+.primaryButton:disabled,
+.primaryMenu:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.banner,
+.failure {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 0 10px 8px 2px;
+  padding: 6px 8px;
+  border-radius: var(--dsw-radius-sm);
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+}
+
+.failure {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.failureText {
+  display: flex;
+  flex: 1 1 100%;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+}
+
+.failureDetail {
+  color: var(--dsw-alias-label-tertiary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bannerAction,
+.secondaryButton {
+  padding: 2px 8px;
+  border: 0.5px solid var(--dsw-alias-border-l3);
+  border-radius: var(--dsw-radius-sm);
+  background: var(--dsw-alias-bg-base);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.secondaryButton {
+  margin: 0 10px 8px;
+  padding: 4px 10px;
+}
+
+.bannerAction:disabled,
+.secondaryButton:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.noteActions {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.link {
+  margin: 0 10px;
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dangerButton {
+  background: var(--dsw-alias-state-error-primary);
+}
+
+.dialogInput {
+  box-sizing: border-box;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border: 0.5px solid var(--dsw-alias-border-l3);
+  border-radius: var(--dsw-radius-sm);
+  background: var(--dsw-alias-bg-base);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+}
+
+.choiceList {
+  display: flex;
+  flex-direction: column;
+  max-height: 320px;
+  margin-top: 8px;
+  overflow: auto;
+}
+
+.choice,
+.choiceActive {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 5px 8px;
+  border: none;
+  border-radius: var(--dsw-radius-sm);
+  background: none;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.choiceActive,
+.choice:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.choiceLabel {
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

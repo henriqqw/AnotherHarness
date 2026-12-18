@@ -9,13 +9,14 @@ kind: "package-library"
 
 ## 概述
 
-为源代码管理视图读取仓库的 git 状态，且不运行仓库自行指定的任何命令。普通的 `git status` 会运行仓库的 `core.fsmonitor` 命令、其配置的 clean 过滤器以及 `post-index-change` 钩子；本包逐一关闭它们。它把 `git status --porcelain=v2` 解析为当前位置（分支、上游、领先与落后计数）、stash 数量，以及按 VS Code 方式分组的变更：合并变更、暂存的变更与变更。Files 标签页经由 `@squidharness/squid-workspace-changes` 使用它读取，源代码管理视图经由 `@squidharness/squid-api-source-control` 使用它；设计见 [规格 0006](../../../specs/workspace/0006-source-control-panel.md)。
+为源代码管理视图读取仓库的 git 状态，且不运行仓库自行指定的任何命令。普通的 `git status` 会运行仓库的 `core.fsmonitor` 命令、其配置的 clean 过滤器以及 `post-index-change` 钩子；本包逐一关闭它们。它把 `git status --porcelain=v2` 解析为当前位置（分支、上游、领先与落后计数）、stash 数量，以及按 VS Code 方式分组的变更：合并变更、暂存的变更与变更。它还构建受信任工作区所运行的写入命令。Files 标签页经由 `@squidharness/squid-workspace-changes` 使用它读取，源代码管理视图经由 `@squidharness/squid-api-source-control` 使用它；设计见 [规格 0006](../../../specs/workspace/0006-source-control-panel.md)。
 
 ## 目录
 
 - [加固读取](#hardened-reads)
 - [状态模型](#status-model)
 - [比较](#comparisons)
+- [操作](#operations)
 - [已知限制与暂缓事项](#known-limitations-and-deferred-work)
 - [开发备注](#dev-note)
 
@@ -52,11 +53,23 @@ kind: "package-library"
 
 -----
 
+<a id="operations"></a>
+## 操作
+
+写入一侧是一组参数构建函数与辅助函数，由 Host 服务在用户信任工作区之后，以仓库自己的配置运行：
+
+- `stageArgs`、`unstageArgs`（未诞生的 head 上使用 `rm --cached`）、`discardPlan`（已跟踪路径用 `restore --worktree`，未跟踪路径用 `clean -f -d`）与 `commitCommand`（`commit -F -`，消息通过标准输入）把每个路径放在 `--` 之后；`checkedPaths` 拒绝 `isRepositoryPath` 不接受的路径。
+- `checkoutArgs` 为本地分支构建 `switch`，为远程分支构建 `switch --track`，创建时用 `switch -c`，分离时用 `switch --detach`；`isBranchName` 与 `isRefName` 先检查名称。`pushArgs` 从不强制，发布时加 `-u`。`parseRefs` 读取 `REFS_QUERY` 的 `for-each-ref` 输出。
+- `RepositoryQueue` 让每个仓库一次按顺序运行一个操作。`runOperation` 以 `GIT_WRITE_ENV`（无提示、C 区域设置）运行 git，并抛出 `ScmOperationError`，其 `ScmFailureCode` 由 `classifyFailure` 从 Git 输出推断，输出先经 `redactCredentials` 与 `failureText` 清理。
+- `TrustStore` 在 JSON 文件中以不透明的键记录受信任的工作区。`readInProgress` 根据 git 目录判断正在进行的合并、变基、拣选或还原。
+
+-----
+
 ## 已知限制与暂缓事项
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- **仅读取**——本包不暂存、不提交、不切换分支，也不访问远程；这些操作属于规格 0006 的后续阶段。
+- **仅整个文件**——这些操作以整个路径为单位暂存、取消暂存与放弃；按块与按行暂存见 [规格 0007](../../../specs/workspace/0007-source-control-follow-ups.md)。
 - **轮次记录器尚未加固**——`@squidharness/squid-workspace-changes` 仍通过向私有索引执行 `git add` 记录轮次快照，这会运行仓库的过滤器与监视器；将其迁移到这些设置是后续工作。
 - **每次读取一个仓库**——不读取嵌套仓库与子模块内容；子模块以一条带 `submodule` 标记的条目出现。
 - **存储内容对比磁盘内容**——比较按存储形式读取仓库一侧，按磁盘内容读取工作一侧，且不运行过滤器。启用换行符转换或 Git LFS 时，文件可能显示 `git diff` 会隐藏的差异。

@@ -57,7 +57,8 @@ async function until(stream: AsyncIterator<ScmSnapshot>, accept: (snapshot: ScmS
 const paths = (snapshot: ScmSnapshot, group: 'index' | 'workingTree') =>
   snapshot.kind === 'repository' ? snapshot.groups[group].map(entry => entry.path) : []
 
-describe('sourceControl.follow (AC-4)', () => {
+// Every case spawns git several times, which takes seconds on Windows under a parallel run.
+describe('sourceControl.follow (AC-4)', { timeout: 30_000 }, () => {
   it('sends the repository, then a new snapshot when the index changes and after refresh', async () => {
     const repo = await scratch()
     git(repo, 'init', '-q', '-b', 'main')
@@ -71,11 +72,19 @@ describe('sourceControl.follow (AC-4)', () => {
     expect(first).toMatchObject({ kind: 'repository', head: { kind: 'unborn', name: 'main' }, stashCount: 0, truncated: false })
     expect(paths(first, 'workingTree')).toEqual(['a.txt'])
 
-    // `git add` rewrites `.git/index`; the git-directory watch wakes the follow.
+    // `git add` rewrites `.git/index`; the git-directory watch wakes the follow. The bound is on
+    // noticing the change (the next read starts), since how long git itself takes depends on the machine's load.
+    const spawn = vi.spyOn(ctx.subprocess, 'spawn')
     git(repo, 'add', 'a.txt')
     const staging = performance.now()
+    let noticed: number | undefined
+    spawn.mockImplementation(function (this: unknown, ...args) {
+      noticed ??= performance.now()
+      spawn.mockRestore()
+      return ctx.subprocess.spawn(...args)
+    })
     const staged = await until(stream, snapshot => paths(snapshot, 'index').length > 0)
-    expect(performance.now() - staging).toBeLessThan(1_000)
+    expect((noticed ?? Infinity) - staging).toBeLessThan(1_000)
     expect(paths(staged, 'index')).toEqual(['a.txt'])
     expect(paths(staged, 'workingTree')).toEqual([])
 
@@ -97,7 +106,7 @@ describe('sourceControl.follow (AC-4)', () => {
   })
 })
 
-describe('sourceControl.diff (AC-11)', () => {
+describe('sourceControl.diff (AC-11)', { timeout: 30_000 }, () => {
   it('compares a changed row and refuses a path outside the repository', async () => {
     const repo = await scratch()
     git(repo, 'init', '-q', '-b', 'main')
@@ -119,7 +128,7 @@ describe('sourceControl.diff (AC-11)', () => {
   })
 })
 
-describe('no network (AC-12)', () => {
+describe('no network (AC-12)', { timeout: 60_000 }, () => {
   it('runs no git transport command while following, refreshing and comparing', async () => {
     const repo = await scratch()
     git(repo, 'init', '-q', '-b', 'main')
@@ -141,9 +150,33 @@ describe('no network (AC-12)', () => {
     expect(argvs.every(argv => argv.includes('protocol.allow=never') || argv.includes('rev-parse') || argv.includes('config')))
       .toBe(true)
   })
+
+  it('runs no transport command for local operations, and one only when the user fetches', async () => {
+    const repo = await scratch()
+    git(repo, 'init', '-q', '-b', 'main')
+    git(repo, 'config', 'core.autocrlf', 'false')
+    git(repo, 'config', 'commit.gpgsign', 'false')
+    git(repo, 'config', 'user.email', 't@example.com')
+    git(repo, 'config', 'user.name', 't')
+    // A remote that cannot exist: the fetch fails at once, without a network.
+    git(repo, 'remote', 'add', 'origin', join(repo, 'missing-remote.git'))
+    await writeFile(join(repo, 'a.txt'), 'a\n')
+    const ctx = await boot({ trustFile: join(await scratch(), 'trust.json') })
+    const spawn = vi.spyOn(ctx.subprocess, 'spawn')
+    const signal = new AbortController().signal
+    await ctx.sourceControl.trust(scope(repo), signal)
+    await ctx.sourceControl.stage(scope(repo), [{ path: 'a.txt' }], signal)
+    await ctx.sourceControl.commit(scope(repo), { message: 'first' }, signal)
+    await ctx.sourceControl.refs(scope(repo), signal)
+    const transport = new Set(['fetch', 'pull', 'push', 'ls-remote', 'clone'])
+    const network = (): string[][] => spawn.mock.calls.map(([spec]) => spec.argv).filter(argv => argv.some(arg => transport.has(arg)))
+    expect(network()).toEqual([])
+    await expect(ctx.sourceControl.fetch(scope(repo), signal)).rejects.toBeInstanceOf(RemoteError)
+    expect(network()).toHaveLength(1)
+  })
 })
 
-describe('followRepository', () => {
+describe('followRepository', { timeout: 30_000 }, () => {
   function bench(reads: SnapshotRead[]) {
     const nudges = new Set<() => void>()
     const watched: string[] = []

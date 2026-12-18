@@ -13,18 +13,19 @@ import type {} from '@squidharness/squid-api-remotes/client'
 import type {} from '@squidharness/squid-client-ui-renderer/client'
 import type {} from '@squidharness/squid-client-ui-session/client'
 import type {} from '@squidharness/squid-client-ui-sidebar-right/client'
+import type {} from '@squidharness/squid-client-ui-settings/client'
 import { DELIVERABLES_NS } from '@squidharness/squid-client-ui-deliverables/client'
 import {
   SCM_DIFF_ID, scmDiffDefinition, SOURCE_CONTROL_ID, sourceControlDefinition, sourceControlShortcut,
 } from './definition.tsx'
 import { DiffBody } from './DiffBody.tsx'
 import { en, zh } from './locales.ts'
-import { sourceControlCalls } from './remote.ts'
+import { sourceControlCalls, type SourceControlInjected } from './remote.ts'
 import { SourceControlBody } from './SourceControlBody.tsx'
 import { DiffTitle, SourceControlTitle } from './SourceControlTitle.tsx'
 
 export type { SidebarSourceControlKey } from './locales.ts'
-export type { SourceControlInjected, SourceControlRemote } from './remote.ts'
+export type { ScmOperation, ScmOperationResult, SourceControlInjected, SourceControlRemote } from './remote.ts'
 export type { SourceControlBodyProps } from './SourceControlBody.tsx'
 export type { DiffBodyInjected, DiffBodyProps } from './DiffBody.tsx'
 export { parseScmDiffAddress, scmDiffAddress } from './diff-address.ts'
@@ -52,8 +53,15 @@ export function apply(ctx: ClientContext): void {
   ctx.effect(() => ctx.sidebarRightTabs.register(scmDiffDefinition(t)), 'ui-sidebar-source-control: diff type')
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'ui-sidebar-source-control: dictionaries')
   const calls = sourceControlCalls(ctx.remote)
+  // An authentication failure links to Settings → Connectors when Settings is mounted.
+  let openConnectors: (() => void) | undefined
+  ctx.inject(['settingsNavigation'], (scope) => {
+    openConnectors = () => { scope.settingsNavigation.open({ section: 'connectors' }) }
+    scope.effect(() => () => { openConnectors = undefined }, 'ui-sidebar-source-control: settings navigation')
+  })
+  const bodyCalls = (): SourceControlInjected => openConnectors === undefined ? calls : { ...calls, openConnectors }
   ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register(
-    { name: 'sidebar.right.pane.tab', key: SOURCE_CONTROL_ID, locale: NS, inject: () => calls },
+    { name: 'sidebar.right.pane.tab', key: SOURCE_CONTROL_ID, locale: NS, inject: bodyCalls },
     SourceControlBody,
   )), 'ui-sidebar-source-control: body')
   ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab.title', () => ctx.slots.register(

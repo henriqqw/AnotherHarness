@@ -9,12 +9,13 @@ kind: "package-reference"
 
 ## 概述
 
-以 VS Code 源代码管理视图的方式查看会话工作区的 git 更改：带上游计数的分支，然后是合并更改、暂存的更改与更改，每个路径带有状态字母。视图通过 [`api-source-control`](../../api/source-control/README.zh.md) 实时跟随仓库，点击一行会在 Sidebar 标签页中打开其比较。目前它是只读的；暂存与提交属于 [规格 0006](../../../specs/workspace/0006-source-control-panel.md) 的后续阶段。
+以 VS Code 源代码管理视图的方式查看会话工作区的 git 更改：带上游计数的分支，然后是合并更改、暂存的更改与更改，每个路径带有状态字母。视图通过 [`api-source-control`](../../api/source-control/README.zh.md) 实时跟随仓库，点击一行会在 Sidebar 标签页中打开其比较。它可以暂存、放弃、提交、切换分支并与远程同步，并在仓库可能影响的第一条命令之前请求信任工作区；设计见 [规格 0006](../../../specs/workspace/0006-source-control-panel.md)。
 
 ## 目录
 
 - [它注册的内容](#what-it-registers)
 - [视图](#the-view)
+- [操作](#actions)
 - [比较标签页](#the-comparison-tab)
 - [模型体验](#model-experience)
 - [已知限制与暂缓事项](#known-limitations-and-deferred-work)
@@ -30,7 +31,7 @@ kind: "package-reference"
 - **主体与标签标题**——在该 id 下的带键 `sidebar.right.pane.tab` 与 `sidebar.right.pane.tab.title` 座位。
 - **比较类型**——kind 为 `scm-diff`，id 为 `@squidharness/squid-client-ui-sidebar-source-control/diff`，band 为 `builtin`，认领 `squid-resource://scm-diff/session/<会话>/<侧>/<路径>[/<来源>]`。其标题是文件名与侧，与 VS Code 命名比较的方式一致：`a.ts (工作树)`、`a.ts (索引)`、`a.ts (合并)`。
 
-`src/client/` 下的源文件：`definition.tsx`（两种类型）、`remote.ts`（follow、refresh 与 diff 调用）、`diff-address.ts`（比较地址）、`DiffBody.tsx`（比较）、`model.ts`（分组、字母、色调、文件夹树与键盘移动）、`ScmTree.tsx`（作为 ARIA 树的行）、`view-state.ts`（列表/树选择与标签计数）、`SourceControlBody.tsx`（绘制内容）、`SourceControlTitle.tsx`（标签标题）、`locales.ts`（文案）与 `index.ts`（接线）。
+`src/client/` 下的源文件：`definition.tsx`（两种类型）、`remote.ts`（Host 调用）、`diff-address.ts`（比较地址）、`DiffBody.tsx`（比较）、`model.ts`（分组、字母、色调、文件夹树与键盘移动）、`ScmTree.tsx`（作为 ARIA 树的行）、`view-state.ts`（列表/树选择与标签计数）、`SourceControlBody.tsx`（绘制内容与它运行的操作）、`CommitBox.tsx`（提交框与主按钮）、`BranchPicker.tsx`（分支选择器）、`ScmDialogs.tsx`（确认、信任与发布对话框）、`SourceControlTitle.tsx`（标签标题）、`locales.ts`（文案）与 `index.ts`（接线）。
 
 -----
 
@@ -42,6 +43,17 @@ kind: "package-reference"
 树模式把行归到文件夹下，并像 VS Code 那样把只有一个子文件夹的链合并为一行；该选择保存在浏览器存储中，对每个源代码管理标签页生效。所有行构成一个只有单一 Tab 停靠点的 ARIA `tree`：上下键遍历可见行，左键折叠分组或文件夹或跳到其上级，右键展开，Home 与 End 跳到首尾，Enter 打开比较或切换容器，Shift+F10 或上下文菜单键打开该行的菜单。有更改时标签显示 `源代码管理 · 4`。
 
 每个没有更改的状态都有各自的提示：无工作区、读取中、缺少 git、不是仓库、Git 的可疑所有权拒绝、读取失败与没有更改。窗口重新获得焦点时视图会重新读取。
+
+-----
+
+<a id="actions"></a>
+## 操作
+
+提交框位于标题栏下方。占位文字写明分支，Ctrl/Cmd+Enter 提交（提交框获得焦点时由它处理该按键），草稿按仓库在标签页与重新加载之间保留。主按钮在有更改时为“提交”，在没有上游的干净分支上为“发布分支”，在领先或落后的干净分支上为“同步更改 ↓n ↑m”，其他情况为禁用的“提交”；其菜单另有“提交（修改）”“提交并推送”与“提交并同步”。没有暂存内容时提交，会询问是否暂存全部并提交。
+
+文件行的内联按钮可打开文件、放弃与暂存（更改）、暂存（合并更改）或取消暂存（暂存的更改）；分组或文件夹行对其中所有文件提供同样的操作。空格键暂存或取消暂存焦点行，Delete 键放弃它。放弃总会确认；路径中包含未跟踪文件时，对话框会说明有多少文件将被永久删除。分支标签会打开一个选择器，可筛选分支与标签，从当前提交或其他引用创建分支，或分离。标题栏的溢出菜单包含拉取、推送、抓取、全部提交、撤消上次提交、储藏、储藏（包括未跟踪）、弹出最新储藏、操作进行中时的中止，以及信任开关。
+
+在未受信任的工作区中，每个运行仓库命令的操作都会先请求信任，并在用户信任后运行。一次只运行一个操作；访问远程时同步计数会旋转。失败显示在一行中，并附带其代码对应的后续操作：推送被拒绝后为拉取（从不强制），身份验证失败后为打开连接器设置，另一个 Git 进程占用索引时为重试，检出会覆盖本地更改时为储藏并切换，没有上游时为发布。正在进行的合并、变基、拣选或还原有单独一行，带“继续”与“中止”。不是仓库的文件夹提供“初始化仓库”；缺少 Git 时链接到其下载页。
 
 -----
 
@@ -65,7 +77,8 @@ kind: "package-reference"
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- **只读**——尚无暂存、取消暂存、放弃或提交；它们将随规格 0006 第 3 阶段的信任提示一起提供。
+- **单选**——操作作用于一行、一个文件夹或一个分组；不提供多选。
+- **没有提交图、按行暂存或冲突编辑器**——见 [规格 0007](../../../specs/workspace/0007-source-control-follow-ups.md)。
 - **比较可能滞后于编辑**——编辑已修改的文件不会改变状态，因此已打开的比较会在窗口重新获得焦点或刷新时显示该编辑。
 
 <a id="dev-note"></a>

@@ -61,7 +61,8 @@
     "@squidharness/squid-session": "workspace:*",
     "@squidharness/squid-agent": "workspace:*",
     "@squidharness/squid-subprocess": "workspace:*",
-    "@squidharness/squid-typert-protocol": "workspace:*"
+    "@squidharness/squid-typert-protocol": "workspace:*",
+    "@squidharness/squid-workspace": "workspace:*"
   },
   "devDependencies": {
     "@squidharness/cordis": "workspace:~",
@@ -72,6 +73,7 @@
     "@squidharness/squid-subprocess": "workspace:*",
     "@squidharness/squid-typert-protocol": "workspace:*",
     "@squidharness/squid-subprocess-local": "workspace:*",
-    "@squidharness/squid-fs-local": "workspace:*"
+    "@squidharness/squid-fs-local": "workspace:*",
+    "@squidharness/squid-workspace": "workspace:*"
   }
 }

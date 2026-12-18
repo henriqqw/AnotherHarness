@@ -131,6 +131,41 @@ export const IconPlusOutlineMedium = (props: IconProps) => (
   <IconPlusOutlineArtwork {...props} strokeWidth={ICON_MEDIUM_STROKE} />
 )
 
+/** Horizontal bar: unstage, remove from a set. */
+const IconMinusOutlineArtwork = ({ size = 16, className, strokeWidth }: WeightedIconProps) => (
+  <svg width={size} height={size} className={className} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" strokeWidth={strokeWidth}>
+    <path d="M2 8H14" stroke="currentColor" />
+  </svg>
+)
+
+/** Regular one-pixel IconMinusOutline artwork. */
+export const IconMinusOutlineRegular = (props: IconProps) => (
+  <IconMinusOutlineArtwork {...props} strokeWidth={ICON_REGULAR_STROKE} />
+)
+
+/** Medium IconMinusOutline artwork with a 1.3px stroke. */
+export const IconMinusOutlineMedium = (props: IconProps) => (
+  <IconMinusOutlineArtwork {...props} strokeWidth={ICON_MEDIUM_STROKE} />
+)
+
+/** Curved arrow turning back: discard changes, return to the saved state. */
+const IconDiscardOutlineArtwork = ({ size = 16, className, strokeWidth }: WeightedIconProps) => (
+  <svg width={size} height={size} className={className} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" strokeWidth={strokeWidth}>
+    <path d="M3 6.5H10A3.5 3.5 0 0 1 10 13.5H6" stroke="currentColor" strokeLinecap="round" />
+    <path d="M5.5 4L3 6.5L5.5 9" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
+/** Regular one-pixel IconDiscardOutline artwork. */
+export const IconDiscardOutlineRegular = (props: IconProps) => (
+  <IconDiscardOutlineArtwork {...props} strokeWidth={ICON_REGULAR_STROKE} />
+)
+
+/** Medium IconDiscardOutline artwork with a 1.3px stroke. */
+export const IconDiscardOutlineMedium = (props: IconProps) => (
+  <IconDiscardOutlineArtwork {...props} strokeWidth={ICON_MEDIUM_STROKE} />
+)
+
 const IconCheckOutlineArtwork = ({ size = 16, className, strokeWidth }: WeightedIconProps) => (
   <svg width={size} height={size} className={className} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" strokeWidth={strokeWidth}>
     <path d="M2.25 8.5L5.49732 11.7473C5.90519 12.1552 6.57263 12.1344 6.95426 11.7018L13.75 4" stroke="currentColor" />

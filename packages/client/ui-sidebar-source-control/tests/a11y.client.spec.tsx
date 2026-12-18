@@ -161,7 +161,7 @@ describe('keyboard tree (AC-14)', () => {
     press('F10', { shiftKey: true })
     const menu = screen.getByRole('menu')
     const labels = [...menu.querySelectorAll('[role="menuitem"]')].map(item => item.textContent)
-    expect(labels).toEqual([en['row.openChanges'], en['row.openFile'], en['row.copyPath']])
+    expect(labels).toEqual([en['row.openChanges'], en['row.openFile'], en['action.discard'], en['action.stage'], en['row.copyPath']])
     expect(document.activeElement?.textContent).toBe(en['row.openChanges'])
     fireEvent.keyDown(menu, { key: 'ArrowDown' })
     expect(document.activeElement?.textContent).toBe(en['row.openFile'])

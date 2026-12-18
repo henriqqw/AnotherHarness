@@ -9,7 +9,13 @@
  * the git directory's direct entries (`index`, `HEAD`, `FETCH_HEAD`, ...), or
  * an explicit `refresh`. `diff` serves the comparison a row opens, with its
  * repository sides read through `git cat-file blob` (no filter or textconv).
+ *
+ * Operations (stage, commit, checkout, pull, ...) run one at a time per
+ * repository with the repository's configuration active, so its hooks run as
+ * users expect; every one that can run such a command needs the workspace's
+ * trust first. Network commands run only from these explicit calls.
  */
+import { createHash } from 'node:crypto'
 import { isAbsolute, relative } from 'node:path'
 import type { Context } from '@squidharness/cordis'
 import z from '@squidharness/schemastery'
@@ -18,13 +24,18 @@ import type { WorkspaceFileScope } from '@squidharness/squid-api-workspace-files
 import { FsError } from '@squidharness/squid-fs'
 import type {} from '@squidharness/squid-session'
 import {
-  classifyText, groupRecords, readFileDiff, readStatusRecords, resolveGitExecutable, StatusOutputTooLargeError, SubprocessGitRunner,
-  UnsafeRepositoryPathError, type DiffSideContent, type GitCommandRunner,
+  ABORT_ARGS, checkoutArgs, classifyText, commitCommand, CONTINUE_ARGS, CONTINUE_ENV, discardPlan, GIT_READ_ENV, groupRecords, parseRefs,
+  pushArgs, readFileDiff, readInProgress, readRepositoryContext, readStatusRecords, REFS_QUERY, RepositoryQueue, resolveGitExecutable,
+  runOperation, ScmOperationError, stageArgs, stashArgs, StatusOutputTooLargeError, SubprocessGitRunner, TrustStore, unstageArgs,
+  UnsafeRepositoryPathError, type DiffSideContent, type GitCommandRunner, type RepositoryContext, type TrustFileIo,
 } from '@squidharness/squid-source-control'
 import type {} from '@squidharness/squid-subprocess'
 import { Remote, RemoteError, TypertRemoteService } from '@squidharness/squid-typert-protocol'
+import type { WorkspaceRegistry } from '@squidharness/squid-workspace'
 import { followRepository, type SnapshotRead } from './follow.ts'
-import type { ScmDiffRequest, ScmDiffResult, ScmSnapshot } from './types.ts'
+import type {
+  ScmCheckoutInput, ScmCommitInput, ScmDiffRequest, ScmDiffResult, ScmDiscardTarget, ScmPathTarget, ScmPushInput, ScmRefList, ScmSnapshot,
+} from './types.ts'
 
 export type * from './types.ts'
 
@@ -51,6 +62,10 @@ export interface Config {
   readonly diffMaxFileBytes: number
   /** Milliseconds a line comparison may run before it degrades to whole-file replacement. */
   readonly diffTimeoutMs: number
+  /** Milliseconds a fetch, pull or push may run. */
+  readonly networkTimeoutMs: number
+  /** Absolute path of the file that keeps each workspace's trust decision; without it decisions last until the Host stops. */
+  readonly trustFile?: string
 }
 
 /** The validated configuration schema. */
@@ -62,6 +77,8 @@ export const Config: z<Config> = z.object({
   untrackedFiles: z.union(['all', 'normal'] as const).default('all').description('How untracked directories are listed.'),
   diffMaxFileBytes: z.natural().min(1).default(2 * 1024 * 1024).description('Largest file side, in bytes, a comparison reads.'),
   diffTimeoutMs: z.natural().min(1).default(100).description('Milliseconds a line comparison may run.'),
+  networkTimeoutMs: z.natural().min(1).default(120_000).description('Milliseconds a fetch, pull or push may run.'),
+  trustFile: z.string().min(1).description('Absolute path of the file that keeps each workspace\'s repository trust decision.'),
 })
 
 /**
@@ -75,7 +92,30 @@ function inside(root: string, path: string): boolean {
   return rest === '' || (!rest.startsWith('..') && !isAbsolute(rest))
 }
 
-/** Host Remote reads of a Session workspace's git repository. */
+/** A located repository an operation runs in, with the workspace key its trust is kept under. */
+interface OperationTarget {
+  readonly git: GitCommandRunner
+  readonly repository: RepositoryContext
+  /** The workspace root the Session uses, whose follows are woken after the operation. */
+  readonly workspaceRoot: string
+  readonly trustKey: string
+  readonly signal: AbortSignal
+}
+
+/** How one command of an operation runs. */
+interface OperationRunOptions {
+  /** Standard input, such as a commit message. */
+  readonly stdin?: string
+  /** The command reaches a remote, so it gets the network timeout. */
+  readonly network?: boolean
+  /** Variables layered over the operation environment. */
+  readonly env?: Readonly<Record<string, string>>
+}
+
+/** Runs one git command of an operation in the repository; a failure becomes an `ScmOperationError`. */
+type OperationRun = (args: readonly string[], options?: OperationRunOptions) => Promise<unknown>
+
+/** Host Remote reads and operations of a Session workspace's git repository. */
 export class SourceControl extends TypertRemoteService {
   static inject = ['subprocess', 'fs']
 
@@ -83,14 +123,27 @@ export class SourceControl extends TypertRemoteService {
 
   private readonly lifetime = new AbortController()
   private readonly listeners = new Set<{ readonly root: string; readonly nudge: () => void }>()
+  private readonly queue = new RepositoryQueue()
+  private readonly trustStore: TrustStore
+  private registry: WorkspaceRegistry | undefined
   private git: Promise<GitCommandRunner | null> | undefined
 
   /**
    * @param ctx - Host context with the subprocess and filesystem capabilities.
    * @param config - validated bounds.
+   * @throws Error when `trustFile` is not an absolute path.
    */
   constructor(ctx: Context, private readonly config: Config) {
     super(ctx, 'sourceControl')
+    if (config.trustFile !== undefined && !isAbsolute(config.trustFile)) {
+      throw new Error(`source-control: trustFile must be an absolute path, got ${JSON.stringify(config.trustFile)}`)
+    }
+    this.trustStore = new TrustStore(config.trustFile === undefined ? undefined : this.trustFileIo(config.trustFile))
+    // Trust is kept per workspace record when the registry runs; without it, per repository.
+    ctx.inject(['workspaceRegistry'], (scope) => {
+      this.registry = scope.workspaceRegistry
+      scope.effect(() => () => { this.registry = undefined }, 'source-control: workspace registry')
+    })
     ctx.effect(() => () => { this.lifetime.abort(new Error('source-control is stopping')) }, 'source-control: lifetime')
     ctx.on('fs/observed', (target) => {
       const path = ctx.fs.processPath(target)
@@ -166,6 +219,383 @@ export class SourceControl extends TypertRemoteService {
   }
 
   /**
+   * Trust the workspace's repository to run its own commands during operations.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param signal - caller lifetime.
+   * @throws RemoteError `scm/git-missing` or `scm/not-a-repository` when there is no repository.
+   */
+  @Remote
+  async trust(workspaceFileScope: WorkspaceFileScope, signal: AbortSignal): Promise<void> {
+    const target = await this.locate(workspaceFileScope.workspaceRoot, signal)
+    await this.trustStore.trust(target.trustKey)
+    this.wake(target.workspaceRoot)
+  }
+
+  /**
+   * Withdraw the workspace's trust; operations are refused again until it is given back.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param signal - caller lifetime.
+   * @throws RemoteError `scm/git-missing` or `scm/not-a-repository` when there is no repository.
+   */
+  @Remote
+  async revokeTrust(workspaceFileScope: WorkspaceFileScope, signal: AbortSignal): Promise<void> {
+    const target = await this.locate(workspaceFileScope.workspaceRoot, signal)
+    await this.trustStore.revoke(target.trustKey)
+    this.wake(target.workspaceRoot)
+  }
+
+  /**
+   * Create a repository in the workspace with `git init`; it runs no repository command, so it needs no trust.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param signal - caller lifetime.
+   * @throws RemoteError `scm/git-missing` when git is unavailable, or `scm/failed` when Git refuses.
+   */
+  @Remote
+  async init(workspaceFileScope: WorkspaceFileScope, signal: AbortSignal): Promise<void> {
+    const root = workspaceFileScope.workspaceRoot
+    const git = await this.runner()
+    if (git === null) throw new RemoteError('scm/git-missing', 'Git was not found.', {})
+    const lifetime = AbortSignal.any([signal, this.lifetime.signal])
+    await this.guard(() => this.queue.run(root, () => runOperation(git, root, ['init'], { signal: lifetime })))
+    this.wake(root)
+  }
+
+  /**
+   * Stage paths with one `git add`; staging a conflicted path marks it resolved.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param paths - repository-relative paths, with rename sources.
+   * @param signal - caller lifetime.
+   * @throws RemoteError `gateway/bad-request` for an unsafe path, `scm/untrusted` before trust, or the `scm/*` code of Git's failure.
+   */
+  @Remote
+  async stage(workspaceFileScope: WorkspaceFileScope, paths: readonly ScmPathTarget[], signal: AbortSignal): Promise<void> {
+    await this.operate(workspaceFileScope, signal, true, (_target, run) => run(stageArgs(paths)))
+  }
+
+  /**
+   * Unstage paths with one `git restore --staged` (`git rm --cached` before the first commit).
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param paths - repository-relative paths, with rename sources.
+   * @param signal - caller lifetime.
+   * @throws RemoteError `gateway/bad-request` for an unsafe path, or the `scm/*` code of Git's failure.
+   */
+  @Remote
+  async unstage(workspaceFileScope: WorkspaceFileScope, paths: readonly ScmPathTarget[], signal: AbortSignal): Promise<void> {
+    await this.operate(workspaceFileScope, signal, false, async (target, run) => {
+      const unborn = (await target.git.run(['rev-parse', '--verify', '--quiet', 'HEAD'], {
+        cwd: target.repository.root, env: GIT_READ_ENV, signal: target.signal,
+      })).exitCode !== 0
+      await run(unstageArgs(paths, unborn))
+    })
+  }
+
+  /**
+   * Discard working-tree changes: tracked paths return to the index with one `git restore`,
+   * and untracked paths are deleted with one `git clean`.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param paths - repository-relative paths, each with whether it is untracked.
+   * @param signal - caller lifetime.
+   * @throws RemoteError `gateway/bad-request` for an unsafe path, `scm/untrusted` before trust, or the `scm/*` code of Git's failure.
+   */
+  @Remote
+  async discard(workspaceFileScope: WorkspaceFileScope, paths: readonly ScmDiscardTarget[], signal: AbortSignal): Promise<void> {
+    await this.operate(workspaceFileScope, signal, true, async (_target, run) => {
+      for (const args of discardPlan(paths)) await run(args)
+    })
+  }
+
+  /**
+   * Commit the staged changes, with the message on standard input.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param input - message and amend flag.
+   * @param signal - caller lifetime.
+   * @throws RemoteError `scm/untrusted` before trust, `scm/nothing-to-commit`, or the `scm/*` code of Git's failure.
+   */
+  @Remote
+  async commit(workspaceFileScope: WorkspaceFileScope, input: ScmCommitInput, signal: AbortSignal): Promise<void> {
+    await this.operate(workspaceFileScope, signal, true, async (target, run) => {
+      // An empty message concludes a merge with Git's prepared message, as VS Code does.
+      const merging = input.message.trim() === '' && input.amend !== true && await this.exists(`${target.repository.gitDir}/MERGE_HEAD`, target.signal)
+      if (merging) await run(['commit', '--no-edit'])
+      else {
+        const { args, stdin } = commitCommand(input)
+        await run(args, stdin === undefined ? {} : { stdin })
+      }
+    })
+  }
+
+  /**
+   * Undo the last commit and keep its changes staged (`git reset --soft HEAD~1`); the first commit is undone by removing the branch ref.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param signal - caller lifetime.
+   * @throws RemoteError `scm/untrusted` before trust, or the `scm/*` code of Git's failure.
+   */
+  @Remote
+  async undoLastCommit(workspaceFileScope: WorkspaceFileScope, signal: AbortSignal): Promise<void> {
+    await this.operate(workspaceFileScope, signal, true, async (target, run) => {
+      const parent = await target.git.run(['rev-parse', '--verify', '--quiet', 'HEAD~1'], {
+        cwd: target.repository.root, env: GIT_READ_ENV, signal: target.signal,
+      })
+      await run(parent.exitCode === 0 ? ['reset', '--soft', 'HEAD~1'] : ['update-ref', '-d', 'HEAD'])
+    })
+  }
+
+  /**
+   * List branches, remote branches and tags for the branch picker; it runs no repository command.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param signal - caller lifetime.
+   * @returns the refs and the remote names.
+   * @throws RemoteError `scm/git-missing` or `scm/not-a-repository` when there is no repository.
+   */
+  @Remote
+  async refs(workspaceFileScope: WorkspaceFileScope, signal: AbortSignal): Promise<ScmRefList> {
+    const target = await this.locate(workspaceFileScope.workspaceRoot, signal)
+    const run = (args: readonly string[]) => target.git.run([...target.repository.hardening, ...args], {
+      cwd: target.repository.root, env: GIT_READ_ENV, signal: target.signal,
+    })
+    const [refs, remotes] = await Promise.all([run(REFS_QUERY), run(['remote'])])
+    if (refs.exitCode !== 0) throw new RemoteError('scm/failed', refs.stderr.trim(), {})
+    return { refs: parseRefs(refs.stdout), remotes: remotes.stdout.split('\n').map(line => line.trim()).filter(line => line !== '') }
+  }
+
+  /**
+   * Switch branches, create one, or detach. With `stash`, local changes are stashed first, as VS Code's Stash & Switch does.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param input - what to check out.
+   * @param stash - stash local changes (including untracked files) before switching.
+   * @param signal - caller lifetime.
+   * @throws RemoteError `scm/untrusted` before trust, `scm/checkout-would-overwrite`, or the `scm/*` code of Git's failure.
+   */
+  @Remote
+  async checkout(workspaceFileScope: WorkspaceFileScope, input: ScmCheckoutInput, stash: boolean, signal: AbortSignal): Promise<void> {
+    await this.operate(workspaceFileScope, signal, true, async (_target, run) => {
+      const args = checkoutArgs(input)
+      if (stash) await run(stashArgs(true))
+      await run(args)
+    })
+  }
+
+  /**
+   * Fetch from the default remote. Runs only when the user asks.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param signal - caller lifetime.
+   * @throws RemoteError `scm/auth-failed`, `scm/timeout`, or the `scm/*` code of Git's failure.
+   */
+  @Remote
+  async fetch(workspaceFileScope: WorkspaceFileScope, signal: AbortSignal): Promise<void> {
+    await this.operate(workspaceFileScope, signal, true, (_target, run) => run(['fetch'], { network: true }))
+  }
+
+  /**
+   * Pull the upstream into the current branch, as the user's pull settings say (merge or rebase).
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param signal - caller lifetime.
+   * @throws RemoteError `scm/untrusted` before trust, `scm/conflict`, `scm/auth-failed`, or the `scm/*` code of Git's failure.
+   */
+  @Remote
+  async pull(workspaceFileScope: WorkspaceFileScope, signal: AbortSignal): Promise<void> {
+    await this.operate(workspaceFileScope, signal, true, (_target, run) => run(['pull'], { network: true }))
+  }
+
+  /**
+   * Push to the upstream, or publish the branch with `-u`. Force is never offered.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param input - the remote and branch to publish, when the branch has no upstream.
+   * @param signal - caller lifetime.
+   * @throws RemoteError `scm/push-rejected` when the remote has new commits, `scm/auth-failed`, or the `scm/*` code of Git's failure.
+   */
+  @Remote
+  async push(workspaceFileScope: WorkspaceFileScope, input: ScmPushInput, signal: AbortSignal): Promise<void> {
+    await this.operate(workspaceFileScope, signal, true, (_target, run) => run(pushArgs(input.publish), { network: true }))
+  }
+
+  /**
+   * Pull, then push, stopping after a failed pull as VS Code's Sync Changes does.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param signal - caller lifetime.
+   * @throws RemoteError the `scm/*` code of the step that failed.
+   */
+  @Remote
+  async sync(workspaceFileScope: WorkspaceFileScope, signal: AbortSignal): Promise<void> {
+    await this.operate(workspaceFileScope, signal, true, async (_target, run) => {
+      await run(['pull'], { network: true })
+      await run(['push'], { network: true })
+    })
+  }
+
+  /**
+   * Stash the working tree and index.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param includeUntracked - stash untracked files too.
+   * @param signal - caller lifetime.
+   * @throws RemoteError `scm/untrusted` before trust, or the `scm/*` code of Git's failure.
+   */
+  @Remote
+  async stash(workspaceFileScope: WorkspaceFileScope, includeUntracked: boolean, signal: AbortSignal): Promise<void> {
+    await this.operate(workspaceFileScope, signal, true, (_target, run) => run(stashArgs(includeUntracked)))
+  }
+
+  /**
+   * Apply and drop the latest stash.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param signal - caller lifetime.
+   * @throws RemoteError `scm/untrusted` before trust, `scm/conflict`, or the `scm/*` code of Git's failure.
+   */
+  @Remote
+  async stashPop(workspaceFileScope: WorkspaceFileScope, signal: AbortSignal): Promise<void> {
+    await this.operate(workspaceFileScope, signal, true, (_target, run) => run(['stash', 'pop']))
+  }
+
+  /**
+   * Abort the merge, rebase, cherry-pick or revert in progress.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param signal - caller lifetime.
+   * @throws RemoteError `scm/untrusted` before trust, `scm/failed` when nothing is in progress, or Git's failure.
+   */
+  @Remote
+  async abortOperation(workspaceFileScope: WorkspaceFileScope, signal: AbortSignal): Promise<void> {
+    await this.operate(workspaceFileScope, signal, true, async (target, run) => {
+      const operation = await readInProgress(target.repository.gitDir, path => this.exists(path, target.signal))
+      if (operation === undefined) throw new ScmOperationError('scm/failed', 'No merge, rebase, cherry-pick or revert is in progress.')
+      await run(ABORT_ARGS[operation])
+    })
+  }
+
+  /**
+   * Continue the rebase, cherry-pick or revert in progress once no conflict is left; Git's prepared message is kept.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param signal - caller lifetime.
+   * @throws RemoteError `scm/untrusted` before trust, `scm/conflict`, or the `scm/*` code of Git's failure.
+   */
+  @Remote
+  async continueOperation(workspaceFileScope: WorkspaceFileScope, signal: AbortSignal): Promise<void> {
+    await this.operate(workspaceFileScope, signal, true, async (target, run) => {
+      const operation = await readInProgress(target.repository.gitDir, path => this.exists(path, target.signal))
+      const args = operation === undefined ? undefined : CONTINUE_ARGS[operation]
+      if (args === undefined) throw new ScmOperationError('scm/failed', 'Nothing to continue; a merge concludes with a commit.')
+      await run(args, { env: CONTINUE_ENV })
+    })
+  }
+
+  /**
+   * Locate the repository, check trust, run the work in the repository's queue, and wake its follows.
+   * @param workspaceFileScope - the Session's workspace.
+   * @param signal - caller lifetime.
+   * @param needsTrust - whether the work can run repository commands.
+   * @param work - the commands to run; `run` turns a failure into an `ScmOperationError`.
+   */
+  private async operate(
+    workspaceFileScope: WorkspaceFileScope,
+    signal: AbortSignal,
+    needsTrust: boolean,
+    work: (target: OperationTarget, run: OperationRun) => Promise<unknown>,
+  ): Promise<void> {
+    const target = await this.locate(workspaceFileScope.workspaceRoot, signal)
+    if (needsTrust && !await this.trustStore.isTrusted(target.trustKey)) {
+      throw new RemoteError('scm/untrusted', 'Trust this repository before running operations that can run its commands.', {})
+    }
+    const { git, repository } = target
+    const run: OperationRun = (args, options = {}) =>
+      runOperation(git, repository.root, args, {
+        signal: target.signal,
+        ...options.stdin === undefined ? {} : { stdin: options.stdin },
+        ...options.network === true ? { timeoutMs: this.config.networkTimeoutMs } : {},
+        ...options.env === undefined ? {} : { env: options.env },
+      })
+    try {
+      await this.guard(() => this.queue.run(repository.root, () => work(target, run)))
+    } finally {
+      this.wake(target.workspaceRoot)
+    }
+  }
+
+  /**
+   * Turn library failures into Remote errors.
+   * @param work - the operation.
+   * @returns the operation's result.
+   */
+  private async guard<T>(work: () => Promise<T>): Promise<T> {
+    try {
+      return await work()
+    } catch (error) {
+      if (error instanceof ScmOperationError) throw new RemoteError(error.code, error.message, {})
+      if (error instanceof UnsafeRepositoryPathError) throw new RemoteError('gateway/bad-request', error.message, {})
+      throw error
+    }
+  }
+
+  /**
+   * Find the repository enclosing a workspace for an operation.
+   * @param workspaceRoot - the Session's workspace root.
+   * @param signal - caller lifetime.
+   * @returns the runner, repository and trust key.
+   * @throws RemoteError `scm/git-missing`, `scm/not-a-repository`, or `scm/failed` when Git refuses the repository.
+   */
+  private async locate(workspaceRoot: string, signal: AbortSignal): Promise<OperationTarget> {
+    const git = await this.runner()
+    if (git === null) throw new RemoteError('scm/git-missing', 'Git was not found.', {})
+    const lifetime = AbortSignal.any([signal, this.lifetime.signal])
+    const repository = await readRepositoryContext(git, workspaceRoot, lifetime)
+    if (repository.kind === 'not-a-repository') throw new RemoteError('scm/not-a-repository', 'This folder is not a Git repository.', {})
+    if (repository.kind === 'dubious-ownership') throw new RemoteError('scm/failed', repository.message, {})
+    return { git, repository, workspaceRoot, trustKey: await this.trustKey(workspaceRoot, repository.root), signal: lifetime }
+  }
+
+  /**
+   * The key a workspace's trust is kept under: its registry id, never its path. A
+   * workspace the registry does not know is keyed by a digest of its repository root.
+   * @param workspaceRoot - the Session's workspace root.
+   * @param repositoryRoot - the enclosing repository's root.
+   * @returns the opaque key.
+   */
+  private async trustKey(workspaceRoot: string, repositoryRoot: string): Promise<string> {
+    const workspace = await this.registry?.resolveByPath(workspaceRoot).catch(() => undefined)
+    if (workspace !== undefined) return `workspace:${workspace.id}`
+    return `repository:${createHash('sha256').update(repositoryRoot).digest('hex')}`
+  }
+
+  /**
+   * Wake every follow of a workspace so it reads the new state.
+   * @param workspaceRoot - the workspace root.
+   */
+  private wake(workspaceRoot: string): void {
+    for (const listener of this.listeners) if (listener.root === workspaceRoot) listener.nudge()
+  }
+
+  /**
+   * Whether a path exists, without following a final symbolic link.
+   * @param path - absolute path.
+   * @param signal - cancellation.
+   * @returns true when something exists there.
+   */
+  private async exists(path: string, signal: AbortSignal): Promise<boolean> {
+    try {
+      return await this.ctx.fs.lstat(path, {}, signal) !== undefined
+    } catch {
+      return false
+    }
+  }
+
+  /**
+   * The trust file's reader and writer, through the Host filesystem.
+   * @param file - absolute path of the trust file.
+   * @returns the storage the trust store uses.
+   */
+  private trustFileIo(file: string): TrustFileIo {
+    return {
+      read: async () => {
+        try {
+          return await this.ctx.fs.readText(await this.ctx.fs.resolve(file, {}))
+        } catch (error) {
+          if (error instanceof FsError && error.code === 'FS_NOT_FOUND') return undefined
+          throw error
+        }
+      },
+      write: async (text) => { await this.ctx.fs.writeText(await this.ctx.fs.resolve(file, {}), text) },
+    }
+  }
+
+  /**
    * Read the working-tree side of a comparison. A symbolic link is not
    * followed: Git stores the link's target text, and following it could read
    * a file outside the workspace, so it is reported as a side with no lines.
@@ -204,7 +634,15 @@ export class SourceControl extends TypertRemoteService {
       const read = await readStatusRecords(git, root, { limit, untrackedFiles, renames: true }, signal)
       if (read.kind !== 'repository') return { snapshot: read }
       const { root: repositoryRoot, gitDir, head, stashCount, records, truncated } = read
-      return { snapshot: { kind: 'repository', root: repositoryRoot, head, stashCount, groups: groupRecords(records), truncated }, gitDir }
+      const operation = await readInProgress(gitDir, path => this.exists(path, signal))
+      const trusted = await this.trustStore.isTrusted(await this.trustKey(root, repositoryRoot))
+      return {
+        snapshot: {
+          kind: 'repository', root: repositoryRoot, head, stashCount, groups: groupRecords(records), truncated, trusted,
+          ...operation === undefined ? {} : { operation },
+        },
+        gitDir,
+      }
     } catch (error) {
       if (signal.aborted) throw error
       const message = error instanceof StatusOutputTooLargeError

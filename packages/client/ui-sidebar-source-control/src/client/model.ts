@@ -264,3 +264,39 @@ export function treeMove(rows: readonly ScmRow[], focused: string | undefined, k
       return row.kind === 'group' ? { kind: 'none' } : { kind: 'focus', key: row.parent }
   }
 }
+
+/** What the primary button under the commit box does, by VS Code's rules. */
+export type ScmPrimaryAction =
+  /** Commit; disabled when there is nothing to commit and nothing to publish or sync. */
+  | { readonly kind: 'commit'; readonly enabled: boolean }
+  /** Push the branch with `-u`: it has no upstream and nothing to commit. */
+  | { readonly kind: 'publish'; readonly branch: string }
+  /** Pull then push: the branch is behind or ahead of its upstream and nothing to commit. */
+  | { readonly kind: 'sync'; readonly behind: number; readonly ahead: number }
+
+/**
+ * The primary button's state machine (spec 0006 AC-9): Commit when there is
+ * anything to commit, Publish Branch when the branch has no upstream, Sync
+ * Changes when it is behind or ahead, and a disabled Commit otherwise.
+ * @param status - the repository snapshot.
+ * @returns the action the button shows.
+ */
+export function primaryActionOf(status: ScmRepositoryStatus): ScmPrimaryAction {
+  if (changeCount(status) > 0) return { kind: 'commit', enabled: true }
+  const { head } = status
+  if (head.kind !== 'branch') return { kind: 'commit', enabled: false }
+  if (head.upstream === undefined) return { kind: 'publish', branch: head.name }
+  const behind = head.behind ?? 0
+  const ahead = head.ahead ?? 0
+  if (behind > 0 || ahead > 0) return { kind: 'sync', behind, ahead }
+  return { kind: 'commit', enabled: false }
+}
+
+/**
+ * The branch a commit lands on, for the commit box's placeholder.
+ * @param status - the repository snapshot.
+ * @returns the branch name, or undefined when the head is detached.
+ */
+export function commitBranchOf(status: ScmRepositoryStatus): string | undefined {
+  return status.head.kind === 'detached' ? undefined : status.head.name
+}

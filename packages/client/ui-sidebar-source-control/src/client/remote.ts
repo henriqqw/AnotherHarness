@@ -1,10 +1,39 @@
 /**
  * The view's Host calls over the Client Remote: a reconnecting follow of the
- * Session workspace's repository, an immediate refresh, and one row's comparison.
+ * Session workspace's repository, an immediate refresh, one row's comparison,
+ * the branch picker's refs, and the operations (stage, commit, checkout, pull,
+ * ...), each settling to a result the view can show.
  */
 import type { ClientRemote } from '@squidharness/squid-api-remotes/client'
-import type { ScmDiffRequest, ScmDiffResult, ScmSnapshot } from '@squidharness/squid-api-source-control/types'
+import type {
+  ScmCheckoutInput, ScmCommitInput, ScmDiffRequest, ScmDiffResult, ScmDiscardTarget, ScmPathTarget, ScmPushInput, ScmRefList, ScmSnapshot,
+} from '@squidharness/squid-api-source-control/types'
 import type { SessionId } from '@squidharness/squid-session/types'
+
+/** How an operation settled: done, or the Host's error code and message. */
+export type ScmOperationResult =
+  | { readonly ok: true }
+  | { readonly ok: false; readonly code: string; readonly message: string }
+
+/** An operation the view can start; every one resolves the Session's repository on the Host. */
+export type ScmOperation =
+  | { readonly kind: 'trust' }
+  | { readonly kind: 'revokeTrust' }
+  | { readonly kind: 'init' }
+  | { readonly kind: 'stage'; readonly paths: readonly ScmPathTarget[] }
+  | { readonly kind: 'unstage'; readonly paths: readonly ScmPathTarget[] }
+  | { readonly kind: 'discard'; readonly paths: readonly ScmDiscardTarget[] }
+  | { readonly kind: 'commit'; readonly input: ScmCommitInput }
+  | { readonly kind: 'undoLastCommit' }
+  | { readonly kind: 'checkout'; readonly input: ScmCheckoutInput; readonly stash: boolean }
+  | { readonly kind: 'fetch' }
+  | { readonly kind: 'pull' }
+  | { readonly kind: 'push'; readonly input: ScmPushInput }
+  | { readonly kind: 'sync' }
+  | { readonly kind: 'stash'; readonly includeUntracked: boolean }
+  | { readonly kind: 'stashPop' }
+  | { readonly kind: 'abortOperation' }
+  | { readonly kind: 'continueOperation' }
 
 /** What the view asks the Host for. */
 export interface SourceControlInjected {
@@ -28,11 +57,56 @@ export interface SourceControlInjected {
    * @returns the comparison, or undefined when the call failed.
    */
   readonly diff: (sessionId: SessionId, request: ScmDiffRequest) => Promise<ScmDiffResult | undefined>
+  /**
+   * List the branch picker's refs and the remotes.
+   * @param sessionId - the Session whose workspace holds the repository.
+   * @returns the refs, or undefined when the call failed.
+   */
+  readonly refs: (sessionId: SessionId) => Promise<ScmRefList | undefined>
+  /**
+   * Run one operation on the repository.
+   * @param sessionId - the Session whose workspace holds the repository.
+   * @param operation - what to run.
+   * @returns how it settled.
+   */
+  readonly operate: (sessionId: SessionId, operation: ScmOperation) => Promise<ScmOperationResult>
+  /** Open Settings on the Connectors page, when Settings is mounted; an authentication failure links there. */
+  readonly openConnectors?: () => void
 }
+
+/** The Remote methods each operation maps to. */
+type OperationMethod =
+  | 'trust' | 'revokeTrust' | 'init' | 'stage' | 'unstage' | 'discard' | 'commit' | 'undoLastCommit' | 'checkout' | 'fetch' | 'pull'
+  | 'push' | 'sync' | 'stash' | 'stashPop' | 'abortOperation' | 'continueOperation'
 
 /** The slice of the Client Remote the view calls. */
 export type SourceControlRemote = Pick<ClientRemote, '$stream'> & {
-  readonly sourceControl: Pick<ClientRemote['sourceControl'], 'follow' | 'refresh' | 'diff'>
+  readonly sourceControl: Pick<ClientRemote['sourceControl'], 'follow' | 'refresh' | 'diff' | 'refs' | OperationMethod>
+}
+
+/** The outcome of a Remote call that returns nothing. */
+type VoidResult = Awaited<ReturnType<ClientRemote['sourceControl']['trust']>>
+
+/**
+ * Call the Remote method of an operation.
+ * @param remote - the Remote face.
+ * @param id - the Session.
+ * @param operation - what to run.
+ * @returns the Remote result.
+ */
+function callOperation(remote: SourceControlRemote['sourceControl'], id: SessionId, operation: ScmOperation): Promise<VoidResult> {
+  switch (operation.kind) {
+    case 'stage': return remote.stage(id, operation.paths)
+    case 'unstage': return remote.unstage(id, operation.paths)
+    case 'discard': return remote.discard(id, operation.paths)
+    case 'commit': return remote.commit(id, operation.input)
+    case 'checkout': return remote.checkout(id, operation.input, operation.stash)
+    case 'push': return remote.push(id, operation.input)
+    case 'stash': return remote.stash(id, operation.includeUntracked)
+    case 'trust': case 'revokeTrust': case 'init': case 'undoLastCommit': case 'fetch': case 'pull': case 'sync': case 'stashPop':
+    case 'abortOperation': case 'continueOperation':
+      return remote[operation.kind](id)
+  }
 }
 
 /**
@@ -47,7 +121,7 @@ function aborted(signal: AbortSignal): boolean {
 /**
  * Bind the view's calls to the Client Remote.
  * @param remote - the Client Remote.
- * @returns the follow, refresh, and diff functions.
+ * @returns the view's calls.
  */
 export function sourceControlCalls(remote: SourceControlRemote): SourceControlInjected {
   return {
@@ -79,6 +153,14 @@ export function sourceControlCalls(remote: SourceControlRemote): SourceControlIn
     diff: async (sessionId, request) => {
       const result = await remote.sourceControl.diff(sessionId, request)
       return result.ok ? result.value : undefined
+    },
+    refs: async (sessionId) => {
+      const result = await remote.sourceControl.refs(sessionId)
+      return result.ok ? result.value : undefined
+    },
+    operate: async (sessionId, operation) => {
+      const result = await callOperation(remote.sourceControl, sessionId, operation)
+      return result.ok ? { ok: true } : { ok: false, code: result.error.code, message: result.error.message }
     },
   }
 }

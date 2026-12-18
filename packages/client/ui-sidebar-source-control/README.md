@@ -9,12 +9,13 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-See a Session workspace's git changes the way VS Code's Source Control view shows them: the branch with its upstream counts, then Merge Changes, Staged Changes and Changes, each path with its status letter. The view follows the repository live over [`api-source-control`](../../api/source-control/README.md), and a row opens its comparison in a Sidebar tab. It is read-only for now; staging and commits are later phases of [spec 0006](../../../specs/workspace/0006-source-control-panel.md).
+See a Session workspace's git changes the way VS Code's Source Control view shows them: the branch with its upstream counts, then Merge Changes, Staged Changes and Changes, each path with its status letter. The view follows the repository live over [`api-source-control`](../../api/source-control/README.md), and a row opens its comparison in a Sidebar tab. It stages, discards, commits, switches branches and syncs with the remote, asking for the workspace's trust before the first command the repository could influence; the design is [spec 0006](../../../specs/workspace/0006-source-control-panel.md).
 
 ## Table of Contents
 
 - [What it registers](#what-it-registers)
 - [The view](#the-view)
+- [Actions](#actions)
 - [The comparison tab](#the-comparison-tab)
 - [Model Experience](#model-experience)
 - [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
@@ -30,7 +31,7 @@ See a Session workspace's git changes the way VS Code's Source Control view show
 - **The body and chip title** — the keyed `sidebar.right.pane.tab` and `sidebar.right.pane.tab.title` seats under that id.
 - **The comparison type** — kind `scm-diff`, id `@squidharness/squid-client-ui-sidebar-source-control/diff`, band `builtin`, claiming `squid-resource://scm-diff/session/<session>/<side>/<path>[/<source>]`. Its title is the file name and the side, as VS Code names a comparison: `a.ts (Working Tree)`, `a.ts (Index)`, `a.ts (Merge)`.
 
-Source files under `src/client/`: `definition.tsx` (both types), `remote.ts` (the follow, refresh and diff calls), `diff-address.ts` (comparison addresses), `DiffBody.tsx` (the comparison), `model.ts` (groups, letters, tones, the folder tree and keyboard moves), `ScmTree.tsx` (the rows as an ARIA tree), `view-state.ts` (the list/tree choice and the chip count), `SourceControlBody.tsx` (what it draws), `SourceControlTitle.tsx` (the chip title), `locales.ts` (what it says), and `index.ts` (the wiring).
+Source files under `src/client/`: `definition.tsx` (both types), `remote.ts` (the Host calls), `diff-address.ts` (comparison addresses), `DiffBody.tsx` (the comparison), `model.ts` (groups, letters, tones, the folder tree and keyboard moves), `ScmTree.tsx` (the rows as an ARIA tree), `view-state.ts` (the list/tree choice and the chip count), `SourceControlBody.tsx` (what it draws and the operations it runs), `CommitBox.tsx` (the commit box and primary button), `BranchPicker.tsx` (the branch picker), `ScmDialogs.tsx` (the confirmation, trust and publish dialogs), `SourceControlTitle.tsx` (the chip title), `locales.ts` (what it says), and `index.ts` (the wiring).
 
 -----
 
@@ -42,6 +43,17 @@ A 38px header shows the branch (or the detached commit, or the unborn branch's n
 Tree mode groups the rows under folders and merges a chain of single-child folders into one row, as VS Code compacts them; the choice is kept in browser storage for every Source Control tab. The rows form one ARIA `tree` with a single tab stop: Up and Down walk the visible rows, Left collapses a group or folder or climbs to it, Right expands, Home and End jump, Enter opens a comparison or toggles a container, and Shift+F10 or the context-menu key opens the row's menu. The chip reads `Source Control · 4` while there are changes.
 
 Each state without changes has its own line: no workspace, reading, git missing, not a repository, Git's dubious-ownership refusal, a failed read, and no changes. The view re-reads when the window regains focus.
+
+-----
+
+<a id="actions"></a>
+## Actions
+
+The commit box sits under the header. Its placeholder names the branch, Ctrl/Cmd+Enter commits (the box keeps that key while it has focus), and the draft is kept per repository across tabs and reloads. The primary button reads Commit while there are changes, Publish Branch on a clean branch without an upstream, Sync Changes ↓n ↑m on a clean branch ahead or behind, and a disabled Commit otherwise; its menu adds Commit (Amend), Commit & Push and Commit & Sync. Committing with nothing staged asks whether to stage everything and commit.
+
+A file row's inline buttons open the file, discard and stage (Changes), stage (Merge Changes) or unstage (Staged Changes); a group or folder row offers the same over all its files. Space stages or unstages the focused row and Delete discards it. A discard always confirms, and when untracked files are among the paths, the dialog says how many are deleted for good. The branch chip opens a picker that filters branches and tags and creates a branch, from the current commit or another ref, or detaches. The header's overflow menu has Pull, Push, Fetch, Commit All, Undo Last Commit, Stash, Stash (Include Untracked), Pop Latest Stash, Abort while an operation is in progress, and the trust switch.
+
+Every action that runs repository commands asks for trust first in an untrusted workspace, and runs once the user trusts it. One action runs at a time; the sync counts spin while a remote is reached. A failure shows on a line with the follow-up its code calls for: Pull after a rejected push (never force), Open Connectors settings after an authentication failure, Retry when another Git process holds the index, Stash & Switch when a checkout would overwrite local changes, and Publish when there is no upstream. A merge, rebase, cherry-pick or revert in progress shows its own line with Continue and Abort. A folder that is not a repository offers Initialize Repository; missing Git links to its download page.
 
 -----
 
@@ -65,7 +77,8 @@ None; snapshots travel over the Remote and assemble no model request.
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- **Read-only** — no stage, unstage, discard or commit yet; those come with the trust prompt in phase 3 of spec 0006.
+- **Single selection** — actions apply to one row, folder or group; multi-select is not offered.
+- **No commit graph, line staging or conflict editor** — those are [spec 0007](../../../specs/workspace/0007-source-control-follow-ups.md).
 - **A comparison can lag an edit** — editing a file that is already modified leaves the status unchanged, so an open comparison shows the edit when the window regains focus or on refresh.
 
 <a id="dev-note"></a>
