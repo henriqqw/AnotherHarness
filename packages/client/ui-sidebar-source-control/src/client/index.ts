@@ -1,5 +1,6 @@
 /**
- * Browser half: register `source-control` as a right-Sidebar tab type.
+ * Browser half: register `source-control` as a right-Sidebar tab type, and
+ * `scm-diff` as the viewer of the comparison addresses its rows open.
  *
  * The public two-stage path: the type into `ctx.sidebarRightTabs`, the body
  * into the keyed `sidebar.right.pane.tab` seat and the chip title into the
@@ -12,15 +13,22 @@ import type {} from '@squidharness/squid-api-remotes/client'
 import type {} from '@squidharness/squid-client-ui-renderer/client'
 import type {} from '@squidharness/squid-client-ui-session/client'
 import type {} from '@squidharness/squid-client-ui-sidebar-right/client'
-import { SOURCE_CONTROL_COMMAND, SOURCE_CONTROL_ID, SOURCE_CONTROL_KIND, sourceControlDefinition } from './definition.tsx'
+import { DELIVERABLES_NS } from '@squidharness/squid-client-ui-deliverables/client'
+import {
+  SCM_DIFF_ID, scmDiffDefinition, SOURCE_CONTROL_COMMAND, SOURCE_CONTROL_ID, SOURCE_CONTROL_KIND, sourceControlDefinition,
+} from './definition.tsx'
+import { DiffBody } from './DiffBody.tsx'
 import { en, zh } from './locales.ts'
 import { sourceControlCalls } from './remote.ts'
 import { SourceControlBody } from './SourceControlBody.tsx'
-import { SourceControlTitle } from './SourceControlTitle.tsx'
+import { DiffTitle, SourceControlTitle } from './SourceControlTitle.tsx'
 
 export type { SidebarSourceControlKey } from './locales.ts'
 export type { SourceControlInjected, SourceControlRemote } from './remote.ts'
 export type { SourceControlBodyProps } from './SourceControlBody.tsx'
+export type { DiffBodyInjected, DiffBodyProps } from './DiffBody.tsx'
+export { parseScmDiffAddress, scmDiffAddress } from './diff-address.ts'
+export type { ScmDiffCoordinates } from './diff-address.ts'
 export type { ScmGroupId, ScmGroupView, ScmTone } from './model.ts'
 
 /** This package's copy namespace. */
@@ -54,6 +62,7 @@ export function apply(ctx: ClientContext): void {
     }), 'ui-sidebar-source-control: shortcut')
   })
   ctx.effect(() => ctx.sidebarRightTabs.register(sourceControlDefinition(t)), 'ui-sidebar-source-control: type')
+  ctx.effect(() => ctx.sidebarRightTabs.register(scmDiffDefinition(t)), 'ui-sidebar-source-control: diff type')
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'ui-sidebar-source-control: dictionaries')
   const calls = sourceControlCalls(ctx.remote)
   ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register(
@@ -64,4 +73,14 @@ export function apply(ctx: ClientContext): void {
     { name: 'sidebar.right.pane.tab.title', key: SOURCE_CONTROL_ID },
     SourceControlTitle,
   )), 'ui-sidebar-source-control: title')
+  // FileDiff speaks the review tab's copy, so the comparison body also receives that namespace.
+  const diffT = ctx.locale.bind(DELIVERABLES_NS)
+  ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register(
+    { name: 'sidebar.right.pane.tab', key: SCM_DIFF_ID, locale: NS, inject: () => ({ ...calls, diffT }) },
+    DiffBody,
+  )), 'ui-sidebar-source-control: diff body')
+  ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab.title', () => ctx.slots.register(
+    { name: 'sidebar.right.pane.tab.title', key: SCM_DIFF_ID },
+    DiffTitle,
+  )), 'ui-sidebar-source-control: diff title')
 }

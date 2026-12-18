@@ -7,23 +7,24 @@
  * A follow re-reads only when something may have changed: a file write the
  * Host observed under the workspace, the end of an agent turn, a change among
  * the git directory's direct entries (`index`, `HEAD`, `FETCH_HEAD`, ...), or
- * an explicit `refresh`.
+ * an explicit `refresh`. `diff` serves the comparison a row opens, with its
+ * repository sides read through `git cat-file blob` (no filter or textconv).
  */
 import { isAbsolute, relative } from 'node:path'
 import type { Context } from '@squidharness/cordis'
 import z from '@squidharness/schemastery'
 import type {} from '@squidharness/squid-agent'
 import type { WorkspaceFileScope } from '@squidharness/squid-api-workspace-files'
-import type {} from '@squidharness/squid-fs'
+import { FsError } from '@squidharness/squid-fs'
 import type {} from '@squidharness/squid-session'
 import {
-  groupRecords, readStatusRecords, resolveGitExecutable, StatusOutputTooLargeError, SubprocessGitRunner,
-  type GitCommandRunner,
+  classifyText, groupRecords, readFileDiff, readStatusRecords, resolveGitExecutable, StatusOutputTooLargeError, SubprocessGitRunner,
+  UnsafeRepositoryPathError, type DiffSideContent, type GitCommandRunner,
 } from '@squidharness/squid-source-control'
 import type {} from '@squidharness/squid-subprocess'
-import { Remote, TypertRemoteService } from '@squidharness/squid-typert-protocol'
+import { Remote, RemoteError, TypertRemoteService } from '@squidharness/squid-typert-protocol'
 import { followRepository, type SnapshotRead } from './follow.ts'
-import type { ScmSnapshot } from './types.ts'
+import type { ScmDiffRequest, ScmDiffResult, ScmSnapshot } from './types.ts'
 
 export type * from './types.ts'
 
@@ -46,6 +47,10 @@ export interface Config {
   readonly refreshDebounceMs: number
   /** `all` lists each untracked file; `normal` lists an untracked directory once. */
   readonly untrackedFiles: 'all' | 'normal'
+  /** Largest file side, in bytes, a comparison reads; a larger side shows the oversized notice. */
+  readonly diffMaxFileBytes: number
+  /** Milliseconds a line comparison may run before it degrades to whole-file replacement. */
+  readonly diffTimeoutMs: number
 }
 
 /** The validated configuration schema. */
@@ -55,6 +60,8 @@ export const Config: z<Config> = z.object({
   maxEntries: z.natural().min(1).default(5_000).description('Most changed paths one snapshot lists.'),
   refreshDebounceMs: z.natural().default(250).description('Milliseconds nudges are coalesced before a re-read.'),
   untrackedFiles: z.union(['all', 'normal'] as const).default('all').description('How untracked directories are listed.'),
+  diffMaxFileBytes: z.natural().min(1).default(2 * 1024 * 1024).description('Largest file side, in bytes, a comparison reads.'),
+  diffTimeoutMs: z.natural().min(1).default(100).description('Milliseconds a line comparison may run.'),
 })
 
 /**
@@ -130,6 +137,57 @@ export class SourceControl extends TypertRemoteService {
     const root = workspaceFileScope.workspaceRoot
     for (const listener of this.listeners) if (listener.root === root) listener.nudge()
     return (await this.read(root, AbortSignal.any([signal, this.lifetime.signal]))).snapshot
+  }
+
+  /**
+   * Compare one changed path as its Source Control group defines the comparison.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param request - the row's repository-relative path, group side, and rename source.
+   * @param signal - caller lifetime.
+   * @returns the comparison, or why the workspace has no readable repository.
+   * @throws RemoteError `gateway/bad-request` when a path is absolute, climbs out of the repository, or names the git directory.
+   */
+  @Remote
+  async diff(workspaceFileScope: WorkspaceFileScope, request: ScmDiffRequest, signal: AbortSignal): Promise<ScmDiffResult> {
+    const root = workspaceFileScope.workspaceRoot
+    const git = await this.runner()
+    if (git === null) return { kind: 'git-missing' }
+    const lifetime = AbortSignal.any([signal, this.lifetime.signal])
+    const { diffMaxFileBytes: maxFileBytes, diffTimeoutMs } = this.config
+    try {
+      return await readFileDiff(git, root, request, (path, maxBytes, readSignal) => this.readWorking(root, path, maxBytes, readSignal), {
+        maxFileBytes, diffTimeoutMs,
+      }, lifetime)
+    } catch (error) {
+      if (error instanceof UnsafeRepositoryPathError) throw new RemoteError('gateway/bad-request', error.message, {})
+      if (lifetime.aborted) throw error
+      return { kind: 'failed', message: error instanceof Error ? error.message : String(error) }
+    }
+  }
+
+  /**
+   * Read the working-tree side of a comparison. A symbolic link is not
+   * followed: Git stores the link's target text, and following it could read
+   * a file outside the workspace, so it is reported as a side with no lines.
+   * @param cwd - directory the relative path resolves against.
+   * @param path - repository-relative path checked by the library.
+   * @param maxBytes - largest file read as text.
+   * @param signal - cancellation.
+   * @returns the side's content.
+   */
+  private async readWorking(cwd: string, path: string, maxBytes: number, signal: AbortSignal): Promise<DiffSideContent> {
+    const info = await this.ctx.fs.lstat(path, { cwd }, signal)
+    if (info === undefined || info.type === 'directory') return { kind: 'missing' }
+    if (info.type !== 'file') return { kind: 'binary' }
+    if (info.size !== undefined && info.size > maxBytes) return { kind: 'oversized' }
+    const target = await this.ctx.fs.resolve(path, { cwd, signal })
+    try {
+      return classifyText(new TextDecoder().decode(await this.ctx.fs.readBytes(target, signal, maxBytes)))
+    } catch (error) {
+      if (error instanceof FsError && error.code === 'FS_TOO_LARGE') return { kind: 'oversized' }
+      if (error instanceof FsError && error.code === 'FS_NOT_FOUND') return { kind: 'missing' }
+      throw error
+    }
   }
 
   /**

@@ -1,7 +1,9 @@
-/** The source-control type's chip title: the branch glyph before the type's label. */
+/** Chip titles: the branch glyph before the Source Control label, and a comparison's file icon before its name. */
 import type { ReactNode } from 'react'
-import { IconBranchOutlineRegular } from '@squidharness/squid-client-ui-primitives'
+import { FileTypeIcon, IconBranchOutlineRegular, classifyFileType } from '@squidharness/squid-client-ui-primitives'
 import type { PropsRuntime } from '@squidharness/squid-client-ui-slots'
+import { parseScmDiffAddress } from './diff-address.ts'
+import { splitPath } from './model.ts'
 import css from './SourceControlBody.module.css'
 
 /**
@@ -14,6 +16,22 @@ export function SourceControlTitle({ useTabInfo }: PropsRuntime<'sidebar.right.p
   return (
     <>
       <IconBranchOutlineRegular className={css.titleIcon} />
+      {tab.title}
+    </>
+  )
+}
+
+/**
+ * A comparison tab's title: the compared file's type icon before the tab's title text.
+ * @param props - the tab information hook.
+ * @returns the file icon followed by the title text.
+ */
+export function DiffTitle({ useTabInfo }: PropsRuntime<'sidebar.right.pane.tab.title'>): ReactNode {
+  const { tab } = useTabInfo()
+  const path = parseScmDiffAddress(tab.navigation.address)?.path ?? ''
+  return (
+    <>
+      <FileTypeIcon kind={classifyFileType(splitPath(path).name)} size={16} className={css.titleIcon} />
       {tab.title}
     </>
   )

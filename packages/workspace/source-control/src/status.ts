@@ -56,20 +56,28 @@ export interface StatusRecords extends ParsedStatus {
   readonly gitDir: string
 }
 
+/** A located repository with the filter drivers its read hardening blanks. */
+export interface RepositoryContext {
+  readonly kind: 'repository'
+  /** Absolute repository root. */
+  readonly root: string
+  /** Absolute git directory, which a linked worktree keeps outside the root. */
+  readonly gitDir: string
+  /** Read flags for this repository: {@link readHardeningArgs} over its local and worktree filter drivers. */
+  readonly hardening: readonly string[]
+}
+
 /**
- * Read the ungrouped status records of the repository enclosing a directory.
+ * Locate the repository containing a directory and prepare its read hardening.
  * @param git - command runner.
- * @param cwd - absolute directory inside the repository.
- * @param options - entry limit, untracked mode and rename detection.
- * @param signal - cancellation.
- * @returns the records, or why the directory has none.
- * @throws StatusOutputTooLargeError when the status output was cut by the runner's cap.
- * @throws Error when git fails otherwise.
- * @throws UnsafeRepositoryConfigError when the repository's configuration cannot be neutralized.
+ * @param cwd - directory inside the repository.
+ * @param signal - cancels the commands.
+ * @returns the repository, or why there is none.
+ * @throws UnsafeRepositoryConfigError when a filter driver name cannot be blanked.
  */
-export async function readStatusRecords(
-  git: GitCommandRunner, cwd: string, options: StatusReadOptions, signal: AbortSignal,
-): Promise<StatusRecords | ScmUnavailable> {
+export async function readRepositoryContext(
+  git: GitCommandRunner, cwd: string, signal: AbortSignal,
+): Promise<RepositoryContext | ScmUnavailable> {
   const run = (args: readonly string[]) => git.run(args, { cwd, env: GIT_READ_ENV, signal })
   const top = await run(['rev-parse', '--show-toplevel', '--absolute-git-dir'])
   if (top.exitCode !== 0) {
@@ -85,11 +93,31 @@ export async function readStatusRecords(
   // `git config --get-regexp` exits 1 when no key matches.
   if (config.exitCode !== 0 && config.exitCode !== 1) throw new Error(`git config failed: ${config.stderr.trim()}`)
   const drivers = config.exitCode === 0 ? repositoryFilterDrivers(config.stdout) : []
-  const status = await run([
-    ...readHardeningArgs(drivers),
+  return { kind: 'repository', root, gitDir, hardening: readHardeningArgs(drivers) }
+}
+
+/**
+ * Read the ungrouped status records of the repository enclosing a directory.
+ * @param git - command runner.
+ * @param cwd - absolute directory inside the repository.
+ * @param options - entry limit, untracked mode and rename detection.
+ * @param signal - cancellation.
+ * @returns the records, or why the directory has none.
+ * @throws StatusOutputTooLargeError when the status output was cut by the runner's cap.
+ * @throws Error when git fails otherwise.
+ * @throws UnsafeRepositoryConfigError when the repository's configuration cannot be neutralized.
+ */
+export async function readStatusRecords(
+  git: GitCommandRunner, cwd: string, options: StatusReadOptions, signal: AbortSignal,
+): Promise<StatusRecords | ScmUnavailable> {
+  const repository = await readRepositoryContext(git, cwd, signal)
+  if (repository.kind !== 'repository') return repository
+  const { root, gitDir, hardening } = repository
+  const status = await git.run([
+    ...hardening,
     'status', '--porcelain=v2', '-z', '--branch', '--show-stash', `--untracked-files=${options.untrackedFiles}`,
     ...options.renames ? [] : ['--no-renames'],
-  ])
+  ], { cwd, env: GIT_READ_ENV, signal })
   if (status.exitCode !== 0) throw new Error(`git status failed: ${status.stderr.trim()}`)
   if (status.truncated) throw new StatusOutputTooLargeError('git status output exceeded the output cap')
   return { kind: 'repository', root, gitDir, ...parseStatusV2(status.stdout, options.limit) }

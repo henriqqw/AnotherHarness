@@ -215,7 +215,8 @@ Enabled in the `web-app` bundle (Web and Desktop) as three rows: `source-control
 1. **Hardened status reader** — read settings, filter-driver enumeration, porcelain v2 parser and grouping as a library in `packages/workspace/source-control`, fixture repositories for AC-1 and AC-3; switch `workspace-changes` to it (AC-1 status half, AC-2, AC-3). The diff half of AC-1 lands with the diff in phase 2.
 2. **Read-only panel**, in two parts.
    - **2a** — BFF `follow` and `refresh` with the refresh triggers, client tab with groups, rows, header with branch and sync counts, empty and error states, Ctrl/Cmd+Shift+G, icons; a row opens the file (AC-4, part of AC-14).
-   - **2b** — diff tabs through an `scm-diff` resource with the diff half of AC-1, the list/tree toggle, and the keyboard and accessibility pass (AC-1 diff, AC-11, AC-12, AC-14).
+   - **2b** — diff tabs through an `scm-diff` resource with the diff half of AC-1 (AC-1 diff, AC-11, AC-12). The BFF's `diff` reads repository sides with `git cat-file blob` and the working side through `ctx.fs` without following symbolic links; the tab draws `FileDiff`, which `ui-deliverables` now exports. A row opens its comparison, and an inline Open File button opens the file.
+   - **2c** — the list/tree toggle and the keyboard and accessibility pass (AC-14).
 3. **Local write operations** — trust store and prompt, stage/unstage/discard, commit box, commit and amend, primary button states, operation queue (AC-5 to AC-9, AC-13).
 4. **Branches and remotes** — branch picker, checkout and create, fetch, pull, push, publish, sync, stash and pop, abort (AC-10).
 5. **Follow-up specs** — commit graph with incoming/outgoing commits, hunk and line staging from the diff gutter, conflict resolution in the editor, commit message generation with the Session's model.
@@ -224,7 +225,7 @@ Enabled in the `web-app` bundle (Web and Desktop) as three rows: `source-control
 
 | Criterion | Test | Verified |
 | --- | --- | --- |
-| AC-1 | `packages/workspace/source-control/tests/hardening.spec.ts` | status ☑, diff ☐ |
+| AC-1 | `packages/workspace/source-control/tests/hardening.spec.ts`, `packages/workspace/source-control/tests/diff.spec.ts` | ☑ |
 | AC-2 | `packages/deliverables/workspace-changes/tests/status.spec.ts` | ☑ |
 | AC-3 | `packages/workspace/source-control/tests/porcelain-v2.spec.ts` | ☑ |
 | AC-4 | `packages/api/source-control/tests/follow.spec.ts` | ☑ |
@@ -234,7 +235,7 @@ Enabled in the `web-app` bundle (Web and Desktop) as three rows: `source-control
 | AC-8 | `packages/client/ui-sidebar-source-control/tests/commit.client.spec.tsx` | ☐ |
 | AC-9 | `packages/client/ui-sidebar-source-control/tests/primary-action.client.spec.ts` | ☐ |
 | AC-10 | `packages/workspace/source-control/tests/remote-ops.host.spec.ts` | ☐ |
-| AC-11 | `packages/client/ui-sidebar-source-control/tests/diff-tab.client.spec.tsx` | ☐ |
-| AC-12 | `packages/workspace/source-control/tests/no-network.host.spec.ts` | ☐ |
+| AC-11 | `packages/client/ui-sidebar-source-control/tests/diff.client.spec.tsx`, `packages/workspace/source-control/tests/diff.spec.ts` | ☑ |
+| AC-12 | `packages/api/source-control/tests/follow.spec.ts` (reads only; phase 4 extends it to the network operations) | ☑ |
 | AC-13 | `packages/workspace/source-control/tests/queue.host.spec.ts` | ☐ |
 | AC-14 | `packages/client/ui-sidebar-source-control/tests/a11y.client.spec.tsx` | ☐ |

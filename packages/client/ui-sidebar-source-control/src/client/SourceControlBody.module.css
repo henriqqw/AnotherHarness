@@ -137,8 +137,43 @@
 }
 
 .item {
+  position: relative;
   margin: 0;
   padding: 0;
+}
+
+/* Open File sits over the row's right edge and shows on hover or keyboard focus, as VS Code's inline actions do. */
+.rowAction {
+  position: absolute;
+  top: 50%;
+  right: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 3px;
+  border: 0;
+  border-radius: var(--dsw-radius-sm);
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-50%);
+}
+
+.rowAction svg {
+  width: 15px;
+  height: 15px;
+}
+
+.item:hover .rowAction,
+.rowAction:focus-visible {
+  opacity: 1;
+}
+
+.rowAction:hover {
+  color: var(--dsw-alias-label-primary);
 }
 
 .row {

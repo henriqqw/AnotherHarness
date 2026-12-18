@@ -15,6 +15,7 @@ Reads a repository's git status for Source Control views without running any com
 
 - [Hardened reads](#hardened-reads)
 - [Status model](#status-model)
+- [Comparisons](#comparisons)
 - [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
 - [Dev Note](#dev-note)
 
@@ -44,6 +45,13 @@ A status output larger than the runner's output cap throws `StatusOutputTooLarge
 
 -----
 
+<a id="comparisons"></a>
+## Comparisons
+
+`readFileDiff(git, cwd, request, readWorking, options, signal)` compares one changed path the way its group defines it: Changes compare the index with the working file, Staged Changes compare `HEAD` with the index, and Merge Changes compare `HEAD` with the working file; a rename reads its old side from `origPath`. Repository sides come from `git cat-file blob`, which applies no filter, textconv or external diff driver, after `git cat-file -s` checks the size; the caller reads the working side. A path that is absolute, climbs out with `..`, names the git directory, or (on Windows) holds a colon throws `UnsafeRepositoryPathError` before any command runs. A side above `maxFileBytes` makes the comparison `oversized`, and a NUL byte makes it `binary`. `compareText` produces three-line-context hunks and degrades to whole-file replacement past `diffTimeoutMs`; `@squidharness/squid-workspace-changes` uses the same function for its turn comparisons.
+
+-----
+
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
@@ -51,6 +59,7 @@ A status output larger than the runner's output cap throws `StatusOutputTooLarge
 - **Reads only** — this package does not stage, commit, switch branches or reach remotes; those operations are later phases of spec 0006.
 - **The turn recorder is not hardened yet** — `@squidharness/squid-workspace-changes` still records turn snapshots with `git add` into a private index, which runs the repository's filters and monitor; moving it onto these settings is follow-up work.
 - **One repository per read** — nested repositories and submodule contents are not read; a submodule appears as one entry flagged `submodule`.
+- **Stored content against disk content** — a comparison reads the repository side as stored and the working side as on disk, without running filters. With line-ending conversion or Git LFS, a file can show differences that `git diff` hides.
 
 <a id="dev-note"></a>
 ### Dev Note

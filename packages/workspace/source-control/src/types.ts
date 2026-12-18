@@ -66,3 +66,50 @@ export type ScmUnavailable =
   | { readonly kind: 'not-a-repository' }
   /** Git refused a repository owned by another user; `message` is Git's own explanation. */
   | { readonly kind: 'dubious-ownership'; readonly message: string }
+
+/**
+ * Which comparison a row opens, as VS Code's groups define it: Changes compare
+ * the index with the working file, Staged Changes compare `HEAD` with the
+ * index, and Merge Changes compare `HEAD` with the working file.
+ */
+export type ScmDiffSide = 'working-tree' | 'index' | 'merge'
+
+/** One row's comparison request. */
+export interface ScmDiffRequest {
+  /** Slash-separated path relative to the repository root. */
+  readonly path: string
+  readonly side: ScmDiffSide
+  /** The source path of a rename or copy in this group; the old side is read from it. */
+  readonly origPath?: string
+}
+
+/** One unified-diff hunk; each line starts with `+`, `-`, or a space. */
+export interface ScmDiffHunk {
+  oldStart: number
+  oldLines: number
+  newStart: number
+  newLines: number
+  lines: string[]
+}
+
+/** A file comparison, in the shape the workspace-changes review renders. */
+export type ScmFileDiff =
+  | {
+    kind: 'text'
+    /** The requested path. */
+    path: string
+    /** The path as shown, with the source of a rename. */
+    display: string
+    /** Whether the old side exists. */
+    before: boolean
+    /** Whether the new side exists. */
+    after: boolean
+    /** Hunks in file order; empty when both sides hold the same lines. */
+    hunks: ScmDiffHunk[]
+    /** True when the line comparison timed out and every line is shown as replaced. */
+    coarse: boolean
+  }
+  /** A side holding a NUL byte; no lines are served. */
+  | { kind: 'binary'; path: string; display: string }
+  /** A side larger than the read limit; no lines are served. */
+  | { kind: 'oversized'; path: string; display: string }

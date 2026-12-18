@@ -6275,6 +6275,9 @@ importers:
       '@squidharness/squid-client-test-runtime':
         specifier: workspace:*
         version: link:../../test-support/client-runtime
+      '@squidharness/squid-client-ui-deliverables':
+        specifier: workspace:*
+        version: link:../ui-deliverables
       '@squidharness/squid-client-ui-primitives':
         specifier: workspace:*
         version: link:../ui-primitives
@@ -7897,9 +7900,6 @@ importers:
       '@squidharness/squid-source-control':
         specifier: workspace:*
         version: link:../../workspace/source-control
-      diff:
-        specifier: ^9.0.0
-        version: 9.0.0
     devDependencies:
       '@squidharness/cordis':
         specifier: workspace:~
@@ -15940,6 +15940,10 @@ importers:
         version: link:../../session/working-directory
 
   packages/workspace/source-control:
+    dependencies:
+      diff:
+        specifier: ^9.0.0
+        version: 9.0.0
     devDependencies:
       '@squidharness/squid-subprocess':
         specifier: workspace:*

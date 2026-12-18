@@ -40,6 +40,9 @@
     },
     {
       "path": "../../api/source-control"
+    },
+    {
+      "path": "../ui-deliverables/tsconfig.client.json"
     }
   ]
 }

@@ -8,6 +8,7 @@ import { makeTranslate } from '@squidharness/squid-client-test-runtime'
 import type { PaneId, SidebarRightTabActions, SidebarRightTabInfo, TabId } from '@squidharness/squid-client-ui-sidebar-right/client'
 import type { SessionId } from '@squidharness/squid-session/types'
 import { absolutePathOf, changeCount, groupsOf, splitPath } from '../src/client/model.ts'
+import { scmDiffAddress } from '../src/client/diff-address.ts'
 import { SourceControlBody, type SourceControlBodyProps } from '../src/client/SourceControlBody.tsx'
 import { en } from '../src/client/locales.ts'
 
@@ -79,6 +80,7 @@ function mount(cwd: string | null = ROOT) {
     useSessions: (<S,>(select: (state: SessionListState) => S) => select(sessions as SessionListState)),
     follow,
     refresh,
+    diff: vi.fn(() => Promise.resolve(undefined)),
     t: makeTranslate(en),
   }
   render(<SourceControlBody {...props as SourceControlBodyProps} />)
@@ -97,14 +99,20 @@ describe('Source Control body', () => {
     expect(groups).toEqual(['index', 'workingTree'])
     const rows = [...document.querySelectorAll('[data-scm-entry]')].map(node => node.getAttribute('data-scm-entry'))
     expect(rows).toEqual(['renamed', 'modified', 'deleted', 'untracked'])
-    expect(screen.getByRole('button', { name: 'gone.txt, Deleted, Changes' })).toHaveProperty('disabled', true)
+    expect(screen.getByRole('button', { name: 'gone.txt, Deleted, Changes' })).toHaveProperty('disabled', false)
   })
 
-  it('opens a changed file and collapses a group', async () => {
+  it('opens each group\'s comparison from a row, the file from Open File, and collapses a group (AC-11)', async () => {
     const { send, openResource } = mount()
     await send(REPOSITORY)
     fireEvent.click(screen.getByRole('button', { name: 'notes.md, Untracked, Changes' }))
-    expect(openResource).toHaveBeenCalledWith(`squid-resource://file/session/${SESSION}/notes.md`)
+    expect(openResource).toHaveBeenLastCalledWith(scmDiffAddress({ sessionId: SESSION, side: 'working-tree', path: 'notes.md' }))
+    fireEvent.click(screen.getByRole('button', { name: 'src/new name.ts, Renamed, Staged Changes' }))
+    expect(openResource).toHaveBeenLastCalledWith(
+      scmDiffAddress({ sessionId: SESSION, side: 'index', path: 'src/new name.ts', origPath: 'src/old.ts' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Open File: notes.md' }))
+    expect(openResource).toHaveBeenLastCalledWith(`squid-resource://file/session/${SESSION}/notes.md`)
+    expect(screen.queryByRole('button', { name: 'Open File: gone.txt' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: /^Changes/ }))
     expect(screen.queryByRole('button', { name: 'notes.md, Untracked, Changes' })).toBeNull()
   })

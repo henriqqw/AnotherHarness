@@ -1,9 +1,13 @@
-/** specs/workspace/0006 AC-4: the `sourceControl` follow streams the repository and re-reads when it changes. */
+/**
+ * specs/workspace/0006 AC-4: the `sourceControl` follow streams the repository and re-reads when it changes;
+ * AC-11 and AC-12: `diff` serves a row's comparison, and nothing the namespace runs reaches the network.
+ */
 import { execFileSync } from 'node:child_process'
 import { mkdtemp, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { RemoteError } from '@squidharness/squid-typert-protocol'
 import { Context } from '@squidharness/cordis'
 import LocalFileSystem from '@squidharness/squid-fs-local'
 import type { SessionId } from '@squidharness/squid-session/types'
@@ -90,6 +94,52 @@ describe('sourceControl.follow (AC-4)', () => {
     const noGit = await boot()
     vi.spyOn(noGit.subprocess, 'resolveExecutable').mockRejectedValue(new Error('git: not found'))
     expect(await noGit.sourceControl.refresh(scope(outside), AbortSignal.timeout(10_000))).toEqual({ kind: 'git-missing' })
+  })
+})
+
+describe('sourceControl.diff (AC-11)', () => {
+  it('compares a changed row and refuses a path outside the repository', async () => {
+    const repo = await scratch()
+    git(repo, 'init', '-q', '-b', 'main')
+    await writeFile(join(repo, 'a.txt'), 'one\n')
+    git(repo, 'add', 'a.txt')
+    git(repo, 'commit', '-q', '-m', 'init')
+    await writeFile(join(repo, 'a.txt'), 'two\n')
+    const ctx = await boot()
+    const signal = AbortSignal.timeout(10_000)
+    const diff = await ctx.sourceControl.diff(scope(repo), { path: 'a.txt', side: 'working-tree' }, signal)
+    expect(diff).toMatchObject({ kind: 'text', path: 'a.txt', before: true, after: true, coarse: false })
+    expect(diff.kind === 'text' ? diff.hunks.flatMap(hunk => hunk.lines) : []).toEqual(['-one', '+two'])
+    const refused = ctx.sourceControl.diff(scope(repo), { path: '../outside.txt', side: 'working-tree' }, signal)
+    await expect(refused).rejects.toBeInstanceOf(RemoteError)
+    await expect(refused).rejects.toMatchObject({ code: 'gateway/bad-request' })
+    const big = await boot({ diffMaxFileBytes: 2 })
+    expect(await big.sourceControl.diff(scope(repo), { path: 'a.txt', side: 'working-tree' }, signal))
+      .toEqual({ kind: 'oversized', path: 'a.txt', display: 'a.txt' })
+  })
+})
+
+describe('no network (AC-12)', () => {
+  it('runs no git transport command while following, refreshing and comparing', async () => {
+    const repo = await scratch()
+    git(repo, 'init', '-q', '-b', 'main')
+    git(repo, 'remote', 'add', 'origin', 'https://example.invalid/repo.git')
+    await writeFile(join(repo, 'a.txt'), 'a\n')
+    const ctx = await boot()
+    const spawn = vi.spyOn(ctx.subprocess, 'spawn')
+    const controller = new AbortController()
+    cleanups.push(async () => { controller.abort() })
+    const stream = ctx.sourceControl.follow(scope(repo), controller.signal)[Symbol.asyncIterator]()
+    await stream.next()
+    await ctx.sourceControl.refresh(scope(repo), controller.signal)
+    await ctx.sourceControl.diff(scope(repo), { path: 'a.txt', side: 'working-tree' }, controller.signal)
+    controller.abort()
+    const argvs = spawn.mock.calls.map(([spec]) => spec.argv)
+    expect(argvs.length).toBeGreaterThan(0)
+    const transport = new Set(['fetch', 'pull', 'push', 'ls-remote', 'clone', 'remote', 'submodule'])
+    expect(argvs.filter(argv => argv.some(arg => transport.has(arg)))).toEqual([])
+    expect(argvs.every(argv => argv.includes('protocol.allow=never') || argv.includes('rev-parse') || argv.includes('config')))
+      .toBe(true)
   })
 })
 

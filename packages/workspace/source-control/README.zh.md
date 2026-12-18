@@ -15,6 +15,7 @@ kind: "package-library"
 
 - [加固读取](#hardened-reads)
 - [状态模型](#status-model)
+- [比较](#comparisons)
 - [已知限制与暂缓事项](#known-limitations-and-deferred-work)
 - [开发备注](#dev-note)
 
@@ -44,6 +45,13 @@ kind: "package-library"
 
 -----
 
+<a id="comparisons"></a>
+## 比较
+
+`readFileDiff(git, cwd, request, readWorking, options, signal)` 按其分组的定义比较一个已更改的路径：更改比较索引与工作文件，暂存的更改比较 `HEAD` 与索引，合并更改比较 `HEAD` 与工作文件；重命名从 `origPath` 读取旧的一侧。仓库一侧来自 `git cat-file blob`，它不应用任何过滤器、textconv 或外部差异驱动，并先由 `git cat-file -s` 检查大小；工作一侧由调用方读取。绝对路径、用 `..` 越出、指向 git 目录或（在 Windows 上）含冒号的路径会在运行任何命令前抛出 `UnsafeRepositoryPathError`。任一侧超过 `maxFileBytes` 时比较为 `oversized`，含 NUL 字节时为 `binary`。`compareText` 生成带三行上下文的 hunk，超过 `diffTimeoutMs` 时退化为整文件替换；`@squidharness/squid-workspace-changes` 的轮次比较使用同一函数。
+
+-----
+
 ## 已知限制与暂缓事项
 
 <a id="known-limitations-and-deferred-work"></a>
@@ -51,6 +59,7 @@ kind: "package-library"
 - **仅读取**——本包不暂存、不提交、不切换分支，也不访问远程；这些操作属于规格 0006 的后续阶段。
 - **轮次记录器尚未加固**——`@squidharness/squid-workspace-changes` 仍通过向私有索引执行 `git add` 记录轮次快照，这会运行仓库的过滤器与监视器；将其迁移到这些设置是后续工作。
 - **每次读取一个仓库**——不读取嵌套仓库与子模块内容；子模块以一条带 `submodule` 标记的条目出现。
+- **存储内容对比磁盘内容**——比较按存储形式读取仓库一侧，按磁盘内容读取工作一侧，且不运行过滤器。启用换行符转换或 Git LFS 时，文件可能显示 `git diff` 会隐藏的差异。
 
 <a id="dev-note"></a>
 ### 开发备注

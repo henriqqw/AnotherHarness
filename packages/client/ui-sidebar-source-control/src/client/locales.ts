@@ -8,7 +8,7 @@ import type {} from '@squidharness/squid-client-ui-slots'
 
 declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
-    /** Source Control type name, guide entry, header, groups, statuses, and repository states. */
+    /** Source Control type name, guide entry, header, groups, statuses, repository states, and the comparison tab. */
     sidebarSourceControl: SidebarSourceControlKey
   }
 }
@@ -48,6 +48,16 @@ export const zh = {
   'row.label': '{file}，{status}，{group}',
   'row.renamedFrom': '原为 {path}',
   'row.submodule': '子模块',
+  'row.openFile': '打开文件',
+  'diff.title': '{file}（{side}）',
+  'diff.side.working-tree': '工作树',
+  'diff.side.index': '索引',
+  'diff.side.merge': '合并',
+  'diff.split': '并排',
+  'diff.unified': '内联',
+  'diff.wrap': '自动换行',
+  'diff.openFile': '打开文件',
+  'diff.invalid': '这不是源代码管理的比较地址。',
 } satisfies Record<string, string>
 
 /** One key of the namespace. */
@@ -88,4 +98,14 @@ export const en = {
   'row.label': '{file}, {status}, {group}',
   'row.renamedFrom': 'Renamed from {path}',
   'row.submodule': 'Submodule',
+  'row.openFile': 'Open File',
+  'diff.title': '{file} ({side})',
+  'diff.side.working-tree': 'Working Tree',
+  'diff.side.index': 'Index',
+  'diff.side.merge': 'Merge',
+  'diff.split': 'Side by side',
+  'diff.unified': 'Inline',
+  'diff.wrap': 'Wrap lines',
+  'diff.openFile': 'Open File',
+  'diff.invalid': 'This is not a Source Control comparison address.',
 } satisfies Record<SidebarSourceControlKey, string>

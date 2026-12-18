@@ -36,5 +36,8 @@
   },
   "devDependencies": {
     "@squidharness/squid-subprocess": "workspace:*"
+  },
+  "dependencies": {
+    "diff": "^9.0.0"
   }
 }

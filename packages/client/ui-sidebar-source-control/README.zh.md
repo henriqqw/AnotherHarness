@@ -9,12 +9,13 @@ kind: "package-reference"
 
 ## 概述
 
-以 VS Code 源代码管理视图的方式查看会话工作区的 git 更改：带上游计数的分支，然后是合并更改、暂存的更改与更改，每个路径带有状态字母。视图通过 [`api-source-control`](../../api/source-control/README.zh.md) 实时跟随仓库，并在 Sidebar 中打开已更改的文件。目前它是只读的；暂存、提交与差异属于 [规格 0006](../../../specs/workspace/0006-source-control-panel.md) 的后续阶段。
+以 VS Code 源代码管理视图的方式查看会话工作区的 git 更改：带上游计数的分支，然后是合并更改、暂存的更改与更改，每个路径带有状态字母。视图通过 [`api-source-control`](../../api/source-control/README.zh.md) 实时跟随仓库，点击一行会在 Sidebar 标签页中打开其比较。目前它是只读的；暂存与提交属于 [规格 0006](../../../specs/workspace/0006-source-control-panel.md) 的后续阶段。
 
 ## 目录
 
 - [它注册的内容](#what-it-registers)
 - [视图](#the-view)
+- [比较标签页](#the-comparison-tab)
 - [模型体验](#model-experience)
 - [已知限制与暂缓事项](#known-limitations-and-deferred-work)
 - [开发备注](#dev-note)
@@ -27,17 +28,25 @@ kind: "package-reference"
 - **类型**——`ctx.sidebarRightTabs.register(...)`，kind 为 `source-control`，id 为 `@squidharness/squid-client-ui-sidebar-source-control`，band 为 `builtin`，无 patterns，并有一个引导条目（order 15，位于 Files 之后），其图形为分支插图。
 - **命令**——`workspace.sourceControl` 在聚焦的窗格中打开或聚焦该 tab。桌面端默认 Mod+Shift+G，与 VS Code 一致；Web 端加上 Alt，因为浏览器把 Mod+Shift+G 留给查找。
 - **主体与标签标题**——在该 id 下的带键 `sidebar.right.pane.tab` 与 `sidebar.right.pane.tab.title` 座位。
+- **比较类型**——kind 为 `scm-diff`，id 为 `@squidharness/squid-client-ui-sidebar-source-control/diff`，band 为 `builtin`，认领 `squid-resource://scm-diff/session/<会话>/<侧>/<路径>[/<来源>]`。其标题是文件名与侧，与 VS Code 命名比较的方式一致：`a.ts (工作树)`、`a.ts (索引)`、`a.ts (合并)`。
 
-`src/client/` 下的源文件：`definition.tsx`（类型）、`remote.ts`（follow 与 refresh 调用）、`model.ts`（分组、字母与色调）、`SourceControlBody.tsx`（绘制内容）、`SourceControlTitle.tsx`（标签标题）、`locales.ts`（文案）与 `index.ts`（接线）。
+`src/client/` 下的源文件：`definition.tsx`（两种类型）、`remote.ts`（follow、refresh 与 diff 调用）、`diff-address.ts`（比较地址）、`DiffBody.tsx`（比较）、`model.ts`（分组、字母与色调）、`SourceControlBody.tsx`（绘制内容）、`SourceControlTitle.tsx`（标签标题）、`locales.ts`（文案）与 `index.ts`（接线）。
 
 -----
 
 <a id="the-view"></a>
 ## 视图
 
-38px 的标题栏显示分支（或分离的提交，或未出生分支的名称）、跟踪上游时的 `↓落后 ↑领先`、存在 stash 时的 stash 数量，以及刷新按钮，它也响应页面刷新快捷键。其下，合并更改仅在存在冲突时出现，暂存的更改仅在有暂存内容时出现，更改始终出现；每个分组可从标题折叠并显示数量。每行显示文件图标、按状态着色的名称、目录，以及 VS Code 使用的字母：`M`、`A`、`D`、`R`、`C`、`T`、`U`，冲突为 `!`。其无障碍名称为“文件，状态，分组”。点击一行即打开该文件；已删除的文件无可打开。
+38px 的标题栏显示分支（或分离的提交，或未出生分支的名称）、跟踪上游时的 `↓落后 ↑领先`、存在 stash 时的 stash 数量，以及刷新按钮，它也响应页面刷新快捷键。其下，合并更改仅在存在冲突时出现，暂存的更改仅在有暂存内容时出现，更改始终出现；每个分组可从标题折叠并显示数量。每行显示文件图标、按状态着色的名称、目录，以及 VS Code 使用的字母：`M`、`A`、`D`、`R`、`C`、`T`、`U`，冲突为 `!`。其无障碍名称为“文件，状态，分组”。点击一行打开其比较；悬停或键盘聚焦时出现的“打开文件”按钮打开文件本身。子模块没有可打开的比较。
 
 每个没有更改的状态都有各自的提示：无工作区、读取中、缺少 git、不是仓库、Git 的可疑所有权拒绝、读取失败与没有更改。窗口重新获得焦点时视图会重新读取。
+
+-----
+
+<a id="the-comparison-tab"></a>
+## 比较标签页
+
+标签页比较分组的两侧：更改比较索引与工作文件，暂存的更改比较 `HEAD` 与索引，合并更改比较 `HEAD` 与工作文件；重命名的旧一侧是其来源路径。它绘制 `ui-deliverables` 中审阅标签页的 [`FileDiff`](../ui-deliverables/README.zh.md)，默认并排显示，具有相同的高亮、提示以及二进制、过大与读取失败提示。标题栏包含路径、侧、内联/并排与自动换行切换，以及“打开文件”。当仓库状态变化、窗口重新获得焦点或执行页面刷新命令时，标签页会重新读取比较。
 
 -----
 
@@ -55,7 +64,7 @@ kind: "package-reference"
 <a id="known-limitations-and-deferred-work"></a>
 
 - **只读**——尚无暂存、取消暂存、放弃或提交；它们将随规格 0006 第 3 阶段的信任提示一起提供。
-- **无差异视图**——点击行打开文件，而不是与 `HEAD` 或索引的比较。
+- **比较可能滞后于编辑**——编辑已修改的文件不会改变状态，因此已打开的比较会在窗口重新获得焦点或刷新时显示该编辑。
 - **仅列表**——树形呈现及其切换尚未绘制。
 
 <a id="dev-note"></a>

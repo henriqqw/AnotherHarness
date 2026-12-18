@@ -32,7 +32,8 @@
         "@squidharness/squid-client-ui-sidebar-right",
         "@squidharness/squid-client-ui-session",
         "@squidharness/squid-api-remotes",
-        "@squidharness/squid-client-shortcuts"
+        "@squidharness/squid-client-shortcuts",
+        "@squidharness/squid-client-ui-deliverables"
       ],
       "platform": "web"
     },
@@ -54,6 +55,7 @@
     "@squidharness/squid-client-locale": "workspace:*",
     "@squidharness/squid-client-shortcuts": "workspace:*",
     "@squidharness/squid-client-test-runtime": "workspace:*",
+    "@squidharness/squid-client-ui-deliverables": "workspace:*",
     "@squidharness/squid-client-ui-primitives": "workspace:*",
     "@squidharness/squid-client-ui-renderer": "workspace:*",
     "@squidharness/squid-client-ui-session": "workspace:*",

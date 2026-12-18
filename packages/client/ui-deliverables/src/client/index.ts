@@ -34,6 +34,11 @@ import {
   deliverablesDefinition, presentedForClosing, producedFileMentions, selectProducedFiles,
 } from './turn-deliverables.ts'
 
+// The comparison view, for other views that show a file comparison in the same form (Source Control).
+export { FileDiff } from './FileDiff.tsx'
+export type { ChangesDiffState } from './changes-diff.ts'
+export { NS as DELIVERABLES_NS } from './locales.ts'
+
 declare module '@squidharness/squid-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     /** A review's line comments being sent to the reviewed Session. */

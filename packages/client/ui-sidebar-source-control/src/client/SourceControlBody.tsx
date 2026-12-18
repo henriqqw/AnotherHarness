@@ -2,19 +2,21 @@
  * The Source Control view's body: the Session workspace's repository, followed
  * live. A 38px header carries the branch, the sync counts and Refresh; below
  * it the groups VS Code shows (Merge Changes, Staged Changes, Changes) list
- * every changed path with its status letter. A row opens the file through the
- * owner's `tabActions`; a deleted file has nothing to open.
+ * every changed path with its status letter. A row opens its comparison as
+ * VS Code does (Changes: index → working file; Staged: HEAD → index; Merge:
+ * HEAD → working file), and its Open File button opens the file itself.
  */
 import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import clsx from 'clsx'
-import type { ScmEntry, ScmHead, ScmSnapshot } from '@squidharness/squid-api-source-control/types'
+import type { ScmDiffSide, ScmEntry, ScmHead, ScmSnapshot } from '@squidharness/squid-api-source-control/types'
 import type { PropsLocale, PropsRuntime, TranslateNS } from '@squidharness/squid-client-ui-slots'
 import {
   FileTypeIcon, IconBranchOutlineRegular, IconChevronDownOutlineRegular, IconChevronRightOutlineRegular,
-  IconRefreshOutlineRegular, Tooltip, classifyFileType,
+  IconInspectOutlineRegular, IconRefreshOutlineRegular, Tooltip, classifyFileType,
 } from '@squidharness/squid-client-ui-primitives'
 import { fileAddressFor } from '@squidharness/squid-util-workspace-path'
+import { scmDiffAddress } from './diff-address.ts'
 import { SCM_LETTERS, SCM_TONES, absolutePathOf, changeCount, groupsOf, splitPath, type ScmGroupId, type ScmTone } from './model.ts'
 import type { SourceControlInjected } from './remote.ts'
 import type {} from './locales.ts'
@@ -53,11 +55,25 @@ function HeadView({ head, stashCount, t }: { readonly head: ScmHead; readonly st
   )
 }
 
+/** The comparison each group opens. */
+export const GROUP_SIDES: Readonly<Record<ScmGroupId, ScmDiffSide>> = { merge: 'merge', index: 'index', workingTree: 'working-tree' }
+
+/**
+ * Whether a row has a comparison to open: a submodule has no file lines, and a
+ * directory (listed when untracked files are shown per directory) has no single file.
+ * @param entry - the row's entry.
+ * @returns true when the row opens a comparison.
+ */
+export function comparable(entry: ScmEntry): boolean {
+  return entry.submodule !== true && !entry.path.endsWith('/')
+}
+
 /** One changed path. */
-function Row({ entry, group, onOpen, t }: {
+function Row({ entry, group, onDiff, onOpenFile, t }: {
   readonly entry: ScmEntry
   readonly group: ScmGroupId
-  readonly onOpen: (entry: ScmEntry) => void
+  readonly onDiff: (entry: ScmEntry, group: ScmGroupId) => void
+  readonly onOpenFile: (entry: ScmEntry) => void
   readonly t: T
 }): ReactNode {
   const { name, directory } = splitPath(entry.path)
@@ -67,25 +83,32 @@ function Row({ entry, group, onOpen, t }: {
     entry.submodule === true ? t('row.submodule') : undefined].filter(part => part !== undefined).join('\n')
   return (
     <li className={css.item} data-scm-entry={entry.status}>
-      <button type="button" className={css.row} disabled={entry.status === 'deleted'} title={title}
+      <button type="button" className={css.row} disabled={!comparable(entry)} title={title}
         aria-label={t('row.label', { file: entry.path, status, group: t(`group.${group}`) })}
-        onClick={() => { onOpen(entry) }}>
+        onClick={() => { onDiff(entry, group) }}>
         <FileTypeIcon kind={entry.submodule === true ? 'folder' : classifyFileType(name)} size={16} className={css.fileIcon} />
         <span className={clsx(css.name, tone, entry.status === 'deleted' && css.deletedName)}>{name}</span>
         {directory !== '' && <span className={css.directory}>{directory}</span>}
         <span className={clsx(css.letter, tone)} title={status} aria-hidden="true">{SCM_LETTERS[entry.status]}</span>
       </button>
+      {entry.status !== 'deleted' && entry.submodule !== true && (
+        <button type="button" className={css.rowAction} title={t('row.openFile')} aria-label={`${t('row.openFile')}: ${entry.path}`}
+          data-scm-open-file onClick={() => { onOpenFile(entry) }}>
+          <IconInspectOutlineRegular />
+        </button>
+      )}
     </li>
   )
 }
 
 /** One collapsible group. */
-function Group({ id, entries, collapsed, onToggle, onOpen, t }: {
+function Group({ id, entries, collapsed, onToggle, onDiff, onOpenFile, t }: {
   readonly id: ScmGroupId
   readonly entries: readonly ScmEntry[]
   readonly collapsed: boolean
   readonly onToggle: (id: ScmGroupId) => void
-  readonly onOpen: (entry: ScmEntry) => void
+  readonly onDiff: (entry: ScmEntry, group: ScmGroupId) => void
+  readonly onOpenFile: (entry: ScmEntry) => void
   readonly t: T
 }): ReactNode {
   const headingId = `scm-group-${id}`
@@ -98,7 +121,7 @@ function Group({ id, entries, collapsed, onToggle, onOpen, t }: {
       </button>
       {!collapsed && (
         <ul className={css.list}>
-          {entries.map(entry => <Row key={entry.path} entry={entry} group={id} onOpen={onOpen} t={t} />)}
+          {entries.map(entry => <Row key={entry.path} entry={entry} group={id} onDiff={onDiff} onOpenFile={onOpenFile} t={t} />)}
         </ul>
       )}
     </section>
@@ -153,9 +176,13 @@ export function SourceControlBody({ useTabInfo, sessionId, useSessions, follow, 
   }
   const line = statusLine(snapshot, t)
   const repository = snapshot?.kind === 'repository' ? snapshot : undefined
-  const onOpen = (entry: ScmEntry): void => {
+  const onOpenFile = (entry: ScmEntry): void => {
     if (repository === undefined) return
     tabActions.openResource(fileAddressFor(sessionId, cwd, absolutePathOf(repository.root, entry.path)))
+  }
+  const onDiff = (entry: ScmEntry, group: ScmGroupId): void => {
+    const { path, origPath } = entry
+    tabActions.openResource(scmDiffAddress({ sessionId, side: GROUP_SIDES[group], path, ...origPath === undefined ? {} : { origPath } }))
   }
   const toggle = (id: ScmGroupId): void => {
     setCollapsed((previous) => {
@@ -182,7 +209,7 @@ export function SourceControlBody({ useTabInfo, sessionId, useSessions, follow, 
         {repository !== undefined && changeCount(repository) === 0 && <p className={css.note} data-scm-note="clean">{t('clean')}</p>}
         {repository !== undefined && changeCount(repository) > 0 && groupsOf(repository).map(group => (
           <Group key={group.id} id={group.id} entries={group.entries} collapsed={collapsed.has(group.id)}
-            onToggle={toggle} onOpen={onOpen} t={t} />
+            onToggle={toggle} onDiff={onDiff} onOpenFile={onOpenFile} t={t} />
         ))}
         {repository?.truncated === true && (
           <p className={css.note} data-scm-note="truncated">{t('truncated', { count: String(changeCount(repository)) })}</p>

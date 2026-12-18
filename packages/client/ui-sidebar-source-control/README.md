@@ -9,12 +9,13 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-See a Session workspace's git changes the way VS Code's Source Control view shows them: the branch with its upstream counts, then Merge Changes, Staged Changes and Changes, each path with its status letter. The view follows the repository live over [`api-source-control`](../../api/source-control/README.md) and opens a changed file in the Sidebar. It is read-only for now; staging, commits and diffs are later phases of [spec 0006](../../../specs/workspace/0006-source-control-panel.md).
+See a Session workspace's git changes the way VS Code's Source Control view shows them: the branch with its upstream counts, then Merge Changes, Staged Changes and Changes, each path with its status letter. The view follows the repository live over [`api-source-control`](../../api/source-control/README.md), and a row opens its comparison in a Sidebar tab. It is read-only for now; staging and commits are later phases of [spec 0006](../../../specs/workspace/0006-source-control-panel.md).
 
 ## Table of Contents
 
 - [What it registers](#what-it-registers)
 - [The view](#the-view)
+- [The comparison tab](#the-comparison-tab)
 - [Model Experience](#model-experience)
 - [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
 - [Dev Note](#dev-note)
@@ -27,17 +28,25 @@ See a Session workspace's git changes the way VS Code's Source Control view show
 - **The type** — `ctx.sidebarRightTabs.register(...)` with kind `source-control`, id `@squidharness/squid-client-ui-sidebar-source-control`, band `builtin`, no patterns, and one guide entry (order 15, after Files) whose glyph is the orange branch artwork.
 - **The command** — `workspace.sourceControl` opens or focuses the tab in the focused pane. Desktop defaults to Mod+Shift+G, as in VS Code; Web adds Alt, because browsers keep Mod+Shift+G for find.
 - **The body and chip title** — the keyed `sidebar.right.pane.tab` and `sidebar.right.pane.tab.title` seats under that id.
+- **The comparison type** — kind `scm-diff`, id `@squidharness/squid-client-ui-sidebar-source-control/diff`, band `builtin`, claiming `squid-resource://scm-diff/session/<session>/<side>/<path>[/<source>]`. Its title is the file name and the side, as VS Code names a comparison: `a.ts (Working Tree)`, `a.ts (Index)`, `a.ts (Merge)`.
 
-Source files under `src/client/`: `definition.tsx` (the type), `remote.ts` (the follow and refresh calls), `model.ts` (groups, letters and tones), `SourceControlBody.tsx` (what it draws), `SourceControlTitle.tsx` (the chip title), `locales.ts` (what it says), and `index.ts` (the wiring).
+Source files under `src/client/`: `definition.tsx` (both types), `remote.ts` (the follow, refresh and diff calls), `diff-address.ts` (comparison addresses), `DiffBody.tsx` (the comparison), `model.ts` (groups, letters and tones), `SourceControlBody.tsx` (what it draws), `SourceControlTitle.tsx` (the chip title), `locales.ts` (what it says), and `index.ts` (the wiring).
 
 -----
 
 <a id="the-view"></a>
 ## The view
 
-A 38px header shows the branch (or the detached commit, or the unborn branch's name), `↓behind ↑ahead` when an upstream is tracked, the stash count when there are stashes, and Refresh, which also answers the page refresh shortcut. Below it, Merge Changes appears only when there are conflicts, Staged Changes only when something is staged, and Changes always; each group collapses from its header and shows its count. A row shows the file icon, the name in its status colour, the directory, and the letter VS Code uses: `M`, `A`, `D`, `R`, `C`, `T`, `U`, or `!` for a conflict. Its accessible name is "file, status, group". Clicking a row opens the file; a deleted file has nothing to open.
+A 38px header shows the branch (or the detached commit, or the unborn branch's name), `↓behind ↑ahead` when an upstream is tracked, the stash count when there are stashes, and Refresh, which also answers the page refresh shortcut. Below it, Merge Changes appears only when there are conflicts, Staged Changes only when something is staged, and Changes always; each group collapses from its header and shows its count. A row shows the file icon, the name in its status colour, the directory, and the letter VS Code uses: `M`, `A`, `D`, `R`, `C`, `T`, `U`, or `!` for a conflict. Its accessible name is "file, status, group". Clicking a row opens its comparison; the Open File button that appears on hover or keyboard focus opens the file itself. A submodule has no comparison to open.
 
 Each state without changes has its own line: no workspace, reading, git missing, not a repository, Git's dubious-ownership refusal, a failed read, and no changes. The view re-reads when the window regains focus.
+
+-----
+
+<a id="the-comparison-tab"></a>
+## The comparison tab
+
+The tab compares the group's two sides: Changes compare the index with the working file, Staged Changes compare `HEAD` with the index, and Merge Changes compare `HEAD` with the working file; a rename's old side is its source path. It draws the review tab's [`FileDiff`](../ui-deliverables/README.md) from `ui-deliverables`, side by side by default, with the same highlighting, notes and binary, oversized and failed-read lines. The header holds the path, the side, the inline / side-by-side and wrap toggles, and Open File. The tab reads the comparison again when the repository's status changes, when the window regains focus, and on the page refresh command.
 
 -----
 
@@ -55,7 +64,7 @@ None; snapshots travel over the Remote and assemble no model request.
 <a id="known-limitations-and-deferred-work"></a>
 
 - **Read-only** — no stage, unstage, discard or commit yet; those come with the trust prompt in phase 3 of spec 0006.
-- **No diff view** — a row opens the file, not a comparison with `HEAD` or the index.
+- **A comparison can lag an edit** — editing a file that is already modified leaves the status unchanged, so an open comparison shows the edit when the window regains focus or on refresh.
 - **List only** — the tree presentation and its toggle are not drawn yet.
 
 <a id="dev-note"></a>
