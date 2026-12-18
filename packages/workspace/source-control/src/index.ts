@@ -10,6 +10,10 @@ export type { Comparison, DiffReadOptions, DiffSideContent, WorkingFileReader } 
 export { FILTER_DRIVER_QUERY, GIT_READ_ENV, readHardeningArgs, repositoryFilterDrivers, UnsafeRepositoryConfigError } from './hardening.ts'
 export { groupRecords, parseStatusV2 } from './porcelain-v2.ts'
 export type { ParsedStatus, StatusRecord } from './porcelain-v2.ts'
+export {
+  AHEAD_BEHIND_ARGS, commitFilesArgs, historyArgs, isCommitHash, parseAheadBehind, parseCommitFiles, parseHistory,
+} from './history.ts'
+export type { AheadBehind, HistoryPage } from './history.ts'
 export { resolveGitExecutable, SubprocessGitRunner } from './runner.ts'
 export type { GitRunnerLimits } from './runner.ts'
 export {
@@ -27,6 +31,7 @@ export type {
   GitCommandOptions, GitCommandResult, GitCommandRunner, RepositoryContext, StatusReadOptions, StatusRecords,
 } from './status.ts'
 export type {
-  ScmConflict, ScmDiffHunk, ScmDiffRequest, ScmDiffSide, ScmEntry, ScmFileDiff, ScmGroups, ScmHead, ScmInProgress, ScmRepositoryStatus,
+  ScmCommit, ScmCommitFile, ScmConflict, ScmDiffHunk, ScmDiffRequest, ScmDiffSide, ScmEntry, ScmFileDiff, ScmGroups, ScmHead,
+  ScmInProgress, ScmRepositoryStatus,
   ScmStatus, ScmUnavailable,
 } from './types.ts'

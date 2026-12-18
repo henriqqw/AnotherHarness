@@ -26,12 +26,13 @@ import {
 import { fileAddressFor } from '@squidharness/squid-util-workspace-path'
 import { BranchPicker } from './BranchPicker.tsx'
 import { CommitBox, type ScmCommitKind } from './CommitBox.tsx'
-import { scmDiffAddress } from './diff-address.ts'
+import { scmCommitAddress, scmDiffAddress } from './diff-address.ts'
 import {
   absolutePathOf, changeCount, commitBranchOf, primaryActionOf, rowsOf, splitPath, type ScmGroupId, type ScmRow,
 } from './model.ts'
 import type { ScmOperation, SourceControlInjected } from './remote.ts'
 import { ConfirmDialog, PublishDialog, TrustDialog } from './ScmDialogs.tsx'
+import { ScmGraph } from './ScmGraph.tsx'
 import { ScmTree, type ScmRowAction, type ScmTreeHandlers } from './ScmTree.tsx'
 import { chipCountOf, draftOf, forgetChipCount, useShared, viewMode } from './view-state.ts'
 import type {} from './locales.ts'
@@ -206,7 +207,7 @@ function FailureLine({ failure, locked, onDismiss, onRetry, onPull, onPublish, o
 
 /** The Source Control view of the Session workspace's repository. */
 export function SourceControlBody(props: SourceControlBodyProps): ReactNode {
-  const { useTabInfo, sessionId, useSessions, follow, refresh, refs: listRefs, operate, openConnectors, t } = props
+  const { useTabInfo, sessionId, useSessions, follow, refresh, refs: listRefs, history, operate, openConnectors, t } = props
   const { tab } = useTabInfo()
   const { signal, actions: tabActions } = tab
   const cwd = useSessions(sessions => sessions.byId[sessionId]?.cwd)
@@ -217,6 +218,8 @@ export function SourceControlBody(props: SourceControlBodyProps): ReactNode {
   const [dialog, setDialog] = useState<Dialog | undefined>()
   const [refList, setRefList] = useState<ScmRefList | undefined>()
   const [overflowOpen, setOverflowOpen] = useState(false)
+  // Bumped after every operation, so the Graph reads a history a commit, sync or checkout changed.
+  const [operations, setOperations] = useState(0)
   const mode = useShared(viewMode)
   useEffect(() => {
     if (cwd === undefined) return
@@ -263,6 +266,7 @@ export function SourceControlBody(props: SourceControlBodyProps): ReactNode {
       after?.()
     } finally {
       setBusy(undefined)
+      setOperations(count => count + 1)
       reload()
     }
   }
@@ -531,6 +535,11 @@ export function SourceControlBody(props: SourceControlBodyProps): ReactNode {
         {repository !== undefined && count > 0 && <ScmTree rows={rows} mode={mode} handlers={handlers} t={t} />}
         {repository?.truncated === true && (
           <p className={css.note} data-scm-note="truncated">{t('truncated', { count: String(count) })}</p>
+        )}
+        {repository !== undefined && (
+          <ScmGraph sessionId={sessionId} history={history} t={t}
+            revision={`${operations}:${JSON.stringify(repository.head)}:${repository.stashCount}`}
+            onOpenCommit={(entry) => { tabActions.openResource(scmCommitAddress({ sessionId, commit: entry.hash })) }} />
         )}
       </div>
       {dialog?.kind === 'trust' && (

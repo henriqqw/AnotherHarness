@@ -17,6 +17,7 @@ kind: "package-library"
 - [状态模型](#status-model)
 - [比较](#comparisons)
 - [操作](#operations)
+- [历史记录](#history)
 - [已知限制与暂缓事项](#known-limitations-and-deferred-work)
 - [开发备注](#dev-note)
 
@@ -62,6 +63,13 @@ kind: "package-library"
 - `checkoutArgs` 为本地分支构建 `switch`，为远程分支构建 `switch --track`，创建时用 `switch -c`，分离时用 `switch --detach`；`isBranchName` 与 `isRefName` 先检查名称。`pushArgs` 从不强制，发布时加 `-u`。`parseRefs` 读取 `REFS_QUERY` 的 `for-each-ref` 输出。
 - `RepositoryQueue` 让每个仓库一次按顺序运行一个操作。`runOperation` 以 `GIT_WRITE_ENV`（无提示、C 区域设置）运行 git，并抛出 `ScmOperationError`，其 `ScmFailureCode` 由 `classifyFailure` 从 Git 输出推断，输出先经 `redactCredentials` 与 `failureText` 清理。
 - `TrustStore` 在 JSON 文件中以不透明的键记录受信任的工作区。`readInProgress` 根据 git 目录判断正在进行的合并、变基、拣选或还原。
+
+-----
+
+<a id="history"></a>
+## 历史记录
+
+源代码管理图形（[规格 0007](../../../specs/workspace/0007-source-control-follow-ups.md)）通过四个纯辅助函数读取，全部是读取加固下的本地读取。`historyArgs` 对 `HEAD` 以及存在时的 `@{upstream}` 构建 `git log --topo-order -z`，并带上 `--no-show-signature`，使 `log.showSignature` 无法启动签名程序；`parseHistory` 返回 `ScmCommit` 值（哈希、父提交、作者、日期、主题、引用）。`AHEAD_BEHIND_ARGS` 与 `parseAheadBehind` 区分传出与传入提交。`commitFilesArgs` 与 `parseCommitFiles` 列出提交相对第一个父提交更改的路径。`readFileDiff` 接受 `commit` 侧，比较 `<hash>^1:<path>` 与 `<hash>:<path>`；每个辅助函数只接受完整对象名（`isCommitHash`）。
 
 -----
 

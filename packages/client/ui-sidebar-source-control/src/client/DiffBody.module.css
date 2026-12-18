@@ -77,3 +77,60 @@
   color: var(--dsw-alias-label-secondary);
   font-size: 13px;
 }
+
+/* A commit tab's file list. */
+.fileList {
+  margin: 0;
+  padding: 4px 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.fileRow {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 24px;
+  padding: 0 12px;
+  border: none;
+  background: none;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fileRow:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.fileRow:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 var(--dsw-focus-ring-width, 1px) var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+}
+
+.fileName {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileDirectory {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--dsw-alias-label-tertiary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileLetter {
+  flex: none;
+  color: var(--dsw-alias-label-secondary);
+  font-weight: 600;
+}

@@ -16,6 +16,7 @@ kind: "package-reference"
 - [它注册的内容](#what-it-registers)
 - [视图](#the-view)
 - [操作](#actions)
+- [图形](#graph)
 - [比较标签页](#the-comparison-tab)
 - [模型体验](#model-experience)
 - [已知限制与暂缓事项](#known-limitations-and-deferred-work)
@@ -29,9 +30,10 @@ kind: "package-reference"
 - **类型**——`ctx.sidebarRightTabs.register(...)`，kind 为 `source-control`，id 为 `@squidharness/squid-client-ui-sidebar-source-control`，band 为 `builtin`，无 patterns，并有一个引导条目（order 15，位于 Files 之后），其图形为分支插图。
 - **命令**——`workspace.sourceControl` 在聚焦的窗格中打开或聚焦该 tab。桌面端默认 Mod+Shift+G，与 VS Code 一致；Web 端加上 Alt，因为浏览器把 Mod+Shift+G 留给查找。
 - **主体与标签标题**——在该 id 下的带键 `sidebar.right.pane.tab` 与 `sidebar.right.pane.tab.title` 座位。
-- **比较类型**——kind 为 `scm-diff`，id 为 `@squidharness/squid-client-ui-sidebar-source-control/diff`，band 为 `builtin`，认领 `squid-resource://scm-diff/session/<会话>/<侧>/<路径>[/<来源>]`。其标题是文件名与侧，与 VS Code 命名比较的方式一致：`a.ts (工作树)`、`a.ts (索引)`、`a.ts (合并)`。
+- **比较类型**——kind 为 `scm-diff`，id 为 `@squidharness/squid-client-ui-sidebar-source-control/diff`，band 为 `builtin`，认领 `squid-resource://scm-diff/session/<会话>/<侧>/<路径>[/<来源>]`。其标题是文件名与侧，与 VS Code 命名比较的方式一致：`a.ts (工作树)`、`a.ts (索引)`、`a.ts (合并)`、`a.ts (提交 abc1234)`；提交的比较在侧之后加上提交，`…/commit/<哈希>/<路径>[/<来源>]`。
+- **提交类型**——kind 为 `scm-commit`，id 为 `@squidharness/squid-client-ui-sidebar-source-control/commit`，band 为 `builtin`，认领 `squid-resource://scm-commit/session/<会话>/<哈希>`；标题为 `提交 abc1234`。
 
-`src/client/` 下的源文件：`definition.tsx`（两种类型）、`remote.ts`（Host 调用）、`diff-address.ts`（比较地址）、`DiffBody.tsx`（比较）、`model.ts`（分组、字母、色调、文件夹树与键盘移动）、`ScmTree.tsx`（作为 ARIA 树的行）、`view-state.ts`（列表/树选择与标签计数）、`SourceControlBody.tsx`（绘制内容与它运行的操作）、`CommitBox.tsx`（提交框与主按钮）、`BranchPicker.tsx`（分支选择器）、`ScmDialogs.tsx`（确认、信任与发布对话框）、`SourceControlTitle.tsx`（标签标题）、`locales.ts`（文案）与 `index.ts`（接线）。
+`src/client/` 下的源文件：`definition.tsx`（两种类型）、`remote.ts`（Host 调用）、`diff-address.ts`（比较地址）、`DiffBody.tsx`（比较）、`model.ts`（分组、字母、色调、文件夹树与键盘移动）、`ScmTree.tsx`（作为 ARIA 树的行）、`view-state.ts`（列表/树选择与标签计数）、`SourceControlBody.tsx`（绘制内容与它运行的操作）、`CommitBox.tsx`（提交框与主按钮）、`BranchPicker.tsx`（分支选择器）、`ScmDialogs.tsx`（确认、信任与发布对话框）、`ScmGraph.tsx` 与 `graph.ts`（图形及其通道布局）、`CommitBody.tsx`（提交标签页）、`SourceControlTitle.tsx`（标签标题）、`locales.ts`（文案）与 `index.ts`（接线）。
 
 -----
 
@@ -57,6 +59,13 @@ kind: "package-reference"
 
 -----
 
+<a id="graph"></a>
+## 图形
+
+分组下方的**图形**部分在打开之前保持折叠，列出分支及其上游的历史记录。只有上游拥有的提交排在最前，位于**传入（n）**之下；只有分支拥有的提交带有传出标记。每一行根据父提交哈希绘制通道，然后是主题、指向该提交的引用、作者与相对日期；**加载更多**读取下一页。点击一行会打开提交标签页，列出该提交更改的路径，每个路径打开第一个父提交与该提交的比较。每次操作之后以及分支或其计数变化时，该部分都会重新读取，且从不访问远程。
+
+-----
+
 <a id="the-comparison-tab"></a>
 ## 比较标签页
 
@@ -78,7 +87,8 @@ kind: "package-reference"
 <a id="known-limitations-and-deferred-work"></a>
 
 - **单选**——操作作用于一行、一个文件夹或一个分组；不提供多选。
-- **没有提交图、按行暂存或冲突编辑器**——见 [规格 0007](../../../specs/workspace/0007-source-control-follow-ups.md)。
+- **没有按行暂存、冲突操作或消息生成**——见 [规格 0007](../../../specs/workspace/0007-source-control-follow-ups.md) 的后续步骤。
+- **图形只显示一个分支**——它显示当前分支及其上游，而不是所有分支。
 - **比较可能滞后于编辑**——编辑已修改的文件不会改变状态，因此已打开的比较会在窗口重新获得焦点或刷新时显示该编辑。
 
 <a id="dev-note"></a>

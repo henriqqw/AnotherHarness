@@ -45,6 +45,8 @@ The write methods, keyed by the Session as well, wake every follow when they end
 - `fetch()`, `pull()`, `push({ publish? })` and `sync()` are the only commands that reach a remote. `push` never forces; `publish` pushes with `-u`. `sync` pulls, then pushes.
 - `stash(includeUntracked)`, `stashPop()`, `abortOperation()` and `continueOperation()` round out the overflow menu.
 
+The Graph's reads ([spec 0007](../../../specs/workspace/0007-source-control-follow-ups.md)) need no trust and reach no remote: `history(skip)` returns one page of the branch's history with its upstream's, which commits are incoming and outgoing, and whether more exist; `commitChanges(hash)` lists a commit's paths against its first parent; and `diff` with side `commit` and the commit's full name compares one of them. An abbreviated or symbolic name fails with `gateway/bad-request`.
+
 Every write except `init` and the trust pair fails with `scm/untrusted` until the workspace is trusted. Git failures map to `scm/index-locked`, `scm/nothing-to-commit`, `scm/checkout-would-overwrite`, `scm/conflict`, `scm/auth-failed`, `scm/push-rejected`, `scm/no-upstream`, `scm/timeout` or `scm/failed`, with Git's message and any credentials removed from it.
 
 -----
@@ -62,6 +64,7 @@ Every write except `init` and the trust pair fails with `scm/untrusted` until th
 | `diffMaxFileBytes` | `2097152` | Largest file side a comparison reads; a larger side shows the oversized notice. |
 | `diffTimeoutMs` | `100` | Milliseconds a line comparison may run before it shows every line as replaced. |
 | `networkTimeoutMs` | `120000` | Milliseconds a fetch, pull or push may run. |
+| `historyPageSize` | `50` | Commits one Graph page lists (10–500). |
 | `trustFile` | unset | Absolute path of the JSON file that records trusted workspaces; unset keeps decisions for the process's lifetime only. The `web-app` bundle sets `~/.squid/source-control-trust.json`. |
 
 The generated [configuration catalog](../../../docs/config-catalog.md) is the exhaustive source for accepted fields and their JSDoc.

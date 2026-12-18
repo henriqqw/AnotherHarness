@@ -15,6 +15,7 @@ import {
 } from '@squidharness/squid-client-ui-primitives'
 import type { PropsLocale, PropsRuntime, TranslateNS } from '@squidharness/squid-client-ui-slots'
 import { fileAddressFor } from '@squidharness/squid-util-workspace-path'
+import { diffSideLabel } from './definition.tsx'
 import { parseScmDiffAddress } from './diff-address.ts'
 import { absolutePathOf } from './model.ts'
 import type { SourceControlInjected } from './remote.ts'
@@ -73,15 +74,17 @@ export function DiffBody({ useTabInfo, useSessions, follow, diff, diffT, t }: Di
   const path = coordinates?.path
   const side = coordinates?.side
   const origPath = coordinates?.origPath
+  const commit = coordinates?.commit
   const load = useCallback(() => {
     if (sessionId === undefined || path === undefined || side === undefined) return
     const request = latest.current + 1
     latest.current = request
-    void diff(sessionId, { path, side, ...origPath === undefined ? {} : { origPath } }).then((next) => {
+    const named = { ...origPath === undefined ? {} : { origPath }, ...commit === undefined ? {} : { commit } }
+    void diff(sessionId, { path, side, ...named }).then((next) => {
       // Only the newest read draws, so a slow earlier answer never replaces a newer one.
       if (!signal.aborted && latest.current === request) setResult(diffStateOf(next, t))
     })
-  }, [diff, sessionId, path, side, origPath, signal, t])
+  }, [diff, sessionId, path, side, origPath, commit, signal, t])
   // A status change is the Host's signal that a side may differ; the first snapshot also performs the first read.
   useEffect(() => {
     if (sessionId === undefined) return
@@ -103,13 +106,13 @@ export function DiffBody({ useTabInfo, useSessions, follow, diff, diffT, t }: Di
 
   if (coordinates === undefined) return <p className={css.line} data-scm-diff-state="invalid">{t('diff.invalid')}</p>
   const display = coordinates.origPath === undefined ? coordinates.path : `${coordinates.origPath} → ${coordinates.path}`
-  const openable = root !== undefined && cwd !== undefined && side !== 'index' && result !== 'loading' && 'state' in result
+  const openable = root !== undefined && cwd !== undefined && side !== 'index' && side !== 'commit' && result !== 'loading' && 'state' in result
     && typeof result.state === 'object' && (result.state.kind !== 'text' || result.state.after)
   return (
     <div className={css.root} data-scm-diff={coordinates.side}>
       <div className={css.header}>
         <span className={css.title} title={display}><PathLabel path={display} /></span>
-        <span className={css.side}>{t(`diff.side.${coordinates.side}`)}</span>
+        <span className={css.side}>{diffSideLabel(coordinates, t)}</span>
         <span className={css.tools}>
           <Tooltip label={t(split ? 'diff.unified' : 'diff.split')} side="bottom" delayMs={500}>
             <button type="button" className={css.tool} aria-pressed={split} aria-label={t('diff.split')} data-scm-diff-tool="split"

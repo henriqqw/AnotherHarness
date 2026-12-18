@@ -24,7 +24,8 @@ import type { WorkspaceFileScope } from '@squidharness/squid-api-workspace-files
 import { FsError } from '@squidharness/squid-fs'
 import type {} from '@squidharness/squid-session'
 import {
-  ABORT_ARGS, checkoutArgs, classifyText, commitCommand, CONTINUE_ARGS, CONTINUE_ENV, discardPlan, GIT_READ_ENV, groupRecords, parseRefs,
+  ABORT_ARGS, AHEAD_BEHIND_ARGS, checkoutArgs, commitFilesArgs, historyArgs, isCommitHash, parseAheadBehind, parseCommitFiles,
+  parseHistory, classifyText, commitCommand, CONTINUE_ARGS, CONTINUE_ENV, discardPlan, GIT_READ_ENV, groupRecords, parseRefs,
   pushArgs, readFileDiff, readInProgress, readRepositoryContext, readStatusRecords, REFS_QUERY, RepositoryQueue, resolveGitExecutable,
   runOperation, ScmOperationError, stageArgs, stashArgs, StatusOutputTooLargeError, SubprocessGitRunner, TrustStore, unstageArgs,
   UnsafeRepositoryPathError, type DiffSideContent, type GitCommandRunner, type RepositoryContext, type TrustFileIo,
@@ -34,7 +35,8 @@ import { Remote, RemoteError, TypertRemoteService } from '@squidharness/squid-ty
 import type { WorkspaceRegistry } from '@squidharness/squid-workspace'
 import { followRepository, type SnapshotRead } from './follow.ts'
 import type {
-  ScmCheckoutInput, ScmCommitInput, ScmDiffRequest, ScmDiffResult, ScmDiscardTarget, ScmPathTarget, ScmPushInput, ScmRefList, ScmSnapshot,
+  ScmCheckoutInput, ScmCommitFile, ScmCommitInput, ScmDiffRequest, ScmHistory, ScmDiffResult, ScmDiscardTarget, ScmPathTarget,
+  ScmPushInput, ScmRefList, ScmSnapshot,
 } from './types.ts'
 
 export type * from './types.ts'
@@ -64,6 +66,8 @@ export interface Config {
   readonly diffTimeoutMs: number
   /** Milliseconds a fetch, pull or push may run. */
   readonly networkTimeoutMs: number
+  /** Commits one Graph page lists. */
+  readonly historyPageSize: number
   /** Absolute path of the file that keeps each workspace's trust decision; without it decisions last until the Host stops. */
   readonly trustFile?: string
 }
@@ -78,6 +82,7 @@ export const Config: z<Config> = z.object({
   diffMaxFileBytes: z.natural().min(1).default(2 * 1024 * 1024).description('Largest file side, in bytes, a comparison reads.'),
   diffTimeoutMs: z.natural().min(1).default(100).description('Milliseconds a line comparison may run.'),
   networkTimeoutMs: z.natural().min(1).default(120_000).description('Milliseconds a fetch, pull or push may run.'),
+  historyPageSize: z.natural().min(10).max(500).default(50).description('Commits one Source Control Graph page lists.'),
   trustFile: z.string().min(1).description('Absolute path of the file that keeps each workspace\'s repository trust decision.'),
 })
 
@@ -359,6 +364,59 @@ export class SourceControl extends TypertRemoteService {
   }
 
   /**
+   * One page of the Graph: the branch's history together with its upstream's,
+   * and which commits are incoming or outgoing. A local read under the read
+   * hardening; it needs no trust and never reaches a remote (0007 AC-1).
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param skip - commits already listed, for the next page.
+   * @param signal - caller lifetime.
+   * @returns the page; empty on an unborn branch.
+   * @throws RemoteError `scm/git-missing`, `scm/not-a-repository`, or `scm/failed` when Git cannot read the history.
+   */
+  @Remote
+  async history(workspaceFileScope: WorkspaceFileScope, skip: number, signal: AbortSignal): Promise<ScmHistory> {
+    const target = await this.locate(workspaceFileScope.workspaceRoot, signal)
+    const run = this.reader(target)
+    if ((await run(['rev-parse', '--verify', '--quiet', 'HEAD^{commit}'])).exitCode !== 0) {
+      return { commits: [], incoming: [], outgoing: [], more: false }
+    }
+    const upstream = (await run(['rev-parse', '--verify', '--quiet', '@{upstream}'])).exitCode === 0
+    const limit = this.config.historyPageSize
+    const from = Number.isSafeInteger(skip) && skip > 0 ? skip : 0
+    // One commit past the page tells whether another page exists.
+    const [log, sides] = await Promise.all([
+      run(historyArgs({ limit: limit + 1, skip: from }, upstream)),
+      upstream ? run(AHEAD_BEHIND_ARGS) : undefined,
+    ])
+    if (log.exitCode !== 0) throw new RemoteError('scm/failed', log.stderr.trim(), {})
+    const commits = parseHistory(log.stdout)
+    const { incoming, outgoing } = sides === undefined || sides.exitCode !== 0
+      ? { incoming: [], outgoing: [] }
+      : parseAheadBehind(sides.stdout, this.config.maxEntries)
+    return { commits: commits.slice(0, limit), incoming, outgoing, more: commits.length > limit }
+  }
+
+  /**
+   * The paths one commit changed against its first parent (0007 AC-2).
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param hash - the commit's full object name.
+   * @param signal - caller lifetime.
+   * @returns the changed paths, at most `maxEntries`.
+   * @throws RemoteError `gateway/bad-request` when `hash` is not a full object name; `scm/failed` when Git cannot read the commit.
+   */
+  @Remote
+  async commitChanges(workspaceFileScope: WorkspaceFileScope, hash: string, signal: AbortSignal): Promise<ScmCommitFile[]> {
+    if (!isCommitHash(hash)) throw new RemoteError('gateway/bad-request', 'a commit is named by its full object name', {})
+    const target = await this.locate(workspaceFileScope.workspaceRoot, signal)
+    const run = this.reader(target)
+    const parent = await run(['rev-parse', '--verify', '--quiet', `${hash}^1`])
+    const parentHash = parent.exitCode === 0 ? parent.stdout.trim() : undefined
+    const files = await run(commitFilesArgs(hash, parentHash !== undefined && isCommitHash(parentHash) ? parentHash : undefined))
+    if (files.exitCode !== 0) throw new RemoteError('scm/failed', files.stderr.trim(), {})
+    return parseCommitFiles(files.stdout).slice(0, this.config.maxEntries)
+  }
+
+  /**
    * Switch branches, create one, or detach. With `stash`, local changes are stashed first, as VS Code's Stash & Switch does.
    * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
    * @param input - what to check out.
@@ -522,6 +580,17 @@ export class SourceControl extends TypertRemoteService {
       if (error instanceof UnsafeRepositoryPathError) throw new RemoteError('gateway/bad-request', error.message, {})
       throw error
     }
+  }
+
+  /**
+   * A runner of read commands in a located repository, under the read hardening.
+   * @param target - the located repository.
+   * @returns a function running one git command.
+   */
+  private reader(target: OperationTarget): (args: readonly string[]) => ReturnType<GitCommandRunner['run']> {
+    return args => target.git.run([...target.repository.hardening, ...args], {
+      cwd: target.repository.root, env: GIT_READ_ENV, signal: target.signal,
+    })
   }
 
   /**

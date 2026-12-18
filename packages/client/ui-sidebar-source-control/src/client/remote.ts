@@ -1,12 +1,14 @@
 /**
  * The view's Host calls over the Client Remote: a reconnecting follow of the
  * Session workspace's repository, an immediate refresh, one row's comparison,
- * the branch picker's refs, and the operations (stage, commit, checkout, pull,
- * ...), each settling to a result the view can show.
+ * the branch picker's refs, the Graph's history and a commit's files, and the
+ * operations (stage, commit, checkout, pull, ...), each settling to a result
+ * the view can show.
  */
 import type { ClientRemote } from '@squidharness/squid-api-remotes/client'
 import type {
-  ScmCheckoutInput, ScmCommitInput, ScmDiffRequest, ScmDiffResult, ScmDiscardTarget, ScmPathTarget, ScmPushInput, ScmRefList, ScmSnapshot,
+  ScmCheckoutInput, ScmCommitFile, ScmCommitInput, ScmDiffRequest, ScmDiffResult, ScmDiscardTarget, ScmHistory, ScmPathTarget, ScmPushInput,
+  ScmRefList, ScmSnapshot,
 } from '@squidharness/squid-api-source-control/types'
 import type { SessionId } from '@squidharness/squid-session/types'
 
@@ -64,6 +66,20 @@ export interface SourceControlInjected {
    */
   readonly refs: (sessionId: SessionId) => Promise<ScmRefList | undefined>
   /**
+   * Read one page of the Graph.
+   * @param sessionId - the Session whose workspace holds the repository.
+   * @param skip - commits already listed.
+   * @returns the page, or undefined when the call failed.
+   */
+  readonly history: (sessionId: SessionId, skip: number) => Promise<ScmHistory | undefined>
+  /**
+   * List the paths one commit changed against its first parent.
+   * @param sessionId - the Session whose workspace holds the repository.
+   * @param hash - the commit's full object name.
+   * @returns the paths, or undefined when the call failed.
+   */
+  readonly commitChanges: (sessionId: SessionId, hash: string) => Promise<readonly ScmCommitFile[] | undefined>
+  /**
    * Run one operation on the repository.
    * @param sessionId - the Session whose workspace holds the repository.
    * @param operation - what to run.
@@ -81,7 +97,7 @@ type OperationMethod =
 
 /** The slice of the Client Remote the view calls. */
 export type SourceControlRemote = Pick<ClientRemote, '$stream'> & {
-  readonly sourceControl: Pick<ClientRemote['sourceControl'], 'follow' | 'refresh' | 'diff' | 'refs' | OperationMethod>
+  readonly sourceControl: Pick<ClientRemote['sourceControl'], 'follow' | 'refresh' | 'diff' | 'refs' | 'history' | 'commitChanges' | OperationMethod>
 }
 
 /** The outcome of a Remote call that returns nothing. */
@@ -156,6 +172,14 @@ export function sourceControlCalls(remote: SourceControlRemote): SourceControlIn
     },
     refs: async (sessionId) => {
       const result = await remote.sourceControl.refs(sessionId)
+      return result.ok ? result.value : undefined
+    },
+    history: async (sessionId, skip) => {
+      const result = await remote.sourceControl.history(sessionId, skip)
+      return result.ok ? result.value : undefined
+    },
+    commitChanges: async (sessionId, hash) => {
+      const result = await remote.sourceControl.commitChanges(sessionId, hash)
       return result.ok ? result.value : undefined
     },
     operate: async (sessionId, operation) => {

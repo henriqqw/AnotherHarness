@@ -16,6 +16,7 @@ See a Session workspace's git changes the way VS Code's Source Control view show
 - [What it registers](#what-it-registers)
 - [The view](#the-view)
 - [Actions](#actions)
+- [Graph](#graph)
 - [The comparison tab](#the-comparison-tab)
 - [Model Experience](#model-experience)
 - [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
@@ -29,9 +30,10 @@ See a Session workspace's git changes the way VS Code's Source Control view show
 - **The type** — `ctx.sidebarRightTabs.register(...)` with kind `source-control`, id `@squidharness/squid-client-ui-sidebar-source-control`, band `builtin`, no patterns, and one guide entry (order 15, after Files) whose glyph is the orange branch artwork.
 - **The command** — `workspace.sourceControl` opens or focuses the tab in the focused pane. Desktop defaults to Mod+Shift+G, as in VS Code; Web adds Alt, because browsers keep Mod+Shift+G for find.
 - **The body and chip title** — the keyed `sidebar.right.pane.tab` and `sidebar.right.pane.tab.title` seats under that id.
-- **The comparison type** — kind `scm-diff`, id `@squidharness/squid-client-ui-sidebar-source-control/diff`, band `builtin`, claiming `squid-resource://scm-diff/session/<session>/<side>/<path>[/<source>]`. Its title is the file name and the side, as VS Code names a comparison: `a.ts (Working Tree)`, `a.ts (Index)`, `a.ts (Merge)`.
+- **The comparison type** — kind `scm-diff`, id `@squidharness/squid-client-ui-sidebar-source-control/diff`, band `builtin`, claiming `squid-resource://scm-diff/session/<session>/<side>/<path>[/<source>]`. Its title is the file name and the side, as VS Code names a comparison: `a.ts (Working Tree)`, `a.ts (Index)`, `a.ts (Merge)`, `a.ts (Commit abc1234)`; a commit's comparison adds the commit after its side, `…/commit/<hash>/<path>[/<source>]`.
+- **The commit type** — kind `scm-commit`, id `@squidharness/squid-client-ui-sidebar-source-control/commit`, band `builtin`, claiming `squid-resource://scm-commit/session/<session>/<hash>`; the title is `Commit abc1234`.
 
-Source files under `src/client/`: `definition.tsx` (both types), `remote.ts` (the Host calls), `diff-address.ts` (comparison addresses), `DiffBody.tsx` (the comparison), `model.ts` (groups, letters, tones, the folder tree and keyboard moves), `ScmTree.tsx` (the rows as an ARIA tree), `view-state.ts` (the list/tree choice and the chip count), `SourceControlBody.tsx` (what it draws and the operations it runs), `CommitBox.tsx` (the commit box and primary button), `BranchPicker.tsx` (the branch picker), `ScmDialogs.tsx` (the confirmation, trust and publish dialogs), `SourceControlTitle.tsx` (the chip title), `locales.ts` (what it says), and `index.ts` (the wiring).
+Source files under `src/client/`: `definition.tsx` (both types), `remote.ts` (the Host calls), `diff-address.ts` (comparison addresses), `DiffBody.tsx` (the comparison), `model.ts` (groups, letters, tones, the folder tree and keyboard moves), `ScmTree.tsx` (the rows as an ARIA tree), `view-state.ts` (the list/tree choice and the chip count), `SourceControlBody.tsx` (what it draws and the operations it runs), `CommitBox.tsx` (the commit box and primary button), `BranchPicker.tsx` (the branch picker), `ScmDialogs.tsx` (the confirmation, trust and publish dialogs), `ScmGraph.tsx` and `graph.ts` (the Graph and its lane layout), `CommitBody.tsx` (the commit tab), `SourceControlTitle.tsx` (the chip title), `locales.ts` (what it says), and `index.ts` (the wiring).
 
 -----
 
@@ -57,6 +59,13 @@ Every action that runs repository commands asks for trust first in an untrusted 
 
 -----
 
+<a id="graph"></a>
+## Graph
+
+Under the groups, a **Graph** section, collapsed until opened, lists the branch's history with its upstream's. Commits only the upstream has come first under **Incoming (n)**; commits only the branch has carry an outgoing mark. Each row draws its lanes from the parent hashes, then the subject, the refs pointing at the commit, the author and a relative date; **Load More** reads the next page. A row opens a commit tab listing the paths the commit changed, each opening a comparison of the first parent with the commit. The section reads again after every action and whenever the branch or its counts change, and never reaches the remote.
+
+-----
+
 <a id="the-comparison-tab"></a>
 ## The comparison tab
 
@@ -78,7 +87,8 @@ None; snapshots travel over the Remote and assemble no model request.
 <a id="known-limitations-and-deferred-work"></a>
 
 - **Single selection** — actions apply to one row, folder or group; multi-select is not offered.
-- **No commit graph, line staging or conflict editor** — those are [spec 0007](../../../specs/workspace/0007-source-control-follow-ups.md).
+- **No line staging, conflict actions or message generation** — the later steps of [spec 0007](../../../specs/workspace/0007-source-control-follow-ups.md).
+- **One branch in the Graph** — it shows the current branch and its upstream, not every branch.
 - **A comparison can lag an edit** — editing a file that is already modified leaves the status unchanged, so an open comparison shows the edit when the window regains focus or on refresh.
 
 <a id="dev-note"></a>

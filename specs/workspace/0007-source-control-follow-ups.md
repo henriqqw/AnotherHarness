@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | draft |
+| Status | step 1 approved and implemented (owner go-ahead, 2026-12-17); steps 2–4 draft, step 4 waits on the model-access question |
 | Area | workspace, api, client |
 | Owner | henriqqw |
 | Created | 2026-12-17 |
@@ -66,14 +66,14 @@ The commit box has a **Generate Commit Message** button. It sends the staged dif
 
 ### Library (`@squidharness/squid-source-control`)
 
-- `historyArgs({ limit, skip })` and `parseHistory(stdout)`: `git log --topo-order --format=<NUL-separated hash, parents, author, author date, subject, decorations> -n <limit> --skip <skip> HEAD @{upstream}` under the read hardening. `aheadBehindArgs` uses `git rev-list --left-right HEAD...@{upstream}` to mark incoming and outgoing.
+- `historyArgs({ limit, skip }, upstream)` and `parseHistory(stdout)`: `git log --topo-order -z --no-show-signature --format=<hash, parents, author, author date, decorations, subject> --max-count=<limit> --skip=<skip> HEAD [@{upstream}]` under the read hardening. `AHEAD_BEHIND_ARGS` is `git rev-list --topo-order --left-right HEAD...@{upstream}`, which `parseAheadBehind` splits into outgoing and incoming. `commitFilesArgs` and `parseCommitFiles` list a commit's paths with `git diff-tree --name-status -M` against its first parent (`--root` for a root commit).
 - `patchForSelection(diff, selection, direction)`: builds a unified patch from a `FileDiff` and a line selection. Stage uses `git apply --cached --recount -`, unstage `git apply --cached --reverse --recount -`, discard `git apply --reverse --recount -`, with the patch on standard input.
 - `parseConflicts(text)` and `resolveConflict(text, index, choice)`, for `<<<<<<<`, `|||||||` (diff3), `=======` and `>>>>>>>` markers, preserving the file's line endings.
 
 ### Remote (BFF `sourceControl` namespace)
 
-- `history({ limit, skip })` → `{ commits: ScmCommit[]; incoming: string[]; outgoing: string[]; more: boolean }`.
-- `commitChanges(hash)` → the changed paths of a commit; `diff` gains a `commit` side for `<parent>..<hash>`.
+- `history(skip)` → `{ commits: ScmCommit[]; incoming: string[]; outgoing: string[]; more: boolean }`; the page size is `historyPageSize`. Needs no trust.
+- `commitChanges(hash)` → the changed paths of a commit; `diff` gains a `commit` side, with the request's `commit`, comparing `<hash>^1:<path>` with `<hash>:<path>`. Both refuse anything but a full object name with `gateway/bad-request`.
 - `applySelection({ path, side, selection, action: 'stage' | 'unstage' | 'discard' })`; needs trust; runs in the repository queue.
 - `resolveConflict({ path, choices })` and `markResolved(paths)`; need trust.
 - `messageInput()` → the staged diff and summary, capped. The model call itself goes through the Session's model, which the client already reaches; how the commit box asks for one completion is open (see Risks).
@@ -110,7 +110,7 @@ Same entries as 0006 in the `web-app` bundle; no new package. Each part ships be
 
 ## Implementation plan
 
-1. **Graph** — library history parsing and incoming/outgoing marks, BFF `history` and `commitChanges`, client Graph section and commit tab (AC-1, AC-2, part of AC-9).
+1. **Graph** — library history parsing and incoming/outgoing marks, BFF `history` and `commitChanges`, client Graph section and commit tab (AC-1, AC-2, part of AC-9). Done. The commit tab is its own tab type, `scm-commit`, at `squid-resource://scm-commit/session/<session>/<hash>`; the Graph reads again after every operation and whenever the head or stash count changes. Dates are relative, in the browser's language through `Intl.RelativeTimeFormat`.
 2. **Line staging** — library patch builder, BFF `applySelection`, comparison gutter actions (AC-3 to AC-5).
 3. **Conflicts** — library marker parsing and resolution, BFF `resolveConflict` and `markResolved`, comparison actions (AC-6).
 4. **Message generation** — after the model-access question is settled (AC-7, AC-8).
@@ -119,8 +119,8 @@ Same entries as 0006 in the `web-app` bundle; no new package. Each part ships be
 
 | Criterion | Test | Verified |
 | --- | --- | --- |
-| AC-1 | `packages/workspace/source-control/tests/history.host.spec.ts` | ☐ |
-| AC-2 | `packages/api/source-control/tests/history.host.spec.ts` | ☐ |
+| AC-1 | `packages/workspace/source-control/tests/history.host.spec.ts`, `packages/api/source-control/tests/history.host.spec.ts`, `packages/client/ui-sidebar-source-control/tests/graph.client.spec.tsx` | ☑ |
+| AC-2 | `packages/api/source-control/tests/history.host.spec.ts`, `packages/client/ui-sidebar-source-control/tests/graph.client.spec.tsx` | ☑ |
 | AC-3 | `packages/workspace/source-control/tests/selection.host.spec.ts` | ☐ |
 | AC-4 | `packages/workspace/source-control/tests/selection.host.spec.ts` | ☐ |
 | AC-5 | `packages/client/ui-sidebar-source-control/tests/selection.client.spec.tsx` | ☐ |

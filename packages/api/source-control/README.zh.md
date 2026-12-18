@@ -45,6 +45,8 @@ kind: "package-reference"
 - `fetch()`、`pull()`、`push({ publish? })` 与 `sync()` 是仅有的访问远程的命令。`push` 从不强制；`publish` 以 `-u` 推送。`sync` 先拉取后推送。
 - `stash(includeUntracked)`、`stashPop()`、`abortOperation()` 与 `continueOperation()` 补全溢出菜单。
 
+图形的读取（[规格 0007](../../../specs/workspace/0007-source-control-follow-ups.md)）无需信任，也不访问远程：`history(skip)` 返回分支及其上游历史的一页、哪些提交是传入与传出，以及是否还有更多；`commitChanges(hash)` 列出提交相对第一个父提交的路径；`diff` 以 `commit` 侧和提交的完整名称比较其中一个路径。缩写或符号名称以 `gateway/bad-request` 失败。
+
 除 `init` 与信任两个方法外，所有写入在工作区受信任之前都以 `scm/untrusted` 失败。Git 失败映射为 `scm/index-locked`、`scm/nothing-to-commit`、`scm/checkout-would-overwrite`、`scm/conflict`、`scm/auth-failed`、`scm/push-rejected`、`scm/no-upstream`、`scm/timeout` 或 `scm/failed`，并附带去除了凭据的 Git 消息。
 
 -----
@@ -62,6 +64,7 @@ kind: "package-reference"
 | `diffMaxFileBytes` | `2097152` | 比较读取的单侧文件最大字节数；更大的一侧显示过大提示。 |
 | `diffTimeoutMs` | `100` | 行比较可运行的毫秒数，超过后所有行显示为替换。 |
 | `networkTimeoutMs` | `120000` | fetch、pull 或 push 可运行的毫秒数。 |
+| `historyPageSize` | `50` | 图形每页列出的提交数（10–500）。 |
 | `trustFile` | 未设置 | 记录受信任工作区的 JSON 文件的绝对路径；未设置时决定只在进程生命周期内保留。`web-app` 打包设为 `~/.squid/source-control-trust.json`。 |
 
 生成的 [配置目录](../../../docs/config-catalog.zh.md) 是可接受字段及其 JSDoc 的完整来源。

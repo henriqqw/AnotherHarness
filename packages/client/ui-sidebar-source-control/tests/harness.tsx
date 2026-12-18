@@ -1,11 +1,12 @@
 /**
  * Mounts the Source Control body against a fixed snapshot and recorded Host
- * calls, for the operation tests (spec 0006 AC-5, AC-7 to AC-10).
+ * calls, for the operation tests (spec 0006 AC-5, AC-7 to AC-10) and the Graph
+ * (spec 0007 AC-1).
  */
 import { act, render } from '@testing-library/react'
 import { vi } from 'vitest'
 import type { SessionListState } from '@squidharness/squid-api-session-controller/client'
-import type { ScmRefList, ScmRepositorySnapshot, ScmSnapshot } from '@squidharness/squid-api-source-control/types'
+import type { ScmHistory, ScmRefList, ScmRepositorySnapshot, ScmSnapshot } from '@squidharness/squid-api-source-control/types'
 import { makeTranslate } from '@squidharness/squid-client-test-runtime'
 import type { PaneId, SidebarRightTabActions, SidebarRightTabInfo, TabId } from '@squidharness/squid-client-ui-sidebar-right/client'
 import type { SessionId } from '@squidharness/squid-session/types'
@@ -41,6 +42,8 @@ export interface Mounted {
   readonly operations: ScmOperation[]
   readonly openResource: ReturnType<typeof vi.fn<SidebarRightTabActions['openResource']>>
   readonly openConnectors: ReturnType<typeof vi.fn<() => void>>
+  /** The `skip` of every history read. */
+  readonly historyReads: number[]
 }
 
 /** Options of a mount. */
@@ -49,6 +52,8 @@ export interface MountOptions {
   /** The answer to each operation; success by default. */
   readonly answer?: (operation: ScmOperation) => ScmOperationResult
   readonly refs?: ScmRefList
+  /** The Graph's pages, by `skip`; an empty history by default. */
+  readonly history?: (skip: number) => ScmHistory | undefined
 }
 
 const controllers: AbortController[] = []
@@ -70,6 +75,7 @@ export function mount(options: MountOptions = {}): Mounted {
   const operations: ScmOperation[] = []
   const openResource = vi.fn<SidebarRightTabActions['openResource']>()
   const openConnectors = vi.fn<() => void>()
+  const historyReads: number[] = []
   const sessions = { byId: { [SESSION]: { cwd: ROOT } } } as Pick<SessionListState, 'byId'>
   const info: SidebarRightTabInfo = {
     sidebar: { expanded: true, fullscreen: false },
@@ -93,11 +99,17 @@ export function mount(options: MountOptions = {}): Mounted {
       operations.push(operation)
       return Promise.resolve(options.answer?.(operation) ?? { ok: true })
     }),
+    history: vi.fn((_sessionId: SessionId, skip: number) => {
+      historyReads.push(skip)
+      const empty: ScmHistory = { commits: [], incoming: [], outgoing: [], more: false }
+      return Promise.resolve(options.history === undefined ? empty : options.history(skip))
+    }),
+    commitChanges: vi.fn(() => Promise.resolve([])),
     openConnectors,
     t: makeTranslate(en),
   }
   render(<SourceControlBody {...props as SourceControlBodyProps} />)
-  return { operations, openResource, openConnectors }
+  return { operations, openResource, openConnectors, historyReads }
 }
 
 /** Let pending promises (the follow, an operation) settle. */

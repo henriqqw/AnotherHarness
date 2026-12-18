@@ -12,8 +12,8 @@
   en: 8c13854ee9b7a85b
   zh: 6c81e6204d9abd97
 /squidharness-squid-source-control/table-of-contents:
-  en: 3b541fd201ec3a09
-  zh: b1428123bb84146d
+  en: f9021ffcd46f01d0
+  zh: cb38ca2aaac42927
 /squidharness-squid-source-control/hardened-reads:
   en: 958f9b4c1ee4bd11
   zh: 8e30632fbcb6481c
@@ -24,8 +24,11 @@
   en: 0ad019ecc90a0e28
   zh: cdbb5ad88508586f
 /squidharness-squid-source-control/operations:
-  en: 27bd534dcc418722
-  zh: 00cfb7adcdb01a45
+  en: 8c24e5508238e78d
+  zh: 0f03df4f8a4e353f
+/squidharness-squid-source-control/history:
+  en: 53ed1d59185ae8e0
+  zh: 24ebf9be6d62e8f0
 /squidharness-squid-source-control/known-limitations-and-deferred-work:
   en: 878eb8164edf58ab
   zh: df4cf3361736622d

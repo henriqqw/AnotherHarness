@@ -6,6 +6,7 @@
  */
 import { structuredPatch } from 'diff'
 import { GIT_READ_ENV } from './hardening.ts'
+import { isCommitHash } from './history.ts'
 import { readRepositoryContext, type GitCommandRunner } from './status.ts'
 import type { ScmDiffHunk, ScmDiffRequest, ScmFileDiff, ScmUnavailable } from './types.ts'
 
@@ -157,28 +158,39 @@ export async function readBlob(
  * Compare one changed path as its group defines the comparison.
  * @param git - command runner.
  * @param cwd - directory inside the repository.
- * @param request - the row's path, group side and rename source.
+ * @param request - the row's path, group side, rename source and, for a Graph commit, the commit.
  * @param readWorking - reads the working-tree side.
  * @param options - size and time bounds.
  * @param signal - cancels the reads.
  * @returns the comparison, or why the directory has no repository.
- * @throws UnsafeRepositoryPathError when a path is not a plain repository path.
+ * @throws UnsafeRepositoryPathError when a path is not a plain repository path, or a commit comparison names no full commit.
  */
 export async function readFileDiff(
   git: GitCommandRunner, cwd: string, request: ScmDiffRequest, readWorking: WorkingFileReader, options: DiffReadOptions,
   signal: AbortSignal,
 ): Promise<ScmFileDiff | ScmUnavailable> {
-  const { path, side, origPath } = request
+  const { path, side, origPath, commit } = request
   if (!isRepositoryPath(path) || (origPath !== undefined && !isRepositoryPath(origPath))) {
     throw new UnsafeRepositoryPathError('the path must be relative to the repository root and stay inside it')
+  }
+  if (side === 'commit' && (commit === undefined || !isCommitHash(commit))) {
+    throw new UnsafeRepositoryPathError('a commit comparison names its commit by its full object name')
   }
   const repository = await readRepositoryContext(git, cwd, signal)
   if (repository.kind !== 'repository') return repository
   const blob = (spec: string) => readBlob(git, repository.root, repository.hardening, spec, options.maxFileBytes, signal)
   const oldPath = origPath ?? path
   // `:0:` names stage 0 explicitly, so a path such as `1:notes` is never read as a stage number.
-  const before = side === 'working-tree' ? await blob(`:0:${oldPath}`) : await blob(`HEAD:${oldPath}`)
-  const after = side === 'index' ? await blob(`:0:${path}`) : await readWorking(path, options.maxFileBytes, signal)
+  let before: DiffSideContent
+  let after: DiffSideContent
+  if (commit !== undefined && side === 'commit') {
+    // A root commit has no first parent, so its old side is missing, as an added file's is.
+    before = await blob(`${commit}^1:${oldPath}`)
+    after = await blob(`${commit}:${path}`)
+  } else {
+    before = side === 'working-tree' ? await blob(`:0:${oldPath}`) : await blob(`HEAD:${oldPath}`)
+    after = side === 'index' ? await blob(`:0:${path}`) : await readWorking(path, options.maxFileBytes, signal)
+  }
   const display = origPath === undefined ? path : `${origPath} → ${path}`
   if (before.kind === 'oversized' || after.kind === 'oversized') return { kind: 'oversized', path, display }
   if (before.kind === 'binary' || after.kind === 'binary') return { kind: 'binary', path, display }

@@ -1,8 +1,9 @@
 /** Browser-safe values of the `sourceControl` Remote namespace. */
-import type { ScmFileDiff, ScmRepositoryStatus, ScmUnavailable } from '@squidharness/squid-source-control/types'
+import type { ScmCommit, ScmFileDiff, ScmRepositoryStatus, ScmUnavailable } from '@squidharness/squid-source-control/types'
 
 export type {
-  ScmConflict, ScmDiffHunk, ScmDiffRequest, ScmDiffSide, ScmEntry, ScmFileDiff, ScmGroups, ScmHead, ScmInProgress, ScmRepositoryStatus,
+  ScmCommit, ScmCommitFile, ScmConflict, ScmDiffHunk, ScmDiffRequest, ScmDiffSide, ScmEntry, ScmFileDiff, ScmGroups, ScmHead,
+  ScmInProgress, ScmRepositoryStatus,
   ScmStatus, ScmUnavailable,
 } from '@squidharness/squid-source-control/types'
 
@@ -81,6 +82,18 @@ export type ScmCheckoutInput =
 export interface ScmPushInput {
   /** Publish the branch to this remote with `-u`, when it has no upstream. */
   readonly publish?: { readonly remote: string; readonly branch: string }
+}
+
+/** One page of the Graph: the branch's history with its upstream's, and which commits are incoming or outgoing. */
+export interface ScmHistory {
+  /** Commits in Git's topological order, newest first. */
+  readonly commits: readonly ScmCommit[]
+  /** Commits only the upstream has (behind), newest first; empty without an upstream. */
+  readonly incoming: readonly string[]
+  /** Commits only the branch has (ahead), newest first; empty without an upstream. */
+  readonly outgoing: readonly string[]
+  /** Whether a later page exists. */
+  readonly more: boolean
 }
 
 declare module '@squidharness/squid-typert-protocol' {

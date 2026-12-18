@@ -1,14 +1,17 @@
 /**
- * What this package's two tab types ARE. `source-control` is a page, not a
+ * What this package's tab types ARE. `source-control` is a page, not a
  * viewer: it claims no address, and the guide page offers it next to the Files
  * entry. `scm-diff` is a viewer of the `squid-resource://scm-diff/…` addresses
  * a row mints, one comparison per tab, named as VS Code names them.
+ * `scm-commit` views the `squid-resource://scm-commit/…` address a Graph
+ * commit mints: the commit's changed files.
  */
 import type { ShortcutCommand, ShortcutCommandId } from '@squidharness/squid-client-shortcuts/client'
 import type { SidebarRightTabDefinition, SidebarRightTarget } from '@squidharness/squid-client-ui-sidebar-right/client'
 import type { TranslateNS } from '@squidharness/squid-client-locale/client'
 import { GuideArtworkSourceControl } from '@squidharness/squid-client-ui-primitives'
-import { parseScmDiffAddress } from './diff-address.ts'
+import type { ScmDiffRequest } from '@squidharness/squid-api-source-control/types'
+import { parseScmCommitAddress, parseScmDiffAddress, shortCommit } from './diff-address.ts'
 import { splitPath } from './model.ts'
 import type {} from './locales.ts'
 
@@ -64,7 +67,42 @@ export function scmDiffDefinition(t: TranslateNS<'sidebarSourceControl'>): Sideb
     title: (address) => {
       const coordinates = parseScmDiffAddress(address)
       if (coordinates === undefined) return address
-      return t('diff.title', { file: splitPath(coordinates.path).name, side: t(`diff.side.${coordinates.side}`) })
+      return t('diff.title', { file: splitPath(coordinates.path).name, side: diffSideLabel(coordinates, t) })
+    },
+  }
+}
+
+/**
+ * The words for a comparison's side: the group's name, or the commit's short name.
+ * @param request - the comparison request.
+ * @param t - namespace-bound translate.
+ * @returns the label.
+ */
+export function diffSideLabel(request: ScmDiffRequest, t: TranslateNS<'sidebarSourceControl'>): string {
+  return request.side === 'commit' ? t('diff.side.commit', { commit: shortCommit(request.commit ?? '') }) : t(`diff.side.${request.side}`)
+}
+
+/** The commit tab kind. */
+export const SCM_COMMIT_KIND = 'scm-commit'
+
+/** The commit type's identity, and the key its body registers under. */
+export const SCM_COMMIT_ID = `${SOURCE_CONTROL_ID}/commit`
+
+/**
+ * The commit type's registry definition.
+ * @param t - namespace-bound translate, read fresh on every title call.
+ * @returns the definition to register.
+ */
+export function scmCommitDefinition(t: TranslateNS<'sidebarSourceControl'>): SidebarRightTabDefinition {
+  return {
+    id: SCM_COMMIT_ID,
+    kind: SCM_COMMIT_KIND,
+    patterns: ['squid-resource://scm-commit/**'],
+    priority: 'builtin',
+    canOpen: address => parseScmCommitAddress(address) !== undefined,
+    title: (address) => {
+      const coordinates = parseScmCommitAddress(address)
+      return coordinates === undefined ? address : t('commitTab.title', { commit: shortCommit(coordinates.commit) })
     },
   }
 }

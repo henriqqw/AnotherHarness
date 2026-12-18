@@ -9,6 +9,8 @@ import type { ScmViewMode } from './model.ts'
 
 /** Browser storage key of the list/tree choice. */
 const MODE_KEY = 'squid.sourceControl.viewMode'
+/** Storage key of whether the Graph section is open. */
+const GRAPH_KEY = 'squid.sourceControl.graphOpen'
 /** Browser storage key prefix of a repository's commit draft. */
 const DRAFT_PREFIX = 'squid.sourceControl.draft:'
 
@@ -92,6 +94,13 @@ export const viewMode: SharedValue<ScmViewMode> = sharedValue<ScmViewMode>('list
   key: MODE_KEY,
   decode: text => text === 'tree' || text === 'list' ? text : undefined,
   encode: mode => mode,
+})
+
+/** Whether the Graph section is open, shared by every Source Control tab; closed until the user opens it. */
+export const graphOpen: SharedValue<boolean> = sharedValue<boolean>(false, {
+  key: GRAPH_KEY,
+  decode: text => text === 'open' ? true : text === 'closed' ? false : undefined,
+  encode: open => open ? 'open' : 'closed',
 })
 
 const drafts = new Map<string, SharedValue<string>>()

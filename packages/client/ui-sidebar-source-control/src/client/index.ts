@@ -1,6 +1,7 @@
 /**
- * Browser half: register `source-control` as a right-Sidebar tab type, and
- * `scm-diff` as the viewer of the comparison addresses its rows open.
+ * Browser half: register `source-control` as a right-Sidebar tab type,
+ * `scm-diff` as the viewer of the comparison addresses its rows open, and
+ * `scm-commit` as the viewer of the commits its Graph opens.
  *
  * The public two-stage path: the type into `ctx.sidebarRightTabs`, the body
  * into the keyed `sidebar.right.pane.tab` seat and the chip title into the
@@ -15,8 +16,9 @@ import type {} from '@squidharness/squid-client-ui-session/client'
 import type {} from '@squidharness/squid-client-ui-sidebar-right/client'
 import type {} from '@squidharness/squid-client-ui-settings/client'
 import { DELIVERABLES_NS } from '@squidharness/squid-client-ui-deliverables/client'
+import { CommitBody } from './CommitBody.tsx'
 import {
-  SCM_DIFF_ID, scmDiffDefinition, SOURCE_CONTROL_ID, sourceControlDefinition, sourceControlShortcut,
+  SCM_COMMIT_ID, scmCommitDefinition, SCM_DIFF_ID, scmDiffDefinition, SOURCE_CONTROL_ID, sourceControlDefinition, sourceControlShortcut,
 } from './definition.tsx'
 import { DiffBody } from './DiffBody.tsx'
 import { en, zh } from './locales.ts'
@@ -28,9 +30,10 @@ export type { SidebarSourceControlKey } from './locales.ts'
 export type { ScmOperation, ScmOperationResult, SourceControlInjected, SourceControlRemote } from './remote.ts'
 export type { SourceControlBodyProps } from './SourceControlBody.tsx'
 export type { DiffBodyInjected, DiffBodyProps } from './DiffBody.tsx'
-export { parseScmDiffAddress, scmDiffAddress } from './diff-address.ts'
+export { parseScmCommitAddress, parseScmDiffAddress, scmCommitAddress, scmDiffAddress } from './diff-address.ts'
 export type { SourceControlCommandSidebar } from './definition.tsx'
-export type { ScmDiffCoordinates } from './diff-address.ts'
+export type { ScmCommitCoordinates, ScmDiffCoordinates } from './diff-address.ts'
+export type { CommitBodyProps } from './CommitBody.tsx'
 export type { ScmGroupId, ScmGroupView, ScmRow, ScmTone, ScmTreeNode, ScmViewMode } from './model.ts'
 export type { SourceControlTitleProps } from './SourceControlTitle.tsx'
 
@@ -51,6 +54,7 @@ export function apply(ctx: ClientContext): void {
   })
   ctx.effect(() => ctx.sidebarRightTabs.register(sourceControlDefinition(t)), 'ui-sidebar-source-control: type')
   ctx.effect(() => ctx.sidebarRightTabs.register(scmDiffDefinition(t)), 'ui-sidebar-source-control: diff type')
+  ctx.effect(() => ctx.sidebarRightTabs.register(scmCommitDefinition(t)), 'ui-sidebar-source-control: commit type')
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'ui-sidebar-source-control: dictionaries')
   const calls = sourceControlCalls(ctx.remote)
   // An authentication failure links to Settings → Connectors when Settings is mounted.
@@ -74,6 +78,10 @@ export function apply(ctx: ClientContext): void {
     { name: 'sidebar.right.pane.tab', key: SCM_DIFF_ID, locale: NS, inject: () => ({ ...calls, diffT }) },
     DiffBody,
   )), 'ui-sidebar-source-control: diff body')
+  ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register(
+    { name: 'sidebar.right.pane.tab', key: SCM_COMMIT_ID, locale: NS, inject: () => calls },
+    CommitBody,
+  )), 'ui-sidebar-source-control: commit body')
   ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab.title', () => ctx.slots.register(
     { name: 'sidebar.right.pane.tab.title', key: SCM_DIFF_ID },
     DiffTitle,

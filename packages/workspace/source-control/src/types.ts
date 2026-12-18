@@ -75,9 +75,10 @@ export type ScmUnavailable =
 /**
  * Which comparison a row opens, as VS Code's groups define it: Changes compare
  * the index with the working file, Staged Changes compare `HEAD` with the
- * index, and Merge Changes compare `HEAD` with the working file.
+ * index, and Merge Changes compare `HEAD` with the working file. A Graph
+ * commit's file compares the commit's first parent with the commit.
  */
-export type ScmDiffSide = 'working-tree' | 'index' | 'merge'
+export type ScmDiffSide = 'working-tree' | 'index' | 'merge' | 'commit'
 
 /** One row's comparison request. */
 export interface ScmDiffRequest {
@@ -86,6 +87,30 @@ export interface ScmDiffRequest {
   readonly side: ScmDiffSide
   /** The source path of a rename or copy in this group; the old side is read from it. */
   readonly origPath?: string
+  /** The commit, a full object name, when `side` is `commit`. */
+  readonly commit?: string
+}
+
+/** One commit of the Source Control Graph. */
+export interface ScmCommit {
+  /** Full object name. */
+  readonly hash: string
+  /** Parent object names, the first parent first; empty for a root commit. */
+  readonly parents: readonly string[]
+  readonly author: string
+  /** Author date, strict ISO 8601. */
+  readonly date: string
+  readonly subject: string
+  /** Branches, remote branches and tags pointing at the commit (`tag: v1` for a tag), as Git decorates them. */
+  readonly refs: readonly string[]
+}
+
+/** One path a commit changed against its first parent. */
+export interface ScmCommitFile {
+  readonly path: string
+  /** A rename's or copy's source path. */
+  readonly origPath?: string
+  readonly status: ScmStatus
 }
 
 /** One unified-diff hunk; each line starts with `+`, `-`, or a space. */

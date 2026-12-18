@@ -17,6 +17,7 @@ Reads a repository's git status for Source Control views without running any com
 - [Status model](#status-model)
 - [Comparisons](#comparisons)
 - [Operations](#operations)
+- [History](#history)
 - [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
 - [Dev Note](#dev-note)
 
@@ -62,6 +63,13 @@ The write side is a set of argument builders and helpers that a Host service run
 - `checkoutArgs` builds `switch` for a local branch, `switch --track` for a remote one, `switch -c` to create, and `switch --detach`; `isBranchName` and `isRefName` check names first. `pushArgs` never forces and adds `-u` to publish. `parseRefs` reads `REFS_QUERY`'s `for-each-ref` output.
 - `RepositoryQueue` runs one operation per repository at a time, in order. `runOperation` runs git with `GIT_WRITE_ENV` (no prompts, the C locale) and throws `ScmOperationError` with a `ScmFailureCode` that `classifyFailure` derives from Git's output, which `redactCredentials` and `failureText` clean first.
 - `TrustStore` records trusted workspaces by opaque key in a JSON file. `readInProgress` names a merge, rebase, cherry-pick or revert in progress from the git directory.
+
+-----
+
+<a id="history"></a>
+## History
+
+The Source Control Graph ([spec 0007](../../../specs/workspace/0007-source-control-follow-ups.md)) reads through four pure helpers, all local reads under the read hardening. `historyArgs` builds `git log --topo-order -z` over `HEAD` and, when there is one, `@{upstream}`, with `--no-show-signature` so `log.showSignature` cannot start the signature program; `parseHistory` returns `ScmCommit` values (hash, parents, author, date, subject, refs). `AHEAD_BEHIND_ARGS` and `parseAheadBehind` tell outgoing from incoming commits. `commitFilesArgs` and `parseCommitFiles` list the paths a commit changed against its first parent. `readFileDiff` takes a `commit` side, which compares `<hash>^1:<path>` with `<hash>:<path>`; every helper accepts only full object names (`isCommitHash`).
 
 -----
 

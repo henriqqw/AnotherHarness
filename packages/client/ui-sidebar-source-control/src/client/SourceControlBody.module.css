@@ -408,8 +408,8 @@
 .primaryButton,
 .primaryMenu {
   border: none;
-  background: var(--dsw-alias-button-primary-bg, var(--dsw-alias-state-business-primary));
-  color: var(--dsw-alias-button-primary-label, #fff);
+  background: var(--dsw-alias-button-primary-fill);
+  color: var(--dsw-alias-label-primary-foreground);
   font: inherit;
   cursor: pointer;
 }
@@ -431,10 +431,17 @@
   border-radius: 0 var(--dsw-radius-sm) var(--dsw-radius-sm) 0;
 }
 
+.primaryButton:hover:not(:disabled),
+.primaryMenu:hover:not(:disabled) {
+  background: var(--dsw-alias-button-primary-hover);
+}
+
+/* Disabled turns neutral, as the shared primary Button does. */
 .primaryButton:disabled,
 .primaryMenu:disabled {
+  background: var(--dsw-alias-button-primary-disabled-fill);
+  color: var(--dsw-alias-button-primary-disabled-label);
   cursor: default;
-  opacity: 0.5;
 }
 
 .banner,
@@ -551,5 +558,125 @@
   flex: 0 1 auto;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The Graph section: a collapsible header, then one row per commit with its
+   lane column (graph.ts lays the lanes out), subject, refs and author. */
+.graph {
+  --scm-lane-0: var(--dsw-alias-state-business-primary);
+  --scm-lane-1: var(--dsw-alias-state-success-primary);
+  --scm-lane-2: var(--dsw-alias-state-warn-primary);
+  --scm-lane-3: var(--dsw-alias-state-error-primary);
+  --scm-lane-4: var(--dsw-alias-state-idle-primary);
+
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+
+.graphHeader {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: 22px;
+  padding: 0 6px;
+  border: none;
+  background: none;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.graphHeader:hover {
+  color: var(--dsw-alias-label-primary);
+}
+
+.graphMarker {
+  margin: 4px 10px 0;
+  color: var(--dsw-alias-state-business-primary);
+  font-size: 11px;
+}
+
+.graphList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.graphItem {
+  display: block;
+}
+
+.graphRow {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 24px;
+  padding: 0 10px 0 6px;
+  border: none;
+  background: none;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.graphRow:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.graphRow:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 var(--dsw-focus-ring-width, 1px) var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+}
+
+.lanes {
+  flex: none;
+  stroke-width: 1.5;
+}
+
+.incomingDot {
+  fill: none;
+  stroke: var(--dsw-alias-state-business-primary);
+  stroke-width: 1.5;
+}
+
+.graphSubject {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.graphRef {
+  flex: none;
+  padding: 0 5px;
+  border-radius: var(--dsw-radius-sm);
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+}
+
+.graphMark {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.graphMeta {
+  flex: none;
+  margin-left: auto;
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 11px;
   white-space: nowrap;
 }
