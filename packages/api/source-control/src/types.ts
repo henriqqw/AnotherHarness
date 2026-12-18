@@ -5,8 +5,8 @@ import type {
 
 export type {
   ScmCommit, ScmCommitFile, ScmConflict, ScmConflictChoice, ScmConflictRegion, ScmDiffHunk, ScmDiffRequest, ScmDiffSide, ScmEntry,
-  ScmFileDiff, ScmGroups, ScmHead, ScmHunkSelection, ScmInProgress, ScmRepositoryStatus, ScmResolveTarget, ScmSelectionAction,
-  ScmSelectionRequest, ScmStatus, ScmUnavailable,
+  ScmFileDiff, ScmGroups, ScmHead, ScmHunkSelection, ScmInProgress, ScmMessageInput, ScmRepositoryStatus, ScmResolveTarget,
+  ScmSelectionAction, ScmSelectionRequest, ScmStatus, ScmUnavailable,
 } from '@squidharness/squid-source-control/types'
 
 /** A repository's status with the workspace's trust decision. */
@@ -117,6 +117,22 @@ export interface ScmConflictResolution {
   /** The region as the tab showed it; the file must still hold it at that index. */
   readonly shown: ScmConflictRegion
 }
+
+/** The model a generated commit message would come from, or why there is none. */
+export type ScmMessageModel =
+  | { readonly kind: 'ready'; readonly provider: string; readonly model: string }
+  /** The Host has no model runtime, or the Session has no model chosen. */
+  | { readonly kind: 'unavailable' }
+
+/** One piece of a generated commit message's stream. */
+export type ScmMessageChunk =
+  /** The request was sent: the model, and whether the diff was cut to `messageDiffMaxBytes`. */
+  | { readonly kind: 'start'; readonly provider: string; readonly model: string; readonly truncated: boolean }
+  | { readonly kind: 'text'; readonly text: string }
+  /** The model finished; the message is complete. */
+  | { readonly kind: 'done' }
+  /** Nothing was sent, or the model failed; `message` says why. */
+  | { readonly kind: 'failed'; readonly message: string }
 
 declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {

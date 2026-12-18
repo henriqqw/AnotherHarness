@@ -51,6 +51,8 @@ The Graph's reads ([spec 0007](../../../specs/workspace/0007-source-control-foll
 
 Merge Changes comparisons get three more calls. `conflicts(path)` lists a working file's conflict regions and needs no trust. `resolveConflict({ path, index, choice, shown })` rewrites one region with Accept Current, Accept Incoming or Accept Both through `ctx.fs`, guarded by the file's version, and fails with `scm/patch-failed` when the file no longer holds the region shown. `markResolved([{ path, remove? }])` refuses a kept file that still holds markers with `scm/markers-remain`, then stages kept paths with `git add` and removes the others with `git rm`. Both writes need trust.
 
+The commit box drafts messages with two more calls. `messageModel()` names the model the Session's last request used, or `unavailable` before its first request or without a model runtime. `generateMessage()` streams `start` (the model, and whether the diff was cut), `text` pieces, then `done`, or one `failed`; it reads the staged changes like `messageInput()`, sends nothing when nothing is staged, stops the model call when the caller aborts, and never stages or commits. It needs no trust, since its reads run no repository-chosen command.
+
 Every write except `init` and the trust pair fails with `scm/untrusted` until the workspace is trusted. Git failures map to `scm/index-locked`, `scm/nothing-to-commit`, `scm/checkout-would-overwrite`, `scm/conflict`, `scm/auth-failed`, `scm/push-rejected`, `scm/no-upstream`, `scm/timeout` or `scm/failed`, with Git's message and any credentials removed from it.
 
 -----
@@ -69,6 +71,7 @@ Every write except `init` and the trust pair fails with `scm/untrusted` until th
 | `diffTimeoutMs` | `100` | Milliseconds a line comparison may run before it shows every line as replaced. |
 | `networkTimeoutMs` | `120000` | Milliseconds a fetch, pull or push may run. |
 | `historyPageSize` | `50` | Commits one Graph page lists (10–500). |
+| `messageDiffMaxBytes` | `65536` | Most bytes of staged diff a generated commit message is drafted from (at least 4096); the request says when the diff was cut. |
 | `trustFile` | unset | Absolute path of the JSON file that records trusted workspaces; unset keeps decisions for the process's lifetime only. The `web-app` bundle sets `~/.squid/source-control-trust.json`. |
 
 The generated [configuration catalog](../../../docs/config-catalog.md) is the exhaustive source for accepted fields and their JSDoc.
@@ -105,17 +108,17 @@ Write operations ([`src/index.ts`](src/index.ts)) run with the repository's own 
 <a id="model-experience"></a>
 ## Model Experience
 
-None, as the namespace serves repository state to the browser and registers nothing model-facing.
+The namespace registers no tool. `generateMessage` sends one request of its own when the user presses Generate Commit Message: a fixed instruction (`MESSAGE_INSTRUCTION`) as the system prompt and one user message holding the staged files and the staged diff, cut to `messageDiffMaxBytes`. It goes to the provider and model of the Session's last request. It is not part of the conversation: it is not written to the Session log and not counted as usage, as session titles are not.
 
 #### KV Cache effect
 
-None; snapshots travel over the Remote and assemble no model request.
+None on the conversation: the request is separate, carries no Session id, and the conversation's own requests are unchanged.
 
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- **No line staging** — stage, unstage and discard work on whole files; hunks and lines are [spec 0007](../../../specs/workspace/0007-source-control-follow-ups.md).
+- **Generated messages are not logged** — a request is not kept in the Session log and does not appear in usage; its cost shows only at the provider.
 - **Fetch needs trust** — a fetch runs the repository's configuration (credential helpers, `url.*.insteadOf`), so it waits for trust like the other writes.
 - **Edits outside the Host are seen late** — a file changed by another program is picked up at the next nudge: an agent turn's end, a git-directory change, or a `refresh` (the view refreshes when the window regains focus).
 - **Symbolic links show no lines** — the working side of a symbolic link is reported as binary instead of the link's target text, so the comparison cannot read a file outside the workspace.

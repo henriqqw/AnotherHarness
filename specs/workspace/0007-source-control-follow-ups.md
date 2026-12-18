@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | steps 1–3 approved and implemented (owner go-ahead, 2026-12-17 and 2026-12-18); step 4 draft, waiting on the model-access question |
+| Status | implemented: steps 1–3 approved (owner go-ahead, 2026-12-17 and 2026-12-18); step 4 implemented on the owner's instruction to finish every step (2026-12-18), with the model-access choice under Risks awaiting the owner's review |
 | Area | workspace, api, client |
 | Owner | henriqqw |
 | Created | 2026-12-17 |
@@ -48,7 +48,7 @@ A Merge Changes comparison of a file with conflict markers shows each conflict w
 
 ### Message generation
 
-The commit box has a **Generate Commit Message** button. It sends the staged diff (capped, see Contracts) to the Session's model with a fixed instruction, streams the answer into the box, and can be stopped. The button is disabled when nothing is staged or the Session has no model. The message is never committed by this action.
+The commit box has a **Generate Commit Message** button. It sends the staged diff (capped, see Contracts) to the Session's model with a fixed instruction, streams the answer into the box, and can be stopped. The button is disabled when nothing is staged or the Session has no model. The message is never committed by this action. As built, the button is a sparkle icon in the commit box whose tooltip names the model; it turns into Stop while the message streams in, the draft is replaced only once the first words arrive (a request that fails or is stopped first keeps the user's draft), and the box and the commit button are read-only until the stream ends.
 
 ## Acceptance criteria
 
@@ -77,7 +77,9 @@ The commit box has a **Generate Commit Message** button. It sends the staged dif
 - `applySelection({ path, origPath?, action: 'stage' | 'unstage' | 'discard', selection })`, where each entry names a hunk index, the hunk as shown and, for lines, their indexes in it; the side follows from the action. Stage and discard need trust, as their whole-file forms do; unstage changes only the index and does not. Runs in the repository queue.
 - `conflicts(path)` → `{ kind: 'conflicts'; regions }`, or `missing`, `binary`, `oversized`; a read, so it needs no trust.
 - `resolveConflict({ path, index, choice, shown })` rewrites one region of the working file through `ctx.fs`, guarded by the file's version, after checking it still holds `shown` at `index` (else `scm/patch-failed`); `markResolved([{ path, remove? }])` refuses a kept file with markers (`scm/markers-remain`), then runs `git add` and `git rm`. Both need trust. One region per call keeps each choice a single undoable step in the working file, where a list of choices would have to agree on indexes that shift as regions are replaced.
-- `messageInput()` → the staged diff and summary, capped. The model call itself goes through the Session's model, which the client already reaches; how the commit box asks for one completion is open (see Risks).
+- `messageInput()` → `{ files, summary, diff, truncated }`: one `<letter> <path>` line per staged path and the staged diff, cut to `messageDiffMaxBytes` at a line boundary; read with `--no-ext-diff --no-textconv`, so it needs no trust.
+- `messageModel()` → `{ kind: 'ready'; provider; model }` or `{ kind: 'unavailable' }`.
+- `generateMessage()` → a stream of `start` (model, `truncated`), `text` pieces and `done`, or one `failed`. The BFF calls `ctx.llm.stream` with `MESSAGE_INSTRUCTION` as the system prompt and `messagePrompt(input)` as the one user message, on the provider and model of the Session's last request header. Nothing is sent when nothing is staged; aborting the call aborts the model request.
 
 New error codes: `scm/patch-failed` (Git rejected the patch, for example because the file changed), `scm/markers-remain`.
 
@@ -90,20 +92,20 @@ New error codes: `scm/patch-failed` (Git rejected the patch, for example because
 
 ### Session log
 
-Message generation is a model request outside the conversation. Whether it is recorded in the Session log, and how it counts towards usage, is decided before approval (see Risks).
+Message generation is a model request outside the conversation. As built, it is not recorded in the Session log and not counted as usage, like session-title requests outside the agent loop ([spec session/0002](../session/0002-local-usage-dashboard.md) counts only the conversation's requests); it carries no Session id, so it neither flushes nor shares the conversation's cache. See Risks for the reasoning.
 
 ## Design
 
-The graph and conflict parsing are pure functions in the library with fixture tests; the BFF only runs commands and reads files, as in 0006. Lane layout runs in the client from the parent hashes, so the wire carries no geometry. Line staging reuses the comparison tab's `FileDiff` hunks: the selection names hunk and line indexes, the library rebuilds the patch, and `git apply --recount` tolerates the shifted counts a partial selection produces. The patch is built on the Host from a fresh read, and each picked hunk carries the hunk the tab showed, so a stale tab cannot stage lines that are no longer there: the Host answers `scm/patch-failed`, as Git does when the target moves before the patch applies, and the tab reads again.
+The graph and conflict parsing are pure functions in the library with fixture tests; the BFF only runs commands and reads files, as in 0006. Lane layout runs in the client from the parent hashes, so the wire carries no geometry. Line staging reuses the comparison tab's `FileDiff` hunks: the selection names hunk and line indexes, the library rebuilds the patch from the target's own text, so the counts always match and no `--recount` is needed. The patch is built on the Host from a fresh read, and each picked hunk carries the hunk the tab showed, so a stale tab cannot stage lines that are no longer there: the Host answers `scm/patch-failed`, as Git does when the target moves before the patch applies, and the tab reads again.
 
 Alternatives considered: a `git add -p` driver (interactive, needs a terminal, rejected); writing blobs with `git hash-object` and `git update-index` (more control, but re-implements what `git apply` validates, rejected).
 
 ## Risks and mitigations
 
-- **Model access from a panel** — the commit box is not a conversation. Open question: reuse the Session's model through an existing one-shot completion service, or add one. Approval waits on this choice, and on whether the request appears in the Session log and usage.
+- **Model access from a panel** — the commit box is not a conversation. Decision as built (for the owner's review): the BFF calls the Host's model runtime (`ctx.llm.stream`) directly, the path compaction and the experimental auto-review already use, so no new one-shot service was added. The route is the provider and model of the Session's last request header and nothing else: a Session that has not sent a request yet offers no button, instead of guessing from the agent's default, and the source-control entry takes no new package dependency. The request is not written to the Session log and not counted as usage, following session titles; the cost is that its tokens show only at the provider, which the BFF README lists as a limitation. Reversing either choice later (logging a `scm/message-request` event, or routing through the pending model selection) touches only `generateMessage` and the persistence catalog.
 - **Sending code to a model** — the staged diff leaves the machine when the model is remote. The button names the model in its tooltip, sends nothing until pressed, and caps the diff (AC-8).
 - **Patch drift** — the working file can change between reading and applying. `git apply` refuses a patch that does not match, and the tab shows `scm/patch-failed` and reads again.
-- **Line endings** — conflict resolution writes the file back with its own line endings, and staging uses `--recount` so CRLF files apply.
+- **Line endings** — conflict resolution writes the file back with its own line endings, and line actions patch the target's own text, so CRLF files apply; with line-ending conversion, discarding picked lines can still fail with `scm/patch-failed` (see the library README).
 
 ## Rollout
 
@@ -114,7 +116,7 @@ Same entries as 0006 in the `web-app` bundle; no new package. Each part ships be
 1. **Graph** — library history parsing and incoming/outgoing marks, BFF `history` and `commitChanges`, client Graph section and commit tab (AC-1, AC-2, part of AC-9). Done. The commit tab is its own tab type, `scm-commit`, at `squid-resource://scm-commit/session/<session>/<hash>`; the Graph reads again after every operation and whenever the head or stash count changes. Dates are relative, in the browser's language through `Intl.RelativeTimeFormat`.
 2. **Line staging** — library patch builder, BFF `applySelection`, comparison gutter actions (AC-3 to AC-5). Done. `FileDiff` gained an optional `selection` layer: the caller's buttons in each hunk header and a pick control over each changed line's number, with Shift extending the pick within a hunk; a bar acts on the picked lines. Lines are picked with these controls, not with a text selection. Renamed entries in Changes, untracked, binary and oversized files offer no action.
 3. **Conflicts** — library marker parsing and resolution, BFF `resolveConflict` and `markResolved`, comparison actions (AC-6). Done. The Merge Changes tab reads its regions with `conflicts(path)` on every read of the comparison and lists them above the hunks as cards with both sides; the trust question and failure line are shared with the line actions (`guarded.tsx`). A conflict with a deleted side is any entry whose code holds `D` (`DU`, `UD`, `DD`).
-4. **Message generation** — after the model-access question is settled (AC-7, AC-8).
+4. **Message generation** — library `messageInput`, `messagePrompt` and `MESSAGE_INSTRUCTION`, BFF `messageInput`, `messageModel` and `generateMessage`, commit-box button (AC-7, AC-8, the rest of AC-9). Done, with the model-access choice recorded under Risks.
 
 ## Verification
 
@@ -126,6 +128,6 @@ Same entries as 0006 in the `web-app` bundle; no new package. Each part ships be
 | AC-4 | `packages/workspace/source-control/tests/selection.host.spec.ts`, `packages/client/ui-sidebar-source-control/tests/selection.client.spec.tsx` | ☑ |
 | AC-5 | `packages/workspace/source-control/tests/selection.host.spec.ts`, `packages/api/source-control/tests/selection.host.spec.ts`, `packages/client/ui-sidebar-source-control/tests/selection.client.spec.tsx` | ☑ |
 | AC-6 | `packages/workspace/source-control/tests/conflicts.spec.ts`, `packages/api/source-control/tests/conflicts.host.spec.ts`, `packages/client/ui-sidebar-source-control/tests/conflicts.client.spec.tsx` | ☑ |
-| AC-7 | `packages/client/ui-sidebar-source-control/tests/message.client.spec.tsx` | ☐ |
-| AC-8 | `packages/api/source-control/tests/message.spec.ts` | ☐ |
-| AC-9 | `packages/client/ui-sidebar-source-control/tests/a11y.client.spec.tsx` | ☐ |
+| AC-7 | `packages/api/source-control/tests/message.host.spec.ts`, `packages/client/ui-sidebar-source-control/tests/message.client.spec.tsx` | ☑ |
+| AC-8 | `packages/workspace/source-control/tests/message.spec.ts`, `packages/api/source-control/tests/message.host.spec.ts`, `packages/client/ui-sidebar-source-control/tests/message.client.spec.tsx` | ☑ |
+| AC-9 | `packages/client/ui-sidebar-source-control/tests/a11y.client.spec.tsx`, `packages/client/ui-sidebar-source-control/tests/graph.client.spec.tsx` | ☑ |

@@ -20,6 +20,7 @@ Reads a repository's git status for Source Control views without running any com
 - [History](#history)
 - [Block and line actions](#block-and-line-actions)
 - [Conflict markers](#conflict-markers)
+- [Message input](#message-input)
 - [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
 - [Dev Note](#dev-note)
 
@@ -86,6 +87,13 @@ The Source Control Graph ([spec 0007](../../../specs/workspace/0007-source-contr
 ## Conflict markers
 
 `parseConflicts(text)` lists the conflict regions Git writes into a working file ([spec 0007](../../../specs/workspace/0007-source-control-follow-ups.md)): `<<<<<<< current`, an optional diff3 `||||||| base`, `=======` and `>>>>>>> incoming`, with exactly seven marker characters. A region the file does not close is ignored, and an opening inside an open region starts it again. `resolveConflict(text, index, choice)` keeps the current side, the incoming side, or both (current first), drops the markers and the base, and leaves every other byte alone, carriage returns included; it throws `ConflictChangedError` when the index names no region. `sameConflict` compares a region with the one a tab showed, and `markResolvedPlan` builds one `git add` for kept paths and one `git rm` for removed ones.
+
+-----
+
+<a id="message-input"></a>
+## Message input
+
+A generated commit message is drafted from the staged changes ([spec 0007](../../../specs/workspace/0007-source-control-follow-ups.md)). `STAGED_SUMMARY_ARGS` and `STAGED_DIFF_ARGS` read them from the index with `--no-ext-diff` and `--no-textconv`, so a repository-chosen diff program never runs. `messageInput(nameStatus, diff, maxBytes)` gives one `<letter> <path>` line per staged path and the diff cut to `maxBytes` at the last whole line, never inside a character. `messagePrompt` puts the two together and says when the diff was cut; `MESSAGE_INSTRUCTION` is the fixed instruction the request carries.
 
 -----
 

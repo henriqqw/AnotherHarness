@@ -51,6 +51,8 @@ kind: "package-reference"
 
 合并更改的比较还有三个调用。`conflicts(path)` 列出工作文件的冲突区域，无需信任。`resolveConflict({ path, index, choice, shown })` 通过 `ctx.fs` 以“采用当前更改”“采用传入的更改”或“保留双方更改”重写一个区域，由文件版本守护；文件不再包含显示的区域时以 `scm/patch-failed` 失败。`markResolved([{ path, remove? }])` 在保留的文件仍有标记时以 `scm/markers-remain` 拒绝，然后用 `git add` 暂存保留的路径，用 `git rm` 删除其余路径。两个写入操作都需要信任。
 
+提交框用另外两个调用起草消息。`messageModel()` 给出会话上一次请求使用的模型；在会话首次请求之前或没有模型运行时，返回 `unavailable`。`generateMessage()` 依次流式发送 `start`（模型，以及差异是否被截断）、若干 `text` 片段和 `done`，或者一个 `failed`；它像 `messageInput()` 一样读取暂存的更改，没有暂存内容时不发送任何内容，调用方中止时停止模型调用，并且从不暂存或提交。它无需信任，因为其读取不运行仓库选择的命令。
+
 除 `init` 与信任两个方法外，所有写入在工作区受信任之前都以 `scm/untrusted` 失败。Git 失败映射为 `scm/index-locked`、`scm/nothing-to-commit`、`scm/checkout-would-overwrite`、`scm/conflict`、`scm/auth-failed`、`scm/push-rejected`、`scm/no-upstream`、`scm/timeout` 或 `scm/failed`，并附带去除了凭据的 Git 消息。
 
 -----
@@ -69,6 +71,7 @@ kind: "package-reference"
 | `diffTimeoutMs` | `100` | 行比较可运行的毫秒数，超过后所有行显示为替换。 |
 | `networkTimeoutMs` | `120000` | fetch、pull 或 push 可运行的毫秒数。 |
 | `historyPageSize` | `50` | 图形每页列出的提交数（10–500）。 |
+| `messageDiffMaxBytes` | `65536` | 生成提交消息时使用的暂存差异的最大字节数（至少 4096）；差异被截断时请求会说明。 |
 | `trustFile` | 未设置 | 记录受信任工作区的 JSON 文件的绝对路径；未设置时决定只在进程生命周期内保留。`web-app` 打包设为 `~/.squid/source-control-trust.json`。 |
 
 生成的 [配置目录](../../../docs/config-catalog.zh.md) 是可接受字段及其 JSDoc 的完整来源。
@@ -105,17 +108,17 @@ follow（[`src/follow.ts`](src/follow.ts)）读取、发送快照，然后等待
 <a id="model-experience"></a>
 ## 模型体验
 
-无，此命名空间向浏览器提供仓库状态，不注册任何面向模型的内容。
+此命名空间不注册任何工具。用户按下“生成提交消息”时，`generateMessage` 发送一个独立的请求：固定指令（`MESSAGE_INSTRUCTION`）作为系统提示，一条用户消息包含暂存的文件与暂存的差异，差异截断到 `messageDiffMaxBytes`。请求发往会话上一次请求所用的提供方与模型。它不属于对话：不写入会话日志，也不计入用量，与会话标题相同。
 
 #### KV Cache 影响
 
-无；快照经 Remote 传输，不组装任何模型请求。
+对对话无影响：该请求是独立的，不携带会话 id，对话自身的请求保持不变。
 
 ## 已知限制与暂缓事项
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- **不支持按行暂存**——暂存、取消暂存与放弃以整个文件为单位；块与行见 [规格 0007](../../../specs/workspace/0007-source-control-follow-ups.md)。
+- **生成的消息不记录**——请求不保存在会话日志中，也不出现在用量里；其费用只在提供方处可见。
 - **抓取需要信任**——抓取会运行仓库的配置（凭据助手、`url.*.insteadOf`），因此与其他写入一样等待信任。
 - **Host 之外的编辑较晚可见**——其他程序修改的文件在下一次唤醒时被发现：代理轮次结束、git 目录变化或 `refresh`（视图在窗口重新获得焦点时刷新）。
 - **符号链接不显示行**——符号链接的工作一侧报告为二进制，而不是链接的目标文本，因此比较无法读取工作区之外的文件。

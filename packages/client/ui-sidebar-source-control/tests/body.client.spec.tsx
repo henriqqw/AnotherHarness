@@ -82,6 +82,8 @@ function mount(cwd: string | null = ROOT) {
     follow,
     refresh,
     diff: vi.fn(() => Promise.resolve(undefined)),
+    messageModel: vi.fn(() => Promise.resolve({ kind: 'unavailable' as const })),
+    generateMessage: vi.fn(() => ({ async *[Symbol.asyncIterator]() { /* nothing is generated here */ } })),
     t: makeTranslate(en),
   }
   render(<SourceControlBody {...props as SourceControlBodyProps} />)

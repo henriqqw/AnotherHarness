@@ -33,7 +33,7 @@ kind: "package-reference"
 - **比较类型**——kind 为 `scm-diff`，id 为 `@squidharness/squid-client-ui-sidebar-source-control/diff`，band 为 `builtin`，认领 `squid-resource://scm-diff/session/<会话>/<侧>/<路径>[/<来源>]`。其标题是文件名与侧，与 VS Code 命名比较的方式一致：`a.ts (工作树)`、`a.ts (索引)`、`a.ts (合并)`、`a.ts (提交 abc1234)`；提交的比较在侧之后加上提交，`…/commit/<哈希>/<路径>[/<来源>]`。
 - **提交类型**——kind 为 `scm-commit`，id 为 `@squidharness/squid-client-ui-sidebar-source-control/commit`，band 为 `builtin`，认领 `squid-resource://scm-commit/session/<会话>/<哈希>`；标题为 `提交 abc1234`。
 
-`src/client/` 下的源文件：`definition.tsx`（两种类型）、`remote.ts`（Host 调用）、`diff-address.ts`（比较地址）、`DiffBody.tsx`（比较）、`DiffSelection.tsx` 与 `selection.ts`（其块与行操作）、`DiffConflicts.tsx`（其冲突操作）、`guarded.tsx`（它们共用的信任询问与失败提示）、`model.ts`（分组、字母、色调、文件夹树与键盘移动）、`ScmTree.tsx`（作为 ARIA 树的行）、`view-state.ts`（列表/树选择与标签计数）、`SourceControlBody.tsx`（绘制内容与它运行的操作）、`CommitBox.tsx`（提交框与主按钮）、`BranchPicker.tsx`（分支选择器）、`ScmDialogs.tsx`（确认、信任与发布对话框）、`ScmGraph.tsx` 与 `graph.ts`（图形及其通道布局）、`CommitBody.tsx`（提交标签页）、`SourceControlTitle.tsx`（标签标题）、`locales.ts`（文案）与 `index.ts`（接线）。
+`src/client/` 下的源文件：`definition.tsx`（两种类型）、`remote.ts`（Host 调用）、`diff-address.ts`（比较地址）、`DiffBody.tsx`（比较）、`DiffSelection.tsx` 与 `selection.ts`（其块与行操作）、`DiffConflicts.tsx`（其冲突操作）、`guarded.tsx`（它们共用的信任询问与失败提示）、`model.ts`（分组、字母、色调、文件夹树与键盘移动）、`ScmTree.tsx`（作为 ARIA 树的行）、`view-state.ts`（列表/树选择与标签计数）、`SourceControlBody.tsx`（绘制内容与它运行的操作）、`CommitBox.tsx`（提交框与主按钮）、`generate.ts`（生成的消息）、`BranchPicker.tsx`（分支选择器）、`ScmDialogs.tsx`（确认、信任与发布对话框）、`ScmGraph.tsx` 与 `graph.ts`（图形及其通道布局）、`CommitBody.tsx`（提交标签页）、`SourceControlTitle.tsx`（标签标题）、`locales.ts`（文案）与 `index.ts`（接线）。
 
 -----
 
@@ -52,6 +52,8 @@ kind: "package-reference"
 ## 操作
 
 提交框位于标题栏下方。占位文字写明分支，Ctrl/Cmd+Enter 提交（提交框获得焦点时由它处理该按键），草稿按仓库在标签页与重新加载之间保留。主按钮在有更改时为“提交”，在没有上游的干净分支上为“发布分支”，在领先或落后的干净分支上为“同步更改 ↓n ↑m”，其他情况为禁用的“提交”；其菜单另有“提交（修改）”“提交并推送”与“提交并同步”。没有暂存内容时提交，会询问是否暂存全部并提交。
+
+提交框中的星光按钮**生成提交消息**使用会话上一次使用的模型（其提示中会写明）根据暂存的更改起草消息。消息以流式写入提交框，收到第一段文字后替换草稿；其间按钮变为**停止**，在用户按下“提交”之前不会提交任何内容。没有暂存内容或会话尚未发出首个请求时，该按钮禁用。暂存的差异过大时，提交框会说明只发送了其中一部分。
 
 文件行的内联按钮可打开文件、放弃与暂存（更改）、暂存（合并更改）或取消暂存（暂存的更改）；分组或文件夹行对其中所有文件提供同样的操作。空格键暂存或取消暂存焦点行，Delete 键放弃它。放弃总会确认；路径中包含未跟踪文件时，对话框会说明有多少文件将被永久删除。分支标签会打开一个选择器，可筛选分支与标签，从当前提交或其他引用创建分支，或分离。标题栏的溢出菜单包含拉取、推送、抓取、全部提交、撤消上次提交、储藏、储藏（包括未跟踪）、弹出最新储藏、操作进行中时的中止，以及信任开关。
 
@@ -92,7 +94,7 @@ kind: "package-reference"
 
 - **单选**——操作作用于一行、一个文件夹或一个分组；不提供多选。
 - **没有三方合并编辑器**——冲突在比较中逐个区域解决；结果窗格属于后续规格。
-- **没有消息生成**——见 [规格 0007](../../../specs/workspace/0007-source-control-follow-ups.md) 的最后一步。
+- **生成消息使用上一次使用的模型**——在输入框中选择的模型，要等会话用它发出请求后才会被使用。
 - **通过控件选择行**——比较中的文本选择不会像 VS Code 编辑器那样选择行。
 - **图形只显示一个分支**——它显示当前分支及其上游，而不是所有分支。
 - **比较可能滞后于编辑**——编辑已修改的文件不会改变状态，因此已打开的比较会在窗口重新获得焦点或刷新时显示该编辑。

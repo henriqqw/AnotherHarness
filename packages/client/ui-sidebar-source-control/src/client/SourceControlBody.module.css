@@ -369,12 +369,16 @@
   margin: 0 10px 8px 2px;
 }
 
+.commitField {
+  position: relative;
+}
+
 .commitInput {
   box-sizing: border-box;
   width: 100%;
   min-height: 30px;
   max-height: calc(6 * 1.5em + 12px);
-  padding: 5px 8px;
+  padding: 5px 30px 5px 8px;
   border: 0.5px solid var(--dsw-alias-border-l3);
   border-radius: var(--dsw-radius-sm);
   background: var(--dsw-alias-bg-base);
@@ -392,6 +396,44 @@
 
 .commitInput:disabled {
   opacity: 0.6;
+}
+
+.commitGenerate {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: var(--dsw-radius-sm);
+  background: none;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+}
+
+.commitGenerate svg {
+  width: 16px;
+  height: 16px;
+}
+
+.commitGenerate:hover:not(:disabled) {
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.commitGenerate:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.commitNote {
+  margin: 0;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
 }
 
 .commitWarning {

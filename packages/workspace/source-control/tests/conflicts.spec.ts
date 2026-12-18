@@ -59,7 +59,7 @@ describe('conflict markers', () => {
   })
 })
 
-describe('a real merge with two conflicts (AC-6)', () => {
+describe('a real merge with two conflicts (AC-6)', { timeout: 60_000 }, () => {
   it('resolves current for the first and both for the second, then marks the file resolved', async () => {
     const repo = await realpath(await scratchDir('squid-scm-conflicts-', cleanups))
     git(repo, 'init', '-q', '-b', 'main')

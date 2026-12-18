@@ -20,6 +20,7 @@ kind: "package-library"
 - [历史记录](#history)
 - [块与行操作](#block-and-line-actions)
 - [冲突标记](#conflict-markers)
+- [消息输入](#message-input)
 - [已知限制与暂缓事项](#known-limitations-and-deferred-work)
 - [开发备注](#dev-note)
 
@@ -86,6 +87,13 @@ kind: "package-library"
 ## 冲突标记
 
 `parseConflicts(text)` 列出 Git 写入工作文件的冲突区域（[规格 0007](../../../specs/workspace/0007-source-control-follow-ups.md)）：`<<<<<<< current`、可选的 diff3 `||||||| base`、`=======` 与 `>>>>>>> incoming`，标记字符恰好七个。未闭合的区域会被忽略，在已打开的区域中再次出现开始标记时会重新开始该区域。`resolveConflict(text, index, choice)` 保留当前一侧、传入一侧或双方（当前在前），删除标记与基础部分，其余字节（包括回车符）保持不变；索引不指向任何区域时抛出 `ConflictChangedError`。`sameConflict` 将区域与标签页显示的区域比较，`markResolvedPlan` 为保留的路径构建一次 `git add`，为删除的路径构建一次 `git rm`。
+
+-----
+
+<a id="message-input"></a>
+## 消息输入
+
+生成的提交消息以暂存的更改为依据（[规格 0007](../../../specs/workspace/0007-source-control-follow-ups.md)）。`STAGED_SUMMARY_ARGS` 与 `STAGED_DIFF_ARGS` 以 `--no-ext-diff` 与 `--no-textconv` 从索引读取它们，因此仓库选择的差异程序永远不会运行。`messageInput(nameStatus, diff, maxBytes)` 为每个暂存路径给出一行 `<字母> <路径>`，并把差异截断到 `maxBytes` 以内最后一个完整行，绝不在字符中间截断。`messagePrompt` 将两者合并并说明差异是否被截断；`MESSAGE_INSTRUCTION` 是请求携带的固定指令。
 
 -----
 

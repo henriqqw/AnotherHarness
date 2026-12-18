@@ -29,6 +29,9 @@ export interface DiffMountOptions {
   readonly conflictReads?: readonly ScmConflictRead[]
   /** The answers of successive operations; success once they run out. */
   readonly results?: readonly ScmOperationResult[]
+  /** The view's copy and the comparison's; the English dictionaries by default. */
+  readonly t?: DiffBodyProps['t']
+  readonly diffT?: DiffBodyProps['diffT']
 }
 
 /**
@@ -77,8 +80,8 @@ export function mountDiff(options: DiffMountOptions = {}) {
     useSessions: (<S,>(select: (state: SessionListState) => S) => select(sessions as SessionListState)),
     follow, diff, conflicts, operate,
     refresh: vi.fn(() => Promise.resolve(undefined)),
-    diffT: makeTranslate(deliverablesEn),
-    t: makeTranslate(en),
+    diffT: options.diffT ?? makeTranslate(deliverablesEn),
+    t: options.t ?? makeTranslate(en),
   }
   render(<DiffBody {...props as DiffBodyProps} />)
   return { diff, conflicts, operations, stop: () => { controller.abort() } }

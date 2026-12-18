@@ -1,14 +1,15 @@
 /**
  * The view's Host calls over the Client Remote: a reconnecting follow of the
  * Session workspace's repository, an immediate refresh, one row's comparison,
- * the branch picker's refs, the Graph's history and a commit's files, and the
- * operations (stage, commit, checkout, pull, a comparison's block and line actions, ...), each settling to a result
- * the view can show.
+ * the branch picker's refs, the Graph's history and a commit's files, a
+ * generated commit message, and the operations (stage, commit, checkout, pull,
+ * a comparison's block and line actions, ...), each settling to a result the
+ * view can show.
  */
 import type { ClientRemote } from '@squidharness/squid-api-remotes/client'
 import type {
-  ScmCheckoutInput, ScmCommitFile, ScmCommitInput, ScmConflictRead, ScmConflictResolution, ScmDiffRequest, ScmDiffResult,
-  ScmDiscardTarget, ScmHistory, ScmPathTarget, ScmPushInput, ScmRefList, ScmResolveTarget, ScmSelectionRequest, ScmSnapshot,
+  ScmCheckoutInput, ScmCommitFile, ScmCommitInput, ScmConflictRead, ScmConflictResolution, ScmDiffRequest, ScmDiffResult, ScmDiscardTarget,
+  ScmHistory, ScmMessageChunk, ScmMessageModel, ScmPathTarget, ScmPushInput, ScmRefList, ScmResolveTarget, ScmSelectionRequest, ScmSnapshot,
 } from '@squidharness/squid-api-source-control/types'
 import type { SessionId } from '@squidharness/squid-session/types'
 
@@ -90,6 +91,19 @@ export interface SourceControlInjected {
    */
   readonly conflicts: (sessionId: SessionId, path: string) => Promise<ScmConflictRead | undefined>
   /**
+   * Name the model a generated commit message would come from.
+   * @param sessionId - the Session whose model answers.
+   * @returns the model, or undefined when the call failed.
+   */
+  readonly messageModel: (sessionId: SessionId) => Promise<ScmMessageModel | undefined>
+  /**
+   * Draft a commit message from the staged changes, streamed; aborting the signal stops the model.
+   * @param sessionId - the Session whose repository and model are used.
+   * @param signal - Stop aborts it.
+   * @returns the stream of pieces.
+   */
+  readonly generateMessage: (sessionId: SessionId, signal: AbortSignal) => AsyncIterable<ScmMessageChunk>
+  /**
    * Run one operation on the repository.
    * @param sessionId - the Session whose workspace holds the repository.
    * @param operation - what to run.
@@ -107,7 +121,8 @@ type OperationMethod =
 
 /** The slice of the Client Remote the view calls. */
 export type SourceControlRemote = Pick<ClientRemote, '$stream'> & {
-  readonly sourceControl: Pick<ClientRemote['sourceControl'], 'follow' | 'refresh' | 'diff' | 'refs' | 'history' | 'commitChanges' | 'conflicts' | OperationMethod>
+  readonly sourceControl: Pick<ClientRemote['sourceControl'], 'follow' | 'refresh' | 'diff' | 'refs' | 'history' | 'commitChanges' | 'conflicts'
+    | 'messageModel' | 'generateMessage' | OperationMethod>
 }
 
 /** The outcome of a Remote call that returns nothing. */
@@ -199,6 +214,11 @@ export function sourceControlCalls(remote: SourceControlRemote): SourceControlIn
       const result = await remote.sourceControl.conflicts(sessionId, path)
       return result.ok ? result.value : undefined
     },
+    messageModel: async (sessionId) => {
+      const result = await remote.sourceControl.messageModel(sessionId)
+      return result.ok ? result.value : undefined
+    },
+    generateMessage: (sessionId, signal) => remote.sourceControl.generateMessage(sessionId, signal),
     operate: async (sessionId, operation) => {
       const result = await callOperation(remote.sourceControl, sessionId, operation)
       return result.ok ? { ok: true } : { ok: false, code: result.error.code, message: result.error.message }

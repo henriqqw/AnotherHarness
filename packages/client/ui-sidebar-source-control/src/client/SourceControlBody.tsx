@@ -26,6 +26,7 @@ import {
 import { fileAddressFor } from '@squidharness/squid-util-workspace-path'
 import { BranchPicker } from './BranchPicker.tsx'
 import { CommitBox, type ScmCommitKind } from './CommitBox.tsx'
+import { useMessageGeneration } from './generate.ts'
 import { scmCommitAddress, scmDiffAddress } from './diff-address.ts'
 import {
   absolutePathOf, changeCount, commitBranchOf, primaryActionOf, rowsOf, splitPath, type ScmGroupId, type ScmRow,
@@ -207,7 +208,9 @@ function FailureLine({ failure, locked, onDismiss, onRetry, onPull, onPublish, o
 
 /** The Source Control view of the Session workspace's repository. */
 export function SourceControlBody(props: SourceControlBodyProps): ReactNode {
-  const { useTabInfo, sessionId, useSessions, follow, refresh, refs: listRefs, history, operate, openConnectors, t } = props
+  const {
+    useTabInfo, sessionId, useSessions, follow, refresh, refs: listRefs, history, operate, openConnectors, messageModel, generateMessage, t,
+  } = props
   const { tab } = useTabInfo()
   const { signal, actions: tabActions } = tab
   const cwd = useSessions(sessions => sessions.byId[sessionId]?.cwd)
@@ -451,6 +454,9 @@ export function SourceControlBody(props: SourceControlBodyProps): ReactNode {
     }
   }
   const primary = repository === undefined ? undefined : primaryActionOf(repository)
+  const generation = useMessageGeneration({
+    messageModel, generateMessage, sessionId, draft: draftOf(repository?.root ?? ''), revision: snapshot,
+  })
   const blocked = repository === undefined ? undefined
     : locked ? t('commit.busy')
       : head?.kind === 'unborn' && count === 0 ? t('commit.unbornEmpty') : undefined
@@ -490,6 +496,7 @@ export function SourceControlBody(props: SourceControlBodyProps): ReactNode {
       <div className={css.body} data-scm-body>
         {repository !== undefined && primary !== undefined && (
           <CommitBox draft={draftOf(repository.root)} branch={commitBranchOf(repository)} primary={primary} blocked={blocked}
+            staged={repository.groups.index.length} generation={generation}
             onCommit={(kind) => { commit(kind) }}
             onPrimary={() => { if (primary.kind === 'publish') publish(); else run([{ kind: 'sync' }]) }} t={t} />
         )}

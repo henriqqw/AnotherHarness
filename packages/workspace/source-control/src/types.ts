@@ -179,6 +179,18 @@ export interface ScmResolveTarget {
   readonly remove?: boolean
 }
 
+/** The staged changes a generated commit message is drafted from. */
+export interface ScmMessageInput {
+  /** How many paths are staged. */
+  readonly files: number
+  /** One `<letter> <path>` line per staged path, `<letter> <source> -> <path>` for a rename or copy. */
+  readonly summary: readonly string[]
+  /** The staged unified diff, cut to the byte budget at a line boundary. */
+  readonly diff: string
+  /** Whether the diff was cut. */
+  readonly truncated: boolean
+}
+
 /** A file comparison, in the shape the workspace-changes review renders. */
 export type ScmFileDiff =
   | {

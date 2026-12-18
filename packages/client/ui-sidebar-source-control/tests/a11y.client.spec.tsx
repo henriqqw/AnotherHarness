@@ -3,9 +3,13 @@
  * specs/workspace/0006 AC-14: every visible string and accessible name comes
  * from the locale dictionaries, the rows are a keyboard-operable tree, the
  * list/tree toggle regroups them under folders, and Ctrl/Cmd+Shift+G opens
- * the tab.
+ * the tab. specs/workspace/0007 AC-9: the same holds for the Graph, the
+ * generated message's button, and a comparison's block, line and conflict
+ * actions, each of which is a native button reachable with Tab.
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import type { ScmConflictRegion, ScmDiffHunk } from '@squidharness/squid-api-source-control/types'
+import { en as deliverablesEn } from '@squidharness/squid-client-ui-deliverables/src/client/locales.ts'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { SessionListState } from '@squidharness/squid-api-session-controller/client'
 import type { ScmRepositorySnapshot, ScmSnapshot } from '@squidharness/squid-api-source-control/types'
@@ -21,7 +25,9 @@ import { en, zh } from '../src/client/locales.ts'
 import { rowsOf, treeMove, treeOf } from '../src/client/model.ts'
 import { SourceControlBody, type SourceControlBodyProps } from '../src/client/SourceControlBody.tsx'
 import { SourceControlTitle, type SourceControlTitleProps } from '../src/client/SourceControlTitle.tsx'
-import { chipCountOf, viewMode } from '../src/client/view-state.ts'
+import { chipCountOf, graphOpen, viewMode } from '../src/client/view-state.ts'
+import { mountDiff } from './diff-harness.tsx'
+import { mount as mountBody, settle as settleAll } from './harness.tsx'
 
 const SESSION = 's-a11y' as SessionId
 const ROOT = '/work/app'
@@ -79,6 +85,8 @@ function mount(t = makeTranslate(en)) {
     follow,
     refresh: vi.fn(() => Promise.resolve(undefined)),
     diff: vi.fn(() => Promise.resolve(undefined)),
+    messageModel: vi.fn(() => Promise.resolve({ kind: 'ready' as const, provider: 'fixture', model: 'fixture-model' })),
+    generateMessage: vi.fn(() => ({ async *[Symbol.asyncIterator]() { /* nothing is generated here */ } })),
     t,
   }
   render(<SourceControlBody {...props as SourceControlBodyProps} />)
@@ -237,5 +245,76 @@ describe('chip and command (AC-14)', () => {
     expect(sidebar.openTabFromTarget).toHaveBeenCalledWith(SOURCE_CONTROL_KIND, target)
     sidebar.commandTarget.mockReturnValue(undefined)
     expect(command.resolve(context)).toEqual({ status: 'blocked', reason: en['shortcut.noSession'] })
+  })
+})
+
+/** Text nodes and accessible names drawn on the page. */
+function drawn(): { texts: string[]; names: string[] } {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+  const texts: string[] = []
+  for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
+    const text = node.textContent?.trim() ?? ''
+    if (text !== '') texts.push(text)
+  }
+  const names = [...document.querySelectorAll('[aria-label],[title]')]
+    .flatMap(node => [node.getAttribute('aria-label'), node.getAttribute('title')])
+    .filter((name): name is string => name !== null && name !== '')
+  return { texts, names }
+}
+
+/** Every deliverables key rendered as a marker too, for the comparison's own chrome. */
+const DIFF_MARKED = Object.fromEntries(Object.keys(deliverablesEn).map(key => [key, `«${key}»`]))
+
+describe('locale-owned copy and keyboard reach of the follow-up actions (spec 0007 AC-9)', () => {
+  afterEach(() => { graphOpen.set(false) })
+
+  it('draws the Graph and the Generate button from the dictionaries', async () => {
+    graphOpen.set(true)
+    const commit = { hash: 'a'.repeat(40), parents: [], author: 'ana', date: '2026-12-17T10:00:00Z', subject: 'init', refs: ['main'] }
+    mountBody({ t: makeTranslate(MARKED), history: () => ({ commits: [commit], incoming: [], outgoing: [], more: false }) })
+    await settleAll()
+    const { texts, names } = drawn()
+    const data = new Set(['main', 'a.ts', 'b.ts', 'notes.txt', 'src', 'M', 'U', '1', '2', 'init', 'ana'])
+    const strange = texts.filter(text => text.replace(/«[^»]+»/g, '').trim() !== '' && !data.has(text.replace(/«[^»]+»/g, '').trim()))
+    // Relative dates come from Intl.RelativeTimeFormat in the browser's language, not from a dictionary.
+    expect(strange.filter(text => !/\d|ago|yesterday|tomorrow|now/i.test(text))).toEqual([])
+    expect(names.filter(name => !name.includes('«') && !data.has(name) && !name.includes('/'))).toEqual([])
+    const generate = document.querySelector<HTMLButtonElement>('[data-scm-generate]')
+    expect(generate?.tagName).toBe('BUTTON')
+    expect(generate?.getAttribute('aria-label')).toBe('«message.generate»')
+  })
+
+  it('draws block, line and conflict actions from the dictionaries, all as buttons in the Tab order', async () => {
+    const hunk: ScmDiffHunk = { oldStart: 1, oldLines: 2, newStart: 1, newLines: 2, lines: [' a', '-b', '+B'] }
+    const region: ScmConflictRegion = { start: 3, end: 7, currentLabel: 'HEAD', incomingLabel: 'feature', current: ['ours'], incoming: ['theirs'] }
+    mountDiff({
+      side: 'merge', path: 'src/m.ts', t: makeTranslate(MARKED), diffT: makeTranslate(DIFF_MARKED),
+      snapshot: { ...REPOSITORY, groups: { ...REPOSITORY.groups, merge: [{ path: 'src/m.ts', status: 'conflicted', conflict: 'UU' }] } },
+      answer: { kind: 'text', path: 'src/m.ts', display: 'src/m.ts', before: true, after: true, coarse: false, hunks: [hunk] },
+      conflictReads: [{ kind: 'conflicts', regions: [region] }],
+    })
+    await settleAll()
+    const { texts, names } = drawn()
+    const data = new Set(['a', 'b', 'B', 'ours', 'theirs', 'HEAD', 'feature', 'src/', 'src/m.ts', 'm.ts', '+', '-'])
+    const rest = (text: string) => text.replace(/«[^»]+»/g, '').replace(/[()–,:\s]/g, ' ').trim()
+    // Hunk headers (`@@ -1,2 +1,2 @@`) and line numbers are data too.
+    const isData = (word: string): boolean => word === '' || data.has(word) || /^(@@|[-+]?\d+)$/.test(word)
+    expect(texts.filter(text => !rest(text).split(/\s+/).every(isData))).toEqual([])
+    expect(names.filter(name => !name.includes('«') && !data.has(name))).toEqual([])
+    const actions = [...document.querySelectorAll<HTMLElement>('[data-scm-conflict-choice]')]
+    expect(actions).toHaveLength(3)
+    for (const action of actions) {
+      expect(action.tagName).toBe('BUTTON')
+      expect(action.tabIndex).toBe(0)
+    }
+  })
+
+  it('reaches a Changes comparison\'s block and line actions with Tab', async () => {
+    const hunk: ScmDiffHunk = { oldStart: 1, oldLines: 2, newStart: 1, newLines: 2, lines: [' a', '-b', '+B'] }
+    mountDiff({ answer: { kind: 'text', path: 'src/b.ts', display: 'src/b.ts', before: true, after: true, coarse: false, hunks: [hunk] } })
+    await settleAll()
+    const block = screen.getAllByRole('button').filter(button => button.closest('[data-diff-picked], [class*="hunkActions"], [class*="pickLine"]') !== null)
+    expect(block.length).toBeGreaterThan(0)
+    for (const button of block) expect(button.tabIndex).toBe(0)
   })
 })

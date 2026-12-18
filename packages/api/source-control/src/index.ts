@@ -23,14 +23,15 @@ import type {} from '@squidharness/squid-agent'
 import type { WorkspaceFileScope } from '@squidharness/squid-api-workspace-files'
 import { FsError, type FsTarget, type FsVersion } from '@squidharness/squid-fs'
 import type {} from '@squidharness/squid-session'
+import type { SessionId } from '@squidharness/squid-session/types'
 import {
-  ABORT_ARGS, AHEAD_BEHIND_ARGS, checkoutArgs, commitFilesArgs, historyArgs, isCommitHash, parseAheadBehind, parseCommitFiles,
-  parseHistory, classifyText, commitCommand, CONTINUE_ARGS, CONTINUE_ENV, discardPlan, GIT_READ_ENV, groupRecords, parseRefs,
-  pushArgs, readFileDiff, readInProgress, readRepositoryContext, readStatusRecords, REFS_QUERY, RepositoryQueue, resolveGitExecutable,
-  ConflictChangedError, InvalidSelectionError, isRepositoryPath, markResolvedPlan, parseConflicts, resolveConflict, runOperation,
-  sameConflict, ScmOperationError, selectionCommand, stageArgs, stashArgs, StatusOutputTooLargeError,
-  SubprocessGitRunner, TrustStore, unstageArgs,
-  UnsafeRepositoryPathError, type DiffSideContent, type GitCommandRunner, type RepositoryContext, type TrustFileIo,
+  ABORT_ARGS, AHEAD_BEHIND_ARGS, checkoutArgs, commitFilesArgs, historyArgs, isCommitHash, parseAheadBehind, parseCommitFiles, parseHistory,
+  classifyText, commitCommand, CONTINUE_ARGS, CONTINUE_ENV, discardPlan, GIT_READ_ENV, groupRecords, parseRefs, pushArgs, readFileDiff,
+  readInProgress, readRepositoryContext, readStatusRecords, REFS_QUERY, RepositoryQueue, resolveGitExecutable, ConflictChangedError,
+  InvalidSelectionError, MESSAGE_INSTRUCTION, messageInput, messagePrompt, STAGED_DIFF_ARGS, STAGED_SUMMARY_ARGS, isRepositoryPath,
+  markResolvedPlan, parseConflicts, resolveConflict, runOperation, sameConflict, ScmOperationError, selectionCommand, stageArgs, stashArgs,
+  StatusOutputTooLargeError, SubprocessGitRunner, TrustStore, unstageArgs, UnsafeRepositoryPathError, type DiffSideContent,
+  type GitCommandRunner, type RepositoryContext, type TrustFileIo,
 } from '@squidharness/squid-source-control'
 import type {} from '@squidharness/squid-subprocess'
 import { Remote, RemoteError, TypertRemoteService } from '@squidharness/squid-typert-protocol'
@@ -38,7 +39,8 @@ import type { WorkspaceRegistry } from '@squidharness/squid-workspace'
 import { followRepository, type SnapshotRead } from './follow.ts'
 import type {
   ScmCheckoutInput, ScmCommitFile, ScmCommitInput, ScmDiffRequest, ScmHistory, ScmDiffResult, ScmDiscardTarget, ScmPathTarget,
-  ScmConflictRead, ScmConflictResolution, ScmPushInput, ScmRefList, ScmResolveTarget, ScmSelectionRequest, ScmSnapshot,
+  ScmConflictRead, ScmConflictResolution, ScmMessageChunk, ScmMessageInput, ScmMessageModel, ScmPushInput, ScmRefList, ScmResolveTarget,
+  ScmSelectionRequest, ScmSnapshot,
 } from './types.ts'
 
 export type * from './types.ts'
@@ -70,6 +72,8 @@ export interface Config {
   readonly networkTimeoutMs: number
   /** Commits one Graph page lists. */
   readonly historyPageSize: number
+  /** Most bytes of staged diff a generated commit message is drafted from. */
+  readonly messageDiffMaxBytes: number
   /** Absolute path of the file that keeps each workspace's trust decision; without it decisions last until the Host stops. */
   readonly trustFile?: string
 }
@@ -85,6 +89,8 @@ export const Config: z<Config> = z.object({
   diffTimeoutMs: z.natural().min(1).default(100).description('Milliseconds a line comparison may run.'),
   networkTimeoutMs: z.natural().min(1).default(120_000).description('Milliseconds a fetch, pull or push may run.'),
   historyPageSize: z.natural().min(10).max(500).default(50).description('Commits one Source Control Graph page lists.'),
+  messageDiffMaxBytes: z.natural().min(4096).default(65536)
+    .description('Most bytes of staged diff a generated commit message is drafted from; the rest is left out and the request says so.'),
   trustFile: z.string().min(1).description('Absolute path of the file that keeps each workspace\'s repository trust decision.'),
 })
 
@@ -398,6 +404,105 @@ export class SourceControl extends TypertRemoteService {
       }
       for (const args of plan) await run(args)
     })
+  }
+
+  /**
+   * The staged changes a generated commit message is drafted from: one summary
+   * line per staged path and the staged diff, cut to `messageDiffMaxBytes`
+   * (specs/workspace/0007 AC-8). A local read under the read hardening, so it
+   * needs no trust and runs no external diff program or textconv.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param signal - caller lifetime.
+   * @returns the summary, the diff and whether it was cut.
+   * @throws RemoteError `scm/git-missing` or `scm/not-a-repository`, or `scm/failed` when Git fails.
+   */
+  @Remote
+  async messageInput(workspaceFileScope: WorkspaceFileScope, signal: AbortSignal): Promise<ScmMessageInput> {
+    return this.readMessageInput(await this.locate(workspaceFileScope.workspaceRoot, signal))
+  }
+
+  /**
+   * The model a generated commit message would come from: the one the
+   * Session's last model request used.
+   * @param workspaceFileScope - header-derived workspace root and Session identity.
+   * @returns the provider and model, or unavailable when the Host has no model runtime or the Session no model.
+   */
+  @Remote
+  messageModel(workspaceFileScope: WorkspaceFileScope): ScmMessageModel {
+    const route = this.messageRoute(workspaceFileScope.sessionId)
+    return route === undefined ? { kind: 'unavailable' } : { kind: 'ready', ...route }
+  }
+
+  /**
+   * Draft a commit message from the staged changes with the Session's model
+   * (specs/workspace/0007 AC-7, AC-8), streamed as it arrives. The request
+   * carries a fixed instruction, the per-file summary and the staged diff cut
+   * to `messageDiffMaxBytes`. It runs only when the user presses Generate, is
+   * not part of the conversation, so it is neither written to the Session log
+   * nor counted as usage, as title generation is not, and commits nothing.
+   * Aborting the signal stops the model call.
+   * @param workspaceFileScope - header-derived workspace root and Session identity.
+   * @param signal - caller lifetime; Stop aborts it.
+   * @returns the stream: `start`, then `text` pieces, then `done`; or one `failed`.
+   */
+  @Remote({ mode: 'stream' })
+  async *generateMessage(workspaceFileScope: WorkspaceFileScope, signal: AbortSignal): AsyncIterable<ScmMessageChunk> {
+    const llm = this.ctx.get('llm')
+    const route = this.messageRoute(workspaceFileScope.sessionId)
+    if (llm === undefined || route === undefined) {
+      yield { kind: 'failed', message: 'This Session has no model to draft a message with.' }
+      return
+    }
+    const target = await this.locate(workspaceFileScope.workspaceRoot, signal)
+    const input = await this.readMessageInput(target)
+    if (input.files === 0) {
+      yield { kind: 'failed', message: 'Nothing is staged.' }
+      return
+    }
+    yield { kind: 'start', ...route, truncated: input.truncated }
+    const stream = llm.stream({
+      ...route, system: MESSAGE_INSTRUCTION, signal: target.signal,
+      messages: [{ role: 'user', content: [{ type: 'text', text: messagePrompt(input, this.config.messageDiffMaxBytes) }] }],
+    })
+    for await (const chunk of stream) {
+      if (chunk.type === 'text-delta') yield { kind: 'text', text: chunk.text }
+      if (chunk.type !== 'finish') continue
+      if (chunk.reason.kind === 'error' || chunk.reason.kind === 'aborted') {
+        yield { kind: 'failed', message: chunk.reason.failure.message }
+        return
+      }
+    }
+    yield { kind: 'done' }
+  }
+
+  /**
+   * The route of a generated message: the provider and model the Session's
+   * last model request used, as its log records them. A Session that has not
+   * yet sent a request has none, so nothing is guessed from defaults.
+   * @param sessionId - the Session.
+   * @returns the provider and model, or undefined when the Host has no model runtime or the Session no request yet.
+   */
+  private messageRoute(sessionId: SessionId): { provider: string; model: string } | undefined {
+    if (this.ctx.get('llm') === undefined) return undefined
+    const config = this.ctx.get('sessions')?.get(sessionId)?.requestHeader()?.config
+    if (config === undefined || config.provider === '' || config.model === '') return undefined
+    return { provider: config.provider, model: config.model }
+  }
+
+  /**
+   * Read the staged changes for a generated message.
+   * @param target - the located repository.
+   * @returns the summary, the cut diff and whether it was cut.
+   * @throws RemoteError `scm/failed` when Git fails.
+   */
+  private async readMessageInput(target: OperationTarget): Promise<ScmMessageInput> {
+    const read = this.reader(target)
+    const summary = await read(STAGED_SUMMARY_ARGS)
+    const diff = await read(STAGED_DIFF_ARGS)
+    for (const result of [summary, diff]) {
+      if (result.exitCode !== 0) throw new RemoteError('scm/failed', result.stderr.trim() || 'git diff failed', {})
+    }
+    return messageInput(summary.stdout, diff.stdout, this.config.messageDiffMaxBytes, diff.truncated)
   }
 
   /**

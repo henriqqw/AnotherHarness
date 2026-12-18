@@ -15,11 +15,11 @@
   en: dcb583a860af8206
   zh: 214cfb13cb37bec5
 /squidharness-squid-api-source-control/use-this-package:
-  en: 71743d026a99d3a9
-  zh: adcc43400c0a7444
+  en: bbbb08f6160ed79a
+  zh: 203b0c8a7e424c7b
 /squidharness-squid-api-source-control/configuration:
-  en: bf698a845df4897d
-  zh: 2b0f5eeefe0d21c7
+  en: 9a6184524232b32f
+  zh: 1ef494d1314f538f
 /squidharness-squid-api-source-control/understand-the-implementation:
   en: 4b9a7d6cd0f4fa47
   zh: 30e00754282542ab
@@ -27,14 +27,14 @@
   en: a542b7eadfe90fea
   zh: dfbc212ea8d20551
 /squidharness-squid-api-source-control/model-experience:
-  en: 7b772fc8acc2ce3e
-  zh: d1ea7601571ee44b
+  en: dcc2b0de573cd46e
+  zh: 6b5ec718872ad823
 /squidharness-squid-api-source-control/model-experience/kv-cache-effect:
-  en: 8c08abf4b12292c6
-  zh: 8053c46a7f7d3459
+  en: d6e61dea8eb7b91e
+  zh: fe36cc370dc7278e
 /squidharness-squid-api-source-control/known-limitations-and-deferred-work:
-  en: 03248dce805955ae
-  zh: f89764f65eba371f
+  en: 9288e61045613a0c
+  zh: a162c3c888d7fefb
 /squidharness-squid-api-source-control/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: e88aeb617ffb74ea
