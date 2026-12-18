@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | steps 1–2 approved and implemented (owner go-ahead, 2026-12-17 and 2026-12-18); steps 3–4 draft, step 4 waits on the model-access question |
+| Status | steps 1–3 approved and implemented (owner go-ahead, 2026-12-17 and 2026-12-18); step 4 draft, waiting on the model-access question |
 | Area | workspace, api, client |
 | Owner | henriqqw |
 | Created | 2026-12-17 |
@@ -68,14 +68,15 @@ The commit box has a **Generate Commit Message** button. It sends the staged dif
 
 - `historyArgs({ limit, skip }, upstream)` and `parseHistory(stdout)`: `git log --topo-order -z --no-show-signature --format=<hash, parents, author, author date, decorations, subject> --max-count=<limit> --skip=<skip> HEAD [@{upstream}]` under the read hardening. `AHEAD_BEHIND_ARGS` is `git rev-list --topo-order --left-right HEAD...@{upstream}`, which `parseAheadBehind` splits into outgoing and incoming. `commitFilesArgs` and `parseCommitFiles` list a commit's paths with `git diff-tree --name-status -M` against its first parent (`--root` for a root commit).
 - `selectionCommand(git, repository, request, readWorking, options, signal)`: reads both sides afresh, checks each picked hunk against the one shown (`pickedLines`), computes the target's new text (`applyPickedLines`: the picks applied to the index for stage, reverted in the index for unstage and in the working file for discard), and returns `git apply [--cached] --whitespace=nowarn -` with a patch from the target's current text (`textPatch`) for standard input. Building the patch from the target's own text, instead of reversing the comparison's patch, needs no `--reverse` and no `--recount`, and keeps a missing final newline.
-- `parseConflicts(text)` and `resolveConflict(text, index, choice)`, for `<<<<<<<`, `|||||||` (diff3), `=======` and `>>>>>>>` markers, preserving the file's line endings.
+- `parseConflicts(text)` and `resolveConflict(text, index, choice)`, for `<<<<<<<`, `|||||||` (diff3), `=======` and `>>>>>>>` markers, preserving the file's line endings. `sameConflict(a, b)` compares a region with the one shown; `markResolvedPlan(targets)` builds `git add` for kept paths and `git rm` for removed ones.
 
 ### Remote (BFF `sourceControl` namespace)
 
 - `history(skip)` → `{ commits: ScmCommit[]; incoming: string[]; outgoing: string[]; more: boolean }`; the page size is `historyPageSize`. Needs no trust.
 - `commitChanges(hash)` → the changed paths of a commit; `diff` gains a `commit` side, with the request's `commit`, comparing `<hash>^1:<path>` with `<hash>:<path>`. Both refuse anything but a full object name with `gateway/bad-request`.
 - `applySelection({ path, origPath?, action: 'stage' | 'unstage' | 'discard', selection })`, where each entry names a hunk index, the hunk as shown and, for lines, their indexes in it; the side follows from the action. Stage and discard need trust, as their whole-file forms do; unstage changes only the index and does not. Runs in the repository queue.
-- `resolveConflict({ path, choices })` and `markResolved(paths)`; need trust.
+- `conflicts(path)` → `{ kind: 'conflicts'; regions }`, or `missing`, `binary`, `oversized`; a read, so it needs no trust.
+- `resolveConflict({ path, index, choice, shown })` rewrites one region of the working file through `ctx.fs`, guarded by the file's version, after checking it still holds `shown` at `index` (else `scm/patch-failed`); `markResolved([{ path, remove? }])` refuses a kept file with markers (`scm/markers-remain`), then runs `git add` and `git rm`. Both need trust. One region per call keeps each choice a single undoable step in the working file, where a list of choices would have to agree on indexes that shift as regions are replaced.
 - `messageInput()` → the staged diff and summary, capped. The model call itself goes through the Session's model, which the client already reaches; how the commit box asks for one completion is open (see Risks).
 
 New error codes: `scm/patch-failed` (Git rejected the patch, for example because the file changed), `scm/markers-remain`.
@@ -112,7 +113,7 @@ Same entries as 0006 in the `web-app` bundle; no new package. Each part ships be
 
 1. **Graph** — library history parsing and incoming/outgoing marks, BFF `history` and `commitChanges`, client Graph section and commit tab (AC-1, AC-2, part of AC-9). Done. The commit tab is its own tab type, `scm-commit`, at `squid-resource://scm-commit/session/<session>/<hash>`; the Graph reads again after every operation and whenever the head or stash count changes. Dates are relative, in the browser's language through `Intl.RelativeTimeFormat`.
 2. **Line staging** — library patch builder, BFF `applySelection`, comparison gutter actions (AC-3 to AC-5). Done. `FileDiff` gained an optional `selection` layer: the caller's buttons in each hunk header and a pick control over each changed line's number, with Shift extending the pick within a hunk; a bar acts on the picked lines. Lines are picked with these controls, not with a text selection. Renamed entries in Changes, untracked, binary and oversized files offer no action.
-3. **Conflicts** — library marker parsing and resolution, BFF `resolveConflict` and `markResolved`, comparison actions (AC-6).
+3. **Conflicts** — library marker parsing and resolution, BFF `resolveConflict` and `markResolved`, comparison actions (AC-6). Done. The Merge Changes tab reads its regions with `conflicts(path)` on every read of the comparison and lists them above the hunks as cards with both sides; the trust question and failure line are shared with the line actions (`guarded.tsx`). A conflict with a deleted side is any entry whose code holds `D` (`DU`, `UD`, `DD`).
 4. **Message generation** — after the model-access question is settled (AC-7, AC-8).
 
 ## Verification
@@ -124,7 +125,7 @@ Same entries as 0006 in the `web-app` bundle; no new package. Each part ships be
 | AC-3 | `packages/workspace/source-control/tests/selection.host.spec.ts`, `packages/api/source-control/tests/selection.host.spec.ts`, `packages/client/ui-sidebar-source-control/tests/selection.client.spec.tsx` | ☑ |
 | AC-4 | `packages/workspace/source-control/tests/selection.host.spec.ts`, `packages/client/ui-sidebar-source-control/tests/selection.client.spec.tsx` | ☑ |
 | AC-5 | `packages/workspace/source-control/tests/selection.host.spec.ts`, `packages/api/source-control/tests/selection.host.spec.ts`, `packages/client/ui-sidebar-source-control/tests/selection.client.spec.tsx` | ☑ |
-| AC-6 | `packages/workspace/source-control/tests/conflicts.spec.ts` | ☐ |
+| AC-6 | `packages/workspace/source-control/tests/conflicts.spec.ts`, `packages/api/source-control/tests/conflicts.host.spec.ts`, `packages/client/ui-sidebar-source-control/tests/conflicts.client.spec.tsx` | ☑ |
 | AC-7 | `packages/client/ui-sidebar-source-control/tests/message.client.spec.tsx` | ☐ |
 | AC-8 | `packages/api/source-control/tests/message.spec.ts` | ☐ |
 | AC-9 | `packages/client/ui-sidebar-source-control/tests/a11y.client.spec.tsx` | ☐ |

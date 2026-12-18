@@ -49,6 +49,8 @@ The Graph's reads ([spec 0007](../../../specs/workspace/0007-source-control-foll
 
 `applySelection({ path, origPath?, action, selection })` stages, unstages or discards one block or picked lines of a comparison with `git apply`. Each picked hunk travels with the hunk as shown; when a fresh read differs, or Git refuses the patch, the call fails with `scm/patch-failed` and the view reads the comparison again. Unstage touches only the index and needs no trust; stage and discard need it, as their whole-file forms do. A selection naming no change fails with `gateway/bad-request`.
 
+Merge Changes comparisons get three more calls. `conflicts(path)` lists a working file's conflict regions and needs no trust. `resolveConflict({ path, index, choice, shown })` rewrites one region with Accept Current, Accept Incoming or Accept Both through `ctx.fs`, guarded by the file's version, and fails with `scm/patch-failed` when the file no longer holds the region shown. `markResolved([{ path, remove? }])` refuses a kept file that still holds markers with `scm/markers-remain`, then stages kept paths with `git add` and removes the others with `git rm`. Both writes need trust.
+
 Every write except `init` and the trust pair fails with `scm/untrusted` until the workspace is trusted. Git failures map to `scm/index-locked`, `scm/nothing-to-commit`, `scm/checkout-would-overwrite`, `scm/conflict`, `scm/auth-failed`, `scm/push-rejected`, `scm/no-upstream`, `scm/timeout` or `scm/failed`, with Git's message and any credentials removed from it.
 
 -----

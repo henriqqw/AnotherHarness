@@ -33,7 +33,7 @@ kind: "package-reference"
 - **比较类型**——kind 为 `scm-diff`，id 为 `@squidharness/squid-client-ui-sidebar-source-control/diff`，band 为 `builtin`，认领 `squid-resource://scm-diff/session/<会话>/<侧>/<路径>[/<来源>]`。其标题是文件名与侧，与 VS Code 命名比较的方式一致：`a.ts (工作树)`、`a.ts (索引)`、`a.ts (合并)`、`a.ts (提交 abc1234)`；提交的比较在侧之后加上提交，`…/commit/<哈希>/<路径>[/<来源>]`。
 - **提交类型**——kind 为 `scm-commit`，id 为 `@squidharness/squid-client-ui-sidebar-source-control/commit`，band 为 `builtin`，认领 `squid-resource://scm-commit/session/<会话>/<哈希>`；标题为 `提交 abc1234`。
 
-`src/client/` 下的源文件：`definition.tsx`（两种类型）、`remote.ts`（Host 调用）、`diff-address.ts`（比较地址）、`DiffBody.tsx`（比较）、`DiffSelection.tsx` 与 `selection.ts`（其块与行操作）、`model.ts`（分组、字母、色调、文件夹树与键盘移动）、`ScmTree.tsx`（作为 ARIA 树的行）、`view-state.ts`（列表/树选择与标签计数）、`SourceControlBody.tsx`（绘制内容与它运行的操作）、`CommitBox.tsx`（提交框与主按钮）、`BranchPicker.tsx`（分支选择器）、`ScmDialogs.tsx`（确认、信任与发布对话框）、`ScmGraph.tsx` 与 `graph.ts`（图形及其通道布局）、`CommitBody.tsx`（提交标签页）、`SourceControlTitle.tsx`（标签标题）、`locales.ts`（文案）与 `index.ts`（接线）。
+`src/client/` 下的源文件：`definition.tsx`（两种类型）、`remote.ts`（Host 调用）、`diff-address.ts`（比较地址）、`DiffBody.tsx`（比较）、`DiffSelection.tsx` 与 `selection.ts`（其块与行操作）、`DiffConflicts.tsx`（其冲突操作）、`guarded.tsx`（它们共用的信任询问与失败提示）、`model.ts`（分组、字母、色调、文件夹树与键盘移动）、`ScmTree.tsx`（作为 ARIA 树的行）、`view-state.ts`（列表/树选择与标签计数）、`SourceControlBody.tsx`（绘制内容与它运行的操作）、`CommitBox.tsx`（提交框与主按钮）、`BranchPicker.tsx`（分支选择器）、`ScmDialogs.tsx`（确认、信任与发布对话框）、`ScmGraph.tsx` 与 `graph.ts`（图形及其通道布局）、`CommitBody.tsx`（提交标签页）、`SourceControlTitle.tsx`（标签标题）、`locales.ts`（文案）与 `index.ts`（接线）。
 
 -----
 
@@ -73,6 +73,8 @@ kind: "package-reference"
 
 在“更改”中，每个块标题提供**暂存块**与**放弃块**，在“暂存的更改”中提供**取消暂存块**。已更改行号上方的方块用于选择该行，按住 Shift 会选择同一块中从上次按下的行到此行的所有更改；随后一个工具栏提供**暂存所选行**、**放弃所选行**或**取消暂存所选行**。放弃会先询问，仓库未受信任时暂存与放弃会请求信任，未跟踪的文件不提供操作。若自读取比较以来文件已更改，标签页会说明并重新读取。
 
+合并更改的比较在块上方列出每个冲突，包括其行范围、当前与传入两侧，以及**采用当前更改**、**采用传入的更改**与**保留双方更改**；选择会在工作文件中重写该冲突。没有标记后，**标记为已解决**会暂存该文件，使其离开合并更改。一方删除的文件提供**保留文件**与**删除文件**，删除会先询问。这些操作与其他操作一样会请求信任。
+
 -----
 
 <a id="model-experience"></a>
@@ -89,7 +91,8 @@ kind: "package-reference"
 <a id="known-limitations-and-deferred-work"></a>
 
 - **单选**——操作作用于一行、一个文件夹或一个分组；不提供多选。
-- **没有冲突操作或消息生成**——见 [规格 0007](../../../specs/workspace/0007-source-control-follow-ups.md) 的后续步骤。
+- **没有三方合并编辑器**——冲突在比较中逐个区域解决；结果窗格属于后续规格。
+- **没有消息生成**——见 [规格 0007](../../../specs/workspace/0007-source-control-follow-ups.md) 的最后一步。
 - **通过控件选择行**——比较中的文本选择不会像 VS Code 编辑器那样选择行。
 - **图形只显示一个分支**——它显示当前分支及其上游，而不是所有分支。
 - **比较可能滞后于编辑**——编辑已修改的文件不会改变状态，因此已打开的比较会在窗口重新获得焦点或刷新时显示该编辑。

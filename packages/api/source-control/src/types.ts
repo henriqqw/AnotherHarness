@@ -1,9 +1,12 @@
 /** Browser-safe values of the `sourceControl` Remote namespace. */
-import type { ScmCommit, ScmFileDiff, ScmRepositoryStatus, ScmUnavailable } from '@squidharness/squid-source-control/types'
+import type {
+  ScmCommit, ScmConflictChoice, ScmConflictRegion, ScmFileDiff, ScmRepositoryStatus, ScmUnavailable,
+} from '@squidharness/squid-source-control/types'
 
 export type {
-  ScmCommit, ScmCommitFile, ScmConflict, ScmDiffHunk, ScmDiffRequest, ScmDiffSide, ScmEntry, ScmFileDiff, ScmGroups, ScmHead,
-  ScmHunkSelection, ScmInProgress, ScmRepositoryStatus, ScmSelectionAction, ScmSelectionRequest, ScmStatus, ScmUnavailable,
+  ScmCommit, ScmCommitFile, ScmConflict, ScmConflictChoice, ScmConflictRegion, ScmDiffHunk, ScmDiffRequest, ScmDiffSide, ScmEntry,
+  ScmFileDiff, ScmGroups, ScmHead, ScmHunkSelection, ScmInProgress, ScmRepositoryStatus, ScmResolveTarget, ScmSelectionAction,
+  ScmSelectionRequest, ScmStatus, ScmUnavailable,
 } from '@squidharness/squid-source-control/types'
 
 /** A repository's status with the workspace's trust decision. */
@@ -95,6 +98,26 @@ export interface ScmHistory {
   readonly more: boolean
 }
 
+/** A working file's conflict regions, or why it has none to list. */
+export type ScmConflictRead =
+  | { readonly kind: 'conflicts'; readonly regions: readonly ScmConflictRegion[] }
+  /** The file is gone, as when one side deleted it. */
+  | { readonly kind: 'missing' }
+  /** The file is not text, or larger than `diffMaxFileBytes`. */
+  | { readonly kind: 'binary' }
+  | { readonly kind: 'oversized' }
+
+/** One Accept Current, Accept Incoming or Accept Both. */
+export interface ScmConflictResolution {
+  /** Slash-separated path relative to the repository root. */
+  readonly path: string
+  /** The region's index among the file's regions. */
+  readonly index: number
+  readonly choice: ScmConflictChoice
+  /** The region as the tab showed it; the file must still hold it at that index. */
+  readonly shown: ScmConflictRegion
+}
+
 declare module '@squidharness/squid-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** No usable git executable on the Host. */
@@ -119,6 +142,8 @@ declare module '@squidharness/squid-typert-protocol' {
     'scm/no-upstream': Record<string, never>
     /** Git refused a block or line patch, or the comparison changed since it was shown; the view reads it again. */
     'scm/patch-failed': Record<string, never>
+    /** A file marked resolved still holds conflict markers. */
+    'scm/markers-remain': Record<string, never>
     /** The command ran out of time. */
     'scm/timeout': Record<string, never>
     /** Git failed; the message is Git's own, trimmed and with credential-shaped text removed. */

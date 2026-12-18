@@ -7,8 +7,8 @@
  */
 import type { ClientRemote } from '@squidharness/squid-api-remotes/client'
 import type {
-  ScmCheckoutInput, ScmCommitFile, ScmCommitInput, ScmDiffRequest, ScmDiffResult, ScmDiscardTarget, ScmHistory, ScmPathTarget, ScmPushInput,
-  ScmRefList, ScmSelectionRequest, ScmSnapshot,
+  ScmCheckoutInput, ScmCommitFile, ScmCommitInput, ScmConflictRead, ScmConflictResolution, ScmDiffRequest, ScmDiffResult,
+  ScmDiscardTarget, ScmHistory, ScmPathTarget, ScmPushInput, ScmRefList, ScmResolveTarget, ScmSelectionRequest, ScmSnapshot,
 } from '@squidharness/squid-api-source-control/types'
 import type { SessionId } from '@squidharness/squid-session/types'
 
@@ -26,6 +26,8 @@ export type ScmOperation =
   | { readonly kind: 'unstage'; readonly paths: readonly ScmPathTarget[] }
   | { readonly kind: 'discard'; readonly paths: readonly ScmDiscardTarget[] }
   | { readonly kind: 'applySelection'; readonly request: ScmSelectionRequest }
+  | { readonly kind: 'resolveConflict'; readonly resolution: ScmConflictResolution }
+  | { readonly kind: 'markResolved'; readonly targets: readonly ScmResolveTarget[] }
   | { readonly kind: 'commit'; readonly input: ScmCommitInput }
   | { readonly kind: 'undoLastCommit' }
   | { readonly kind: 'checkout'; readonly input: ScmCheckoutInput; readonly stash: boolean }
@@ -81,6 +83,13 @@ export interface SourceControlInjected {
    */
   readonly commitChanges: (sessionId: SessionId, hash: string) => Promise<readonly ScmCommitFile[] | undefined>
   /**
+   * List a working file's conflict regions.
+   * @param sessionId - the Session whose workspace holds the repository.
+   * @param path - the repository-relative path.
+   * @returns the regions, or undefined when the call failed.
+   */
+  readonly conflicts: (sessionId: SessionId, path: string) => Promise<ScmConflictRead | undefined>
+  /**
    * Run one operation on the repository.
    * @param sessionId - the Session whose workspace holds the repository.
    * @param operation - what to run.
@@ -93,12 +102,12 @@ export interface SourceControlInjected {
 
 /** The Remote methods each operation maps to. */
 type OperationMethod =
-  | 'trust' | 'revokeTrust' | 'init' | 'stage' | 'unstage' | 'discard' | 'applySelection' | 'commit' | 'undoLastCommit' | 'checkout' | 'fetch' | 'pull'
+  | 'trust' | 'revokeTrust' | 'init' | 'stage' | 'unstage' | 'discard' | 'applySelection' | 'resolveConflict' | 'markResolved' | 'commit' | 'undoLastCommit' | 'checkout' | 'fetch' | 'pull'
   | 'push' | 'sync' | 'stash' | 'stashPop' | 'abortOperation' | 'continueOperation'
 
 /** The slice of the Client Remote the view calls. */
 export type SourceControlRemote = Pick<ClientRemote, '$stream'> & {
-  readonly sourceControl: Pick<ClientRemote['sourceControl'], 'follow' | 'refresh' | 'diff' | 'refs' | 'history' | 'commitChanges' | OperationMethod>
+  readonly sourceControl: Pick<ClientRemote['sourceControl'], 'follow' | 'refresh' | 'diff' | 'refs' | 'history' | 'commitChanges' | 'conflicts' | OperationMethod>
 }
 
 /** The outcome of a Remote call that returns nothing. */
@@ -117,6 +126,8 @@ function callOperation(remote: SourceControlRemote['sourceControl'], id: Session
     case 'unstage': return remote.unstage(id, operation.paths)
     case 'discard': return remote.discard(id, operation.paths)
     case 'applySelection': return remote.applySelection(id, operation.request)
+    case 'resolveConflict': return remote.resolveConflict(id, operation.resolution)
+    case 'markResolved': return remote.markResolved(id, operation.targets)
     case 'commit': return remote.commit(id, operation.input)
     case 'checkout': return remote.checkout(id, operation.input, operation.stash)
     case 'push': return remote.push(id, operation.input)
@@ -182,6 +193,10 @@ export function sourceControlCalls(remote: SourceControlRemote): SourceControlIn
     },
     commitChanges: async (sessionId, hash) => {
       const result = await remote.sourceControl.commitChanges(sessionId, hash)
+      return result.ok ? result.value : undefined
+    },
+    conflicts: async (sessionId, path) => {
+      const result = await remote.sourceControl.conflicts(sessionId, path)
       return result.ok ? result.value : undefined
     },
     operate: async (sessionId, operation) => {

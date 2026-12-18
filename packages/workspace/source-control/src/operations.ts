@@ -35,6 +35,7 @@ export type ScmFailureCode =
   | 'scm/push-rejected'
   | 'scm/no-upstream'
   | 'scm/patch-failed'
+  | 'scm/markers-remain'
   | 'scm/timeout'
   | 'scm/failed'
 

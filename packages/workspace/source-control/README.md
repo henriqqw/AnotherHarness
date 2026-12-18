@@ -19,6 +19,7 @@ Reads a repository's git status for Source Control views without running any com
 - [Operations](#operations)
 - [History](#history)
 - [Block and line actions](#block-and-line-actions)
+- [Conflict markers](#conflict-markers)
 - [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
 - [Dev Note](#dev-note)
 
@@ -78,6 +79,13 @@ The Source Control Graph ([spec 0007](../../../specs/workspace/0007-source-contr
 ## Block and line actions
 
 `selectionCommand(git, repository, request, readWorking, options, signal)` turns a comparison's block or line action ([spec 0007](../../../specs/workspace/0007-source-control-follow-ups.md)) into one `git apply` with its patch on standard input. It reads both sides afresh with `readDiffSides` (the reader behind `readFileDiff`), checks with `pickedLines` that every picked hunk is still the hunk shown (otherwise `scm/patch-failed`), and computes with `applyPickedLines` the text the target should hold: stage applies the picks to the index's text, while unstage and discard revert them in the index's or the working file's text. An unpicked removal keeps its line and an unpicked addition is left out; a missing final newline and carriage returns are kept. `textPatch` writes the patch from the target's current text, so Git refuses it if the target moved; stage and unstage add `--cached`. A request that picks no change, a context line, an untracked file or a rename in Changes throws `InvalidSelectionError`.
+
+-----
+
+<a id="conflict-markers"></a>
+## Conflict markers
+
+`parseConflicts(text)` lists the conflict regions Git writes into a working file ([spec 0007](../../../specs/workspace/0007-source-control-follow-ups.md)): `<<<<<<< current`, an optional diff3 `||||||| base`, `=======` and `>>>>>>> incoming`, with exactly seven marker characters. A region the file does not close is ignored, and an opening inside an open region starts it again. `resolveConflict(text, index, choice)` keeps the current side, the incoming side, or both (current first), drops the markers and the base, and leaves every other byte alone, carriage returns included; it throws `ConflictChangedError` when the index names no region. `sameConflict` compares a region with the one a tab showed, and `markResolvedPlan` builds one `git add` for kept paths and one `git rm` for removed ones.
 
 -----
 

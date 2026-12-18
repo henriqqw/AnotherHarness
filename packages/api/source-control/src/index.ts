@@ -21,13 +21,14 @@ import type { Context } from '@squidharness/cordis'
 import z from '@squidharness/schemastery'
 import type {} from '@squidharness/squid-agent'
 import type { WorkspaceFileScope } from '@squidharness/squid-api-workspace-files'
-import { FsError } from '@squidharness/squid-fs'
+import { FsError, type FsTarget, type FsVersion } from '@squidharness/squid-fs'
 import type {} from '@squidharness/squid-session'
 import {
   ABORT_ARGS, AHEAD_BEHIND_ARGS, checkoutArgs, commitFilesArgs, historyArgs, isCommitHash, parseAheadBehind, parseCommitFiles,
   parseHistory, classifyText, commitCommand, CONTINUE_ARGS, CONTINUE_ENV, discardPlan, GIT_READ_ENV, groupRecords, parseRefs,
   pushArgs, readFileDiff, readInProgress, readRepositoryContext, readStatusRecords, REFS_QUERY, RepositoryQueue, resolveGitExecutable,
-  InvalidSelectionError, runOperation, ScmOperationError, selectionCommand, stageArgs, stashArgs, StatusOutputTooLargeError,
+  ConflictChangedError, InvalidSelectionError, isRepositoryPath, markResolvedPlan, parseConflicts, resolveConflict, runOperation,
+  sameConflict, ScmOperationError, selectionCommand, stageArgs, stashArgs, StatusOutputTooLargeError,
   SubprocessGitRunner, TrustStore, unstageArgs,
   UnsafeRepositoryPathError, type DiffSideContent, type GitCommandRunner, type RepositoryContext, type TrustFileIo,
 } from '@squidharness/squid-source-control'
@@ -37,7 +38,7 @@ import type { WorkspaceRegistry } from '@squidharness/squid-workspace'
 import { followRepository, type SnapshotRead } from './follow.ts'
 import type {
   ScmCheckoutInput, ScmCommitFile, ScmCommitInput, ScmDiffRequest, ScmHistory, ScmDiffResult, ScmDiscardTarget, ScmPathTarget,
-  ScmPushInput, ScmRefList, ScmSelectionRequest, ScmSnapshot,
+  ScmConflictRead, ScmConflictResolution, ScmPushInput, ScmRefList, ScmResolveTarget, ScmSelectionRequest, ScmSnapshot,
 } from './types.ts'
 
 export type * from './types.ts'
@@ -334,6 +335,72 @@ export class SourceControl extends TypertRemoteService {
   }
 
   /**
+   * List a working file's conflict regions for the Merge Changes comparison. It
+   * only reads the file, so it needs no trust.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param path - the repository-relative path.
+   * @param signal - caller lifetime.
+   * @returns the regions, or why the file has none to list.
+   * @throws RemoteError `gateway/bad-request` for an unsafe path, or `scm/git-missing` / `scm/not-a-repository`.
+   */
+  @Remote
+  async conflicts(workspaceFileScope: WorkspaceFileScope, path: string, signal: AbortSignal): Promise<ScmConflictRead> {
+    if (!isRepositoryPath(path)) throw new RemoteError('gateway/bad-request', 'the path must stay inside the repository', {})
+    const target = await this.locate(workspaceFileScope.workspaceRoot, signal)
+    const side = await this.readWorking(target.repository.root, path, this.config.diffMaxFileBytes, target.signal)
+    if (side.kind !== 'text') return { kind: side.kind }
+    return { kind: 'conflicts', regions: parseConflicts(side.text) }
+  }
+
+  /**
+   * Accept Current, Accept Incoming or Accept Both for one conflict region,
+   * rewriting the working file in place (specs/workspace/0007 AC-6). The file
+   * must still hold the region the tab showed, and the write is refused if the
+   * file changes between reading and writing.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param resolution - the path, the region's index, the choice and the region as shown.
+   * @param signal - caller lifetime.
+   * @throws RemoteError `gateway/bad-request` for an unsafe path, `scm/untrusted` before trust, or `scm/patch-failed` when the
+   * file changed.
+   */
+  @Remote
+  async resolveConflict(workspaceFileScope: WorkspaceFileScope, resolution: ScmConflictResolution, signal: AbortSignal): Promise<void> {
+    const { path, index, choice, shown } = resolution
+    if (!isRepositoryPath(path)) throw new RemoteError('gateway/bad-request', 'the path must stay inside the repository', {})
+    await this.operate(workspaceFileScope, signal, true, async (target) => {
+      const file = await this.readGuarded(target.repository.root, path, target.signal)
+      const region = parseConflicts(file.text)[index]
+      if (region === undefined || !sameConflict(region, shown)) {
+        throw new ScmOperationError('scm/patch-failed', 'The file changed since its conflicts were read.')
+      }
+      await this.writeGuarded(file, resolveConflict(file.text, index, choice), target.signal)
+    })
+  }
+
+  /**
+   * Mark conflict paths resolved: kept paths are staged with `git add` once no
+   * markers remain, and removed paths (a file one side deleted) with `git rm`.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param targets - the paths, each kept or removed.
+   * @param signal - caller lifetime.
+   * @throws RemoteError `gateway/bad-request` for an unsafe path, `scm/untrusted` before trust, `scm/markers-remain` when a kept
+   * file still holds a conflict region, or the `scm/*` code of Git's failure.
+   */
+  @Remote
+  async markResolved(workspaceFileScope: WorkspaceFileScope, targets: readonly ScmResolveTarget[], signal: AbortSignal): Promise<void> {
+    const plan = markResolvedPlan(targets)
+    await this.operate(workspaceFileScope, signal, true, async (target, run) => {
+      for (const { path } of targets.filter(entry => entry.remove !== true)) {
+        const side = await this.readWorking(target.repository.root, path, this.config.diffMaxFileBytes, target.signal)
+        if (side.kind === 'text' && parseConflicts(side.text).length > 0) {
+          throw new ScmOperationError('scm/markers-remain', `${path} still has conflict markers.`)
+        }
+      }
+      for (const args of plan) await run(args)
+    })
+  }
+
+  /**
    * Commit the staged changes, with the message on standard input.
    * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
    * @param input - message and amend flag.
@@ -601,6 +668,7 @@ export class SourceControl extends TypertRemoteService {
       return await work()
     } catch (error) {
       if (error instanceof ScmOperationError) throw new RemoteError(error.code, error.message, {})
+      if (error instanceof ConflictChangedError) throw new RemoteError('scm/patch-failed', error.message, {})
       if (error instanceof UnsafeRepositoryPathError || error instanceof InvalidSelectionError) {
         throw new RemoteError('gateway/bad-request', error.message, {})
       }
@@ -711,6 +779,51 @@ export class SourceControl extends TypertRemoteService {
     } catch (error) {
       if (error instanceof FsError && error.code === 'FS_TOO_LARGE') return { kind: 'oversized' }
       if (error instanceof FsError && error.code === 'FS_NOT_FOUND') return { kind: 'missing' }
+      throw error
+    }
+  }
+
+  /**
+   * Read a working file for a rewrite, with the version that guards the write.
+   * @param cwd - the repository root.
+   * @param path - repository-relative path, already checked.
+   * @param signal - cancellation.
+   * @returns the resolved target, its text and its version.
+   * @throws ScmOperationError `scm/patch-failed` when the path is not a regular UTF-8 text file within the size bound.
+   */
+  private async readGuarded(
+    cwd: string, path: string, signal: AbortSignal,
+  ): Promise<{ target: FsTarget; text: string; version?: FsVersion }> {
+    const info = await this.ctx.fs.lstat(path, { cwd }, signal)
+    if (info?.type !== 'file') throw new ScmOperationError('scm/patch-failed', `${path} is not a regular file.`)
+    const target = await this.ctx.fs.resolve(path, { cwd, signal })
+    // The version is taken first, so a change between this read and the write is refused by the guard.
+    const version = (await this.ctx.fs.stat(target, signal))?.version
+    let text: string
+    try {
+      text = new TextDecoder('utf-8', { fatal: true }).decode(await this.ctx.fs.readBytes(target, signal, this.config.diffMaxFileBytes))
+    } catch (error) {
+      if (error instanceof FsError || error instanceof TypeError) throw new ScmOperationError('scm/patch-failed', `${path} cannot be read as text.`)
+      throw error
+    }
+    return { target, text, ...version === undefined ? {} : { version } }
+  }
+
+  /**
+   * Write a file read by {@link SourceControl.readGuarded}, refusing when it changed since.
+   * @param file - the read file.
+   * @param text - the new text.
+   * @param signal - cancellation.
+   * @throws ScmOperationError `scm/patch-failed` when the file changed.
+   */
+  private async writeGuarded(file: { target: FsTarget; version?: FsVersion }, text: string, signal: AbortSignal): Promise<void> {
+    try {
+      await this.ctx.fs.writeText(file.target, text, file.version === undefined ? undefined : { kind: 'replaceIfVersion', version: file.version },
+        signal)
+    } catch (error) {
+      if (error instanceof FsError && error.code === 'FS_STALE_VERSION') {
+        throw new ScmOperationError('scm/patch-failed', 'The file changed since its conflicts were read.')
+      }
       throw error
     }
   }

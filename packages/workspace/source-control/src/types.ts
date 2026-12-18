@@ -150,6 +150,35 @@ export interface ScmSelectionRequest {
   readonly selection: readonly ScmHunkSelection[]
 }
 
+/** Which side of a conflict to keep: Accept Current, Accept Incoming or Accept Both (current, then incoming). */
+export type ScmConflictChoice = 'current' | 'incoming' | 'both'
+
+/** One conflict region of a working file, as the comparison tab lists it. */
+export interface ScmConflictRegion {
+  /** 1-based line of the `<<<<<<<` marker. */
+  readonly start: number
+  /** 1-based line of the `>>>>>>>` marker. */
+  readonly end: number
+  /** The text after `<<<<<<<`, such as `HEAD`. */
+  readonly currentLabel: string
+  /** The text after `>>>>>>>`, such as the merged branch. */
+  readonly incomingLabel: string
+  /** The current side's lines, without line terminators. */
+  readonly current: readonly string[]
+  /** The common ancestor's lines, when the file was written with diff3 markers. */
+  readonly base?: readonly string[]
+  /** The incoming side's lines, without line terminators. */
+  readonly incoming: readonly string[]
+}
+
+/** A conflict path to mark resolved: kept as the working tree holds it, or removed (a file one side deleted). */
+export interface ScmResolveTarget {
+  /** Slash-separated path relative to the repository root. */
+  readonly path: string
+  /** Remove the path instead of keeping it. */
+  readonly remove?: boolean
+}
+
 /** A file comparison, in the shape the workspace-changes review renders. */
 export type ScmFileDiff =
   | {

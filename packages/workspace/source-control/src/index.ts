@@ -3,9 +3,12 @@
  * the repository chose: the hardened read settings, the `git status
  * --porcelain=v2` parser, VS Code's Merge / Staged / Changes grouping, the
  * file comparison a row opens, the Graph's history, the block and line
- * actions of a comparison, and the operations a view starts (with their
+ * actions of a comparison, conflict markers, and the operations a view starts (with their
  * queue, failure codes and trust store).
  */
+export {
+  ConflictChangedError, markResolvedPlan, parseConflicts, resolveConflict, sameConflict,
+} from './conflicts.ts'
 export {
   classifyText, compareText, isRepositoryPath, readBlob, readDiffSides, readFileDiff, UnsafeRepositoryPathError,
 } from './diff.ts'
@@ -38,6 +41,7 @@ export type {
   GitCommandOptions, GitCommandResult, GitCommandRunner, RepositoryContext, StatusReadOptions, StatusRecords,
 } from './status.ts'
 export type {
-  ScmCommit, ScmCommitFile, ScmConflict, ScmDiffHunk, ScmDiffRequest, ScmDiffSide, ScmEntry, ScmFileDiff, ScmGroups, ScmHead,
-  ScmHunkSelection, ScmInProgress, ScmRepositoryStatus, ScmSelectionAction, ScmSelectionRequest, ScmStatus, ScmUnavailable,
+  ScmCommit, ScmCommitFile, ScmConflict, ScmConflictChoice, ScmConflictRegion, ScmDiffHunk, ScmDiffRequest, ScmDiffSide, ScmEntry,
+  ScmFileDiff, ScmGroups, ScmHead, ScmHunkSelection, ScmInProgress, ScmRepositoryStatus, ScmResolveTarget, ScmSelectionAction,
+  ScmSelectionRequest, ScmStatus, ScmUnavailable,
 } from './types.ts'

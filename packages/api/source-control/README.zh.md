@@ -49,6 +49,8 @@ kind: "package-reference"
 
 `applySelection({ path, origPath?, action, selection })` 以 `git apply` 暂存、取消暂存或放弃比较中的一个块或所选行。每个所选块都附带显示时的块；重新读取的结果不同或 Git 拒绝补丁时，调用以 `scm/patch-failed` 失败，视图会重新读取比较。取消暂存只改动索引，无需信任；暂存与放弃与其整文件形式一样需要信任。未指向任何更改的选择以 `gateway/bad-request` 失败。
 
+合并更改的比较还有三个调用。`conflicts(path)` 列出工作文件的冲突区域，无需信任。`resolveConflict({ path, index, choice, shown })` 通过 `ctx.fs` 以“采用当前更改”“采用传入的更改”或“保留双方更改”重写一个区域，由文件版本守护；文件不再包含显示的区域时以 `scm/patch-failed` 失败。`markResolved([{ path, remove? }])` 在保留的文件仍有标记时以 `scm/markers-remain` 拒绝，然后用 `git add` 暂存保留的路径，用 `git rm` 删除其余路径。两个写入操作都需要信任。
+
 除 `init` 与信任两个方法外，所有写入在工作区受信任之前都以 `scm/untrusted` 失败。Git 失败映射为 `scm/index-locked`、`scm/nothing-to-commit`、`scm/checkout-would-overwrite`、`scm/conflict`、`scm/auth-failed`、`scm/push-rejected`、`scm/no-upstream`、`scm/timeout` 或 `scm/failed`，并附带去除了凭据的 Git 消息。
 
 -----

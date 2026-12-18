@@ -33,7 +33,7 @@ See a Session workspace's git changes the way VS Code's Source Control view show
 - **The comparison type** — kind `scm-diff`, id `@squidharness/squid-client-ui-sidebar-source-control/diff`, band `builtin`, claiming `squid-resource://scm-diff/session/<session>/<side>/<path>[/<source>]`. Its title is the file name and the side, as VS Code names a comparison: `a.ts (Working Tree)`, `a.ts (Index)`, `a.ts (Merge)`, `a.ts (Commit abc1234)`; a commit's comparison adds the commit after its side, `…/commit/<hash>/<path>[/<source>]`.
 - **The commit type** — kind `scm-commit`, id `@squidharness/squid-client-ui-sidebar-source-control/commit`, band `builtin`, claiming `squid-resource://scm-commit/session/<session>/<hash>`; the title is `Commit abc1234`.
 
-Source files under `src/client/`: `definition.tsx` (both types), `remote.ts` (the Host calls), `diff-address.ts` (comparison addresses), `DiffBody.tsx` (the comparison), `DiffSelection.tsx` and `selection.ts` (its block and line actions), `model.ts` (groups, letters, tones, the folder tree and keyboard moves), `ScmTree.tsx` (the rows as an ARIA tree), `view-state.ts` (the list/tree choice and the chip count), `SourceControlBody.tsx` (what it draws and the operations it runs), `CommitBox.tsx` (the commit box and primary button), `BranchPicker.tsx` (the branch picker), `ScmDialogs.tsx` (the confirmation, trust and publish dialogs), `ScmGraph.tsx` and `graph.ts` (the Graph and its lane layout), `CommitBody.tsx` (the commit tab), `SourceControlTitle.tsx` (the chip title), `locales.ts` (what it says), and `index.ts` (the wiring).
+Source files under `src/client/`: `definition.tsx` (both types), `remote.ts` (the Host calls), `diff-address.ts` (comparison addresses), `DiffBody.tsx` (the comparison), `DiffSelection.tsx` and `selection.ts` (its block and line actions), `DiffConflicts.tsx` (its conflict actions), `guarded.tsx` (the trust question and failure line they share), `model.ts` (groups, letters, tones, the folder tree and keyboard moves), `ScmTree.tsx` (the rows as an ARIA tree), `view-state.ts` (the list/tree choice and the chip count), `SourceControlBody.tsx` (what it draws and the operations it runs), `CommitBox.tsx` (the commit box and primary button), `BranchPicker.tsx` (the branch picker), `ScmDialogs.tsx` (the confirmation, trust and publish dialogs), `ScmGraph.tsx` and `graph.ts` (the Graph and its lane layout), `CommitBody.tsx` (the commit tab), `SourceControlTitle.tsx` (the chip title), `locales.ts` (what it says), and `index.ts` (the wiring).
 
 -----
 
@@ -73,6 +73,8 @@ The tab compares the group's two sides: Changes compare the index with the worki
 
 In Changes each hunk header offers **Stage Block** and **Discard Block**, and in Staged Changes **Unstage Block**. The square over a changed line's number picks it, and Shift picks every change from the last pressed line in the same hunk; a bar then offers **Stage Selected Lines**, **Discard Selected Lines** or **Unstage Selected Lines**. Discard asks first, stage and discard ask for trust when the repository has none, and an untracked file offers no action. When the file changed since the comparison was read, the tab says so and reads it again.
 
+A Merge Changes comparison lists each conflict above the hunks, with its lines, its current and incoming sides and **Accept Current**, **Accept Incoming** and **Accept Both**; a choice rewrites that conflict in the working file. Once no markers remain, **Mark as Resolved** stages the file and it leaves Merge Changes. A file one side deleted offers **Keep File** and **Delete File**, and Delete asks first. These actions ask for trust like the others.
+
 -----
 
 <a id="model-experience"></a>
@@ -89,7 +91,8 @@ None; snapshots travel over the Remote and assemble no model request.
 <a id="known-limitations-and-deferred-work"></a>
 
 - **Single selection** — actions apply to one row, folder or group; multi-select is not offered.
-- **No conflict actions or message generation** — the later steps of [spec 0007](../../../specs/workspace/0007-source-control-follow-ups.md).
+- **No three-way merge editor** — conflicts are resolved one region at a time from the comparison; a result pane is a later spec.
+- **No message generation** — the last step of [spec 0007](../../../specs/workspace/0007-source-control-follow-ups.md).
 - **Lines are picked with their controls** — a text selection in the comparison does not pick lines, as it does in VS Code's editor.
 - **One branch in the Graph** — it shows the current branch and its upstream, not every branch.
 - **A comparison can lag an edit** — editing a file that is already modified leaves the status unchanged, so an open comparison shows the edit when the window regains focus or on refresh.

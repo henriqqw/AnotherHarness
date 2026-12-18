@@ -4,11 +4,12 @@
  * Session, the group's side and the path; the body reads the comparison from
  * the Host, and reads it again whenever the repository's status changes, the
  * window regains focus, or the page refresh command runs. Changes and Staged
- * Changes comparisons carry block and line actions (`DiffSelection.tsx`).
+ * Changes comparisons carry block and line actions (`DiffSelection.tsx`), and
+ * a Merge Changes comparison its conflict actions (`DiffConflicts.tsx`).
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { ScmDiffResult } from '@squidharness/squid-api-source-control/types'
+import type { ScmConflict, ScmDiffResult } from '@squidharness/squid-api-source-control/types'
 import type { ChangesDiffState } from '@squidharness/squid-client-ui-deliverables/client'
 import { FileDiff } from '@squidharness/squid-client-ui-deliverables/client'
 import {
@@ -18,7 +19,9 @@ import type { PropsLocale, PropsRuntime, TranslateNS } from '@squidharness/squid
 import { fileAddressFor } from '@squidharness/squid-util-workspace-path'
 import { diffSideLabel } from './definition.tsx'
 import { parseScmDiffAddress } from './diff-address.ts'
+import { useDiffConflicts } from './DiffConflicts.tsx'
 import { useDiffSelection } from './DiffSelection.tsx'
+import { useGuardedOperation } from './guarded.tsx'
 import { absolutePathOf } from './model.ts'
 import type { SourceControlInjected } from './remote.ts'
 import { statusLine } from './SourceControlBody.tsx'
@@ -61,7 +64,7 @@ export function diffStateOf(
 }
 
 /** One Source Control comparison tab. */
-export function DiffBody({ useTabInfo, useSessions, follow, diff, operate, diffT, t }: DiffBodyProps): ReactNode {
+export function DiffBody({ useTabInfo, useSessions, follow, diff, conflicts, operate, diffT, t }: DiffBodyProps): ReactNode {
   const { tab } = useTabInfo()
   const { signal, navigation } = tab
   const coordinates = useMemo(() => parseScmDiffAddress(navigation.address), [navigation.address])
@@ -73,6 +76,8 @@ export function DiffBody({ useTabInfo, useSessions, follow, diff, operate, diffT
   // Paths are relative to the repository root, which may lie above the Session's working directory.
   const [root, setRoot] = useState<string | undefined>()
   const [trusted, setTrusted] = useState(false)
+  // The path's Merge Changes entry code, while it is in Merge Changes.
+  const [conflict, setConflict] = useState<ScmConflict | undefined>()
   const latest = useRef(0)
   const path = coordinates?.path
   const side = coordinates?.side
@@ -97,13 +102,14 @@ export function DiffBody({ useTabInfo, useSessions, follow, diff, operate, diffT
         if (snapshot.kind === 'repository') {
           setRoot(snapshot.root)
           setTrusted(snapshot.trusted)
+          setConflict(snapshot.groups.merge.find(entry => entry.path === path)?.conflict)
         }
         load()
       }
     })().catch(() => { /* the supervised stream reports its own terminal failure */ })
     load()
     return () => { controller.abort() }
-  }, [follow, sessionId, signal, load])
+  }, [follow, sessionId, signal, load, path])
   useEffect(() => tab.actions.bindCommands({ refresh: load }), [tab.actions, load])
   useEffect(() => {
     globalThis.addEventListener('focus', load)
@@ -113,10 +119,11 @@ export function DiffBody({ useTabInfo, useSessions, follow, diff, operate, diffT
   const shown = result !== 'loading' && 'state' in result && typeof result.state === 'object' && result.state.kind === 'text'
     ? result.state
     : undefined
-  const selection = useDiffSelection({
-    sessionId, coordinates, diff: shown, trusted, repoName: root?.replaceAll('\\', '/').replace(/\/$/, '').split('/').at(-1) ?? '',
-    operate, reload: load, t,
+  const guarded = useGuardedOperation({
+    sessionId, operate, trusted, repoName: root?.replaceAll('\\', '/').replace(/\/$/, '').split('/').at(-1) ?? '', reload: load, t,
   })
+  const selection = useDiffSelection({ coordinates, diff: shown, guarded, t })
+  const conflictPanel = useDiffConflicts({ sessionId, coordinates, conflict, revision: result, conflicts, guarded, t })
 
   if (coordinates === undefined) return <p className={css.line} data-scm-diff-state="invalid">{t('diff.invalid')}</p>
   const display = coordinates.origPath === undefined ? coordinates.path : `${coordinates.origPath} → ${coordinates.path}`
@@ -151,6 +158,8 @@ export function DiffBody({ useTabInfo, useSessions, follow, diff, operate, diffT
       {result !== 'loading' && 'line' in result
         ? <p className={css.line} data-scm-diff-state="unavailable">{result.line}</p>
         : <>
+          {guarded.chrome}
+          {conflictPanel}
           {selection.chrome}
           <FileDiff state={result === 'loading' ? 'loading' : result.state} split={split} wrap={wrap} t={diffT} retry={load}
             selection={selection.layer} />

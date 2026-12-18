@@ -6,19 +6,13 @@
  * trust when the repository has none; a comparison that changed reads again
  * and says so. Staged Changes offers Unstage; an untracked file offers nothing.
  */
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { SessionListState } from '@squidharness/squid-api-session-controller/client'
-import type { ScmDiffHunk, ScmDiffRequest, ScmDiffResult, ScmSnapshot } from '@squidharness/squid-api-source-control/types'
-import { makeTranslate } from '@squidharness/squid-client-test-runtime'
-import { en as deliverablesEn } from '@squidharness/squid-client-ui-deliverables/src/client/locales.ts'
-import type { PaneId, SidebarRightTabInfo, TabId } from '@squidharness/squid-client-ui-sidebar-right/client'
-import { scmDiffAddress } from '../src/client/diff-address.ts'
-import { DiffBody, type DiffBodyProps } from '../src/client/DiffBody.tsx'
+import { cleanup, screen, within } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
+import type { ScmDiffHunk, ScmDiffResult } from '@squidharness/squid-api-source-control/types'
 import { en } from '../src/client/locales.ts'
-import type { ScmOperation, ScmOperationResult } from '../src/client/remote.ts'
 import { changedBetween, changedLines, selectionActions, selectionRequest, type ScmTextDiff } from '../src/client/selection.ts'
-import { REPOSITORY, SESSION, settle } from './harness.tsx'
+import { dialogCancel, mountDiff, press, type DiffMountOptions } from './diff-harness.tsx'
+import { settle } from './harness.tsx'
 
 afterEach(() => { cleanup() })
 
@@ -29,56 +23,11 @@ function textDiff(overrides: Partial<ScmTextDiff> = {}): ScmTextDiff {
   return { kind: 'text', path: 'src/b.ts', display: 'src/b.ts', before: true, after: true, coarse: false, hunks: [FIRST, SECOND], ...overrides }
 }
 
-function mount(options: {
-  side?: 'working-tree' | 'index'
-  answer?: ScmDiffResult
-  trusted?: boolean
-  results?: ScmOperationResult[]
-} = {}) {
-  const controller = new AbortController()
-  const snapshot: ScmSnapshot = { ...REPOSITORY, trusted: options.trusted ?? true }
-  const follow = vi.fn((_sessionId: unknown, signal: AbortSignal): AsyncIterable<ScmSnapshot> => ({
-    async *[Symbol.asyncIterator]() {
-      yield snapshot
-      await new Promise<void>((resolve) => { signal.addEventListener('abort', () => { resolve() }, { once: true }) })
-    },
-  }))
-  const diff = vi.fn((_sessionId: unknown, _request: ScmDiffRequest) => Promise.resolve(options.answer ?? textDiff()))
-  const results = [...options.results ?? []]
-  const operations: ScmOperation[] = []
-  const operate = vi.fn((_sessionId: unknown, operation: ScmOperation) => {
-    operations.push(operation)
-    return Promise.resolve(results.shift() ?? { ok: true as const })
-  })
-  const address = scmDiffAddress({ sessionId: SESSION, side: options.side ?? 'working-tree', path: 'src/b.ts' })
-  const info: SidebarRightTabInfo = {
-    sidebar: { expanded: true, fullscreen: false },
-    panel: { id: 'pane-1' as PaneId },
-    tab: {
-      id: 'tab-1' as TabId, kind: 'scm-diff', contentId: address, title: 'b.ts', visible: true,
-      navigation: { address, params: undefined, revision: 1 },
-      signal: controller.signal,
-      actions: { bindCommands: vi.fn(() => vi.fn()), openResource: vi.fn(), openTab: vi.fn(), close: vi.fn() },
-    },
-  }
-  const sessions = { byId: { [SESSION]: { cwd: '/work/app' } } } as Pick<SessionListState, 'byId'>
-  const props: Partial<DiffBodyProps> = {
-    useTabInfo: () => info,
-    sessionId: SESSION,
-    useSessions: (<S,>(select: (state: SessionListState) => S) => select(sessions as SessionListState)),
-    follow, diff, operate,
-    refresh: vi.fn(() => Promise.resolve(undefined)),
-    diffT: makeTranslate(deliverablesEn),
-    t: makeTranslate(en),
-  }
-  render(<DiffBody {...props as DiffBodyProps} />)
-  return { diff, operations, stop: () => { controller.abort() } }
+function mount(options: Omit<DiffMountOptions, 'answer'> & { answer?: ScmDiffResult } = {}) {
+  return mountDiff({ answer: textDiff(), ...options })
 }
 
-const click = async (element: HTMLElement, init: { shiftKey?: boolean } = {}) => {
-  await act(async () => { fireEvent.click(element, init) })
-  await settle()
-}
+const click = press
 
 describe('selection helpers', () => {
   it('offers stage and discard in Changes, unstage in Staged Changes, and nothing for untracked or renamed rows', () => {
@@ -132,9 +81,7 @@ describe('block and line actions in a comparison tab', () => {
     await settle()
     await click(screen.getByRole('button', { name: 'Discard Block at line 1' }))
     expect(screen.getByRole('dialog').textContent).toContain('Discard the selected changes in b.ts?')
-    const cancel = document.querySelector<HTMLElement>('[data-scm-dialog-cancel]')
-    if (cancel === null) throw new Error('no Cancel answer')
-    await click(cancel)
+    await click(dialogCancel())
     expect(operations).toEqual([])
     expect(screen.queryByRole('dialog')).toBeNull()
     await click(screen.getByRole('button', { name: 'Discard Block at line 1' }))
@@ -160,7 +107,7 @@ describe('block and line actions in a comparison tab', () => {
     await settle()
     const reads = diff.mock.calls.length
     await click(screen.getByRole('button', { name: 'Stage Block at line 1' }))
-    expect(screen.getByRole('alert').textContent).toBe(en['selection.stale'])
+    expect(screen.getByRole('alert').textContent).toBe(en['action.stale'])
     expect(diff.mock.calls.length).toBeGreaterThan(reads)
     stop()
   })

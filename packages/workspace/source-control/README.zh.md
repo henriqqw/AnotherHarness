@@ -19,6 +19,7 @@ kind: "package-library"
 - [操作](#operations)
 - [历史记录](#history)
 - [块与行操作](#block-and-line-actions)
+- [冲突标记](#conflict-markers)
 - [已知限制与暂缓事项](#known-limitations-and-deferred-work)
 - [开发备注](#dev-note)
 
@@ -78,6 +79,13 @@ kind: "package-library"
 ## 块与行操作
 
 `selectionCommand(git, repository, request, readWorking, options, signal)` 将比较中的块或行操作（[规格 0007](../../../specs/workspace/0007-source-control-follow-ups.md)）转换为一次 `git apply`，补丁通过标准输入传入。它用 `readDiffSides`（`readFileDiff` 背后的读取器）重新读取两侧，用 `pickedLines` 检查每个所选块仍是显示时的块（否则为 `scm/patch-failed`），并用 `applyPickedLines` 计算目标应有的文本：暂存把所选更改应用到索引的文本，取消暂存与放弃则在索引或工作文件的文本中撤消它们。未选中的删除行保留，未选中的新增行省略；缺少的末尾换行和回车符都会保留。`textPatch` 从目标的当前文本写出补丁，因此目标变化时 Git 会拒绝它；暂存与取消暂存加上 `--cached`。未选择任何更改、选择了上下文行、未跟踪文件或“更改”中的重命名的请求会抛出 `InvalidSelectionError`。
+
+-----
+
+<a id="conflict-markers"></a>
+## 冲突标记
+
+`parseConflicts(text)` 列出 Git 写入工作文件的冲突区域（[规格 0007](../../../specs/workspace/0007-source-control-follow-ups.md)）：`<<<<<<< current`、可选的 diff3 `||||||| base`、`=======` 与 `>>>>>>> incoming`，标记字符恰好七个。未闭合的区域会被忽略，在已打开的区域中再次出现开始标记时会重新开始该区域。`resolveConflict(text, index, choice)` 保留当前一侧、传入一侧或双方（当前在前），删除标记与基础部分，其余字节（包括回车符）保持不变；索引不指向任何区域时抛出 `ConflictChangedError`。`sameConflict` 将区域与标签页显示的区域比较，`markResolvedPlan` 为保留的路径构建一次 `git add`，为删除的路径构建一次 `git rm`。
 
 -----
 
