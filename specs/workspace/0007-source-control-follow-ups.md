@@ -1,0 +1,130 @@
+# 0007 — Source Control follow-ups: graph, line staging, conflicts, message generation
+
+| Field | Value |
+| --- | --- |
+| Status | draft |
+| Area | workspace, api, client |
+| Owner | henriqqw |
+| Created | 2026-12-17 |
+| Related | [workspace/0006 Source Control panel](0006-source-control-panel.md) (implementation plan step 5 names these four), [client/0015 GitHub connector](../client/0015-github-connector.md), [privacy/0002](../privacy/0002-user-data-privacy-by-default.md) |
+
+## Problem
+
+Spec 0006 gave SQUID VS Code's Source Control view: groups, whole-file stage, unstage and discard, commits, branches and remotes. Four parts of VS Code's view are still missing, and users who come from VS Code reach for them first:
+
+- **History.** VS Code's Source Control Graph lists the branch's commits, marks the ones the remote has that the branch lacks (incoming) and the ones the branch has that the remote lacks (outgoing), and opens a commit's changes. SQUID shows only `↓n ↑m`, so a user cannot see what a Sync will bring in or send out.
+- **Partial staging.** VS Code stages, unstages or reverts one change block or a selection of lines from the comparison's gutter. SQUID stages whole files, so splitting a file's edits into two commits needs a terminal.
+- **Conflicts.** After a merge, rebase or pull with conflicts, SQUID lists the paths under Merge Changes and compares `HEAD` with the working file, but offers no way to pick a side. The user has to edit the conflict markers by hand.
+- **Commit messages.** VS Code's commit box has a button that drafts a message from the staged changes with a language model. SQUID has the Session's model, but the commit box cannot ask it.
+
+## Goals
+
+- A **Graph** section in the Source Control tab: the current branch's history with its upstream, incoming and outgoing commits marked, each commit opening its changes.
+- **Stage, unstage and discard a change block or selected lines** from a Source Control comparison tab.
+- **Resolve conflicts** in a Merge Changes comparison: Accept Current, Accept Incoming or Accept Both per conflict, then stage the file as resolved.
+- **Generate a commit message** from the staged changes with the Session's model, written into the commit box for the user to edit.
+
+## Non-goals
+
+- A three-way merge editor with a result pane. The marker actions cover the common case; the editor is a later spec.
+- Rewriting history: interactive rebase, squash, reorder, cherry-pick or revert from the graph.
+- Graphs of every branch at once. The graph shows the current branch and its upstream.
+- Generating messages without the user's action, or committing a generated message without the user pressing Commit.
+- Line staging for binary, oversized, submodule or symbolic-link entries.
+
+## User-visible behavior
+
+### Graph
+
+A collapsible **Graph** section sits under the groups, collapsed by default. Each row is a commit: a lane glyph, the subject, the author and a relative date, and ref badges (the branch, its upstream, tags). Commits the upstream has and the branch lacks come first under an **Incoming** marker; commits the branch has and the upstream lacks carry an **Outgoing** marker. The section loads 50 commits and offers **Load more**. Opening a commit opens a tab listing its changed files, each opening a comparison of the commit's parent with the commit. A merge commit compares against its first parent. Fetch, Pull, Push and Sync refresh the section. Nothing in the section reaches the network.
+
+### Line staging
+
+In a Changes comparison, each change block has **Stage Block** and **Discard Block** actions in its gutter, and a line selection adds **Stage Selected Lines** and **Discard Selected Lines**. In a Staged Changes comparison the actions are **Unstage Block** and **Unstage Selected Lines**. A discard of lines confirms first, as a whole-file discard does. After an action the comparison reads again. An untracked file has no block actions; staging it whole is the first step, as in VS Code.
+
+### Conflicts
+
+A Merge Changes comparison of a file with conflict markers shows each conflict with **Accept Current**, **Accept Incoming** and **Accept Both** above it, as VS Code does. Choosing one rewrites that conflict in the working file. When no markers remain, the comparison offers **Mark as Resolved**, which stages the file and moves it out of Merge Changes. A file deleted on one side (`DU`, `UD`) offers **Keep File** and **Delete File** instead.
+
+### Message generation
+
+The commit box has a **Generate Commit Message** button. It sends the staged diff (capped, see Contracts) to the Session's model with a fixed instruction, streams the answer into the box, and can be stopped. The button is disabled when nothing is staged or the Session has no model. The message is never committed by this action.
+
+## Acceptance criteria
+
+- **AC-1** — Given a branch 2 commits ahead of and 3 commits behind its upstream, when the Graph opens, then it lists the 3 incoming commits under Incoming, marks the 2 outgoing commits, and shows the branch and upstream badges, without a fetch.
+- **AC-2** — Given a commit in the Graph, when it is opened, then a tab lists its changed files and each opens a comparison of the first parent with the commit, read through the hardened reader of 0006.
+- **AC-3** — Given a file with two change blocks in Changes, when the user stages one block, then the index holds that block only, the working file is unchanged, and the file appears in both Staged Changes and Changes.
+- **AC-4** — Given a selection of added and removed lines inside one block, when the user stages the selected lines, then only those lines reach the index, and unstaging the same lines from Staged Changes restores the previous index exactly.
+- **AC-5** — Given a selected block in Changes, when the user discards it and confirms, then the working file loses that block only; Cancel changes nothing.
+- **AC-6** — Given a file in Merge Changes with two conflicts, when the user accepts current for the first and both for the second, then the working file holds those choices without markers, and Mark as Resolved stages it.
+- **AC-7** — Given staged changes and a Session with a model, when the user presses Generate Commit Message, then the box fills with the streamed message, Stop ends the stream, and no commit runs; with nothing staged, the button is disabled.
+- **AC-8** — Given the staged diff exceeds `messageDiffMaxBytes`, when a message is generated, then the request holds only the per-file summary and the first `messageDiffMaxBytes` of the diff, and the box says it was truncated.
+- **AC-9** — Given the Graph, line staging and conflict actions, then every visible string and accessible name comes from the locale dictionaries, and each action is reachable by keyboard.
+
+## Contracts
+
+### Library (`@squidharness/squid-source-control`)
+
+- `historyArgs({ limit, skip })` and `parseHistory(stdout)`: `git log --topo-order --format=<NUL-separated hash, parents, author, author date, subject, decorations> -n <limit> --skip <skip> HEAD @{upstream}` under the read hardening. `aheadBehindArgs` uses `git rev-list --left-right HEAD...@{upstream}` to mark incoming and outgoing.
+- `patchForSelection(diff, selection, direction)`: builds a unified patch from a `FileDiff` and a line selection. Stage uses `git apply --cached --recount -`, unstage `git apply --cached --reverse --recount -`, discard `git apply --reverse --recount -`, with the patch on standard input.
+- `parseConflicts(text)` and `resolveConflict(text, index, choice)`, for `<<<<<<<`, `|||||||` (diff3), `=======` and `>>>>>>>` markers, preserving the file's line endings.
+
+### Remote (BFF `sourceControl` namespace)
+
+- `history({ limit, skip })` → `{ commits: ScmCommit[]; incoming: string[]; outgoing: string[]; more: boolean }`.
+- `commitChanges(hash)` → the changed paths of a commit; `diff` gains a `commit` side for `<parent>..<hash>`.
+- `applySelection({ path, side, selection, action: 'stage' | 'unstage' | 'discard' })`; needs trust; runs in the repository queue.
+- `resolveConflict({ path, choices })` and `markResolved(paths)`; need trust.
+- `messageInput()` → the staged diff and summary, capped. The model call itself goes through the Session's model, which the client already reaches; how the commit box asks for one completion is open (see Risks).
+
+New error codes: `scm/patch-failed` (Git rejected the patch, for example because the file changed), `scm/markers-remain`.
+
+### Configuration (`source-control` entry)
+
+| Field | Type | Default | Validation |
+| --- | --- | --- | --- |
+| `historyPageSize` | number | 50 | 10–500 |
+| `messageDiffMaxBytes` | number | 65536 | ≥ 4096 |
+
+### Session log
+
+Message generation is a model request outside the conversation. Whether it is recorded in the Session log, and how it counts towards usage, is decided before approval (see Risks).
+
+## Design
+
+The graph and conflict parsing are pure functions in the library with fixture tests; the BFF only runs commands and reads files, as in 0006. Lane layout runs in the client from the parent hashes, so the wire carries no geometry. Line staging reuses the comparison tab's `FileDiff` hunks: the selection names hunk and line indexes, the library rebuilds the patch, and `git apply --recount` tolerates the shifted counts a partial selection produces. The patch is built on the Host from a fresh read, so a stale tab cannot stage lines that are no longer there; Git rejects the patch and the tab reads again.
+
+Alternatives considered: a `git add -p` driver (interactive, needs a terminal, rejected); writing blobs with `git hash-object` and `git update-index` (more control, but re-implements what `git apply` validates, rejected).
+
+## Risks and mitigations
+
+- **Model access from a panel** — the commit box is not a conversation. Open question: reuse the Session's model through an existing one-shot completion service, or add one. Approval waits on this choice, and on whether the request appears in the Session log and usage.
+- **Sending code to a model** — the staged diff leaves the machine when the model is remote. The button names the model in its tooltip, sends nothing until pressed, and caps the diff (AC-8).
+- **Patch drift** — the working file can change between reading and applying. `git apply` refuses a patch that does not match, and the tab shows `scm/patch-failed` and reads again.
+- **Line endings** — conflict resolution writes the file back with its own line endings, and staging uses `--recount` so CRLF files apply.
+
+## Rollout
+
+Same entries as 0006 in the `web-app` bundle; no new package. Each part ships behind nothing: an approved part lands with its tests. No migration.
+
+## Implementation plan
+
+1. **Graph** — library history parsing and incoming/outgoing marks, BFF `history` and `commitChanges`, client Graph section and commit tab (AC-1, AC-2, part of AC-9).
+2. **Line staging** — library patch builder, BFF `applySelection`, comparison gutter actions (AC-3 to AC-5).
+3. **Conflicts** — library marker parsing and resolution, BFF `resolveConflict` and `markResolved`, comparison actions (AC-6).
+4. **Message generation** — after the model-access question is settled (AC-7, AC-8).
+
+## Verification
+
+| Criterion | Test | Verified |
+| --- | --- | --- |
+| AC-1 | `packages/workspace/source-control/tests/history.host.spec.ts` | ☐ |
+| AC-2 | `packages/api/source-control/tests/history.host.spec.ts` | ☐ |
+| AC-3 | `packages/workspace/source-control/tests/selection.host.spec.ts` | ☐ |
+| AC-4 | `packages/workspace/source-control/tests/selection.host.spec.ts` | ☐ |
+| AC-5 | `packages/client/ui-sidebar-source-control/tests/selection.client.spec.tsx` | ☐ |
+| AC-6 | `packages/workspace/source-control/tests/conflicts.spec.ts` | ☐ |
+| AC-7 | `packages/client/ui-sidebar-source-control/tests/message.client.spec.tsx` | ☐ |
+| AC-8 | `packages/api/source-control/tests/message.spec.ts` | ☐ |
+| AC-9 | `packages/client/ui-sidebar-source-control/tests/a11y.client.spec.tsx` | ☐ |
