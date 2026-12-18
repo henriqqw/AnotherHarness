@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | implemented: steps 1–3 approved (owner go-ahead, 2026-12-17 and 2026-12-18); step 4 implemented on the owner's instruction to finish every step (2026-12-18), with the model-access choice under Risks awaiting the owner's review |
+| Status | implemented: steps 1–3 approved (owner go-ahead, 2026-12-17 and 2026-12-18); step 4 implemented on the owner's instruction to finish every step, and its model-access choice under Risks approved as built (2026-12-18) |
 | Area | workspace, api, client |
 | Owner | henriqqw |
 | Created | 2026-12-17 |
@@ -102,7 +102,7 @@ Alternatives considered: a `git add -p` driver (interactive, needs a terminal, r
 
 ## Risks and mitigations
 
-- **Model access from a panel** — the commit box is not a conversation. Decision as built (for the owner's review): the BFF calls the Host's model runtime (`ctx.llm.stream`) directly, the path compaction and the experimental auto-review already use, so no new one-shot service was added. The route is the provider and model of the Session's last request header and nothing else: a Session that has not sent a request yet offers no button, instead of guessing from the agent's default, and the source-control entry takes no new package dependency. The request is not written to the Session log and not counted as usage, following session titles; the cost is that its tokens show only at the provider, which the BFF README lists as a limitation. Reversing either choice later (logging a `scm/message-request` event, or routing through the pending model selection) touches only `generateMessage` and the persistence catalog.
+- **Model access from a panel** — the commit box is not a conversation. Decision as built, approved by the owner (2026-12-18): the BFF calls the Host's model runtime (`ctx.llm.stream`) directly, the path compaction and the experimental auto-review already use, so no new one-shot service was added. The route is the provider and model of the Session's last request header and nothing else: a Session that has not sent a request yet offers no button, instead of guessing from the agent's default, and the source-control entry takes no new package dependency. The request is not written to the Session log and not counted as usage, following session titles; the cost is that its tokens show only at the provider, which the BFF README lists as a limitation. Reversing either choice later (logging a `scm/message-request` event, or routing through the pending model selection) touches only `generateMessage` and the persistence catalog.
 - **Sending code to a model** — the staged diff leaves the machine when the model is remote. The button names the model in its tooltip, sends nothing until pressed, and caps the diff (AC-8).
 - **Patch drift** — the working file can change between reading and applying. `git apply` refuses a patch that does not match, and the tab shows `scm/patch-failed` and reads again.
 - **Line endings** — conflict resolution writes the file back with its own line endings, and line actions patch the target's own text, so CRLF files apply; with line-ending conversion, discarding picked lines can still fail with `scm/patch-failed` (see the library README).
