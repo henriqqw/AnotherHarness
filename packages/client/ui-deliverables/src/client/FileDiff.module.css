@@ -11,7 +11,7 @@
 .sideLine { display: grid; grid-template-columns: 3.5em max-content; box-sizing: border-box; min-width: 100%; width: max-content; min-height: 22px; line-height: 22px; white-space: pre; }
 .note { margin: 0; padding: 4px 16px 8px; font: var(--dsw-font-xs-13); color: var(--dsw-alias-label-tertiary); }
 .hunk { margin-bottom: 8px; }
-.hunkHeader { padding: 4px 16px; color: var(--dsw-alias-label-tertiary); white-space: pre; }
+.hunkHeader { display: flex; gap: 8px; align-items: center; min-height: 22px; padding: 4px 16px; color: var(--dsw-alias-label-tertiary); white-space: pre; }
 .line { display: grid; grid-template-columns: 3.5em 3.5em 1.2em minmax(0, 1fr); box-sizing: border-box; min-height: 22px; line-height: 22px; white-space: pre; }
 .splitLine { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 22px; line-height: 22px; white-space: pre; }
 .cell { display: grid; grid-template-columns: 3.5em minmax(0, 1fr); box-sizing: border-box; min-width: 0; }
@@ -49,3 +49,11 @@
 .commentActions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 6px; }
 .commentList { flex: 0 0 auto; padding: 4px 0 8px; border-top: 0.5px solid var(--dsw-alias-border-l3); }
 .commentList .comment { margin-left: 16px; }
+/* Source Control's block and line actions (specs/workspace/0007): header buttons and a square pick control over the gutter. */
+.hunkActions { display: inline-flex; gap: 4px; margin-left: auto; white-space: nowrap; font-family: var(--ds-font-family-sans, inherit); }
+.pickLine { position: absolute; top: 3px; left: 2px; box-sizing: border-box; width: 16px; height: 16px; padding: 0; border: 0.5px solid var(--dsw-alias-border-hair-strong, var(--dsw-alias-border-l2)); background: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-primary-inverted); font: inherit; font-size: 11px; line-height: 1; cursor: pointer; opacity: 0; transition: opacity var(--squid-motion-fast) var(--squid-ease-out); }
+.line:hover .pickLine, .sideLine:hover .pickLine, .cell:hover .pickLine, .pickLine:focus-visible, .pickLine[aria-pressed='true'] { opacity: 1; }
+.pickLine[aria-pressed='true'] { border-color: transparent; background: var(--dsw-alias-label-primary); }
+.pickLine[aria-pressed='true']::before { content: '\2713'; }
+.pickLine:focus-visible { outline: 2px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); outline-offset: 1px; }
+[data-diff-picked] { box-shadow: inset 3px 0 0 var(--dsw-alias-label-primary); }

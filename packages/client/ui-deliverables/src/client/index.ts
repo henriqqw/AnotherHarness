@@ -36,6 +36,7 @@ import {
 
 // The comparison view, for other views that show a file comparison in the same form (Source Control).
 export { FileDiff } from './FileDiff.tsx'
+export type { DiffSelectionLayer } from './FileDiff.tsx'
 export type { ChangesDiffState } from './changes-diff.ts'
 export { NS as DELIVERABLES_NS } from './locales.ts'
 

@@ -2,13 +2,13 @@
  * The view's Host calls over the Client Remote: a reconnecting follow of the
  * Session workspace's repository, an immediate refresh, one row's comparison,
  * the branch picker's refs, the Graph's history and a commit's files, and the
- * operations (stage, commit, checkout, pull, ...), each settling to a result
+ * operations (stage, commit, checkout, pull, a comparison's block and line actions, ...), each settling to a result
  * the view can show.
  */
 import type { ClientRemote } from '@squidharness/squid-api-remotes/client'
 import type {
   ScmCheckoutInput, ScmCommitFile, ScmCommitInput, ScmDiffRequest, ScmDiffResult, ScmDiscardTarget, ScmHistory, ScmPathTarget, ScmPushInput,
-  ScmRefList, ScmSnapshot,
+  ScmRefList, ScmSelectionRequest, ScmSnapshot,
 } from '@squidharness/squid-api-source-control/types'
 import type { SessionId } from '@squidharness/squid-session/types'
 
@@ -25,6 +25,7 @@ export type ScmOperation =
   | { readonly kind: 'stage'; readonly paths: readonly ScmPathTarget[] }
   | { readonly kind: 'unstage'; readonly paths: readonly ScmPathTarget[] }
   | { readonly kind: 'discard'; readonly paths: readonly ScmDiscardTarget[] }
+  | { readonly kind: 'applySelection'; readonly request: ScmSelectionRequest }
   | { readonly kind: 'commit'; readonly input: ScmCommitInput }
   | { readonly kind: 'undoLastCommit' }
   | { readonly kind: 'checkout'; readonly input: ScmCheckoutInput; readonly stash: boolean }
@@ -92,7 +93,7 @@ export interface SourceControlInjected {
 
 /** The Remote methods each operation maps to. */
 type OperationMethod =
-  | 'trust' | 'revokeTrust' | 'init' | 'stage' | 'unstage' | 'discard' | 'commit' | 'undoLastCommit' | 'checkout' | 'fetch' | 'pull'
+  | 'trust' | 'revokeTrust' | 'init' | 'stage' | 'unstage' | 'discard' | 'applySelection' | 'commit' | 'undoLastCommit' | 'checkout' | 'fetch' | 'pull'
   | 'push' | 'sync' | 'stash' | 'stashPop' | 'abortOperation' | 'continueOperation'
 
 /** The slice of the Client Remote the view calls. */
@@ -115,6 +116,7 @@ function callOperation(remote: SourceControlRemote['sourceControl'], id: Session
     case 'stage': return remote.stage(id, operation.paths)
     case 'unstage': return remote.unstage(id, operation.paths)
     case 'discard': return remote.discard(id, operation.paths)
+    case 'applySelection': return remote.applySelection(id, operation.request)
     case 'commit': return remote.commit(id, operation.input)
     case 'checkout': return remote.checkout(id, operation.input, operation.stash)
     case 'push': return remote.push(id, operation.input)

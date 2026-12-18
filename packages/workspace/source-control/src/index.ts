@@ -2,11 +2,14 @@
  * Repository status for Source Control views, read without running any command
  * the repository chose: the hardened read settings, the `git status
  * --porcelain=v2` parser, VS Code's Merge / Staged / Changes grouping, the
- * file comparison a row opens, and the operations a view starts (with their
+ * file comparison a row opens, the Graph's history, the block and line
+ * actions of a comparison, and the operations a view starts (with their
  * queue, failure codes and trust store).
  */
-export { classifyText, compareText, isRepositoryPath, readBlob, readFileDiff, UnsafeRepositoryPathError } from './diff.ts'
-export type { Comparison, DiffReadOptions, DiffSideContent, WorkingFileReader } from './diff.ts'
+export {
+  classifyText, compareText, isRepositoryPath, readBlob, readDiffSides, readFileDiff, UnsafeRepositoryPathError,
+} from './diff.ts'
+export type { Comparison, DiffReadOptions, DiffRepository, DiffSideContent, WorkingFileReader } from './diff.ts'
 export { FILTER_DRIVER_QUERY, GIT_READ_ENV, readHardeningArgs, repositoryFilterDrivers, UnsafeRepositoryConfigError } from './hardening.ts'
 export { groupRecords, parseStatusV2 } from './porcelain-v2.ts'
 export type { ParsedStatus, StatusRecord } from './porcelain-v2.ts'
@@ -14,6 +17,10 @@ export {
   AHEAD_BEHIND_ARGS, commitFilesArgs, historyArgs, isCommitHash, parseAheadBehind, parseCommitFiles, parseHistory,
 } from './history.ts'
 export type { AheadBehind, HistoryPage } from './history.ts'
+export {
+  applyPickedLines, InvalidSelectionError, pickedLines, reversedHunk, selectionCommand, textPatch,
+} from './selection.ts'
+export type { PickedLines, SelectionCommand, SelectionReadOptions } from './selection.ts'
 export { resolveGitExecutable, SubprocessGitRunner } from './runner.ts'
 export type { GitRunnerLimits } from './runner.ts'
 export {
@@ -32,6 +39,5 @@ export type {
 } from './status.ts'
 export type {
   ScmCommit, ScmCommitFile, ScmConflict, ScmDiffHunk, ScmDiffRequest, ScmDiffSide, ScmEntry, ScmFileDiff, ScmGroups, ScmHead,
-  ScmInProgress, ScmRepositoryStatus,
-  ScmStatus, ScmUnavailable,
+  ScmHunkSelection, ScmInProgress, ScmRepositoryStatus, ScmSelectionAction, ScmSelectionRequest, ScmStatus, ScmUnavailable,
 } from './types.ts'

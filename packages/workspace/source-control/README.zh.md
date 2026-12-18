@@ -18,6 +18,7 @@ kind: "package-library"
 - [比较](#comparisons)
 - [操作](#operations)
 - [历史记录](#history)
+- [块与行操作](#block-and-line-actions)
 - [已知限制与暂缓事项](#known-limitations-and-deferred-work)
 - [开发备注](#dev-note)
 
@@ -73,14 +74,21 @@ kind: "package-library"
 
 -----
 
+<a id="block-and-line-actions"></a>
+## 块与行操作
+
+`selectionCommand(git, repository, request, readWorking, options, signal)` 将比较中的块或行操作（[规格 0007](../../../specs/workspace/0007-source-control-follow-ups.md)）转换为一次 `git apply`，补丁通过标准输入传入。它用 `readDiffSides`（`readFileDiff` 背后的读取器）重新读取两侧，用 `pickedLines` 检查每个所选块仍是显示时的块（否则为 `scm/patch-failed`），并用 `applyPickedLines` 计算目标应有的文本：暂存把所选更改应用到索引的文本，取消暂存与放弃则在索引或工作文件的文本中撤消它们。未选中的删除行保留，未选中的新增行省略；缺少的末尾换行和回车符都会保留。`textPatch` 从目标的当前文本写出补丁，因此目标变化时 Git 会拒绝它；暂存与取消暂存加上 `--cached`。未选择任何更改、选择了上下文行、未跟踪文件或“更改”中的重命名的请求会抛出 `InvalidSelectionError`。
+
+-----
+
 ## 已知限制与暂缓事项
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- **仅整个文件**——这些操作以整个路径为单位暂存、取消暂存与放弃；按块与按行暂存见 [规格 0007](../../../specs/workspace/0007-source-control-follow-ups.md)。
+- **“更改”中的重命名没有按行暂存**——意图添加的重命名以整个文件暂存；二进制、过大与未跟踪的文件没有行操作。
 - **轮次记录器尚未加固**——`@squidharness/squid-workspace-changes` 仍通过向私有索引执行 `git add` 记录轮次快照，这会运行仓库的过滤器与监视器；将其迁移到这些设置是后续工作。
 - **每次读取一个仓库**——不读取嵌套仓库与子模块内容；子模块以一条带 `submodule` 标记的条目出现。
-- **存储内容对比磁盘内容**——比较按存储形式读取仓库一侧，按磁盘内容读取工作一侧，且不运行过滤器。启用换行符转换或 Git LFS 时，文件可能显示 `git diff` 会隐藏的差异。
+- **存储内容对比磁盘内容**——比较按存储形式读取仓库一侧，按磁盘内容读取工作一侧，且不运行过滤器。启用换行符转换或 Git LFS 时，文件可能显示 `git diff` 会隐藏的差异，在这类文件中放弃所选行会以 `scm/patch-failed` 失败，因为 `git apply` 会先转换工作文件再匹配。
 
 <a id="dev-note"></a>
 ### 开发备注

@@ -1,9 +1,10 @@
 /** Fixtures: a git runner over the real executable and temporary repositories. */
 import { execFile, execFileSync } from 'node:child_process'
-import { mkdtemp, rm } from 'node:fs/promises'
+import { lstat, mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { GitCommandResult, GitCommandRunner } from '../src/index.ts'
+import { classifyText } from '../src/index.ts'
+import type { DiffSideContent, GitCommandResult, GitCommandRunner, WorkingFileReader } from '../src/index.ts'
 
 /**
  * Run git synchronously inside a fixture repository, as the test author.
@@ -28,13 +29,14 @@ export function realRunner(env: Readonly<Record<string, string>> = {}): GitComma
     calls,
     run: (args, options) => new Promise<GitCommandResult>((done) => {
       calls.push([...args])
-      execFile('git', [...args], {
+      const child = execFile('git', [...args], {
         cwd: options.cwd, encoding: 'utf8', signal: options.signal, maxBuffer: 64 * 1024 * 1024,
         env: { ...process.env, ...env, ...options.env },
       }, (error, stdout, stderr) => {
         const code = error === null ? 0 : error.code
         done({ exitCode: typeof code === 'number' ? code : null, stdout, stderr, truncated: false })
       })
+      child.stdin?.end(options.stdin ?? '')
     }),
   }
 }
@@ -79,4 +81,20 @@ export async function scratchDir(prefix: string, cleanups: Array<() => Promise<u
   const dir = await mkdtemp(join(tmpdir(), prefix))
   cleanups.push(() => rm(dir, { recursive: true, force: true }))
   return dir
+}
+
+/**
+ * The Host's working-side rules over node:fs: no symlink follow, a size bound, NUL as binary.
+ * @param root - the directory paths resolve against.
+ * @returns the reader.
+ */
+export function nodeReader(root: string): WorkingFileReader {
+  return async (path, maxBytes): Promise<DiffSideContent> => {
+    const full = join(root, path)
+    const info = await lstat(full).catch(() => undefined)
+    if (info === undefined || info.isDirectory()) return { kind: 'missing' }
+    if (!info.isFile()) return { kind: 'binary' }
+    if (info.size > maxBytes) return { kind: 'oversized' }
+    return classifyText(await readFile(full, 'utf8'))
+  }
 }

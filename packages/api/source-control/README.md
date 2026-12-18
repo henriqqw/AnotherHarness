@@ -47,6 +47,8 @@ The write methods, keyed by the Session as well, wake every follow when they end
 
 The Graph's reads ([spec 0007](../../../specs/workspace/0007-source-control-follow-ups.md)) need no trust and reach no remote: `history(skip)` returns one page of the branch's history with its upstream's, which commits are incoming and outgoing, and whether more exist; `commitChanges(hash)` lists a commit's paths against its first parent; and `diff` with side `commit` and the commit's full name compares one of them. An abbreviated or symbolic name fails with `gateway/bad-request`.
 
+`applySelection({ path, origPath?, action, selection })` stages, unstages or discards one block or picked lines of a comparison with `git apply`. Each picked hunk travels with the hunk as shown; when a fresh read differs, or Git refuses the patch, the call fails with `scm/patch-failed` and the view reads the comparison again. Unstage touches only the index and needs no trust; stage and discard need it, as their whole-file forms do. A selection naming no change fails with `gateway/bad-request`.
+
 Every write except `init` and the trust pair fails with `scm/untrusted` until the workspace is trusted. Git failures map to `scm/index-locked`, `scm/nothing-to-commit`, `scm/checkout-would-overwrite`, `scm/conflict`, `scm/auth-failed`, `scm/push-rejected`, `scm/no-upstream`, `scm/timeout` or `scm/failed`, with Git's message and any credentials removed from it.
 
 -----

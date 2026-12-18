@@ -1,12 +1,9 @@
 /** specs/workspace/0006 AC-1 (diff half) and AC-11 (sides): a row's comparison runs no repository-chosen command. */
-import { lstat, mkdir, readdir, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, realpath, rm, symlink, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import {
-  classifyText, compareText, isRepositoryPath, readFileDiff, UnsafeRepositoryPathError, type DiffSideContent, type ScmFileDiff,
-  type WorkingFileReader,
-} from '../src/index.ts'
-import { git, realRunner, scratchDir } from './support.ts'
+import { compareText, isRepositoryPath, readFileDiff, UnsafeRepositoryPathError, type ScmFileDiff } from '../src/index.ts'
+import { git, nodeReader, realRunner, scratchDir } from './support.ts'
 
 const cleanups: Array<() => Promise<unknown>> = []
 afterEach(async () => {
@@ -16,18 +13,6 @@ afterEach(async () => {
 
 const signal = new AbortController().signal
 const LIMITS = { maxFileBytes: 1024, diffTimeoutMs: 1_000 }
-
-/** The Host's working-side rules over node:fs: no symlink follow, a size bound, NUL as binary. */
-function nodeReader(root: string): WorkingFileReader {
-  return async (path, maxBytes): Promise<DiffSideContent> => {
-    const full = join(root, path)
-    const info = await lstat(full).catch(() => undefined)
-    if (info === undefined || info.isDirectory()) return { kind: 'missing' }
-    if (!info.isFile()) return { kind: 'binary' }
-    if (info.size > maxBytes) return { kind: 'oversized' }
-    return classifyText(await readFile(full, 'utf8'))
-  }
-}
 
 async function repository(prefix: string) {
   const base = await realpath(await scratchDir(prefix, cleanups))

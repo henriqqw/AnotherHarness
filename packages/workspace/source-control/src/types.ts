@@ -122,6 +122,34 @@ export interface ScmDiffHunk {
   lines: string[]
 }
 
+/**
+ * What a comparison's line action does: stage and discard act on a Changes
+ * comparison (index against working file), unstage on a Staged Changes one
+ * (`HEAD` against index).
+ */
+export type ScmSelectionAction = 'stage' | 'unstage' | 'discard'
+
+/** The changes picked in one hunk of a comparison. */
+export interface ScmHunkSelection {
+  /** The hunk's index in the comparison. */
+  readonly hunk: number
+  /** The hunk as the comparison showed it; a fresh read must hold the same hunk at the same index. */
+  readonly shown: ScmDiffHunk
+  /** Indexes into `shown.lines` of the picked `+` and `-` lines; omitted for the whole hunk. */
+  readonly lines?: readonly number[]
+}
+
+/** A block or line action on one path's comparison. */
+export interface ScmSelectionRequest {
+  /** Slash-separated path relative to the repository root. */
+  readonly path: string
+  /** A staged rename's source path; the old side is read from it. */
+  readonly origPath?: string
+  readonly action: ScmSelectionAction
+  /** The picked changes, at most one entry per hunk. */
+  readonly selection: readonly ScmHunkSelection[]
+}
+
 /** A file comparison, in the shape the workspace-changes review renders. */
 export type ScmFileDiff =
   | {

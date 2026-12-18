@@ -18,6 +18,7 @@ Reads a repository's git status for Source Control views without running any com
 - [Comparisons](#comparisons)
 - [Operations](#operations)
 - [History](#history)
+- [Block and line actions](#block-and-line-actions)
 - [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
 - [Dev Note](#dev-note)
 
@@ -73,14 +74,21 @@ The Source Control Graph ([spec 0007](../../../specs/workspace/0007-source-contr
 
 -----
 
+<a id="block-and-line-actions"></a>
+## Block and line actions
+
+`selectionCommand(git, repository, request, readWorking, options, signal)` turns a comparison's block or line action ([spec 0007](../../../specs/workspace/0007-source-control-follow-ups.md)) into one `git apply` with its patch on standard input. It reads both sides afresh with `readDiffSides` (the reader behind `readFileDiff`), checks with `pickedLines` that every picked hunk is still the hunk shown (otherwise `scm/patch-failed`), and computes with `applyPickedLines` the text the target should hold: stage applies the picks to the index's text, while unstage and discard revert them in the index's or the working file's text. An unpicked removal keeps its line and an unpicked addition is left out; a missing final newline and carriage returns are kept. `textPatch` writes the patch from the target's current text, so Git refuses it if the target moved; stage and unstage add `--cached`. A request that picks no change, a context line, an untracked file or a rename in Changes throws `InvalidSelectionError`.
+
+-----
+
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- **Whole files only** — the operations stage, unstage and discard whole paths; hunk and line staging are [spec 0007](../../../specs/workspace/0007-source-control-follow-ups.md).
+- **No line staging for renames in Changes** — an intent-to-add rename is staged whole; binary, oversized and untracked files have no line actions.
 - **The turn recorder is not hardened yet** — `@squidharness/squid-workspace-changes` still records turn snapshots with `git add` into a private index, which runs the repository's filters and monitor; moving it onto these settings is follow-up work.
 - **One repository per read** — nested repositories and submodule contents are not read; a submodule appears as one entry flagged `submodule`.
-- **Stored content against disk content** — a comparison reads the repository side as stored and the working side as on disk, without running filters. With line-ending conversion or Git LFS, a file can show differences that `git diff` hides.
+- **Stored content against disk content** — a comparison reads the repository side as stored and the working side as on disk, without running filters. With line-ending conversion or Git LFS, a file can show differences that `git diff` hides, and a discard of picked lines there fails with `scm/patch-failed`, because `git apply` converts the working file before matching.
 
 <a id="dev-note"></a>
 ### Dev Note

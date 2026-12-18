@@ -34,6 +34,7 @@ export type ScmFailureCode =
   | 'scm/auth-failed'
   | 'scm/push-rejected'
   | 'scm/no-upstream'
+  | 'scm/patch-failed'
   | 'scm/timeout'
   | 'scm/failed'
 
@@ -101,6 +102,7 @@ export function classifyFailure(result: Pick<GitCommandResult, 'stdout' | 'stder
   if (/! \[(?:rejected|remote rejected)\]|non-fast-forward|fetch first|Updates were rejected/i.test(text)) return 'scm/push-rejected'
   if (AUTH_FAILURE.test(text)) return 'scm/auth-failed'
   if (/has no upstream branch|no tracking information|There is no tracking information/i.test(text)) return 'scm/no-upstream'
+  if (/patch does not apply|patch failed:|corrupt patch/i.test(text)) return 'scm/patch-failed'
   if (/^CONFLICT|Automatic merge failed|fix conflicts and then commit|Merge conflict in/im.test(text)) return 'scm/conflict'
   return 'scm/failed'
 }

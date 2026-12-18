@@ -49,6 +49,44 @@ export interface DiffCommentLayer {
   readonly onRemove: (id: string) => void
 }
 
+/**
+ * Block and line actions over one comparison (Source Control, specs/workspace/0007).
+ * Each hunk header carries the caller's actions, and each added or removed line
+ * a control that picks it. Lines are named by hunk, side and line number,
+ * which identify one changed line of a hunk.
+ */
+export interface DiffSelectionLayer {
+  /**
+   * The controls drawn in a hunk's header.
+   * @param hunk - the hunk's index in the comparison.
+   * @returns the controls, or nothing.
+   */
+  readonly hunkActions: (hunk: number) => ReactNode
+  /**
+   * Whether a changed line is picked.
+   * @param hunk - the hunk's index.
+   * @param side - `old` for a removed line, `new` for an added one.
+   * @param no - the line's number on that side.
+   * @returns true when picked.
+   */
+  readonly picked: (hunk: number, side: ReviewCommentSide, no: number) => boolean
+  /**
+   * A changed line's control was pressed.
+   * @param hunk - the hunk's index.
+   * @param side - `old` for a removed line, `new` for an added one.
+   * @param no - the line's number on that side.
+   * @param extend - Shift was held: pick every changed line from the last one pressed in the hunk to this one.
+   */
+  readonly onPick: (hunk: number, side: ReviewCommentSide, no: number, extend: boolean) => void
+  /**
+   * The accessible name of a changed line's control.
+   * @param side - `old` for a removed line, `new` for an added one.
+   * @param no - the line's number on that side.
+   * @returns the name.
+   */
+  readonly pickLabel: (side: ReviewCommentSide, no: number) => string
+}
+
 /** Whether a key event is Mod+Enter: Control on Windows and Linux, Command on macOS. */
 export function isModEnter(event: KeyboardEvent): boolean {
   return event.key === 'Enter' && (event.ctrlKey || event.metaKey) && !event.nativeEvent.isComposing
@@ -140,6 +178,34 @@ function AddComment({ layer, side, no, t }: {
   return <button type="button" className={css.addComment} data-review-comment-add={`${side}:${no}`}
     aria-label={t('review.comment.add', { line: String(no) })}
     onClick={(event) => { layer.onLine(side, no, event.shiftKey) }} />
+}
+
+/** The control that picks one changed line; drawn over the line-number gutter like the comment control. */
+function PickLine({ selection, hunk, side, no, kind }: {
+  selection: DiffSelectionLayer | undefined
+  hunk: number
+  side: ReviewCommentSide
+  no: number | undefined
+  kind: DiffRow['kind'] | undefined
+}): ReactNode {
+  if (selection === undefined || no === undefined || kind === undefined || kind === 'context') return null
+  const pressed = selection.picked(hunk, side, no)
+  return <button type="button" className={css.pickLine} aria-pressed={pressed} data-diff-pick={`${hunk}:${side}:${no}`}
+    aria-label={selection.pickLabel(side, no)}
+    onClick={(event) => { selection.onPick(hunk, side, no, event.shiftKey) }} />
+}
+
+/** Whether a changed line is picked, for its row's mark. */
+function isPicked(selection: DiffSelectionLayer | undefined, hunk: number, side: ReviewCommentSide, no: number | undefined): boolean {
+  return selection !== undefined && no !== undefined && selection.picked(hunk, side, no)
+}
+
+/** A hunk's header line, with the selection layer's actions when there is one. */
+function HunkHeader({ text, actions }: { text: string; actions: ReactNode }): ReactNode {
+  return <div className={css.hunkHeader} data-diff-hunk-header>
+    {text}
+    {actions !== undefined && actions !== null && <span className={css.hunkActions}>{actions}</span>}
+  </div>
 }
 
 /** Maximum rendered lines per comparison. */
@@ -270,13 +336,15 @@ function noteOf(diff: Extract<ChangesDiff, { kind: 'text' }>): 'diff.created' | 
  * @param props - comparison state, layout choices, retry action, and localized copy.
  * @returns the comparison or its loading, unavailable, or error state.
  */
-export function FileDiff({ state, split, wrap, retry, comments, t }: {
+export function FileDiff({ state, split, wrap, retry, comments, selection, t }: {
   state: ChangesDiffState | undefined
   split: boolean
   wrap: boolean
   retry: () => void
   /** The review tab's comment layer; previews omit it. */
   comments?: DiffCommentLayer | undefined
+  /** Source Control's block and line actions; other views omit them. */
+  selection?: DiffSelectionLayer | undefined
 } & PropsLocale<typeof NS>): ReactNode {
   if (state === undefined || state === 'loading') return <p className={css.status} role="status">{t('diff.loading')}</p>
   if (state === 'missing') return <p className={css.status}>{t('diff.missing')}</p>
@@ -288,7 +356,7 @@ export function FileDiff({ state, split, wrap, retry, comments, t }: {
   const hasAdditions = state.hunks.some(hunk => hunk.lines.some(line => line.startsWith('+')))
   const hasDeletions = state.hunks.some(hunk => hunk.lines.some(line => line.startsWith('-')))
   const oneSided = hasAdditions !== hasDeletions
-  return <TextDiff diff={state} split={split && !oneSided} wrap={wrap} layer={comments} t={t} />
+  return <TextDiff diff={state} split={split && !oneSided} wrap={wrap} layer={comments} selection={selection} t={t} />
 }
 
 /** The kind a paired row carries: a deletion or addition on either side, otherwise context. */
@@ -307,10 +375,11 @@ function hunkHeader(hunk: WorkspaceDiffHunk): string {
  * Every line is one fixed-height row, which keeps the sides aligned.
  * The columns suppress elastic overscroll while retaining native in-range scrolling.
  */
-function SplitColumns({ hunks, highlights, layer, t }: {
+function SplitColumns({ hunks, highlights, layer, selection, t }: {
   hunks: readonly WorkspaceDiffHunk[]
   highlights: readonly HunkHighlights[]
   layer: DiffCommentLayer | undefined
+  selection: DiffSelectionLayer | undefined
 } & PropsLocale<typeof NS>): ReactNode {
   const paired = useMemo(() => hunks.map(hunk => ({ header: hunkHeader(hunk), rows: splitRows(hunk) })), [hunks])
   const columns = useRef<Record<'left' | 'right', HTMLDivElement | null>>({ left: null, right: null })
@@ -342,17 +411,20 @@ function SplitColumns({ hunks, highlights, layer, t }: {
             ref={(element) => { columns.current[side] = element }} onScroll={follow(side)}>
             {paired.map((hunk, position) => (
               <section key={position} className={css.hunk}>
-                <div className={css.hunkHeader} data-diff-hunk-header>{hunk.header}</div>
+                {/* The actions sit in the right column only; the header keeps one height so the columns stay aligned. */}
+                <HunkHeader text={hunk.header} actions={side === 'right' ? selection?.hunkActions(position) : undefined} />
                 {hunk.rows.map((row, at) => {
                   const cell = row[side]
                   const sideOf = side === 'left' ? 'old' : 'new'
                   const spans = cell === undefined ? undefined : highlights[position]?.[sideOf]?.get(cell.no)
                   return (
                     <div key={at} className={`${css.sideLine} ${cell === undefined ? css.empty : css[cell.kind]}`} data-diff-line={splitRowKind(row)}
-                      data-diff-selected={inDraft(layer, sideOf, cell?.no) || undefined}>
+                      data-diff-selected={inDraft(layer, sideOf, cell?.no) || undefined}
+                      data-diff-picked={isPicked(selection, position, sideOf, cell?.no) || undefined}>
                       <span className={css.number}>{cell?.no ?? ''}</span>
                       <DiffText text={cell?.text ?? ''} spans={spans} />
                       <AddComment layer={layer} side={sideOf} no={cell?.no} t={t} />
+                      <PickLine selection={selection} hunk={position} side={sideOf} no={cell?.no} kind={cell?.kind} />
                     </div>
                   )
                 })}
@@ -367,39 +439,47 @@ function SplitColumns({ hunks, highlights, layer, t }: {
 }
 
 /** The hunks of a text comparison with their line numbers, unified or side by side. */
-function TextDiff({ diff, split, wrap, layer, t }: {
+function TextDiff({ diff, split, wrap, layer, selection, t }: {
   diff: Extract<ChangesDiff, { kind: 'text' }>
   split: boolean
   wrap: boolean
   layer: DiffCommentLayer | undefined
+  selection: DiffSelectionLayer | undefined
 } & PropsLocale<typeof NS>): ReactNode {
   const note = noteOf(diff)
   const { hunks, truncated } = useMemo(() => renderedHunks(diff.hunks), [diff.hunks])
   const highlighter = useCodeHighlighter(languageForPath(diff.path))
   const highlights = useMemo(() => hunks.map(hunk => hunkHighlights(hunk, highlighter)), [hunks, highlighter])
+  const columns = split && !wrap
+    ? <SplitColumns hunks={hunks} highlights={highlights} layer={layer} selection={selection} t={t} />
+    : undefined
   return (
     <div className={css.body} data-review-view={split ? 'split' : 'unified'} data-review-wrap={wrap || undefined}>
       {note !== undefined && <p className={css.note} data-diff-note={hunks.length === 0 ? 'empty' : 'metadata'}>{t(note)}</p>}
       {diff.coarse && <p className={css.note} data-diff-coarse>{t('diff.coarse')}</p>}
       {truncated && <p className={css.note} data-diff-truncated>{t('diff.truncated', { count: String(MAX_RENDERED_LINES) })}</p>}
-      {split && !wrap ? <SplitColumns hunks={hunks} highlights={highlights} layer={layer} t={t} /> : hunks.map((hunk, position) => {
+      {columns ?? hunks.map((hunk, position) => {
         const highlighted = highlights[position]
         return <section key={position} className={css.hunk}>
-          <div className={css.hunkHeader} data-diff-hunk-header>{hunkHeader(hunk)}</div>
+          <HunkHeader text={hunkHeader(hunk)} actions={selection?.hunkActions(position)} />
           {split ? splitRows(hunk).map((row, at) => (
             <Fragment key={at}>
               <div className={css.splitLine} data-diff-line={splitRowKind(row)}>
                 <span className={`${css.cell} ${row.left === undefined ? css.empty : css[row.left.kind]}`}
-                  data-diff-selected={inDraft(layer, 'old', row.left?.no) || undefined}>
+                  data-diff-selected={inDraft(layer, 'old', row.left?.no) || undefined}
+                  data-diff-picked={isPicked(selection, position, 'old', row.left?.no) || undefined}>
                   <span className={css.number}>{row.left?.no ?? ''}</span>
                   <DiffText text={row.left?.text ?? ''} spans={row.left === undefined ? undefined : highlighted?.old?.get(row.left.no)} />
                   <AddComment layer={layer} side="old" no={row.left?.no} t={t} />
+                  <PickLine selection={selection} hunk={position} side="old" no={row.left?.no} kind={row.left?.kind} />
                 </span>
                 <span className={`${css.cell} ${row.right === undefined ? css.empty : css[row.right.kind]}`}
-                  data-diff-selected={inDraft(layer, 'new', row.right?.no) || undefined}>
+                  data-diff-selected={inDraft(layer, 'new', row.right?.no) || undefined}
+                  data-diff-picked={isPicked(selection, position, 'new', row.right?.no) || undefined}>
                   <span className={css.number}>{row.right?.no ?? ''}</span>
                   <DiffText text={row.right?.text ?? ''} spans={row.right === undefined ? undefined : highlighted?.new?.get(row.right.no)} />
                   <AddComment layer={layer} side="new" no={row.right?.no} t={t} />
+                  <PickLine selection={selection} hunk={position} side="new" no={row.right?.no} kind={row.right?.kind} />
                 </span>
               </div>
               {cardsAt(layer, 'old', row.left?.no, t)}
@@ -412,12 +492,14 @@ function TextDiff({ diff, split, wrap, layer, t }: {
             return (
               <Fragment key={at}>
                 <div className={`${css.line} ${css[row.kind]}`} data-diff-line={row.kind}
-                  data-diff-selected={inDraft(layer, side, no) || undefined}>
+                  data-diff-selected={inDraft(layer, side, no) || undefined}
+                  data-diff-picked={isPicked(selection, position, side, no) || undefined}>
                   <span className={css.number}>{row.old ?? ''}</span>
                   <span className={css.number}>{row.new ?? ''}</span>
                   <span className={css.sign}>{row.kind === 'add' ? '+' : row.kind === 'del' ? '-' : ' '}</span>
                   <DiffText text={row.text} spans={row.kind === 'add' ? highlighted?.new?.get(row.new as number) : highlighted?.old?.get(row.old as number)} />
                   <AddComment layer={layer} side={side} no={no} t={t} />
+                  <PickLine selection={selection} hunk={position} side={side} no={no} kind={row.kind} />
                 </div>
                 {row.kind === 'context' && cardsAt(layer, 'old', row.old, t)}
                 {cardsAt(layer, side, no, t)}

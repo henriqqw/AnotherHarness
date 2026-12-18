@@ -54,7 +54,7 @@ Web 的 `standard`、`ptc` 与 `cordis` preset 提供 `present`，用于声明�
 
 对比上的评论是发给 agent 的反馈（spec session/0003）。点击某行的 `+` 在该行打开评论框；Shift 点击把选择扩展为同一侧的行范围。删除行与并排视图的左列属于轮次开始一侧，其余行属于轮次结束一侧。评论归属于 review tab 的轮次，发送前保存在浏览器存储中，因此刷新后仍在；若对比此后发生变化，评论会显示其引用的行和一条提示。标题下方的条带统计待发送评论并发送它们；在 tab 或评论框中按 Mod+Enter 效果相同。发送时组合成一条普通用户消息，逐条列出路径、侧别、行范围与引用行，再接评论内容，因此 Session 日志保存的正是模型读到的内容。agent 运行时，该消息引导当前轮次；否则开始新轮次。只有 Host 接受消息后评论才会清除；被拒绝的发送会保留评论并给出提示。
 
-客户端导出还提供 `FileDiff`、它绘制的 `ChangesDiffState`，以及其文案使用的命名空间 `DELIVERABLES_NS`，以便其他视图以相同形式比较文件；[`ui-sidebar-source-control`](../ui-sidebar-source-control/README.zh.md) 用它们绘制比较标签页。
+客户端导出还提供 `FileDiff`、它绘制的 `ChangesDiffState`，以及其文案使用的命名空间 `DELIVERABLES_NS`，以便其他视图以相同形式比较文件；[`ui-sidebar-source-control`](../ui-sidebar-source-control/README.zh.md) 用它们绘制比较标签页。其可选的 `selection` 属性（`DiffSelectionLayer`）会在每个块标题中放置调用方的操作，并在每个已更改行上放置选择控件；源代码管理用它按块与按行暂存，其他视图省略它。
 
 ### 行内代码链接
 

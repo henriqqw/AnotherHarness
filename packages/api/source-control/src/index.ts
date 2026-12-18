@@ -27,7 +27,8 @@ import {
   ABORT_ARGS, AHEAD_BEHIND_ARGS, checkoutArgs, commitFilesArgs, historyArgs, isCommitHash, parseAheadBehind, parseCommitFiles,
   parseHistory, classifyText, commitCommand, CONTINUE_ARGS, CONTINUE_ENV, discardPlan, GIT_READ_ENV, groupRecords, parseRefs,
   pushArgs, readFileDiff, readInProgress, readRepositoryContext, readStatusRecords, REFS_QUERY, RepositoryQueue, resolveGitExecutable,
-  runOperation, ScmOperationError, stageArgs, stashArgs, StatusOutputTooLargeError, SubprocessGitRunner, TrustStore, unstageArgs,
+  InvalidSelectionError, runOperation, ScmOperationError, selectionCommand, stageArgs, stashArgs, StatusOutputTooLargeError,
+  SubprocessGitRunner, TrustStore, unstageArgs,
   UnsafeRepositoryPathError, type DiffSideContent, type GitCommandRunner, type RepositoryContext, type TrustFileIo,
 } from '@squidharness/squid-source-control'
 import type {} from '@squidharness/squid-subprocess'
@@ -36,7 +37,7 @@ import type { WorkspaceRegistry } from '@squidharness/squid-workspace'
 import { followRepository, type SnapshotRead } from './follow.ts'
 import type {
   ScmCheckoutInput, ScmCommitFile, ScmCommitInput, ScmDiffRequest, ScmHistory, ScmDiffResult, ScmDiscardTarget, ScmPathTarget,
-  ScmPushInput, ScmRefList, ScmSnapshot,
+  ScmPushInput, ScmRefList, ScmSelectionRequest, ScmSnapshot,
 } from './types.ts'
 
 export type * from './types.ts'
@@ -310,6 +311,29 @@ export class SourceControl extends TypertRemoteService {
   }
 
   /**
+   * Stage, unstage or discard one block or picked lines of a comparison with
+   * `git apply` (specs/workspace/0007). The patch is built from a fresh read of
+   * both sides, after checking that the picked hunks are still the ones shown.
+   * Unstage changes only the index and needs no trust; stage and discard need
+   * it, as their whole-file forms do.
+   * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
+   * @param request - the path, the action and the picked changes with the hunks they came from.
+   * @param signal - caller lifetime.
+   * @throws RemoteError `gateway/bad-request` for an unsafe path or a selection naming no change, `scm/untrusted` before trust,
+   * `scm/patch-failed` when the comparison changed or Git refused the patch, or the `scm/*` code of Git's failure.
+   */
+  @Remote
+  async applySelection(workspaceFileScope: WorkspaceFileScope, request: ScmSelectionRequest, signal: AbortSignal): Promise<void> {
+    const { diffMaxFileBytes: maxFileBytes, diffTimeoutMs } = this.config
+    await this.operate(workspaceFileScope, signal, request.action !== 'unstage', async (target, run) => {
+      const { root } = target.repository
+      const command = await selectionCommand(target.git, target.repository, request,
+        (path, maxBytes, readSignal) => this.readWorking(root, path, maxBytes, readSignal), { maxFileBytes, diffTimeoutMs }, target.signal)
+      if (command !== undefined) await run(command.args, { stdin: command.stdin })
+    })
+  }
+
+  /**
    * Commit the staged changes, with the message on standard input.
    * @param workspaceFileScope - header-derived workspace root for the Session identity on the wire.
    * @param input - message and amend flag.
@@ -577,7 +601,9 @@ export class SourceControl extends TypertRemoteService {
       return await work()
     } catch (error) {
       if (error instanceof ScmOperationError) throw new RemoteError(error.code, error.message, {})
-      if (error instanceof UnsafeRepositoryPathError) throw new RemoteError('gateway/bad-request', error.message, {})
+      if (error instanceof UnsafeRepositoryPathError || error instanceof InvalidSelectionError) {
+        throw new RemoteError('gateway/bad-request', error.message, {})
+      }
       throw error
     }
   }

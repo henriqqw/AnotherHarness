@@ -3,9 +3,10 @@
  * `FileDiff` so both comparisons read the same. The address names the
  * Session, the group's side and the path; the body reads the comparison from
  * the Host, and reads it again whenever the repository's status changes, the
- * window regains focus, or the page refresh command runs.
+ * window regains focus, or the page refresh command runs. Changes and Staged
+ * Changes comparisons carry block and line actions (`DiffSelection.tsx`).
  */
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { ScmDiffResult } from '@squidharness/squid-api-source-control/types'
 import type { ChangesDiffState } from '@squidharness/squid-client-ui-deliverables/client'
@@ -17,6 +18,7 @@ import type { PropsLocale, PropsRuntime, TranslateNS } from '@squidharness/squid
 import { fileAddressFor } from '@squidharness/squid-util-workspace-path'
 import { diffSideLabel } from './definition.tsx'
 import { parseScmDiffAddress } from './diff-address.ts'
+import { useDiffSelection } from './DiffSelection.tsx'
 import { absolutePathOf } from './model.ts'
 import type { SourceControlInjected } from './remote.ts'
 import { statusLine } from './SourceControlBody.tsx'
@@ -59,10 +61,10 @@ export function diffStateOf(
 }
 
 /** One Source Control comparison tab. */
-export function DiffBody({ useTabInfo, useSessions, follow, diff, diffT, t }: DiffBodyProps): ReactNode {
+export function DiffBody({ useTabInfo, useSessions, follow, diff, operate, diffT, t }: DiffBodyProps): ReactNode {
   const { tab } = useTabInfo()
   const { signal, navigation } = tab
-  const coordinates = parseScmDiffAddress(navigation.address)
+  const coordinates = useMemo(() => parseScmDiffAddress(navigation.address), [navigation.address])
   const sessionId = coordinates?.sessionId
   const cwd = useSessions(sessions => sessionId === undefined ? undefined : sessions.byId[sessionId]?.cwd)
   const [result, setResult] = useState<ReturnType<typeof diffStateOf> | 'loading'>('loading')
@@ -70,6 +72,7 @@ export function DiffBody({ useTabInfo, useSessions, follow, diff, diffT, t }: Di
   const [wrap, setWrap] = useState(false)
   // Paths are relative to the repository root, which may lie above the Session's working directory.
   const [root, setRoot] = useState<string | undefined>()
+  const [trusted, setTrusted] = useState(false)
   const latest = useRef(0)
   const path = coordinates?.path
   const side = coordinates?.side
@@ -91,7 +94,10 @@ export function DiffBody({ useTabInfo, useSessions, follow, diff, diffT, t }: Di
     const controller = new AbortController()
     void (async () => {
       for await (const snapshot of follow(sessionId, AbortSignal.any([controller.signal, signal]))) {
-        if (snapshot.kind === 'repository') setRoot(snapshot.root)
+        if (snapshot.kind === 'repository') {
+          setRoot(snapshot.root)
+          setTrusted(snapshot.trusted)
+        }
         load()
       }
     })().catch(() => { /* the supervised stream reports its own terminal failure */ })
@@ -103,6 +109,14 @@ export function DiffBody({ useTabInfo, useSessions, follow, diff, diffT, t }: Di
     globalThis.addEventListener('focus', load)
     return () => { globalThis.removeEventListener('focus', load) }
   }, [load])
+
+  const shown = result !== 'loading' && 'state' in result && typeof result.state === 'object' && result.state.kind === 'text'
+    ? result.state
+    : undefined
+  const selection = useDiffSelection({
+    sessionId, coordinates, diff: shown, trusted, repoName: root?.replaceAll('\\', '/').replace(/\/$/, '').split('/').at(-1) ?? '',
+    operate, reload: load, t,
+  })
 
   if (coordinates === undefined) return <p className={css.line} data-scm-diff-state="invalid">{t('diff.invalid')}</p>
   const display = coordinates.origPath === undefined ? coordinates.path : `${coordinates.origPath} → ${coordinates.path}`
@@ -136,7 +150,11 @@ export function DiffBody({ useTabInfo, useSessions, follow, diff, diffT, t }: Di
       </div>
       {result !== 'loading' && 'line' in result
         ? <p className={css.line} data-scm-diff-state="unavailable">{result.line}</p>
-        : <FileDiff state={result === 'loading' ? 'loading' : result.state} split={split} wrap={wrap} t={diffT} retry={load} />}
+        : <>
+          {selection.chrome}
+          <FileDiff state={result === 'loading' ? 'loading' : result.state} split={split} wrap={wrap} t={diffT} retry={load}
+            selection={selection.layer} />
+        </>}
     </div>
   )
 }

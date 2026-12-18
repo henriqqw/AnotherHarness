@@ -154,6 +154,40 @@ export async function readBlob(
   return classifyText(blob.stdout)
 }
 
+/** The repository a side is read from: its root and its read hardening. */
+export interface DiffRepository {
+  readonly root: string
+  readonly hardening: readonly string[]
+}
+
+/**
+ * Read both sides of a comparison as its group defines them. The caller has
+ * checked the request's paths and commit.
+ * @param git - command runner.
+ * @param repository - the repository's root and read hardening.
+ * @param request - the path, side, rename source and commit.
+ * @param readWorking - reads the working-tree side.
+ * @param maxFileBytes - largest side read as text.
+ * @param signal - cancels the reads.
+ * @returns the old and new sides.
+ */
+export async function readDiffSides(
+  git: GitCommandRunner, repository: DiffRepository, request: ScmDiffRequest, readWorking: WorkingFileReader, maxFileBytes: number,
+  signal: AbortSignal,
+): Promise<{ readonly before: DiffSideContent; readonly after: DiffSideContent }> {
+  const { path, side, origPath, commit } = request
+  const blob = (spec: string) => readBlob(git, repository.root, repository.hardening, spec, maxFileBytes, signal)
+  const oldPath = origPath ?? path
+  // `:0:` names stage 0 explicitly, so a path such as `1:notes` is never read as a stage number.
+  if (commit !== undefined && side === 'commit') {
+    // A root commit has no first parent, so its old side is missing, as an added file's is.
+    return { before: await blob(`${commit}^1:${oldPath}`), after: await blob(`${commit}:${path}`) }
+  }
+  const before = side === 'working-tree' ? await blob(`:0:${oldPath}`) : await blob(`HEAD:${oldPath}`)
+  const after = side === 'index' ? await blob(`:0:${path}`) : await readWorking(path, maxFileBytes, signal)
+  return { before, after }
+}
+
 /**
  * Compare one changed path as its group defines the comparison.
  * @param git - command runner.
@@ -178,19 +212,7 @@ export async function readFileDiff(
   }
   const repository = await readRepositoryContext(git, cwd, signal)
   if (repository.kind !== 'repository') return repository
-  const blob = (spec: string) => readBlob(git, repository.root, repository.hardening, spec, options.maxFileBytes, signal)
-  const oldPath = origPath ?? path
-  // `:0:` names stage 0 explicitly, so a path such as `1:notes` is never read as a stage number.
-  let before: DiffSideContent
-  let after: DiffSideContent
-  if (commit !== undefined && side === 'commit') {
-    // A root commit has no first parent, so its old side is missing, as an added file's is.
-    before = await blob(`${commit}^1:${oldPath}`)
-    after = await blob(`${commit}:${path}`)
-  } else {
-    before = side === 'working-tree' ? await blob(`:0:${oldPath}`) : await blob(`HEAD:${oldPath}`)
-    after = side === 'index' ? await blob(`:0:${path}`) : await readWorking(path, options.maxFileBytes, signal)
-  }
+  const { before, after } = await readDiffSides(git, repository, request, readWorking, options.maxFileBytes, signal)
   const display = origPath === undefined ? path : `${origPath} → ${path}`
   if (before.kind === 'oversized' || after.kind === 'oversized') return { kind: 'oversized', path, display }
   if (before.kind === 'binary' || after.kind === 'binary') return { kind: 'binary', path, display }

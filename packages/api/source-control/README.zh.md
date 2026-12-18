@@ -47,6 +47,8 @@ kind: "package-reference"
 
 图形的读取（[规格 0007](../../../specs/workspace/0007-source-control-follow-ups.md)）无需信任，也不访问远程：`history(skip)` 返回分支及其上游历史的一页、哪些提交是传入与传出，以及是否还有更多；`commitChanges(hash)` 列出提交相对第一个父提交的路径；`diff` 以 `commit` 侧和提交的完整名称比较其中一个路径。缩写或符号名称以 `gateway/bad-request` 失败。
 
+`applySelection({ path, origPath?, action, selection })` 以 `git apply` 暂存、取消暂存或放弃比较中的一个块或所选行。每个所选块都附带显示时的块；重新读取的结果不同或 Git 拒绝补丁时，调用以 `scm/patch-failed` 失败，视图会重新读取比较。取消暂存只改动索引，无需信任；暂存与放弃与其整文件形式一样需要信任。未指向任何更改的选择以 `gateway/bad-request` 失败。
+
 除 `init` 与信任两个方法外，所有写入在工作区受信任之前都以 `scm/untrusted` 失败。Git 失败映射为 `scm/index-locked`、`scm/nothing-to-commit`、`scm/checkout-would-overwrite`、`scm/conflict`、`scm/auth-failed`、`scm/push-rejected`、`scm/no-upstream`、`scm/timeout` 或 `scm/failed`，并附带去除了凭据的 Git 消息。
 
 -----

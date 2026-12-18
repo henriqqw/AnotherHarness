@@ -3,8 +3,7 @@ import type { ScmCommit, ScmFileDiff, ScmRepositoryStatus, ScmUnavailable } from
 
 export type {
   ScmCommit, ScmCommitFile, ScmConflict, ScmDiffHunk, ScmDiffRequest, ScmDiffSide, ScmEntry, ScmFileDiff, ScmGroups, ScmHead,
-  ScmInProgress, ScmRepositoryStatus,
-  ScmStatus, ScmUnavailable,
+  ScmHunkSelection, ScmInProgress, ScmRepositoryStatus, ScmSelectionAction, ScmSelectionRequest, ScmStatus, ScmUnavailable,
 } from '@squidharness/squid-source-control/types'
 
 /** A repository's status with the workspace's trust decision. */
@@ -118,6 +117,8 @@ declare module '@squidharness/squid-typert-protocol' {
     'scm/push-rejected': Record<string, never>
     /** The branch has no upstream to pull from or push to. */
     'scm/no-upstream': Record<string, never>
+    /** Git refused a block or line patch, or the comparison changed since it was shown; the view reads it again. */
+    'scm/patch-failed': Record<string, never>
     /** The command ran out of time. */
     'scm/timeout': Record<string, never>
     /** Git failed; the message is Git's own, trimmed and with credential-shaped text removed. */
