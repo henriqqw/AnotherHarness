@@ -8,13 +8,25 @@ import { vi } from 'vitest'
 import type { SessionListState } from '@squidharness/squid-api-session-controller/client'
 import type { ScmConflictRead, ScmDiffRequest, ScmDiffResult, ScmDiffSide, ScmSnapshot } from '@squidharness/squid-api-source-control/types'
 import { makeTranslate } from '@squidharness/squid-client-test-runtime'
+import { FileDiff } from '@squidharness/squid-client-ui-deliverables/src/client/FileDiff.tsx'
 import { en as deliverablesEn } from '@squidharness/squid-client-ui-deliverables/src/client/locales.ts'
+import type { TranslateNS } from '@squidharness/squid-client-ui-slots'
 import type { PaneId, SidebarRightTabInfo, TabId } from '@squidharness/squid-client-ui-sidebar-right/client'
 import { scmDiffAddress } from '../src/client/diff-address.ts'
 import { DiffBody, type DiffBodyProps } from '../src/client/DiffBody.tsx'
 import { en } from '../src/client/locales.ts'
 import type { ScmOperation, ScmOperationResult } from '../src/client/remote.ts'
 import { REPOSITORY, SESSION, settle } from './harness.tsx'
+
+/**
+ * The comparison slot as the deliverables plugin fills it in the app: the same `FileDiff`.
+ * @param diffT - the comparison's copy; the English dictionary by default.
+ * @returns the `renderSlot` a comparison tab receives.
+ */
+export function fileDiffSlot(diffT: TranslateNS<'deliverables'> = makeTranslate(deliverablesEn)): DiffBodyProps['renderSlot'] {
+  return ((_name: 'deliverables.file.diff', owner: Omit<Parameters<typeof FileDiff>[0], 't'>) =>
+    <FileDiff {...owner} t={diffT} />) as DiffBodyProps['renderSlot']
+}
 
 /** How a comparison tab is mounted. */
 export interface DiffMountOptions {
@@ -31,7 +43,7 @@ export interface DiffMountOptions {
   readonly results?: readonly ScmOperationResult[]
   /** The view's copy and the comparison's; the English dictionaries by default. */
   readonly t?: DiffBodyProps['t']
-  readonly diffT?: DiffBodyProps['diffT']
+  readonly diffT?: TranslateNS<'deliverables'>
 }
 
 /**
@@ -80,7 +92,7 @@ export function mountDiff(options: DiffMountOptions = {}) {
     useSessions: (<S,>(select: (state: SessionListState) => S) => select(sessions as SessionListState)),
     follow, diff, conflicts, operate,
     refresh: vi.fn(() => Promise.resolve(undefined)),
-    diffT: options.diffT ?? makeTranslate(deliverablesEn),
+    renderSlot: fileDiffSlot(options.diffT),
     t: options.t ?? makeTranslate(en),
   }
   render(<DiffBody {...props as DiffBodyProps} />)

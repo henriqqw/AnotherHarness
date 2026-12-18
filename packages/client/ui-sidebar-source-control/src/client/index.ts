@@ -15,7 +15,7 @@ import type {} from '@squidharness/squid-client-ui-renderer/client'
 import type {} from '@squidharness/squid-client-ui-session/client'
 import type {} from '@squidharness/squid-client-ui-sidebar-right/client'
 import type {} from '@squidharness/squid-client-ui-settings/client'
-import { DELIVERABLES_NS } from '@squidharness/squid-client-ui-deliverables/client'
+import type {} from '@squidharness/squid-client-ui-deliverables/client'
 import { CommitBody } from './CommitBody.tsx'
 import {
   SCM_COMMIT_ID, scmCommitDefinition, SCM_DIFF_ID, scmDiffDefinition, SOURCE_CONTROL_ID, sourceControlDefinition, sourceControlShortcut,
@@ -29,7 +29,7 @@ import { DiffTitle, SourceControlTitle } from './SourceControlTitle.tsx'
 export type { SidebarSourceControlKey } from './locales.ts'
 export type { ScmOperation, ScmOperationResult, SourceControlInjected, SourceControlRemote } from './remote.ts'
 export type { SourceControlBodyProps } from './SourceControlBody.tsx'
-export type { DiffBodyInjected, DiffBodyProps } from './DiffBody.tsx'
+export type { DiffBodyProps } from './DiffBody.tsx'
 export { parseScmCommitAddress, parseScmDiffAddress, scmCommitAddress, scmDiffAddress } from './diff-address.ts'
 export type { SourceControlCommandSidebar } from './definition.tsx'
 export type { ScmCommitCoordinates, ScmDiffCoordinates } from './diff-address.ts'
@@ -72,10 +72,12 @@ export function apply(ctx: ClientContext): void {
     { name: 'sidebar.right.pane.tab.title', key: SOURCE_CONTROL_ID, locale: NS },
     SourceControlTitle,
   )), 'ui-sidebar-source-control: title')
-  // FileDiff speaks the review tab's copy, so the comparison body also receives that namespace.
-  const diffT = ctx.locale.bind(DELIVERABLES_NS)
+  // The comparison itself is the deliverables plugin's view, rendered through its slot.
   ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register(
-    { name: 'sidebar.right.pane.tab', key: SCM_DIFF_ID, locale: NS, inject: () => ({ ...calls, diffT }) },
+    {
+      name: 'sidebar.right.pane.tab', key: SCM_DIFF_ID, locale: NS, inject: () => calls,
+      children: { 'deliverables.file.diff': { kind: 'single', scope: 'session' } },
+    },
     DiffBody,
   )), 'ui-sidebar-source-control: diff body')
   ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register(

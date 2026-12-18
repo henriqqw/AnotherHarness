@@ -1,6 +1,6 @@
 /**
- * The comparison a Source Control row opens, drawn with the review tab's
- * `FileDiff` so both comparisons read the same. The address names the
+ * The comparison a Source Control row opens, drawn by the review tab's view
+ * through the `deliverables.file.diff` slot so both comparisons read the same. The address names the
  * Session, the group's side and the path; the body reads the comparison from
  * the Host, and reads it again whenever the repository's status changes, the
  * window regains focus, or the page refresh command runs. Changes and Staged
@@ -11,11 +11,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { ScmConflict, ScmDiffResult } from '@squidharness/squid-api-source-control/types'
 import type { ChangesDiffState } from '@squidharness/squid-client-ui-deliverables/client'
-import { FileDiff } from '@squidharness/squid-client-ui-deliverables/client'
 import {
   IconCompareSplitOutlineRegular, IconInspectOutlineRegular, IconNowrapFillRegular, IconWrapFillRegular, PathLabel, Tooltip,
 } from '@squidharness/squid-client-ui-primitives'
-import type { PropsLocale, PropsRuntime, TranslateNS } from '@squidharness/squid-client-ui-slots'
+import type { PropsLocale, PropsRenderSlots, PropsRuntime, TranslateNS } from '@squidharness/squid-client-ui-slots'
 import { fileAddressFor } from '@squidharness/squid-util-workspace-path'
 import { diffSideLabel } from './definition.tsx'
 import { parseScmDiffAddress } from './diff-address.ts'
@@ -28,16 +27,11 @@ import { statusLine } from './SourceControlBody.tsx'
 import type {} from './locales.ts'
 import css from './DiffBody.module.css'
 
-/** What the comparison body receives beyond the Host calls: the review copy `FileDiff` speaks. */
-export interface DiffBodyInjected extends SourceControlInjected {
-  /** Translate bound to the `deliverables` namespace, whose copy `FileDiff` uses. */
-  readonly diffT: TranslateNS<'deliverables'>
-}
-
-/** The comparison body's composed props. */
+/** The comparison body's composed props: the tab, the Host calls, the comparison slot and the copy. */
 export type DiffBodyProps =
   & PropsRuntime<'sidebar.right.pane.tab'>
-  & DiffBodyInjected
+  & SourceControlInjected
+  & PropsRenderSlots<'deliverables.file.diff'>
   & PropsLocale<'sidebarSourceControl'>
 
 /**
@@ -64,7 +58,7 @@ export function diffStateOf(
 }
 
 /** One Source Control comparison tab. */
-export function DiffBody({ useTabInfo, useSessions, follow, diff, conflicts, operate, diffT, t }: DiffBodyProps): ReactNode {
+export function DiffBody({ useTabInfo, useSessions, follow, diff, conflicts, operate, renderSlot, t }: DiffBodyProps): ReactNode {
   const { tab } = useTabInfo()
   const { signal, navigation } = tab
   const coordinates = useMemo(() => parseScmDiffAddress(navigation.address), [navigation.address])
@@ -161,8 +155,9 @@ export function DiffBody({ useTabInfo, useSessions, follow, diff, conflicts, ope
           {guarded.chrome}
           {conflictPanel}
           {selection.chrome}
-          <FileDiff state={result === 'loading' ? 'loading' : result.state} split={split} wrap={wrap} t={diffT} retry={load}
-            selection={selection.layer} />
+          {renderSlot('deliverables.file.diff', {
+            state: result === 'loading' ? 'loading' : result.state, split, wrap, retry: load, selection: selection.layer,
+          })}
         </>}
     </div>
   )

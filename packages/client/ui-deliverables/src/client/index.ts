@@ -2,8 +2,10 @@
  * Deliverables plugin, browser half: registers the changed-files card and
  * delivery cards into the chat view's turn-tail list, the `changes-review`
  * right-Sidebar tab type that reviews one turn's changed files one comparison
- * at a time and sends line comments on them to the agent, and provides the `chatFileMentions` service that links
- * inline-code mentions of produced or delivered files in the closing prose.
+ * at a time and sends line comments on them to the agent, the comparison view
+ * other views render through the `deliverables.file.diff` slot, and provides the
+ * `chatFileMentions` service that links inline-code mentions of produced or
+ * delivered files in the closing prose.
  * All policy lives here — the supported mutation calls, mention matching, row
  * cap, and copy — so composing this plugin out of cordis.yml removes every
  * surface; the owning view renders an empty list and inert prose at zero cost.
@@ -34,11 +36,11 @@ import {
   deliverablesDefinition, presentedForClosing, producedFileMentions, selectProducedFiles,
 } from './turn-deliverables.ts'
 
-// The comparison view, for other views that show a file comparison in the same form (Source Control).
-export { FileDiff } from './FileDiff.tsx'
-export type { DiffSelectionLayer } from './FileDiff.tsx'
+import { FileDiffSlot, type FileDiffOwnerProps } from './FileDiff.tsx'
+
+// The comparison view's shapes, for views that render it through `deliverables.file.diff` (Source Control).
+export type { DiffSelectionLayer, FileDiffOwnerProps } from './FileDiff.tsx'
 export type { ChangesDiffState } from './changes-diff.ts'
-export { NS as DELIVERABLES_NS } from './locales.ts'
 
 declare module '@squidharness/squid-api-session-controller/client' {
   interface SessionReferenceSourceMap {
@@ -51,6 +53,15 @@ declare module '@squidharness/squid-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Changed-files card, review tab, delivery card, and file-mention copy. */
     'deliverables': DeliverablesKey
+  }
+  interface SlotMap {
+    /**
+     * A file comparison drawn as the review tab draws it, for another view
+     * that shows one (Source Control's comparison tab). That view declares the
+     * slot as a child and renders it with the comparison state and layout;
+     * this plugin fills it, so composing it out leaves the comparison empty.
+     */
+    'deliverables.file.diff': { kind: 'single'; scope: 'session'; owner: FileDiffOwnerProps }
   }
 }
 
@@ -95,6 +106,7 @@ export function apply(ctx: ClientContext): void {
       }),
     }, DeliverablesTail),
   )
+  ctx.slots.inject('deliverables.file.diff', () => ctx.slots.register({ name: 'deliverables.file.diff', locale: NS }, FileDiffSlot))
   ctx.slots.inject('tool.call.toolview', () => ctx.slots.register(
     { name: 'tool.call.toolview', key: 'present', locale: NS }, PresentRow,
   ))

@@ -276,8 +276,9 @@ describe('locale-owned copy and keyboard reach of the follow-up actions (spec 00
     const { texts, names } = drawn()
     const data = new Set(['main', 'a.ts', 'b.ts', 'notes.txt', 'src', 'M', 'U', '1', '2', 'init', 'ana'])
     const strange = texts.filter(text => text.replace(/«[^»]+»/g, '').trim() !== '' && !data.has(text.replace(/«[^»]+»/g, '').trim()))
-    // Relative dates come from Intl.RelativeTimeFormat in the browser's language, not from a dictionary.
-    expect(strange.filter(text => !/\d|ago|yesterday|tomorrow|now/i.test(text))).toEqual([])
+    // The author line ends in a relative date from Intl.RelativeTimeFormat, in the browser's language, not a dictionary;
+    // the sync counts are numbers behind arrows.
+    expect(strange.filter(text => !text.startsWith('ana · ') && !/^[↓↑]\d+$/.test(text))).toEqual([])
     expect(names.filter(name => !name.includes('«') && !data.has(name) && !name.includes('/'))).toEqual([])
     const generate = document.querySelector<HTMLButtonElement>('[data-scm-generate]')
     expect(generate?.tagName).toBe('BUTTON')

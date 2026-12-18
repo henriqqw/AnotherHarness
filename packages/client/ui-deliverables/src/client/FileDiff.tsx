@@ -3,7 +3,7 @@ import { Fragment, useMemo, useRef } from 'react'
 import type { KeyboardEvent, ReactNode, UIEvent } from 'react'
 import { Button, languageForPath, useCodeHighlighter } from '@squidharness/squid-client-ui-primitives'
 import type { CodeHighlighter, HighlightSpan } from '@squidharness/squid-client-ui-primitives'
-import type { PropsLocale } from '@squidharness/squid-client-ui-slots'
+import type { PropsLocale, PropsRuntime } from '@squidharness/squid-client-ui-slots'
 import type { WorkspaceDiffHunk } from '@squidharness/squid-workspace-changes/types'
 import type { ChangesDiff } from '../changes.ts'
 import type { ChangesDiffState } from './changes-diff.ts'
@@ -510,4 +510,27 @@ function TextDiff({ diff, split, wrap, layer, selection, t }: {
       })}
     </div>
   )
+}
+
+/**
+ * What a view that shows a file comparison in this form (Source Control) passes
+ * when it renders the `deliverables.file.diff` slot.
+ */
+export interface FileDiffOwnerProps {
+  readonly state: ChangesDiffState | undefined
+  readonly split: boolean
+  readonly wrap: boolean
+  readonly retry: () => void
+  /** Block and line actions over the comparison; omitted when it offers none. */
+  readonly selection?: DiffSelectionLayer | undefined
+}
+
+/**
+ * The `deliverables.file.diff` slot's entry: {@link FileDiff} with this plugin's copy.
+ * @param props - the owner's comparison and the bound translate.
+ * @returns the comparison.
+ */
+export function FileDiffSlot(props: PropsRuntime<'deliverables.file.diff'> & PropsLocale<typeof NS>): ReactNode {
+  const { state, split, wrap, retry, selection, t } = props
+  return <FileDiff state={state} split={split} wrap={wrap} retry={retry} selection={selection} t={t} />
 }

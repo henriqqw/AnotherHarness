@@ -13,6 +13,7 @@ import { scmDiffDefinition } from '../src/client/definition.tsx'
 import { parseScmDiffAddress, scmDiffAddress } from '../src/client/diff-address.ts'
 import { DiffBody, type DiffBodyProps } from '../src/client/DiffBody.tsx'
 import { en } from '../src/client/locales.ts'
+import { fileDiffSlot } from './diff-harness.tsx'
 
 const SESSION = 's-1' as SessionId
 const CWD = '/work/repo/app'
@@ -60,7 +61,7 @@ function mount(address: string, answer: ScmDiffResult | undefined) {
     follow,
     refresh: vi.fn(() => Promise.resolve(undefined)),
     diff,
-    diffT: makeTranslate(deliverablesEn),
+    renderSlot: fileDiffSlot(),
     t: makeTranslate(en),
   }
   render(<DiffBody {...props as DiffBodyProps} />)
