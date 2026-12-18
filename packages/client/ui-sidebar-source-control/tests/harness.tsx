@@ -89,7 +89,7 @@ export function mount(options: MountOptions = {}): Mounted {
     refresh: vi.fn(() => Promise.resolve(undefined)),
     diff: vi.fn(() => Promise.resolve(undefined)),
     refs: vi.fn(() => Promise.resolve(options.refs ?? { refs: [], remotes: ['origin'] })),
-    operate: vi.fn((_sessionId: SessionId, operation: ScmOperation) => {
+    operate: vi.fn((_sessionId: SessionId, operation: ScmOperation): Promise<ScmOperationResult> => {
       operations.push(operation)
       return Promise.resolve(options.answer?.(operation) ?? { ok: true })
     }),

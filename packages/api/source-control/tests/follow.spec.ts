@@ -169,7 +169,8 @@ describe('no network (AC-12)', { timeout: 60_000 }, () => {
     await ctx.sourceControl.commit(scope(repo), { message: 'first' }, signal)
     await ctx.sourceControl.refs(scope(repo), signal)
     const transport = new Set(['fetch', 'pull', 'push', 'ls-remote', 'clone'])
-    const network = (): string[][] => spawn.mock.calls.map(([spec]) => spec.argv).filter(argv => argv.some(arg => transport.has(arg)))
+    const network = (): Array<readonly string[]> =>
+      spawn.mock.calls.map(([spec]) => spec.argv).filter(argv => argv.some(arg => transport.has(arg)))
     expect(network()).toEqual([])
     await expect(ctx.sourceControl.fetch(scope(repo), signal)).rejects.toBeInstanceOf(RemoteError)
     expect(network()).toHaveLength(1)

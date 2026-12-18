@@ -106,7 +106,7 @@ describe('comparison tab (AC-11)', () => {
     await settle()
     const reads = diff.mock.calls.length
     await send({
-      kind: 'repository', root: '/work/repo', head: { kind: 'branch', name: 'main' }, stashCount: 0, truncated: false,
+      kind: 'repository', root: '/work/repo', head: { kind: 'branch', name: 'main' }, stashCount: 0, truncated: false, trusted: true,
       groups: { merge: [], index: [], workingTree: [{ path: 'app/a.ts', status: 'modified' }] },
     })
     await settle()

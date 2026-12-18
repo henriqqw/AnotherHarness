@@ -3,7 +3,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { SessionListState } from '@squidharness/squid-api-session-controller/client'
-import type { ScmRepositoryStatus, ScmSnapshot } from '@squidharness/squid-api-source-control/types'
+import type { ScmRepositorySnapshot, ScmSnapshot } from '@squidharness/squid-api-source-control/types'
 import { makeTranslate } from '@squidharness/squid-client-test-runtime'
 import type { PaneId, SidebarRightTabActions, SidebarRightTabInfo, TabId } from '@squidharness/squid-client-ui-sidebar-right/client'
 import type { SessionId } from '@squidharness/squid-session/types'
@@ -15,8 +15,9 @@ import { en } from '../src/client/locales.ts'
 const SESSION = 's-test' as SessionId
 const ROOT = '/work/app'
 
-const REPOSITORY: ScmRepositoryStatus = {
+const REPOSITORY: ScmRepositorySnapshot = {
   kind: 'repository',
+  trusted: true,
   root: ROOT,
   head: { kind: 'branch', name: 'main', upstream: 'origin/main', ahead: 2, behind: 1 },
   stashCount: 0,

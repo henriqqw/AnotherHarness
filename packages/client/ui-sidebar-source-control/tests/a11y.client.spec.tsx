@@ -8,7 +8,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { SessionListState } from '@squidharness/squid-api-session-controller/client'
-import type { ScmRepositoryStatus, ScmSnapshot } from '@squidharness/squid-api-source-control/types'
+import type { ScmRepositorySnapshot, ScmSnapshot } from '@squidharness/squid-api-source-control/types'
 import { makeTranslate } from '@squidharness/squid-client-test-runtime'
 import type {
   PaneId, SidebarRightTabActions, SidebarRightTabInfo, SidebarRightTarget, TabId,
@@ -26,8 +26,9 @@ import { chipCountOf, viewMode } from '../src/client/view-state.ts'
 const SESSION = 's-a11y' as SessionId
 const ROOT = '/work/app'
 
-const REPOSITORY: ScmRepositoryStatus = {
+const REPOSITORY: ScmRepositorySnapshot = {
   kind: 'repository',
+  trusted: true,
   root: ROOT,
   head: { kind: 'branch', name: 'main' },
   stashCount: 0,
